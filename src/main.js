@@ -46,10 +46,10 @@ let regionClient,
   selectedSite,
   serverRevision = 0,
   mine = false,
-  commandQueue = Promise.resolve(),
   refreshSequence = 0;
 async function refreshCity() {
   if (!selectedSite) return;
+  if (started && mine && !openingSite) return;
   const site = selectedSite,
     region = selectedRegion,
     sequence = ++refreshSequence;
@@ -97,39 +97,101 @@ async function refreshCity() {
   view.sync(city);
   updateHud();
 }
+let draft = [],
+  saveFlight,
+  retryBatch;
+const AUTOSAVE_MS = 300000;
+let autosaveEnabled =
+  localStorage.getItem("simcity-region-autosave") === "true";
+function recordDraft(command) {
+  const previous = draft.at(-1);
+  if (command.type === "ticks" && previous?.type === "ticks")
+    previous.value += command.value;
+  else draft.push(command);
+  $("save").textContent = "Save city *";
+}
 function sharedCommand(command) {
-  const site = selectedSite,
-    region = selectedRegion;
-  commandQueue = commandQueue
-    .then(async () => {
-      if (!mine || site !== selectedSite || region !== selectedRegion) {
-        toast("Visit this city, or claim an available city to build.");
-        return;
-      }
-      pendingCommand = true;
+  if (!mine) return;
+  let result;
+  switch (command.type) {
+    case "road":
+      result = city.road(command.a, command.b);
+      break;
+    case "plop":
+      result = city.plop(command.point, command.category, command.rotation);
+      break;
+    case "bulldoze":
+      result = city.bulldoze(command.point);
+      break;
+    case "tax":
+      city.tax = command.value;
+      city.recompute();
+      $("tax-value").textContent = `${city.tax}%`;
+      result = { ok: true };
+      break;
+    case "speed":
+      city.speed = command.value;
+      document
+        .querySelectorAll("[data-speed]")
+        .forEach((b) =>
+          b.classList.toggle("active", Number(b.dataset.speed) === city.speed),
+        );
+      result = { ok: true };
+      break;
+  }
+  if (result?.ok) recordDraft(command);
+  if (result?.message) toast(result.message);
+  sound(result?.ok ? "select" : "alert");
+  view.sync(city);
+  updateHud();
+}
+async function saveRegion() {
+  if (saveFlight) return saveFlight;
+  if (!mine || !selectedSite || !draft.length) return;
+  retryBatch ??= {
+    type: "batch",
+    actions: structuredClone(draft),
+    id: crypto.randomUUID(),
+  };
+  const batch = retryBatch;
+  saveFlight = (async () => {
+    pendingCommand = true;
+    try {
       const result = await regionClient.command(
-        region,
-        site,
+        selectedRegion,
+        selectedSite,
         serverRevision,
-        command,
+        batch,
+        batch.id,
       );
-      await refreshCity();
+      if (!result.ok)
+        throw Error(
+          result.code === "stale_revision"
+            ? "Another tab saved this city. Your unsaved work is retained; close the other tab before resolving the conflict."
+            : result.code || "Save rejected",
+        );
+      serverRevision = result.revision;
+      // A tick entry can grow during the request. Subtract only the saved ticks.
+      for (const action of batch.actions) {
+        if (
+          action.type === "ticks" &&
+          draft[0]?.type === "ticks" &&
+          draft[0].value > action.value
+        )
+          draft[0].value -= action.value;
+        else draft.shift();
+      }
+      retryBatch = null;
+      $("save").textContent = draft.length ? "Save city *" : "Save city";
+      toast("City saved to the region.");
+    } catch (error) {
+      toast(`Not saved: ${error.message}`);
+    } finally {
       pendingCommand = false;
-      toast(
-        result.message ||
-          {
-            stale_revision: "City changed in another tab. Try again.",
-            not_owner: "This city belongs to another guest.",
-          }[result.code] ||
-          (result.ok ? "Saved to the region." : "Action rejected."),
-      );
-      sound(result.ok ? "select" : "alert");
-    })
-    .catch((error) => {
-      pendingCommand = false;
-      toast(`Region connection: ${error.message}`);
-    });
-  return commandQueue;
+      saveFlight = null;
+    }
+  })();
+  return saveFlight;
 }
 async function regionChoices(fresh = false) {
   const regions = await regionClient.regions(fresh),
@@ -443,7 +505,7 @@ $("play").onclick = async () => {
     $("play").disabled = true;
     try {
       selectedSite = Number($("region-site").value);
-      regionClient.watch(selectedRegion, selectedSite);
+      regionClient.watch(selectedRegion, selectedSite, true);
       await (modelsReady ??= view.load());
       const before = await regionClient.city(selectedRegion, selectedSite);
       if (!before.claimed) {
@@ -451,7 +513,10 @@ $("play").onclick = async () => {
         if (!claim.ok)
           throw Error("Someone just claimed this site. Choose another city.");
       }
+      draft = [];
+      retryBatch = null;
       await refreshCity();
+      lastSave = performance.now();
     } catch (error) {
       openingSite = false;
       toast(error.message);
@@ -506,10 +571,7 @@ $("tax").oninput = (e) => {
 };
 $("save").onclick = () => {
   if (shared) {
-    void commandQueue
-      .then(() => refreshCity())
-      .then(() => toast("City edits are saved automatically to the region."))
-      .catch((error) => toast(error.message));
+    void saveRegion();
     return;
   }
   try {
@@ -522,6 +584,19 @@ $("save").onclick = () => {
 };
 $("load").onclick = () => {
   if (shared) {
+    if (saveFlight) {
+      toast("Wait for the current save to finish.");
+      return;
+    }
+    if (
+      draft.length &&
+      !confirm(
+        "Leave this city and discard unsaved changes? Choose Cancel, then Save city to keep them.",
+      )
+    )
+      return;
+    draft = [];
+    retryBatch = null;
     regionClient.watch(null, null);
     started = false;
     drag = null;
@@ -557,6 +632,7 @@ document.addEventListener("visibilitychange", () => {
     regionClient.watch(
       started ? selectedRegion : null,
       started ? selectedSite : null,
+      true,
     );
     if (started) void refreshCity().catch((error) => toast(error.message));
     else void regionChoices().catch((error) => toast(error.message));
@@ -693,6 +769,7 @@ function frame(now) {
     while (accumulator >= 1 && ticks < 20) {
       const before = city.lots.filter((l) => l.grown).length;
       city.tick();
+      if (shared && mine) recordDraft({ type: "ticks", value: 1 });
       if (city.lots.filter((l) => l.grown).length > before) sound("objective");
       accumulator--;
       ticks++;
@@ -709,10 +786,12 @@ function frame(now) {
         view.showGhost(lot, !city.canPlace(lot));
       } else view.showGhost(null);
     }
-    if (!shared && now - lastSave > 30000) {
-      try {
-        localStorage.setItem("simcity2013-native-autosave", city.serialize());
-      } catch {}
+    if (autosaveEnabled && now - lastSave >= AUTOSAVE_MS) {
+      if (shared) void saveRegion();
+      else
+        try {
+          localStorage.setItem("simcity2013-native-autosave", city.serialize());
+        } catch {}
       lastSave = now;
     }
   }
@@ -802,7 +881,7 @@ function frame(now) {
         )
           void refreshCity().catch((error) => toast(error.message));
       });
-      $("save").textContent = "Saved online";
+      $("save").textContent = "Save city";
       $("load").textContent = "Region";
     }
     $("play").disabled = false;
@@ -823,3 +902,16 @@ function frame(now) {
     $("play").textContent = "Unable to start";
   }
 })();
+
+$("autosave").checked = autosaveEnabled;
+$("autosave").onchange = (event) => {
+  autosaveEnabled = event.target.checked;
+  localStorage.setItem("simcity-region-autosave", String(autosaveEnabled));
+  lastSave = performance.now();
+};
+window.addEventListener("beforeunload", (event) => {
+  if (draft.length) {
+    event.preventDefault();
+    event.returnValue = "";
+  }
+});

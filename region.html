@@ -36,9 +36,10 @@
       <header>
         <img src="./assets/ui/logo.png" alt="SimCity" /><span class="city-name"
           >New city</span
-        ><span class="build">Multiplayer development · 0.1.4</span>
+        ><span class="build">Multiplayer development · 0.1.5</span>
         <div class="header-actions">
-          <button id="save">Save city</button
+          <label><input id="autosave" type="checkbox" /> Autosave (5 min)</label
+          ><button id="save">Save city</button
           ><button id="load">Load city</button
           ><button id="help" aria-label="Controls and build information">
             Help</button
@@ -192,7 +193,7 @@
           <dd>
             Left stick: cursor. Right stick: pan. A: place / start road, A
             again: end road. B: cancel. LB / RB: tools. D-pad up / down: zoom.
-            Start: pause your city. Back: Help. Y: save status. In Help, A / B
+            Start: pause your city. Back: Help. Y: save city. In Help, A / B
             closes, up / down scrolls and left / right adjusts effects volume.
           </dd>
         </dl>

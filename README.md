@@ -6,7 +6,7 @@ An editable JavaScript/WebGL reconstruction using assets and unit configuration 
 
 ## Economy multiplayer update
 
-Nine free public Cape Trinity instances provide 27 city sites using shared cached assets. Regional summaries refresh every **five minutes** and on entering region view. City clocks and pause/speed controls are independent; build commands save immediately. Only a viewed city's small deltas are checkpointed, rather than synchronizing every city's complete layout. [Performance details and remaining fidelity limits](docs/economy-mode.md).
+Nine free public Cape Trinity instances provide 27 city sites using shared cached assets. Regional summaries refresh every **five minutes** and on entering region view. City clocks and pause/speed controls are independent; edits and simulation stay local until **Save city**, or **Autosave (5 min)** when enabled. Autosave is off by default. There are no per-click or per-plop region writes. [Performance details and remaining fidelity limits](docs/economy-mode.md).
 
 ## Playable now
 
@@ -14,7 +14,7 @@ The SQL-backed hosted server supports public Cape Trinity guest claims, read-onl
 
 - Draw roads connected to the regional entrance; paint residential, commercial and industrial lots.
 - Grow original buildings, supply wind power and water, inspect connectivity, collect a budget and bulldoze lots or roads. The two original adjusted-budget resource records now run through native resource-bin arithmetic; their input totals and timing are still provisional.
-- City ownership and saves persist in SQLite on the server. Edits save automatically; guest cookies retain ownership across reloads.
+- City ownership and saves persist in SQLite on the server. Use Save city to publish pending edits. Optional autosave runs every five minutes; guest cookies retain ownership across reloads. Leaving or closing with unsaved work warns before discarding it. Concurrent saves from another tab are rejected and retain your local draft.
 - Keyboard, mouse and standard browser Gamepad API controls, connection/disconnection handling and dead zones.
 - Original recovered UI sound effects enabled by default; Start unlocks audio, with mute and volume controls.
 - All assets used by the hosted runtime are bundled in this repository.

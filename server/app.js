@@ -275,7 +275,7 @@ export async function createRegionServer({
       let body = "";
       for await (const chunk of req) {
         body += chunk;
-        if (Buffer.byteLength(body) > 8192)
+        if (Buffer.byteLength(body) > 2097152)
           return send(res, 413, { error: "body_too_large" });
       }
       const command = JSON.parse(body);
@@ -287,50 +287,75 @@ export async function createRegionServer({
         command.id,
         (state) => {
           const city = makeCity(state, uid);
-          advanceClock(city, regionId, uid);
-          let result;
-          switch (command.type) {
-            case "road":
-              if (!point(command.a) || !point(command.b))
+          if (command.type !== "batch") advanceClock(city, regionId, uid);
+          const actions =
+            command.type === "batch" ? command.actions : [command];
+          if (
+            !Array.isArray(actions) ||
+            !actions.length ||
+            actions.length > 20000
+          )
+            throw Error("invalid_command");
+          let result,
+            totalTicks = 0;
+          for (const command of actions) {
+            switch (command.type) {
+              case "ticks":
+                if (
+                  !Number.isInteger(command.value) ||
+                  command.value < 1 ||
+                  (totalTicks += command.value) > 1000000
+                )
+                  throw Error("invalid_command");
+                for (let i = 0; i < command.value; i++) city.tick();
+                result = { ok: true };
+                break;
+              case "road":
+                if (!point(command.a) || !point(command.b))
+                  throw Error("invalid_command");
+                result = city.road(command.a, command.b);
+                break;
+              case "plop":
+                if (
+                  !point(command.point) ||
+                  !["r", "c", "i", "power", "water"].includes(
+                    command.category,
+                  ) ||
+                  !Number.isFinite(command.rotation) ||
+                  Math.abs(command.rotation) > Math.PI * 2
+                )
+                  throw Error("invalid_command");
+                result = city.plop(
+                  command.point,
+                  command.category,
+                  command.rotation,
+                );
+                break;
+              case "bulldoze":
+                if (!point(command.point)) throw Error("invalid_command");
+                result = city.bulldoze(command.point);
+                break;
+              case "speed":
+                if (![0, 1, 3, 10].includes(command.value))
+                  throw Error("invalid_command");
+                city.speed = command.value;
+                result = { ok: true };
+                break;
+              case "tax":
+                if (
+                  !Number.isInteger(command.value) ||
+                  command.value < 1 ||
+                  command.value > 20
+                )
+                  throw Error("invalid_command");
+                city.tax = command.value;
+                city.recompute();
+                result = { ok: true };
+                break;
+              default:
                 throw Error("invalid_command");
-              result = city.road(command.a, command.b);
-              break;
-            case "plop":
-              if (
-                !point(command.point) ||
-                !["r", "c", "i", "power", "water"].includes(command.category) ||
-                !Number.isFinite(command.rotation) ||
-                Math.abs(command.rotation) > Math.PI * 2
-              )
-                throw Error("invalid_command");
-              result = city.plop(
-                command.point,
-                command.category,
-                command.rotation,
-              );
-              break;
-            case "bulldoze":
-              if (!point(command.point)) throw Error("invalid_command");
-              result = city.bulldoze(command.point);
-              break;
-            case "speed":
-              if (![0, 1, 3, 10].includes(command.value))
-                throw Error("invalid_command");
-              city.speed = command.value;
-              result = { ok: true };
-              break;
-            case "tax":
-              if (
-                !Number.isInteger(command.value) ||
-                command.value < 1 ||
-                command.value > 20
-              )
-                throw Error("invalid_command");
-              city.tax = command.value;
-              city.recompute();
-              result = { ok: true };
-              break;
-            default:
+            }
+            if (!result?.ok && actions.length > 1)
               throw Error("invalid_command");
           }
           return { state: city.serialize(), result };
