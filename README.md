@@ -1,16 +1,16 @@
 # SimCity (2013) — native browser reconstruction
 
-[Play the development build](https://mysticalg.github.io/simcity-2013-native-js/) · [Source](https://github.com/mysticalg/simcity-2013-native-js)
+[Play multiplayer development](https://www.id-recordings.com/simcity/) · [Pages entry](https://mysticalg.github.io/simcity-2013-native-js/) · [Source](https://github.com/mysticalg/simcity-2013-native-js)
 
 An editable JavaScript/WebGL reconstruction using assets and unit configuration recovered from the installed PC game. The current release is an early playable development slice, **not a finished port or a fidelity claim**. It contains no emulator, streamed desktop, ROM picker or local installation dependency at play time.
 
 ## Playable now
 
-Multiplayer development is the current focus. The SQL-backed server's `region.html` entry supports public Cape Trinity guest claims, read-only city visits and shared server-executed construction. Its cities use original heightfields, avenue curves, ecology fields and recovered ground textures. This runs locally and has passed two-browser checks; the public backend has not yet been deployed. See [server setup and limits](server/README.md) and [terrain recovery](docs/terrain.md). The Pages link above remains the earlier static playtest until shared hosting is connected.
+The SQL-backed hosted server supports public Cape Trinity guest claims, read-only city visits and shared server-executed construction. Its cities use original heightfields, avenue curves, ecology fields and recovered ground textures. Fresh isolated browser sessions verified the hosted claim/edit/visit workflow and shared updates. The Pages entry forwards to the shared game. See [server setup and limits](server/README.md) and [terrain recovery](docs/terrain.md).
 
 - Draw roads connected to the regional entrance; paint residential, commercial and industrial lots.
 - Grow original buildings, supply wind power and water, inspect connectivity, collect a budget and bulldoze lots or roads. The two original adjusted-budget resource records now run through native resource-bin arithmetic; their input totals and timing are still provisional.
-- Save and restore a city in browser storage. Autosave is kept separately.
+- City ownership and saves persist in SQLite on the server. Edits save automatically; guest cookies retain ownership across reloads.
 - Keyboard, mouse and standard browser Gamepad API controls, connection/disconnection handling and dead zones.
 - Original recovered UI sound effects enabled by default; Start unlocks audio, with mute and volume controls.
 - All assets used by the hosted runtime are bundled in this repository.

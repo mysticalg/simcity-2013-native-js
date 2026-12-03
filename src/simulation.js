@@ -75,6 +75,16 @@ export class City {
     b = { x: snap(b.x), y: snap(b.y) };
     if (Math.abs(b.x - a.x) >= Math.abs(b.y - a.y)) b.y = a.y;
     else b.x = a.x;
+    // Shipped avenue controls are floating-point, not aligned to the build grid.
+    // Attach near endpoints after grid snapping so new streets actually connect.
+    for (const key of ["a", "b"]) {
+      const point = key === "a" ? a : b,
+        near = nearestOnRoad(point, this.roads);
+      if (near?.distance < 8) {
+        if (key === "a") a = { ...near.point };
+        else b = { ...near.point };
+      }
+    }
     const length = Math.hypot(a.x - b.x, a.y - b.y);
     if (length < 8) return { ok: false, message: "Drag to draw a road." };
     if (this.terrain) {

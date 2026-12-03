@@ -13,6 +13,22 @@ const economyRules = JSON.parse(
   ),
 );
 
+test("streets attach to nearby original floating-point avenue controls", () => {
+  const city = new City(catalog, economyRules);
+  city.roads = [
+    {
+      id: 0,
+      a: { x: -100.5, y: 0.3 },
+      b: { x: 100.5, y: 40.3 },
+      gateway: true,
+    },
+  ];
+  const result = city.road({ x: 0, y: 20 }, { x: 0, y: 128 });
+  assert.equal(result.ok, true);
+  assert.equal(city.connectedRoads().has(city.roads.at(-1).id), true);
+  assert.ok(Math.abs(city.roads.at(-1).a.y - 20.3) < 1);
+});
+
 test("catalog preserves recovered house, turbine and water-tower values", () => {
   const house = catalog.find(
     (a) => a.category === "r" && a.name.includes("W1D1"),

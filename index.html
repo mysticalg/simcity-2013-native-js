@@ -3,179 +3,43 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#143d52" />
-    <title>SimCity · Native browser development</title>
-    <link rel="icon" href="./assets/ui/r.png" />
-    <link rel="stylesheet" href="./style.css" />
-    <script type="importmap">
-      { "imports": { "three": "./vendor/three.module.js" } }
-    </script>
+    <meta
+      http-equiv="refresh"
+      content="0;url=https://www.id-recordings.com/simcity/"
+    />
+    <link rel="canonical" href="https://www.id-recordings.com/simcity/" />
+    <title>SimCity · Shared browser regions</title>
+    <style>
+      body {
+        font: 18px system-ui;
+        max-width: 650px;
+        margin: 15vh auto;
+        padding: 24px;
+        color: #143d52;
+        background: #edf6f8;
+      }
+      a {
+        color: #087fa8;
+      }
+      footer {
+        margin-top: 4rem;
+        font-size: 13px;
+      }
+    </style>
   </head>
   <body>
-    <main id="game">
-      <canvas
-        id="city"
-        aria-label="City map. Use the toolbar to draw roads and zone buildings."
-      ></canvas>
-      <header>
-        <img src="./assets/ui/logo.png" alt="SimCity" /><span class="city-name"
-          >New city</span
-        ><span class="build">Native development · 0.1.2</span>
-        <div class="header-actions">
-          <button id="save">Save city</button
-          ><button id="load">Load city</button
-          ><button id="help" aria-label="Controls and build information">
-            Help</button
-          ><button id="mute" aria-pressed="false">Sound on</button>
-        </div>
-      </header>
-      <section class="status" aria-label="City statistics">
-        <div>
-          <small>TREASURY</small><strong id="cash">§50,000</strong
-          ><span id="budget">§0 / hour</span>
-        </div>
-        <div>
-          <small>RESIDENTS</small><strong id="population">0</strong
-          ><span id="happiness">Starting fresh</span>
-        </div>
-        <div>
-          <small>POWER / WATER</small
-          ><strong id="utilities">Not connected</strong
-          ><span id="jobs">0 jobs</span>
-        </div>
-      </section>
-      <aside id="tool-panel">
-        <h1 id="tool-title">Welcome, Mayor.</h1>
-        <p id="tool-description">
-          Connect a road to the regional entrance, then zone homes and jobs
-          beside it.
-        </p>
-        <div class="hint" id="tool-hint">Drag roads · Click or paint zones</div>
-        <label id="tax-label"
-          >Tax rate <output id="tax-value">9%</output
-          ><input
-            id="tax"
-            type="range"
-            min="1"
-            max="20"
-            value="9"
-            aria-label="Tax rate"
-        /></label>
-      </aside>
-      <div id="entrance" hidden>
-        Regional entrance<span>Connect a road here</span>
-      </div>
-      <div id="toast" role="status">
-        Loading original buildings and materials…
-      </div>
-      <div class="time">
-        <span id="clock">Day 1 · 08:00</span
-        ><button data-speed="0" aria-label="Pause simulation">Ⅱ</button
-        ><button data-speed="1" class="active" aria-label="Normal speed">
-          1×</button
-        ><button data-speed="3" aria-label="Fast speed">3×</button
-        ><button data-speed="10" aria-label="Very fast speed">10×</button>
-      </div>
-      <nav class="toolbar" aria-label="Build tools">
-        <button data-tool="inspect" class="active" aria-label="Inspect city">
-          <span class="inspect-icon">⌖</span><span>Inspect</span
-          ><kbd>0</kbd></button
-        ><button data-tool="road">
-          <img src="./assets/ui/roads.png" alt="" /><span>Roads</span
-          ><kbd>1</kbd></button
-        ><button data-tool="r">
-          <img src="./assets/ui/r.png" alt="" /><span>Residential</span
-          ><kbd>2</kbd></button
-        ><button data-tool="c">
-          <img src="./assets/ui/c.png" alt="" /><span>Commercial</span
-          ><kbd>3</kbd></button
-        ><button data-tool="i">
-          <img src="./assets/ui/i.png" alt="" /><span>Industrial</span
-          ><kbd>4</kbd></button
-        ><button data-tool="power">
-          <img src="./assets/ui/power.png" alt="" /><span>Power</span
-          ><kbd>5</kbd></button
-        ><button data-tool="water">
-          <img src="./assets/ui/water.png" alt="" /><span>Water</span
-          ><kbd>6</kbd></button
-        ><button data-tool="bulldoze">
-          <img src="./assets/ui/bulldoze.png" alt="" /><span>Bulldoze</span
-          ><kbd>7</kbd>
-        </button>
-      </nav>
-      <footer>
-        <span id="pad">Keyboard & mouse</span
-        ><span>WASD pan · Wheel zoom · Middle drag orbit · Right drag pan</span
-        ><a
-          href="https://buymeacoffee.com/dhooksterm"
-          target="_blank"
-          rel="noreferrer"
-          >Buy Me a Coffee</a
-        >
-      </footer>
-      <div id="pad-cursor" hidden aria-hidden="true"></div>
-      <div id="start" class="overlay">
-        <section class="dialog start-dialog">
-          <img class="start-logo" src="./assets/ui/logo.png" alt="SimCity" />
-          <h1>Your city starts here.</h1>
-          <p>
-            An early native JavaScript port using recovered PC game assets.
-            Roads, zoning and basic services are playable. Full original
-            simulation and visual fidelity are still in development.
-          </p>
-          <button id="play" class="primary" disabled>Loading…</button>
-          <p class="small">
-            Original sound effects are on. Start unlocks browser audio.<br />No
-            emulator or local game files are needed to play.
-          </p>
-          <p id="loading-error" role="alert"></p>
-        </section>
-      </div>
-      <dialog id="help-dialog">
-        <h2 id="help-heading" tabindex="-1">Build your city</h2>
-        <p>
-          Draw a road from the existing regional entrance. Mark residential,
-          commercial and industrial zones beside connected roads. Buildings grow
-          as time advances. Add wind power and a water tower to support them.
-        </p>
-        <dl>
-          <dt>Mouse</dt>
-          <dd>
-            Left click / drag: build. Right drag: pan. Middle drag: orbit.
-            Wheel: zoom.
-          </dd>
-          <dt>Keyboard</dt>
-          <dd>
-            0–7: tools. WASD: pan. Q / E: rotate service. Space: pause. Escape:
-            inspect.
-          </dd>
-          <dt>Control pad</dt>
-          <dd>
-            Left stick: cursor. Right stick: pan. A: place / start road, A
-            again: end road. B: cancel. LB / RB: tools. D-pad up / down: zoom.
-            Start: pause. Back: Help. Y: save. In Help, A / B closes, up / down
-            scrolls and left / right adjusts effects volume.
-          </dd>
-        </dl>
-        <h3>Development build</h3>
-        <p>
-          Original meshes, material textures, UI icons, effects, footprints,
-          unit populations, construction and maintenance values are recovered
-          from the installed PC game. The site is currently a flat test city.
-          Growth timing, road pricing, utilities, taxes and traffic behavior
-          remain provisional. Traffic agents, original regions, missions,
-          disasters and the complete GlassBox rule VM are not implemented.
-        </p>
-        <p>
-          The pad mappings have software checks only; a physical controller has
-          not yet been verified.
-        </p>
-        <label
-          >Effects volume
-          <input id="volume" type="range" min="0" max="100" value="45" /></label
-        ><button id="close-help" class="primary">Return to city</button>
-      </dialog>
-    </main>
-    <script type="module" src="./src/main.js"></script>
+    <h1>SimCity shared browser regions</h1>
+    <p>
+      <a href="https://www.id-recordings.com/simcity/"
+        >Open the multiplayer development build</a
+      >
+    </p>
+    <p>
+      Original terrain and assets, guest city claims and shared saves. The full
+      original simulation and traffic are still in development.
+    </p>
+    <footer>
+      <a href="https://buymeacoffee.com/dhooksterm">Buy Me a Coffee</a>
+    </footer>
   </body>
 </html>
