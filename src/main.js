@@ -189,8 +189,9 @@ const audio = { context: null, buffers: {}, enabled: true, volume: 0.45 };
 async function unlockAudio() {
   audio.context ??= new AudioContext();
   await audio.context.resume();
-  await Promise.all(
+  audio.loading ??= Promise.all(
     ["select", "alert", "objective", "mission"].map(async (name) => {
+      if(audio.buffers[name])return;
       try {
         const response = await fetch(`./assets/audio/${name}.ogg`);
         audio.buffers[name] = await audio.context.decodeAudioData(
@@ -201,6 +202,8 @@ async function unlockAudio() {
       }
     }),
   );
+  await audio.loading;
+  audio.loading=null;
 }
 function sound(name) {
   if (!audio.enabled || !audio.context || !audio.buffers[name]) return;
@@ -410,7 +413,7 @@ $("play").onclick = async () => {
       ? "Visiting city. Return to Region to claim an available site."
       : "Draw your first road from the regional entrance.",
   );
-  void unlockAudio().then(() => sound("select"));
+  if(!shared)void unlockAudio().then(() => sound("select"));
 };
 $("mute").onclick = () => {
   audio.enabled = !audio.enabled;
