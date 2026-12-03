@@ -1,5 +1,7 @@
 import { assetUrl } from "./assets.js";
-import { City, snap } from "./simulation.js";
+import { City, snap, nearestOnRoad } from "./simulation.js";
+import { laneTable } from "./road-network.js";
+import { roadProfile } from "./road-surfaces.js";
 import { CityView } from "./renderer.js";
 import { PadInput } from "./input.js";
 import { RegionClient } from "./multiplayer.js";
@@ -64,6 +66,7 @@ async function refreshCity() {
   accumulator = 0;
   serverRevision = snapshot.revision;
   mine = snapshot.mine;
+  city.trafficRules = view.trafficRules;
   if (snapshot.state) city.restore(snapshot.state);
   city.terrain = layout.terrain;
   city.roadTypes = view.roadTypes;
@@ -354,6 +357,17 @@ function inspect(point) {
   );
   if (!l) {
     setTool("inspect");
+    const near = nearestOnRoad(point, city.roads);
+    if (near && near.distance <= city.roadWidth(near.road) / 2 + 2) {
+      const profile = roadProfile(city.roadTypes, near.road),
+        lanes = laneTable(city.trafficRules, near.road);
+      $("tool-title").textContent = profile?.name || "City road";
+      $("tool-description").textContent =
+        `${lanes?.lanesPerDirection ?? 1} car lane${lanes?.lanesPerDirection === 1 ? "" : "s"} each way · ${city.roadWidth(near.road)} m wide`;
+      $("tool-hint").textContent = city.connectedRoads().has(near.road.id)
+        ? "Connected to the regional entrance"
+        : "No regional road connection";
+    }
     return;
   }
   const a = city.asset(l);

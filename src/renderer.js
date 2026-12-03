@@ -209,6 +209,9 @@ export class CityView {
     this.roadTypes = await (
       await fetch(assetUrl("./assets/roads/catalog.json"))
     ).json();
+    this.trafficRules = await (
+      await fetch(assetUrl("./assets/roads/traffic.json"))
+    ).json();
     this.roadMaterials = new Map();
     const textures = new Set(
       Object.values(this.roadTypes.paths).flatMap((p) =>

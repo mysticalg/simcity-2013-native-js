@@ -41,6 +41,7 @@ export async function createRegionServer({
     ].map(jsonFile),
   );
   const roadTypes = await jsonFile("assets/roads/catalog.json");
+  const trafficRules = await jsonFile("assets/roads/traffic.json");
   const store = new RegionStore(database);
   const layouts = new Map(
     await Promise.all(
@@ -76,7 +77,11 @@ export async function createRegionServer({
       sites: region.sites,
     });
   const makeCity = (state, uid) => {
-    const city = new City(catalog, rules, { ...layouts.get(uid), roadTypes });
+    const city = new City(catalog, rules, {
+      ...layouts.get(uid),
+      roadTypes,
+      trafficRules,
+    });
     if (state) city.restore(state);
     return city;
   };

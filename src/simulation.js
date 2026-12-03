@@ -1,3 +1,4 @@
+import { buildRoadNetwork } from "./road-network.js";
 import { roadWidth, STREET_ENTRY } from "./road-surfaces.js";
 import { settleAdjustedBudget } from "./bin-rules.js";
 export const CITY_HALF = 1024;
@@ -29,6 +30,7 @@ export class City {
     this.catalog = catalog;
     this.terrain = site.terrain;
     this.roadTypes = site.roadTypes;
+    this.trafficRules = site.trafficRules;
     this.minute = 480;
     this.cash = 50000;
     this.tax = 9;
@@ -124,7 +126,10 @@ export class City {
       [a, b].some((p) => Math.abs(p.x) > CITY_HALF || Math.abs(p.y) > CITY_HALF)
     )
       return { ok: false, message: "Outside the city boundary." };
-    const cost = Math.ceil(length * 4);
+    const cost = Math.ceil(
+      length *
+        (this.trafficRules?.paths[STREET_ENTRY.toString(16)]?.unitCost ?? 4),
+    );
     if (this.cash < cost)
       return { ok: false, message: "Not enough simoleons." };
     for (const lot of this.lots) {
@@ -286,33 +291,12 @@ export class City {
     return { ok: false, message: "Select a lot or a city road to bulldoze." };
   }
   connectedRoads() {
-    const key = JSON.stringify(this.roads);
+    const key = JSON.stringify(this.roads) + !!this.trafficRules;
     if (this.connectionKey === key) return this.connectionCache;
-    const connected = new Set(
-      this.roads.filter((r) => r.gateway).map((r) => r.id),
-    );
-    let changed = true;
-    while (changed) {
-      changed = false;
-      for (const r of this.roads) {
-        if (connected.has(r.id)) continue;
-        for (const t of this.roads) {
-          if (!connected.has(t.id)) continue;
-          if (
-            [r.a, r.b].some((p) => nearestOnRoad(p, [t]).distance < 1) ||
-            [t.a, t.b].some((p) => nearestOnRoad(p, [r]).distance < 1) ||
-            crosses(r, t)
-          ) {
-            connected.add(r.id);
-            changed = true;
-            break;
-          }
-        }
-      }
-    }
+    this.roadNetwork = buildRoadNetwork(this.roads, this.trafficRules);
     this.connectionKey = key;
-    this.connectionCache = connected;
-    return connected;
+    this.connectionCache = this.roadNetwork.reachableRoads;
+    return this.connectionCache;
   }
   recompute() {
     const connected = this.connectedRoads();
@@ -482,29 +466,4 @@ export class City {
     this.revision++;
     this.recompute();
   }
-}
-function crosses(r, t) {
-  const ux = r.b.x - r.a.x,
-    uy = r.b.y - r.a.y,
-    vx = t.b.x - t.a.x,
-    vy = t.b.y - t.a.y,
-    den = ux * vy - uy * vx;
-  if (Math.abs(den) > 1e-8) {
-    const dx = t.a.x - r.a.x,
-      dy = t.a.y - r.a.y,
-      a = (dx * vy - dy * vx) / den,
-      b = (dx * uy - dy * ux) / den;
-    return a >= 0 && a <= 1 && b >= 0 && b <= 1;
-  }
-  const min = (a, b) => Math.min(a, b),
-    max = (a, b) => Math.max(a, b);
-  if (r.a.x === r.b.x && t.a.y === t.b.y)
-    return (
-      r.a.x >= min(t.a.x, t.b.x) &&
-      r.a.x <= max(t.a.x, t.b.x) &&
-      t.a.y >= min(r.a.y, r.b.y) &&
-      t.a.y <= max(r.a.y, r.b.y)
-    );
-  if (t.a.x === t.b.x && r.a.y === r.b.y) return crosses(t, r);
-  return false;
 }

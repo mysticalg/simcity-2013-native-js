@@ -1,0 +1,22 @@
+# Traffic recovery status
+
+`tools/recover_traffic.py` reads the newest installed `SimCityUserData/EcoGame/SimCity-Scripts_*.package` in place. It follows property inheritance with cycle checks, validates aligned lane-table columns, and bundles `assets/roads/traffic.json`. The current extraction contains seven road profiles, 196 car-agent speed profiles and 355 source-property SHA-256 receipts. The source installation is never written.
+
+Recovered original simulation values:
+
+| Road | Car lanes each way | Lane width | Base unit cost |
+| --- | ---: | ---: | ---: |
+| Low-density street | 1 | 4.5 | 4 |
+| Medium-density street | 2 | 3.2 | 8 |
+| High-density street | 2 | 4.4 | 10 |
+| High-density avenue | 3 | 5.45 | 20 |
+
+The values above come from path simulation group `40e0c400`. Lane rows use handler/count/width/unknown/offset columns `0bd81a2d` through `0bd81a31`. The car handler is `54abdf8c`; the original `0bd81a30` values are preserved without assigning them a meaning. Unit cost `0e76a7e2` resolves budget resource `0e76a7e3` to original simoleons `37964372`. The low-density street constructor now reads that recovered cost instead of a fixed literal. Exact source cost rounding, terrain grading and bridge charges remain unverified.
+
+Car-agent group `40e0c600` and template group `48e0c600` provide handler `0a31a734` and maximum-speed property `0a2f86e4`. For example, the original ambulance agent `e3101f25` has a value of 15. These are raw original simulation values, not a claim about real-world units. The browser does not yet spawn or move these agents.
+
+`src/road-network.js` constructs a derived graph from the city roads, splitting crossings, handling collinear overlaps and floating-point endpoint attachments. Car-lane availability gates traversable roads. The city's zoning/growth/utility road-access checks consume its regional reachability result. Shortest-distance route queries are available for subsequent agent integration. Roads can be inspected in the game for their recovered lane count, width and regional connection.
+
+The graph is a native JavaScript reconstruction, **not recovered original pathfinder code**. Its planar junctions, endpoint tolerance and distance-only route choice are provisional. Native turn restrictions, elevated crossings, lane changing, vehicle spacing, acceleration, signal timing, congestion, demand/commuter generation, destination selection, regional traffic exchange and the original scheduler remain incomplete. Graph reachability therefore does not establish faithful original traffic simulation.
+
+The graph is cached by road layout and rebuilt on construction or demolition, not every simulation tick. It is derived locally and does not add traffic sync packets or database writes. Save remains manual or optional five-minute autosave, off by default. No decorative cars or fabricated trips are used as substitutes for the missing behavior.
