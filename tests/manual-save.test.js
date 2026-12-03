@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createRegionServer } from "../server/app.js";
+import { WebSocket } from "ws";
+import { once } from "node:events";
 
 test("only an explicit batch save publishes local simulation and edits, atomically and idempotently", async () => {
   const host = await createRegionServer({ syncIntervalMs: 20 });
@@ -20,13 +22,33 @@ test("only an explicit batch save publishes local simulation and edits, atomical
     cookie ??= res.headers.get("set-cookie")?.split(";")[0];
     return res.json();
   };
+  let socket;
   try {
     await req("session", {});
     const path = "regions/cape-trinity/cities/1026";
     await req(path + "/claim", {});
     const initial = await req(path);
+    const updated = host.store.city("cape-trinity", 1026).updated;
+    socket = new WebSocket(base.replace("http", "ws") + "/ws", {
+      headers: { Origin: base, Cookie: cookie },
+    });
+    const ready = once(socket, "message");
+    await ready;
+    socket.send(
+      JSON.stringify({
+        type: "watch",
+        region: "cape-trinity",
+        uid: 1026,
+        paused: true,
+      }),
+    );
     await new Promise((r) => setTimeout(r, 80));
     assert.deepEqual((await req(path)).state, initial.state);
+    assert.equal(
+      host.store.city("cape-trinity", 1026).updated,
+      updated,
+      "unsaved draft watch must make no checkpoint writes",
+    );
     const batch = {
       type: "batch",
       id: "manual-save-001",
@@ -56,6 +78,7 @@ test("only an explicit batch save publishes local simulation and edits, atomical
     assert.equal(bad.error, "invalid_command");
     assert.deepEqual((await req(path)).state, after.state);
   } finally {
+    socket?.terminate();
     await host.close();
   }
 });

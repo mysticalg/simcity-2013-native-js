@@ -435,7 +435,7 @@ export async function createRegionServer({
   const clock = setInterval(() => {
     const watched = new Map();
     for (const socket of sockets.clients)
-      if (socket.watch)
+      if (socket.watch && !socket.paused && socket.readyState === 1)
         watched.set(`${socket.watch.region}:${socket.watch.uid}`, socket.watch);
     for (const site of watched.values()) {
       const row = store.city(site.region, site.uid);
