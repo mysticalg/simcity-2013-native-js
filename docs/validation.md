@@ -6,8 +6,12 @@ This records the tested development build, not original-game parity.
 - Fresh Playwright Chromium contexts used because the in-app browser connection timed out. Desktop 1440×960 and mobile 390×844 were checked. The mobile browser had no horizontal overflow.
 - Pointer workflow: three roads, residential/commercial/industrial zoning, power and water placement, growth/time advance, save, bulldoze and restore. It produced 30 residents, 93 jobs, connected services and a restored identical save.
 - Four original Ogg effects decoded in the browser; playback sources were started after the Start gesture. Audio mute toggled correctly. This verifies browser decoding/playback invocation, not subjective speaker output.
-- Simulated Gamepad API: A started the initial menu, RB selected the road tool, and disconnection cleared input. Physical-controller behavior is unverified.
-- Re-running the packaged read-only extraction tool against the current installation reproduced every selected asset byte-for-byte. No rebuilt catalog, model, texture or provenance file differed.
+- Simulated Gamepad API: A started the initial menu, RB selected the road tool, Back opened Help, D-pad changed volume, A closed Help, Y saved, and disconnection cleared input. Physical-controller behavior is unverified.
+- Re-running the packaged read-only extraction tool against the current installation reproduced every selected building asset byte-for-byte. No rebuilt catalog, model, texture or provenance file differed. The media extractor also reproduced identical decoded PCM for all four original effects and byte-identical UI images/provenance.
+
+## Hosted verification
+
+The first Pages deployment was verified in a fresh Chromium context using only `mysticalg.github.io` requests. It loaded all required assets without errors, built a city through pointer controls, grew it using the live 10� speed control, supplied power/water, and saved, bulldozed and restored identical state. That run reached 24 residents and 93 jobs. Version 0.1.1 additionally includes 13 recovered wind-plant jobs in the total and restores autosave when there is no manual save. The job count is covered by a Node test; the autosave fallback passed a browser check.
 
 ## Visual comparison ledger
 

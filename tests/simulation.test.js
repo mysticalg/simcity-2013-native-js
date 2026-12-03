@@ -38,6 +38,7 @@ test("wind plop deducts recovered base and preplaced turbine costs", () => {
   assert.equal(result.ok, true, result.message);
   assert.equal(cash - c.cash, 8000);
   assert.equal(c.stats.expenses, 80);
+  assert.equal(c.stats.jobs, 13);
   assert.ok(c.stats.power > 0);
 });
 test("occupied lots and insufficient funds leave city unchanged", () => {

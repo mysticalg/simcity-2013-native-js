@@ -45,7 +45,7 @@ The present files are sufficient for this development slice. No specific missing
 | Pad D-pad up / down | Zoom |
 | Pad X / Start | Rotate / pause |
 
-Pad A starts the game from the initial menu. B closes Help. Software tests and browser input simulation do **not** establish physical-controller behavior; that remains unverified.
+Pad A starts the game from the initial menu. Back opens Help; A or B closes it. In Help, D-pad up/down scrolls and left/right adjusts effects volume. Y saves the city. Software tests and browser input simulation do **not** establish physical-controller behavior; that remains unverified.
 
 ## Run and edit
 
@@ -66,7 +66,13 @@ Rebuild building assets with Python and Pillow:
 python tools/recover.py --game-root 'C:\Program Files\EA Games\SimCity'
 ```
 
-This reads the installation and writes the selected runtime assets to `assets/`. It chooses the newest available main script package by its numeric suffix. It does not install missing game components, alter the installation or publish anything. The existing Ogg files are converted original Wwise clips; their event → action → sound → media provenance is included. Rebuilding audio additionally requires a Wwise Vorbis decoder such as vgmstream and FFmpeg; the game itself never requires them.
+This reads the installation and writes the selected runtime assets to `assets/`. It chooses the newest available main script package by its numeric suffix. It does not install missing game components, alter the installation or publish anything. The existing Ogg files are converted original Wwise clips; their event → action → sound → media provenance is included. To rebuild those clips and the UI icons, use the included media extractor with your local codec tools:
+
+```powershell
+python tools/recover_media.py --game-root 'C:\Program Files\EA Games\SimCity' --vgmstream 'path\to\vgmstream-cli.exe'
+```
+
+This additionally requires FFmpeg on PATH. The hosted game itself never requires extraction or codec tools.
 
 ## Attribution
 

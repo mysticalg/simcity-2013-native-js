@@ -1,4 +1,4 @@
-import { City, snap, nearestOnRoad } from "./simulation.js";
+import { City, snap } from "./simulation.js";
 import { CityView } from "./renderer.js";
 import { PadInput } from "./input.js";
 const $ = (id) => document.getElementById(id),
@@ -273,12 +273,14 @@ $("save").onclick = () => {
   }
 };
 $("load").onclick = () => {
-  const save = localStorage.getItem("simcity2013-native-city");
-  if (!save) {
-    toast("No saved city in this browser yet.");
-    return;
-  }
   try {
+    const save =
+      localStorage.getItem("simcity2013-native-city") ||
+      localStorage.getItem("simcity2013-native-autosave");
+    if (!save) {
+      toast("No saved city in this browser yet.");
+      return;
+    }
     city.restore(save);
     view.sync(city);
     $("tax").value = city.tax;
@@ -329,9 +331,26 @@ function gamepad(dt) {
   $("pad-cursor").style.left = `${mouse.x}px`;
   $("pad-cursor").style.top = `${mouse.y}px`;
   if ($("help-dialog").open) {
-    if (input.pressed[1]) $("help-dialog").close();
+    if (input.pressed[0] || input.pressed[1]) $("help-dialog").close();
+    if (input.down[12] || input.down[13])
+      $("help-dialog").scrollTop += (input.down[13] ? 1 : -1) * dt * 320;
+    if (input.pressed[14] || input.pressed[15]) {
+      $("volume").value = Math.max(
+        0,
+        Math.min(
+          100,
+          Number($("volume").value) + (input.pressed[15] ? 10 : -10),
+        ),
+      );
+      $("volume").dispatchEvent(new Event("input", { bubbles: true }));
+    }
     return;
   }
+  if (input.pressed[8]) {
+    $("help").click();
+    return;
+  }
+  if (input.pressed[3]) $("save").click();
   view.pan(rx * dt * 220, -ry * dt * 220);
   if (input.down[12] || input.down[13]) {
     const direction = view.camera.position.clone().sub(view.controls.target);

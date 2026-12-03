@@ -258,7 +258,7 @@ export class City {
       if (!l.grown || l.abandoned) continue;
       if (l.category === "r")
         population += getProp(a, "0a7917cb") * l.occupancy;
-      if (["c", "i"].includes(l.category))
+      if (l.category !== "r")
         jobs += getProp(a, "0a7917c3", getProp(a, "0a7917cb") / 2);
       expenses += getProp(a, "09ae19d7");
       if (l.category === "power")
