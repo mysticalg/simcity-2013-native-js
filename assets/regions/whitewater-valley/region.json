@@ -1,0 +1,2104 @@
+{
+  "id": "whitewater-valley",
+  "name": "Whitewater Valley",
+  "template": "Confluence",
+  "environment": "beaf0510",
+  "seaZ": -870,
+  "heightScale": 0.03125,
+  "heightBias": -1024,
+  "sites": [
+    {
+      "uid": 1026,
+      "name": "Brakeman's Folly",
+      "origin": [
+        -1536,
+        2560
+      ],
+      "environment": "d41ac555",
+      "terrain": {
+        "file": "1026-height.u16",
+        "size": 256,
+        "spacing": 8,
+        "origin": [
+          -1024,
+          -1024
+        ]
+      },
+      "ecology": {
+        "file": "1026-ecology.rgba",
+        "size": 128,
+        "spacing": 16,
+        "origin": [
+          -1024,
+          -1024
+        ]
+      },
+      "maps": [
+        {
+          "id": "d779c976",
+          "size": 128,
+          "file": "1026-d779c976.i32"
+        },
+        {
+          "id": "d74af22b",
+          "size": 128,
+          "file": "1026-d74af22b.i32"
+        },
+        {
+          "id": "9fc1ce21",
+          "size": 128,
+          "file": "1026-9fc1ce21.i32"
+        },
+        {
+          "id": "7c4eb5d6",
+          "size": 128,
+          "file": "1026-7c4eb5d6.i32"
+        },
+        {
+          "id": "f69df1c6",
+          "size": 128,
+          "file": "1026-f69df1c6.i32"
+        },
+        {
+          "id": "2670748d",
+          "size": 128,
+          "file": "1026-2670748d.i32"
+        },
+        {
+          "id": "e5d66df5",
+          "size": 128,
+          "file": "1026-e5d66df5.i32"
+        },
+        {
+          "id": "0f92dc56",
+          "size": 128,
+          "file": "1026-0f92dc56.i32"
+        },
+        {
+          "id": "76d10ff2",
+          "size": 128,
+          "file": "1026-76d10ff2.i32"
+        },
+        {
+          "id": "bc195000",
+          "size": 128,
+          "file": "1026-bc195000.i32"
+        },
+        {
+          "id": "5b9db0f3",
+          "size": 128,
+          "file": "1026-5b9db0f3.i32"
+        },
+        {
+          "id": "cc7a0ae4",
+          "size": 128,
+          "file": "1026-cc7a0ae4.i32"
+        },
+        {
+          "id": "cc7a0ae5",
+          "size": 128,
+          "file": "1026-cc7a0ae5.i32"
+        },
+        {
+          "id": "138eb1ef",
+          "size": 128,
+          "file": "1026-138eb1ef.i32"
+        },
+        {
+          "id": "afc08b7c",
+          "size": 128,
+          "file": "1026-afc08b7c.i32"
+        },
+        {
+          "id": "afc08b7d",
+          "size": 128,
+          "file": "1026-afc08b7d.i32"
+        },
+        {
+          "id": "7504ce0f",
+          "size": 128,
+          "file": "1026-7504ce0f.i32"
+        },
+        {
+          "id": "7504ce14",
+          "size": 128,
+          "file": "1026-7504ce14.i32"
+        },
+        {
+          "id": "7504ce1e",
+          "size": 128,
+          "file": "1026-7504ce1e.i32"
+        },
+        {
+          "id": "6f9f6ab3",
+          "size": 128,
+          "file": "1026-6f9f6ab3.i32"
+        },
+        {
+          "id": "22fa2898",
+          "size": 128,
+          "file": "1026-22fa2898.i32"
+        },
+        {
+          "id": "22fa2899",
+          "size": 128,
+          "file": "1026-22fa2899.i32"
+        },
+        {
+          "id": "1d52be3e",
+          "size": 128,
+          "file": "1026-1d52be3e.i32"
+        },
+        {
+          "id": "3392a08f",
+          "size": 128,
+          "file": "1026-3392a08f.i32"
+        },
+        {
+          "id": "28f896a4",
+          "size": 128,
+          "file": "1026-28f896a4.i32"
+        },
+        {
+          "id": "1159ecd7",
+          "size": 128,
+          "file": "1026-1159ecd7.i32"
+        },
+        {
+          "id": "5f384bd7",
+          "size": 128,
+          "file": "1026-5f384bd7.i32"
+        },
+        {
+          "id": "ab4a0ea0",
+          "size": 128,
+          "file": "1026-ab4a0ea0.i32"
+        },
+        {
+          "id": "f99e6cea",
+          "size": 128,
+          "file": "1026-f99e6cea.i32"
+        },
+        {
+          "id": "ce7bff0f",
+          "size": 128,
+          "file": "1026-ce7bff0f.i32"
+        },
+        {
+          "id": "1d716f2e",
+          "size": 128,
+          "file": "1026-1d716f2e.i32"
+        },
+        {
+          "id": "cc5539cc",
+          "size": 128,
+          "file": "1026-cc5539cc.i32"
+        },
+        {
+          "id": "cc5539cd",
+          "size": 128,
+          "file": "1026-cc5539cd.i32"
+        }
+      ],
+      "paths": "1026-paths.json"
+    },
+    {
+      "uid": 1027,
+      "name": "Whitewater Crossing",
+      "origin": [
+        1024,
+        760
+      ],
+      "environment": "fcf2dbf8",
+      "terrain": {
+        "file": "1027-height.u16",
+        "size": 256,
+        "spacing": 8,
+        "origin": [
+          -1024,
+          -1024
+        ]
+      },
+      "ecology": {
+        "file": "1027-ecology.rgba",
+        "size": 128,
+        "spacing": 16,
+        "origin": [
+          -1024,
+          -1024
+        ]
+      },
+      "maps": [
+        {
+          "id": "d779c976",
+          "size": 128,
+          "file": "1027-d779c976.i32"
+        },
+        {
+          "id": "d74af22b",
+          "size": 128,
+          "file": "1027-d74af22b.i32"
+        },
+        {
+          "id": "9fc1ce21",
+          "size": 128,
+          "file": "1027-9fc1ce21.i32"
+        },
+        {
+          "id": "7c4eb5d6",
+          "size": 128,
+          "file": "1027-7c4eb5d6.i32"
+        },
+        {
+          "id": "f69df1c6",
+          "size": 128,
+          "file": "1027-f69df1c6.i32"
+        },
+        {
+          "id": "2670748d",
+          "size": 128,
+          "file": "1027-2670748d.i32"
+        },
+        {
+          "id": "e5d66df5",
+          "size": 128,
+          "file": "1027-e5d66df5.i32"
+        },
+        {
+          "id": "0f92dc56",
+          "size": 128,
+          "file": "1027-0f92dc56.i32"
+        },
+        {
+          "id": "76d10ff2",
+          "size": 128,
+          "file": "1027-76d10ff2.i32"
+        },
+        {
+          "id": "bc195000",
+          "size": 128,
+          "file": "1027-bc195000.i32"
+        },
+        {
+          "id": "5b9db0f3",
+          "size": 128,
+          "file": "1027-5b9db0f3.i32"
+        },
+        {
+          "id": "cc7a0ae4",
+          "size": 128,
+          "file": "1027-cc7a0ae4.i32"
+        },
+        {
+          "id": "cc7a0ae5",
+          "size": 128,
+          "file": "1027-cc7a0ae5.i32"
+        },
+        {
+          "id": "138eb1ef",
+          "size": 128,
+          "file": "1027-138eb1ef.i32"
+        },
+        {
+          "id": "afc08b7c",
+          "size": 128,
+          "file": "1027-afc08b7c.i32"
+        },
+        {
+          "id": "afc08b7d",
+          "size": 128,
+          "file": "1027-afc08b7d.i32"
+        },
+        {
+          "id": "7504ce0f",
+          "size": 128,
+          "file": "1027-7504ce0f.i32"
+        },
+        {
+          "id": "7504ce14",
+          "size": 128,
+          "file": "1027-7504ce14.i32"
+        },
+        {
+          "id": "7504ce1e",
+          "size": 128,
+          "file": "1027-7504ce1e.i32"
+        },
+        {
+          "id": "6f9f6ab3",
+          "size": 128,
+          "file": "1027-6f9f6ab3.i32"
+        },
+        {
+          "id": "22fa2898",
+          "size": 128,
+          "file": "1027-22fa2898.i32"
+        },
+        {
+          "id": "22fa2899",
+          "size": 128,
+          "file": "1027-22fa2899.i32"
+        },
+        {
+          "id": "1d52be3e",
+          "size": 128,
+          "file": "1027-1d52be3e.i32"
+        },
+        {
+          "id": "3392a08f",
+          "size": 128,
+          "file": "1027-3392a08f.i32"
+        },
+        {
+          "id": "28f896a4",
+          "size": 128,
+          "file": "1027-28f896a4.i32"
+        },
+        {
+          "id": "1159ecd7",
+          "size": 128,
+          "file": "1027-1159ecd7.i32"
+        },
+        {
+          "id": "5f384bd7",
+          "size": 128,
+          "file": "1027-5f384bd7.i32"
+        },
+        {
+          "id": "ab4a0ea0",
+          "size": 128,
+          "file": "1027-ab4a0ea0.i32"
+        },
+        {
+          "id": "f99e6cea",
+          "size": 128,
+          "file": "1027-f99e6cea.i32"
+        },
+        {
+          "id": "ce7bff0f",
+          "size": 128,
+          "file": "1027-ce7bff0f.i32"
+        },
+        {
+          "id": "1d716f2e",
+          "size": 128,
+          "file": "1027-1d716f2e.i32"
+        },
+        {
+          "id": "cc5539cc",
+          "size": 128,
+          "file": "1027-cc5539cc.i32"
+        },
+        {
+          "id": "cc5539cd",
+          "size": 128,
+          "file": "1027-cc5539cd.i32"
+        }
+      ],
+      "paths": "1027-paths.json"
+    },
+    {
+      "uid": 1028,
+      "name": "Twain",
+      "origin": [
+        2550,
+        -1856
+      ],
+      "environment": "c300cff7",
+      "terrain": {
+        "file": "1028-height.u16",
+        "size": 256,
+        "spacing": 8,
+        "origin": [
+          -1024,
+          -1024
+        ]
+      },
+      "ecology": {
+        "file": "1028-ecology.rgba",
+        "size": 128,
+        "spacing": 16,
+        "origin": [
+          -1024,
+          -1024
+        ]
+      },
+      "maps": [
+        {
+          "id": "d779c976",
+          "size": 128,
+          "file": "1028-d779c976.i32"
+        },
+        {
+          "id": "d74af22b",
+          "size": 128,
+          "file": "1028-d74af22b.i32"
+        },
+        {
+          "id": "9fc1ce21",
+          "size": 128,
+          "file": "1028-9fc1ce21.i32"
+        },
+        {
+          "id": "7c4eb5d6",
+          "size": 128,
+          "file": "1028-7c4eb5d6.i32"
+        },
+        {
+          "id": "f69df1c6",
+          "size": 128,
+          "file": "1028-f69df1c6.i32"
+        },
+        {
+          "id": "2670748d",
+          "size": 128,
+          "file": "1028-2670748d.i32"
+        },
+        {
+          "id": "e5d66df5",
+          "size": 128,
+          "file": "1028-e5d66df5.i32"
+        },
+        {
+          "id": "0f92dc56",
+          "size": 128,
+          "file": "1028-0f92dc56.i32"
+        },
+        {
+          "id": "76d10ff2",
+          "size": 128,
+          "file": "1028-76d10ff2.i32"
+        },
+        {
+          "id": "bc195000",
+          "size": 128,
+          "file": "1028-bc195000.i32"
+        },
+        {
+          "id": "5b9db0f3",
+          "size": 128,
+          "file": "1028-5b9db0f3.i32"
+        },
+        {
+          "id": "cc7a0ae4",
+          "size": 128,
+          "file": "1028-cc7a0ae4.i32"
+        },
+        {
+          "id": "cc7a0ae5",
+          "size": 128,
+          "file": "1028-cc7a0ae5.i32"
+        },
+        {
+          "id": "138eb1ef",
+          "size": 128,
+          "file": "1028-138eb1ef.i32"
+        },
+        {
+          "id": "afc08b7c",
+          "size": 128,
+          "file": "1028-afc08b7c.i32"
+        },
+        {
+          "id": "afc08b7d",
+          "size": 128,
+          "file": "1028-afc08b7d.i32"
+        },
+        {
+          "id": "7504ce0f",
+          "size": 128,
+          "file": "1028-7504ce0f.i32"
+        },
+        {
+          "id": "7504ce14",
+          "size": 128,
+          "file": "1028-7504ce14.i32"
+        },
+        {
+          "id": "7504ce1e",
+          "size": 128,
+          "file": "1028-7504ce1e.i32"
+        },
+        {
+          "id": "6f9f6ab3",
+          "size": 128,
+          "file": "1028-6f9f6ab3.i32"
+        },
+        {
+          "id": "22fa2898",
+          "size": 128,
+          "file": "1028-22fa2898.i32"
+        },
+        {
+          "id": "22fa2899",
+          "size": 128,
+          "file": "1028-22fa2899.i32"
+        },
+        {
+          "id": "1d52be3e",
+          "size": 128,
+          "file": "1028-1d52be3e.i32"
+        },
+        {
+          "id": "3392a08f",
+          "size": 128,
+          "file": "1028-3392a08f.i32"
+        },
+        {
+          "id": "28f896a4",
+          "size": 128,
+          "file": "1028-28f896a4.i32"
+        },
+        {
+          "id": "1159ecd7",
+          "size": 128,
+          "file": "1028-1159ecd7.i32"
+        },
+        {
+          "id": "5f384bd7",
+          "size": 128,
+          "file": "1028-5f384bd7.i32"
+        },
+        {
+          "id": "ab4a0ea0",
+          "size": 128,
+          "file": "1028-ab4a0ea0.i32"
+        },
+        {
+          "id": "f99e6cea",
+          "size": 128,
+          "file": "1028-f99e6cea.i32"
+        },
+        {
+          "id": "ce7bff0f",
+          "size": 128,
+          "file": "1028-ce7bff0f.i32"
+        },
+        {
+          "id": "1d716f2e",
+          "size": 128,
+          "file": "1028-1d716f2e.i32"
+        },
+        {
+          "id": "cc5539cc",
+          "size": 128,
+          "file": "1028-cc5539cc.i32"
+        },
+        {
+          "id": "cc5539cd",
+          "size": 128,
+          "file": "1028-cc5539cd.i32"
+        }
+      ],
+      "paths": "1028-paths.json"
+    },
+    {
+      "uid": 1029,
+      "name": "Elm Grove",
+      "origin": [
+        0,
+        -2584
+      ],
+      "environment": "e3c8409a",
+      "terrain": {
+        "file": "1029-height.u16",
+        "size": 256,
+        "spacing": 8,
+        "origin": [
+          -1024,
+          -1024
+        ]
+      },
+      "ecology": {
+        "file": "1029-ecology.rgba",
+        "size": 128,
+        "spacing": 16,
+        "origin": [
+          -1024,
+          -1024
+        ]
+      },
+      "maps": [
+        {
+          "id": "d779c976",
+          "size": 128,
+          "file": "1029-d779c976.i32"
+        },
+        {
+          "id": "d74af22b",
+          "size": 128,
+          "file": "1029-d74af22b.i32"
+        },
+        {
+          "id": "9fc1ce21",
+          "size": 128,
+          "file": "1029-9fc1ce21.i32"
+        },
+        {
+          "id": "7c4eb5d6",
+          "size": 128,
+          "file": "1029-7c4eb5d6.i32"
+        },
+        {
+          "id": "f69df1c6",
+          "size": 128,
+          "file": "1029-f69df1c6.i32"
+        },
+        {
+          "id": "2670748d",
+          "size": 128,
+          "file": "1029-2670748d.i32"
+        },
+        {
+          "id": "e5d66df5",
+          "size": 128,
+          "file": "1029-e5d66df5.i32"
+        },
+        {
+          "id": "0f92dc56",
+          "size": 128,
+          "file": "1029-0f92dc56.i32"
+        },
+        {
+          "id": "76d10ff2",
+          "size": 128,
+          "file": "1029-76d10ff2.i32"
+        },
+        {
+          "id": "bc195000",
+          "size": 128,
+          "file": "1029-bc195000.i32"
+        },
+        {
+          "id": "5b9db0f3",
+          "size": 128,
+          "file": "1029-5b9db0f3.i32"
+        },
+        {
+          "id": "cc7a0ae4",
+          "size": 128,
+          "file": "1029-cc7a0ae4.i32"
+        },
+        {
+          "id": "cc7a0ae5",
+          "size": 128,
+          "file": "1029-cc7a0ae5.i32"
+        },
+        {
+          "id": "138eb1ef",
+          "size": 128,
+          "file": "1029-138eb1ef.i32"
+        },
+        {
+          "id": "afc08b7c",
+          "size": 128,
+          "file": "1029-afc08b7c.i32"
+        },
+        {
+          "id": "afc08b7d",
+          "size": 128,
+          "file": "1029-afc08b7d.i32"
+        },
+        {
+          "id": "7504ce0f",
+          "size": 128,
+          "file": "1029-7504ce0f.i32"
+        },
+        {
+          "id": "7504ce14",
+          "size": 128,
+          "file": "1029-7504ce14.i32"
+        },
+        {
+          "id": "7504ce1e",
+          "size": 128,
+          "file": "1029-7504ce1e.i32"
+        },
+        {
+          "id": "6f9f6ab3",
+          "size": 128,
+          "file": "1029-6f9f6ab3.i32"
+        },
+        {
+          "id": "22fa2898",
+          "size": 128,
+          "file": "1029-22fa2898.i32"
+        },
+        {
+          "id": "22fa2899",
+          "size": 128,
+          "file": "1029-22fa2899.i32"
+        },
+        {
+          "id": "1d52be3e",
+          "size": 128,
+          "file": "1029-1d52be3e.i32"
+        },
+        {
+          "id": "3392a08f",
+          "size": 128,
+          "file": "1029-3392a08f.i32"
+        },
+        {
+          "id": "28f896a4",
+          "size": 128,
+          "file": "1029-28f896a4.i32"
+        },
+        {
+          "id": "1159ecd7",
+          "size": 128,
+          "file": "1029-1159ecd7.i32"
+        },
+        {
+          "id": "5f384bd7",
+          "size": 128,
+          "file": "1029-5f384bd7.i32"
+        },
+        {
+          "id": "ab4a0ea0",
+          "size": 128,
+          "file": "1029-ab4a0ea0.i32"
+        },
+        {
+          "id": "f99e6cea",
+          "size": 128,
+          "file": "1029-f99e6cea.i32"
+        },
+        {
+          "id": "ce7bff0f",
+          "size": 128,
+          "file": "1029-ce7bff0f.i32"
+        },
+        {
+          "id": "1d716f2e",
+          "size": 128,
+          "file": "1029-1d716f2e.i32"
+        },
+        {
+          "id": "cc5539cc",
+          "size": 128,
+          "file": "1029-cc5539cc.i32"
+        },
+        {
+          "id": "cc5539cd",
+          "size": 128,
+          "file": "1029-cc5539cd.i32"
+        }
+      ],
+      "paths": "1029-paths.json"
+    },
+    {
+      "uid": 1030,
+      "name": "Riverbend",
+      "origin": [
+        -2560,
+        -1656
+      ],
+      "environment": "86942bd0",
+      "terrain": {
+        "file": "1030-height.u16",
+        "size": 256,
+        "spacing": 8,
+        "origin": [
+          -1024,
+          -1024
+        ]
+      },
+      "ecology": {
+        "file": "1030-ecology.rgba",
+        "size": 128,
+        "spacing": 16,
+        "origin": [
+          -1024,
+          -1024
+        ]
+      },
+      "maps": [
+        {
+          "id": "d779c976",
+          "size": 128,
+          "file": "1030-d779c976.i32"
+        },
+        {
+          "id": "d74af22b",
+          "size": 128,
+          "file": "1030-d74af22b.i32"
+        },
+        {
+          "id": "9fc1ce21",
+          "size": 128,
+          "file": "1030-9fc1ce21.i32"
+        },
+        {
+          "id": "7c4eb5d6",
+          "size": 128,
+          "file": "1030-7c4eb5d6.i32"
+        },
+        {
+          "id": "f69df1c6",
+          "size": 128,
+          "file": "1030-f69df1c6.i32"
+        },
+        {
+          "id": "2670748d",
+          "size": 128,
+          "file": "1030-2670748d.i32"
+        },
+        {
+          "id": "e5d66df5",
+          "size": 128,
+          "file": "1030-e5d66df5.i32"
+        },
+        {
+          "id": "0f92dc56",
+          "size": 128,
+          "file": "1030-0f92dc56.i32"
+        },
+        {
+          "id": "76d10ff2",
+          "size": 128,
+          "file": "1030-76d10ff2.i32"
+        },
+        {
+          "id": "bc195000",
+          "size": 128,
+          "file": "1030-bc195000.i32"
+        },
+        {
+          "id": "5b9db0f3",
+          "size": 128,
+          "file": "1030-5b9db0f3.i32"
+        },
+        {
+          "id": "cc7a0ae4",
+          "size": 128,
+          "file": "1030-cc7a0ae4.i32"
+        },
+        {
+          "id": "cc7a0ae5",
+          "size": 128,
+          "file": "1030-cc7a0ae5.i32"
+        },
+        {
+          "id": "138eb1ef",
+          "size": 128,
+          "file": "1030-138eb1ef.i32"
+        },
+        {
+          "id": "afc08b7c",
+          "size": 128,
+          "file": "1030-afc08b7c.i32"
+        },
+        {
+          "id": "afc08b7d",
+          "size": 128,
+          "file": "1030-afc08b7d.i32"
+        },
+        {
+          "id": "7504ce0f",
+          "size": 128,
+          "file": "1030-7504ce0f.i32"
+        },
+        {
+          "id": "7504ce14",
+          "size": 128,
+          "file": "1030-7504ce14.i32"
+        },
+        {
+          "id": "7504ce1e",
+          "size": 128,
+          "file": "1030-7504ce1e.i32"
+        },
+        {
+          "id": "6f9f6ab3",
+          "size": 128,
+          "file": "1030-6f9f6ab3.i32"
+        },
+        {
+          "id": "22fa2898",
+          "size": 128,
+          "file": "1030-22fa2898.i32"
+        },
+        {
+          "id": "22fa2899",
+          "size": 128,
+          "file": "1030-22fa2899.i32"
+        },
+        {
+          "id": "1d52be3e",
+          "size": 128,
+          "file": "1030-1d52be3e.i32"
+        },
+        {
+          "id": "3392a08f",
+          "size": 128,
+          "file": "1030-3392a08f.i32"
+        },
+        {
+          "id": "28f896a4",
+          "size": 128,
+          "file": "1030-28f896a4.i32"
+        },
+        {
+          "id": "1159ecd7",
+          "size": 128,
+          "file": "1030-1159ecd7.i32"
+        },
+        {
+          "id": "5f384bd7",
+          "size": 128,
+          "file": "1030-5f384bd7.i32"
+        },
+        {
+          "id": "ab4a0ea0",
+          "size": 128,
+          "file": "1030-ab4a0ea0.i32"
+        },
+        {
+          "id": "f99e6cea",
+          "size": 128,
+          "file": "1030-f99e6cea.i32"
+        },
+        {
+          "id": "ce7bff0f",
+          "size": 128,
+          "file": "1030-ce7bff0f.i32"
+        },
+        {
+          "id": "1d716f2e",
+          "size": 128,
+          "file": "1030-1d716f2e.i32"
+        },
+        {
+          "id": "cc5539cc",
+          "size": 128,
+          "file": "1030-cc5539cc.i32"
+        },
+        {
+          "id": "cc5539cd",
+          "size": 128,
+          "file": "1030-cc5539cd.i32"
+        }
+      ],
+      "paths": "1030-paths.json"
+    }
+  ],
+  "files": {
+    "region-height.u16": {
+      "bytes": 526338,
+      "sha256": "bd99845bbbc8f4d5f6a25aa683628280173aabcc2782acc2277822a7c65a48cc",
+      "source": null
+    },
+    "region-ecology.rgba": {
+      "bytes": 1048576,
+      "sha256": "536c7f3ff74218f8782804ace0093c8c527db87b6ca174405b23a7e2cd2ba02d",
+      "source": {
+        "package": "SimCity_RegionTerrain0.package",
+        "regionGroup": "beaf0510",
+        "channels": [
+          "soil",
+          "forest",
+          "groundwater",
+          "opaque"
+        ]
+      }
+    },
+    "0-paths.json": {
+      "bytes": 68236,
+      "sha256": "998290f3e4338c5bb2feb80274f2a77f0b51087771433d6a0a3bb6444a247686",
+      "source": {
+        "tgi": [
+          "08068aed",
+          "ee6d27af",
+          "7439cb9c"
+        ],
+        "decompressedSha256": "3611ce0d36cb40b7b671aa2aa04287cfb565fe0c49257bcfd6cb24bfa204bfd1",
+        "prefixBytes": 2296984,
+        "totalBytes": 2318388
+      }
+    },
+    "1026-paths.json": {
+      "bytes": 39637,
+      "sha256": "31ab0b9fdad7181ce983be44917cb8a4bb85853bfe54e6fa7df1b947459fe07f",
+      "source": {
+        "tgi": [
+          "08068aed",
+          "ee6d27af",
+          "031bdb87"
+        ],
+        "decompressedSha256": "8919ca57688a55085f5df38497bd207985daf0e96dc4015bbd3f3570f70d74ae",
+        "prefixBytes": 2235728,
+        "totalBytes": 2257132
+      }
+    },
+    "1026-d779c976.i32": {
+      "bytes": 65536,
+      "sha256": "70fd8e1a9714a94a8ded51cb7c5ca9b38fb79afaeebe3b2e2c2e258d7b7349dc",
+      "source": null
+    },
+    "1026-d74af22b.i32": {
+      "bytes": 65536,
+      "sha256": "b56c1ec7558a02e322935e597943a22cabc5d050c0682bc8c510ed801381b516",
+      "source": null
+    },
+    "1026-9fc1ce21.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1026-7c4eb5d6.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1026-f69df1c6.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1026-2670748d.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1026-e5d66df5.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1026-0f92dc56.i32": {
+      "bytes": 65536,
+      "sha256": "287c88f4d25714c424e4c28e6642e11da79585a296a519df245108440daee833",
+      "source": null
+    },
+    "1026-76d10ff2.i32": {
+      "bytes": 65536,
+      "sha256": "9cf8a80aa0409175f3a4d6c5427fa98c430bd91a2ff62780f752bcf391c60983",
+      "source": null
+    },
+    "1026-bc195000.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1026-5b9db0f3.i32": {
+      "bytes": 65536,
+      "sha256": "9c6ecdc0c7d319d9aaf5497255b4b619db7ae397138c1a484dbd23a56c41569f",
+      "source": null
+    },
+    "1026-cc7a0ae4.i32": {
+      "bytes": 65536,
+      "sha256": "f92ae95e7de2f7bbd235e41dedf9f4da0b310d2ec896b024286174bb9af43fac",
+      "source": null
+    },
+    "1026-cc7a0ae5.i32": {
+      "bytes": 65536,
+      "sha256": "f92ae95e7de2f7bbd235e41dedf9f4da0b310d2ec896b024286174bb9af43fac",
+      "source": null
+    },
+    "1026-138eb1ef.i32": {
+      "bytes": 65536,
+      "sha256": "9cf8a80aa0409175f3a4d6c5427fa98c430bd91a2ff62780f752bcf391c60983",
+      "source": null
+    },
+    "1026-afc08b7c.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1026-afc08b7d.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1026-7504ce0f.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1026-7504ce14.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1026-7504ce1e.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1026-6f9f6ab3.i32": {
+      "bytes": 65536,
+      "sha256": "34db2408397bf8fadea3766fe17fcdc9c1b1f35908829d95f28cfa4dd90772ad",
+      "source": null
+    },
+    "1026-22fa2898.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1026-22fa2899.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1026-1d52be3e.i32": {
+      "bytes": 65536,
+      "sha256": "17966aa09ea1340b5001914731dedf2a9961edfd34a0550eaa0afc3713a24d7b",
+      "source": null
+    },
+    "1026-3392a08f.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1026-28f896a4.i32": {
+      "bytes": 65536,
+      "sha256": "5cb5a5ef01b71f96ede171dd93d31dba2c08d072fffdef720d3869fe54a8616b",
+      "source": null
+    },
+    "1026-1159ecd7.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1026-5f384bd7.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1026-ab4a0ea0.i32": {
+      "bytes": 65536,
+      "sha256": "6e242420ea1e01d038ff74422a5da22acad5026229655b53adbc865db2398bcf",
+      "source": null
+    },
+    "1026-f99e6cea.i32": {
+      "bytes": 65536,
+      "sha256": "287c88f4d25714c424e4c28e6642e11da79585a296a519df245108440daee833",
+      "source": null
+    },
+    "1026-ce7bff0f.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1026-1d716f2e.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1026-cc5539cc.i32": {
+      "bytes": 65536,
+      "sha256": "06835e4dcad366c3f233dc94f4e8f72da9b1f63c68a798940326dc921d2e1d3d",
+      "source": null
+    },
+    "1026-cc5539cd.i32": {
+      "bytes": 65536,
+      "sha256": "06835e4dcad366c3f233dc94f4e8f72da9b1f63c68a798940326dc921d2e1d3d",
+      "source": null
+    },
+    "1026-height.u16": {
+      "bytes": 131072,
+      "sha256": "fde1776b926ca14c0c01a2d5683be5c7c746939bec7d262452eb136c4d0704fb",
+      "source": null
+    },
+    "1026-ecology.rgba": {
+      "bytes": 65536,
+      "sha256": "2544e173b80e5439fd34eaa002ef7c19adb129e09aa1c17c1c99249c45602151",
+      "source": {
+        "package": "SimCity_RegionTerrain0.package",
+        "regionGroup": "beaf0510",
+        "channels": [
+          "soil",
+          "forest",
+          "groundwater",
+          "opaque"
+        ],
+        "origin": [
+          -2560,
+          1536
+        ],
+        "spacing": 16
+      }
+    },
+    "1027-paths.json": {
+      "bytes": 39661,
+      "sha256": "5e68592ede25a0528dddc6d9d5a089ce7235ed1806612ca62990baccddd3443a",
+      "source": {
+        "tgi": [
+          "08068aed",
+          "ee6d27af",
+          "031bdb86"
+        ],
+        "decompressedSha256": "27b71ad959942a040f23470df2d9239199d3bcc863d376a334a3f51828d5d930",
+        "prefixBytes": 2235602,
+        "totalBytes": 2257006
+      }
+    },
+    "1027-d779c976.i32": {
+      "bytes": 65536,
+      "sha256": "a1d60f0a920616512089b8d67eecfc1ae9371d728c8484a00acd9933ab7fafd7",
+      "source": null
+    },
+    "1027-d74af22b.i32": {
+      "bytes": 65536,
+      "sha256": "adb135ec42673ff011b17fab408d3adc80924ec109c90186a4f8996898233701",
+      "source": null
+    },
+    "1027-9fc1ce21.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1027-7c4eb5d6.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1027-f69df1c6.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1027-2670748d.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1027-e5d66df5.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1027-0f92dc56.i32": {
+      "bytes": 65536,
+      "sha256": "c31c3e30d63964216f8ba10c4d9db8fc2fa79b51b68e4ecb0cc19f718486b05e",
+      "source": null
+    },
+    "1027-76d10ff2.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1027-bc195000.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1027-5b9db0f3.i32": {
+      "bytes": 65536,
+      "sha256": "a62c52e7fd25889b1cdcde7b70fa56be19d5fd0cadcc20ccbc25dae206bf094e",
+      "source": null
+    },
+    "1027-cc7a0ae4.i32": {
+      "bytes": 65536,
+      "sha256": "f92ae95e7de2f7bbd235e41dedf9f4da0b310d2ec896b024286174bb9af43fac",
+      "source": null
+    },
+    "1027-cc7a0ae5.i32": {
+      "bytes": 65536,
+      "sha256": "f92ae95e7de2f7bbd235e41dedf9f4da0b310d2ec896b024286174bb9af43fac",
+      "source": null
+    },
+    "1027-138eb1ef.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1027-afc08b7c.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1027-afc08b7d.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1027-7504ce0f.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1027-7504ce14.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1027-7504ce1e.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1027-6f9f6ab3.i32": {
+      "bytes": 65536,
+      "sha256": "ce60982fba272b688e67b1da139d6b06710c783fd16a3266f7b868112e676a4f",
+      "source": null
+    },
+    "1027-22fa2898.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1027-22fa2899.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1027-1d52be3e.i32": {
+      "bytes": 65536,
+      "sha256": "37f4791f1004601c3aa147b69db5c17348a41dc641087049a9a0b690a6a4e970",
+      "source": null
+    },
+    "1027-3392a08f.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1027-28f896a4.i32": {
+      "bytes": 65536,
+      "sha256": "f453a726ec767aefde35a32f56c7bf966d317b1358b0d4504c11269db04c7a3a",
+      "source": null
+    },
+    "1027-1159ecd7.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1027-5f384bd7.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1027-ab4a0ea0.i32": {
+      "bytes": 65536,
+      "sha256": "2f502e214a03b5a51e4064b3619f76509e318e6cceec2238cc44e21ee89170d0",
+      "source": null
+    },
+    "1027-f99e6cea.i32": {
+      "bytes": 65536,
+      "sha256": "c31c3e30d63964216f8ba10c4d9db8fc2fa79b51b68e4ecb0cc19f718486b05e",
+      "source": null
+    },
+    "1027-ce7bff0f.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1027-1d716f2e.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1027-cc5539cc.i32": {
+      "bytes": 65536,
+      "sha256": "06835e4dcad366c3f233dc94f4e8f72da9b1f63c68a798940326dc921d2e1d3d",
+      "source": null
+    },
+    "1027-cc5539cd.i32": {
+      "bytes": 65536,
+      "sha256": "06835e4dcad366c3f233dc94f4e8f72da9b1f63c68a798940326dc921d2e1d3d",
+      "source": null
+    },
+    "1027-height.u16": {
+      "bytes": 131072,
+      "sha256": "00a8a03169a59bb99d75c04c79a31d2275db796fd0ca78e25d9711322ca9d775",
+      "source": null
+    },
+    "1027-ecology.rgba": {
+      "bytes": 65536,
+      "sha256": "613b8a01b47cdf295e16f293656c4e0b610ba4e537608e301dd1c55d3361e5e5",
+      "source": {
+        "package": "SimCity_RegionTerrain0.package",
+        "regionGroup": "beaf0510",
+        "channels": [
+          "soil",
+          "forest",
+          "groundwater",
+          "opaque"
+        ],
+        "origin": [
+          0,
+          -264
+        ],
+        "spacing": 16
+      }
+    },
+    "1028-paths.json": {
+      "bytes": 39586,
+      "sha256": "7366b6267ff4d964433a5293315192a499a66c360290756bea519bbbf7e3b48d",
+      "source": {
+        "tgi": [
+          "08068aed",
+          "ee6d27af",
+          "031bdb89"
+        ],
+        "decompressedSha256": "e359b118323b884d742d8270303da22c6e2541f0a268619b6802c7fae5bc3c90",
+        "prefixBytes": 2235728,
+        "totalBytes": 2257132
+      }
+    },
+    "1028-d779c976.i32": {
+      "bytes": 65536,
+      "sha256": "7b8828ab7647104b76283d12e0bdae0a564f8428c707bdf4a4e7976723360d72",
+      "source": null
+    },
+    "1028-d74af22b.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1028-9fc1ce21.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1028-7c4eb5d6.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1028-f69df1c6.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1028-2670748d.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1028-e5d66df5.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1028-0f92dc56.i32": {
+      "bytes": 65536,
+      "sha256": "b469a5f1613345e17bddde3e55d19b601aab87bd670b46abc49b1286252e15e7",
+      "source": null
+    },
+    "1028-76d10ff2.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1028-bc195000.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1028-5b9db0f3.i32": {
+      "bytes": 65536,
+      "sha256": "a3bc24fc930fb45075f39fc05cc95b2ed036a35d1205a40f0c81f85861ff74ae",
+      "source": null
+    },
+    "1028-cc7a0ae4.i32": {
+      "bytes": 65536,
+      "sha256": "f92ae95e7de2f7bbd235e41dedf9f4da0b310d2ec896b024286174bb9af43fac",
+      "source": null
+    },
+    "1028-cc7a0ae5.i32": {
+      "bytes": 65536,
+      "sha256": "f92ae95e7de2f7bbd235e41dedf9f4da0b310d2ec896b024286174bb9af43fac",
+      "source": null
+    },
+    "1028-138eb1ef.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1028-afc08b7c.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1028-afc08b7d.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1028-7504ce0f.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1028-7504ce14.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1028-7504ce1e.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1028-6f9f6ab3.i32": {
+      "bytes": 65536,
+      "sha256": "0a367d326d2c75d864f8a7b452c3c3e0cee206e6b076992fd215a6fdbfce1db3",
+      "source": null
+    },
+    "1028-22fa2898.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1028-22fa2899.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1028-1d52be3e.i32": {
+      "bytes": 65536,
+      "sha256": "b3f0ad48b9b69d9b6d5a589fa5cd81c45098663d05a9c9900adee91b0134023f",
+      "source": null
+    },
+    "1028-3392a08f.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1028-28f896a4.i32": {
+      "bytes": 65536,
+      "sha256": "f5c27621b618187d0f2a71d309173047e8e7a317bc9a3f6f89ee4abd1093da46",
+      "source": null
+    },
+    "1028-1159ecd7.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1028-5f384bd7.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1028-ab4a0ea0.i32": {
+      "bytes": 65536,
+      "sha256": "ed9dc835b3121a03ad94b795a39a280cda8e5db0992b32c62839f03e5b7ae2be",
+      "source": null
+    },
+    "1028-f99e6cea.i32": {
+      "bytes": 65536,
+      "sha256": "b469a5f1613345e17bddde3e55d19b601aab87bd670b46abc49b1286252e15e7",
+      "source": null
+    },
+    "1028-ce7bff0f.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1028-1d716f2e.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1028-cc5539cc.i32": {
+      "bytes": 65536,
+      "sha256": "06835e4dcad366c3f233dc94f4e8f72da9b1f63c68a798940326dc921d2e1d3d",
+      "source": null
+    },
+    "1028-cc5539cd.i32": {
+      "bytes": 65536,
+      "sha256": "06835e4dcad366c3f233dc94f4e8f72da9b1f63c68a798940326dc921d2e1d3d",
+      "source": null
+    },
+    "1028-height.u16": {
+      "bytes": 131072,
+      "sha256": "efb7298279657ad4c648728304995ac7d86d9f1dfb3526456af611ce9a1c851e",
+      "source": null
+    },
+    "1028-ecology.rgba": {
+      "bytes": 65536,
+      "sha256": "33b5516afc3282ee608d713cf99987d41b431985dce9054ff290e8e60a74ff92",
+      "source": {
+        "package": "SimCity_RegionTerrain0.package",
+        "regionGroup": "beaf0510",
+        "channels": [
+          "soil",
+          "forest",
+          "groundwater",
+          "opaque"
+        ],
+        "origin": [
+          1526,
+          -2880
+        ],
+        "spacing": 16
+      }
+    },
+    "1029-paths.json": {
+      "bytes": 38994,
+      "sha256": "3c971efb9f3a9495ec03b6bb92d4543601631ee50af38ed636059b313231fc5d",
+      "source": {
+        "tgi": [
+          "08068aed",
+          "ee6d27af",
+          "031bdb88"
+        ],
+        "decompressedSha256": "724ee0e09e479d9d78268fb58fdfc2c3511b57dab3b9671843d19a79c7dfbc25",
+        "prefixBytes": 2235528,
+        "totalBytes": 2256932
+      }
+    },
+    "1029-d779c976.i32": {
+      "bytes": 65536,
+      "sha256": "ca160be3eeedf8bf49f1f3a61e102fd237a3457ab6145a5c0b8e3942711ab943",
+      "source": null
+    },
+    "1029-d74af22b.i32": {
+      "bytes": 65536,
+      "sha256": "231f68764da5df8cdb149c15f5972a01217d802742fa01dde63fd7581be58484",
+      "source": null
+    },
+    "1029-9fc1ce21.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1029-7c4eb5d6.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1029-f69df1c6.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1029-2670748d.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1029-e5d66df5.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1029-0f92dc56.i32": {
+      "bytes": 65536,
+      "sha256": "ec51e5acc547a1eeff36c4b80beaa7e9aa8cc938c4144d47bca0981b55cac1fa",
+      "source": null
+    },
+    "1029-76d10ff2.i32": {
+      "bytes": 65536,
+      "sha256": "61f30e7f60e90719d05921a3980161b3edbc4e17d44ec029b95b6098797d88a9",
+      "source": null
+    },
+    "1029-bc195000.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1029-5b9db0f3.i32": {
+      "bytes": 65536,
+      "sha256": "e68959a9acfcca681fff53a5cfe4f0f9517676af92281d50ee878a1ca502f71f",
+      "source": null
+    },
+    "1029-cc7a0ae4.i32": {
+      "bytes": 65536,
+      "sha256": "f92ae95e7de2f7bbd235e41dedf9f4da0b310d2ec896b024286174bb9af43fac",
+      "source": null
+    },
+    "1029-cc7a0ae5.i32": {
+      "bytes": 65536,
+      "sha256": "f92ae95e7de2f7bbd235e41dedf9f4da0b310d2ec896b024286174bb9af43fac",
+      "source": null
+    },
+    "1029-138eb1ef.i32": {
+      "bytes": 65536,
+      "sha256": "61f30e7f60e90719d05921a3980161b3edbc4e17d44ec029b95b6098797d88a9",
+      "source": null
+    },
+    "1029-afc08b7c.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1029-afc08b7d.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1029-7504ce0f.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1029-7504ce14.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1029-7504ce1e.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1029-6f9f6ab3.i32": {
+      "bytes": 65536,
+      "sha256": "217101fcea3f2fd1158803f5f84ad0e2ecae1651bffa1406339cb0aaa4cd6973",
+      "source": null
+    },
+    "1029-22fa2898.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1029-22fa2899.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1029-1d52be3e.i32": {
+      "bytes": 65536,
+      "sha256": "865dd8d0060beb078ca6167c13f37212a18e19ff110927fd68cde29987696b43",
+      "source": null
+    },
+    "1029-3392a08f.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1029-28f896a4.i32": {
+      "bytes": 65536,
+      "sha256": "efa6b57a0a3e2eb2222b4bb365aa798cd06c91049d2b0800579fdecd5da6c948",
+      "source": null
+    },
+    "1029-1159ecd7.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1029-5f384bd7.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1029-ab4a0ea0.i32": {
+      "bytes": 65536,
+      "sha256": "0ee4ff9d1870b2beabb04782ac7d4e72e0e113fe799a5683a4c844734704d08a",
+      "source": null
+    },
+    "1029-f99e6cea.i32": {
+      "bytes": 65536,
+      "sha256": "ec51e5acc547a1eeff36c4b80beaa7e9aa8cc938c4144d47bca0981b55cac1fa",
+      "source": null
+    },
+    "1029-ce7bff0f.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1029-1d716f2e.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1029-cc5539cc.i32": {
+      "bytes": 65536,
+      "sha256": "06835e4dcad366c3f233dc94f4e8f72da9b1f63c68a798940326dc921d2e1d3d",
+      "source": null
+    },
+    "1029-cc5539cd.i32": {
+      "bytes": 65536,
+      "sha256": "06835e4dcad366c3f233dc94f4e8f72da9b1f63c68a798940326dc921d2e1d3d",
+      "source": null
+    },
+    "1029-height.u16": {
+      "bytes": 131072,
+      "sha256": "574a161306790bdd6c29c5981763c94c54f35fb4e602217e4df770da666f7339",
+      "source": null
+    },
+    "1029-ecology.rgba": {
+      "bytes": 65536,
+      "sha256": "61e0facab8318c9a7d155be82d29eb2b705b52f2ad894f99e6165497664f4527",
+      "source": {
+        "package": "SimCity_RegionTerrain0.package",
+        "regionGroup": "beaf0510",
+        "channels": [
+          "soil",
+          "forest",
+          "groundwater",
+          "opaque"
+        ],
+        "origin": [
+          -1024,
+          -3608
+        ],
+        "spacing": 16
+      }
+    },
+    "1030-paths.json": {
+      "bytes": 40462,
+      "sha256": "8abb7440cbcfbe96ef104ec9b98839624233ec2e0abac3c7c2d18f11db6c42cd",
+      "source": {
+        "tgi": [
+          "08068aed",
+          "ee6d27af",
+          "021bda2e"
+        ],
+        "decompressedSha256": "13e37f612eb18104d7e26b044536fbcae1762715466149c09f8c033ce55d6181",
+        "prefixBytes": 2236136,
+        "totalBytes": 2257540
+      }
+    },
+    "1030-d779c976.i32": {
+      "bytes": 65536,
+      "sha256": "00c657f2b469cdb7e184c10919e7f8921db729ac9d3606de2b442ff43fdc9de5",
+      "source": null
+    },
+    "1030-d74af22b.i32": {
+      "bytes": 65536,
+      "sha256": "aec642b828dd211299acabef98926812f4407a7e5f93ff3f04fc674949a3472c",
+      "source": null
+    },
+    "1030-9fc1ce21.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1030-7c4eb5d6.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1030-f69df1c6.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1030-2670748d.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1030-e5d66df5.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1030-0f92dc56.i32": {
+      "bytes": 65536,
+      "sha256": "1be20d5876e03676fd485eec4928fb9b0368446868e4d4a16b2ec2789f1e8296",
+      "source": null
+    },
+    "1030-76d10ff2.i32": {
+      "bytes": 65536,
+      "sha256": "965caf8842c9b29508cdee117a70444563e998309bfed015d4233c2995f192d7",
+      "source": null
+    },
+    "1030-bc195000.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1030-5b9db0f3.i32": {
+      "bytes": 65536,
+      "sha256": "6c79d0e5d8b0e652e7b0d394eb5c49f93d73c97d3a5957177c6491158605e39c",
+      "source": null
+    },
+    "1030-cc7a0ae4.i32": {
+      "bytes": 65536,
+      "sha256": "f92ae95e7de2f7bbd235e41dedf9f4da0b310d2ec896b024286174bb9af43fac",
+      "source": null
+    },
+    "1030-cc7a0ae5.i32": {
+      "bytes": 65536,
+      "sha256": "f92ae95e7de2f7bbd235e41dedf9f4da0b310d2ec896b024286174bb9af43fac",
+      "source": null
+    },
+    "1030-138eb1ef.i32": {
+      "bytes": 65536,
+      "sha256": "965caf8842c9b29508cdee117a70444563e998309bfed015d4233c2995f192d7",
+      "source": null
+    },
+    "1030-afc08b7c.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1030-afc08b7d.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1030-7504ce0f.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1030-7504ce14.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1030-7504ce1e.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1030-6f9f6ab3.i32": {
+      "bytes": 65536,
+      "sha256": "f76233f23130bb02885b1cfa1a0feabd305d9a88cb68e2c67b69fc4863ec5550",
+      "source": null
+    },
+    "1030-22fa2898.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1030-22fa2899.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1030-1d52be3e.i32": {
+      "bytes": 65536,
+      "sha256": "27e8686c41cf185a307d7e2de629f506dfece093d4926be1da3d02481b9ec4d0",
+      "source": null
+    },
+    "1030-3392a08f.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1030-28f896a4.i32": {
+      "bytes": 65536,
+      "sha256": "82e3cf717afafd58e40d6ae288c1986e28d67880afa02bc851139ffb2860deec",
+      "source": null
+    },
+    "1030-1159ecd7.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1030-5f384bd7.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1030-ab4a0ea0.i32": {
+      "bytes": 65536,
+      "sha256": "4c5980c8510294ee16736b28cc311fd32c65c79f347d20f645645a086ad78f03",
+      "source": null
+    },
+    "1030-f99e6cea.i32": {
+      "bytes": 65536,
+      "sha256": "1be20d5876e03676fd485eec4928fb9b0368446868e4d4a16b2ec2789f1e8296",
+      "source": null
+    },
+    "1030-ce7bff0f.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1030-1d716f2e.i32": {
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "source": null
+    },
+    "1030-cc5539cc.i32": {
+      "bytes": 65536,
+      "sha256": "06835e4dcad366c3f233dc94f4e8f72da9b1f63c68a798940326dc921d2e1d3d",
+      "source": null
+    },
+    "1030-cc5539cd.i32": {
+      "bytes": 65536,
+      "sha256": "06835e4dcad366c3f233dc94f4e8f72da9b1f63c68a798940326dc921d2e1d3d",
+      "source": null
+    },
+    "1030-height.u16": {
+      "bytes": 131072,
+      "sha256": "58183d79d5fc98724083b5d4f67af95e255ed2ef38e1c6a7203e2856da9feab8",
+      "source": null
+    },
+    "1030-ecology.rgba": {
+      "bytes": 65536,
+      "sha256": "18ce2b6721a992ad974cccb0f101c9529b877f33a76466d131d33012c7917a2d",
+      "source": {
+        "package": "SimCity_RegionTerrain0.package",
+        "regionGroup": "beaf0510",
+        "channels": [
+          "soil",
+          "forest",
+          "groundwater",
+          "opaque"
+        ],
+        "origin": [
+          -3584,
+          -2680
+        ],
+        "spacing": 16
+      }
+    }
+  },
+  "limitations": [
+    "Bootstrap prefix only; remaining runtime state is not yet decoded.",
+    "Original traffic curves are geometry, not an implemented traffic simulation."
+  ],
+  "detailTextures": {
+    "dirt": "detail-dirt.png",
+    "grass": "detail-grass.png",
+    "cliff": "detail-cliff.png",
+    "sand": "detail-sand.png"
+  },
+  "detailTextureBase": "cape-trinity",
+  "shaderEvidence": "../cape-trinity/terrain-shader-evidence.json",
+  "terrain": {
+    "file": "region-height.u16",
+    "size": 513,
+    "spacing": 24,
+    "origin": [
+      -6152,
+      -6160
+    ]
+  },
+  "ecology": {
+    "file": "region-ecology.rgba",
+    "size": 512,
+    "spacing": 24,
+    "origin": [
+      -6152,
+      -6160
+    ]
+  },
+  "sourceSelection": {
+    "binding": {
+      "package": "SimCityDataEP1.package",
+      "tgi": [
+        "00b1b104",
+        "95f4aef0",
+        "014cad51"
+      ],
+      "sha256": "cd6eb155f2a5c24015f8be46be5e8f53945a562223e5eaad1738e3635ce114f7"
+    },
+    "metadata": {
+      "package": "SimCityDataEP1.package",
+      "tgi": [
+        "0a98eaf0",
+        "ee6d27af",
+        "4529f96f"
+      ],
+      "sha256": "42a73b4b253b899bf112f1e522f12b7534fd2005d7a53c6159231be5ff9b12c8"
+    },
+    "registry": {
+      "package": "SimCity_Game.package",
+      "tgi": [
+        "67771f5c",
+        "40464200",
+        "7ccc548c"
+      ],
+      "sha256": "64663354fabd086c7dd8e02cc2f9ad317f0a1de5332ec0fddd173bf283771f37"
+    },
+    "locale": {
+      "package": "Data.package",
+      "tgi": [
+        "0a98eaf0",
+        "02fabf01",
+        "2c1d9bde"
+      ],
+      "sha256": "3acc58173663f67e2f39ff3fbf8a2bfe2ee4b7780cfd09c462ab5c9136d059cc"
+    }
+  }
+}

@@ -64,10 +64,10 @@ test("same city UID in two original templates uses separate layouts, claims and 
     await req("session", {});
     assert.equal((await req("regions")).length, 9);
     const regions = await req("regions", undefined, true);
-    assert.equal(regions.length, 10);
+    assert.equal(regions.length, 11);
     assert.equal(
       regions.reduce((n, r) => n + r.sites.length, 0),
-      29,
+      34,
     );
     const cape = "regions/cape-trinity/cities/1026",
       sun = "regions/sunrunner-bay/cities/1026";
@@ -97,4 +97,20 @@ test("same city UID in two original templates uses separate layouts, claims and 
   } finally {
     await host.close();
   }
+});
+
+test("Whitewater Valley preserves all five source sites and aligned overview samples", () => {
+ const base = new URL("../assets/regions/whitewater-valley/", import.meta.url);
+ const region = JSON.parse(readFileSync(new URL("region.json", base)));
+ assert.equal(region.template, "Confluence");
+ assert.equal(region.environment, "beaf0510");
+ assert.deepEqual(region.sites.map(s=>s.name),["Brakeman's Folly","Whitewater Crossing","Twain","Elm Grove","Riverbend"]);
+ assert.deepEqual(region.sites[2].origin,[2550,-1856]);
+ assert.ok(region.terrain.origin.every(v=>v%8===0));
+ for(const [file,receipt] of Object.entries(region.files)) assert.equal(createHash("sha256").update(readFileSync(new URL(file,base))).digest("hex"),receipt.sha256,file);
+ for(const site of region.sites) {
+  assert.equal(site.maps.length,33);
+  assert.ok(bootstrapRoads(JSON.parse(readFileSync(new URL(site.paths,base))).curves).length>0);
+  for(let axis=0;axis<2;axis++) {assert.ok(site.origin[axis]-1024>=region.terrain.origin[axis]);assert.ok(site.origin[axis]+1024<=region.terrain.origin[axis]+12288);}
+ }
 });

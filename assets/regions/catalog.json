@@ -1,4 +1,20 @@
 [
-  {"id":"cape-trinity","template":"CapeTrinity","folder":"cape-trinity","instances":9},
-  {"id":"sunrunner-bay","template":"TwinCities","folder":"sunrunner-bay","instances":1}
+  {
+    "id": "cape-trinity",
+    "template": "CapeTrinity",
+    "folder": "cape-trinity",
+    "instances": 9
+  },
+  {
+    "id": "sunrunner-bay",
+    "template": "TwinCities",
+    "folder": "sunrunner-bay",
+    "instances": 1
+  },
+  {
+    "id": "whitewater-valley",
+    "template": "Confluence",
+    "folder": "whitewater-valley",
+    "instances": 1
+  }
 ]
