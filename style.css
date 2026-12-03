@@ -556,7 +556,8 @@ dialog label {
   color: #65838e;
   margin-top: 3px;
 }
-#region-site {
+#region-site,
+#region-select {
   display: block;
   width: 100%;
   margin: 12px 0 20px;

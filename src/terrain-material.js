@@ -1,3 +1,4 @@
+import { assetUrl } from "./assets.js";
 import * as THREE from "three";
 
 /** Native shader subset: original diffuse faces and installed getGrassAmount core.
@@ -12,7 +13,9 @@ export async function terrainMaterial(layout, renderer) {
   const details = await Promise.all(
     ["dirt", "grass", "cliff", "sand"].map(async (slot) => {
       const texture = await loader.loadAsync(
-        `./assets/regions/cape-trinity/${manifest.detailTextures[slot]}`,
+        assetUrl(
+          `./assets/regions/cape-trinity/${manifest.detailTextures[slot]}`,
+        ),
       );
       texture.colorSpace = THREE.SRGBColorSpace;
       texture.wrapS = texture.wrapT = THREE.RepeatWrapping;

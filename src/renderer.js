@@ -1,3 +1,4 @@
+import { assetUrl } from "./assets.js";
 import * as THREE from "three";
 import { OrbitControls } from "../vendor/OrbitControls.js";
 const colors = {
@@ -14,8 +15,12 @@ export class CityView {
     this.scene.background = new THREE.Color(0xbdd8e1);
     this.scene.fog = new THREE.Fog(0xbdd8e1, 1700, 4200);
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    this.renderer.setPixelRatio(1);
     this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.autoUpdate = false;
+    this.renderer.shadowMap.needsUpdate = true;
+    this.dirty = true;
+    this.lastDraw = 0;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -26,6 +31,9 @@ export class CityView {
     this.controls = new OrbitControls(this.camera, canvas);
     this.controls.target.set(0, -20, 0);
     this.controls.enableDamping = true;
+    this.controls.addEventListener("change", () => {
+      this.dirty = true;
+    });
     this.controls.minDistance = 80;
     this.controls.maxDistance = 2600;
     this.controls.minPolarAngle = 0.14;
@@ -39,7 +47,7 @@ export class CityView {
     const sun = new THREE.DirectionalLight(0xfff0d4, 3.1);
     sun.position.set(-300, -400, 700);
     sun.castShadow = true;
-    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.mapSize.set(1024, 1024);
     Object.assign(sun.shadow.camera, {
       left: -500,
       right: 500,
@@ -91,6 +99,9 @@ export class CityView {
     this.reticle = new THREE.Group();
     this.scene.add(this.reticle);
     this.lastRevision = -1;
+    this.roadKey = null;
+    this.lotKey = null;
+    this.dirty = true;
     this.selected = null;
     this.resize();
     new ResizeObserver(() => this.resize()).observe(canvas.parentElement);
@@ -101,6 +112,7 @@ export class CityView {
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
+    this.dirty = true;
   }
   setTerrain(terrain, roads = [], material) {
     this.terrain = terrain;
@@ -186,58 +198,63 @@ export class CityView {
     this.camera.position.set(x + 390, y - 560, z + 430);
     this.controls.update();
     this.lastRevision = -1;
+    this.roadKey = null;
+    this.lotKey = null;
+    this.dirty = true;
     this.clear(this.ghost);
     this.ghostKey = null;
   }
   async load() {
     await Promise.all(
-      this.catalog.map(async (a) => {
-        if (this.models.has(a.model)) return;
-        const r = await fetch(`./assets/${a.model}`);
-        if (!r.ok) throw Error(`Missing model ${a.model}`);
-        const data = await r.json();
-        const group = new THREE.Group();
-        for (const m of data) {
-          const geo = new THREE.BufferGeometry();
-          geo.setAttribute(
-            "position",
-            new THREE.Float32BufferAttribute(m.position, 3),
-          );
-          geo.setIndex(m.indices);
-          if (m.normal.length === m.position.length)
+      [...new Map(this.catalog.map((a) => [a.model, a])).values()].map(
+        async (a) => {
+          if (this.models.has(a.model)) return;
+          const r = await fetch(assetUrl(`./assets/${a.model}`));
+          if (!r.ok) throw Error(`Missing model ${a.model}`);
+          const data = await r.json();
+          const group = new THREE.Group();
+          for (const m of data) {
+            const geo = new THREE.BufferGeometry();
             geo.setAttribute(
-              "normal",
-              new THREE.Float32BufferAttribute(m.normal, 3),
+              "position",
+              new THREE.Float32BufferAttribute(m.position, 3),
             );
-          else geo.computeVertexNormals();
-          if (m.uv.length === (m.position.length / 3) * 2)
-            geo.setAttribute("uv", new THREE.Float32BufferAttribute(m.uv, 2));
-          geo.setAttribute(
-            "scTop",
-            new THREE.Float32BufferAttribute(
-              m.topuv.length
-                ? m.topuv
-                : new Array((m.position.length / 3) * 2).fill(0),
-              2,
-            ),
-          );
-          geo.setAttribute(
-            "scColumn",
-            new THREE.Float32BufferAttribute(
-              m.columns.length
-                ? m.columns
-                : new Array(m.position.length / 3).fill(0),
-              1,
-            ),
-          );
-          const mat = await this.material(m.textures);
-          const mesh = new THREE.Mesh(geo, mat);
-          mesh.castShadow = true;
-          mesh.receiveShadow = true;
-          group.add(mesh);
-        }
-        this.models.set(a.model, group);
-      }),
+            geo.setIndex(m.indices);
+            if (m.normal.length === m.position.length)
+              geo.setAttribute(
+                "normal",
+                new THREE.Float32BufferAttribute(m.normal, 3),
+              );
+            else geo.computeVertexNormals();
+            if (m.uv.length === (m.position.length / 3) * 2)
+              geo.setAttribute("uv", new THREE.Float32BufferAttribute(m.uv, 2));
+            geo.setAttribute(
+              "scTop",
+              new THREE.Float32BufferAttribute(
+                m.topuv.length
+                  ? m.topuv
+                  : new Array((m.position.length / 3) * 2).fill(0),
+                2,
+              ),
+            );
+            geo.setAttribute(
+              "scColumn",
+              new THREE.Float32BufferAttribute(
+                m.columns.length
+                  ? m.columns
+                  : new Array(m.position.length / 3).fill(0),
+                1,
+              ),
+            );
+            const mat = await this.material(m.textures);
+            const mesh = new THREE.Mesh(geo, mat);
+            mesh.castShadow = true;
+            mesh.receiveShadow = true;
+            group.add(mesh);
+          }
+          this.models.set(a.model, group);
+        },
+      ),
     );
   }
   async texture(desc) {
@@ -246,7 +263,7 @@ export class CityView {
       return this.textureCache.get(desc.file);
     const p = new Promise((resolve, reject) =>
       new THREE.TextureLoader().load(
-        `./assets/${desc.file}`,
+        assetUrl(`./assets/${desc.file}`),
         (t) => {
           t.flipY = false;
           t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
@@ -340,6 +357,7 @@ export class CityView {
     return this.ray.ray.intersectPlane(this.plane, new THREE.Vector3());
   }
   clear(group) {
+    this.dirty = true;
     while (group.children.length) {
       const o = group.children.pop();
       o.parent = null;
@@ -381,6 +399,43 @@ export class CityView {
     mesh.userData.ephemeral = true;
     return mesh;
   }
+  batchRoads(meshes) {
+    const positions = [],
+      normals = [],
+      uv = [],
+      indices = [];
+    let offset = 0;
+    const material = meshes[0].material;
+    for (const mesh of meshes) {
+      mesh.updateMatrix();
+      mesh.geometry.applyMatrix4(mesh.matrix);
+      const geometry = mesh.geometry;
+      for (const value of geometry.attributes.position.array)
+        positions.push(value);
+      for (const value of geometry.attributes.normal.array) normals.push(value);
+      for (const value of geometry.attributes.uv.array) uv.push(value);
+      for (const value of geometry.index.array) indices.push(value + offset);
+      offset += geometry.attributes.position.count;
+      geometry.dispose();
+      if (mesh.material !== material) mesh.material.dispose();
+    }
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute(
+      "position",
+      new THREE.Float32BufferAttribute(positions, 3),
+    );
+    geometry.setAttribute(
+      "normal",
+      new THREE.Float32BufferAttribute(normals, 3),
+    );
+    geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+    geometry.setIndex(indices);
+    geometry.computeBoundingSphere();
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.receiveShadow = true;
+    mesh.userData.ephemeral = true;
+    return mesh;
+  }
   rectangle(lot, color, opacity = 0.4) {
     const mesh = new THREE.Mesh(
       new THREE.PlaneGeometry(
@@ -414,63 +469,93 @@ export class CityView {
   sync(city) {
     if (this.lastRevision === city.revision) return;
     this.lastRevision = city.revision;
-    this.clear(this.roads);
-    this.clear(this.lots);
-    for (const r of city.roads) {
-      this.roads.add(this.roadMesh(r.a, r.b, 11, 0xa8a79a, 0.02));
-      this.roads.add(this.roadMesh(r.a, r.b, 8, 0x666964, 0.08));
-      if (!r.gateway) {
-        const line = this.roadMesh(r.a, r.b, 0.18, 0xc8ba7a, 0.09);
-        this.roads.add(line);
-      }
-    }
-    for (const l of city.lots) {
-      const a = city.asset(l);
-      this.lots.add(
-        this.rectangle(l, colors[l.category], l.grown ? 0.12 : 0.6),
+    const roadKey = JSON.stringify(city.roads),
+      lotKey = JSON.stringify(
+        city.lots.map((l) => [
+          l.id,
+          l.asset,
+          l.x,
+          l.y,
+          l.w,
+          l.h,
+          l.angle,
+          l.category,
+          l.grown,
+        ]),
       );
-      if (!l.grown) continue;
-      const template = this.models.get(a.model);
-      if (!template) continue;
-      const root = new THREE.Group();
-      root.position.set(l.x, l.y, (this.terrain?.height(l.x, l.y) || 0) + 0.15);
-      root.rotation.z = l.angle;
-      const building = template.clone();
-      const placement = Array.isArray(a.placement)
-        ? a.placement[0]?.matrix
-        : a.placement?.matrix;
-      if (placement?.length === 12) {
-        const m = new THREE.Matrix4().set(
-          placement[0],
-          placement[3],
-          placement[6],
-          placement[9],
-          placement[1],
-          placement[4],
-          placement[7],
-          placement[10],
-          placement[2],
-          placement[5],
-          placement[8],
-          placement[11],
-          0,
-          0,
-          0,
-          1,
-        );
-        building.applyMatrix4(m);
-      }
-      root.add(building);
-      if (l.category === "power") {
-        const turbine = this.catalog.find((a) => a.category === "turbine");
-        const t = this.models.get(turbine?.model)?.clone();
-        if (t) {
-          t.position.set(-22, 18, 0);
-          root.add(t);
+    if (roadKey === this.roadKey && lotKey === this.lotKey) return;
+    this.dirty = true;
+    this.renderer.shadowMap.needsUpdate = true;
+    if (roadKey !== this.roadKey) {
+      this.roadKey = roadKey;
+      this.clear(this.roads);
+      const batches = [[], [], []];
+      for (const r of city.roads) {
+        batches[0].push(this.roadMesh(r.a, r.b, 11, 0xa8a79a, 0.02));
+        batches[1].push(this.roadMesh(r.a, r.b, 8, 0x666964, 0.08));
+        if (!r.gateway) {
+          const line = this.roadMesh(r.a, r.b, 0.18, 0xc8ba7a, 0.09);
+          batches[2].push(line);
         }
       }
-      root.userData.lotId = l.id;
-      this.lots.add(root);
+      for (const batch of batches)
+        if (batch.length) this.roads.add(this.batchRoads(batch));
+    }
+    if (lotKey !== this.lotKey) {
+      this.lotKey = lotKey;
+      this.clear(this.lots);
+      for (const l of city.lots) {
+        const a = city.asset(l);
+        this.lots.add(
+          this.rectangle(l, colors[l.category], l.grown ? 0.12 : 0.6),
+        );
+        if (!l.grown) continue;
+        const template = this.models.get(a.model);
+        if (!template) continue;
+        const root = new THREE.Group();
+        root.position.set(
+          l.x,
+          l.y,
+          (this.terrain?.height(l.x, l.y) || 0) + 0.15,
+        );
+        root.rotation.z = l.angle;
+        const building = template.clone();
+        const placement = Array.isArray(a.placement)
+          ? a.placement[0]?.matrix
+          : a.placement?.matrix;
+        if (placement?.length === 12) {
+          const m = new THREE.Matrix4().set(
+            placement[0],
+            placement[3],
+            placement[6],
+            placement[9],
+            placement[1],
+            placement[4],
+            placement[7],
+            placement[10],
+            placement[2],
+            placement[5],
+            placement[8],
+            placement[11],
+            0,
+            0,
+            0,
+            1,
+          );
+          building.applyMatrix4(m);
+        }
+        root.add(building);
+        if (l.category === "power") {
+          const turbine = this.catalog.find((a) => a.category === "turbine");
+          const t = this.models.get(turbine?.model)?.clone();
+          if (t) {
+            t.position.set(-22, 18, 0);
+            root.add(t);
+          }
+        }
+        root.userData.lotId = l.id;
+        this.lots.add(root);
+      }
     }
   }
   showGhost(lot, valid = true, road = null) {
@@ -488,6 +573,7 @@ export class CityView {
     this.ghost.add(this.rectangle(lot, valid ? 0xe1fff2 : 0xf87169, 0.65));
   }
   pan(dx, dy) {
+    if (!dx && !dy) return;
     const direction = new THREE.Vector3();
     this.camera.getWorldDirection(direction);
     direction.z = 0;
@@ -511,6 +597,10 @@ export class CityView {
   }
   render() {
     this.controls.update();
+    const now = performance.now();
+    if (!this.dirty || now - this.lastDraw < 1000 / 30) return;
     this.renderer.render(this.scene, this.camera);
+    this.dirty = false;
+    this.lastDraw = now;
   }
 }

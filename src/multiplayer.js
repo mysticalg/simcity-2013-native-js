@@ -1,3 +1,4 @@
+import { mergeSnapshot } from "./snapshots.js";
 /** Same-origin guest transport. City commands are executed by the server. */
 export class RegionClient extends EventTarget {
   constructor(base = new URL("./", location.href)) {
@@ -5,6 +6,9 @@ export class RegionClient extends EventTarget {
     this.base = new URL(base);
     this.stopped = false;
     this.retry = 1000;
+    this.snapshots = new Map();
+    this.sequences = new Map();
+    this.watching = null;
   }
   async request(path, body) {
     const response = await fetch(new URL(`api/${path}`, this.base), {
@@ -23,14 +27,36 @@ export class RegionClient extends EventTarget {
     this.connect();
     return this.regions();
   }
-  regions() {
-    return this.request("regions");
+  async regions(fresh = false) {
+    if (!fresh && this.regionCache && Date.now() - this.regionCachedAt < 300000)
+      return this.regionCache;
+    this.regionCache = await this.request("regions");
+    this.regionCachedAt = Date.now();
+    return this.regionCache;
   }
   path(region, uid) {
     return `regions/${encodeURIComponent(region)}/cities/${uid}`;
   }
-  city(region, uid) {
-    return this.request(this.path(region, uid));
+  async city(region, uid) {
+    const key = this.path(region, uid),
+      previous = this.snapshots.get(key),
+      sequence = (this.sequences.get(key) || 0) + 1;
+    this.sequences.set(key, sequence);
+    const snapshot = mergeSnapshot(
+      await this.request(
+        key + (previous?.layoutKey ? `?layout=${previous.layoutKey}` : ""),
+      ),
+      previous,
+    );
+    if (this.sequences.get(key) === sequence) this.snapshots.set(key, snapshot);
+    return snapshot;
+  }
+  watch(region, uid, paused = false) {
+    this.watching = region
+      ? { type: "watch", region, uid, paused }
+      : { type: "watch", paused };
+    if (this.socket?.readyState === 1)
+      this.socket.send(JSON.stringify(this.watching));
   }
   claim(region, uid) {
     return this.request(`${this.path(region, uid)}/claim`, {});
@@ -50,7 +76,19 @@ export class RegionClient extends EventTarget {
     this.socket.onmessage = (event) => {
       try {
         const message = JSON.parse(event.data);
-        if (message.type === "connected") this.retry = 1000;
+        if (message.type === "connected") {
+          this.retry = 1000;
+          if (this.watching) this.socket.send(JSON.stringify(this.watching));
+        }
+        if (message.type === "region_changed" && this.regionCache) {
+          const region = this.regionCache.find((r) => r.id === message.region),
+            site = region?.sites.find((s) => s.uid === message.uid);
+          if (site)
+            Object.assign(site, {
+              claimed: message.claimed ?? true,
+              mine: !!message.mine,
+            });
+        }
         this.dispatchEvent(new CustomEvent("change", { detail: message }));
       } catch {}
     };

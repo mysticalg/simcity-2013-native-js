@@ -262,6 +262,8 @@ export class City {
     return { ok: false, message: "Select a lot or a city road to bulldoze." };
   }
   connectedRoads() {
+    const key = JSON.stringify(this.roads);
+    if (this.connectionKey === key) return this.connectionCache;
     const connected = new Set(
       this.roads.filter((r) => r.gateway).map((r) => r.id),
     );
@@ -284,6 +286,8 @@ export class City {
         }
       }
     }
+    this.connectionKey = key;
+    this.connectionCache = connected;
     return connected;
   }
   recompute() {
@@ -402,6 +406,7 @@ export class City {
     return JSON.stringify({
       format: 1,
       minute: this.minute,
+      speed: this.speed,
       cash: this.cash,
       tax: this.tax,
       nextId: this.nextId,
@@ -410,7 +415,7 @@ export class City {
     });
   }
   restore(text) {
-    const data = JSON.parse(text);
+    const data = typeof text === "string" ? JSON.parse(text) : text;
     if (
       !Number.isInteger(data.nextId) ||
       data.nextId < 1 ||
@@ -442,6 +447,7 @@ export class City {
         throw Error("The save contains an unknown lot.");
     Object.assign(this, {
       minute: data.minute,
+      speed: [0, 1, 3, 10].includes(data.speed) ? data.speed : 1,
       cash: data.cash,
       tax: data.tax,
       nextId: data.nextId,

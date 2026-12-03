@@ -4,6 +4,26 @@ import { createRegionServer } from "../server/app.js";
 import { WebSocket } from "ws";
 import { once } from "node:events";
 import { createServer, request as httpRequest } from "node:http";
+import { readFileSync } from "node:fs";
+test("content-hashed assets are cached; mismatched versions cannot poison future cache entries", async () => {
+  const { server, close } = await createRegionServer();
+  await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  const base = `http://127.0.0.1:${server.address().port}`,
+    manifest = JSON.parse(
+      readFileSync(new URL("../assets/cache-manifest.json", import.meta.url)),
+    );
+  try {
+    const cached = await fetch(
+      `${base}/assets/ui/r.png?v=${manifest["ui/r.png"]}`,
+    );
+    assert.equal(cached.status, 200);
+    assert.match(cached.headers.get("cache-control"), /immutable/);
+    const wrong = await fetch(`${base}/assets/ui/r.png?v=${"f".repeat(64)}`);
+    assert.equal(wrong.headers.get("cache-control"), "no-store");
+  } finally {
+    await close();
+  }
+});
 
 test("prefix-stripping proxy serves the game with a path-scoped guest cookie", async () => {
   const backend = await createRegionServer({ cookiePath: "/simcity/" });

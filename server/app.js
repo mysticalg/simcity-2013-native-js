@@ -6,6 +6,7 @@ import { RegionStore } from "./store.js";
 import { City } from "../src/simulation.js";
 import { WebSocketServer } from "ws";
 import { HeightField, bootstrapRoads } from "../src/terrain.js";
+import { encodeSnapshot } from "./snapshots.js";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const jsonFile = async (path) =>
@@ -21,11 +22,17 @@ export async function createRegionServer({
   origin,
   secure = false,
   cookiePath = "/",
+  syncIntervalMs = 10000,
 } = {}) {
   if (!/^\/[a-zA-Z0-9/_-]*$/.test(cookiePath))
     throw Error("Invalid session cookie path");
-  const release=await readFile(resolve(root,'.release-id'),'utf8').catch(()=> 'local');
-  const build=/^[0-9a-f]{40}$/.test(release.trim())?release.trim():'local';
+  const release = await readFile(resolve(root, ".release-id"), "utf8").catch(
+    () => "local",
+  );
+  const build = /^[0-9a-f]{40}$/.test(release.trim())
+    ? release.trim()
+    : "local";
+  const assetHashes = await jsonFile("assets/cache-manifest.json");
   const [catalog, rules, region] = await Promise.all(
     [
       "assets/catalog.json",
@@ -60,10 +67,58 @@ export async function createRegionServer({
     ),
   );
   store.seedRegion({ ...region, sites: region.sites });
+  for (let i = 2; i <= 9; i++)
+    store.seedRegion({
+      ...region,
+      id: `cape-trinity-${i}`,
+      name: `Cape Trinity ${i}`,
+      sites: region.sites,
+    });
   const makeCity = (state, uid) => {
     const city = new City(catalog, rules, layouts.get(uid));
     if (state) city.restore(state);
     return city;
+  };
+  const cityClocks = new Map();
+  let shuttingDown = false;
+  const clockKey = (region, uid) => `${region}:${uid}`;
+  const advanceClock = (city, region, uid) => {
+    const key = clockKey(region, uid),
+      now = performance.now(),
+      clock = cityClocks.get(key);
+    if (!clock) {
+      cityClocks.set(key, { at: now, fraction: 0 });
+      return;
+    }
+    const elapsed =
+        Math.max(0, (now - clock.at) / 1000) * city.speed + clock.fraction,
+      minutes = Math.floor(elapsed);
+    clock.at = now;
+    clock.fraction = elapsed - minutes;
+    if (minutes) city.tick(minutes);
+  };
+  const syncWatches = () => {
+    if (shuttingDown) return;
+    const active = new Set(
+      [...sockets.clients]
+        .filter((s) => s.readyState === 1 && s.watch && !s.paused)
+        .map((s) => clockKey(s.watch.region, s.watch.uid)),
+    );
+    for (const key of cityClocks.keys())
+      if (!active.has(key)) {
+        const [region, uid] = key.split(":");
+        const row = store.city(region, Number(uid));
+        if (row?.owner && row.state)
+          store.advance(region, Number(uid), (state) => {
+            const city = makeCity(state, Number(uid));
+            advanceClock(city, region, Number(uid));
+            return city.serialize();
+          });
+        cityClocks.delete(key);
+      }
+    for (const key of active)
+      if (!cityClocks.has(key))
+        cityClocks.set(key, { at: performance.now(), fraction: 0 });
   };
   const send = (res, status, data) => {
     res.writeHead(status, {
@@ -83,8 +138,19 @@ export async function createRegionServer({
   const sockets = new WebSocketServer({ noServer: true, maxPayload: 1024 });
   const notify = (event) => {
     for (const socket of sockets.clients)
-      if (socket.readyState === 1 && socket.bufferedAmount < 65536)
-        socket.send(JSON.stringify(event));
+      if (
+        socket.readyState === 1 &&
+        !socket.paused &&
+        socket.bufferedAmount < 65536 &&
+        (event.type !== "city_changed" ||
+          (socket.watch?.region === event.region &&
+            socket.watch?.uid === event.uid))
+      ) {
+        const { owner, ...message } = event;
+        if (event.type === "region_changed")
+          message.mine = owner === socket.guest;
+        socket.send(JSON.stringify(message));
+      }
   };
   const server = createServer(async (req, res) => {
     try {
@@ -117,7 +183,10 @@ export async function createRegionServer({
         )
           return send(res, 404, { error: "not_found" });
         let data = await readFile(file);
-        if(extname(file)==='.html')data=Buffer.from(data.toString('utf8').replaceAll('__SIMCITY_BUILD__',build));
+        if (extname(file) === ".html")
+          data = Buffer.from(
+            data.toString("utf8").replaceAll("__SIMCITY_BUILD__", build),
+          );
         const type =
           {
             ".html": "text/html",
@@ -131,7 +200,11 @@ export async function createRegionServer({
         res.writeHead(200, {
           "Content-Type": type,
           "X-Content-Type-Options": "nosniff",
-          "Cache-Control": "no-store",
+          "Cache-Control":
+            (build !== "local" && url.searchParams.get("v") === build) ||
+            url.searchParams.get("v") === assetHashes[rel.slice(7)]
+              ? "public, max-age=31536000, immutable"
+              : "no-store",
         });
         return res.end(req.method === "HEAD" ? undefined : data);
       }
@@ -168,7 +241,10 @@ export async function createRegionServer({
           mine: site.owner === session.guest,
           claimed: !!site.owner,
           revision: site.revision,
-          state: site.state ? JSON.parse(site.state) : null,
+          ...encodeSnapshot(
+            site.state ? JSON.parse(site.state) : null,
+            url.searchParams.get("layout"),
+          ),
         });
       }
       if (req.method !== "POST") return send(res, 405, { error: "method" });
@@ -179,8 +255,20 @@ export async function createRegionServer({
           session.guest,
           makeCity(null, uid).serialize(),
         );
-        if (result.ok)
-          notify({ type: "region_changed", region: regionId, uid });
+        if (result.ok) {
+          if (cityClocks.has(clockKey(regionId, uid)))
+            cityClocks.set(clockKey(regionId, uid), {
+              at: performance.now(),
+              fraction: 0,
+            });
+          notify({
+            type: "region_changed",
+            region: regionId,
+            uid,
+            claimed: true,
+            owner: session.guest,
+          });
+        }
         return send(res, 200, result);
       }
       if (action !== "commands") return send(res, 404, { error: "not_found" });
@@ -199,6 +287,7 @@ export async function createRegionServer({
         command.id,
         (state) => {
           const city = makeCity(state, uid);
+          advanceClock(city, regionId, uid);
           let result;
           switch (command.type) {
             case "road":
@@ -223,6 +312,12 @@ export async function createRegionServer({
             case "bulldoze":
               if (!point(command.point)) throw Error("invalid_command");
               result = city.bulldoze(command.point);
+              break;
+            case "speed":
+              if (![0, 1, 3, 10].includes(command.value))
+                throw Error("invalid_command");
+              city.speed = command.value;
+              result = { ok: true };
               break;
             case "tax":
               if (
@@ -267,11 +362,31 @@ export async function createRegionServer({
       return socket.destroy();
     sockets.handleUpgrade(req, socket, head, (ws) => {
       ws.sessionRequest = req;
+      ws.guest = guestSession(req).guest;
+      ws.on("close", syncWatches);
       ws.alive = true;
       ws.on("pong", () => {
         ws.alive = true;
       });
-      ws.send(JSON.stringify({ type: "connected" }));
+      ws.watch = null;
+      ws.on("message", (bytes) => {
+        try {
+          const message = JSON.parse(bytes);
+          if (message.type !== "watch") return;
+          ws.paused = !!message.paused;
+          if (!message.region) {
+            ws.watch = null;
+            syncWatches();
+            return;
+          }
+          if (store.city(message.region, Number(message.uid)))
+            ws.watch = { region: message.region, uid: Number(message.uid) };
+          syncWatches();
+        } catch {
+          ws.close(1008, "Invalid subscription");
+        }
+      });
+      ws.send(JSON.stringify({ type: "connected", syncIntervalMs }));
     });
   });
   const heartbeat = setInterval(() => {
@@ -285,17 +400,19 @@ export async function createRegionServer({
     }
   }, 30000);
   heartbeat.unref();
-  // Provisional one-minute-per-second cadence, matching the current native development simulation.
+  // Viewed cities advance at the same rate, persisted and synchronized in economical batches.
   const clock = setInterval(() => {
-    if (!sockets.clients.size) return;
-    for (const site of store
-      .listRegions()
-      .flatMap((r) => r.sites.map((s) => ({ ...s, region: r.id })))) {
-      if (!site.claimed) continue;
+    const watched = new Map();
+    for (const socket of sockets.clients)
+      if (socket.watch)
+        watched.set(`${socket.watch.region}:${socket.watch.uid}`, socket.watch);
+    for (const site of watched.values()) {
+      const row = store.city(site.region, site.uid);
+      if (!row?.owner || JSON.parse(row.state).speed === 0) continue;
       try {
         store.advance(site.region, site.uid, (state) => {
           const city = makeCity(state, site.uid);
-          city.tick();
+          advanceClock(city, site.region, site.uid);
           return city.serialize();
         });
         notify({ type: "city_changed", region: site.region, uid: site.uid });
@@ -303,7 +420,7 @@ export async function createRegionServer({
         console.error("City tick failed:", error.message);
       }
     }
-  }, 1000);
+  }, syncIntervalMs);
   clock.unref();
   server.on("close", () => {
     clearInterval(clock);
@@ -312,6 +429,7 @@ export async function createRegionServer({
     store.close();
   });
   const close = async () => {
+    shuttingDown = true;
     for (const socket of sockets.clients) socket.terminate();
     await new Promise((resolve) => server.close(resolve));
   };

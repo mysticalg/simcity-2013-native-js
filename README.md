@@ -4,6 +4,10 @@
 
 An editable JavaScript/WebGL reconstruction using assets and unit configuration recovered from the installed PC game. The current release is an early playable development slice, **not a finished port or a fidelity claim**. It contains no emulator, streamed desktop, ROM picker or local installation dependency at play time.
 
+## Economy multiplayer update
+
+Nine free public Cape Trinity instances provide 27 city sites using shared cached assets. Regional summaries refresh every **five minutes** and on entering region view. City clocks and pause/speed controls are independent; build commands save immediately. Only a viewed city's small deltas are checkpointed, rather than synchronizing every city's complete layout. [Performance details and remaining fidelity limits](docs/economy-mode.md).
+
 ## Playable now
 
 The SQL-backed hosted server supports public Cape Trinity guest claims, read-only city visits and shared server-executed construction. Its cities use original heightfields, avenue curves, ecology fields and recovered ground textures. Fresh isolated browser sessions verified the hosted claim/edit/visit workflow and shared updates. The Pages entry forwards to the shared game. See [server setup and limits](server/README.md) and [terrain recovery](docs/terrain.md).
@@ -25,13 +29,13 @@ The source is the installed **PC SimCity / SimCity (2013)** executable with file
 
 The 11 catalog configurations currently reference 10 unique original models. The native renderer reads recovered vertex/index/normal/UV data and reconstructs base/top material palette sampling from original textures. It is not using screenshots or generic replacement buildings.
 
-**Still provisional:** the flat test terrain, road mesh/pricing (§4/m), starting treasury, zoning placement, growth/occupancy schedules, density selection, utility distribution, employment effects, tax collection, and service module placement. Utility supply/demand currently uses ratios of recovered amounts and rates; that is an inference, not a verified reproduction of the original scheduler. The base/top material implementation omits full normal/relief/interior rendering and some animated attachments. No original region has been reconstructed yet.
+**Still provisional:** road mesh/pricing (§4/m), starting treasury, zoning placement, growth/occupancy schedules, density selection, utility distribution, employment effects, tax collection, and service module placement. Utility supply/demand currently uses ratios of recovered amounts and rates; that is an inference, not a verified reproduction of the original scheduler. The base/top material implementation omits full normal/relief/interior rendering and some animated attachments. Cape Trinity terrain, plots and starting avenues are recovered; original regional simulation is still incomplete.
 
 The main compiled rule library has SHA-256 `a388e3c15080a4721e7d0047da180f6ee9f38292060c67892fa34b952564c381`. Its 5/2/14 container parses to exact end-of-file with 28,441 unit records, 573 global records, 56 map records and 95 zone records. These counts do not imply those rules are implemented.
 
 `assets/rules/economy.json` contains the original global records `C974BE8C` and `C8D0B57C`, including source byte offsets and the debit-to-credit link. `src/bin-rules.js` executes their resource operations with integer bins, resource eligibility, input/capacity limits and configured application bounds. The current city loop supplies provisional adjusted-income/expense totals and invokes the pair hourly. The original upstream producers, complete chain semantics, original root scheduling and money-bin capacity configuration are still unresolved; the current bin capacity is the signed 32-bit maximum. This is native game-data interpretation, with no CPU or console emulation.
 
-**Not implemented:** complete GlassBox rule execution, individual traffic and pedestrian agents, original regional interaction and terrain, complete building/service catalogs and modules, trade, disasters, missions, unlocks, DLC gameplay, original save compatibility or full original audio/music scheduling. Original compiled rules are not JavaScript: decoding their records alone does not recreate their conditions, runtime property specialization, transport and scheduling behavior.
+**Not implemented:** complete GlassBox rule execution, individual traffic and pedestrian agents, complete original regional interactions, complete building/service catalogs and modules, trade, disasters, missions, unlocks, DLC gameplay, original save compatibility or full original audio/music scheduling. Original compiled rules are not JavaScript: decoding their records alone does not recreate their conditions, runtime property specialization, transport and scheduling behavior.
 
 The present files are sufficient for this development slice. No specific missing game component has blocked it. The installation and DLC completeness have not been established. If the installation is updated, compare the source snapshot and re-extract affected resources; do not assume this snapshot still describes the files.
 

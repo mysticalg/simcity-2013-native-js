@@ -1,3 +1,4 @@
+import { assetUrl } from "./assets.js";
 import { City, snap } from "./simulation.js";
 import { CityView } from "./renderer.js";
 import { PadInput } from "./input.js";
@@ -6,6 +7,9 @@ import { HeightField, bootstrapRoads } from "./terrain.js";
 import { terrainMaterial } from "./terrain-material.js";
 import { RegionView } from "./region-view.js";
 let regionView;
+let selectedRegion = "cape-trinity",
+  pendingCommand = false,
+  modelsReady;
 const siteCache = new Map();
 let terrainSite;
 let openingSite = false;
@@ -15,12 +19,16 @@ async function loadTerrainSite(uid) {
       uid,
       (async () => {
         const base = "./assets/regions/cape-trinity/",
-          manifest = await (await fetch(base + "region.json")).json(),
+          manifest = await (await fetch(assetUrl(base + "region.json"))).json(),
           site = manifest.sites.find((s) => s.uid === uid);
         const [buffer, paths, ecology] = await Promise.all([
-          fetch(base + site.terrain.file).then((r) => r.arrayBuffer()),
-          fetch(base + site.paths).then((r) => r.json()),
-          fetch(base + site.ecology.file).then((r) => r.arrayBuffer()),
+          fetch(assetUrl(base + site.terrain.file)).then((r) =>
+            r.arrayBuffer(),
+          ),
+          fetch(assetUrl(base + site.paths)).then((r) => r.json()),
+          fetch(assetUrl(base + site.ecology.file)).then((r) =>
+            r.arrayBuffer(),
+          ),
         ]);
         return {
           terrain: new HeightField(buffer, site.terrain, manifest),
@@ -43,17 +51,28 @@ let regionClient,
 async function refreshCity() {
   if (!selectedSite) return;
   const site = selectedSite,
+    region = selectedRegion,
     sequence = ++refreshSequence;
-  const snapshot = await regionClient.city("cape-trinity", site);
+  const snapshot = await regionClient.city(selectedRegion, site);
   const layout = await loadTerrainSite(site);
-  if (site !== selectedSite || sequence !== refreshSequence) return;
+  if (
+    site !== selectedSite ||
+    region !== selectedRegion ||
+    sequence !== refreshSequence
+  )
+    return;
+  accumulator = 0;
   serverRevision = snapshot.revision;
   mine = snapshot.mine;
-  if (snapshot.state) city.restore(JSON.stringify(snapshot.state));
+  if (snapshot.state) city.restore(snapshot.state);
   city.terrain = layout.terrain;
   if (terrainSite !== site) {
     const material = await terrainMaterial(layout, view.renderer);
-    if (site !== selectedSite || sequence !== refreshSequence) {
+    if (
+      site !== selectedSite ||
+      region !== selectedRegion ||
+      sequence !== refreshSequence
+    ) {
       material.dispose();
       return;
     }
@@ -62,6 +81,13 @@ async function refreshCity() {
   }
   document.querySelector(".city-name").textContent =
     `${snapshot.name} · ${mine ? "Your city" : "Visiting"}`;
+  for (const button of document.querySelectorAll("[data-speed]")) {
+    button.disabled = !mine;
+    button.classList.toggle(
+      "active",
+      Number(button.dataset.speed) === city.speed,
+    );
+  }
   $("tax").disabled = !mine;
   for (const button of document.querySelectorAll("[data-tool]"))
     button.disabled = !mine && button.dataset.tool !== "inspect";
@@ -72,20 +98,23 @@ async function refreshCity() {
   updateHud();
 }
 function sharedCommand(command) {
-  const site = selectedSite;
+  const site = selectedSite,
+    region = selectedRegion;
   commandQueue = commandQueue
     .then(async () => {
-      if (!mine || site !== selectedSite) {
+      if (!mine || site !== selectedSite || region !== selectedRegion) {
         toast("Visit this city, or claim an available city to build.");
         return;
       }
+      pendingCommand = true;
       const result = await regionClient.command(
-        "cape-trinity",
+        region,
         site,
         serverRevision,
         command,
       );
       await refreshCity();
+      pendingCommand = false;
       toast(
         result.message ||
           {
@@ -96,34 +125,56 @@ function sharedCommand(command) {
       );
       sound(result.ok ? "select" : "alert");
     })
-    .catch((error) => toast(`Region connection: ${error.message}`));
+    .catch((error) => {
+      pendingCommand = false;
+      toast(`Region connection: ${error.message}`);
+    });
   return commandQueue;
 }
-async function regionChoices() {
-  const regions = await regionClient.regions(),
+async function regionChoices(fresh = false) {
+  const regions = await regionClient.regions(fresh),
+    regionSelect = $("region-select"),
     select = $("region-site"),
     previous = select.value;
+  regionSelect.replaceChildren();
+  for (const region of regions) {
+    const option = document.createElement("option");
+    option.value = region.id;
+    option.textContent = `${region.name} - ${region.sites.filter((s) => !s.claimed).length} free cities`;
+    regionSelect.append(option);
+  }
+  regionSelect.value = selectedRegion;
+  const active = regions.find((r) => r.id === selectedRegion) || regions[0];
+  selectedRegion = active.id;
   select.replaceChildren();
-  for (const site of regions[0].sites) {
+  for (const site of active.sites) {
     const option = document.createElement("option");
     option.value = site.uid;
-    option.textContent = `${site.name} — ${site.mine ? "Your city" : site.claimed ? "Visit city" : "Available to claim"}`;
+    option.textContent = `${site.name} - ${site.mine ? "Your city" : site.claimed ? "Visit city" : "Available to claim"}`;
     select.append(option);
   }
   if ([...select.options].some((o) => o.value === previous))
     select.value = previous;
   const update = () => {
-    const site = regions[0].sites.find((s) => s.uid === Number(select.value));
+    const site = active.sites.find((s) => s.uid === Number(select.value));
     $("play").textContent = site.mine
       ? "Continue city"
       : site.claimed
         ? "Visit city"
         : "Claim city & play";
-    regionView?.update(regions[0].sites, Number(select.value));
+    regionView?.update(active.sites, Number(select.value));
   };
   select.onchange = update;
+  regionSelect.onchange = () => {
+    selectedRegion = regionSelect.value;
+    selectedSite = null;
+    mine = false;
+    refreshSequence++;
+    void regionChoices().catch((error) => toast(error.message));
+  };
   update();
 }
+
 const $ = (id) => document.getElementById(id),
   tools = ["inspect", "road", "r", "c", "i", "power", "water", "bulldoze"];
 const descriptions = {
@@ -191,9 +242,9 @@ async function unlockAudio() {
   await audio.context.resume();
   audio.loading ??= Promise.all(
     ["select", "alert", "objective", "mission"].map(async (name) => {
-      if(audio.buffers[name])return;
+      if (audio.buffers[name]) return;
       try {
-        const response = await fetch(`./assets/audio/${name}.ogg`);
+        const response = await fetch(assetUrl(`./assets/audio/${name}.ogg`));
         audio.buffers[name] = await audio.context.decodeAudioData(
           await response.arrayBuffer(),
         );
@@ -203,7 +254,7 @@ async function unlockAudio() {
     }),
   );
   await audio.loading;
-  audio.loading=null;
+  audio.loading = null;
 }
 function sound(name) {
   if (!audio.enabled || !audio.context || !audio.buffers[name]) return;
@@ -371,12 +422,16 @@ for (const b of document.querySelectorAll("[data-tool]"))
   b.onclick = () => setTool(b.dataset.tool);
 function setSpeed(speed) {
   if (shared) {
-    toast("Shared cities run on the region clock.");
+    if (!mine) {
+      toast("Only the city owner can change its speed.");
+      return;
+    }
+    void sharedCommand({ type: "speed", value: speed });
     return;
   }
   city.speed = speed;
-  for (const b of document.querySelectorAll("[data-speed]"))
-    b.classList.toggle("active", Number(b.dataset.speed) === speed);
+  for (const button of document.querySelectorAll("[data-speed]"))
+    button.classList.toggle("active", Number(button.dataset.speed) === speed);
   sound("select");
 }
 for (const b of document.querySelectorAll("[data-speed]"))
@@ -388,9 +443,11 @@ $("play").onclick = async () => {
     $("play").disabled = true;
     try {
       selectedSite = Number($("region-site").value);
-      const before = await regionClient.city("cape-trinity", selectedSite);
+      regionClient.watch(selectedRegion, selectedSite);
+      await (modelsReady ??= view.load());
+      const before = await regionClient.city(selectedRegion, selectedSite);
       if (!before.claimed) {
-        const claim = await regionClient.claim("cape-trinity", selectedSite);
+        const claim = await regionClient.claim(selectedRegion, selectedSite);
         if (!claim.ok)
           throw Error("Someone just claimed this site. Choose another city.");
       }
@@ -413,7 +470,7 @@ $("play").onclick = async () => {
       ? "Visiting city. Return to Region to claim an available site."
       : "Draw your first road from the regional entrance.",
   );
-  if(!shared)void unlockAudio().then(() => sound("select"));
+  if (!shared) void unlockAudio().then(() => sound("select"));
 };
 $("mute").onclick = () => {
   audio.enabled = !audio.enabled;
@@ -465,12 +522,13 @@ $("save").onclick = () => {
 };
 $("load").onclick = () => {
   if (shared) {
+    regionClient.watch(null, null);
     started = false;
     drag = null;
     padRoad = null;
     $("start").hidden = false;
     $("start").style.display = "";
-    void regionChoices().catch((error) => toast(error.message));
+    void regionChoices(true).catch((error) => toast(error.message));
     return;
   }
   try {
@@ -492,6 +550,18 @@ $("load").onclick = () => {
     toast(e.message);
   }
 };
+document.addEventListener("visibilitychange", () => {
+  if (!shared || !regionClient) return;
+  if (document.hidden) regionClient.watch(null, null, true);
+  else {
+    regionClient.watch(
+      started ? selectedRegion : null,
+      started ? selectedSite : null,
+    );
+    if (started) void refreshCity().catch((error) => toast(error.message));
+    else void regionChoices().catch((error) => toast(error.message));
+  }
+});
 function updateHud() {
   const s = city.stats;
   $("cash").textContent = `§${Math.floor(city.cash).toLocaleString()}`;
@@ -509,7 +579,8 @@ function updateHud() {
 }
 function gamepad(dt) {
   const input = pad.sample(navigator.getGamepads?.() || []);
-  $("pad").textContent = input ? "Control pad connected" : "Keyboard & mouse";
+  const padLabel = input ? "Control pad connected" : "Keyboard & mouse";
+  if ($("pad").textContent !== padLabel) $("pad").textContent = padLabel;
   $("pad-cursor").hidden = !input || !started;
   if (!input) {
     if (hadPad) {
@@ -524,6 +595,14 @@ function gamepad(dt) {
   if (!started) {
     if (shared) {
       const select = $("region-site");
+      if (input.pressed[14] || input.pressed[15]) {
+        const list = $("region-select");
+        list.selectedIndex =
+          (list.selectedIndex +
+            (input.pressed[15] ? 1 : list.options.length - 1)) %
+          list.options.length;
+        list.dispatchEvent(new Event("change"));
+      }
       if (input.pressed[12] || input.pressed[13]) {
         select.selectedIndex =
           (select.selectedIndex +
@@ -582,7 +661,7 @@ function gamepad(dt) {
   if (input.pressed[2]) rotation += Math.PI / 2;
   if (input.pressed[0]) {
     lastPaint = "";
-    const point = view.worldAt(mouse.x, mouse.y);
+    const point = tool !== "inspect" ? view.worldAt(mouse.x, mouse.y) : null;
     if (point) {
       if (tool === "road") {
         if (padRoad) finishRoad(point);
@@ -596,16 +675,20 @@ function gamepad(dt) {
 }
 function frame(now) {
   requestAnimationFrame(frame);
-  if (!view || !city) return;
+  if (!view || !city || document.hidden) return;
   const dt = Math.min((now - lastTime) / 1000, 0.1);
   lastTime = now;
   gamepad(dt);
+  if (!started) {
+    view.render();
+    return;
+  }
   if (started && !$("help-dialog").open) {
     view.pan(
       ((keys.has("KeyD") ? 1 : 0) - (keys.has("KeyA") ? 1 : 0)) * dt * 240,
       ((keys.has("KeyW") ? 1 : 0) - (keys.has("KeyS") ? 1 : 0)) * dt * 240,
     );
-    accumulator += shared ? 0 : dt * city.speed;
+    accumulator += dt * city.speed;
     let ticks = 0;
     while (accumulator >= 1 && ticks < 20) {
       const before = city.lots.filter((l) => l.grown).length;
@@ -614,7 +697,7 @@ function frame(now) {
       accumulator--;
       ticks++;
     }
-    const point = view.worldAt(mouse.x, mouse.y);
+    const point = tool !== "inspect" ? view.worldAt(mouse.x, mouse.y) : null;
     if (point) {
       if (tool === "road" && drag && !drag.painting) {
         const b = { x: snap(point.x), y: snap(point.y) };
@@ -667,7 +750,7 @@ function frame(now) {
   try {
     const [catalog, economyRules] = await Promise.all(
       ["catalog.json", "rules/economy.json"].map(async (path) => {
-        const response = await fetch(`./assets/${path}`);
+        const response = await fetch(assetUrl(`./assets/${path}`));
         if (!response.ok)
           throw Error(`A required game resource could not be loaded: ${path}`);
         return response.json();
@@ -675,12 +758,21 @@ function frame(now) {
     );
     city = new City(catalog, economyRules);
     view = new CityView(canvas, catalog);
-    await view.load();
+    if (!shared) await (modelsReady = view.load());
     view.sync(city);
     updateHud();
     if (shared) {
       regionClient = new RegionClient();
       await regionClient.start();
+      setInterval(() => {
+        if (!document.hidden)
+          void regionClient
+            .regions(true)
+            .then(() => {
+              if (!started) return regionChoices();
+            })
+            .catch((error) => toast(error.message));
+      }, 300000);
       regionView = new RegionView($("region-map"), (uid) => {
         $("region-site").value = String(uid);
         $("region-site").dispatchEvent(new Event("change"));
@@ -689,6 +781,7 @@ function frame(now) {
       await regionChoices();
       regionClient.addEventListener("change", (event) => {
         const message = event.detail;
+        if (document.hidden) return;
         if (message.type === "disconnected")
           toast("Region connection lost. Reconnecting…");
         if (message.type === "connected") {
@@ -701,14 +794,16 @@ function frame(now) {
         if (
           message.type === "city_changed" &&
           message.uid === selectedSite &&
+          message.region === selectedRegion &&
+          !pendingCommand &&
+          (message.revision === undefined ||
+            message.revision > serverRevision) &&
           !openingSite
         )
           void refreshCity().catch((error) => toast(error.message));
       });
       $("save").textContent = "Saved online";
       $("load").textContent = "Region";
-      for (const button of document.querySelectorAll("[data-speed]"))
-        button.hidden = true;
     }
     $("play").disabled = false;
     if (!shared) $("play").textContent = "Start city";

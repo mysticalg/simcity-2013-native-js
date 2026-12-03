@@ -1,3 +1,4 @@
+import { assetUrl } from "./assets.js";
 import * as THREE from "three";
 import { OrbitControls } from "../vendor/OrbitControls.js";
 import { HeightField } from "./terrain.js";
@@ -58,12 +59,16 @@ export class RegionView {
   }
   async load() {
     const base = "./assets/regions/cape-trinity/",
-      manifest = await (await fetch(base + "region.json")).json();
+      manifest = await (await fetch(assetUrl(base + "region.json"))).json();
     this.manifest = manifest;
     const [height, ecology, paths] = await Promise.all([
-      fetch(base + manifest.terrain.file).then((r) => r.arrayBuffer()),
-      fetch(base + manifest.ecology.file).then((r) => r.arrayBuffer()),
-      fetch(base + "0-paths.json").then((r) => r.json()),
+      fetch(assetUrl(base + manifest.terrain.file)).then((r) =>
+        r.arrayBuffer(),
+      ),
+      fetch(assetUrl(base + manifest.ecology.file)).then((r) =>
+        r.arrayBuffer(),
+      ),
+      fetch(assetUrl(base + "0-paths.json")).then((r) => r.json()),
     ]);
     this.terrain = new HeightField(height, manifest.terrain, manifest);
     const material = await terrainMaterial(
