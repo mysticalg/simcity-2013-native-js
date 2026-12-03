@@ -1,0 +1,70 @@
+// Original ribbon dimensions and UV intervals come from assets/roads/catalog.json.
+export const STREET_ENTRY = 0x13e5fc33;
+export const roadProfile = (catalog, road) =>
+  catalog?.paths[
+    (road.sourceEntry ?? STREET_ENTRY).toString(16).padStart(8, "0")
+  ];
+export const roadWidth = (catalog, road) =>
+  roadProfile(catalog, road)?.surfaceWidth || 8;
+
+// Batches share the original diffuse atlases. Terrain draping and chord arc lengths
+// are provisional; native junctions, grading, model sweeps and bridges are not here.
+export function roadSurfaces(roads, catalog, height = () => 0) {
+  const batches = new Map(),
+    fallback = [],
+    phases = new Map();
+  for (const road of roads) {
+    const profile = roadProfile(catalog, road);
+    if (!profile?.ribbons.length) {
+      fallback.push(road);
+      continue;
+    }
+    const dx = road.b.x - road.a.x,
+      dy = road.b.y - road.a.y,
+      length = Math.hypot(dx, dy);
+    if (!length) continue;
+    const tx = dx / length,
+      ty = dy / length,
+      key = road.sourceEntry ?? STREET_ENTRY;
+    const previous = phases.get(key);
+    const start =
+      previous &&
+      Math.hypot(previous.b.x - road.a.x, previous.b.y - road.a.y) < 0.01
+        ? previous.distance
+        : 0;
+    phases.set(key, { b: road.b, distance: start + length });
+    for (const ribbon of profile.ribbons) {
+      let batch = batches.get(ribbon.texture);
+      if (!batch)
+        batches.set(
+          ribbon.texture,
+          (batch = { positions: [], uv: [], indices: [] }),
+        );
+      const width = ribbon.worldSize[0] * ribbon.scale[0],
+        period = Math.abs(ribbon.worldSize[1]);
+      const steps = Math.max(1, Math.ceil(length / 8)),
+        across = Math.max(1, Math.ceil(Math.abs(width) / 8));
+      const base = batch.positions.length / 3;
+      for (let i = 0; i <= steps; i++)
+        for (let j = 0; j <= across; j++) {
+          const along = (length * i) / steps + ribbon.offset[1],
+            lateral = ribbon.offset[0] + width * (j / across - 0.5);
+          const x = road.a.x + tx * along + ty * lateral,
+            y = road.a.y + ty * along - tx * lateral;
+          batch.positions.push(x, y, height(x, y) + ribbon.offset[2] + 0.16);
+          batch.uv.push(
+            ribbon.uvStart[0] +
+              ((ribbon.uvEnd[0] - ribbon.uvStart[0]) * j) / across,
+            ribbon.uvStart[1] - (start + (length * i) / steps) / period,
+          );
+        }
+      for (let i = 0; i < steps; i++)
+        for (let j = 0; j < across; j++) {
+          const a = base + i * (across + 1) + j,
+            b = a + across + 1;
+          batch.indices.push(a, a + 1, b, b, a + 1, b + 1);
+        }
+    }
+  }
+  return { batches, fallback };
+}

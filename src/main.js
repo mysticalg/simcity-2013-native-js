@@ -66,6 +66,7 @@ async function refreshCity() {
   mine = snapshot.mine;
   if (snapshot.state) city.restore(snapshot.state);
   city.terrain = layout.terrain;
+  city.roadTypes = view.roadTypes;
   if (terrainSite !== site) {
     const material = await terrainMaterial(layout, view.renderer);
     if (

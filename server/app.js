@@ -40,6 +40,7 @@ export async function createRegionServer({
       "assets/regions/cape-trinity/region.json",
     ].map(jsonFile),
   );
+  const roadTypes = await jsonFile("assets/roads/catalog.json");
   const store = new RegionStore(database);
   const layouts = new Map(
     await Promise.all(
@@ -75,7 +76,7 @@ export async function createRegionServer({
       sites: region.sites,
     });
   const makeCity = (state, uid) => {
-    const city = new City(catalog, rules, layouts.get(uid));
+    const city = new City(catalog, rules, { ...layouts.get(uid), roadTypes });
     if (state) city.restore(state);
     return city;
   };

@@ -1,0 +1,11 @@
+# Recovered road surfaces
+
+`tools/recover_roads.py` reads the installed Game, Graphics and App DBPF packages without modifying them. The bundled `assets/roads/catalog.json` records property-resource TGI identities and SHA-256 receipts, inherited appearance components, offsets, rotations, scales, ribbon dimensions, atlas UV intervals and decoded original diffuse images. OpenSCP's MIT-licensed format implementation was used as a reference; its attribution remains in `third_party/OpenSCP`.
+
+The four avenue entries used by the three Cape Trinity city bootstraps have five supported horizontal ribbons and a 48-metre surface span. Low-density streets have three supported ribbons spanning 24 metres. Native original lane/median and pavement atlases are shared by two material batches. Repeat length uses the component's world-size Y field, independently of scale Y. Longitudinal UV phase continues across consecutive bootstrap segments of the same entry.
+
+The city renderer now uses these ribbons. New player streets identify the recovered low-density street entry, and parcel offset and road clearance use the same profiles on the client and server. Older roads lacking an entry use the low-density street profile. Existing player buildings are preserved; buildings placed beside the former narrow placeholder roads can overlap the corrected wider surface and may need rebuilding. No automatic relocation occurs.
+
+This is incomplete recovery. Curves still use sampled chords, ribbons drape over sampled terrain, joints are not the original junction geometry, and model sweeps, retaining walls, original road shaders, normal maps, grading and bridges remain unfinished. Construction price, the small road/parcel gap and road-access distance remain provisional. This does not implement the original traffic agents or regional trading simulation. Original unsupported components are recorded rather than presented as implemented. Dirt-road model geometry is not implemented.
+
+Road geometry rebuilds only when the road layout changes. Runtime loads only the two horizontal-ribbon atlases after entering a city, with content-hashed asset caching. The city save policy remains explicit Save city or optional five-minute autosave, off by default.

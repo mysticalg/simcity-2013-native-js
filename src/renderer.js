@@ -1,3 +1,4 @@
+import { roadSurfaces } from "./road-surfaces.js";
 import { assetUrl } from "./assets.js";
 import * as THREE from "three";
 import { OrbitControls } from "../vendor/OrbitControls.js";
@@ -205,6 +206,38 @@ export class CityView {
     this.ghostKey = null;
   }
   async load() {
+    this.roadTypes = await (
+      await fetch(assetUrl("./assets/roads/catalog.json"))
+    ).json();
+    this.roadMaterials = new Map();
+    const textures = new Set(
+      Object.values(this.roadTypes.paths).flatMap((p) =>
+        p.ribbons.map((r) => r.texture),
+      ),
+    );
+    await Promise.all(
+      [...textures].map(async (id) => {
+        const texture = await new THREE.TextureLoader().loadAsync(
+          assetUrl(`./assets/roads/${this.roadTypes.textures[id].file}`),
+        );
+        texture.colorSpace = THREE.SRGBColorSpace;
+        texture.wrapT = THREE.RepeatWrapping;
+        texture.anisotropy = Math.min(
+          4,
+          this.renderer.capabilities.getMaxAnisotropy(),
+        );
+        this.roadMaterials.set(
+          id,
+          new THREE.MeshStandardMaterial({
+            map: texture,
+            roughness: 1,
+            side: THREE.DoubleSide,
+          }),
+        );
+      }),
+    );
+    this.roadKey = null;
+    this.lastRevision = -1;
     await Promise.all(
       [...new Map(this.catalog.map((a) => [a.model, a])).values()].map(
         async (a) => {
@@ -490,7 +523,31 @@ export class CityView {
       this.roadKey = roadKey;
       this.clear(this.roads);
       const batches = [[], [], []];
-      for (const r of city.roads) {
+      const surfaces = roadSurfaces(
+        city.roads,
+        this.roadTypes,
+        (x, y) => this.terrain?.height(x, y) || 0,
+      );
+      for (const [texture, batch] of surfaces.batches) {
+        const geometry = new THREE.BufferGeometry();
+        geometry.setAttribute(
+          "position",
+          new THREE.Float32BufferAttribute(batch.positions, 3),
+        );
+        geometry.setAttribute(
+          "uv",
+          new THREE.Float32BufferAttribute(batch.uv, 2),
+        );
+        geometry.setIndex(batch.indices);
+        geometry.computeVertexNormals();
+        geometry.computeBoundingSphere();
+        const mesh = new THREE.Mesh(geometry, this.roadMaterials.get(texture));
+        mesh.receiveShadow = true;
+        mesh.userData.ephemeral = true;
+        mesh.userData.shared = true;
+        this.roads.add(mesh);
+      }
+      for (const r of surfaces.fallback) {
         batches[0].push(this.roadMesh(r.a, r.b, 11, 0xa8a79a, 0.02));
         batches[1].push(this.roadMesh(r.a, r.b, 8, 0x666964, 0.08));
         if (!r.gateway) {

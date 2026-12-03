@@ -1,3 +1,4 @@
+import { roadWidth, STREET_ENTRY } from "./road-surfaces.js";
 import { settleAdjustedBudget } from "./bin-rules.js";
 export const CITY_HALF = 1024;
 export const snap = (n, step = 8) => Math.round(n / step) * step;
@@ -27,6 +28,7 @@ export class City {
     this.economyRules = economyRules;
     this.catalog = catalog;
     this.terrain = site.terrain;
+    this.roadTypes = site.roadTypes;
     this.minute = 480;
     this.cash = 50000;
     this.tax = 9;
@@ -60,6 +62,20 @@ export class City {
   }
   asset(lot) {
     return this.catalog.find((a) => a.id === lot.asset);
+  }
+  roadWidth(road) {
+    return roadWidth(this.roadTypes, road);
+  }
+  roadClearance(lot, road) {
+    const size = this.asset(lot)?.size || [lot.w, lot.h];
+    const angle =
+      (lot.angle || 0) - Math.atan2(road.b.y - road.a.y, road.b.x - road.a.x);
+    return (
+      (Math.abs(Math.sin(angle)) * size[0]) / 2 +
+      (Math.abs(Math.cos(angle)) * size[1]) / 2 +
+      this.roadWidth(road) / 2 +
+      1
+    );
   }
   message(text) {
     this.events.unshift({ minute: this.minute, text });
@@ -113,14 +129,14 @@ export class City {
       return { ok: false, message: "Not enough simoleons." };
     for (const lot of this.lots) {
       const n = nearestOnRoad(lot, [{ a, b }]);
-      if (n.distance < (Math.abs(b.x - a.x) > 0 ? lot.h : lot.w) / 2 + 5)
+      if (n.distance < this.roadClearance(lot, { a, b }))
         return {
           ok: false,
           message: "Bulldoze the lot before laying a road here.",
         };
     }
     this.cash -= cost;
-    this.roads.push({ id: this.nextId++, a, b });
+    this.roads.push({ id: this.nextId++, a, b, sourceEntry: STREET_ENTRY });
     this.revision++;
     this.recompute();
     return { ok: true, message: `Road built · §${cost.toLocaleString()}` };
@@ -150,8 +166,14 @@ export class City {
         (point.x - near.point.x) * -dy + (point.y - near.point.y) * dx >= 0
           ? 1
           : -1;
-      x = near.road.a.x + dx * along - dy * side * (size[1] / 2 + 6);
-      y = near.road.a.y + dy * along + dx * side * (size[1] / 2 + 6);
+      x =
+        near.road.a.x +
+        dx * along -
+        dy * side * (size[1] / 2 + this.roadWidth(near.road) / 2 + 2);
+      y =
+        near.road.a.y +
+        dy * along +
+        dx * side * (size[1] / 2 + this.roadWidth(near.road) / 2 + 2);
       if (side < 0) angle += Math.PI;
     }
     const w =
@@ -196,14 +218,16 @@ export class City {
       return "This lot is occupied.";
     if (
       this.roads.some(
-        (r) =>
-          nearestOnRoad(lot, [r]).distance <
-          (Math.abs(r.a.x - r.b.x) > 0 ? lot.h : lot.w) / 2 + 3,
+        (r) => nearestOnRoad(lot, [r]).distance < this.roadClearance(lot, r),
       )
     )
       return "Keep the building clear of the road.";
     const near = nearestOnRoad(lot, this.roads);
-    if (!near || near.distance > Math.max(lot.w, lot.h) / 2 + 24)
+    if (
+      !near ||
+      near.distance >
+        Math.max(lot.w, lot.h) / 2 + this.roadWidth(near.road) / 2 + 20
+    )
       return "Place beside a road.";
     return "";
   }
@@ -297,7 +321,8 @@ export class City {
       lot.connected =
         !!n &&
         connected.has(n.road.id) &&
-        n.distance <= Math.max(lot.w, lot.h) / 2 + 24;
+        n.distance <=
+          Math.max(lot.w, lot.h) / 2 + this.roadWidth(n.road) / 2 + 20;
     }
     let population = 0,
       jobs = 0,
