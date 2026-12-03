@@ -5,6 +5,7 @@ import { resolve, extname, dirname } from "node:path";
 import { RegionStore } from "./store.js";
 import { City } from "../src/simulation.js";
 import { WebSocketServer } from "ws";
+import { HeightField, bootstrapRoads } from "../src/terrain.js";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const jsonFile = async (path) =>
@@ -28,9 +29,34 @@ export async function createRegionServer({
     ].map(jsonFile),
   );
   const store = new RegionStore(database);
+  const layouts = new Map(
+    await Promise.all(
+      region.sites.map(async (site) => {
+        const base = "assets/regions/cape-trinity/";
+        const [data, paths] = await Promise.all([
+          readFile(resolve(root, base + site.terrain.file)),
+          jsonFile(base + site.paths),
+        ]);
+        return [
+          site.uid,
+          {
+            terrain: new HeightField(
+              data.buffer.slice(
+                data.byteOffset,
+                data.byteOffset + data.byteLength,
+              ),
+              site.terrain,
+              region,
+            ),
+            roads: bootstrapRoads(paths.curves),
+          },
+        ];
+      }),
+    ),
+  );
   store.seedRegion({ ...region, sites: region.sites });
-  const makeCity = (state) => {
-    const city = new City(catalog, rules);
+  const makeCity = (state, uid) => {
+    const city = new City(catalog, rules, layouts.get(uid));
     if (state) city.restore(state);
     return city;
   };
@@ -144,7 +170,7 @@ export async function createRegionServer({
           regionId,
           uid,
           session.guest,
-          makeCity().serialize(),
+          makeCity(null, uid).serialize(),
         );
         if (result.ok)
           notify({ type: "region_changed", region: regionId, uid });
@@ -165,7 +191,7 @@ export async function createRegionServer({
         command.revision,
         command.id,
         (state) => {
-          const city = makeCity(state);
+          const city = makeCity(state, uid);
           let result;
           switch (command.type) {
             case "road":
@@ -261,7 +287,7 @@ export async function createRegionServer({
       if (!site.claimed) continue;
       try {
         store.advance(site.region, site.uid, (state) => {
-          const city = makeCity(state);
+          const city = makeCity(state, site.uid);
           city.tick();
           return city.serialize();
         });

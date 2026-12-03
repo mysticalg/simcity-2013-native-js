@@ -84,7 +84,8 @@ test("two HTTP guests share claims and server-validated city edits", async () =>
       1,
     );
     const saved = (await request(city, other)).data;
-    assert.equal(saved.state.roads.length, 2);
+    assert.equal(saved.state.roads.filter((r) => !r.gateway).length, 1);
+    assert.ok(saved.state.roads.filter((r) => r.sourceEntry).length > 100);
     assert.equal(saved.state.cash, 49488);
     assert.equal(
       (

@@ -21,11 +21,12 @@ export function nearestOnRoad(p, roads) {
 export const getProp = (asset, key, fallback = 0) =>
   Number(asset?.props[key] ?? fallback);
 export class City {
-  constructor(catalog, economyRules) {
+  constructor(catalog, economyRules, site = {}) {
     if (!economyRules?.debit || !economyRules?.credit)
       throw Error("Original budget rules are required.");
     this.economyRules = economyRules;
     this.catalog = catalog;
+    this.terrain = site.terrain;
     this.minute = 480;
     this.cash = 50000;
     this.tax = 9;
@@ -34,6 +35,10 @@ export class City {
     this.roads = [
       { id: 0, a: { x: 0, y: -1024 }, b: { x: 0, y: -128 }, gateway: true },
     ];
+    if (site.roads?.length) {
+      this.roads = structuredClone(site.roads);
+      this.nextId = Math.max(...this.roads.map((r) => r.id)) + 1;
+    }
     this.lots = [];
     this.events = [];
     this.stats = {
@@ -67,6 +72,23 @@ export class City {
     else b.x = a.x;
     const length = Math.hypot(a.x - b.x, a.y - b.y);
     if (length < 8) return { ok: false, message: "Drag to draw a road." };
+    if (this.terrain) {
+      const count = Math.ceil(length / 8);
+      for (let i = 0; i <= count; i++)
+        if (
+          !this.terrain.dryFootprint(
+            a.x + ((b.x - a.x) * i) / count,
+            a.y + ((b.y - a.y) * i) / count,
+            8,
+            8,
+          )
+        )
+          return {
+            ok: false,
+            message:
+              "This road crosses water. Bridges are not yet implemented.",
+          };
+    }
     if (
       [a, b].some((p) => Math.abs(p.x) > CITY_HALF || Math.abs(p.y) > CITY_HALF)
     )
@@ -142,6 +164,8 @@ export class City {
   }
   canPlace(lot) {
     if (!lot) return "This asset is unavailable.";
+    if (this.terrain && !this.terrain.dryFootprint(lot.x, lot.y, lot.w, lot.h))
+      return "This lot is in water.";
     if (
       Math.abs(lot.x) + lot.w / 2 > CITY_HALF ||
       Math.abs(lot.y) + lot.h / 2 > CITY_HALF
@@ -218,7 +242,9 @@ export class City {
     return { ok: false, message: "Select a lot or a city road to bulldoze." };
   }
   connectedRoads() {
-    const connected = new Set([0]);
+    const connected = new Set(
+      this.roads.filter((r) => r.gateway).map((r) => r.id),
+    );
     let changed = true;
     while (changed) {
       changed = false;
@@ -407,6 +433,18 @@ export class City {
   }
 }
 function crosses(r, t) {
+  const ux = r.b.x - r.a.x,
+    uy = r.b.y - r.a.y,
+    vx = t.b.x - t.a.x,
+    vy = t.b.y - t.a.y,
+    den = ux * vy - uy * vx;
+  if (Math.abs(den) > 1e-8) {
+    const dx = t.a.x - r.a.x,
+      dy = t.a.y - r.a.y,
+      a = (dx * vy - dy * vx) / den,
+      b = (dx * uy - dy * ux) / den;
+    return a >= 0 && a <= 1 && b >= 0 && b <= 1;
+  }
   const min = (a, b) => Math.min(a, b),
     max = (a, b) => Math.max(a, b);
   if (r.a.x === r.b.x && t.a.y === t.b.y)

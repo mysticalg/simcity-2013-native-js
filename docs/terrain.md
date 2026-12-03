@@ -1,0 +1,11 @@
+# Native region terrain integration
+
+Shared city gameplay now reads each site's original 256×256 F0 heightfield at 8 metres per sample. The decoder preserves little-endian unsigned samples and the installed game's conversion `worldZ = raw / 32 - 1024`. Display coordinates subtract Cape Trinity's original sea level, -870, so the water plane is display Z=0. High edges clamp to the last source sample; this does not invent a missing row of source data.
+
+The renderer tessellates the original height samples, grounds buildings at their lot centres, and drapes road and zone geometry onto the sampled surface. Cursor picking uses bounded heightfield ray marching and bisection rather than scanning every rendered terrain triangle. Sampling and picking use bilinear interpolation; the rendered triangles are piecewise planar, so small differences within a cell remain possible. Terrain colours, water material, foundations and grading are provisional; original detail textures and water shaders are not yet integrated.
+
+New shared cities start from their original visible avenue/entrance curves in the shipped EcoGame bootstrap, not the former test entrance. Curves are tessellated at approximately 8m control-polygon intervals and retained only where both endpoints lie within the city. Source entry IDs are kept on every segment. Original avenues are read-only regional connections. Road surfacing and widths are still the development renderer, not recovered ribbon materials; authored source elevations and bridge/junction geometry remain to be integrated. The local street connectivity calculation now handles intersections with arbitrary-angle segments.
+
+Both server and browser use the same height sampler. The server rejects underwater lot footprints and road samples without charging the guest; bridges are not yet implemented. This is a necessary construction constraint, not a reconstruction of the original terrain-grading and bridge systems.
+
+Existing SQL saves retain their stored roads. No automatic destructive migration replaces a player's old test-city road layout. New claims use the recovered bootstrap roads. Growth, traffic execution and much of utility/economic scheduling remain incomplete as described in the main README.

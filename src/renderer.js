@@ -57,6 +57,7 @@ export class CityView {
     );
     ground.receiveShadow = true;
     ground.position.z = -0.12;
+    this.ground = ground;
     this.scene.add(ground);
     const points = [
       [-1024, -1024],
@@ -76,6 +77,7 @@ export class CityView {
       ),
     );
     this.scene.children.at(-1).computeLineDistances();
+    this.boundary = this.scene.children.at(-1);
     this.roads = new THREE.Group();
     this.lots = new THREE.Group();
     this.scene.add(this.roads, this.lots);
@@ -99,6 +101,91 @@ export class CityView {
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
+  }
+  setTerrain(terrain, roads = []) {
+    this.terrain = terrain;
+    const size = 257,
+      positions = [],
+      indices = [],
+      colors = [];
+    for (let y = 0; y < size; y++)
+      for (let x = 0; x < size; x++) {
+        const wx = -1024 + x * 8,
+          wy = -1024 + y * 8,
+          z = terrain.height(wx, wy);
+        positions.push(wx, wy, z);
+        const slope =
+          Math.hypot(
+            terrain.height(wx + 8, wy) - terrain.height(wx - 8, wy),
+            terrain.height(wx, wy + 8) - terrain.height(wx, wy - 8),
+          ) / 16;
+        const color = new THREE.Color(
+          z < 2 ? 0xbab294 : slope > 0.8 ? 0x8f8c7c : 0x82945c,
+        );
+        colors.push(color.r, color.g, color.b);
+        if (x < size - 1 && y < size - 1) {
+          const a = y * size + x;
+          indices.push(a, a + 1, a + size, a + 1, a + size + 1, a + size);
+        }
+      }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute(
+      "position",
+      new THREE.Float32BufferAttribute(positions, 3),
+    );
+    geo.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+    geo.setIndex(indices);
+    geo.computeVertexNormals();
+    geo.computeBoundingSphere();
+    this.ground.geometry.dispose();
+    this.ground.material.dispose();
+    this.ground.geometry = geo;
+    this.ground.material = new THREE.MeshStandardMaterial({
+      vertexColors: true,
+      roughness: 1,
+    });
+    this.ground.position.z = 0;
+    if (!this.water) {
+      this.water = new THREE.Mesh(
+        new THREE.PlaneGeometry(2048, 2048),
+        new THREE.MeshStandardMaterial({
+          color: 0x387f95,
+          transparent: true,
+          opacity: 0.82,
+          roughness: 0.3,
+          metalness: 0.12,
+        }),
+      );
+      this.water.position.z = 0.02;
+      this.scene.add(this.water);
+    }
+    const edge = [];
+    for (let side = 0; side < 4; side++)
+      for (let i = 0; i <= 256; i++) {
+        const t = -1024 + i * 8,
+          [x, y] = [
+            [-1024, t],
+            [t, 1024],
+            [1024, -t],
+            [-t, -1024],
+          ][side];
+        edge.push(
+          new THREE.Vector3(x, y, Math.max(0.08, terrain.height(x, y) + 0.2)),
+        );
+      }
+    this.boundary.geometry.dispose();
+    this.boundary.geometry = new THREE.BufferGeometry().setFromPoints(edge);
+    this.boundary.computeLineDistances();
+    const road = roads[Math.floor(roads.length / 2)],
+      x = road?.b.x ?? 0,
+      y = road?.b.y ?? 0,
+      z = terrain.height(x, y);
+    this.controls.target.set(x, y, z);
+    this.camera.position.set(x + 390, y - 560, z + 430);
+    this.controls.update();
+    this.lastRevision = -1;
+    this.clear(this.ghost);
+    this.ghostKey = null;
   }
   async load() {
     await Promise.all(
@@ -241,6 +328,13 @@ export class CityView {
       (-(clientY - rect.top) / rect.height) * 2 + 1,
     );
     this.ray.setFromCamera(this.pointer, this.camera);
+    if (this.terrain) {
+      const point = this.terrain.intersectRay(
+        this.ray.ray.origin,
+        this.ray.ray.direction,
+      );
+      return point ? new THREE.Vector3(point.x, point.y, point.z) : null;
+    }
     return this.ray.ray.intersectPlane(this.plane, new THREE.Vector3());
   }
   clear(group) {
@@ -259,18 +353,40 @@ export class CityView {
       dy = b.y - a.y,
       len = Math.hypot(dx, dy);
     const mesh = new THREE.Mesh(
-      new THREE.PlaneGeometry(len, width),
+      new THREE.PlaneGeometry(len, width, Math.max(1, Math.ceil(len / 8)), 1),
       new THREE.MeshStandardMaterial({ color, roughness: 1 }),
     );
     mesh.position.set((a.x + b.x) / 2, (a.y + b.y) / 2, z);
     mesh.rotation.z = Math.atan2(dy, dx);
+    if (this.terrain) {
+      const positions = mesh.geometry.attributes.position,
+        c = Math.cos(mesh.rotation.z),
+        s = Math.sin(mesh.rotation.z);
+      for (let i = 0; i < positions.count; i++) {
+        const x = positions.getX(i),
+          y = positions.getY(i);
+        positions.setZ(
+          i,
+          this.terrain.height(
+            mesh.position.x + x * c - y * s,
+            mesh.position.y + x * s + y * c,
+          ),
+        );
+      }
+      mesh.geometry.computeVertexNormals();
+    }
     mesh.receiveShadow = true;
     mesh.userData.ephemeral = true;
     return mesh;
   }
   rectangle(lot, color, opacity = 0.4) {
     const mesh = new THREE.Mesh(
-      new THREE.PlaneGeometry(lot.w, lot.h),
+      new THREE.PlaneGeometry(
+        lot.w,
+        lot.h,
+        Math.max(1, Math.ceil(lot.w / 8)),
+        Math.max(1, Math.ceil(lot.h / 8)),
+      ),
       new THREE.MeshBasicMaterial({
         color,
         transparent: true,
@@ -279,6 +395,17 @@ export class CityView {
       }),
     );
     mesh.position.set(lot.x, lot.y, 0.25);
+    if (this.terrain) {
+      const positions = mesh.geometry.attributes.position;
+      for (let i = 0; i < positions.count; i++)
+        positions.setZ(
+          i,
+          this.terrain.height(
+            lot.x + positions.getX(i),
+            lot.y + positions.getY(i),
+          ),
+        );
+    }
     mesh.userData.ephemeral = true;
     return mesh;
   }
@@ -304,7 +431,7 @@ export class CityView {
       const template = this.models.get(a.model);
       if (!template) continue;
       const root = new THREE.Group();
-      root.position.set(l.x, l.y, 0.15);
+      root.position.set(l.x, l.y, (this.terrain?.height(l.x, l.y) || 0) + 0.15);
       root.rotation.z = l.angle;
       const building = template.clone();
       const placement = Array.isArray(a.placement)

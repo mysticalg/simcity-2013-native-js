@@ -2,6 +2,30 @@ import { City, snap } from "./simulation.js";
 import { CityView } from "./renderer.js";
 import { PadInput } from "./input.js";
 import { RegionClient } from "./multiplayer.js";
+import { HeightField, bootstrapRoads } from "./terrain.js";
+const siteCache = new Map();
+let terrainSite;
+let openingSite=false;
+async function loadTerrainSite(uid) {
+  if (!siteCache.has(uid))
+    siteCache.set(
+      uid,
+      (async () => {
+        const base = "./assets/regions/cape-trinity/",
+          manifest = await (await fetch(base + "region.json")).json(),
+          site = manifest.sites.find((s) => s.uid === uid);
+        const [buffer, paths] = await Promise.all([
+          fetch(base + site.terrain.file).then((r) => r.arrayBuffer()),
+          fetch(base + site.paths).then((r) => r.json()),
+        ]);
+        return {
+          terrain: new HeightField(buffer, site.terrain, manifest),
+          roads: bootstrapRoads(paths.curves),
+        };
+      })(),
+    );
+  return siteCache.get(uid);
+}
 const shared = document.body.dataset.multiplayer === "true";
 let regionClient,
   selectedSite,
@@ -14,10 +38,16 @@ async function refreshCity() {
   const site = selectedSite,
     sequence = ++refreshSequence;
   const snapshot = await regionClient.city("cape-trinity", site);
+  const layout = await loadTerrainSite(site);
   if (site !== selectedSite || sequence !== refreshSequence) return;
   serverRevision = snapshot.revision;
   mine = snapshot.mine;
   if (snapshot.state) city.restore(JSON.stringify(snapshot.state));
+  city.terrain = layout.terrain;
+  if (terrainSite !== site) {
+    view.setTerrain(layout.terrain, layout.roads);
+    terrainSite = site;
+  }
   document.querySelector(".city-name").textContent =
     `${snapshot.name} · ${mine ? "Your city" : "Visiting"}`;
   $("tax").disabled = !mine;
@@ -337,6 +367,7 @@ for (const b of document.querySelectorAll("[data-speed]"))
   b.onclick = () => setSpeed(Number(b.dataset.speed));
 $("play").onclick = async () => {
   if (shared) {
+    openingSite=true;
     void unlockAudio().then(() => sound("select"));
     $("play").disabled = true;
     try {
@@ -349,11 +380,13 @@ $("play").onclick = async () => {
       }
       await refreshCity();
     } catch (error) {
+      openingSite=false;
       toast(error.message);
       await regionChoices();
       $("play").disabled = false;
       return;
     }
+    openingSite=false;
     $("play").disabled = false;
   }
   started = true;
@@ -587,11 +620,20 @@ function frame(now) {
   view.sync(city);
   const entrance = view.controls.target
     .clone()
-    .set(0, -128, 0)
+    .set(
+      shared ? (city.roads.find((r) => r.gateway)?.b.x ?? 0) : 0,
+      shared ? (city.roads.find((r) => r.gateway)?.b.y ?? -128) : -128,
+      shared
+        ? (city.terrain?.height(
+            city.roads.find((r) => r.gateway)?.b.x ?? 0,
+            city.roads.find((r) => r.gateway)?.b.y ?? -128,
+          ) ?? 0)
+        : 0,
+    )
     .project(view.camera);
   $("entrance").hidden =
     !started ||
-    city.roads.length > 1 ||
+    city.roads.some((r) => !r.gateway) ||
     Math.abs(entrance.x) > 1 ||
     Math.abs(entrance.y) > 1;
   $("entrance").style.left =
@@ -629,13 +671,13 @@ function frame(now) {
         if (message.type === "disconnected")
           toast("Region connection lost. Reconnecting…");
         if (message.type === "connected") {
-          if (selectedSite)
+          if (selectedSite && !openingSite)
             void refreshCity().catch((error) => toast(error.message));
           void regionChoices().catch((error) => toast(error.message));
         }
         if (message.type === "region_changed")
           void regionChoices().catch((error) => toast(error.message));
-        if (message.type === "city_changed" && message.uid === selectedSite)
+        if (message.type === "city_changed" && message.uid === selectedSite && !openingSite)
           void refreshCity().catch((error) => toast(error.message));
       });
       $("save").textContent = "Saved online";
