@@ -102,7 +102,7 @@ export class CityView {
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
   }
-  setTerrain(terrain, roads = []) {
+  setTerrain(terrain, roads = [], material) {
     this.terrain = terrain;
     const size = 257,
       positions = [],
@@ -140,10 +140,12 @@ export class CityView {
     this.ground.geometry.dispose();
     this.ground.material.dispose();
     this.ground.geometry = geo;
-    this.ground.material = new THREE.MeshStandardMaterial({
-      vertexColors: true,
-      roughness: 1,
-    });
+    this.ground.material =
+      material ??
+      new THREE.MeshStandardMaterial({
+        vertexColors: true,
+        roughness: 1,
+      });
     this.ground.position.z = 0;
     if (!this.water) {
       this.water = new THREE.Mesh(

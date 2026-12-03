@@ -1,0 +1,117 @@
+import * as THREE from "three";
+
+/** Native shader subset: original diffuse faces and installed getGrassAmount core.
+ * Noise/control masks, distant colour maps and original lighting remain incomplete.
+ */
+export async function terrainMaterial(layout, renderer) {
+  const { terrain, ecology, manifest, site } = layout;
+  const loader = new THREE.TextureLoader();
+  const details = await Promise.all(
+    ["dirt", "grass", "cliff", "sand"].map(async (slot) => {
+      const texture = await loader.loadAsync(
+        `./assets/regions/cape-trinity/${manifest.detailTextures[slot]}`,
+      );
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+      texture.anisotropy = Math.min(
+        8,
+        renderer.capabilities.getMaxAnisotropy(),
+      );
+      return texture;
+    }),
+  );
+  if (ecology.byteLength !== 128 * 128 * 4)
+    throw Error("Invalid original ecology field");
+  const eco = new THREE.DataTexture(
+    new Uint8Array(ecology),
+    128,
+    128,
+    THREE.RGBAFormat,
+  );
+  eco.magFilter = eco.minFilter = THREE.LinearFilter;
+  eco.generateMipmaps = false;
+  eco.needsUpdate = true;
+  const pixels = new Uint8Array(256 * 256 * 4);
+  for (let y = 0; y < 256; y++)
+    for (let x = 0; x < 256; x++) {
+      const wx = -1024 + x * 8,
+        wy = -1024 + y * 8;
+      const dx =
+          (terrain.height(wx + 8, wy) - terrain.height(wx - 8, wy)) /
+          (x === 0 || x === 255 ? 8 : 16),
+        dy =
+          (terrain.height(wx, wy + 8) - terrain.height(wx, wy - 8)) /
+          (y === 0 || y === 255 ? 8 : 16),
+        length = Math.hypot(dx, dy, 1),
+        at = (y * 256 + x) * 4;
+      pixels[at] = Math.round((0.5 - (dx / length) * 0.5) * 255);
+      pixels[at + 1] = Math.round((0.5 - (dy / length) * 0.5) * 255);
+      pixels[at + 2] = Math.round((0.5 + 0.5 / length) * 255);
+      pixels[at + 3] = 255;
+    }
+  const normals = new THREE.DataTexture(pixels, 256, 256, THREE.RGBAFormat);
+  normals.magFilter = normals.minFilter = THREE.LinearFilter;
+  normals.generateMipmaps = false;
+  normals.needsUpdate = true;
+  const material = new THREE.MeshStandardMaterial({ roughness: 1 });
+  material.name = "Recovered SimCity terrain diffuse";
+  material.userData.sourceTextures = manifest.detailTextures;
+  material.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, {
+      scDirt: { value: details[0] },
+      scGrass: { value: details[1] },
+      scCliff: { value: details[2] },
+      scSand: { value: details[3] },
+      scEco: { value: eco },
+      scNormals: { value: normals },
+      scOrigin: {
+        value: new THREE.Vector3(site.origin[0], site.origin[1], manifest.seaZ),
+      },
+    });
+    shader.vertexShader = shader.vertexShader
+      .replace("#include <common>", "#include <common>\nvarying vec3 scWorld;")
+      .replace(
+        "#include <begin_vertex>",
+        "#include <begin_vertex>\nscWorld=(modelMatrix*vec4(transformed,1.0)).xyz;",
+      );
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "#include <common>",
+        `#include <common>
+varying vec3 scWorld;
+uniform sampler2D scDirt,scGrass,scCliff,scSand,scEco,scNormals;
+uniform vec3 scOrigin;`,
+      )
+      .replace(
+        "#include <color_fragment>",
+        `#include <color_fragment>
+vec2 ecoUV=clamp((scWorld.xy+1024.0)/2048.0,0.0,1.0);
+vec3 ecoChannels=texture2D(scEco,ecoUV).rgb;
+vec2 normalUV=clamp((scWorld.xy+1028.0)/2048.0,0.0,1.0);
+vec3 terrainNormal=normalize(texture2D(scNormals,normalUV).rgb*2.0-1.0);
+float flatness=clamp(terrainNormal.z,0.0,1.0);
+flatness*=flatness;flatness*=flatness;flatness*=flatness;flatness*=flatness;
+float grass=sqrt(max(0.0,ecoChannels.r*ecoChannels.b))*flatness;
+// World projection and blend threshold follow the installed shader family.
+// Detail periods are the recovered shared constants; distance blending is pending.
+vec3 world=scWorld+scOrigin;
+vec2 detailUV=world.xy/30.0;
+vec3 ground=mix(texture2D(scDirt,detailUV).rgb,texture2D(scGrass,detailUV).rgb,grass);
+float beach=clamp(0.3-scWorld.z,0.0,1.0);
+ground=mix(ground,texture2D(scSand,detailUV).rgb,beach);
+vec3 weights=max(abs(terrainNormal)-0.15,vec3(0.0));
+weights/=max(dot(weights,vec3(1.0)),0.0001);
+vec3 cliffX=texture2D(scCliff,world.yz/40.0).rgb;
+vec3 cliffY=texture2D(scCliff,world.xz/40.0).rgb;
+diffuseColor.rgb=ground*weights.z+cliffX*weights.x+cliffY*weights.y;
+`,
+      );
+  };
+  material.customProgramCacheKey = () => "simcity-original-terrain-v1";
+  material.addEventListener("dispose", () => {
+    eco.dispose();
+    normals.dispose();
+    for (const texture of details) texture.dispose();
+  });
+  return material;
+}

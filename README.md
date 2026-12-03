@@ -6,6 +6,8 @@ An editable JavaScript/WebGL reconstruction using assets and unit configuration 
 
 ## Playable now
 
+Multiplayer development is the current focus. The SQL-backed server's `region.html` entry supports public Cape Trinity guest claims, read-only city visits and shared server-executed construction. Its cities use original heightfields, avenue curves, ecology fields and recovered ground textures. This runs locally and has passed two-browser checks; the public backend has not yet been deployed. See [server setup and limits](server/README.md) and [terrain recovery](docs/terrain.md). The Pages link above remains the earlier static playtest until shared hosting is connected.
+
 - Draw roads connected to the regional entrance; paint residential, commercial and industrial lots.
 - Grow original buildings, supply wind power and water, inspect connectivity, collect a budget and bulldoze lots or roads. The two original adjusted-budget resource records now run through native resource-bin arithmetic; their input totals and timing are still provisional.
 - Save and restore a city in browser storage. Autosave is kept separately.

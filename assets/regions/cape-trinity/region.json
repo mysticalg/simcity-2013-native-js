@@ -24,6 +24,15 @@
           -1024
         ]
       },
+      "ecology": {
+        "file": "1026-ecology.rgba",
+        "size": 128,
+        "spacing": 16,
+        "origin": [
+          -1024,
+          -1024
+        ]
+      },
       "maps": [
         {
           "id": "d779c976",
@@ -205,6 +214,15 @@
         "file": "1027-height.u16",
         "size": 256,
         "spacing": 8,
+        "origin": [
+          -1024,
+          -1024
+        ]
+      },
+      "ecology": {
+        "file": "1027-ecology.rgba",
+        "size": 128,
+        "spacing": 16,
         "origin": [
           -1024,
           -1024
@@ -396,6 +414,15 @@
           -1024
         ]
       },
+      "ecology": {
+        "file": "1028-ecology.rgba",
+        "size": 128,
+        "spacing": 16,
+        "origin": [
+          -1024,
+          -1024
+        ]
+      },
       "maps": [
         {
           "id": "d779c976",
@@ -567,6 +594,63 @@
     }
   ],
   "files": {
+    "terrain-shader-evidence.json": {
+      "bytes": 619,
+      "sha256": "f80ec4e76a3b054c93d37ae9402a6d83a584ba230015e59eff8046373867a987",
+      "source": null
+    },
+    "detail-dirt.png": {
+      "bytes": 160794,
+      "sha256": "c5d4d4ad7d429474c25e062ab4ffee6a106d68e2d50c93994244e3be2a75c75e",
+      "source": {
+        "package": "SimCity_App.package",
+        "tgi": [
+          "03e421ed",
+          "00000000",
+          "652665db"
+        ],
+        "rawSha256": "4f1e8aedd39b71f771ea2bb9d60105daa5fc45dc30c7caa33a89b04a586cee9e"
+      }
+    },
+    "detail-grass.png": {
+      "bytes": 164341,
+      "sha256": "3811f34e2932162c7f44a826585b643913475cfd4bcd66c1bf2d6c7dd65959c9",
+      "source": {
+        "package": "SimCity_App.package",
+        "tgi": [
+          "03e421ed",
+          "00000000",
+          "d85f0a84"
+        ],
+        "rawSha256": "9a1d35201f16dcb1e441d27a140d43fbd40e6dd243a8adb2bbd9d50af164edba"
+      }
+    },
+    "detail-cliff.png": {
+      "bytes": 142329,
+      "sha256": "ff5076c1ec343d4b6a976dff93e59287d14126f839fc21ed0d6b9413f38b0622",
+      "source": {
+        "package": "SimCity_App.package",
+        "tgi": [
+          "03e421ed",
+          "00000000",
+          "1549aab9"
+        ],
+        "rawSha256": "a7bd67c5e0601f477c5b6ffe88d7af93d63951408f198f9e4b55aa1200a2944a"
+      }
+    },
+    "detail-sand.png": {
+      "bytes": 132322,
+      "sha256": "bb3a8cb74a81b5fea0692b997dc60dc6b38519a083d121c0987c192a183c4b31",
+      "source": {
+        "package": "SimCity_App.package",
+        "tgi": [
+          "03e421ed",
+          "00000000",
+          "c7d28b18"
+        ],
+        "rawSha256": "178c4dd12ad06dbcdd1dcf50faee8450d598952cb275fde6bcac64050ebd9fea"
+      }
+    },
     "region-height.u16": {
       "bytes": 526338,
       "sha256": "5c47146ecb0582412ff4f74650bec5f85d65e77900dc32d6c48841930a0817f9",
@@ -770,6 +854,25 @@
       "sha256": "5345f2dfaa98e7fa2c028f62be5ab476e2e7153466fe665c0c8dc0f7d9431f9f",
       "source": null
     },
+    "1026-ecology.rgba": {
+      "bytes": 65536,
+      "sha256": "fb126fcbe8e6d6d06996a51b538d85bf5f63e95c13d0d48a1ff520369118a006",
+      "source": {
+        "package": "SimCity_RegionTerrain0.package",
+        "regionGroup": "c2a9c48f",
+        "channels": [
+          "soil",
+          "forest",
+          "groundwater",
+          "opaque"
+        ],
+        "origin": [
+          576,
+          -2880
+        ],
+        "spacing": 16
+      }
+    },
     "1027-paths.json": {
       "bytes": 35923,
       "sha256": "32097a034522abfb8be22e102839f4ab2873aba58b282864aa8ff63803a60814",
@@ -954,6 +1057,25 @@
       "sha256": "03ed599be131880ccaad82f27acfb9cea018c7671db2a26c22bbf6d4120c5a17",
       "source": null
     },
+    "1027-ecology.rgba": {
+      "bytes": 65536,
+      "sha256": "1e90f63c2569d554f72e9317a47b8ced53b44a5fed16e06572e1a03afcaafec4",
+      "source": {
+        "package": "SimCity_RegionTerrain0.package",
+        "regionGroup": "c2a9c48f",
+        "channels": [
+          "soil",
+          "forest",
+          "groundwater",
+          "opaque"
+        ],
+        "origin": [
+          1056,
+          1712
+        ],
+        "spacing": 16
+      }
+    },
     "1028-paths.json": {
       "bytes": 34901,
       "sha256": "daff2f88b96fcae8d3a77349ebf5eb6b04bd988484926cae471105a0759b2375",
@@ -1137,12 +1259,38 @@
       "bytes": 131072,
       "sha256": "c99a6c72c8c8b625099ea56c0783214846345b581bb92c70214146fb796dbf00",
       "source": null
+    },
+    "1028-ecology.rgba": {
+      "bytes": 65536,
+      "sha256": "73a318a880797e26625e0254643521db756395ed58e0a9583fa2d0578eece899",
+      "source": {
+        "package": "SimCity_RegionTerrain0.package",
+        "regionGroup": "c2a9c48f",
+        "channels": [
+          "soil",
+          "forest",
+          "groundwater",
+          "opaque"
+        ],
+        "origin": [
+          -3136,
+          1744
+        ],
+        "spacing": 16
+      }
     }
   },
   "limitations": [
     "Bootstrap prefix only; remaining runtime state is not yet decoded.",
     "Original traffic curves are geometry, not an implemented traffic simulation."
   ],
+  "shaderEvidence": "terrain-shader-evidence.json",
+  "detailTextures": {
+    "dirt": "detail-dirt.png",
+    "grass": "detail-grass.png",
+    "cliff": "detail-cliff.png",
+    "sand": "detail-sand.png"
+  },
   "terrain": {
     "file": "region-height.u16",
     "size": 513,

@@ -3,9 +3,10 @@ import { CityView } from "./renderer.js";
 import { PadInput } from "./input.js";
 import { RegionClient } from "./multiplayer.js";
 import { HeightField, bootstrapRoads } from "./terrain.js";
+import { terrainMaterial } from "./terrain-material.js";
 const siteCache = new Map();
 let terrainSite;
-let openingSite=false;
+let openingSite = false;
 async function loadTerrainSite(uid) {
   if (!siteCache.has(uid))
     siteCache.set(
@@ -14,13 +15,17 @@ async function loadTerrainSite(uid) {
         const base = "./assets/regions/cape-trinity/",
           manifest = await (await fetch(base + "region.json")).json(),
           site = manifest.sites.find((s) => s.uid === uid);
-        const [buffer, paths] = await Promise.all([
+        const [buffer, paths, ecology] = await Promise.all([
           fetch(base + site.terrain.file).then((r) => r.arrayBuffer()),
           fetch(base + site.paths).then((r) => r.json()),
+          fetch(base + site.ecology.file).then((r) => r.arrayBuffer()),
         ]);
         return {
           terrain: new HeightField(buffer, site.terrain, manifest),
           roads: bootstrapRoads(paths.curves),
+          ecology,
+          manifest,
+          site,
         };
       })(),
     );
@@ -45,7 +50,12 @@ async function refreshCity() {
   if (snapshot.state) city.restore(JSON.stringify(snapshot.state));
   city.terrain = layout.terrain;
   if (terrainSite !== site) {
-    view.setTerrain(layout.terrain, layout.roads);
+    const material = await terrainMaterial(layout, view.renderer);
+    if (site !== selectedSite || sequence !== refreshSequence) {
+      material.dispose();
+      return;
+    }
+    view.setTerrain(layout.terrain, layout.roads, material);
     terrainSite = site;
   }
   document.querySelector(".city-name").textContent =
@@ -367,7 +377,7 @@ for (const b of document.querySelectorAll("[data-speed]"))
   b.onclick = () => setSpeed(Number(b.dataset.speed));
 $("play").onclick = async () => {
   if (shared) {
-    openingSite=true;
+    openingSite = true;
     void unlockAudio().then(() => sound("select"));
     $("play").disabled = true;
     try {
@@ -380,13 +390,13 @@ $("play").onclick = async () => {
       }
       await refreshCity();
     } catch (error) {
-      openingSite=false;
+      openingSite = false;
       toast(error.message);
       await regionChoices();
       $("play").disabled = false;
       return;
     }
-    openingSite=false;
+    openingSite = false;
     $("play").disabled = false;
   }
   started = true;
@@ -677,7 +687,11 @@ function frame(now) {
         }
         if (message.type === "region_changed")
           void regionChoices().catch((error) => toast(error.message));
-        if (message.type === "city_changed" && message.uid === selectedSite && !openingSite)
+        if (
+          message.type === "city_changed" &&
+          message.uid === selectedSite &&
+          !openingSite
+        )
           void refreshCity().catch((error) => toast(error.message));
       });
       $("save").textContent = "Saved online";

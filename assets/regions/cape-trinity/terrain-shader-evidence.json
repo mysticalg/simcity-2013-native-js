@@ -1,0 +1,23 @@
+{
+  "package": "SimCity_App.package",
+  "tgi": [
+    "0469a3f7",
+    "40212002",
+    "00000002"
+  ],
+  "sha256": "7300404bc278f37468cee8a3a88c207d090812401ad44cde0a2e1a781503f38d",
+  "grassHelper": {
+    "offset": 496723,
+    "bytes": 779,
+    "sha256": "82d0bc6350d4f26f090ffc5fb5d708e449f0c969526ec858ac01a4ac2b0dda75",
+    "normalUpExponent": 16
+  },
+  "constants": {
+    "kTriPlanarGroundTilingDetail": 30.0,
+    "kTriPlanarCliffTilingDetail": 40.0,
+    "kTriPlanarBlendWeights": -0.15
+  },
+  "limitations": [
+    "Patchy noise, control masks, distance blending and original lighting are not yet reproduced."
+  ]
+}
