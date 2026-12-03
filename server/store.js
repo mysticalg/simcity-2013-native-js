@@ -1,14 +1,15 @@
-import { DatabaseSync } from 'node:sqlite';
-import { randomBytes, createHash } from 'node:crypto';
+import { DatabaseSync } from "node:sqlite";
+import { randomBytes, createHash } from "node:crypto";
 
-const digest = value => createHash('sha256').update(value).digest('hex');
-const token = () => randomBytes(32).toString('base64url');
+const digest = (value) => createHash("sha256").update(value).digest("hex");
+const token = () => randomBytes(32).toString("base64url");
 export class RegionStore {
   constructor(path, { now = () => Date.now(), sessionDays = 30 } = {}) {
     this.now = now;
     this.sessionMs = sessionDays * 86400000;
     this.db = new DatabaseSync(path);
-    this.db.exec(`PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;
+    this.db
+      .exec(`PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;
       CREATE TABLE IF NOT EXISTS guests(id TEXT PRIMARY KEY, created INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS sessions(hash TEXT PRIMARY KEY, guest TEXT NOT NULL REFERENCES guests(id), expires INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS regions(id TEXT PRIMARY KEY, name TEXT NOT NULL, template TEXT NOT NULL);
@@ -20,77 +21,133 @@ export class RegionStore {
         FOREIGN KEY(region,uid) REFERENCES sites(region,uid));`);
   }
   transaction(fn) {
-    this.db.exec('BEGIN IMMEDIATE');
-    try { const result = fn(); this.db.exec('COMMIT'); return result; }
-    catch (error) { this.db.exec('ROLLBACK'); throw error; }
+    this.db.exec("BEGIN IMMEDIATE");
+    try {
+      const result = fn();
+      this.db.exec("COMMIT");
+      return result;
+    } catch (error) {
+      this.db.exec("ROLLBACK");
+      throw error;
+    }
   }
   seedRegion({ id, name, template, sites }) {
     this.transaction(() => {
-      this.db.prepare('INSERT OR IGNORE INTO regions VALUES(?,?,?)').run(id,name,template);
-      const insert = this.db.prepare('INSERT OR IGNORE INTO sites(region,uid,name) VALUES(?,?,?)');
-      for (const site of sites) insert.run(id,site.uid,site.name);
+      this.db
+        .prepare("INSERT OR IGNORE INTO regions VALUES(?,?,?)")
+        .run(id, name, template);
+      const insert = this.db.prepare(
+        "INSERT OR IGNORE INTO sites(region,uid,name) VALUES(?,?,?)",
+      );
+      for (const site of sites) insert.run(id, site.uid, site.name);
     });
   }
   session(secret) {
-    if (typeof secret !== 'string' || secret.length > 128) return null;
-    return this.db.prepare('SELECT guest,expires FROM sessions WHERE hash=? AND expires>?')
-      .get(digest(secret),this.now()) ?? null;
+    if (typeof secret !== "string" || secret.length > 128) return null;
+    return (
+      this.db
+        .prepare(
+          "SELECT guest,expires FROM sessions WHERE hash=? AND expires>?",
+        )
+        .get(digest(secret), this.now()) ?? null
+    );
   }
   createSession() {
-    const secret = token(), guest = token(), now = this.now();
+    const secret = token(),
+      guest = token(),
+      now = this.now();
     this.transaction(() => {
-      this.db.prepare('INSERT INTO guests VALUES(?,?)').run(guest,now);
-      this.db.prepare('INSERT INTO sessions VALUES(?,?,?)').run(digest(secret),guest,now+this.sessionMs);
+      this.db.prepare("INSERT INTO guests VALUES(?,?)").run(guest, now);
+      this.db
+        .prepare("INSERT INTO sessions VALUES(?,?,?)")
+        .run(digest(secret), guest, now + this.sessionMs);
     });
-    return { secret, guest, expires: now+this.sessionMs };
+    return { secret, guest, expires: now + this.sessionMs };
   }
   listRegions(guest) {
-    return this.db.prepare('SELECT * FROM regions ORDER BY id').all().map(region => ({
-      ...region,
-      sites: this.db.prepare('SELECT uid,name,owner,revision,updated FROM sites WHERE region=? ORDER BY uid').all(region.id)
-        .map(({owner,...site}) => ({...site,claimed:!!owner,mine:owner===guest}))
-    }));
+    return this.db
+      .prepare("SELECT * FROM regions ORDER BY id")
+      .all()
+      .map((region) => ({
+        ...region,
+        sites: this.db
+          .prepare(
+            "SELECT uid,name,owner,revision,updated FROM sites WHERE region=? ORDER BY uid",
+          )
+          .all(region.id)
+          .map(({ owner, ...site }) => ({
+            ...site,
+            claimed: !!owner,
+            mine: owner === guest,
+          })),
+      }));
   }
   claim(region, uid, guest, initialState) {
     return this.transaction(() => {
-      const site = this.db.prepare('SELECT owner FROM sites WHERE region=? AND uid=?').get(region,uid);
-      if (!site) return {ok:false,code:'unknown_site'};
-      if (site.owner === guest) return {ok:true};
-      if (site.owner) return {ok:false,code:'already_claimed'};
-      this.db.prepare('UPDATE sites SET owner=?,state=?,updated=? WHERE region=? AND uid=? AND owner IS NULL')
-        .run(guest,initialState,this.now(),region,uid);
-      return {ok:true};
+      const site = this.db
+        .prepare("SELECT owner FROM sites WHERE region=? AND uid=?")
+        .get(region, uid);
+      if (!site) return { ok: false, code: "unknown_site" };
+      if (site.owner === guest) return { ok: true };
+      if (site.owner) return { ok: false, code: "already_claimed" };
+      this.db
+        .prepare(
+          "UPDATE sites SET owner=?,state=?,updated=? WHERE region=? AND uid=? AND owner IS NULL",
+        )
+        .run(guest, initialState, this.now(), region, uid);
+      return { ok: true };
     });
   }
-  city(region,uid) {
-    return this.db.prepare('SELECT * FROM sites WHERE region=? AND uid=?').get(region,uid) ?? null;
+  city(region, uid) {
+    return (
+      this.db
+        .prepare("SELECT * FROM sites WHERE region=? AND uid=?")
+        .get(region, uid) ?? null
+    );
   }
-  advance(region,uid,apply) {
-    return this.transaction(()=>{
-      const site=this.city(region,uid);
-      if(!site?.state)return false;
-      this.db.prepare('UPDATE sites SET state=?,updated=? WHERE region=? AND uid=?')
-        .run(apply(site.state),this.now(),region,uid);
+  advance(region, uid, apply) {
+    return this.transaction(() => {
+      const site = this.city(region, uid);
+      if (!site?.state) return false;
+      this.db
+        .prepare("UPDATE sites SET state=?,updated=? WHERE region=? AND uid=?")
+        .run(apply(site.state), this.now(), region, uid);
       return true;
     });
   }
   // Called only with a server-validated simulation command, never an uploaded browser save.
   edit(region, uid, guest, revision, actionId, apply) {
-    if (typeof actionId !== 'string' || !/^[a-zA-Z0-9_-]{8,80}$/.test(actionId))
-      return {ok:false,code:'invalid_action_id'};
+    if (typeof actionId !== "string" || !/^[a-zA-Z0-9_-]{8,80}$/.test(actionId))
+      return { ok: false, code: "invalid_action_id" };
     return this.transaction(() => {
-      const site = this.city(region,uid);
-      if (!site || site.owner !== guest) return {ok:false,code:'not_owner'};
-      const previous = this.db.prepare('SELECT guest,result FROM actions WHERE region=? AND uid=? AND id=?').get(region,uid,actionId);
-      if (previous) return previous.guest === guest ? JSON.parse(previous.result) : {ok:false,code:'invalid_action_id'};
-      if (revision !== site.revision) return {ok:false,code:'stale_revision',revision:site.revision};
-      const {state,result} = apply(site.state);
-      const response = {...result,revision:site.revision+1};
-      this.db.prepare('UPDATE sites SET state=?,revision=revision+1,updated=? WHERE region=? AND uid=?')
-        .run(state,this.now(),region,uid);
-      this.db.prepare('INSERT INTO actions VALUES(?,?,?,?,?)').run(region,uid,actionId,guest,JSON.stringify(response));
+      const site = this.city(region, uid);
+      if (!site || site.owner !== guest)
+        return { ok: false, code: "not_owner" };
+      const previous = this.db
+        .prepare(
+          "SELECT guest,result FROM actions WHERE region=? AND uid=? AND id=?",
+        )
+        .get(region, uid, actionId);
+      if (previous)
+        return previous.guest === guest
+          ? JSON.parse(previous.result)
+          : { ok: false, code: "invalid_action_id" };
+      if (revision !== site.revision)
+        return { ok: false, code: "stale_revision", revision: site.revision };
+      const { state, result } = apply(site.state);
+      const response = { ...result, revision: site.revision + 1 };
+      this.db
+        .prepare(
+          "UPDATE sites SET state=?,revision=revision+1,updated=? WHERE region=? AND uid=?",
+        )
+        .run(state, this.now(), region, uid);
+      this.db
+        .prepare("INSERT INTO actions VALUES(?,?,?,?,?)")
+        .run(region, uid, actionId, guest, JSON.stringify(response));
       return response;
     });
   }
-  close() { this.db.close(); }
+  close() {
+    this.db.close();
+  }
 }

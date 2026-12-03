@@ -1,6 +1,86 @@
 import { City, snap } from "./simulation.js";
 import { CityView } from "./renderer.js";
 import { PadInput } from "./input.js";
+import { RegionClient } from "./multiplayer.js";
+const shared = document.body.dataset.multiplayer === "true";
+let regionClient,
+  selectedSite,
+  serverRevision = 0,
+  mine = false,
+  commandQueue = Promise.resolve(),
+  refreshSequence = 0;
+async function refreshCity() {
+  if (!selectedSite) return;
+  const site = selectedSite,
+    sequence = ++refreshSequence;
+  const snapshot = await regionClient.city("cape-trinity", site);
+  if (site !== selectedSite || sequence !== refreshSequence) return;
+  serverRevision = snapshot.revision;
+  mine = snapshot.mine;
+  if (snapshot.state) city.restore(JSON.stringify(snapshot.state));
+  document.querySelector(".city-name").textContent =
+    `${snapshot.name} · ${mine ? "Your city" : "Visiting"}`;
+  $("tax").disabled = !mine;
+  for (const button of document.querySelectorAll("[data-tool]"))
+    button.disabled = !mine && button.dataset.tool !== "inspect";
+  if (!mine) setTool("inspect");
+  $("tax").value = city.tax;
+  $("tax-value").textContent = `${city.tax}%`;
+  view.sync(city);
+  updateHud();
+}
+function sharedCommand(command) {
+  const site = selectedSite;
+  commandQueue = commandQueue
+    .then(async () => {
+      if (!mine || site !== selectedSite) {
+        toast("Visit this city, or claim an available city to build.");
+        return;
+      }
+      const result = await regionClient.command(
+        "cape-trinity",
+        site,
+        serverRevision,
+        command,
+      );
+      await refreshCity();
+      toast(
+        result.message ||
+          {
+            stale_revision: "City changed in another tab. Try again.",
+            not_owner: "This city belongs to another guest.",
+          }[result.code] ||
+          (result.ok ? "Saved to the region." : "Action rejected."),
+      );
+      sound(result.ok ? "select" : "alert");
+    })
+    .catch((error) => toast(`Region connection: ${error.message}`));
+  return commandQueue;
+}
+async function regionChoices() {
+  const regions = await regionClient.regions(),
+    select = $("region-site"),
+    previous = select.value;
+  select.replaceChildren();
+  for (const site of regions[0].sites) {
+    const option = document.createElement("option");
+    option.value = site.uid;
+    option.textContent = `${site.name} — ${site.mine ? "Your city" : site.claimed ? "Visit city" : "Available to claim"}`;
+    select.append(option);
+  }
+  if ([...select.options].some((o) => o.value === previous))
+    select.value = previous;
+  const update = () => {
+    const site = regions[0].sites.find((s) => s.uid === Number(select.value));
+    $("play").textContent = site.mine
+      ? "Continue city"
+      : site.claimed
+        ? "Visit city"
+        : "Claim city & play";
+  };
+  select.onchange = update;
+  update();
+}
 const $ = (id) => document.getElementById(id),
   tools = ["inspect", "road", "r", "c", "i", "power", "water", "bulldoze"];
 const descriptions = {
@@ -139,6 +219,22 @@ function act(point) {
     inspect(point);
     return;
   }
+  if (shared) {
+    if (tool === "bulldoze") void sharedCommand({ type: "bulldoze", point });
+    else if (tool !== "road") {
+      const lot = city.parcel(point, tool, rotation),
+        token = lot ? `${lot.x},${lot.y},${tool}` : "";
+      if (token === lastPaint) return;
+      lastPaint = token;
+      void sharedCommand({
+        type: "plop",
+        point,
+        category: tool,
+        rotation: ((rotation % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2),
+      });
+    }
+    return;
+  }
   if (tool === "bulldoze") result = city.bulldoze(point);
   else if (tool !== "road") {
     const lot = city.parcel(point, tool, rotation);
@@ -159,6 +255,13 @@ function beginRoad(point) {
 }
 function finishRoad(point) {
   if (!drag || !point) return;
+  if (shared) {
+    void sharedCommand({ type: "road", a: drag, b: point });
+    drag = null;
+    padRoad = null;
+    view.showGhost(null);
+    return;
+  }
   const result = city.road(drag, point);
   toast(result.message);
   sound(result.ok ? "select" : "alert");
@@ -221,6 +324,10 @@ window.addEventListener("blur", () => {
 for (const b of document.querySelectorAll("[data-tool]"))
   b.onclick = () => setTool(b.dataset.tool);
 function setSpeed(speed) {
+  if (shared) {
+    toast("Shared cities run on the region clock.");
+    return;
+  }
   city.speed = speed;
   for (const b of document.querySelectorAll("[data-speed]"))
     b.classList.toggle("active", Number(b.dataset.speed) === speed);
@@ -229,10 +336,34 @@ function setSpeed(speed) {
 for (const b of document.querySelectorAll("[data-speed]"))
   b.onclick = () => setSpeed(Number(b.dataset.speed));
 $("play").onclick = async () => {
+  if (shared) {
+    void unlockAudio().then(() => sound("select"));
+    $("play").disabled = true;
+    try {
+      selectedSite = Number($("region-site").value);
+      const before = await regionClient.city("cape-trinity", selectedSite);
+      if (!before.claimed) {
+        const claim = await regionClient.claim("cape-trinity", selectedSite);
+        if (!claim.ok)
+          throw Error("Someone just claimed this site. Choose another city.");
+      }
+      await refreshCity();
+    } catch (error) {
+      toast(error.message);
+      await regionChoices();
+      $("play").disabled = false;
+      return;
+    }
+    $("play").disabled = false;
+  }
   started = true;
   $("start").hidden = true;
   $("start").style.display = "none";
-  toast("Draw your first road from the regional entrance.");
+  toast(
+    shared && !mine
+      ? "Visiting city. Return to Region to claim an available site."
+      : "Draw your first road from the regional entrance.",
+  );
   void unlockAudio().then(() => sound("select"));
 };
 $("mute").onclick = () => {
@@ -256,6 +387,10 @@ $("help").onclick = () => {
 };
 $("close-help").onclick = () => $("help-dialog").close();
 $("tax").oninput = (e) => {
+  if (shared) {
+    void sharedCommand({ type: "tax", value: Number(e.target.value) });
+    return;
+  }
   if (city) {
     city.tax = Number(e.target.value);
     city.recompute();
@@ -264,6 +399,13 @@ $("tax").oninput = (e) => {
   }
 };
 $("save").onclick = () => {
+  if (shared) {
+    void commandQueue
+      .then(() => refreshCity())
+      .then(() => toast("City edits are saved automatically to the region."))
+      .catch((error) => toast(error.message));
+    return;
+  }
   try {
     localStorage.setItem("simcity2013-native-city", city.serialize());
     toast("City saved in this browser.");
@@ -273,6 +415,15 @@ $("save").onclick = () => {
   }
 };
 $("load").onclick = () => {
+  if (shared) {
+    started = false;
+    drag = null;
+    padRoad = null;
+    $("start").hidden = false;
+    $("start").style.display = "";
+    void regionChoices().catch((error) => toast(error.message));
+    return;
+  }
   try {
     const save =
       localStorage.getItem("simcity2013-native-city") ||
@@ -322,6 +473,16 @@ function gamepad(dt) {
   }
   hadPad = true;
   if (!started) {
+    if (shared) {
+      const select = $("region-site");
+      if (input.pressed[12] || input.pressed[13]) {
+        select.selectedIndex =
+          (select.selectedIndex +
+            (input.pressed[13] ? 1 : select.options.length - 1)) %
+          select.options.length;
+        select.dispatchEvent(new Event("change"));
+      }
+    }
     if (input.pressed[0] && !$("play").disabled) $("play").click();
     return;
   }
@@ -395,7 +556,7 @@ function frame(now) {
       ((keys.has("KeyD") ? 1 : 0) - (keys.has("KeyA") ? 1 : 0)) * dt * 240,
       ((keys.has("KeyW") ? 1 : 0) - (keys.has("KeyS") ? 1 : 0)) * dt * 240,
     );
-    accumulator += dt * city.speed;
+    accumulator += shared ? 0 : dt * city.speed;
     let ticks = 0;
     while (accumulator >= 1 && ticks < 20) {
       const before = city.lots.filter((l) => l.grown).length;
@@ -416,7 +577,7 @@ function frame(now) {
         view.showGhost(lot, !city.canPlace(lot));
       } else view.showGhost(null);
     }
-    if (now - lastSave > 30000) {
+    if (!shared && now - lastSave > 30000) {
       try {
         localStorage.setItem("simcity2013-native-autosave", city.serialize());
       } catch {}
@@ -459,10 +620,33 @@ function frame(now) {
     await view.load();
     view.sync(city);
     updateHud();
+    if (shared) {
+      regionClient = new RegionClient();
+      await regionClient.start();
+      await regionChoices();
+      regionClient.addEventListener("change", (event) => {
+        const message = event.detail;
+        if (message.type === "disconnected")
+          toast("Region connection lost. Reconnecting…");
+        if (message.type === "connected") {
+          if (selectedSite)
+            void refreshCity().catch((error) => toast(error.message));
+          void regionChoices().catch((error) => toast(error.message));
+        }
+        if (message.type === "region_changed")
+          void regionChoices().catch((error) => toast(error.message));
+        if (message.type === "city_changed" && message.uid === selectedSite)
+          void refreshCity().catch((error) => toast(error.message));
+      });
+      $("save").textContent = "Saved online";
+      $("load").textContent = "Region";
+      for (const button of document.querySelectorAll("[data-speed]"))
+        button.hidden = true;
+    }
     $("play").disabled = false;
-    $("play").textContent = "Start city";
+    if (!shared) $("play").textContent = "Start city";
     toast("Original assets loaded.");
-    window.simcityDev = { city, view, setTool };
+    window.simcityDev = { city, view, setTool, sharedCommand, refreshCity };
     requestAnimationFrame(frame);
   } catch (e) {
     console.error(e);
