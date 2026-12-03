@@ -1,14 +1,26 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-build="__SIMCITY_BUILD__">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#143d52" />
     <title>SimCity · Native browser development</title>
     <link rel="icon" href="./assets/ui/r.png" />
-    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./style.css?v=__SIMCITY_BUILD__" />
     <script type="importmap">
-      { "imports": { "three": "./vendor/three.module.js" } }
+      { "imports": {
+        "three": "./vendor/three.module.js?v=__SIMCITY_BUILD__",
+        "./vendor/three.core.js": "./vendor/three.core.js?v=__SIMCITY_BUILD__",
+        "./vendor/OrbitControls.js": "./vendor/OrbitControls.js?v=__SIMCITY_BUILD__",
+        "./src/bin-rules.js": "./src/bin-rules.js?v=__SIMCITY_BUILD__",
+        "./src/input.js": "./src/input.js?v=__SIMCITY_BUILD__",
+        "./src/multiplayer.js": "./src/multiplayer.js?v=__SIMCITY_BUILD__",
+        "./src/region-view.js": "./src/region-view.js?v=__SIMCITY_BUILD__",
+        "./src/renderer.js": "./src/renderer.js?v=__SIMCITY_BUILD__",
+        "./src/simulation.js": "./src/simulation.js?v=__SIMCITY_BUILD__",
+        "./src/terrain-material.js": "./src/terrain-material.js?v=__SIMCITY_BUILD__",
+        "./src/terrain.js": "./src/terrain.js?v=__SIMCITY_BUILD__"
+      } }
     </script>
   </head>
   <body data-multiplayer="true">
@@ -187,6 +199,6 @@
         ><button id="close-help" class="primary">Return to city</button>
       </dialog>
     </main>
-    <script type="module" src="./src/main.js"></script>
+    <script type="module" src="./src/main.js?v=__SIMCITY_BUILD__"></script>
   </body>
 </html>

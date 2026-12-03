@@ -24,6 +24,8 @@ export async function createRegionServer({
 } = {}) {
   if (!/^\/[a-zA-Z0-9/_-]*$/.test(cookiePath))
     throw Error("Invalid session cookie path");
+  const release=await readFile(resolve(root,'.release-id'),'utf8').catch(()=> 'local');
+  const build=/^[0-9a-f]{40}$/.test(release.trim())?release.trim():'local';
   const [catalog, rules, region] = await Promise.all(
     [
       "assets/catalog.json",
@@ -114,7 +116,8 @@ export async function createRegionServer({
           )
         )
           return send(res, 404, { error: "not_found" });
-        const data = await readFile(file);
+        let data = await readFile(file);
+        if(extname(file)==='.html')data=Buffer.from(data.toString('utf8').replaceAll('__SIMCITY_BUILD__',build));
         const type =
           {
             ".html": "text/html",
@@ -128,6 +131,7 @@ export async function createRegionServer({
         res.writeHead(200, {
           "Content-Type": type,
           "X-Content-Type-Options": "nosniff",
+          "Cache-Control": "no-store",
         });
         return res.end(req.method === "HEAD" ? undefined : data);
       }
