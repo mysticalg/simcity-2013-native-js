@@ -66,6 +66,11 @@ export class City {
     this.events.length = Math.min(this.events.length, 16);
   }
   road(a, b) {
+    if (this.roads.length >= 5000)
+      return {
+        ok: false,
+        message: "This development city has reached its road limit.",
+      };
     a = { x: snap(a.x), y: snap(a.y) };
     b = { x: snap(b.x), y: snap(b.y) };
     if (Math.abs(b.x - a.x) >= Math.abs(b.y - a.y)) b.y = a.y;
@@ -193,6 +198,11 @@ export class City {
     return "";
   }
   plop(point, category, rotation = 0) {
+    if (this.lots.length >= 5000)
+      return {
+        ok: false,
+        message: "This development city has reached its lot limit.",
+      };
     const lot = this.parcel(point, category, rotation),
       reason = this.canPlace(lot);
     if (reason) return { ok: false, message: reason };

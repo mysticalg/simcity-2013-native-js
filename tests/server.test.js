@@ -3,6 +3,64 @@ import assert from "node:assert/strict";
 import { createRegionServer } from "../server/app.js";
 import { WebSocket } from "ws";
 import { once } from "node:events";
+import { createServer, request as httpRequest } from "node:http";
+
+test("prefix-stripping proxy serves the game with a path-scoped guest cookie", async () => {
+  const backend = await createRegionServer({ cookiePath: "/simcity/" });
+  await new Promise((resolve) =>
+    backend.server.listen(0, "127.0.0.1", resolve),
+  );
+  const proxy = createServer((req, res) => {
+    if (!req.url.startsWith("/simcity/")) {
+      res.writeHead(404).end();
+      return;
+    }
+    const forward = httpRequest(
+      {
+        hostname: "127.0.0.1",
+        port: backend.server.address().port,
+        path: req.url.slice("/simcity".length),
+        method: req.method,
+        headers: req.headers,
+      },
+      (response) => {
+        res.writeHead(response.statusCode, response.headers);
+        response.pipe(res);
+      },
+    );
+    forward.on("error", () => res.writeHead(502).end());
+    req.pipe(forward);
+  });
+  await new Promise((resolve) => proxy.listen(0, "127.0.0.1", resolve));
+  const origin = `http://127.0.0.1:${proxy.address().port}`;
+  try {
+    const html = await fetch(origin + "/simcity/");
+    assert.match(await html.text(), /id="region-map"/);
+    const session = await fetch(origin + "/simcity/api/session", {
+      method: "POST",
+      headers: { Origin: origin },
+    });
+    assert.equal(session.status, 200);
+    assert.match(session.headers.get("set-cookie"), /Path=\/simcity\/;/);
+    const cookie = session.headers.get("set-cookie").split(";")[0];
+    const regions = await fetch(origin + "/simcity/api/regions", {
+      headers: { Cookie: cookie },
+    });
+    assert.equal((await regions.json())[0].name, "Cape Trinity");
+    assert.equal(
+      (await fetch(origin + "/simcity/src/region-view.js")).status,
+      200,
+    );
+    assert.equal(
+      (await fetch(origin + "/simcity/assets/regions/cape-trinity/region.json"))
+        .status,
+      200,
+    );
+  } finally {
+    await new Promise((resolve) => proxy.close(resolve));
+    await backend.close();
+  }
+});
 
 test("two HTTP guests share claims and server-validated city edits", async () => {
   const { server, close } = await createRegionServer();

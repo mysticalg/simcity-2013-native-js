@@ -20,7 +20,10 @@ export async function createRegionServer({
   database = ":memory:",
   origin,
   secure = false,
+  cookiePath = "/",
 } = {}) {
+  if (!/^\/[a-zA-Z0-9/_-]*$/.test(cookiePath))
+    throw Error("Invalid session cookie path");
   const [catalog, rules, region] = await Promise.all(
     [
       "assets/catalog.json",
@@ -138,7 +141,7 @@ export async function createRegionServer({
           session = created;
           res.setHeader(
             "Set-Cookie",
-            `simcity_session=${created.secret}; Path=/; HttpOnly; SameSite=Strict; Max-Age=2592000${secure ? "; Secure" : ""}`,
+            `simcity_session=${created.secret}; Path=${cookiePath}; HttpOnly; SameSite=Strict; Max-Age=2592000${secure ? "; Secure" : ""}`,
           );
         }
         return send(res, 200, { ok: true });
@@ -319,6 +322,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     database,
     origin: process.env.SIMCITY_ORIGIN,
     secure: process.env.SIMCITY_SECURE === "1",
+    cookiePath: process.env.SIMCITY_COOKIE_PATH || "/",
   });
   server.listen(Number(process.env.PORT || 8194), "127.0.0.1", () =>
     console.log("SimCity region server listening on loopback"),
