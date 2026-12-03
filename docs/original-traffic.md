@@ -1,6 +1,6 @@
 # Traffic recovery status
 
-`tools/recover_traffic.py` reads the newest installed `SimCityUserData/EcoGame/SimCity-Scripts_*.package` in place. It follows property inheritance with cycle checks, validates aligned lane-table columns, and bundles `assets/roads/traffic.json`. The current extraction contains seven road profiles, 196 car-agent speed profiles and 355 source-property SHA-256 receipts. The source installation is never written.
+`tools/recover_traffic.py` reads the newest installed `SimCityUserData/EcoGame/SimCity-Scripts_*.package` in place. It follows property inheritance with cycle checks, validates aligned lane-table columns, and bundles `assets/roads/traffic.json`. The current extraction contains seven road profiles, 196 car-agent speed profiles and 517 source-property SHA-256 receipts. The source installation is never written.
 
 Recovered original simulation values:
 
@@ -20,3 +20,6 @@ Car-agent group `40e0c600` and template group `48e0c600` provide handler `0a31a7
 The graph is a native JavaScript reconstruction, **not recovered original pathfinder code**. Its planar junctions, endpoint tolerance and distance-only route choice are provisional. Native turn restrictions, elevated crossings, lane changing, vehicle spacing, acceleration, signal timing, congestion, demand/commuter generation, destination selection, regional traffic exchange and the original scheduler remain incomplete. Graph reachability therefore does not establish faithful original traffic simulation.
 
 The graph is cached by road layout and rebuilt on construction or demolition, not every simulation tick. It is derived locally and does not add traffic sync packets or database writes. Save remains manual or optional five-minute autosave, off by default. No decorative cars or fabricated trips are used as substitutes for the missing behavior.
+
+
+Transport path filters and the smaller live data file are now implemented; see [destination and filter recovery](original-destinations.md). Full original traffic behavior remains unfinished.

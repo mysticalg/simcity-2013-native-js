@@ -41,7 +41,7 @@ export async function createRegionServer({
     ].map(jsonFile),
   );
   const roadTypes = await jsonFile("assets/roads/catalog.json");
-  const trafficRules = await jsonFile("assets/roads/traffic.json");
+  const trafficRules = await jsonFile("assets/roads/traffic-runtime.json");
   const store = new RegionStore(database);
   const layouts = new Map(
     await Promise.all(

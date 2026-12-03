@@ -6,7 +6,17 @@ from properties import props
 
 def recover(root, output):
     source=max((root/'SimCityUserData/EcoGame').glob('SimCity-Scripts_*.package'),key=lambda p:int(p.stem.rsplit('_',1)[1]))
-    package=Package(source);receipts={};cache={}
+    package=Package(source);graphics=Package(root/'SimCityData/SimCity_Game.package');receipts={};cache={};visual_cache={}
+    def visual(group,instance,seen=()):
+        key=(0xb1b104,group,instance)
+        if key in visual_cache:return visual_cache[key]
+        if key in seen:raise ValueError('Cyclic transport visual inheritance')
+        if key not in graphics.index:return None
+        raw=graphics.get(key);value=props(raw);parent=value.get('00b2cccb')
+        base=visual(parent[2] or group,parent[0],seen+(key,)) if parent else {}
+        if base is None:raise ValueError('Missing transport visual parent')
+        receipts[':'.join(f'{n:08x}' for n in key)]={'package':graphics.path.name,'sha256':hashlib.sha256(raw).hexdigest()}
+        visual_cache[key]={**base,**value};return visual_cache[key]
     def flat(group,instance,seen=()):
         if (group,instance) in seen:raise ValueError('Cyclic eco-path inheritance')
         key=(0xb1b104,group,instance)
@@ -35,9 +45,12 @@ def recover(root, output):
         if v.get('0a31a734',[0])[0]!=0x54abdf8c:continue
         speed=v.get('0a2f86e4')
         if not isinstance(speed,(int,float)) or not math.isfinite(speed):raise ValueError('Invalid car-agent speed')
-        agents[f'{g:08x}:{i:08x}']={'maxSpeed':speed,'handler':0x54abdf8c}
+        view=visual(g+0x10000,i)
+        agents[f'{g:08x}:{i:08x}']={'maxSpeed':speed,'handler':0x54abdf8c,'pathFilterKnown':view is not None,'pathFilter':view['0eb22775'][0] if view and '0eb22775' in view else None}
     result=dict(format=1,paths=paths,carAgents=agents,sources=receipts,limitations=['Lane table fields and agent speed values are recovered; the original movement scheduler, routing costs, lane changes, intersections and congestion are not implemented.','The 0bd81a30 column is retained without interpreting its meaning. Unit-cost arithmetic still uses sampled straight road lengths and provisional rounding, not original grading or bridge charges.'])
     output.parent.mkdir(parents=True,exist_ok=True);output.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8',newline='\n')
+    runtime=dict(format=1,paths=paths,carAgents={'40e0c600:66b91bdf':agents['40e0c600:66b91bdf']})
+    output.with_name(output.stem+'-runtime.json').write_text(json.dumps(runtime,separators=(',',':'))+'\n',encoding='utf-8',newline='\n')
     return result
 
 if __name__=='__main__':

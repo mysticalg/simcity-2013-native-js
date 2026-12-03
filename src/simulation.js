@@ -299,7 +299,12 @@ export class City {
   connectedRoads() {
     const key = JSON.stringify(this.roads) + !!this.trafficRules;
     if (this.connectionKey === key) return this.connectionCache;
-    this.roadNetwork = buildRoadNetwork(this.roads, this.trafficRules);
+    this.roadNetwork = buildRoadNetwork(
+      this.roads,
+      this.trafficRules,
+      undefined,
+      this.trafficRules?.carAgents["40e0c600:66b91bdf"],
+    );
     this.connectionKey = key;
     this.connectionCache = this.roadNetwork.reachableRoads;
     return this.connectionCache;

@@ -6,13 +6,36 @@ export function laneTable(rules, road, handler = CAR_HANDLER) {
   ]?.rows.find((row) => row.handler === handler);
 }
 const dot = (a, b) => a.x * b.x + a.y * b.y;
+export function transportAllowsPath(rules, road, transport) {
+  if (!transport?.pathFilterKnown)
+    throw Error("Missing original transport path-filter declaration");
+  const path =
+    rules?.paths[
+      (road.sourceEntry ?? STREET_ENTRY).toString(16).padStart(8, "0")
+    ];
+  if (!path) return false;
+  return (
+    transport.pathFilter === null || path.filters.includes(transport.pathFilter)
+  );
+}
 const cross = (a, b) => a.x * b.y - a.y * b.x;
 const sub = (a, b) => ({ x: a.x - b.x, y: a.y - b.y });
 // Native lane availability; provisional planar junction and shortest-distance routing.
 // This derived graph is rebuilt only after geometry changes and is never networked.
-export function buildRoadNetwork(roads, rules, handler = CAR_HANDLER) {
+export function buildRoadNetwork(
+  roads,
+  rules,
+  handler = CAR_HANDLER,
+  transport,
+) {
+  if (transport && (!rules || !transport.pathFilterKnown))
+    throw Error("Missing original transport path-filter declaration");
+  handler = transport?.handler ?? handler;
   const eligible = roads.filter((r) =>
-    rules ? (laneTable(rules, r, handler)?.lanesPerDirection || 0) > 0 : true,
+    rules
+      ? (laneTable(rules, r, handler)?.lanesPerDirection || 0) > 0 &&
+        (!transport || transportAllowsPath(rules, r, transport))
+      : true,
   );
   const cuts = eligible.map(() => [0, 1]),
     grid = new Map(),

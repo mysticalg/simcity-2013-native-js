@@ -1,0 +1,63 @@
+// Verified admission subset. This does not choose a destination or deliver an agent.
+export function sinkAdmission(sink, unit, handler) {
+  if (
+    sink.unsupportedProperties.length ||
+    sink.modifierAmount ||
+    (sink.modifierResource && sink.modifierResource[0])
+  )
+    throw Error("Unsupported original sink modifier or property");
+  if (typeof unit.simulating !== "boolean")
+    throw Error("Missing native unit simulation state");
+  if (!unit.simulating) return { capacity: 0, reason: "not-simulating" };
+  if (!sink.handlers.length) throw Error("Undecoded sink handler admission");
+  if (!sink.handlers.includes(handler))
+    return { capacity: 0, reason: "handler" };
+  if (typeof unit.localFlags !== "bigint")
+    throw Error("Missing native unit flag state");
+  for (const test of sink.flagTests)
+    if (Boolean(unit.localFlags & (1n << BigInt(test.bit))) !== test.value)
+      return { capacity: 0, reason: "flags", bit: test.bit };
+  for (const test of sink.binTests) {
+    const bin = unit.local?.get(test.resource);
+    if (!bin) throw Error("Missing native sink test bin");
+    if (bin.amount === (test.invert ? bin.capacity : 0))
+      return { capacity: 0, reason: "bin-test", resource: test.resource };
+  }
+  if (sink.resource === null)
+    return { capacity: 10, reason: "no-key-resource" };
+  if (sink.connected && !Array.isArray(unit.connected))
+    throw Error("Missing explicit native connected-unit state");
+  const providers = sink.connected
+    ? [...new Set([unit, ...unit.connected])]
+    : [unit];
+  let capacity = 0,
+    amount = 0,
+    found = false;
+  for (const provider of providers) {
+    const bin = provider.local?.get(sink.resource);
+    if (!bin) continue;
+    found = true;
+    capacity += bin.capacity;
+    amount += bin.amount;
+  }
+  if (!found) throw Error("Missing native sink key bin");
+  if (capacity > 0x7fffffff || amount > 0x7fffffff)
+    throw Error("Unsupported connected sink integer overflow");
+  const available = sink.invert ? capacity - amount : amount;
+  return { capacity: available, reason: available ? "available" : "full" };
+}
+
+// Preserve each registration's delivery rule/key. Equal sink IDs can be distinct slots.
+export function admittedSinkBindings(data, asset, unit, handler) {
+  const bindings = data.bindings[asset];
+  if (!bindings) throw Error("Missing original unit sink bindings");
+  const result = [];
+  for (const binding of bindings) {
+    const sink = data.sinks[binding.sink];
+    if (!sink) throw Error("Unresolved original sink entry");
+    const admission = sinkAdmission(sink, unit, handler);
+    if (admission.capacity)
+      result.push({ ...binding, capacity: admission.capacity });
+  }
+  return result;
+}
