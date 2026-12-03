@@ -3,6 +3,33 @@ const scopes = ["local", "nearby", "map", "global"];
 const word = (words) =>
   BigInt(words?.[0] >>> 0) | (BigInt(words?.[1] >>> 0) << 32n);
 
+// Resolve only known direct input/output substitutions from supplied native bins.
+// This does not initialize bins, specialize properties or schedule a rule.
+export function specializeUnitRule(rule, context) {
+  if (!rule.fromBinCount) return rule;
+  const rows = rule.fromBinOperations;
+  if (!Array.isArray(rows) || rows.length !== rule.fromBinCount)
+    throw Error("Missing decoded dynamic bin operations");
+  const copy = structuredClone(rule);
+  for (const row of rows) {
+    if (row.rawSourceFlags !== (row.sourceScopeIndex | (row.readRemainingCapacity ? 16 : 0)) ||
+        row.rawTargetFlags !== (row.targetScopeIndex | (row.writeMode << 4)) ||
+        !scopes[row.sourceScopeIndex] || !scopes[row.targetScopeIndex] ||
+        ![0, 2].includes(row.writeMode))
+      throw Error("Unsupported dynamic bin substitution");
+    const bin = context[scopes[row.sourceScopeIndex]]?.get(row.sourceResource);
+    const operation = copy.scopes[scopes[row.targetScopeIndex]]?.[row.targetOperationIndex];
+    if (!bin || !operation) throw Error("Missing dynamic source bin or target operation");
+    const value = row.readRemainingCapacity ? bin.capacity - bin.amount : bin.amount;
+    if (!Number.isInteger(value) || value < 0 || value > INT32_MAX)
+      throw Error("Invalid dynamic bin amount");
+    operation[row.writeMode === 0 ? "input" : "output"] = value;
+  }
+  copy.fromBinCount = 0;
+  copy.raw[12] = 0;
+  return copy;
+}
+
 // Bounded original UnitRule resource/control executor. Dispatch is external:
 // success/failure chain IDs are returned, never guessed or automatically scheduled.
 function supported(rule) {
@@ -55,6 +82,7 @@ function binRule(rule, operations, minApply = 0, maxApply = 0) {
   return { id: rule.id, operations, minApply, maxApply, fromBinCount: 0 };
 }
 export function countUnitRule(rule, context) {
+  rule = specializeUnitRule(rule, context);
   supported(rule);
   const control = rule.localControl;
   if (
@@ -85,6 +113,7 @@ export function countUnitRule(rule, context) {
   return { count, reason: count ? "ready" : "resources" };
 }
 export function runUnitRule(rule, context) {
+  rule = specializeUnitRule(rule, context);
   const result = countUnitRule(rule, context);
   if (!result.count)
     return {

@@ -87,6 +87,13 @@ class Erz:
             if count > 100000 or (count and offset + count * 12 > len(self.pool)):
                 raise ValueError('Unit resource operations exceed pool bounds')
             scopes[name] = [dict(zip(('resource','input','output'),struct.unpack_from('<Iii',self.pool,offset+j*12))) for j in range(count)]
+        offset,count=raw[11:13]
+        if count>100000 or (count and offset+count*8>len(self.pool)):
+            raise ValueError('Unit dynamic bin operations exceed pool bounds')
+        from_bins=[]
+        for j in range(count):
+            source,target,slot,resource=struct.unpack_from('<BBHI',self.pool,offset+j*8)
+            from_bins.append(dict(sourceScopeIndex=source&15,readRemainingCapacity=bool(source&16),targetScopeIndex=target&15,writeMode=target>>4,targetOperationIndex=slot,sourceResource=resource,rawSourceFlags=source,rawTargetFlags=target))
         schedule = None
         if raw[2] != 0xffffffff:
             if raw[2]+68 > len(self.pool):raise ValueError('Unit schedule exceeds pool bounds')
@@ -101,4 +108,4 @@ class Erz:
             control_tail=list(words[8:16])
         return dict(id=f'{rule_id:08x}',byteOffset=record['offset'],raw=raw,scopes=scopes,schedule=schedule,
                     minApply=raw[15],maxApply=raw[16],onSuccessRule=f'{raw[19]:08x}',onFailRule=f'{raw[23]:08x}',
-                    transports=record['transports'],transportId=raw[34],handlerId=raw[35],fromBinCount=raw[12],localControl=local_control,controlTailWords=control_tail)
+                    transports=record['transports'],transportId=raw[34],handlerId=raw[35],fromBinCount=raw[12],fromBinOperations=from_bins,localControl=local_control,controlTailWords=control_tail)

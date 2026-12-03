@@ -1,0 +1,86 @@
+{
+  "source": {
+    "package": "SimCity-Scripts_287520926.package",
+    "tgi": "08068aeb:40800200:622b9cd7",
+    "sha256": "a388e3c15080a4721e7d0047da180f6ee9f38292060c67892fa34b952564c381",
+    "bytes": 5947232,
+    "unitRuleCount": 28441
+  },
+  "rule": {
+    "id": "b78dd3be",
+    "byteOffset": 1043369,
+    "raw": [
+      3079525310,
+      0,
+      4294967295,
+      423988,
+      1,
+      4294967295,
+      0,
+      4294967295,
+      0,
+      4294967295,
+      0,
+      424000,
+      1,
+      4294967295,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1509377299,
+      4294967295,
+      0,
+      1,
+      1509377299,
+      4294967295,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4294967295,
+      0,
+      0,
+      0,
+      0
+    ],
+    "scopes": {
+      "local": [
+        {
+          "resource": 2079986297,
+          "input": 0,
+          "output": 999999
+        }
+      ],
+      "nearby": [],
+      "map": [],
+      "global": []
+    },
+    "schedule": null,
+    "minApply": 1,
+    "maxApply": 1,
+    "onSuccessRule": "59f74513",
+    "onFailRule": "59f74513",
+    "transports": [],
+    "transportId": 0,
+    "handlerId": 0,
+    "fromBinCount": 1,
+    "fromBinOperations": [
+      {
+        "sourceScopeIndex": 0,
+        "readRemainingCapacity": false,
+        "targetScopeIndex": 0,
+        "writeMode": 2,
+        "targetOperationIndex": 0,
+        "sourceResource": 728390398,
+        "rawSourceFlags": 0,
+        "rawTargetFlags": 32
+      }
+    ],
+    "localControl": null,
+    "controlTailWords": []
+  }
+}

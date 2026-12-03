@@ -45,3 +45,9 @@ The current installed executable SHA-256 is `4e5f136a7bf58a52c4b97ed9c9a615a118d
 
 This recovery is development evidence, not yet part of the running city simulation. Ordinary play does not fetch the arrival graph. Native agent tests, transaction binding and amount specialization must be resolved before dispatching these chains automatically. No additional sync requests, periodic writes or decorative commuter motion were introduced.
 
+
+## Dynamic bin quantities
+
+The ERZ decoder now reads bounded eight-byte from-bin rows, retaining raw flags, scope indices, operation slot and source resource ID. `specializeUnitRule` supports direct input replacement (mode 0) and output replacement (mode 2), including a source bin's remaining capacity. It resolves against explicitly supplied bin state before resource tests/writes and leaves the compiled rule unchanged. Missing bins, invalid slots and other modes fail before writes. It does not infer nearby/transaction units or initialize bins from properties.
+
+An installed `b78dd3be` fixture has local output 999999 and row bytes `00200000fe5a6a2b`: local WaterMin (`2b6a5afe`) replaces the output. The implementation follows the available development-engine reference and matching installed compiled layout; it is not a verified live trace from the current installed executable. Tests cover changing source quantities, output-capacity failure, missing state and truncated pool data. Automatic city water production still uses the existing provisional model; this interpreter capability has not been connected to its scheduling or initialization yet.
