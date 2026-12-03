@@ -92,6 +92,13 @@ class Erz:
             if raw[2]+68 > len(self.pool):raise ValueError('Unit schedule exceeds pool bounds')
             v=struct.unpack_from('<3i3I6ffIiff',self.pool,raw[2])
             schedule=dict(priority=v[0],rate=v[1],counterOffset=v[2],windows=[dict(period=v[3+i],start=v[6+2*i],end=v[7+2*i]) for i in range(3)],triggerTime=v[12],triggerPeriod=v[13],triggerCount=v[14],triggerVariance=v[15],chance=v[16])
+        local_control = None
+        control_tail = []
+        if raw[13] != 0xffffffff:
+            if raw[13]+64 > len(self.pool):raise ValueError('Unit controls exceed pool bounds')
+            words=struct.unpack_from('<16I',self.pool,raw[13])
+            local_control=dict(testMask=list(words[0:2]),testValue=list(words[2:4]),setMask=list(words[4:6]),setValue=list(words[6:8]))
+            control_tail=list(words[8:16])
         return dict(id=f'{rule_id:08x}',byteOffset=record['offset'],raw=raw,scopes=scopes,schedule=schedule,
                     minApply=raw[15],maxApply=raw[16],onSuccessRule=f'{raw[19]:08x}',onFailRule=f'{raw[23]:08x}',
-                    transports=record['transports'],transportId=raw[34],handlerId=raw[35],fromBinCount=raw[12])
+                    transports=record['transports'],transportId=raw[34],handlerId=raw[35],fromBinCount=raw[12],localControl=local_control,controlTailWords=control_tail)

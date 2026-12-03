@@ -1,0 +1,125 @@
+import { countBinRule, runBinRule, INT32_MAX } from "./bin-rules.js";
+const scopes = ["local", "nearby", "map", "global"];
+const word = (words) =>
+  BigInt(words?.[0] >>> 0) | (BigInt(words?.[1] >>> 0) << 32n);
+
+// Bounded original UnitRule resource/control executor. Dispatch is external:
+// success/failure chain IDs are returned, never guessed or automatically scheduled.
+function supported(rule) {
+  const r = rule.raw;
+  if (
+    !Array.isArray(r) ||
+    r.length !== 36 ||
+    !r.every((n) => Number.isInteger(n) && n >= 0 && n <= 0xffffffff)
+  )
+    throw Error("Missing native UnitRule header");
+  if (
+    r[1] ||
+    r[12] ||
+    r[14] ||
+    r[17] ||
+    rule.fromBinCount ||
+    r[21] ||
+    r[25] ||
+    r.slice(26, 31).some(Boolean) ||
+    r[32] ||
+    r[33] ||
+    r[34] ||
+    r[35] ||
+    rule.transportId ||
+    rule.handlerId ||
+    rule.transports.length
+  )
+    throw Error(
+      "Unsupported native unit action, dynamic quantity, property limit, event or agent test",
+    );
+  if (
+    r[13] !== 0xffffffff &&
+    (!rule.localControl ||
+      !Array.isArray(rule.controlTailWords) ||
+      rule.controlTailWords.length !== 8 ||
+      ["testMask", "testValue", "setMask", "setValue"].some(
+        (k) =>
+          !Array.isArray(rule.localControl[k]) ||
+          rule.localControl[k].length !== 2 ||
+          !rule.localControl[k].every(
+            (n) => Number.isInteger(n) && n >= 0 && n <= 0xffffffff,
+          ),
+      ))
+  )
+    throw Error("Missing decoded native controls");
+  if (rule.controlTailWords?.some(Boolean))
+    throw Error("Unsupported native control remainder");
+}
+function binRule(rule, operations, minApply = 0, maxApply = 0) {
+  return { id: rule.id, operations, minApply, maxApply, fromBinCount: 0 };
+}
+export function countUnitRule(rule, context) {
+  supported(rule);
+  const control = rule.localControl;
+  if (
+    control &&
+    (word(control.testMask) || word(control.setMask)) &&
+    typeof context.localFlags !== "bigint"
+  )
+    throw Error("Missing native local flag state");
+  if (
+    control &&
+    ((context.localFlags ?? 0n) & word(control.testMask)) !==
+      word(control.testValue)
+  )
+    return { count: 0, reason: "local-flags" };
+  let count = INT32_MAX;
+  for (const scope of scopes) {
+    const operations = rule.scopes[scope];
+    if (!operations.length) continue;
+    if (!context[scope]) return { count: 0, reason: "missing-scope", scope };
+    const result = countBinRule(binRule(rule, operations), context[scope]);
+    if (!result.count) return { ...result, scope };
+    count = Math.min(count, result.count);
+  }
+  if (count > 0 && count < rule.minApply)
+    return { count: 0, reason: "minimum" };
+  if (rule.maxApply > 0 && rule.maxApply <= INT32_MAX)
+    count = Math.min(count, rule.maxApply);
+  return { count, reason: count ? "ready" : "resources" };
+}
+export function runUnitRule(rule, context) {
+  const result = countUnitRule(rule, context);
+  if (!result.count)
+    return {
+      ...result,
+      ok: false,
+      applied: 0,
+      nextRule: rule.onFailRule,
+      nextCount: rule.raw[22],
+    };
+  const changes = [];
+  for (const scope of scopes) {
+    const operations = rule.scopes[scope];
+    if (!operations.length) continue;
+    const write = runBinRule(
+      binRule(rule, operations, result.count, result.count),
+      context[scope],
+    );
+    changes.push(
+      ...(write.changes || []).map((change) => ({ ...change, scope })),
+    );
+    if (!write.ok) return { ...write, changes, scope, nextRule: null };
+  }
+  const control = rule.localControl;
+  if (control) {
+    const mask = word(control.setMask);
+    context.localFlags = BigInt.asUintN(
+      64,
+      ((context.localFlags ?? 0n) & ~mask) | (word(control.setValue) & mask),
+    );
+  }
+  return {
+    ok: true,
+    applied: result.count,
+    changes,
+    nextRule: rule.onSuccessRule,
+    nextCount: rule.raw[18],
+  };
+}

@@ -33,7 +33,9 @@ def recover(root,output):
         role={name:value[prop] for name,prop in [('population','0a7917cb'),('workers','0e33502e'),('shoppers','0e335022'),('children','0a7917cc')]}
         if role['workers']+role['shoppers']!=role['population']:raise ValueError('Unexpected native residential role capacities')
         roles[asset['id']]=role
-    result=dict(format=1,source=dict(package=package.path.name,tgi=':'.join(f'{v:08x}' for v in key),sha256=hashlib.sha256(data).hexdigest(),bytes=len(data),unitRuleCount=erz.unit_count),roots=[f'{v:08x}' for v in roots],rules=rules,residentialRoles=roles,propertySources=sources,limitations=['Static departure graph stops at the first transport-bearing rule; this is not a complete commuter cycle.','Property specialization, controls, dynamic bin quantities, agent eligibility, sinks, trip scheduling and actual motion remain incomplete.','Residential role values are capacities, not proof of dispatched or employed workers.'])
+    flag_rules=[0x203f0385,0x6ae5fc34,0x6be5fda4,0x6de6008f]
+    for rid in flag_rules:rules[f'{rid:08x}']=erz.unit_rule(rid)
+    result=dict(format=1,source=dict(package=package.path.name,tgi=':'.join(f'{v:08x}' for v in key),sha256=hashlib.sha256(data).hexdigest(),bytes=len(data),unitRuleCount=erz.unit_count),roots=[f'{v:08x}' for v in roots],flagRules=[f'{v:08x}' for v in flag_rules],rules=rules,residentialRoles=roles,propertySources=sources,limitations=['Static departure graph stops at the first transport-bearing rule; this is not a complete commuter cycle.','Only the first local-control block is interpreted. Remaining control words are retained without interpretation; execution rejects nonzero remainder words.','Property specialization, dynamic bin quantities, agent eligibility, sinks, trip scheduling and actual motion remain incomplete.','Residential role values are capacities, not proof of dispatched or employed workers.'])
     output.parent.mkdir(parents=True,exist_ok=True);output.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8',newline='\n')
     return result
 
