@@ -65,6 +65,15 @@ export class RegionStore {
   city(region,uid) {
     return this.db.prepare('SELECT * FROM sites WHERE region=? AND uid=?').get(region,uid) ?? null;
   }
+  advance(region,uid,apply) {
+    return this.transaction(()=>{
+      const site=this.city(region,uid);
+      if(!site?.state)return false;
+      this.db.prepare('UPDATE sites SET state=?,updated=? WHERE region=? AND uid=?')
+        .run(apply(site.state),this.now(),region,uid);
+      return true;
+    });
+  }
   // Called only with a server-validated simulation command, never an uploaded browser save.
   edit(region, uid, guest, revision, actionId, apply) {
     if (typeof actionId !== 'string' || !/^[a-zA-Z0-9_-]{8,80}$/.test(actionId))
