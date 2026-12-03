@@ -72,7 +72,20 @@ if line not in text:
 PY
 sudo nginx -t
 sudo systemctl reload nginx
-curl -fsS -o /dev/null --max-time 20 https://www.id-recordings.com/simcity/
+for attempt in $(seq 1 20); do
+  status=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 10 --resolve www.id-recordings.com:443:127.0.0.1 https://www.id-recordings.com/simcity/ || true)
+  if test "$status" = 200; then break; fi
+  sleep 1
+done
+printf 'SimCity origin routing HTTP=%s\n' "$status"
+test "$status" = 200
+for attempt in $(seq 1 15); do
+  status=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 https://www.id-recordings.com/simcity/ || true)
+  if test "$status" = 200; then break; fi
+  sleep 1
+done
+printf 'SimCity public routing HTTP=%s\n' "$status"
+test "$status" = 200
 curl -fsS -o /dev/null --max-time 20 https://www.id-recordings.com/
 systemctl is-active nginx php8.3-fpm mysql supervisor simcity-native
 sudo systemctl enable simcity-native
