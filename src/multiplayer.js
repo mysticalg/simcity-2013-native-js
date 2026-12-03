@@ -14,7 +14,10 @@ export class RegionClient extends EventTarget {
     const response = await fetch(new URL(`api/${path}`, this.base), {
       method: body === undefined ? "GET" : "POST",
       credentials: "same-origin",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        ...(path === "regions" ? { "X-SimCity-Region-Templates": "1" } : {}),
+      },
       body: body === undefined ? undefined : JSON.stringify(body),
     });
     const result = await response.json();

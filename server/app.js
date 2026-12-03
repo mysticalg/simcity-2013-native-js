@@ -33,27 +33,31 @@ export async function createRegionServer({
     ? release.trim()
     : "local";
   const assetHashes = await jsonFile("assets/cache-manifest.json");
-  const [catalog, rules, region] = await Promise.all(
+  const [catalog, rules, definitions] = await Promise.all(
     [
       "assets/catalog.json",
       "assets/rules/economy.json",
-      "assets/regions/cape-trinity/region.json",
+      "assets/regions/catalog.json",
     ].map(jsonFile),
   );
   const roadTypes = await jsonFile("assets/roads/catalog.json");
   const trafficRules = await jsonFile("assets/roads/traffic-runtime.json");
-  const store = new RegionStore(database);
-  const layouts = new Map(
-    await Promise.all(
-      region.sites.map(async (site) => {
-        const base = "assets/regions/cape-trinity/";
-        const [data, paths] = await Promise.all([
-          readFile(resolve(root, base + site.terrain.file)),
-          jsonFile(base + site.paths),
-        ]);
-        return [
-          site.uid,
-          {
+  const store = new RegionStore(database),
+    layouts = new Map(),
+    regionTemplates = new Map();
+  await Promise.all(
+    definitions.map(async (definition) => {
+      const base = `assets/regions/${definition.folder}/`,
+        region = await jsonFile(base + "region.json");
+      if (region.template !== definition.template)
+        throw Error("Original region template mismatch");
+      await Promise.all(
+        region.sites.map(async (site) => {
+          const [data, paths] = await Promise.all([
+            readFile(resolve(root, base + site.terrain.file)),
+            jsonFile(base + site.paths),
+          ]);
+          layouts.set(`${definition.template}:${site.uid}`, {
             terrain: new HeightField(
               data.buffer.slice(
                 data.byteOffset,
@@ -63,68 +67,30 @@ export async function createRegionServer({
               region,
             ),
             roads: bootstrapRoads(paths.curves),
-          },
-        ];
-      }),
-    ),
+          });
+        }),
+      );
+      for (let i = 1; i <= definition.instances; i++) {
+        const id = i === 1 ? definition.id : `${definition.id}-${i}`;
+        regionTemplates.set(id, definition.template);
+        store.seedRegion({
+          ...region,
+          id,
+          name: i === 1 ? region.name : `${region.name} ${i}`,
+        });
+      }
+    }),
   );
-  store.seedRegion({ ...region, sites: region.sites });
-  for (let i = 2; i <= 9; i++)
-    store.seedRegion({
-      ...region,
-      id: `cape-trinity-${i}`,
-      name: `Cape Trinity ${i}`,
-      sites: region.sites,
-    });
-  const makeCity = (state, uid) => {
+  const makeCity = (state, uid, regionId) => {
+    const layout = layouts.get(`${regionTemplates.get(regionId)}:${uid}`);
+    if (!layout) throw Error("Unknown original city layout");
     const city = new City(catalog, rules, {
-      ...layouts.get(uid),
+      ...layout,
       roadTypes,
       trafficRules,
     });
     if (state) city.restore(state);
     return city;
-  };
-  const cityClocks = new Map();
-  let shuttingDown = false;
-  const clockKey = (region, uid) => `${region}:${uid}`;
-  const advanceClock = (city, region, uid) => {
-    const key = clockKey(region, uid),
-      now = performance.now(),
-      clock = cityClocks.get(key);
-    if (!clock) {
-      cityClocks.set(key, { at: now, fraction: 0 });
-      return;
-    }
-    const elapsed =
-        Math.max(0, (now - clock.at) / 1000) * city.speed + clock.fraction,
-      minutes = Math.floor(elapsed);
-    clock.at = now;
-    clock.fraction = elapsed - minutes;
-    if (minutes) city.tick(minutes);
-  };
-  const syncWatches = () => {
-    if (shuttingDown) return;
-    const active = new Set(
-      [...sockets.clients]
-        .filter((s) => s.readyState === 1 && s.watch && !s.paused)
-        .map((s) => clockKey(s.watch.region, s.watch.uid)),
-    );
-    for (const key of cityClocks.keys())
-      if (!active.has(key)) {
-        const [region, uid] = key.split(":");
-        const row = store.city(region, Number(uid));
-        if (row?.owner && row.state)
-          store.advance(region, Number(uid), (state) => {
-            const city = makeCity(state, Number(uid));
-            advanceClock(city, region, Number(uid));
-            return city.serialize();
-          });
-        cityClocks.delete(key);
-      }
-    for (const key of active)
-      if (!cityClocks.has(key))
-        cityClocks.set(key, { at: performance.now(), fraction: 0 });
   };
   const send = (res, status, data) => {
     res.writeHead(status, {
@@ -231,7 +197,17 @@ export async function createRegionServer({
       }
       if (!session) return send(res, 401, { error: "session_required" });
       if (path === "/api/regions" && req.method === "GET")
-        return send(res, 200, store.listRegions(session.guest));
+        return send(
+          res,
+          200,
+          store
+            .listRegions(session.guest)
+            .filter(
+              (region) =>
+                req.headers["x-simcity-region-templates"] === "1" ||
+                region.template === "CapeTrinity",
+            ),
+        );
       const match = path.match(
         /^\/api\/regions\/([a-z0-9-]+)\/cities\/(\d+)(?:\/(claim|commands))?$/,
       );
@@ -259,14 +235,9 @@ export async function createRegionServer({
           regionId,
           uid,
           session.guest,
-          makeCity(null, uid).serialize(),
+          makeCity(null, uid, regionId).serialize(),
         );
         if (result.ok) {
-          if (cityClocks.has(clockKey(regionId, uid)))
-            cityClocks.set(clockKey(regionId, uid), {
-              at: performance.now(),
-              fraction: 0,
-            });
           notify({
             type: "region_changed",
             region: regionId,
@@ -292,8 +263,7 @@ export async function createRegionServer({
         command.revision,
         command.id,
         (state) => {
-          const city = makeCity(state, uid);
-          if (command.type !== "batch") advanceClock(city, regionId, uid);
+          const city = makeCity(state, uid, regionId);
           const actions =
             command.type === "batch" ? command.actions : [command];
           if (
@@ -394,7 +364,6 @@ export async function createRegionServer({
     sockets.handleUpgrade(req, socket, head, (ws) => {
       ws.sessionRequest = req;
       ws.guest = guestSession(req).guest;
-      ws.on("close", syncWatches);
       ws.alive = true;
       ws.on("pong", () => {
         ws.alive = true;
@@ -407,12 +376,10 @@ export async function createRegionServer({
           ws.paused = !!message.paused;
           if (!message.region) {
             ws.watch = null;
-            syncWatches();
             return;
           }
           if (store.city(message.region, Number(message.uid)))
             ws.watch = { region: message.region, uid: Number(message.uid) };
-          syncWatches();
         } catch {
           ws.close(1008, "Invalid subscription");
         }
@@ -431,36 +398,12 @@ export async function createRegionServer({
     }
   }, 30000);
   heartbeat.unref();
-  // Viewed cities advance at the same rate, persisted and synchronized in economical batches.
-  const clock = setInterval(() => {
-    const watched = new Map();
-    for (const socket of sockets.clients)
-      if (socket.watch && !socket.paused && socket.readyState === 1)
-        watched.set(`${socket.watch.region}:${socket.watch.uid}`, socket.watch);
-    for (const site of watched.values()) {
-      const row = store.city(site.region, site.uid);
-      if (!row?.owner || JSON.parse(row.state).speed === 0) continue;
-      try {
-        store.advance(site.region, site.uid, (state) => {
-          const city = makeCity(state, site.uid);
-          advanceClock(city, site.region, site.uid);
-          return city.serialize();
-        });
-        notify({ type: "city_changed", region: site.region, uid: site.uid });
-      } catch (error) {
-        console.error("City tick failed:", error.message);
-      }
-    }
-  }, syncIntervalMs);
-  clock.unref();
   server.on("close", () => {
-    clearInterval(clock);
     clearInterval(heartbeat);
     sockets.close();
     store.close();
   });
   const close = async () => {
-    shuttingDown = true;
     for (const socket of sockets.clients) socket.terminate();
     await new Promise((resolve) => server.close(resolve));
   };

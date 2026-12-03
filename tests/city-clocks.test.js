@@ -1,76 +1,35 @@
-import { test } from "node:test";
-import assert from "node:assert/strict";
-import { once } from "node:events";
-import { WebSocket } from "ws";
-import { createRegionServer } from "../server/app.js";
-test("regions isolate ownership and city clocks; a paused city does not pause its neighbour", async () => {
-  const { server, close } = await createRegionServer({ syncIntervalMs: 1000 });
-  await new Promise((r) => server.listen(0, "127.0.0.1", r));
-  const base = `http://127.0.0.1:${server.address().port}`;
-  const session = await fetch(base + "/api/session", {
-      method: "POST",
-      headers: { Origin: base },
-    }),
-    cookie = session.headers.get("set-cookie").split(";")[0];
-  const request = async (path, body) => {
-    const response = await fetch(base + "/api/" + path, {
-      method: body ? "POST" : "GET",
-      headers: {
-        Origin: base,
-        Cookie: cookie,
-        "Content-Type": "application/json",
-      },
-      body: body ? JSON.stringify(body) : undefined,
-    });
-    return response.json();
-  };
-  try {
-    const regions = await request("regions");
-    assert.equal(regions.length, 9);
-    assert.equal(regions.flatMap((r) => r.sites).length, 27);
-    const a = "regions/cape-trinity/cities/1026",
-      b = "regions/cape-trinity/cities/1027";
-    await request(a + "/claim", {});
-    await request(b + "/claim", {});
-    await request(a + "/commands", {
-      id: "clock_pause",
-      revision: 0,
-      type: "speed",
-      value: 0,
-    });
-    await request(b + "/commands", {
-      id: "clock_fast_",
-      revision: 0,
-      type: "speed",
-      value: 3,
-    });
-    const sockets = [];
-    for (const uid of [1026, 1027]) {
-      const ws = new WebSocket(base.replace("http:", "ws:") + "/ws", {
-        headers: { Origin: base, Cookie: cookie },
-      });
-      const connected = once(ws, "message");
-      await connected;
-      ws.send(JSON.stringify({ type: "watch", region: "cape-trinity", uid }));
-      sockets.push(ws);
-    }
-    const event = await Promise.race([
-      once(sockets[1], "message"),
-      new Promise((_, reject) =>
-        setTimeout(() => reject(Error("No independent city tick")), 5000),
-      ),
-    ]);
-    assert.equal(JSON.parse(event[0]).region, "cape-trinity");
-    assert.equal(JSON.parse(event[0]).uid, 1027);
-    const paused = await request(a),
-      fast = await request(b);
-    assert.equal(paused.state.minute, 480);
-    assert.ok(fast.state.minute > 480);
-    assert.equal(paused.state.speed, 0);
-    assert.equal(fast.state.speed, 3);
-    const other = await request("regions/cape-trinity-3/cities/1026");
-    assert.equal(other.claimed, false);
-  } finally {
-    await close();
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { once } from 'node:events';
+import { WebSocket } from 'ws';
+import { createRegionServer } from '../server/app.js';
+test('owner and spectator watches never advance or persist independent city clocks', async () => {
+ const host=await createRegionServer({syncIntervalMs:20});
+ await new Promise(r=>host.server.listen(0,'127.0.0.1',r));
+ const base=`http://127.0.0.1:${host.server.address().port}`;
+ const session=async()=> (await fetch(base+'/api/session',{method:'POST',headers:{Origin:base}})).headers.get('set-cookie').split(';')[0];
+ const sockets=[];
+ try {
+  const owner=await session(), spectator=await session();
+  const req=async(path,body,cookie=owner)=> (await fetch(base+'/api/'+path,{method:body?'POST':'GET',headers:{Origin:base,Cookie:cookie,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined})).json();
+  const paths=[1026,1027].map(uid=>`regions/cape-trinity/cities/${uid}`);
+  for(const path of paths) await req(path+'/claim',{});
+  const before=await Promise.all(paths.map(p=>req(p)));
+  const updated=[1026,1027].map(uid=>host.store.city('cape-trinity',uid).updated);
+  for(const cookie of [owner,spectator]) for(const paused of [false,true]) {
+   const ws=new WebSocket(base.replace('http:','ws:')+'/ws',{headers:{Origin:base,Cookie:cookie}});
+   await once(ws,'message');
+   ws.send(JSON.stringify({type:'watch',region:'cape-trinity',uid:1027,paused}));sockets.push(ws);
   }
+  await new Promise(r=>setTimeout(r,1200));
+  for(const ws of sockets){ws.send(JSON.stringify({type:'watch'}));ws.close();}
+  await new Promise(r=>setTimeout(r,60));
+  for(let i=0;i<2;i++) {assert.deepEqual((await req(paths[i])).state,before[i].state);assert.equal(host.store.city('cape-trinity',1026+i).updated,updated[i]);}
+  const batch={type:'batch',id:'clock_saved_batch',revision:before[1].revision,actions:[{type:'speed',value:3},{type:'ticks',value:7}]};
+  assert.equal((await req(paths[1]+'/commands',batch,spectator)).code,'not_owner');
+  assert.equal((await req(paths[1]+'/commands',batch)).ok,true);
+  assert.equal((await req(paths[1])).state.minute,before[1].state.minute+7);
+  assert.deepEqual((await req(paths[0])).state,before[0].state);
+  assert.equal((await req('regions/cape-trinity-3/cities/1026')).claimed,false);
+ } finally {for(const ws of sockets)ws.terminate();await host.close();}
 });

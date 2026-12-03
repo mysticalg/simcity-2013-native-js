@@ -8,19 +8,24 @@ import { RegionClient } from "./multiplayer.js";
 import { HeightField, bootstrapRoads } from "./terrain.js";
 import { terrainMaterial } from "./terrain-material.js";
 import { RegionView } from "./region-view.js";
-let regionView;
+let regionView,
+  regionDefinitions = [],
+  selectedTemplate = "cape-trinity",
+  choiceSequence = 0;
 let selectedRegion = "cape-trinity",
   pendingCommand = false,
   modelsReady;
 const siteCache = new Map();
 let terrainSite;
 let openingSite = false;
-async function loadTerrainSite(uid) {
-  if (!siteCache.has(uid))
+let previewMode = false;
+async function loadTerrainSite(uid, template = selectedTemplate) {
+  const key = `${template}:${uid}`;
+  if (!siteCache.has(key))
     siteCache.set(
-      uid,
+      key,
       (async () => {
-        const base = "./assets/regions/cape-trinity/",
+        const base = `./assets/regions/${template}/`,
           manifest = await (await fetch(assetUrl(base + "region.json"))).json(),
           site = manifest.sites.find((s) => s.uid === uid);
         const [buffer, paths, ecology] = await Promise.all([
@@ -41,7 +46,7 @@ async function loadTerrainSite(uid) {
         };
       })(),
     );
-  return siteCache.get(uid);
+  return siteCache.get(key);
 }
 const shared = document.body.dataset.multiplayer === "true";
 let regionClient,
@@ -54,9 +59,11 @@ async function refreshCity() {
   if (started && mine && !openingSite) return;
   const site = selectedSite,
     region = selectedRegion,
+    template = selectedTemplate,
     sequence = ++refreshSequence;
   const snapshot = await regionClient.city(selectedRegion, site);
-  const layout = await loadTerrainSite(site);
+  const layout = await loadTerrainSite(site, template);
+  const terrainKey = `${template}:${site}`;
   if (
     site !== selectedSite ||
     region !== selectedRegion ||
@@ -65,12 +72,21 @@ async function refreshCity() {
     return;
   accumulator = 0;
   serverRevision = snapshot.revision;
-  mine = snapshot.mine;
+  mine = snapshot.mine && !previewMode;
   city.trafficRules = view.trafficRules;
   if (snapshot.state) city.restore(snapshot.state);
+  else
+    city.restore(
+      new City(city.catalog, city.economyRules, {
+        terrain: layout.terrain,
+        roads: layout.roads,
+        roadTypes: view.roadTypes,
+        trafficRules: view.trafficRules,
+      }).serialize(),
+    );
   city.terrain = layout.terrain;
   city.roadTypes = view.roadTypes;
-  if (terrainSite !== site) {
+  if (terrainSite !== terrainKey) {
     const material = await terrainMaterial(layout, view.renderer);
     if (
       site !== selectedSite ||
@@ -81,10 +97,11 @@ async function refreshCity() {
       return;
     }
     view.setTerrain(layout.terrain, layout.roads, material);
-    terrainSite = site;
+    terrainSite = terrainKey;
   }
   document.querySelector(".city-name").textContent =
-    `${snapshot.name} · ${mine ? "Your city" : "Visiting"}`;
+    `${snapshot.name} · ${mine ? "Your city" : snapshot.claimed ? "Visiting" : "Unclaimed site"}`;
+  $("save").disabled = !mine;
   for (const button of document.querySelectorAll("[data-speed]")) {
     button.disabled = !mine;
     button.classList.toggle(
@@ -95,7 +112,16 @@ async function refreshCity() {
   $("tax").disabled = !mine;
   for (const button of document.querySelectorAll("[data-tool]"))
     button.disabled = !mine && button.dataset.tool !== "inspect";
-  if (!mine) setTool("inspect");
+  if (!mine) {
+    setTool("inspect");
+    $("tool-title").textContent = previewMode
+      ? "Site preview"
+      : "Visiting city";
+    $("tool-description").textContent = previewMode
+      ? "Explore the terrain and regional road entrance before claiming this city."
+      : "Inspect buildings and explore this city.";
+    $("tool-hint").textContent = "Return to Region to claim an available site.";
+  }
   $("tax").value = city.tax;
   $("tax-value").textContent = `${city.tax}%`;
   view.sync(city);
@@ -198,10 +224,12 @@ async function saveRegion() {
   return saveFlight;
 }
 async function regionChoices(fresh = false) {
+  const sequence = ++choiceSequence;
   const regions = await regionClient.regions(fresh),
     regionSelect = $("region-select"),
     select = $("region-site"),
     previous = select.value;
+  if (sequence !== choiceSequence) return;
   regionSelect.replaceChildren();
   for (const region of regions) {
     const option = document.createElement("option");
@@ -212,6 +240,19 @@ async function regionChoices(fresh = false) {
   regionSelect.value = selectedRegion;
   const active = regions.find((r) => r.id === selectedRegion) || regions[0];
   selectedRegion = active.id;
+  $("region-heading").textContent = `Build ${active.name} together.`;
+  $("region-summary").textContent =
+    `${regions.length} public regions · ${regions.reduce((n, r) => n + r.sites.length, 0)} city sites · ${regions.reduce((n, r) => n + r.sites.filter((s) => !s.claimed).length, 0)} available. Regional updates every 5 minutes.`;
+  $("region-map").setAttribute(
+    "aria-label",
+    `${active.name} region. Tap a city plot or choose a city using the list below.`,
+  );
+  const definition = regionDefinitions.find(
+    (d) => d.template === active.template,
+  );
+  if (!definition)
+    throw Error("Unknown original region template. Reload the game.");
+  selectedTemplate = definition.folder;
   select.replaceChildren();
   for (const site of active.sites) {
     const option = document.createElement("option");
@@ -238,6 +279,12 @@ async function regionChoices(fresh = false) {
     refreshSequence++;
     void regionChoices().catch((error) => toast(error.message));
   };
+  $("play").disabled = true;
+  $("preview").disabled = true;
+  await regionView?.load(selectedTemplate);
+  if (sequence !== choiceSequence) return;
+  $("play").disabled = openingSite;
+  $("preview").disabled = openingSite;
   update();
 }
 
@@ -513,17 +560,20 @@ function setSpeed(speed) {
 }
 for (const b of document.querySelectorAll("[data-speed]"))
   b.onclick = () => setSpeed(Number(b.dataset.speed));
-$("play").onclick = async () => {
+$("play").onclick = async (event) => {
   if (shared) {
+    previewMode = event?.currentTarget?.id === "preview";
     openingSite = true;
+    $("region-select").disabled = $("region-site").disabled = true;
     void unlockAudio().then(() => sound("select"));
     $("play").disabled = true;
+    $("preview").disabled = true;
     try {
       selectedSite = Number($("region-site").value);
       regionClient.watch(selectedRegion, selectedSite, true);
       await (modelsReady ??= view.load());
       const before = await regionClient.city(selectedRegion, selectedSite);
-      if (!before.claimed) {
+      if (!before.claimed && !previewMode) {
         const claim = await regionClient.claim(selectedRegion, selectedSite);
         if (!claim.ok)
           throw Error("Someone just claimed this site. Choose another city.");
@@ -535,12 +585,16 @@ $("play").onclick = async () => {
     } catch (error) {
       openingSite = false;
       toast(error.message);
-      await regionChoices();
+      await regionChoices().catch((error) => toast(error.message));
       $("play").disabled = false;
+      $("preview").disabled = false;
+      $("region-select").disabled = $("region-site").disabled = false;
       return;
     }
     openingSite = false;
     $("play").disabled = false;
+    $("preview").disabled = false;
+    $("region-select").disabled = $("region-site").disabled = false;
   }
   started = true;
   $("start").hidden = true;
@@ -552,6 +606,7 @@ $("play").onclick = async () => {
   );
   if (!shared) void unlockAudio().then(() => sound("select"));
 };
+$("preview").onclick = $("play").onclick;
 $("mute").onclick = () => {
   audio.enabled = !audio.enabled;
   $("mute").textContent = audio.enabled ? "Sound on" : "Sound off";
@@ -684,6 +739,7 @@ function gamepad(dt) {
   }
   hadPad = true;
   if (!started) {
+    if (openingSite) return;
     if (shared) {
       const select = $("region-site");
       if (input.pressed[14] || input.pressed[15]) {
@@ -703,6 +759,7 @@ function gamepad(dt) {
       }
     }
     if (input.pressed[0] && !$("play").disabled) $("play").click();
+    if (input.pressed[2] && !$("preview").disabled) $("preview").click();
     return;
   }
   const [lx, ly, rx, ry] = input.axes;
@@ -842,14 +899,19 @@ function frame(now) {
 }
 (async () => {
   try {
-    const [catalog, economyRules] = await Promise.all(
-      ["catalog.json", "rules/economy.json"].map(async (path) => {
-        const response = await fetch(assetUrl(`./assets/${path}`));
-        if (!response.ok)
-          throw Error(`A required game resource could not be loaded: ${path}`);
-        return response.json();
-      }),
+    const [catalog, economyRules, definitions] = await Promise.all(
+      ["catalog.json", "rules/economy.json", "regions/catalog.json"].map(
+        async (path) => {
+          const response = await fetch(assetUrl(`./assets/${path}`));
+          if (!response.ok)
+            throw Error(
+              `A required game resource could not be loaded: ${path}`,
+            );
+          return response.json();
+        },
+      ),
     );
+    regionDefinitions = definitions;
     city = new City(catalog, economyRules);
     view = new CityView(canvas, catalog);
     if (!shared) await (modelsReady = view.load());

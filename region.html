@@ -40,7 +40,7 @@
       <header>
         <img src="./assets/ui/logo.png" alt="SimCity" /><span class="city-name"
           >New city</span
-        ><span class="build">Multiplayer development · 0.1.10</span>
+        ><span class="build">Multiplayer development · 0.2.0</span>
         <div class="header-actions">
           <label><input id="autosave" type="checkbox" /> Autosave (5 min)</label
           ><button id="save">Save city</button
@@ -146,7 +146,7 @@
       <div id="start" class="overlay">
         <section class="dialog start-dialog">
           <img class="start-logo" src="./assets/ui/logo.png" alt="SimCity" />
-          <h1>Build Cape Trinity together.</h1>
+          <h1 id="region-heading">Build a region together.</h1>
           <div id="region-map-wrap">
             <canvas
               id="region-map"
@@ -159,15 +159,19 @@
             Roads, zoning and basic services are playable. Full original
             simulation and visual fidelity are still in development.
           </p>
-          <p class="small">
-            9 free public regions · 27 city sites. Regional updates every 5
-            minutes.
-          </p>
+          <p class="small" id="region-summary">Loading public regions…</p>
           <label for="region-select">Choose a free public region</label
           ><select id="region-select" aria-label="Public region"></select>
           <label for="region-site">Choose a city site</label
           ><select id="region-site" aria-label="City site"></select
           ><button id="play" class="primary" disabled>Connecting…</button>
+          <button
+            id="preview"
+            disabled
+            title="Read-only preview · controller X"
+          >
+            Preview site
+          </button>
           <p class="small">
             Original sound effects are on. Start unlocks browser audio.<br />No
             emulator or local game files are needed to play.
@@ -197,8 +201,9 @@
           <dd>
             Left stick: cursor. Right stick: pan. A: place / start road, A
             again: end road. B: cancel. LB / RB: tools. D-pad up / down: zoom.
-            Start: pause your city. Back: Help. Y: save city. In Help, A / B
-            closes, up / down scrolls and left / right adjusts effects volume.
+            On the region screen, X previews a site without claiming it. Start:
+            pause your city. Back: Help. Y: save city. In Help, A / B closes, up
+            / down scrolls and left / right adjusts effects volume.
           </dd>
         </dl>
         <h3>Region play</h3>

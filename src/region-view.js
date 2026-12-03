@@ -17,6 +17,9 @@ export class RegionView {
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.scene = new THREE.Scene();
+    this.content = new THREE.Group();
+    this.scene.add(this.content);
+    this.loadSequence = 0;
     this.scene.background = new THREE.Color(0xaacbd8);
     this.camera = new THREE.PerspectiveCamera(42, 1, 10, 40000);
     this.camera.up.set(0, 0, 1);
@@ -57,10 +60,23 @@ export class RegionView {
       if (hit) this.onSelect(hit.object.userData.uid);
     });
   }
-  async load() {
-    const base = "./assets/regions/cape-trinity/",
+  async load(folder = "cape-trinity") {
+    if (this.folder === folder && this.ready) return;
+    const sequence = ++this.loadSequence;
+    this.ready = false;
+    for (const { button } of this.labels.values()) button.remove();
+    this.labels.clear();
+    this.plots = [];
+    this.content.traverse((object) => {
+      object.geometry?.dispose();
+      for (const material of Array.isArray(object.material)
+        ? object.material
+        : [object.material])
+        material?.dispose();
+    });
+    this.content.clear();
+    const base = `./assets/regions/${folder}/`,
       manifest = await (await fetch(assetUrl(base + "region.json"))).json();
-    this.manifest = manifest;
     const [height, ecology, paths] = await Promise.all([
       fetch(assetUrl(base + manifest.terrain.file)).then((r) =>
         r.arrayBuffer(),
@@ -70,29 +86,72 @@ export class RegionView {
       ),
       fetch(assetUrl(base + "0-paths.json")).then((r) => r.json()),
     ]);
-    this.terrain = new HeightField(height, manifest.terrain, manifest);
+    const terrain = new HeightField(height, manifest.terrain, manifest);
     const material = await terrainMaterial(
       {
-        terrain: this.terrain,
+        terrain,
         ecology,
         manifest,
         site: { origin: [0, 0], ecology: manifest.ecology },
       },
       this.renderer,
     );
-    const mesh = new THREE.Mesh(this.grid(-4096, -4096, 8192, 256), material);
-    this.scene.add(mesh);
+    if (sequence !== this.loadSequence) {
+      material.dispose();
+      return;
+    }
+    this.terrain = terrain;
+    this.manifest = manifest;
+    this.folder = folder;
+    this.ready = true;
+    const span = (manifest.terrain.size - 1) * manifest.terrain.spacing,
+      [ox, oy] = manifest.terrain.origin,
+      cx = ox + span / 2,
+      cy = oy + span / 2;
+    this.controls.target.set(cx, cy, 0);
+    this.camera.position.set(
+      cx + (span * 5200) / 8192,
+      cy - (span * 6800) / 8192,
+      (span * 10500) / 8192,
+    );
+    this.controls.minDistance = (span * 5000) / 8192;
+    this.controls.maxDistance = (span * 20000) / 8192;
+    this.camera.far = span * 5;
+    this.camera.updateProjectionMatrix();
+    const mesh = new THREE.Mesh(this.grid(ox, oy, span, 256), material);
+    this.content.add(mesh);
     const water = new THREE.Mesh(
-      new THREE.PlaneGeometry(8192, 8192),
+      new THREE.PlaneGeometry(span, span),
       new THREE.MeshStandardMaterial({
         color: 0x397f98,
         roughness: 0.4,
         metalness: 0.1,
       }),
     );
-    water.position.z = 0.01;
-    this.scene.add(water);
+    water.position.set(cx, cy, 0.01);
+    this.content.add(water);
     const network = new Set([0x017a430a, 0x7b7a0394, 0x6f140e38, 0xc24e2ff4]);
+    const batches = new Map();
+    const clip = (a, b) => {
+      let low = 0,
+        high = 1;
+      for (const [axis, min, max] of [
+        ["x", ox, ox + span],
+        ["y", oy, oy + span],
+      ]) {
+        const delta = b[axis] - a[axis];
+        if (!delta) {
+          if (a[axis] < min || a[axis] > max) return null;
+          continue;
+        }
+        const t0 = (min - a[axis]) / delta,
+          t1 = (max - a[axis]) / delta;
+        low = Math.max(low, Math.min(t0, t1));
+        high = Math.min(high, Math.max(t0, t1));
+        if (low > high) return null;
+      }
+      return [a.clone().lerp(b, low), a.clone().lerp(b, high)];
+    };
     for (const path of paths.curves) {
       if (!network.has(path.entryId)) continue;
       const curve = new THREE.CubicBezierCurve3(
@@ -100,14 +159,23 @@ export class RegionView {
           (p) => new THREE.Vector3(p[0], p[1], p[2] - manifest.seaZ + 2),
         ),
       );
-      const line = new THREE.Line(
-        new THREE.BufferGeometry().setFromPoints(curve.getPoints(64)),
-        new THREE.LineBasicMaterial({
-          color: path.entryId === 0x017a430a ? 0x6e6c61 : 0x4b535b,
-        }),
-      );
-      this.scene.add(line);
+      const color = path.entryId === 0x017a430a ? 0x6e6c61 : 0x4b535b,
+        points = curve.getPoints(64),
+        vertices = batches.get(color) || [];
+      for (let i = 1; i < points.length; i++) {
+        const segment = clip(points[i - 1], points[i]);
+        if (segment) vertices.push(...segment);
+      }
+      batches.set(color, vertices);
     }
+    for (const [color, vertices] of batches)
+      if (vertices.length)
+        this.content.add(
+          new THREE.LineSegments(
+            new THREE.BufferGeometry().setFromPoints(vertices),
+            new THREE.LineBasicMaterial({ color }),
+          ),
+        );
     for (const site of manifest.sites) {
       const [x, y] = site.origin,
         plot = new THREE.Mesh(
@@ -122,7 +190,7 @@ export class RegionView {
         );
       plot.userData.uid = site.uid;
       this.plots.push(plot);
-      this.scene.add(plot);
+      this.content.add(plot);
       const edge = [];
       for (let side = 0; side < 4; side++)
         for (let i = 0; i <= 64; i++) {
@@ -146,7 +214,7 @@ export class RegionView {
         new THREE.LineBasicMaterial({ color: 0xffffff }),
       );
       plot.userData.outline = outline;
-      this.scene.add(outline);
+      this.content.add(outline);
       const button = document.createElement("button");
       button.className = "region-city-label";
       button.type = "button";

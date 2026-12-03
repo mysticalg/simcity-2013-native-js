@@ -14,7 +14,7 @@ export async function terrainMaterial(layout, renderer) {
     ["dirt", "grass", "cliff", "sand"].map(async (slot) => {
       const texture = await loader.loadAsync(
         assetUrl(
-          `./assets/regions/cape-trinity/${manifest.detailTextures[slot]}`,
+          `./assets/regions/${manifest.detailTextureBase || "cape-trinity"}/${manifest.detailTextures[slot]}`,
         ),
       );
       texture.colorSpace = THREE.SRGBColorSpace;
@@ -63,6 +63,9 @@ export async function terrainMaterial(layout, renderer) {
   normals.needsUpdate = true;
   const material = new THREE.MeshStandardMaterial({ roughness: 1 });
   material.name = "Recovered SimCity terrain diffuse";
+  material.addEventListener("dispose", () => {
+    for (const texture of [...details, eco, normals]) texture.dispose();
+  });
   material.userData.sourceTextures = manifest.detailTextures;
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, {

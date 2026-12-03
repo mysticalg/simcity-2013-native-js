@@ -6,11 +6,11 @@ An editable JavaScript/WebGL reconstruction using assets and unit configuration 
 
 ## Economy multiplayer update
 
-Nine free public Cape Trinity instances provide 27 city sites using shared cached assets. Regional summaries refresh every **five minutes** and on entering region view. City clocks and pause/speed controls are independent; edits and simulation stay local until **Save city**, or **Autosave (5 min)** when enabled. Autosave is off by default. There are no per-click or per-plop region writes. [Performance details and remaining fidelity limits](docs/economy-mode.md).
+Nine Cape Trinity instances and one original Sunrunner Bay instance provide **29 city sites across 10 public regions** using shared cached assets. These use two distinct original templates. Preview any site without claiming it. Regional summaries refresh every **five minutes** and on entering region view. City clocks and pause/speed controls are independent; edits and simulation stay local until **Save city**, or **Autosave (5 min)** when enabled. Autosave is off by default. There are no per-click or per-plop region writes. [Performance details and remaining fidelity limits](docs/economy-mode.md).
 
 ## Playable now
 
-The SQL-backed hosted server supports public Cape Trinity guest claims, read-only city visits and shared server-executed construction. Its cities use original heightfields, avenue curves, ecology fields and recovered ground textures. Fresh isolated browser sessions verified the hosted claim/edit/visit workflow and shared updates. The Pages entry forwards to the shared game. See [server setup and limits](server/README.md) and [terrain recovery](docs/terrain.md).
+The SQL-backed hosted server supports public Cape Trinity and Sunrunner Bay guest claims, read-only site previews and city visits and shared server-executed construction. Its cities use original heightfields, avenue curves, ecology fields and recovered ground textures. Fresh isolated browser sessions verified the hosted claim/edit/visit workflow and shared updates. The Pages entry forwards to the shared game. See [server setup and limits](server/README.md) and [terrain recovery](docs/terrain.md).
 
 - Draw roads connected to the regional entrance; paint residential, commercial and industrial lots.
 - Grow original buildings, supply wind power and water, inspect connectivity, collect a budget and bulldoze lots or roads. The two original adjusted-budget resource records now run through native resource-bin arithmetic; their input totals and timing are still provisional.
@@ -106,3 +106,5 @@ Original lane tables and 196 car-agent speed profiles are now recovered with sou
 Residential labour estimates now use recovered worker/shopper capacities instead of a fixed population fraction. Original worker departure records and corrected transport parsing are preserved for simulation integration; actual commuting is still incomplete. See [commuter evidence and runtime limits](docs/original-commuters.md).
 
 Routing now applies recovered vehicle path-filter declarations. Live routing data is 4.2 KB; full research receipts stay outside normal play downloads. Original workplace admission predicates and delivery registrations are implemented as development components, with actual commuter trips still incomplete. [Details and limits](docs/original-destinations.md).
+
+Sunrunner Bay adds original Corsair Coast and Plunder Point terrain, ecology and entrance roads. Template-aware caches and SQL layout selection keep equal city UIDs separate. [Region recovery, previews and limits](docs/original-region-templates.md).
