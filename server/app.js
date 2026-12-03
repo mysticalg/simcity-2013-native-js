@@ -289,7 +289,7 @@ export async function createRegionServer({
               case "road":
                 if (!point(command.a) || !point(command.b))
                   throw Error("invalid_command");
-                result = city.road(command.a, command.b);
+                result = city.road(command.a, command.b, command.sourceEntry);
                 break;
               case "plop":
                 if (

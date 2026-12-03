@@ -1,5 +1,5 @@
 import { buildRoadNetwork } from "./road-network.js";
-import { roadWidth, STREET_ENTRY } from "./road-surfaces.js";
+import { roadWidth, STREET_ENTRY, BUILDABLE_ROADS } from "./road-surfaces.js";
 import { settleAdjustedBudget } from "./bin-rules.js";
 export const CITY_HALF = 1024;
 export const snap = (n, step = 8) => Math.round(n / step) * step;
@@ -89,7 +89,14 @@ export class City {
     this.events.unshift({ minute: this.minute, text });
     this.events.length = Math.min(this.events.length, 16);
   }
-  road(a, b) {
+  road(a, b, sourceEntry) {
+    if (sourceEntry !== undefined &&
+        (!Number.isInteger(sourceEntry) || !BUILDABLE_ROADS.some(r => r.entry === sourceEntry) ||
+         !this.roadTypes?.paths[sourceEntry.toString(16)]?.surfaceWidth ||
+         !Number.isFinite(this.trafficRules?.paths[sourceEntry.toString(16)]?.unitCost)))
+      return { ok: false, message: "Unsupported road type." };
+    sourceEntry ??= STREET_ENTRY;
+    const width = this.roadWidth({ sourceEntry });
     if (this.roads.length >= 5000)
       return {
         ok: false,
@@ -118,8 +125,8 @@ export class City {
           !this.terrain.dryFootprint(
             a.x + ((b.x - a.x) * i) / count,
             a.y + ((b.y - a.y) * i) / count,
-            8,
-            8,
+            width,
+            width,
           )
         )
           return {
@@ -134,20 +141,20 @@ export class City {
       return { ok: false, message: "Outside the city boundary." };
     const cost = Math.ceil(
       length *
-        (this.trafficRules?.paths[STREET_ENTRY.toString(16)]?.unitCost ?? 4),
+        (this.trafficRules?.paths[sourceEntry.toString(16)]?.unitCost ?? 4),
     );
     if (this.cash < cost)
       return { ok: false, message: "Not enough simoleons." };
     for (const lot of this.lots) {
       const n = nearestOnRoad(lot, [{ a, b }]);
-      if (n.distance < this.roadClearance(lot, { a, b }))
+      if (n.distance < this.roadClearance(lot, { a, b, sourceEntry }))
         return {
           ok: false,
           message: "Bulldoze the lot before laying a road here.",
         };
     }
     this.cash -= cost;
-    this.roads.push({ id: this.nextId++, a, b, sourceEntry: STREET_ENTRY });
+    this.roads.push({ id: this.nextId++, a, b, sourceEntry });
     this.revision++;
     this.recompute();
     return { ok: true, message: `Road built · §${cost.toLocaleString()}` };

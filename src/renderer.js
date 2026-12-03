@@ -625,7 +625,7 @@ export class CityView {
     this.clear(this.ghost);
     if (road) {
       this.ghost.add(
-        this.roadMesh(road.a, road.b, 9, valid ? 0x93e8d7 : 0xf27b6b, 1),
+        this.roadMesh(road.a, road.b, road.width ?? 9, valid ? 0x93e8d7 : 0xf27b6b, 1),
       );
       return;
     }

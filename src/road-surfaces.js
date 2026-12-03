@@ -1,5 +1,10 @@
 // Original ribbon dimensions and UV intervals come from assets/roads/catalog.json.
 export const STREET_ENTRY = 0x13e5fc33;
+export const BUILDABLE_ROADS = [
+  { entry: STREET_ENTRY, name: "Low Density Street" },
+  { entry: 0x22a85851, name: "Medium Density Street" },
+  { entry: 0x82e62ca6, name: "High Density Avenue" },
+];
 export const roadProfile = (catalog, road) =>
   catalog?.paths[
     (road.sourceEntry ?? STREET_ENTRY).toString(16).padStart(8, "0")

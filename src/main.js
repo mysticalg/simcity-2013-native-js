@@ -1,7 +1,7 @@
 import { assetUrl } from "./assets.js";
 import { City, snap, nearestOnRoad, residentialRoles } from "./simulation.js";
 import { laneTable } from "./road-network.js";
-import { roadProfile } from "./road-surfaces.js";
+import { roadProfile, BUILDABLE_ROADS, STREET_ENTRY } from "./road-surfaces.js";
 import { CityView } from "./renderer.js";
 import { PadInput } from "./input.js";
 import { RegionClient } from "./multiplayer.js";
@@ -145,7 +145,7 @@ function sharedCommand(command) {
   let result;
   switch (command.type) {
     case "road":
-      result = city.road(command.a, command.b);
+      result = city.road(command.a, command.b, command.sourceEntry);
       break;
     case "plop":
       result = city.plop(command.point, command.category, command.rotation);
@@ -336,6 +336,7 @@ let city,
   view,
   tool = "inspect",
   rotation = 0,
+  roadEntry = STREET_ENTRY,
   started = false,
   drag = null,
   mouse = { x: innerWidth * 0.55, y: innerHeight * 0.5 },
@@ -390,13 +391,34 @@ function setTool(next) {
   lastPaint = "";
   for (const b of document.querySelectorAll("[data-tool]"))
     b.classList.toggle("active", b.dataset.tool === tool);
+  $("road-options").hidden = tool !== "road" || (shared && !mine);
   const [title, description, hint] = descriptions[tool];
   $("tool-title").textContent = title;
   $("tool-description").textContent = description;
   $("tool-hint").textContent = hint;
+  if (tool === "road") updateRoadChoice();
   view?.showGhost(null);
   if (started) sound("select");
 }
+function updateRoadChoice() {
+  const choice = BUILDABLE_ROADS.find(r => r.entry === roadEntry);
+  $("road-type").value = String(roadEntry);
+  if (tool === "road" && city) {
+    $("tool-title").textContent = choice.name;
+    $("tool-hint").textContent = `§${city.trafficRules.paths[roadEntry.toString(16)].unitCost} / metre · ${city.roadWidth({sourceEntry: roadEntry})} m wide`;
+  }
+}
+function cycleRoadChoice(direction = 1) {
+  const index = BUILDABLE_ROADS.findIndex(r => r.entry === roadEntry);
+  roadEntry = BUILDABLE_ROADS[(index + direction + BUILDABLE_ROADS.length) % BUILDABLE_ROADS.length].entry;
+  updateRoadChoice();
+}
+for (const choice of BUILDABLE_ROADS) {
+  const option = document.createElement("option");
+  option.value = String(choice.entry); option.textContent = choice.name;
+  $("road-type").append(option);
+}
+$("road-type").onchange = () => { roadEntry = Number($("road-type").value); updateRoadChoice(); };
 function inspect(point) {
   const l = city.lots.find(
     (l) =>
@@ -477,13 +499,13 @@ function beginRoad(point) {
 function finishRoad(point) {
   if (!drag || !point) return;
   if (shared) {
-    void sharedCommand({ type: "road", a: drag, b: point });
+    void sharedCommand({ type: "road", a: drag, b: point, sourceEntry: roadEntry });
     drag = null;
     padRoad = null;
     view.showGhost(null);
     return;
   }
-  const result = city.road(drag, point);
+  const result = city.road(drag, point, roadEntry);
   toast(result.message);
   sound(result.ok ? "select" : "alert");
   drag = null;
@@ -534,8 +556,8 @@ window.addEventListener("keydown", (e) => {
   const k = Number(e.key);
   if (e.key.length === 1 && k >= 0 && k <= 7) setTool(tools[k]);
   if (e.key === "Escape") setTool("inspect");
-  if (e.code === "KeyQ") rotation += Math.PI / 2;
-  if (e.code === "KeyE") rotation -= Math.PI / 2;
+  if (e.code === "KeyQ") { if (tool === "road") cycleRoadChoice(); else rotation += Math.PI / 2; }
+  if (e.code === "KeyE") { if (tool === "road") cycleRoadChoice(-1); else rotation -= Math.PI / 2; }
 });
 window.addEventListener("keyup", (e) => keys.delete(e.code));
 window.addEventListener("blur", () => {
@@ -806,7 +828,7 @@ function gamepad(dt) {
     padRoad = null;
     setTool("inspect");
   }
-  if (input.pressed[2]) rotation += Math.PI / 2;
+  if (input.pressed[2]) { if (tool === "road") cycleRoadChoice(); else rotation += Math.PI / 2; }
   if (input.pressed[0]) {
     lastPaint = "";
     const point = tool !== "inspect" ? view.worldAt(mouse.x, mouse.y) : null;
@@ -852,7 +874,7 @@ function frame(now) {
         const b = { x: snap(point.x), y: snap(point.y) };
         if (Math.abs(b.x - drag.x) > Math.abs(b.y - drag.y)) b.y = drag.y;
         else b.x = drag.x;
-        view.showGhost(null, true, { a: drag, b });
+        view.showGhost(null, true, { a: drag, b, width: city.roadWidth({sourceEntry: roadEntry}) });
       } else if (["r", "c", "i", "power", "water"].includes(tool)) {
         const lot = city.parcel(point, tool, rotation);
         view.showGhost(lot, !city.canPlace(lot));
