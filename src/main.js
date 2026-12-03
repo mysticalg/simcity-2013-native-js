@@ -1,0 +1,448 @@
+import { City, snap, nearestOnRoad } from "./simulation.js";
+import { CityView } from "./renderer.js";
+import { PadInput } from "./input.js";
+const $ = (id) => document.getElementById(id),
+  tools = ["inspect", "road", "r", "c", "i", "power", "water", "bulldoze"];
+const descriptions = {
+  inspect: [
+    "Welcome, Mayor.",
+    "Connect a road to the regional entrance, then zone homes and jobs beside it.",
+    "Click a building to see its status.",
+  ],
+  road: [
+    "Roads",
+    "Drag to draw a straight road. Join the regional entrance so residents can reach your city.",
+    "§4 / metre · provisional pricing",
+  ],
+  r: [
+    "Residential zones",
+    "Paint homes beside roads. Residents need jobs, power and water to thrive.",
+    "Zoning is free · Hold and drag to paint",
+  ],
+  c: [
+    "Commercial zones",
+    "Shops provide jobs for residents. Place them on connected roads.",
+    "Zoning is free · Hold and drag to paint",
+  ],
+  i: [
+    "Industrial zones",
+    "Factories provide jobs. Leave room for their larger footprints.",
+    "Zoning is free · Hold and drag to paint",
+  ],
+  power: [
+    "Wind power plant",
+    "A wind plant includes one small turbine. Connect the plant to the road network.",
+    "§8,000 construction · §80 / hour",
+  ],
+  water: [
+    "Water tower",
+    "Supplies water to connected buildings. The tower also needs power.",
+    "§3,500 construction · §100 / hour",
+  ],
+  bulldoze: [
+    "Bulldoze",
+    "Clear zones, buildings or city roads. The regional entrance stays in place.",
+    "Click to remove · No refund",
+  ],
+};
+let city,
+  view,
+  tool = "inspect",
+  rotation = 0,
+  started = false,
+  drag = null,
+  mouse = { x: innerWidth * 0.55, y: innerHeight * 0.5 },
+  lastPaint = "",
+  lastTime = performance.now(),
+  accumulator = 0,
+  lastHud = 0,
+  lastSave = 0,
+  toastUntil = 0,
+  padRoad = null,
+  hadPad = false;
+const keys = new Set(),
+  pad = new PadInput();
+const audio = { context: null, buffers: {}, enabled: true, volume: 0.45 };
+async function unlockAudio() {
+  audio.context ??= new AudioContext();
+  await audio.context.resume();
+  await Promise.all(
+    ["select", "alert", "objective", "mission"].map(async (name) => {
+      try {
+        const response = await fetch(`./assets/audio/${name}.ogg`);
+        audio.buffers[name] = await audio.context.decodeAudioData(
+          await response.arrayBuffer(),
+        );
+      } catch (error) {
+        console.warn("Original sound unavailable", name, error);
+      }
+    }),
+  );
+}
+function sound(name) {
+  if (!audio.enabled || !audio.context || !audio.buffers[name]) return;
+  const source = audio.context.createBufferSource(),
+    gain = audio.context.createGain();
+  source.buffer = audio.buffers[name];
+  gain.gain.value = audio.volume;
+  source.connect(gain).connect(audio.context.destination);
+  source.start();
+}
+function toast(message) {
+  $("toast").textContent = message;
+  $("toast").style.opacity = "1";
+  toastUntil = performance.now() + 4000;
+}
+function setTool(next) {
+  tool = next;
+  drag = null;
+  padRoad = null;
+  lastPaint = "";
+  for (const b of document.querySelectorAll("[data-tool]"))
+    b.classList.toggle("active", b.dataset.tool === tool);
+  const [title, description, hint] = descriptions[tool];
+  $("tool-title").textContent = title;
+  $("tool-description").textContent = description;
+  $("tool-hint").textContent = hint;
+  view?.showGhost(null);
+  if (started) sound("select");
+}
+function inspect(point) {
+  const l = city.lots.find(
+    (l) =>
+      Math.abs(l.x - point.x) < l.w / 2 && Math.abs(l.y - point.y) < l.h / 2,
+  );
+  if (!l) {
+    setTool("inspect");
+    return;
+  }
+  const a = city.asset(l);
+  $("tool-title").textContent = {
+    r: "Residential building",
+    c: "Commercial building",
+    i: "Industrial building",
+    power: "Wind power plant",
+    water: "Water tower",
+  }[l.category];
+  $("tool-description").textContent = !l.grown
+    ? "Zoned land. Waiting for development."
+    : `${l.connected ? "Road connected" : "No regional road connection"} · ${l.powered ? "Power supplied" : "No power"} · ${l.watered ? "Water supplied" : "No water"}`;
+  $("tool-hint").textContent =
+    l.category === "r"
+      ? `${Math.floor((a.props["0a7917cb"] || 0) * l.occupancy)} / ${a.props["0a7917cb"] || 0} residents`
+      : `${Math.floor(a.props["0a7917c3"] || 0)} jobs · ${a.name.replaceAll("_", " ")}`;
+}
+function act(point) {
+  if (!point || !started) return;
+  let result;
+  if (tool === "inspect") {
+    inspect(point);
+    return;
+  }
+  if (tool === "bulldoze") result = city.bulldoze(point);
+  else if (tool !== "road") {
+    const lot = city.parcel(point, tool, rotation);
+    const token = lot ? `${lot.x},${lot.y},${tool}` : "";
+    if (token === lastPaint) return;
+    lastPaint = token;
+    result = city.plop(point, tool, rotation);
+  }
+  if (result) {
+    toast(result.message);
+    sound(result.ok ? "select" : "alert");
+    view.sync(city);
+    updateHud();
+  }
+}
+function beginRoad(point) {
+  drag = { x: snap(point.x), y: snap(point.y) };
+}
+function finishRoad(point) {
+  if (!drag || !point) return;
+  const result = city.road(drag, point);
+  toast(result.message);
+  sound(result.ok ? "select" : "alert");
+  drag = null;
+  padRoad = null;
+  view.showGhost(null);
+  view.sync(city);
+  updateHud();
+}
+const canvas = $("city");
+canvas.addEventListener("pointerdown", (e) => {
+  if (e.button !== 0 || !started || $("help-dialog").open) return;
+  canvas.setPointerCapture(e.pointerId);
+  const point = view.worldAt(e.clientX, e.clientY);
+  if (!point) return;
+  lastPaint = "";
+  if (tool === "road") beginRoad(point);
+  else {
+    drag = { painting: true };
+    act(point);
+  }
+});
+canvas.addEventListener("pointermove", (e) => {
+  mouse = { x: e.clientX, y: e.clientY };
+  if (drag?.painting && e.buttons === 1)
+    act(view.worldAt(e.clientX, e.clientY));
+});
+canvas.addEventListener("pointerup", (e) => {
+  if (e.button === 0 && drag) {
+    if (tool === "road") finishRoad(view.worldAt(e.clientX, e.clientY));
+    drag = null;
+    lastPaint = "";
+  }
+});
+canvas.addEventListener("pointercancel", () => {
+  drag = null;
+  lastPaint = "";
+});
+canvas.addEventListener("contextmenu", (e) => e.preventDefault());
+window.addEventListener("keydown", (e) => {
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+  if (e.code === "Space") {
+    e.preventDefault();
+    if (e.repeat) return;
+    if (started) setSpeed(city.speed ? 0 : 1);
+    return;
+  }
+  keys.add(e.code);
+  const k = Number(e.key);
+  if (e.key.length === 1 && k >= 0 && k <= 7) setTool(tools[k]);
+  if (e.key === "Escape") setTool("inspect");
+  if (e.code === "KeyQ") rotation += Math.PI / 2;
+  if (e.code === "KeyE") rotation -= Math.PI / 2;
+});
+window.addEventListener("keyup", (e) => keys.delete(e.code));
+window.addEventListener("blur", () => {
+  keys.clear();
+  drag = null;
+});
+for (const b of document.querySelectorAll("[data-tool]"))
+  b.onclick = () => setTool(b.dataset.tool);
+function setSpeed(speed) {
+  city.speed = speed;
+  for (const b of document.querySelectorAll("[data-speed]"))
+    b.classList.toggle("active", Number(b.dataset.speed) === speed);
+  sound("select");
+}
+for (const b of document.querySelectorAll("[data-speed]"))
+  b.onclick = () => setSpeed(Number(b.dataset.speed));
+$("play").onclick = async () => {
+  started = true;
+  $("start").hidden = true;
+  $("start").style.display = "none";
+  toast("Draw your first road from the regional entrance.");
+  void unlockAudio().then(() => sound("select"));
+};
+$("mute").onclick = () => {
+  audio.enabled = !audio.enabled;
+  $("mute").textContent = audio.enabled ? "Sound on" : "Sound off";
+  $("mute").setAttribute("aria-pressed", String(!audio.enabled));
+  if (audio.enabled) {
+    void unlockAudio();
+    sound("select");
+  }
+};
+$("volume").oninput = (e) => {
+  audio.volume = Number(e.target.value) / 100;
+};
+$("help").onclick = () => {
+  $("help-dialog").showModal();
+  $("help-heading").focus({ preventScroll: true });
+  $("help-dialog").scrollTop = 0;
+  keys.clear();
+  drag = null;
+};
+$("close-help").onclick = () => $("help-dialog").close();
+$("tax").oninput = (e) => {
+  if (city) {
+    city.tax = Number(e.target.value);
+    city.recompute();
+    $("tax-value").textContent = `${city.tax}%`;
+    updateHud();
+  }
+};
+$("save").onclick = () => {
+  try {
+    localStorage.setItem("simcity2013-native-city", city.serialize());
+    toast("City saved in this browser.");
+    sound("select");
+  } catch {
+    toast("This browser could not save the city.");
+  }
+};
+$("load").onclick = () => {
+  const save = localStorage.getItem("simcity2013-native-city");
+  if (!save) {
+    toast("No saved city in this browser yet.");
+    return;
+  }
+  try {
+    city.restore(save);
+    view.sync(city);
+    $("tax").value = city.tax;
+    $("tax-value").textContent = `${city.tax}%`;
+    toast("Saved city restored.");
+    sound("select");
+    updateHud();
+  } catch (e) {
+    toast(e.message);
+  }
+};
+function updateHud() {
+  const s = city.stats;
+  $("cash").textContent = `§${Math.floor(city.cash).toLocaleString()}`;
+  const net = s.income - s.expenses;
+  $("budget").textContent =
+    `${net < 0 ? "−" : "+"}§${Math.round(Math.abs(net)).toLocaleString()} / hour`;
+  $("budget").classList.toggle("negative", net < 0);
+  $("population").textContent = s.population.toLocaleString();
+  $("happiness").textContent = `${s.happiness}% satisfaction`;
+  $("utilities").textContent =
+    `${s.power > 0 ? "Power on" : "No power"} · ${s.water > 0 && s.power > 0 ? "Water on" : "No water"}`;
+  $("jobs").textContent = `${s.jobs.toLocaleString()} jobs`;
+  $("clock").textContent =
+    `Day ${Math.floor(city.minute / 1440) + 1} · ${String(Math.floor((city.minute % 1440) / 60)).padStart(2, "0")}:${String(Math.floor(city.minute % 60)).padStart(2, "0")}`;
+}
+function gamepad(dt) {
+  const input = pad.sample(navigator.getGamepads?.() || []);
+  $("pad").textContent = input ? "Control pad connected" : "Keyboard & mouse";
+  $("pad-cursor").hidden = !input || !started;
+  if (!input) {
+    if (hadPad) {
+      drag = null;
+      padRoad = null;
+      view.showGhost(null);
+    }
+    hadPad = false;
+    return;
+  }
+  hadPad = true;
+  if (!started) {
+    if (input.pressed[0] && !$("play").disabled) $("play").click();
+    return;
+  }
+  const [lx, ly, rx, ry] = input.axes;
+  mouse.x = Math.max(12, Math.min(innerWidth - 12, mouse.x + lx * dt * 580));
+  mouse.y = Math.max(70, Math.min(innerHeight - 140, mouse.y + ly * dt * 580));
+  $("pad-cursor").style.left = `${mouse.x}px`;
+  $("pad-cursor").style.top = `${mouse.y}px`;
+  if ($("help-dialog").open) {
+    if (input.pressed[1]) $("help-dialog").close();
+    return;
+  }
+  view.pan(rx * dt * 220, -ry * dt * 220);
+  if (input.down[12] || input.down[13]) {
+    const direction = view.camera.position.clone().sub(view.controls.target);
+    const factor = Math.exp((input.down[12] ? -1 : 1) * dt * 0.9);
+    const distance = Math.max(80, Math.min(2600, direction.length() * factor));
+    direction.setLength(distance);
+    view.camera.position.copy(view.controls.target).add(direction);
+  }
+  if (input.pressed[4])
+    setTool(tools[(tools.indexOf(tool) + tools.length - 1) % tools.length]);
+  if (input.pressed[5])
+    setTool(tools[(tools.indexOf(tool) + 1) % tools.length]);
+  if (input.pressed[9]) setSpeed(city.speed ? 0 : 1);
+  if (input.pressed[1]) {
+    drag = null;
+    padRoad = null;
+    setTool("inspect");
+  }
+  if (input.pressed[2]) rotation += Math.PI / 2;
+  if (input.pressed[0]) {
+    lastPaint = "";
+    const point = view.worldAt(mouse.x, mouse.y);
+    if (point) {
+      if (tool === "road") {
+        if (padRoad) finishRoad(point);
+        else {
+          beginRoad(point);
+          padRoad = true;
+        }
+      } else act(point);
+    }
+  }
+}
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (!view || !city) return;
+  const dt = Math.min((now - lastTime) / 1000, 0.1);
+  lastTime = now;
+  gamepad(dt);
+  if (started && !$("help-dialog").open) {
+    view.pan(
+      ((keys.has("KeyD") ? 1 : 0) - (keys.has("KeyA") ? 1 : 0)) * dt * 240,
+      ((keys.has("KeyW") ? 1 : 0) - (keys.has("KeyS") ? 1 : 0)) * dt * 240,
+    );
+    accumulator += dt * city.speed;
+    let ticks = 0;
+    while (accumulator >= 1 && ticks < 20) {
+      const before = city.lots.filter((l) => l.grown).length;
+      city.tick();
+      if (city.lots.filter((l) => l.grown).length > before) sound("objective");
+      accumulator--;
+      ticks++;
+    }
+    const point = view.worldAt(mouse.x, mouse.y);
+    if (point) {
+      if (tool === "road" && drag && !drag.painting) {
+        const b = { x: snap(point.x), y: snap(point.y) };
+        if (Math.abs(b.x - drag.x) > Math.abs(b.y - drag.y)) b.y = drag.y;
+        else b.x = drag.x;
+        view.showGhost(null, true, { a: drag, b });
+      } else if (["r", "c", "i", "power", "water"].includes(tool)) {
+        const lot = city.parcel(point, tool, rotation);
+        view.showGhost(lot, !city.canPlace(lot));
+      } else view.showGhost(null);
+    }
+    if (now - lastSave > 30000) {
+      try {
+        localStorage.setItem("simcity2013-native-autosave", city.serialize());
+      } catch {}
+      lastSave = now;
+    }
+  }
+  view.sync(city);
+  const entrance = view.controls.target
+    .clone()
+    .set(0, -128, 0)
+    .project(view.camera);
+  $("entrance").hidden =
+    !started ||
+    city.roads.length > 1 ||
+    Math.abs(entrance.x) > 1 ||
+    Math.abs(entrance.y) > 1;
+  $("entrance").style.left =
+    `${((entrance.x + 1) * canvas.clientWidth) / 2 + 12}px`;
+  $("entrance").style.top =
+    `${((1 - entrance.y) * canvas.clientHeight) / 2 - 34}px`;
+  view.render();
+  if (now - lastHud > 250) {
+    updateHud();
+    lastHud = now;
+  }
+  if (now > toastUntil) $("toast").style.opacity = "0";
+}
+(async () => {
+  try {
+    const response = await fetch("./assets/catalog.json");
+    if (!response.ok) throw Error("The building catalog could not be loaded.");
+    const catalog = await response.json();
+    city = new City(catalog);
+    view = new CityView(canvas, catalog);
+    await view.load();
+    view.sync(city);
+    updateHud();
+    $("play").disabled = false;
+    $("play").textContent = "Start city";
+    toast("Original assets loaded.");
+    window.simcityDev = { city, view, setTool };
+    requestAnimationFrame(frame);
+  } catch (e) {
+    console.error(e);
+    $("loading-error").textContent = e.message;
+    $("play").textContent = "Unable to start";
+  }
+})();

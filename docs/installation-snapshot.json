@@ -1,0 +1,100 @@
+{
+  "observedDate": "2026-12-03",
+  "root": "C:\\Program Files\\EA Games\\SimCity",
+  "executableFileVersion": "10.3.4.0",
+  "appVersionText": "Description: SimCity PL Release Configuration\nChangelist: 997255\nVersion: 672506761 / 0x2815a389 / 2026_04_24_15_26_01\nBuilt at Fri Apr 24 16:35:58 2026 on 0x5601cefa\n",
+  "dataVersionText": "Build Description: SimCity PL Shipping Data Build\nBuild Version: 355857805 / 16.04.11_18.23.25\nChangelist Number: 963559\n",
+  "files": [
+    {
+      "path": "SimCity\\SimCity.exe",
+      "bytes": 10980128,
+      "sha256": "4e5f136a7bf58a52c4b97ed9c9a615a118d4a696e13aa8caa6a0a51fd4516d35"
+    },
+    {
+      "path": "SimCityData\\SimCity_App.package",
+      "bytes": 316397070,
+      "sha256": "95b21473b9692c48a879366af226c0768150dbbfd762274b3e01addea7216de0",
+      "resourceCount": 2489
+    },
+    {
+      "path": "SimCityData\\SimCity_Audio_Banks.package",
+      "bytes": 240069835,
+      "sha256": "eb4e4d508ec5dbfe309653c72cc99efcd5d4bf4b8e8cdf6d5b9662635ce7e03f",
+      "resourceCount": 83
+    },
+    {
+      "path": "SimCityData\\SimCity_Audio_MusicStreams.package",
+      "bytes": 460761786,
+      "sha256": "b3fd32840d1914aff4413b73ebe11bf2b03c55fa80ee97880381e196ad9c8c1a",
+      "resourceCount": 91
+    },
+    {
+      "path": "SimCityData\\SimCity_Audio_SpeechBanks.package",
+      "bytes": 162205772,
+      "sha256": "d3875efbd25e93d166f109b1c456809da9faacc89503910ed1f9e33475aaa020",
+      "resourceCount": 2
+    },
+    {
+      "path": "SimCityData\\SimCity_Audio_Streams.package",
+      "bytes": 354690467,
+      "sha256": "8ab0b931cea3ea204d7a5b5a120887cc72ee8d198805f324d83b01e44d1b0041",
+      "resourceCount": 499
+    },
+    {
+      "path": "SimCityData\\SimCity_DLC0.package",
+      "bytes": 93377937,
+      "sha256": "7bae9222763752a6cbd8a9c240eb72cf8bc17c2cc86821ca60cb6759c0ef36a1",
+      "resourceCount": 1806
+    },
+    {
+      "path": "SimCityData\\SimCity_Game.package",
+      "bytes": 296825907,
+      "sha256": "0663accdc5bd2930583604615f7a2c9440e3182b656e31b58f4617ae83344a53",
+      "resourceCount": 17512
+    },
+    {
+      "path": "SimCityData\\SimCity_Graphics.package",
+      "bytes": 246020623,
+      "sha256": "2ed0d29c1f4856ba6215353ed8d84acb99c79fc952b19ec2ef26f92331d5d4a8",
+      "resourceCount": 7657
+    },
+    {
+      "path": "SimCityData\\SimCity_RegionTerrain0.package",
+      "bytes": 244600833,
+      "sha256": "2ff8bcac2272b83ef05fba23d3d775402c2de8b7e6d5a4383f6a22f261c6d4a6",
+      "resourceCount": 7879
+    },
+    {
+      "path": "SimCityData\\SimCity_RegionTerrain1.package",
+      "bytes": 85028326,
+      "sha256": "2738e9b630c87b54cb3a30a2195da754db2de5a4077574a66a79c0ab2fa24654",
+      "resourceCount": 2874
+    },
+    {
+      "path": "SimCityData\\SimCityDataEP1.package",
+      "bytes": 409672801,
+      "sha256": "75464126214762822fa132e21211ba0772cde20a7470422a24544285ea9b9231",
+      "resourceCount": 7864
+    },
+    {
+      "path": "SimCityUserData\\EcoGame\\Sandbox-Scripts_287520926.package",
+      "bytes": 5676,
+      "sha256": "e8662abe6d2002e371c3029a0b78b9ddbaba329dfb876acb88027d90072e2573",
+      "resourceCount": 16
+    },
+    {
+      "path": "SimCityUserData\\EcoGame\\SimCity-Scripts_287520926.package",
+      "bytes": 2313451,
+      "sha256": "77ddced4a23a818673e44c19649732390d8771bc5a1434583032e5841baedd04",
+      "resourceCount": 10368
+    },
+    {
+      "path": "SimCityUserData\\EcoGame\\SimCityDLCEP1-Scripts_287520926.package",
+      "bytes": 409297,
+      "sha256": "0a3f66804d9a99a626509b42c76d3c308a53f9fb2d84529f621a88bf85043ff9",
+      "resourceCount": 1315
+    }
+  ],
+  "missingRequiredRuntimeFiles": [],
+  "completeness": "Only files used by the current extraction/runtime have been checked. Full installation and all DLC completeness are unverified."
+}

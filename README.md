@@ -1,0 +1,83 @@
+# SimCity (2013) — native browser reconstruction
+
+[Play the development build](https://mysticalg.github.io/simcity-2013-native-js/) · [Source](https://github.com/mysticalg/simcity-2013-native-js)
+
+An editable JavaScript/WebGL reconstruction using assets and unit configuration recovered from the installed PC game. The current release is an early playable development slice, **not a finished port or a fidelity claim**. It contains no emulator, streamed desktop, ROM picker or local installation dependency at play time.
+
+## Playable now
+
+- Draw roads connected to the regional entrance; paint residential, commercial and industrial lots.
+- Grow original buildings, supply wind power and water, inspect connectivity, collect a provisional budget and bulldoze lots or roads.
+- Save and restore a city in browser storage. Autosave is kept separately.
+- Keyboard, mouse and standard browser Gamepad API controls, connection/disconnection handling and dead zones.
+- Original recovered UI sound effects enabled by default; Start unlocks audio, with mute and volume controls.
+- All assets used by the hosted runtime are bundled in this repository.
+
+## Recovered evidence and remaining limits
+
+The source is the installed **PC SimCity / SimCity (2013)** executable with file/product version **10.3.4.0**. Its version file records build `382229380`, changelist `980213`, February 10, 2017. Cities of Tomorrow data is present. This is separate from SimCity SNES and SimCity 4 projects.
+
+`docs/installation-snapshot.json` records observed files, versions, sizes and SHA-256 hashes. The app package contains 2,489 resources. The latest available main script package, `SimCity-Scripts_287520926.package`, contains 10,367 property resources and one compiled rule library. All 10,367 property resources parse with exact byte consumption. No source installation file was modified.
+
+`assets/catalog.json` links each recovered gameplay unit to its visual model, footprint, inherited numeric properties and known property names. `assets/provenance.json` records model hashes. UI and sound provenance live beside their assets. Examples recovered from these files include six residents for a low-wealth house, a §3,500 / §100-hour water tower, and a §3,000 wind base plus a §5,000 preplaced turbine (each §40-hour maintenance).
+
+The 11 catalog configurations currently reference 10 unique original models. The native renderer reads recovered vertex/index/normal/UV data and reconstructs base/top material palette sampling from original textures. It is not using screenshots or generic replacement buildings.
+
+**Still provisional:** the flat test terrain, road mesh/pricing (§4/m), starting treasury, zoning placement, growth/occupancy schedules, density selection, utility distribution, employment effects, tax collection, and service module placement. Utility supply/demand currently uses ratios of recovered amounts and rates; that is an inference, not a verified reproduction of the original scheduler. The base/top material implementation omits full normal/relief/interior rendering and some animated attachments. No original region has been reconstructed yet.
+
+**Not implemented:** complete GlassBox rule execution, individual traffic and pedestrian agents, original regional interaction and terrain, complete building/service catalogs and modules, trade, disasters, missions, unlocks, DLC gameplay, original save compatibility or full original audio/music scheduling. Original compiled rules are not JavaScript: decoding their records alone does not recreate their conditions, runtime property specialization, transport and scheduling behavior.
+
+The present files are sufficient for this development slice. No specific missing game component has blocked it. The installation and DLC completeness have not been established. If the installation is updated, compare the source snapshot and re-extract affected resources; do not assume this snapshot still describes the files.
+
+## Controls
+
+| Input | Action |
+| --- | --- |
+| Left click / drag | Place; draw a straight road; paint zones |
+| Right drag / middle drag / wheel | Pan / orbit / zoom |
+| WASD | Pan |
+| 0–7 | Select tools |
+| Q / E | Rotate service placement |
+| Space / Escape | Pause / inspect |
+| Pad left stick / right stick | Cursor / pan |
+| Pad A / B | Place or set/end a road / cancel |
+| Pad LB / RB | Previous / next tool |
+| Pad D-pad up / down | Zoom |
+| Pad X / Start | Rotate / pause |
+
+Pad A starts the game from the initial menu. B closes Help. Software tests and browser input simulation do **not** establish physical-controller behavior; that remains unverified.
+
+## Run and edit
+
+Serve this folder as static files, for example `python -m http.server 8193`, and open the local HTTP URL. A build step and network-loaded JavaScript dependencies are not required. The Three.js runtime and its license are bundled under `vendor/`.
+
+- `src/simulation.js`: city state, roads, zoning, economy and save format.
+- `src/renderer.js`: native WebGL scene, original model loading and material reconstruction.
+- `src/input.js`: pad dead zones and connection/button handling.
+- `src/main.js`: controls, original effects and interface.
+- `assets/`: runtime assets and provenance.
+- `tools/`: read-only DBPF/RefPack, property and RW4 extraction sources.
+
+Run `npm test` for the simulation/data/input checks. `npm install` is only necessary to update vendored Three.js; the pinned package version is recorded in the lockfile.
+
+Rebuild building assets with Python and Pillow:
+
+```powershell
+python tools/recover.py --game-root 'C:\Program Files\EA Games\SimCity'
+```
+
+This reads the installation and writes the selected runtime assets to `assets/`. It chooses the newest available main script package by its numeric suffix. It does not install missing game components, alter the installation or publish anything. The existing Ogg files are converted original Wwise clips; their event → action → sound → media provenance is included. Rebuilding audio additionally requires a Wwise Vorbis decoder such as vgmstream and FFmpeg; the game itself never requires them.
+
+## Attribution
+
+The package/RW4/property decoders and base/top material implementation were informed by [OpenSCP](https://github.com/FluffyChi-Xing/fluffy-open-scp), an MIT-licensed format toolchain. Its license and descriptor registry are retained under `third_party/OpenSCP/`. Game art, branding, data and sound remain original game assets; the third-party software licenses do not relicense those assets. Three.js is MIT licensed, with its license under `vendor/`.
+
+## Support
+
+[Buy Me a Coffee](https://buymeacoffee.com/dhooksterm)
+
+**Donate with crypto — Solana (SOL)**
+
+```text
+G7UcLGoFL8fMuJk1D2eHBCtX8sLYedLZygg4kmK9Kwuw
+```

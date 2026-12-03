@@ -1,0 +1,411 @@
+export const CITY_HALF = 1024;
+export const snap = (n, step = 8) => Math.round(n / step) * step;
+export function nearestOnRoad(p, roads) {
+  let best = null;
+  for (const road of roads) {
+    const dx = road.b.x - road.a.x,
+      dy = road.b.y - road.a.y,
+      l2 = dx * dx + dy * dy,
+      t = Math.max(
+        0,
+        Math.min(1, ((p.x - road.a.x) * dx + (p.y - road.a.y) * dy) / l2),
+      );
+    const q = { x: road.a.x + t * dx, y: road.a.y + t * dy },
+      distance = Math.hypot(p.x - q.x, p.y - q.y);
+    if (!best || distance < best.distance)
+      best = { road, point: q, distance, t, angle: Math.atan2(dy, dx) };
+  }
+  return best;
+}
+export const getProp = (asset, key, fallback = 0) =>
+  Number(asset?.props[key] ?? fallback);
+export class City {
+  constructor(catalog) {
+    this.catalog = catalog;
+    this.minute = 480;
+    this.cash = 50000;
+    this.tax = 9;
+    this.speed = 1;
+    this.nextId = 1;
+    this.roads = [
+      { id: 0, a: { x: 0, y: -1024 }, b: { x: 0, y: -128 }, gateway: true },
+    ];
+    this.lots = [];
+    this.events = [];
+    this.stats = {
+      population: 0,
+      jobs: 0,
+      income: 0,
+      expenses: 0,
+      power: 0,
+      water: 0,
+      powerNeed: 0,
+      waterNeed: 0,
+      happiness: 50,
+    };
+    this.revision = 0;
+    this.recompute();
+  }
+  assets(category) {
+    return this.catalog.filter((a) => a.category === category);
+  }
+  asset(lot) {
+    return this.catalog.find((a) => a.id === lot.asset);
+  }
+  message(text) {
+    this.events.unshift({ minute: this.minute, text });
+    this.events.length = Math.min(this.events.length, 16);
+  }
+  road(a, b) {
+    a = { x: snap(a.x), y: snap(a.y) };
+    b = { x: snap(b.x), y: snap(b.y) };
+    if (Math.abs(b.x - a.x) >= Math.abs(b.y - a.y)) b.y = a.y;
+    else b.x = a.x;
+    const length = Math.hypot(a.x - b.x, a.y - b.y);
+    if (length < 8) return { ok: false, message: "Drag to draw a road." };
+    if (
+      [a, b].some((p) => Math.abs(p.x) > CITY_HALF || Math.abs(p.y) > CITY_HALF)
+    )
+      return { ok: false, message: "Outside the city boundary." };
+    const cost = Math.ceil(length * 4);
+    if (this.cash < cost)
+      return { ok: false, message: "Not enough simoleons." };
+    for (const lot of this.lots) {
+      const n = nearestOnRoad(lot, [{ a, b }]);
+      if (n.distance < (Math.abs(b.x - a.x) > 0 ? lot.h : lot.w) / 2 + 5)
+        return {
+          ok: false,
+          message: "Bulldoze the lot before laying a road here.",
+        };
+    }
+    this.cash -= cost;
+    this.roads.push({ id: this.nextId++, a, b });
+    this.revision++;
+    this.recompute();
+    return { ok: true, message: `Road built · §${cost.toLocaleString()}` };
+  }
+  parcel(point, category, rotation = 0) {
+    const candidates = this.assets(category);
+    if (!candidates.length) return null;
+    const low = candidates.filter((a) => !a.name.includes("D2"));
+    const chosen = (low.length ? low : candidates)[
+      this.lots.filter((l) => l.category === category).length %
+        (low.length || candidates.length)
+    ];
+    const size = chosen.size;
+    let x = snap(point.x),
+      y = snap(point.y),
+      angle = rotation;
+    const near = nearestOnRoad(point, this.roads);
+    if ("rci".includes(category) && category.length === 1 && near) {
+      angle = near.angle;
+      const dx = Math.cos(angle),
+        dy = Math.sin(angle),
+        along = snap(
+          (point.x - near.road.a.x) * dx + (point.y - near.road.a.y) * dy,
+          size[0],
+        );
+      const side =
+        (point.x - near.point.x) * -dy + (point.y - near.point.y) * dx >= 0
+          ? 1
+          : -1;
+      x = near.road.a.x + dx * along - dy * side * (size[1] / 2 + 6);
+      y = near.road.a.y + dy * along + dx * side * (size[1] / 2 + 6);
+      if (side < 0) angle += Math.PI;
+    }
+    const w =
+        Math.abs(Math.cos(angle)) * size[0] +
+        Math.abs(Math.sin(angle)) * size[1],
+      h =
+        Math.abs(Math.sin(angle)) * size[0] +
+        Math.abs(Math.cos(angle)) * size[1];
+    return {
+      x,
+      y,
+      w,
+      h,
+      angle,
+      category,
+      asset: chosen.id,
+      age: 0,
+      occupancy: 0,
+      grown: false,
+      abandoned: false,
+      connected: false,
+      powered: false,
+      watered: false,
+    };
+  }
+  canPlace(lot) {
+    if (!lot) return "This asset is unavailable.";
+    if (
+      Math.abs(lot.x) + lot.w / 2 > CITY_HALF ||
+      Math.abs(lot.y) + lot.h / 2 > CITY_HALF
+    )
+      return "Outside the city boundary.";
+    if (
+      this.lots.some(
+        (l) =>
+          Math.abs(l.x - lot.x) < (l.w + lot.w) / 2 - 1 &&
+          Math.abs(l.y - lot.y) < (l.h + lot.h) / 2 - 1,
+      )
+    )
+      return "This lot is occupied.";
+    if (
+      this.roads.some(
+        (r) =>
+          nearestOnRoad(lot, [r]).distance <
+          (Math.abs(r.a.x - r.b.x) > 0 ? lot.h : lot.w) / 2 + 3,
+      )
+    )
+      return "Keep the building clear of the road.";
+    const near = nearestOnRoad(lot, this.roads);
+    if (!near || near.distance > Math.max(lot.w, lot.h) / 2 + 24)
+      return "Place beside a road.";
+    return "";
+  }
+  plop(point, category, rotation = 0) {
+    const lot = this.parcel(point, category, rotation),
+      reason = this.canPlace(lot);
+    if (reason) return { ok: false, message: reason };
+    let cost = 0;
+    if (category === "power")
+      cost =
+        getProp(this.asset(lot), "0a8a41da") +
+        getProp(this.assets("turbine")[0], "0a8a41da");
+    if (category === "water") cost = getProp(this.asset(lot), "0a8a41da");
+    if (cost > this.cash)
+      return { ok: false, message: "Not enough simoleons." };
+    this.cash -= cost;
+    lot.id = this.nextId++;
+    if (category === "power" || category === "water") {
+      lot.grown = true;
+      lot.occupancy = 1;
+    }
+    this.lots.push(lot);
+    this.revision++;
+    this.recompute();
+    return {
+      ok: true,
+      message: cost
+        ? `${category === "power" ? "Wind plant" : "Water tower"} built · §${cost.toLocaleString()}`
+        : "Zone marked. Buildings grow beside connected roads.",
+    };
+  }
+  bulldoze(point) {
+    let idx = this.lots.findIndex(
+      (l) =>
+        Math.abs(l.x - point.x) <= l.w / 2 &&
+        Math.abs(l.y - point.y) <= l.h / 2,
+    );
+    if (idx >= 0) {
+      this.lots.splice(idx, 1);
+      this.revision++;
+      this.recompute();
+      return { ok: true, message: "Lot cleared." };
+    }
+    const n = nearestOnRoad(point, this.roads);
+    if (n?.distance < 12 && !n.road.gateway) {
+      this.roads = this.roads.filter((r) => r.id !== n.road.id);
+      this.revision++;
+      this.recompute();
+      return { ok: true, message: "Road removed." };
+    }
+    return { ok: false, message: "Select a lot or a city road to bulldoze." };
+  }
+  connectedRoads() {
+    const connected = new Set([0]);
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (const r of this.roads) {
+        if (connected.has(r.id)) continue;
+        for (const t of this.roads) {
+          if (!connected.has(t.id)) continue;
+          if (
+            [r.a, r.b].some((p) => nearestOnRoad(p, [t]).distance < 1) ||
+            [t.a, t.b].some((p) => nearestOnRoad(p, [r]).distance < 1) ||
+            crosses(r, t)
+          ) {
+            connected.add(r.id);
+            changed = true;
+            break;
+          }
+        }
+      }
+    }
+    return connected;
+  }
+  recompute() {
+    const connected = this.connectedRoads();
+    for (const lot of this.lots) {
+      const n = nearestOnRoad(lot, this.roads);
+      lot.connected =
+        !!n &&
+        connected.has(n.road.id) &&
+        n.distance <= Math.max(lot.w, lot.h) / 2 + 24;
+    }
+    let population = 0,
+      jobs = 0,
+      income = 0,
+      expenses = 0,
+      power = 0,
+      water = 0,
+      powerNeed = 0,
+      waterNeed = 0;
+    for (const l of this.lots) {
+      const a = this.asset(l);
+      if (!l.grown || l.abandoned) continue;
+      if (l.category === "r")
+        population += getProp(a, "0a7917cb") * l.occupancy;
+      if (["c", "i"].includes(l.category))
+        jobs += getProp(a, "0a7917c3", getProp(a, "0a7917cb") / 2);
+      expenses += getProp(a, "09ae19d7");
+      if (l.category === "power")
+        expenses += getProp(this.assets("turbine")[0], "09ae19d7");
+      if (l.connected) {
+        powerNeed +=
+          (getProp(a, "0b88904e") / Math.max(1, getProp(a, "0afb9882", 72))) *
+          l.occupancy;
+        waterNeed +=
+          (getProp(a, "0c09da65") / Math.max(1, getProp(a, "0c09da6a", 72))) *
+          l.occupancy;
+        if (l.category === "power")
+          power +=
+            getProp(this.assets("turbine")[0], "0bc4ff33", 208) /
+            Math.max(1, getProp(this.assets("turbine")[0], "0afb9883", 2));
+        if (l.category === "water")
+          water +=
+            getProp(a, "0cd9c693", 80) / Math.max(1, getProp(a, "0c09da83", 2));
+        if (["r", "c", "i"].includes(l.category))
+          income += (getProp(a, "0a7917c4", 10) * l.occupancy * this.tax) / 9;
+      }
+    }
+    for (const l of this.lots) {
+      l.powered = l.connected && power > 0 && power >= powerNeed;
+      l.watered = l.connected && water > 0 && power > 0 && water >= waterNeed;
+    }
+    let active = this.lots.filter((l) => l.grown && l.category === "r"),
+      happy = active.length
+        ? active.reduce(
+            (s, l) =>
+              s +
+              (l.connected ? 25 : 0) +
+              (l.powered ? 30 : 0) +
+              (l.watered ? 30 : 0) +
+              (jobs >= population * 0.3 ? 15 : 0),
+            0,
+          ) / active.length
+        : 50;
+    this.stats = {
+      population: Math.floor(population),
+      jobs: Math.floor(jobs),
+      income,
+      expenses,
+      power,
+      water,
+      powerNeed,
+      waterNeed,
+      happiness: Math.round(happy),
+    };
+  }
+  tick(minutes = 1) {
+    for (let n = 0; n < minutes; n++) {
+      this.minute++;
+      this.recompute();
+      for (const l of this.lots) {
+        l.age++;
+        if (!l.grown && l.connected && l.age >= 10) {
+          l.grown = true;
+          l.occupancy = 0.34;
+          this.revision++;
+          this.message("A new building has opened.");
+        }
+        if (l.grown && "rci".includes(l.category)) {
+          const good = l.connected && l.powered && l.watered && this.tax <= 12;
+          const target = good ? 1 : l.connected ? 0.34 : 0;
+          l.occupancy = Math.max(
+            0,
+            Math.min(1, l.occupancy + Math.sign(target - l.occupancy) * 0.012),
+          );
+          if (!l.connected && l.age > 240 && l.occupancy === 0) {
+            l.abandoned = true;
+            this.revision++;
+          }
+        }
+      }
+      if (this.minute % 60 === 0) {
+        this.cash += this.stats.income - this.stats.expenses;
+        if (this.cash < 0) this.message("The city is running a deficit.");
+      }
+      if (this.minute % 30 === 0) this.recompute();
+    }
+    this.recompute();
+  }
+  serialize() {
+    return JSON.stringify({
+      format: 1,
+      minute: this.minute,
+      cash: this.cash,
+      tax: this.tax,
+      nextId: this.nextId,
+      roads: this.roads,
+      lots: this.lots,
+    });
+  }
+  restore(text) {
+    const data = JSON.parse(text);
+    if (
+      !Number.isInteger(data.nextId) ||
+      data.nextId < 1 ||
+      !Number.isFinite(data.tax) ||
+      data.tax < 1 ||
+      data.tax > 20 ||
+      data.format !== 1 ||
+      !Array.isArray(data.roads) ||
+      !Array.isArray(data.lots) ||
+      !Number.isFinite(data.cash) ||
+      !Number.isFinite(data.minute) ||
+      data.roads.length > 5000 ||
+      data.lots.length > 5000
+    )
+      throw Error("Unsupported city save.");
+    for (const r of data.roads)
+      if (
+        !r.a ||
+        !r.b ||
+        ![r.a.x, r.a.y, r.b.x, r.b.y].every(Number.isFinite) ||
+        Math.hypot(r.a.x - r.b.x, r.a.y - r.b.y) < 1
+      )
+        throw Error("Invalid road in city save.");
+    for (const l of data.lots)
+      if (
+        !this.catalog.some((a) => a.id === l.asset) ||
+        ![l.x, l.y, l.w, l.h].every(Number.isFinite)
+      )
+        throw Error("The save contains an unknown lot.");
+    Object.assign(this, {
+      minute: data.minute,
+      cash: data.cash,
+      tax: data.tax,
+      nextId: data.nextId,
+      roads: data.roads,
+      lots: data.lots,
+    });
+    this.revision++;
+    this.recompute();
+  }
+}
+function crosses(r, t) {
+  const min = (a, b) => Math.min(a, b),
+    max = (a, b) => Math.max(a, b);
+  if (r.a.x === r.b.x && t.a.y === t.b.y)
+    return (
+      r.a.x >= min(t.a.x, t.b.x) &&
+      r.a.x <= max(t.a.x, t.b.x) &&
+      t.a.y >= min(r.a.y, r.b.y) &&
+      t.a.y <= max(r.a.y, r.b.y)
+    );
+  if (t.a.x === t.b.x && r.a.y === r.b.y) return crosses(t, r);
+  return false;
+}

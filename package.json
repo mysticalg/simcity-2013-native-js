@@ -1,0 +1,13 @@
+{
+  "name": "simcity-2013-native",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "serve": "python -m http.server 8193"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  }
+}

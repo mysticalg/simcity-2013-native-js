@@ -1,0 +1,387 @@
+import * as THREE from "three";
+import { OrbitControls } from "../vendor/OrbitControls.js";
+const colors = {
+  r: 0x72bd55,
+  c: 0x5db5e4,
+  i: 0xe0c34b,
+  power: 0xc6c9c6,
+  water: 0xa2c9d0,
+};
+export class CityView {
+  constructor(canvas, catalog) {
+    this.catalog = catalog;
+    this.scene = new THREE.Scene();
+    this.scene.background = new THREE.Color(0xbdd8e1);
+    this.scene.fog = new THREE.Fog(0xbdd8e1, 1700, 4200);
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this.renderer.toneMappingExposure = 1.2;
+    this.camera = new THREE.PerspectiveCamera(42, 1, 1, 6500);
+    this.camera.up.set(0, 0, 1);
+    this.camera.position.set(390, -560, 430);
+    this.controls = new OrbitControls(this.camera, canvas);
+    this.controls.target.set(0, -20, 0);
+    this.controls.enableDamping = true;
+    this.controls.minDistance = 80;
+    this.controls.maxDistance = 2600;
+    this.controls.minPolarAngle = 0.14;
+    this.controls.maxPolarAngle = Math.PI * 0.46;
+    this.controls.mouseButtons = {
+      LEFT: null,
+      MIDDLE: THREE.MOUSE.ROTATE,
+      RIGHT: THREE.MOUSE.PAN,
+    };
+    this.scene.add(new THREE.HemisphereLight(0xe9f2ff, 0x6a7045, 2.1));
+    const sun = new THREE.DirectionalLight(0xfff0d4, 3.1);
+    sun.position.set(-300, -400, 700);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    Object.assign(sun.shadow.camera, {
+      left: -500,
+      right: 500,
+      top: 500,
+      bottom: -500,
+      near: 10,
+      far: 1800,
+    });
+    sun.shadow.bias = -0.0003;
+    sun.shadow.normalBias = 0.15;
+    this.scene.add(sun);
+    const ground = new THREE.Mesh(
+      new THREE.PlaneGeometry(2048, 2048),
+      new THREE.MeshStandardMaterial({ color: 0x849667, roughness: 1 }),
+    );
+    ground.receiveShadow = true;
+    ground.position.z = -0.12;
+    this.scene.add(ground);
+    const points = [
+      [-1024, -1024],
+      [-1024, 1024],
+      [1024, 1024],
+      [1024, -1024],
+      [-1024, -1024],
+    ].map(([x, y]) => new THREE.Vector3(x, y, 0.2));
+    this.scene.add(
+      new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints(points),
+        new THREE.LineDashedMaterial({
+          color: 0xd6eee6,
+          dashSize: 12,
+          gapSize: 10,
+        }),
+      ),
+    );
+    this.scene.children.at(-1).computeLineDistances();
+    this.roads = new THREE.Group();
+    this.lots = new THREE.Group();
+    this.scene.add(this.roads, this.lots);
+    this.models = new Map();
+    this.textureCache = new Map();
+    this.ray = new THREE.Raycaster();
+    this.pointer = new THREE.Vector2();
+    this.plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+    this.ghost = new THREE.Group();
+    this.scene.add(this.ghost);
+    this.reticle = new THREE.Group();
+    this.scene.add(this.reticle);
+    this.lastRevision = -1;
+    this.selected = null;
+    this.resize();
+    new ResizeObserver(() => this.resize()).observe(canvas.parentElement);
+  }
+  resize() {
+    const { clientWidth: w, clientHeight: h } =
+      this.renderer.domElement.parentElement;
+    this.renderer.setSize(w, h, false);
+    this.camera.aspect = w / h;
+    this.camera.updateProjectionMatrix();
+  }
+  async load() {
+    await Promise.all(
+      this.catalog.map(async (a) => {
+        if (this.models.has(a.model)) return;
+        const r = await fetch(`./assets/${a.model}`);
+        if (!r.ok) throw Error(`Missing model ${a.model}`);
+        const data = await r.json();
+        const group = new THREE.Group();
+        for (const m of data) {
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute(
+            "position",
+            new THREE.Float32BufferAttribute(m.position, 3),
+          );
+          geo.setIndex(m.indices);
+          if (m.normal.length === m.position.length)
+            geo.setAttribute(
+              "normal",
+              new THREE.Float32BufferAttribute(m.normal, 3),
+            );
+          else geo.computeVertexNormals();
+          if (m.uv.length === (m.position.length / 3) * 2)
+            geo.setAttribute("uv", new THREE.Float32BufferAttribute(m.uv, 2));
+          geo.setAttribute(
+            "scTop",
+            new THREE.Float32BufferAttribute(
+              m.topuv.length
+                ? m.topuv
+                : new Array((m.position.length / 3) * 2).fill(0),
+              2,
+            ),
+          );
+          geo.setAttribute(
+            "scColumn",
+            new THREE.Float32BufferAttribute(
+              m.columns.length
+                ? m.columns
+                : new Array(m.position.length / 3).fill(0),
+              1,
+            ),
+          );
+          const mat = await this.material(m.textures);
+          const mesh = new THREE.Mesh(geo, mat);
+          mesh.castShadow = true;
+          mesh.receiveShadow = true;
+          group.add(mesh);
+        }
+        this.models.set(a.model, group);
+      }),
+    );
+  }
+  async texture(desc) {
+    if (!desc?.file) return null;
+    if (this.textureCache.has(desc.file))
+      return this.textureCache.get(desc.file);
+    const p = new Promise((resolve, reject) =>
+      new THREE.TextureLoader().load(
+        `./assets/${desc.file}`,
+        (t) => {
+          t.flipY = false;
+          t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
+          t.anisotropy = Math.min(
+            8,
+            this.renderer.capabilities.getMaxAnisotropy(),
+          );
+          t.needsUpdate = true;
+          resolve(t);
+        },
+        undefined,
+        reject,
+      ),
+    );
+    this.textureCache.set(desc.file, p);
+    return p;
+  }
+  async material(slots) {
+    const mat = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      roughness: 0.87,
+      side: THREE.DoubleSide,
+    });
+    const params = slots["0"];
+    const [tint, palette] = await Promise.all([
+      this.texture(slots["1"]),
+      this.texture(slots["4"]),
+    ]);
+    if (params?.values && tint && palette) {
+      const data = new THREE.DataTexture(
+        new Float32Array(params.values),
+        params.width,
+        params.height,
+        THREE.RGBAFormat,
+        THREE.FloatType,
+      );
+      data.minFilter = data.magFilter = THREE.NearestFilter;
+      data.needsUpdate = true;
+      palette.minFilter = palette.magFilter = THREE.NearestFilter;
+      palette.generateMipmaps = false;
+      mat.onBeforeCompile = (shader) => {
+        Object.assign(shader.uniforms, {
+          scParams: { value: data },
+          scTint: { value: tint },
+          scPalette: { value: palette },
+          scCols: { value: params.width },
+        });
+        shader.vertexShader = shader.vertexShader
+          .replace(
+            "#include <common>",
+            `#include <common>\nattribute vec2 scTop;attribute float scColumn;varying vec2 scUv;varying vec2 scTopUv;varying float scCol;`,
+          )
+          .replace(
+            "#include <begin_vertex>",
+            `#include <begin_vertex>\nscUv=uv;scTopUv=scTop;scCol=scColumn;`,
+          );
+        shader.fragmentShader = shader.fragmentShader
+          .replace(
+            "#include <common>",
+            `#include <common>\nuniform sampler2D scParams,scTint,scPalette;uniform float scCols;varying vec2 scUv,scTopUv;varying float scCol;\nvec4 sampleRegion(vec2 uv,vec4 r){vec2 sz=vec2(textureSize(scTint,0));vec2 halfPixel=.5/sz;vec2 lo=min(r.zw,r.zw+r.xy)+min(halfPixel,abs(r.xy)*.5);vec2 hi=max(r.zw,r.zw+r.xy)-min(halfPixel,abs(r.xy)*.5);return textureGrad(scTint,clamp(fract(uv)*r.xy+r.zw,lo,hi),dFdx(uv)*r.xy,dFdy(uv)*r.xy);}`,
+          )
+          .replace(
+            "#include <map_fragment>",
+            `float col=(floor(scCol+.1)+.5)/scCols;vec4 pal=texture2D(scParams,vec2(col,.125));vec4 base=texture2D(scParams,vec2(col,.375));vec4 top=texture2D(scParams,vec2(col,.625));vec4 room=texture2D(scParams,vec2(col,.875));vec4 b=sampleRegion(scUv,base);if(b.a<.5)discard;vec2 sub=b.rg*vec2(1./512.,1./16.)+vec2(1./1024.,1./32.);vec3 rgb=texture2D(scPalette,vec2(pal.x+sub.x,sub.y)).rgb*b.b*2.;if(abs(top.x)>0.000001&&abs(top.y)>0.000001){vec2 t=fract(scTopUv)*(1.+room.xy)-room.xy*.5;if(all(greaterThanEqual(t,vec2(0)))&&all(lessThanEqual(t,vec2(1)))){vec4 v=textureGrad(scTint,t*top.xy+top.zw,dFdx(scTopUv)*top.xy,dFdy(scTopUv)*top.xy);vec2 s=v.rg*vec2(1./512.,1./16.)+vec2(1./1024.,1./32.);rgb=mix(rgb,texture2D(scPalette,vec2(pal.y+s.x,s.y)).rgb*v.b*2.,v.a);}}diffuseColor.rgb*=rgb;`,
+          );
+      };
+      mat.customProgramCacheKey = () => `sc-building-${params.width}`;
+    } else {
+      const base = await this.texture(slots["0"]);
+      if (base) {
+        mat.map = base;
+        mat.map.colorSpace = THREE.SRGBColorSpace;
+      }
+    }
+    return mat;
+  }
+  worldAt(clientX, clientY) {
+    const rect = this.renderer.domElement.getBoundingClientRect();
+    this.pointer.set(
+      ((clientX - rect.left) / rect.width) * 2 - 1,
+      (-(clientY - rect.top) / rect.height) * 2 + 1,
+    );
+    this.ray.setFromCamera(this.pointer, this.camera);
+    return this.ray.ray.intersectPlane(this.plane, new THREE.Vector3());
+  }
+  clear(group) {
+    while (group.children.length) {
+      const o = group.children.pop();
+      o.parent = null;
+      if (o.userData.ephemeral)
+        o.traverse((c) => {
+          c.geometry?.dispose();
+          if (c.material && !c.userData.shared) c.material.dispose();
+        });
+    }
+  }
+  roadMesh(a, b, width = 8, color = 0x72736c, z = 0.1) {
+    const dx = b.x - a.x,
+      dy = b.y - a.y,
+      len = Math.hypot(dx, dy);
+    const mesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(len, width),
+      new THREE.MeshStandardMaterial({ color, roughness: 1 }),
+    );
+    mesh.position.set((a.x + b.x) / 2, (a.y + b.y) / 2, z);
+    mesh.rotation.z = Math.atan2(dy, dx);
+    mesh.receiveShadow = true;
+    mesh.userData.ephemeral = true;
+    return mesh;
+  }
+  rectangle(lot, color, opacity = 0.4) {
+    const mesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(lot.w, lot.h),
+      new THREE.MeshBasicMaterial({
+        color,
+        transparent: true,
+        opacity,
+        depthWrite: false,
+      }),
+    );
+    mesh.position.set(lot.x, lot.y, 0.25);
+    mesh.userData.ephemeral = true;
+    return mesh;
+  }
+  sync(city) {
+    if (this.lastRevision === city.revision) return;
+    this.lastRevision = city.revision;
+    this.clear(this.roads);
+    this.clear(this.lots);
+    for (const r of city.roads) {
+      this.roads.add(this.roadMesh(r.a, r.b, 11, 0xa8a79a, 0.02));
+      this.roads.add(this.roadMesh(r.a, r.b, 8, 0x666964, 0.08));
+      if (!r.gateway) {
+        const line = this.roadMesh(r.a, r.b, 0.18, 0xc8ba7a, 0.09);
+        this.roads.add(line);
+      }
+    }
+    for (const l of city.lots) {
+      const a = city.asset(l);
+      this.lots.add(
+        this.rectangle(l, colors[l.category], l.grown ? 0.12 : 0.6),
+      );
+      if (!l.grown) continue;
+      const template = this.models.get(a.model);
+      if (!template) continue;
+      const root = new THREE.Group();
+      root.position.set(l.x, l.y, 0.15);
+      root.rotation.z = l.angle;
+      const building = template.clone();
+      const placement = Array.isArray(a.placement)
+        ? a.placement[0]?.matrix
+        : a.placement?.matrix;
+      if (placement?.length === 12) {
+        const m = new THREE.Matrix4().set(
+          placement[0],
+          placement[3],
+          placement[6],
+          placement[9],
+          placement[1],
+          placement[4],
+          placement[7],
+          placement[10],
+          placement[2],
+          placement[5],
+          placement[8],
+          placement[11],
+          0,
+          0,
+          0,
+          1,
+        );
+        building.applyMatrix4(m);
+      }
+      root.add(building);
+      if (l.category === "power") {
+        const turbine = this.catalog.find((a) => a.category === "turbine");
+        const t = this.models.get(turbine?.model)?.clone();
+        if (t) {
+          t.position.set(-22, 18, 0);
+          root.add(t);
+        }
+      }
+      root.userData.lotId = l.id;
+      this.lots.add(root);
+    }
+  }
+  showGhost(lot, valid = true, road = null) {
+    const key = JSON.stringify([lot?.x, lot?.y, lot?.w, lot?.h, valid, road]);
+    if (this.ghostKey === key) return;
+    this.ghostKey = key;
+    this.clear(this.ghost);
+    if (road) {
+      this.ghost.add(
+        this.roadMesh(road.a, road.b, 9, valid ? 0x93e8d7 : 0xf27b6b, 1),
+      );
+      return;
+    }
+    if (!lot) return;
+    this.ghost.add(this.rectangle(lot, valid ? 0xe1fff2 : 0xf87169, 0.65));
+  }
+  pan(dx, dy) {
+    const direction = new THREE.Vector3();
+    this.camera.getWorldDirection(direction);
+    direction.z = 0;
+    direction.normalize();
+    const right = new THREE.Vector3()
+      .crossVectors(direction, this.camera.up)
+      .normalize();
+    const delta = right.multiplyScalar(dx).add(direction.multiplyScalar(dy));
+    this.camera.position.add(delta);
+    this.controls.target.add(delta);
+    this.controls.target.x = THREE.MathUtils.clamp(
+      this.controls.target.x,
+      -1050,
+      1050,
+    );
+    this.controls.target.y = THREE.MathUtils.clamp(
+      this.controls.target.y,
+      -1050,
+      1050,
+    );
+  }
+  render() {
+    this.controls.update();
+    this.renderer.render(this.scene, this.camera);
+  }
+}
