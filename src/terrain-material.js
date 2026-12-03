@@ -5,6 +5,9 @@ import * as THREE from "three";
  */
 export async function terrainMaterial(layout, renderer) {
   const { terrain, ecology, manifest, site } = layout;
+  const ecoDescriptor = site.ecology || manifest.ecology,
+    size = terrain.size,
+    spacing = terrain.spacing;
   const loader = new THREE.TextureLoader();
   const details = await Promise.all(
     ["dirt", "grass", "cliff", "sand"].map(async (slot) => {
@@ -20,36 +23,38 @@ export async function terrainMaterial(layout, renderer) {
       return texture;
     }),
   );
-  if (ecology.byteLength !== 128 * 128 * 4)
+  if (ecology.byteLength !== ecoDescriptor.size ** 2 * 4)
     throw Error("Invalid original ecology field");
   const eco = new THREE.DataTexture(
     new Uint8Array(ecology),
-    128,
-    128,
+    ecoDescriptor.size,
+    ecoDescriptor.size,
     THREE.RGBAFormat,
   );
   eco.magFilter = eco.minFilter = THREE.LinearFilter;
   eco.generateMipmaps = false;
   eco.needsUpdate = true;
-  const pixels = new Uint8Array(256 * 256 * 4);
-  for (let y = 0; y < 256; y++)
-    for (let x = 0; x < 256; x++) {
-      const wx = -1024 + x * 8,
-        wy = -1024 + y * 8;
+  const pixels = new Uint8Array(size * size * 4);
+  for (let y = 0; y < size; y++)
+    for (let x = 0; x < size; x++) {
+      const wx = terrain.origin[0] + x * spacing,
+        wy = terrain.origin[1] + y * spacing;
       const dx =
-          (terrain.height(wx + 8, wy) - terrain.height(wx - 8, wy)) /
-          (x === 0 || x === 255 ? 8 : 16),
+          (terrain.height(wx + spacing, wy) -
+            terrain.height(wx - spacing, wy)) /
+          (x === 0 || x === size - 1 ? spacing : spacing * 2),
         dy =
-          (terrain.height(wx, wy + 8) - terrain.height(wx, wy - 8)) /
-          (y === 0 || y === 255 ? 8 : 16),
+          (terrain.height(wx, wy + spacing) -
+            terrain.height(wx, wy - spacing)) /
+          (y === 0 || y === size - 1 ? spacing : spacing * 2),
         length = Math.hypot(dx, dy, 1),
-        at = (y * 256 + x) * 4;
+        at = (y * size + x) * 4;
       pixels[at] = Math.round((0.5 - (dx / length) * 0.5) * 255);
       pixels[at + 1] = Math.round((0.5 - (dy / length) * 0.5) * 255);
       pixels[at + 2] = Math.round((0.5 + 0.5 / length) * 255);
       pixels[at + 3] = 255;
     }
-  const normals = new THREE.DataTexture(pixels, 256, 256, THREE.RGBAFormat);
+  const normals = new THREE.DataTexture(pixels, size, size, THREE.RGBAFormat);
   normals.magFilter = normals.minFilter = THREE.LinearFilter;
   normals.generateMipmaps = false;
   normals.needsUpdate = true;
@@ -64,6 +69,16 @@ export async function terrainMaterial(layout, renderer) {
       scSand: { value: details[3] },
       scEco: { value: eco },
       scNormals: { value: normals },
+      scEcoInfo: {
+        value: new THREE.Vector4(
+          ...ecoDescriptor.origin,
+          ecoDescriptor.size * ecoDescriptor.spacing,
+          ecoDescriptor.size * ecoDescriptor.spacing,
+        ),
+      },
+      scNormalInfo: {
+        value: new THREE.Vector4(...terrain.origin, spacing, size),
+      },
       scOrigin: {
         value: new THREE.Vector3(site.origin[0], site.origin[1], manifest.seaZ),
       },
@@ -80,14 +95,15 @@ export async function terrainMaterial(layout, renderer) {
         `#include <common>
 varying vec3 scWorld;
 uniform sampler2D scDirt,scGrass,scCliff,scSand,scEco,scNormals;
-uniform vec3 scOrigin;`,
+uniform vec3 scOrigin;
+uniform vec4 scEcoInfo,scNormalInfo;`,
       )
       .replace(
         "#include <color_fragment>",
         `#include <color_fragment>
-vec2 ecoUV=clamp((scWorld.xy+1024.0)/2048.0,0.0,1.0);
+vec2 ecoUV=clamp((scWorld.xy-scEcoInfo.xy)/scEcoInfo.zw,0.0,1.0);
 vec3 ecoChannels=texture2D(scEco,ecoUV).rgb;
-vec2 normalUV=clamp((scWorld.xy+1028.0)/2048.0,0.0,1.0);
+vec2 normalUV=clamp((scWorld.xy-scNormalInfo.xy+scNormalInfo.z*0.5)/(scNormalInfo.z*scNormalInfo.w),0.0,1.0);
 vec3 terrainNormal=normalize(texture2D(scNormals,normalUV).rgb*2.0-1.0);
 float flatness=clamp(terrainNormal.z,0.0,1.0);
 flatness*=flatness;flatness*=flatness;flatness*=flatness;flatness*=flatness;

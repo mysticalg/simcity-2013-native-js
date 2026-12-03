@@ -118,6 +118,13 @@
         <section class="dialog start-dialog">
           <img class="start-logo" src="./assets/ui/logo.png" alt="SimCity" />
           <h1>Build Cape Trinity together.</h1>
+          <div id="region-map-wrap">
+            <canvas
+              id="region-map"
+              aria-label="Cape Trinity region. Tap a city plot, or choose a city using the list below."
+            ></canvas>
+            <div id="region-labels" aria-label="Cities in this region"></div>
+          </div>
           <p>
             An early native JavaScript port using recovered PC game assets.
             Roads, zoning and basic services are playable. Full original

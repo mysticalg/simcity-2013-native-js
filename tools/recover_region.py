@@ -65,6 +65,8 @@ def recover(root, output):
             if tile not in cache:cache[tile]=field((0x03e421f0,0xc2a9c48f,tile))
             heights.append(struct.unpack_from('<H',cache[tile],((sy%256)*256+sx%256)*2)[0])
     manifest['terrain']=dict(file=write('region-height.u16',struct.pack('<'+'H'*len(heights),*heights)),size=513,spacing=16,origin=[-4096,-4096])
+    region_eco=b''.join(eco_pixel(-4096+x*16,-4096+y*16) for y in range(512) for x in range(512))
+    manifest['ecology']=dict(file=write('region-ecology.rgba',region_eco,dict(package='SimCity_RegionTerrain0.package',regionGroup='c2a9c48f',channels=['soil','forest','groundwater','opaque'])),size=512,spacing=16,origin=[-4096,-4096])
     for uid,key in zip(binding['46066281'],binding['46066280']):
         raw=gzip.decompress(ep.get((key[1],key[2],key[0])))
         state=read_state(raw)

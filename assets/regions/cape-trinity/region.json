@@ -656,6 +656,20 @@
       "sha256": "5c47146ecb0582412ff4f74650bec5f85d65e77900dc32d6c48841930a0817f9",
       "source": null
     },
+    "region-ecology.rgba": {
+      "bytes": 1048576,
+      "sha256": "906b1f31cea4ab493dac611b7c873d211d4e29284ae1c9b86772c6374546add8",
+      "source": {
+        "package": "SimCity_RegionTerrain0.package",
+        "regionGroup": "c2a9c48f",
+        "channels": [
+          "soil",
+          "forest",
+          "groundwater",
+          "opaque"
+        ]
+      }
+    },
     "0-paths.json": {
       "bytes": 44092,
       "sha256": "9cd7dceba88e260df47e1f1f735fbd4a22168d1ae6fd0c4382ebc19e036692e3",
@@ -1294,6 +1308,15 @@
   "terrain": {
     "file": "region-height.u16",
     "size": 513,
+    "spacing": 16,
+    "origin": [
+      -4096,
+      -4096
+    ]
+  },
+  "ecology": {
+    "file": "region-ecology.rgba",
+    "size": 512,
     "spacing": 16,
     "origin": [
       -4096,

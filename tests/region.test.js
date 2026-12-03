@@ -26,6 +26,7 @@ test("recovered original region files match extraction receipts and city identit
     readFileSync(new URL(region.terrain.file, base)).length,
     513 * 513 * 2,
   );
+  assert.equal(readFileSync(new URL(region.ecology.file,base)).length,512*512*4);
   assert.deepEqual(Object.keys(region.detailTextures).sort(), [
     "cliff",
     "dirt",

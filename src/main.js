@@ -4,6 +4,8 @@ import { PadInput } from "./input.js";
 import { RegionClient } from "./multiplayer.js";
 import { HeightField, bootstrapRoads } from "./terrain.js";
 import { terrainMaterial } from "./terrain-material.js";
+import { RegionView } from "./region-view.js";
+let regionView;
 const siteCache = new Map();
 let terrainSite;
 let openingSite = false;
@@ -117,6 +119,7 @@ async function regionChoices() {
       : site.claimed
         ? "Visit city"
         : "Claim city & play";
+    regionView?.update(regions[0].sites, Number(select.value));
   };
   select.onchange = update;
   update();
@@ -675,6 +678,11 @@ function frame(now) {
     if (shared) {
       regionClient = new RegionClient();
       await regionClient.start();
+      regionView = new RegionView($("region-map"), (uid) => {
+        $("region-site").value = String(uid);
+        $("region-site").dispatchEvent(new Event("change"));
+      });
+      await regionView.load();
       await regionChoices();
       regionClient.addEventListener("change", (event) => {
         const message = event.detail;
@@ -702,7 +710,14 @@ function frame(now) {
     $("play").disabled = false;
     if (!shared) $("play").textContent = "Start city";
     toast("Original assets loaded.");
-    window.simcityDev = { city, view, setTool, sharedCommand, refreshCity };
+    window.simcityDev = {
+      city,
+      view,
+      regionView,
+      setTool,
+      sharedCommand,
+      refreshCity,
+    };
     requestAnimationFrame(frame);
   } catch (e) {
     console.error(e);
