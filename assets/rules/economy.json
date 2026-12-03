@@ -1,0 +1,103 @@
+{
+  "format": 1,
+  "source": {
+    "package": "SimCity-Scripts_287520926.package",
+    "tgi": "08068aeb:40800200:622b9cd7",
+    "bytes": 5947232,
+    "sha256": "a388e3c15080a4721e7d0047da180f6ee9f38292060c67892fa34b952564c381",
+    "version": [
+      5,
+      2,
+      14
+    ],
+    "unitRules": 28441,
+    "globalRules": 573,
+    "mapRules": 56,
+    "zoneRules": 95,
+    "exactConsumption": true
+  },
+  "resources": {
+    "money": 932594546,
+    "adjustedExpenses": 1840332184,
+    "adjustedIncome": 3737293454
+  },
+  "resourceNames": {
+    "932594546": "kResourceIDSimoleons",
+    "1840332184": "kResourceIDAdjustedExpenses",
+    "3737293454": "kResourceIDAdjustedIncome"
+  },
+  "debit": {
+    "id": "c974be8c",
+    "byteOffset": 4303253,
+    "operations": [
+      {
+        "resource": 1840332184,
+        "input": 1,
+        "output": 1
+      },
+      {
+        "resource": 932594546,
+        "input": 1,
+        "output": 0
+      }
+    ],
+    "minApply": 0,
+    "maxApply": 0,
+    "applyResource": 0,
+    "fromBinCount": 0,
+    "testMask": [
+      0,
+      0
+    ],
+    "testValue": [
+      0,
+      0
+    ],
+    "setMask": [
+      0,
+      0
+    ],
+    "setValue": [
+      0,
+      0
+    ],
+    "onSuccessRule": "c8d0b57c"
+  },
+  "credit": {
+    "id": "c8d0b57c",
+    "byteOffset": 4303357,
+    "operations": [
+      {
+        "resource": 3737293454,
+        "input": 1,
+        "output": 1
+      },
+      {
+        "resource": 932594546,
+        "input": 0,
+        "output": 1
+      }
+    ],
+    "minApply": 0,
+    "maxApply": 0,
+    "applyResource": 0,
+    "fromBinCount": 0,
+    "testMask": [
+      0,
+      0
+    ],
+    "testValue": [
+      0,
+      0
+    ],
+    "setMask": [
+      0,
+      0
+    ],
+    "setValue": [
+      0,
+      0
+    ],
+    "onSuccessRule": "00000000"
+  }
+}

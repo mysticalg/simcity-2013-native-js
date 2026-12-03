@@ -1,3 +1,4 @@
+import { settleAdjustedBudget } from "./bin-rules.js";
 export const CITY_HALF = 1024;
 export const snap = (n, step = 8) => Math.round(n / step) * step;
 export function nearestOnRoad(p, roads) {
@@ -20,7 +21,10 @@ export function nearestOnRoad(p, roads) {
 export const getProp = (asset, key, fallback = 0) =>
   Number(asset?.props[key] ?? fallback);
 export class City {
-  constructor(catalog) {
+  constructor(catalog, economyRules) {
+    if (!economyRules?.debit || !economyRules?.credit)
+      throw Error("Original budget rules are required.");
+    this.economyRules = economyRules;
     this.catalog = catalog;
     this.minute = 480;
     this.cash = 50000;
@@ -335,8 +339,14 @@ export class City {
         }
       }
       if (this.minute % 60 === 0) {
-        this.cash += this.stats.income - this.stats.expenses;
-        if (this.cash < 0) this.message("The city is running a deficit.");
+        this.budgetTrace = settleAdjustedBudget(
+          this.economyRules,
+          this.cash,
+          this.stats.income,
+          this.stats.expenses,
+        );
+        this.cash = this.budgetTrace.cash;
+        if (this.cash === 0) this.message("The city has run out of funds.");
       }
       if (this.minute % 30 === 0) this.recompute();
     }

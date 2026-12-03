@@ -7,7 +7,7 @@ An editable JavaScript/WebGL reconstruction using assets and unit configuration 
 ## Playable now
 
 - Draw roads connected to the regional entrance; paint residential, commercial and industrial lots.
-- Grow original buildings, supply wind power and water, inspect connectivity, collect a provisional budget and bulldoze lots or roads.
+- Grow original buildings, supply wind power and water, inspect connectivity, collect a budget and bulldoze lots or roads. The two original adjusted-budget resource records now run through native resource-bin arithmetic; their input totals and timing are still provisional.
 - Save and restore a city in browser storage. Autosave is kept separately.
 - Keyboard, mouse and standard browser Gamepad API controls, connection/disconnection handling and dead zones.
 - Original recovered UI sound effects enabled by default; Start unlocks audio, with mute and volume controls.
@@ -24,6 +24,10 @@ The source is the installed **PC SimCity / SimCity (2013)** executable with file
 The 11 catalog configurations currently reference 10 unique original models. The native renderer reads recovered vertex/index/normal/UV data and reconstructs base/top material palette sampling from original textures. It is not using screenshots or generic replacement buildings.
 
 **Still provisional:** the flat test terrain, road mesh/pricing (§4/m), starting treasury, zoning placement, growth/occupancy schedules, density selection, utility distribution, employment effects, tax collection, and service module placement. Utility supply/demand currently uses ratios of recovered amounts and rates; that is an inference, not a verified reproduction of the original scheduler. The base/top material implementation omits full normal/relief/interior rendering and some animated attachments. No original region has been reconstructed yet.
+
+The main compiled rule library has SHA-256 `a388e3c15080a4721e7d0047da180f6ee9f38292060c67892fa34b952564c381`. Its 5/2/14 container parses to exact end-of-file with 28,441 unit records, 573 global records, 56 map records and 95 zone records. These counts do not imply those rules are implemented.
+
+`assets/rules/economy.json` contains the original global records `C974BE8C` and `C8D0B57C`, including source byte offsets and the debit-to-credit link. `src/bin-rules.js` executes their resource operations with integer bins, resource eligibility, input/capacity limits and configured application bounds. The current city loop supplies provisional adjusted-income/expense totals and invokes the pair hourly. The original upstream producers, complete chain semantics, original root scheduling and money-bin capacity configuration are still unresolved; the current bin capacity is the signed 32-bit maximum. This is native game-data interpretation, with no CPU or console emulation.
 
 **Not implemented:** complete GlassBox rule execution, individual traffic and pedestrian agents, original regional interaction and terrain, complete building/service catalogs and modules, trade, disasters, missions, unlocks, DLC gameplay, original save compatibility or full original audio/music scheduling. Original compiled rules are not JavaScript: decoding their records alone does not recreate their conditions, runtime property specialization, transport and scheduling behavior.
 
@@ -51,7 +55,8 @@ Pad A starts the game from the initial menu. Back opens Help; A or B closes it. 
 
 Serve this folder as static files, for example `python -m http.server 8193`, and open the local HTTP URL. A build step and network-loaded JavaScript dependencies are not required. The Three.js runtime and its license are bundled under `vendor/`.
 
-- `src/simulation.js`: city state, roads, zoning, economy and save format.
+- `src/simulation.js`: city state, roads, zoning, economy integration and save format.
+- `src/bin-rules.js`: native resource-bin checks/updates and recovered adjusted-budget execution.
 - `src/renderer.js`: native WebGL scene, original model loading and material reconstruction.
 - `src/input.js`: pad dead zones and connection/button handling.
 - `src/main.js`: controls, original effects and interface.
@@ -66,7 +71,7 @@ Rebuild building assets with Python and Pillow:
 python tools/recover.py --game-root 'C:\Program Files\EA Games\SimCity'
 ```
 
-This reads the installation and writes the selected runtime assets to `assets/`. It chooses the newest available main script package by its numeric suffix. It does not install missing game components, alter the installation or publish anything. The existing Ogg files are converted original Wwise clips; their event → action → sound → media provenance is included. To rebuild those clips and the UI icons, use the included media extractor with your local codec tools:
+This reads the installation and writes the selected runtime assets to `assets/`. It chooses the newest available main script package by its numeric suffix. It does not install missing game components, alter the installation or publish anything. This also rebuilds the two selected budget records from the compiled rule library. The existing Ogg files are converted original Wwise clips; their event → action → sound → media provenance is included. To rebuild those clips and the UI icons, use the included media extractor with your local codec tools:
 
 ```powershell
 python tools/recover_media.py --game-root 'C:\Program Files\EA Games\SimCity' --vgmstream 'path\to\vgmstream-cli.exe'

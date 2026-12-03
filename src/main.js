@@ -446,10 +446,15 @@ function frame(now) {
 }
 (async () => {
   try {
-    const response = await fetch("./assets/catalog.json");
-    if (!response.ok) throw Error("The building catalog could not be loaded.");
-    const catalog = await response.json();
-    city = new City(catalog);
+    const [catalog, economyRules] = await Promise.all(
+      ["catalog.json", "rules/economy.json"].map(async (path) => {
+        const response = await fetch(`./assets/${path}`);
+        if (!response.ok)
+          throw Error(`A required game resource could not be loaded: ${path}`);
+        return response.json();
+      }),
+    );
+    city = new City(catalog, economyRules);
     view = new CityView(canvas, catalog);
     await view.load();
     view.sync(city);

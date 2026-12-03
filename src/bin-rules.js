@@ -1,0 +1,126 @@
+// Native resource-bin arithmetic recovered from cEcoBinSet rule definitions.
+// This is a bounded subset, not the full GlassBox scheduler or unit interpreter.
+export const INT32_MAX = 0x7fffffff;
+const unsigned = (n) => n >>> 0;
+const flagWord = (words = [0, 0]) =>
+  BigInt(unsigned(words[0])) | (BigInt(unsigned(words[1])) << 32n);
+
+export class ResourceBins {
+  constructor(entries = []) {
+    this.bins = new Map();
+    for (const [resource, amount, capacity = INT32_MAX] of entries)
+      this.set(resource, amount, capacity);
+  }
+  set(resource, amount, capacity = INT32_MAX) {
+    if (
+      !Number.isInteger(amount) ||
+      !Number.isInteger(capacity) ||
+      capacity < 0 ||
+      capacity > INT32_MAX ||
+      amount < 0 ||
+      amount > capacity
+    )
+      throw Error("Invalid resource-bin amount or capacity");
+    this.bins.set(unsigned(resource), { amount, capacity });
+    return this;
+  }
+  get(resource) {
+    return this.bins.get(unsigned(resource));
+  }
+}
+
+function validateRule(rule) {
+  if (
+    rule.fromBinCount ||
+    (rule.applyResource && rule.applyResource !== 0xffffffff) ||
+    (rule.setMask || []).some(Boolean)
+  )
+    throw Error(
+      "This rule needs unimplemented dynamic quantities, property limits or flag writes",
+    );
+  for (const op of rule.operations) {
+    if (
+      ![op.resource, op.input, op.output].every(Number.isInteger) ||
+      op.input < 0 ||
+      op.input > INT32_MAX ||
+      op.output < -INT32_MAX ||
+      op.output > INT32_MAX
+    )
+      throw Error("Unsupported resource operation");
+  }
+}
+
+export function countBinRule(rule, bins, flags = 0n) {
+  validateRule(rule);
+  if ((flags & flagWord(rule.testMask)) !== flagWord(rule.testValue))
+    return { count: 0, reason: "flags" };
+  let count = INT32_MAX;
+  for (const op of rule.operations) {
+    const bin = bins.get(op.resource);
+    if (!bin) return { count: 0, reason: "missing-bin", resource: op.resource };
+    if (op.output < 0) {
+      // Negative output encodes an exclusive upper bound, not a negative production.
+      if (bin.amount < op.input || bin.amount >= -op.output)
+        return { count: 0, reason: "range", resource: op.resource };
+      continue;
+    }
+    if (op.input > 0)
+      count = Math.min(count, Math.floor(bin.amount / op.input));
+    if (op.output > op.input)
+      count = Math.min(
+        count,
+        Math.floor((bin.capacity - bin.amount) / (op.output - op.input)),
+      );
+  }
+  if (count > 0 && count < rule.minApply)
+    return { count: 0, reason: "minimum" };
+  // Retail maxApply=0 is not a disable switch. Positive configured limits cap the result.
+  if (rule.maxApply > 0 && rule.maxApply <= INT32_MAX)
+    count = Math.min(count, rule.maxApply);
+  return { count, reason: count ? "ready" : "resources" };
+}
+
+export function runBinRule(rule, bins, flags = 0n) {
+  const eligibility = countBinRule(rule, bins, flags);
+  const count = eligibility.count;
+  if (!count) return { ...eligibility, id: rule.id, applied: 0, ok: false };
+  const changes = [];
+  for (const op of rule.operations) {
+    if (op.output < 0) continue;
+    const bin = bins.get(op.resource),
+      before = bin.amount;
+    bin.amount = (before + Math.imul(count, op.output - op.input)) | 0;
+    changes.push({ resource: op.resource, before, after: bin.amount });
+    // The recovered native update checks bounds after writing; it does not roll back earlier writes.
+    if (bin.amount < 0 || bin.amount > bin.capacity)
+      return {
+        id: rule.id,
+        applied: count,
+        ok: false,
+        reason: "write-bounds",
+        changes,
+      };
+  }
+  return { id: rule.id, applied: count, ok: true, changes };
+}
+
+export function settleAdjustedBudget(
+  program,
+  cash,
+  adjustedIncome,
+  adjustedExpenses,
+) {
+  const integer = (value) =>
+    Math.min(INT32_MAX, Math.max(0, Math.trunc(value)));
+  const id = program.resources;
+  const bins = new ResourceBins([
+    [id.money, integer(cash)],
+    [id.adjustedIncome, integer(adjustedIncome)],
+    [id.adjustedExpenses, integer(adjustedExpenses)],
+  ]);
+  // The installed debit record links to the credit record. The current city loop invokes
+  // this pair hourly; the original root scheduler and income/expense producers remain incomplete.
+  const debit = runBinRule(program.debit, bins);
+  const credit = runBinRule(program.credit, bins);
+  return { cash: bins.get(id.money).amount, debit, credit };
+}

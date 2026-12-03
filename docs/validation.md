@@ -2,7 +2,7 @@
 
 This records the tested development build, not original-game parity.
 
-- Eight Node tests passed: recovered configuration values; disconnected growth; regional road intersections; original wind construction/maintenance amounts; failed placement/funds; disconnection; save round trip/rejection; pad dead zones/reconnection.
+- Seventeen Node tests passed, including nine compiled-resource/bin tests and eight city/data/input tests: recovered configuration values; disconnected growth; regional road intersections; original wind construction/maintenance amounts; failed placement/funds; disconnection; save round trip/rejection; pad dead zones/reconnection.
 - Fresh Playwright Chromium contexts used because the in-app browser connection timed out. Desktop 1440×960 and mobile 390×844 were checked. The mobile browser had no horizontal overflow.
 - Pointer workflow: three roads, residential/commercial/industrial zoning, power and water placement, growth/time advance, save, bulldoze and restore. It produced 30 residents, 93 jobs, connected services and a restored identical save.
 - Four original Ogg effects decoded in the browser; playback sources were started after the Start gesture. Audio mute toggled correctly. This verifies browser decoding/playback invocation, not subjective speaker output.
@@ -12,6 +12,14 @@ This records the tested development build, not original-game parity.
 ## Hosted verification
 
 The first Pages deployment was verified in a fresh Chromium context using only `mysticalg.github.io` requests. It loaded all required assets without errors, built a city through pointer controls, grew it using the live 10� speed control, supplied power/water, and saved, bulldozed and restored identical state. That run reached 24 residents and 93 jobs. Version 0.1.1 additionally includes 13 recovered wind-plant jobs in the total and restores autosave when there is no manual save. The job count is covered by a Node test; the autosave fallback passed a browser check.
+
+## Original rule subset in 0.1.2
+
+The installed main AEB hash matches the reference format sample. The container reader consumes all 5,947,232 bytes exactly: 28,441 unit rules, 573 global rules, 56 map rules and 95 zone rules. Raw records and scope operations were decoded internally; this is not evidence that the whole engine executes.
+
+The shipped subset consists of global adjusted-expense rule `C974BE8C` at byte 4,303,253 and adjusted-income rule `C8D0B57C` at byte 4,303,357. Their original resource operations, limits, masks and link are copied from the installed bytes. Native tests cover their ordinary and insufficient-funds results, integer bins, negative-output range conditions, capacity limits, missing bins, explicit rejection of unimplemented dynamic behavior, and native partial-write failure behavior. A city integration test verifies that an original wind plant incurs the recovered 80-unit expense through `C974BE8C`.
+
+Inputs to AdjustedIncome/AdjustedExpenses, hourly invocation and the current maximum bin capacities remain provisional. Full scheduler, unit/agent/map rule execution, property specialization and most control/transport behavior remain incomplete.
 
 ## Visual comparison ledger
 

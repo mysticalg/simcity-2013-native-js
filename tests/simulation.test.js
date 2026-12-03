@@ -6,6 +6,13 @@ import { PadInput, deadzone } from "../src/input.js";
 const catalog = JSON.parse(
   await readFile(new URL("../assets/catalog.json", import.meta.url), "utf8"),
 );
+const economyRules = JSON.parse(
+  await readFile(
+    new URL("../assets/rules/economy.json", import.meta.url),
+    "utf8",
+  ),
+);
+
 test("catalog preserves recovered house, turbine and water-tower values", () => {
   const house = catalog.find(
     (a) => a.category === "r" && a.name.includes("W1D1"),
@@ -20,7 +27,7 @@ test("catalog preserves recovered house, turbine and water-tower values", () => 
   );
 });
 test("disconnected zoning cannot grow, road intersection connects to region", () => {
-  const c = new City(catalog);
+  const c = new City(catalog, economyRules);
   assert.equal(c.road({ x: 150, y: 0 }, { x: 400, y: 0 }).ok, true);
   assert.equal(c.plop({ x: 240, y: 30 }, "r").ok, true);
   c.tick(20);
@@ -32,7 +39,7 @@ test("disconnected zoning cannot grow, road intersection connects to region", ()
   assert.equal(c.lots[0].connected, true);
 });
 test("wind plop deducts recovered base and preplaced turbine costs", () => {
-  const c = new City(catalog);
+  const c = new City(catalog, economyRules);
   const cash = c.cash;
   const result = c.plop({ x: 72, y: -240 }, "power");
   assert.equal(result.ok, true, result.message);
@@ -40,9 +47,13 @@ test("wind plop deducts recovered base and preplaced turbine costs", () => {
   assert.equal(c.stats.expenses, 80);
   assert.equal(c.stats.jobs, 13);
   assert.ok(c.stats.power > 0);
+  c.tick(60);
+  assert.equal(c.cash, 41920);
+  assert.equal(c.budgetTrace.debit.id, economyRules.debit.id);
+  assert.equal(c.budgetTrace.debit.applied, 80);
 });
 test("occupied lots and insufficient funds leave city unchanged", () => {
-  const c = new City(catalog);
+  const c = new City(catalog, economyRules);
   assert.equal(c.plop({ x: 72, y: -240 }, "power").ok, true);
   const cash = c.cash;
   assert.equal(c.plop({ x: 72, y: -240 }, "power").ok, false);
@@ -52,7 +63,7 @@ test("occupied lots and insufficient funds leave city unchanged", () => {
   assert.equal(c.lots.length, 1);
 });
 test("disconnecting a road cuts utility access; gateway cannot be bulldozed", () => {
-  const c = new City(catalog);
+  const c = new City(catalog, economyRules);
   c.road({ x: 0, y: -128 }, { x: 256, y: -128 });
   const p = c.plop({ x: 120, y: -88 }, "water");
   assert.equal(p.ok, true, p.message);
@@ -62,16 +73,16 @@ test("disconnecting a road cuts utility access; gateway cannot be bulldozed", ()
   assert.equal(c.bulldoze({ x: 0, y: -300 }).ok, false);
 });
 test("city save round trip preserves budget, lots and connectivity", () => {
-  const c = new City(catalog);
+  const c = new City(catalog, economyRules);
   c.plop({ x: 72, y: -240 }, "power");
   c.tick(60);
-  const restored = new City(catalog);
+  const restored = new City(catalog, economyRules);
   restored.restore(c.serialize());
   assert.deepEqual(JSON.parse(restored.serialize()), JSON.parse(c.serialize()));
   assert.deepEqual(restored.stats, c.stats);
 });
 test("invalid save is rejected before mutating a city", () => {
-  const c = new City(catalog),
+  const c = new City(catalog, economyRules),
     before = c.serialize();
   const data = JSON.parse(before);
   data.roads[0].a.x = "oops";

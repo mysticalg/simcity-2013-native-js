@@ -64,3 +64,6 @@ for k,v in allprops.items():
    make(i,prefix[0].lower(),visual_override=visual);limits[prefix]-=1;break
 for i,cat,label in [(0xb5923139,'power','Wind power plant'),(0xd552c1f3,'turbine','Small wind turbine'),(0xbbf240b9,'water','Water tower')]:make(i,cat,label)
 (assets/'catalog.json').write_text(json.dumps(catalog,indent=2));(assets/'provenance.json').write_text(json.dumps(receipts,indent=2));print('catalog',len(catalog),'textures',len(used))
+
+from recover_rules import recover as recover_rules
+recover_rules(latest, assets/"rules/economy.json")
