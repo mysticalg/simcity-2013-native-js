@@ -1,5 +1,5 @@
 import { assetUrl } from "./assets.js";
-import { City, snap, nearestOnRoad } from "./simulation.js";
+import { City, snap, nearestOnRoad, residentialRoles } from "./simulation.js";
 import { laneTable } from "./road-network.js";
 import { roadProfile } from "./road-surfaces.js";
 import { CityView } from "./renderer.js";
@@ -383,7 +383,7 @@ function inspect(point) {
     : `${l.connected ? "Road connected" : "No regional road connection"} · ${l.powered ? "Power supplied" : "No power"} · ${l.watered ? "Water supplied" : "No water"}`;
   $("tool-hint").textContent =
     l.category === "r"
-      ? `${Math.floor((a.props["0a7917cb"] || 0) * l.occupancy)} / ${a.props["0a7917cb"] || 0} residents`
+      ? `${Math.floor((a.props["0a7917cb"] || 0) * l.occupancy)} / ${a.props["0a7917cb"] || 0} residents · Worker capacity ${residentialRoles(a).workers}`
       : `${Math.floor(a.props["0a7917c3"] || 0)} jobs · ${a.name.replaceAll("_", " ")}`;
 }
 function act(point) {

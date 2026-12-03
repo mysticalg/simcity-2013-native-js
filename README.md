@@ -102,3 +102,5 @@ G7UcLGoFL8fMuJk1D2eHBCtX8sLYedLZygg4kmK9Kwuw
 Original avenue and street diffuse ribbons now render from recovered component dimensions and atlas UVs. Construction and zoning account for 48 m avenues and 24 m streets. See [road recovery and remaining limitations](docs/original-roads.md). Original traffic agents, native junctions, bridges and regional trading remain unfinished.
 
 Original lane tables and 196 car-agent speed profiles are now recovered with source receipts. City road access uses a cached graph gated by native car-lane availability, and Inspect reports lane count/width/connectivity. Agent movement and congestion are still incomplete; see [traffic evidence and limitations](docs/original-traffic.md).
+
+Residential labour estimates now use recovered worker/shopper capacities instead of a fixed population fraction. Original worker departure records and corrected transport parsing are preserved for simulation integration; actual commuting is still incomplete. See [commuter evidence and runtime limits](docs/original-commuters.md).

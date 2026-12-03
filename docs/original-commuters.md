@@ -1,0 +1,30 @@
+# Residential roles and commuter departure recovery
+
+`tools/recover_commuters.py` reads the installed main compiled rule library (TGI `08068aeb:40800200:622b9cd7`, SHA-256 `a388e3c15080a4721e7d0047da180f6ee9f38292060c67892fa34b952564c381`) and residential simulation properties. The bundled `assets/rules/commuters.json` contains 42 departure/gate records reachable from the three wealth-class worker roots, stopping each branch at its first transport-bearing record. This is a bounded static departure graph, not the complete commute cycle or an executed scheduler. Property inheritance receipts and raw rule words retain the source identity.
+
+## Correct transport boundaries
+
+UnitRule records contain 34 big-endian words, then `transportCount` big-endian `Iff` rows, then two final words containing agent/handler identities. Record length remains `144 + 12 * transportCount`; transport rows start at byte 136, not byte 144. The old bounded reader skipped the correct total length but would misread transport-bearing record tails if used for agent decoding. Global budget-rule offsets are unchanged.
+
+Each transport row carries a sink ID and a two-float life vector. The pair is preserved without interpreting it as a delay or as game minutes. The corrected worker sample `751b1a2c` names car agent `66b91bdf`, car handler `54abdf8c` and four valid sink candidates, beginning with `1bb6f93b`. The previous displaced reading would produce floating-point bit patterns such as `bf800000` as false sink IDs. Two byte-exact original record fixtures test transport placement, subsequent record alignment and truncation rejection. The source's schedule record is decoded separately, with its raw fields retained; a base rate is not proof that a chained or sink rule runs periodically.
+
+## Runtime change
+
+Residential capacities use the original properties:
+
+| Capacity | Property |
+| --- | --- |
+| Population | `0a7917cb` |
+| Resident workers | `0e33502e` |
+| Resident shoppers | `0e335022` |
+| Children | `0a7917cc` |
+
+For the recovered W1 D2 residential asset these are 60, 40, 20 and 15. Worker plus shopper capacities equal population; children are a separate quota and must not be added to the total. W1 D1 assets use 6, 4, 2 and 2. These values are already present in the bundled original building catalog.
+
+The existing provisional occupancy model now projects resident workers and shoppers from these original capacities, replacing its fixed `population * 0.3` labour threshold. The provisional happiness calculation compares available jobs with the projected worker count. Inspect shows the building's worker capacity. These are **capacity-based estimates**, not actual employed, at-home or in-transit resource-bin counts. Growth, occupancy, employment, utility allocation and happiness still require original rule/scheduler integration.
+
+## Incomplete behavior
+
+The original root `07a49947` tests resident-worker availability, paused-worker state and a global quota, then branches into pedestrian/car departure paths. Density checks select transport-bearing rules. Exact control masks, property specialization, dynamic from-bin substitutions, sink eligibility, demand/arrival initialization, trip scheduling, vehicle motion, return trips and regional exchanges remain unfinished. The recovered rules are not yet automatically executed against invented bin amounts. No decorative traffic is used as a substitute.
+
+The new static departure evidence is bundled but not fetched during ordinary play. Role calculations use the already-loaded catalog; this update adds no per-tick network traffic or database writes. Save remains manual or optional five-minute autosave, off by default.

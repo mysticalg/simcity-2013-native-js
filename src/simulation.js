@@ -22,6 +22,12 @@ export function nearestOnRoad(p, roads) {
 }
 export const getProp = (asset, key, fallback = 0) =>
   Number(asset?.props[key] ?? fallback);
+export const residentialRoles = (asset) => ({
+  population: getProp(asset, "0a7917cb"),
+  workers: getProp(asset, "0e33502e"),
+  shoppers: getProp(asset, "0e335022"),
+  children: getProp(asset, "0a7917cc"),
+});
 export class City {
   constructor(catalog, economyRules, site = {}) {
     if (!economyRules?.debit || !economyRules?.credit)
@@ -308,6 +314,9 @@ export class City {
         n.distance <=
           Math.max(lot.w, lot.h) / 2 + this.roadWidth(n.road) / 2 + 20;
     }
+    let workers = 0,
+      shoppers = 0,
+      children = 0;
     let population = 0,
       jobs = 0,
       income = 0,
@@ -319,8 +328,13 @@ export class City {
     for (const l of this.lots) {
       const a = this.asset(l);
       if (!l.grown || l.abandoned) continue;
-      if (l.category === "r")
+      if (l.category === "r") {
         population += getProp(a, "0a7917cb") * l.occupancy;
+        const roles = residentialRoles(a);
+        workers += roles.workers * l.occupancy;
+        shoppers += roles.shoppers * l.occupancy;
+        children += roles.children * l.occupancy;
+      }
       if (l.category !== "r")
         jobs += getProp(a, "0a7917c3", getProp(a, "0a7917cb") / 2);
       expenses += getProp(a, "09ae19d7");
@@ -356,12 +370,15 @@ export class City {
               (l.connected ? 25 : 0) +
               (l.powered ? 30 : 0) +
               (l.watered ? 30 : 0) +
-              (jobs >= population * 0.3 ? 15 : 0),
+              (jobs >= workers ? 15 : 0),
             0,
           ) / active.length
         : 50;
     this.stats = {
       population: Math.floor(population),
+      workers: Math.floor(workers),
+      shoppers: Math.floor(shoppers),
+      children: Math.floor(children),
       jobs: Math.floor(jobs),
       income,
       expenses,

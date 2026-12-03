@@ -1,0 +1,4246 @@
+{
+  "format": 1,
+  "source": {
+    "package": "SimCity-Scripts_287520926.package",
+    "tgi": "08068aeb:40800200:622b9cd7",
+    "sha256": "a388e3c15080a4721e7d0047da180f6ee9f38292060c67892fa34b952564c381",
+    "bytes": 5947232,
+    "unitRuleCount": 28441
+  },
+  "roots": [
+    "07a49947",
+    "2e5c8ce0",
+    "e9fc4c3d"
+  ],
+  "rules": {
+    "e9fc4c3d": {
+      "id": "e9fc4c3d",
+      "byteOffset": 283661,
+      "raw": [
+        3925625917,
+        0,
+        127020,
+        127088,
+        2,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        127112,
+        1,
+        4294967295,
+        0,
+        127128,
+        0,
+        1,
+        1,
+        0,
+        1,
+        94048972,
+        4294967295,
+        0,
+        1,
+        525148436,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 3276597373,
+            "input": 1,
+            "output": 1
+          },
+          {
+            "resource": 4224432595,
+            "input": 0,
+            "output": -1
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": [
+          {
+            "resource": 2977109588,
+            "input": 1,
+            "output": 1
+          }
+        ]
+      },
+      "schedule": {
+        "priority": 10,
+        "rate": 30,
+        "counterOffset": 0,
+        "windows": [
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          }
+        ],
+        "triggerTime": -1.0,
+        "triggerPeriod": 0,
+        "triggerCount": 0,
+        "triggerVariance": 0.0,
+        "chance": 1.0
+      },
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "059b12cc",
+      "onFailRule": "1f4d2114",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "fromBinCount": 0
+    },
+    "1f4d2114": {
+      "id": "1f4d2114",
+      "byteOffset": 290753,
+      "raw": [
+        525148436,
+        0,
+        130880,
+        130948,
+        3,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        130984,
+        1,
+        4294967295,
+        0,
+        131000,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2381166649,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 3276597373,
+            "input": 1,
+            "output": 1
+          },
+          {
+            "resource": 179625955,
+            "input": 1,
+            "output": 1
+          },
+          {
+            "resource": 4224432595,
+            "input": 0,
+            "output": -1
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": [
+          {
+            "resource": 2977109588,
+            "input": 1,
+            "output": 1
+          }
+        ]
+      },
+      "schedule": {
+        "priority": 10,
+        "rate": 30,
+        "counterOffset": 0,
+        "windows": [
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          }
+        ],
+        "triggerTime": -1.0,
+        "triggerPeriod": 0,
+        "triggerCount": 0,
+        "triggerVariance": 0.0,
+        "chance": 1.0
+      },
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "8dedb839",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "fromBinCount": 0
+    },
+    "8dedb839": {
+      "id": "8dedb839",
+      "byteOffset": 290897,
+      "raw": [
+        2381166649,
+        0,
+        4294967295,
+        131064,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2296744276,
+        4294967295,
+        0,
+        1,
+        2381166650,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 1551159691,
+            "input": 1,
+            "output": -2
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "88e58954",
+      "onFailRule": "8dedb83a",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "fromBinCount": 0
+    },
+    "8dedb83a": {
+      "id": "8dedb83a",
+      "byteOffset": 291233,
+      "raw": [
+        2381166650,
+        0,
+        4294967295,
+        131208,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2296744279,
+        4294967295,
+        0,
+        1,
+        2381166651,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 1551159691,
+            "input": 2,
+            "output": -3
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "88e58957",
+      "onFailRule": "8dedb83b",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "fromBinCount": 0
+    },
+    "8dedb83b": {
+      "id": "8dedb83b",
+      "byteOffset": 291569,
+      "raw": [
+        2381166651,
+        0,
+        4294967295,
+        131352,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2296744278,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 1551159691,
+            "input": 3,
+            "output": -4
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "88e58956",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "fromBinCount": 0
+    },
+    "88e58956": {
+      "id": "88e58956",
+      "byteOffset": 291713,
+      "raw": [
+        2296744278,
+        42008576,
+        4294967295,
+        131364,
+        6,
+        131436,
+        2,
+        4294967295,
+        0,
+        131460,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        25,
+        0,
+        1,
+        3369201386,
+        131472,
+        1,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        131484,
+        1,
+        4,
+        1723407325,
+        1420550028
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 3276597373,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 58797235,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 4087619696,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 70888836,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 179625955,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 1521264844,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "nearby": [
+          {
+            "resource": 3362141942,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 179625955,
+            "input": 0,
+            "output": 1
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 2977109588,
+            "input": 1,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 25,
+      "onSuccessRule": "c8d1eeea",
+      "onFailRule": "00000000",
+      "transports": [
+        {
+          "sink": 3260253353,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 2167616357,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 2754930693,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 2508500518,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        }
+      ],
+      "transportId": 1723407325,
+      "handlerId": 1420550028,
+      "fromBinCount": 0
+    },
+    "88e58957": {
+      "id": "88e58957",
+      "byteOffset": 291377,
+      "raw": [
+        2296744279,
+        42008576,
+        4294967295,
+        131220,
+        6,
+        131292,
+        2,
+        4294967295,
+        0,
+        131316,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        5,
+        0,
+        1,
+        3369201386,
+        131328,
+        1,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        131340,
+        1,
+        4,
+        1723407325,
+        1420550028
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 3276597373,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 58797235,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 4087619696,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 70888836,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 179625955,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 1521264844,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "nearby": [
+          {
+            "resource": 3362141942,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 179625955,
+            "input": 0,
+            "output": 1
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 2977109588,
+            "input": 1,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 5,
+      "onSuccessRule": "c8d1eeea",
+      "onFailRule": "00000000",
+      "transports": [
+        {
+          "sink": 3260253353,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 2167616357,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 2754930693,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 2508500518,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        }
+      ],
+      "transportId": 1723407325,
+      "handlerId": 1420550028,
+      "fromBinCount": 0
+    },
+    "88e58954": {
+      "id": "88e58954",
+      "byteOffset": 291041,
+      "raw": [
+        2296744276,
+        42008576,
+        4294967295,
+        131076,
+        6,
+        131148,
+        2,
+        4294967295,
+        0,
+        131172,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3369201386,
+        131184,
+        1,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        131196,
+        1,
+        4,
+        1723407325,
+        1420550028
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 3276597373,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 58797235,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 4087619696,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 70888836,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 179625955,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 1521264844,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "nearby": [
+          {
+            "resource": 3362141942,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 179625955,
+            "input": 0,
+            "output": 1
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 2977109588,
+            "input": 1,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 0,
+      "maxApply": 0,
+      "onSuccessRule": "c8d1eeea",
+      "onFailRule": "00000000",
+      "transports": [
+        {
+          "sink": 3260253353,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 2167616357,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 2754930693,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 2508500518,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        }
+      ],
+      "transportId": 1723407325,
+      "handlerId": 1420550028,
+      "fromBinCount": 0
+    },
+    "059b12cc": {
+      "id": "059b12cc",
+      "byteOffset": 283805,
+      "raw": [
+        94048972,
+        0,
+        4294967295,
+        127192,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1172257259,
+        4294967295,
+        0,
+        1,
+        94048975,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 1551159691,
+            "input": 1,
+            "output": -2
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "45df39eb",
+      "onFailRule": "059b12cf",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "fromBinCount": 0
+    },
+    "059b12cf": {
+      "id": "059b12cf",
+      "byteOffset": 284165,
+      "raw": [
+        94048975,
+        0,
+        4294967295,
+        127300,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1172257256,
+        4294967295,
+        0,
+        1,
+        94048974,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 1551159691,
+            "input": 2,
+            "output": -3
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "45df39e8",
+      "onFailRule": "059b12ce",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "fromBinCount": 0
+    },
+    "059b12ce": {
+      "id": "059b12ce",
+      "byteOffset": 284525,
+      "raw": [
+        94048974,
+        0,
+        4294967295,
+        127408,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1172257257,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 1551159691,
+            "input": 3,
+            "output": -4
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "45df39e9",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "fromBinCount": 0
+    },
+    "45df39e9": {
+      "id": "45df39e9",
+      "byteOffset": 284669,
+      "raw": [
+        1172257257,
+        42008576,
+        4294967295,
+        127420,
+        4,
+        127468,
+        1,
+        4294967295,
+        0,
+        127480,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        25,
+        0,
+        1,
+        3369201386,
+        127492,
+        1,
+        1,
+        525148436,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        127504,
+        1,
+        6,
+        2385992990,
+        3881194501
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 3276597373,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 58797235,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 4087619696,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 70888836,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "nearby": [
+          {
+            "resource": 3362141942,
+            "input": 0,
+            "output": 1
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 2977109588,
+            "input": 1,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 25,
+      "onSuccessRule": "c8d1eeea",
+      "onFailRule": "1f4d2114",
+      "transports": [
+        {
+          "sink": 1237765709,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 1295356009,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 2754930693,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 439546173,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 2754930693,
+          "life": [
+            30.0,
+            30.0
+          ]
+        },
+        {
+          "sink": 439546173,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        }
+      ],
+      "transportId": 2385992990,
+      "handlerId": 3881194501,
+      "fromBinCount": 0
+    },
+    "45df39e8": {
+      "id": "45df39e8",
+      "byteOffset": 284309,
+      "raw": [
+        1172257256,
+        42008576,
+        4294967295,
+        127312,
+        4,
+        127360,
+        1,
+        4294967295,
+        0,
+        127372,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        5,
+        0,
+        1,
+        3369201386,
+        127384,
+        1,
+        1,
+        525148436,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        127396,
+        1,
+        6,
+        2385992990,
+        3881194501
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 3276597373,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 58797235,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 4087619696,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 70888836,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "nearby": [
+          {
+            "resource": 3362141942,
+            "input": 0,
+            "output": 1
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 2977109588,
+            "input": 1,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 5,
+      "onSuccessRule": "c8d1eeea",
+      "onFailRule": "1f4d2114",
+      "transports": [
+        {
+          "sink": 1237765709,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 1295356009,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 2754930693,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 439546173,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 2754930693,
+          "life": [
+            30.0,
+            30.0
+          ]
+        },
+        {
+          "sink": 439546173,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        }
+      ],
+      "transportId": 2385992990,
+      "handlerId": 3881194501,
+      "fromBinCount": 0
+    },
+    "45df39eb": {
+      "id": "45df39eb",
+      "byteOffset": 283949,
+      "raw": [
+        1172257259,
+        42008576,
+        4294967295,
+        127204,
+        4,
+        127252,
+        1,
+        4294967295,
+        0,
+        127264,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3369201386,
+        127276,
+        1,
+        1,
+        525148436,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        127288,
+        1,
+        6,
+        2385992990,
+        3881194501
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 3276597373,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 58797235,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 4087619696,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 70888836,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "nearby": [
+          {
+            "resource": 3362141942,
+            "input": 0,
+            "output": 1
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 2977109588,
+            "input": 1,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 0,
+      "maxApply": 0,
+      "onSuccessRule": "c8d1eeea",
+      "onFailRule": "1f4d2114",
+      "transports": [
+        {
+          "sink": 1237765709,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 1295356009,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 2754930693,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 439546173,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 2754930693,
+          "life": [
+            30.0,
+            30.0
+          ]
+        },
+        {
+          "sink": 439546173,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        }
+      ],
+      "transportId": 2385992990,
+      "handlerId": 3881194501,
+      "fromBinCount": 0
+    },
+    "2e5c8ce0": {
+      "id": "2e5c8ce0",
+      "byteOffset": 282437,
+      "raw": [
+        777817312,
+        0,
+        126524,
+        126592,
+        2,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        126616,
+        1,
+        4294967295,
+        0,
+        126632,
+        0,
+        1,
+        1,
+        0,
+        1,
+        581955047,
+        4294967295,
+        0,
+        1,
+        796003703,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 3276597372,
+            "input": 1,
+            "output": 1
+          },
+          {
+            "resource": 3102600538,
+            "input": 0,
+            "output": -1
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": [
+          {
+            "resource": 2977109589,
+            "input": 1,
+            "output": 1
+          }
+        ]
+      },
+      "schedule": {
+        "priority": 10,
+        "rate": 30,
+        "counterOffset": 0,
+        "windows": [
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          }
+        ],
+        "triggerTime": -1.0,
+        "triggerPeriod": 0,
+        "triggerCount": 0,
+        "triggerVariance": 0.0,
+        "chance": 1.0
+      },
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "22afede7",
+      "onFailRule": "2f720d77",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "fromBinCount": 0
+    },
+    "2f720d77": {
+      "id": "2f720d77",
+      "byteOffset": 289601,
+      "raw": [
+        796003703,
+        0,
+        130264,
+        130332,
+        3,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        130368,
+        1,
+        4294967295,
+        0,
+        130384,
+        0,
+        1,
+        1,
+        0,
+        1,
+        951584512,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 3276597372,
+            "input": 1,
+            "output": 1
+          },
+          {
+            "resource": 179625954,
+            "input": 1,
+            "output": 1
+          },
+          {
+            "resource": 3102600538,
+            "input": 0,
+            "output": -1
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": [
+          {
+            "resource": 2977109589,
+            "input": 1,
+            "output": 1
+          }
+        ]
+      },
+      "schedule": {
+        "priority": 10,
+        "rate": 30,
+        "counterOffset": 0,
+        "windows": [
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          }
+        ],
+        "triggerTime": -1.0,
+        "triggerPeriod": 0,
+        "triggerCount": 0,
+        "triggerVariance": 0.0,
+        "chance": 1.0
+      },
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "38b80700",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "fromBinCount": 0
+    },
+    "38b80700": {
+      "id": "38b80700",
+      "byteOffset": 289745,
+      "raw": [
+        951584512,
+        0,
+        4294967295,
+        130448,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2754319241,
+        4294967295,
+        0,
+        1,
+        951584515,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 1551159691,
+            "input": 1,
+            "output": -2
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "a42b9389",
+      "onFailRule": "38b80703",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "fromBinCount": 0
+    },
+    "38b80703": {
+      "id": "38b80703",
+      "byteOffset": 290081,
+      "raw": [
+        951584515,
+        0,
+        4294967295,
+        130592,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2754319242,
+        4294967295,
+        0,
+        1,
+        951584514,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 1551159691,
+            "input": 2,
+            "output": -3
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "a42b938a",
+      "onFailRule": "38b80702",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "fromBinCount": 0
+    },
+    "38b80702": {
+      "id": "38b80702",
+      "byteOffset": 290417,
+      "raw": [
+        951584514,
+        0,
+        4294967295,
+        130736,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2754319243,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 1551159691,
+            "input": 3,
+            "output": -4
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "a42b938b",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "fromBinCount": 0
+    },
+    "a42b938b": {
+      "id": "a42b938b",
+      "byteOffset": 290561,
+      "raw": [
+        2754319243,
+        42008576,
+        4294967295,
+        130748,
+        6,
+        130820,
+        2,
+        4294967295,
+        0,
+        130844,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        25,
+        0,
+        1,
+        3369201386,
+        130856,
+        1,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        130868,
+        1,
+        4,
+        1723407324,
+        1420550028
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 3276597372,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 58797235,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 4087619696,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 70888836,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 179625954,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 1521264844,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "nearby": [
+          {
+            "resource": 3362141943,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 179625954,
+            "input": 0,
+            "output": 1
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 2977109589,
+            "input": 1,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 25,
+      "onSuccessRule": "c8d1eeea",
+      "onFailRule": "00000000",
+      "transports": [
+        {
+          "sink": 2252223822,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 2425419290,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 3509055094,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 2508500518,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        }
+      ],
+      "transportId": 1723407324,
+      "handlerId": 1420550028,
+      "fromBinCount": 0
+    },
+    "a42b938a": {
+      "id": "a42b938a",
+      "byteOffset": 290225,
+      "raw": [
+        2754319242,
+        42008576,
+        4294967295,
+        130604,
+        6,
+        130676,
+        2,
+        4294967295,
+        0,
+        130700,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        5,
+        0,
+        1,
+        3369201386,
+        130712,
+        1,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        130724,
+        1,
+        4,
+        1723407324,
+        1420550028
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 3276597372,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 58797235,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 4087619696,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 70888836,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 179625954,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 1521264844,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "nearby": [
+          {
+            "resource": 3362141943,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 179625954,
+            "input": 0,
+            "output": 1
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 2977109589,
+            "input": 1,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 5,
+      "onSuccessRule": "c8d1eeea",
+      "onFailRule": "00000000",
+      "transports": [
+        {
+          "sink": 2252223822,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 2425419290,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 3509055094,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 2508500518,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        }
+      ],
+      "transportId": 1723407324,
+      "handlerId": 1420550028,
+      "fromBinCount": 0
+    },
+    "a42b9389": {
+      "id": "a42b9389",
+      "byteOffset": 289889,
+      "raw": [
+        2754319241,
+        42008576,
+        4294967295,
+        130460,
+        6,
+        130532,
+        2,
+        4294967295,
+        0,
+        130556,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3369201386,
+        130568,
+        1,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        130580,
+        1,
+        4,
+        1723407324,
+        1420550028
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 3276597372,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 58797235,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 4087619696,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 70888836,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 179625954,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 1521264844,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "nearby": [
+          {
+            "resource": 3362141943,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 179625954,
+            "input": 0,
+            "output": 1
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 2977109589,
+            "input": 1,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 0,
+      "maxApply": 0,
+      "onSuccessRule": "c8d1eeea",
+      "onFailRule": "00000000",
+      "transports": [
+        {
+          "sink": 2252223822,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 2425419290,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 3509055094,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 2508500518,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        }
+      ],
+      "transportId": 1723407324,
+      "handlerId": 1420550028,
+      "fromBinCount": 0
+    },
+    "22afede7": {
+      "id": "22afede7",
+      "byteOffset": 282581,
+      "raw": [
+        581955047,
+        0,
+        4294967295,
+        126696,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2525929628,
+        4294967295,
+        0,
+        1,
+        581955044,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 1551159691,
+            "input": 1,
+            "output": -2
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "968ea09c",
+      "onFailRule": "22afede4",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "fromBinCount": 0
+    },
+    "22afede4": {
+      "id": "22afede4",
+      "byteOffset": 282941,
+      "raw": [
+        581955044,
+        0,
+        4294967295,
+        126804,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2525929631,
+        4294967295,
+        0,
+        1,
+        581955045,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 1551159691,
+            "input": 2,
+            "output": -3
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "968ea09f",
+      "onFailRule": "22afede5",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "fromBinCount": 0
+    },
+    "22afede5": {
+      "id": "22afede5",
+      "byteOffset": 283301,
+      "raw": [
+        581955045,
+        0,
+        4294967295,
+        126912,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2525929630,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 1551159691,
+            "input": 3,
+            "output": -4
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "968ea09e",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "fromBinCount": 0
+    },
+    "968ea09e": {
+      "id": "968ea09e",
+      "byteOffset": 283445,
+      "raw": [
+        2525929630,
+        42008576,
+        4294967295,
+        126924,
+        4,
+        126972,
+        1,
+        4294967295,
+        0,
+        126984,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        25,
+        0,
+        1,
+        3369201386,
+        126996,
+        1,
+        1,
+        796003703,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        127008,
+        1,
+        6,
+        2385992991,
+        3881194501
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 3276597372,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 58797235,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 4087619696,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 70888836,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "nearby": [
+          {
+            "resource": 3362141943,
+            "input": 0,
+            "output": 1
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 2977109589,
+            "input": 1,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 25,
+      "onSuccessRule": "c8d1eeea",
+      "onFailRule": "2f720d77",
+      "transports": [
+        {
+          "sink": 1009078262,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 3161791362,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 3509055094,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 439546173,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 3509055094,
+          "life": [
+            30.0,
+            30.0
+          ]
+        },
+        {
+          "sink": 439546173,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        }
+      ],
+      "transportId": 2385992991,
+      "handlerId": 3881194501,
+      "fromBinCount": 0
+    },
+    "968ea09f": {
+      "id": "968ea09f",
+      "byteOffset": 283085,
+      "raw": [
+        2525929631,
+        42008576,
+        4294967295,
+        126816,
+        4,
+        126864,
+        1,
+        4294967295,
+        0,
+        126876,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        5,
+        0,
+        1,
+        3369201386,
+        126888,
+        1,
+        1,
+        796003703,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        126900,
+        1,
+        6,
+        2385992991,
+        3881194501
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 3276597372,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 58797235,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 4087619696,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 70888836,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "nearby": [
+          {
+            "resource": 3362141943,
+            "input": 0,
+            "output": 1
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 2977109589,
+            "input": 1,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 5,
+      "onSuccessRule": "c8d1eeea",
+      "onFailRule": "2f720d77",
+      "transports": [
+        {
+          "sink": 1009078262,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 3161791362,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 3509055094,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 439546173,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 3509055094,
+          "life": [
+            30.0,
+            30.0
+          ]
+        },
+        {
+          "sink": 439546173,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        }
+      ],
+      "transportId": 2385992991,
+      "handlerId": 3881194501,
+      "fromBinCount": 0
+    },
+    "968ea09c": {
+      "id": "968ea09c",
+      "byteOffset": 282725,
+      "raw": [
+        2525929628,
+        42008576,
+        4294967295,
+        126708,
+        4,
+        126756,
+        1,
+        4294967295,
+        0,
+        126768,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3369201386,
+        126780,
+        1,
+        1,
+        796003703,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        126792,
+        1,
+        6,
+        2385992991,
+        3881194501
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 3276597372,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 58797235,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 4087619696,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 70888836,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "nearby": [
+          {
+            "resource": 3362141943,
+            "input": 0,
+            "output": 1
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 2977109589,
+            "input": 1,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 0,
+      "maxApply": 0,
+      "onSuccessRule": "c8d1eeea",
+      "onFailRule": "2f720d77",
+      "transports": [
+        {
+          "sink": 1009078262,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 3161791362,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 3509055094,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 439546173,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 3509055094,
+          "life": [
+            30.0,
+            30.0
+          ]
+        },
+        {
+          "sink": 439546173,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        }
+      ],
+      "transportId": 2385992991,
+      "handlerId": 3881194501,
+      "fromBinCount": 0
+    },
+    "07a49947": {
+      "id": "07a49947",
+      "byteOffset": 281213,
+      "raw": [
+        128227655,
+        0,
+        126028,
+        126096,
+        2,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        126120,
+        1,
+        4294967295,
+        0,
+        126136,
+        0,
+        1,
+        1,
+        0,
+        1,
+        4037335058,
+        4294967295,
+        0,
+        1,
+        1634724518,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 3276597375,
+            "input": 1,
+            "output": 1
+          },
+          {
+            "resource": 1428753089,
+            "input": 0,
+            "output": -1
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": [
+          {
+            "resource": 2977109590,
+            "input": 1,
+            "output": 1
+          }
+        ]
+      },
+      "schedule": {
+        "priority": 10,
+        "rate": 30,
+        "counterOffset": 0,
+        "windows": [
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          }
+        ],
+        "triggerTime": -1.0,
+        "triggerPeriod": 0,
+        "triggerCount": 0,
+        "triggerVariance": 0.0,
+        "chance": 1.0
+      },
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "f0a4d812",
+      "onFailRule": "616feaa6",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "fromBinCount": 0
+    },
+    "616feaa6": {
+      "id": "616feaa6",
+      "byteOffset": 288449,
+      "raw": [
+        1634724518,
+        0,
+        129648,
+        129716,
+        3,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        129752,
+        1,
+        4294967295,
+        0,
+        129768,
+        0,
+        1,
+        1,
+        0,
+        1,
+        3582229511,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 3276597375,
+            "input": 1,
+            "output": 1
+          },
+          {
+            "resource": 179625953,
+            "input": 1,
+            "output": 1
+          },
+          {
+            "resource": 1428753089,
+            "input": 0,
+            "output": -1
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": [
+          {
+            "resource": 2977109590,
+            "input": 1,
+            "output": 1
+          }
+        ]
+      },
+      "schedule": {
+        "priority": 10,
+        "rate": 30,
+        "counterOffset": 0,
+        "windows": [
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          }
+        ],
+        "triggerTime": -1.0,
+        "triggerPeriod": 0,
+        "triggerCount": 0,
+        "triggerVariance": 0.0,
+        "chance": 1.0
+      },
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "d5847c07",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "fromBinCount": 0
+    },
+    "d5847c07": {
+      "id": "d5847c07",
+      "byteOffset": 288593,
+      "raw": [
+        3582229511,
+        0,
+        4294967295,
+        129832,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1964710446,
+        4294967295,
+        0,
+        1,
+        3582229508,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 1551159691,
+            "input": 1,
+            "output": -2
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "751b1a2e",
+      "onFailRule": "d5847c04",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "fromBinCount": 0
+    },
+    "d5847c04": {
+      "id": "d5847c04",
+      "byteOffset": 288929,
+      "raw": [
+        3582229508,
+        0,
+        4294967295,
+        129976,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1964710445,
+        4294967295,
+        0,
+        1,
+        3582229509,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 1551159691,
+            "input": 2,
+            "output": -3
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "751b1a2d",
+      "onFailRule": "d5847c05",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "fromBinCount": 0
+    },
+    "d5847c05": {
+      "id": "d5847c05",
+      "byteOffset": 289265,
+      "raw": [
+        3582229509,
+        0,
+        4294967295,
+        130120,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1964710444,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 1551159691,
+            "input": 3,
+            "output": -4
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "751b1a2c",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "fromBinCount": 0
+    },
+    "751b1a2c": {
+      "id": "751b1a2c",
+      "byteOffset": 289409,
+      "raw": [
+        1964710444,
+        42008576,
+        4294967295,
+        130132,
+        6,
+        130204,
+        2,
+        4294967295,
+        0,
+        130228,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        25,
+        0,
+        1,
+        3369201386,
+        130240,
+        1,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        130252,
+        1,
+        4,
+        1723407327,
+        1420550028
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 3276597375,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 58797235,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 4087619696,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 70888836,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 179625953,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 1521264844,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "nearby": [
+          {
+            "resource": 3362141940,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 179625953,
+            "input": 0,
+            "output": 1
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 2977109590,
+            "input": 1,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 25,
+      "onSuccessRule": "c8d1eeea",
+      "onFailRule": "00000000",
+      "transports": [
+        {
+          "sink": 464976187,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 2913946647,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 4169183147,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 2508500518,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        }
+      ],
+      "transportId": 1723407327,
+      "handlerId": 1420550028,
+      "fromBinCount": 0
+    },
+    "751b1a2d": {
+      "id": "751b1a2d",
+      "byteOffset": 289073,
+      "raw": [
+        1964710445,
+        42008576,
+        4294967295,
+        129988,
+        6,
+        130060,
+        2,
+        4294967295,
+        0,
+        130084,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        5,
+        0,
+        1,
+        3369201386,
+        130096,
+        1,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        130108,
+        1,
+        4,
+        1723407327,
+        1420550028
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 3276597375,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 58797235,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 4087619696,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 70888836,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 179625953,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 1521264844,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "nearby": [
+          {
+            "resource": 3362141940,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 179625953,
+            "input": 0,
+            "output": 1
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 2977109590,
+            "input": 1,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 5,
+      "onSuccessRule": "c8d1eeea",
+      "onFailRule": "00000000",
+      "transports": [
+        {
+          "sink": 464976187,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 2913946647,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 4169183147,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 2508500518,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        }
+      ],
+      "transportId": 1723407327,
+      "handlerId": 1420550028,
+      "fromBinCount": 0
+    },
+    "751b1a2e": {
+      "id": "751b1a2e",
+      "byteOffset": 288737,
+      "raw": [
+        1964710446,
+        42008576,
+        4294967295,
+        129844,
+        6,
+        129916,
+        2,
+        4294967295,
+        0,
+        129940,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3369201386,
+        129952,
+        1,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        129964,
+        1,
+        4,
+        1723407327,
+        1420550028
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 3276597375,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 58797235,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 4087619696,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 70888836,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 179625953,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 1521264844,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "nearby": [
+          {
+            "resource": 3362141940,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 179625953,
+            "input": 0,
+            "output": 1
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 2977109590,
+            "input": 1,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 0,
+      "maxApply": 0,
+      "onSuccessRule": "c8d1eeea",
+      "onFailRule": "00000000",
+      "transports": [
+        {
+          "sink": 464976187,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 2913946647,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 4169183147,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 2508500518,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        }
+      ],
+      "transportId": 1723407327,
+      "handlerId": 1420550028,
+      "fromBinCount": 0
+    },
+    "f0a4d812": {
+      "id": "f0a4d812",
+      "byteOffset": 281357,
+      "raw": [
+        4037335058,
+        0,
+        4294967295,
+        126200,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2542479261,
+        4294967295,
+        0,
+        1,
+        4037335057,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 1551159691,
+            "input": 1,
+            "output": -2
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "978b279d",
+      "onFailRule": "f0a4d811",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "fromBinCount": 0
+    },
+    "f0a4d811": {
+      "id": "f0a4d811",
+      "byteOffset": 281717,
+      "raw": [
+        4037335057,
+        0,
+        4294967295,
+        126308,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2542479262,
+        4294967295,
+        0,
+        1,
+        4037335056,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 1551159691,
+            "input": 2,
+            "output": -3
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "978b279e",
+      "onFailRule": "f0a4d810",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "fromBinCount": 0
+    },
+    "f0a4d810": {
+      "id": "f0a4d810",
+      "byteOffset": 282077,
+      "raw": [
+        4037335056,
+        0,
+        4294967295,
+        126416,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2542479263,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 1551159691,
+            "input": 3,
+            "output": -4
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "978b279f",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "fromBinCount": 0
+    },
+    "978b279f": {
+      "id": "978b279f",
+      "byteOffset": 282221,
+      "raw": [
+        2542479263,
+        42008576,
+        4294967295,
+        126428,
+        4,
+        126476,
+        1,
+        4294967295,
+        0,
+        126488,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        25,
+        0,
+        1,
+        3369201386,
+        126500,
+        1,
+        1,
+        1634724518,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        126512,
+        1,
+        6,
+        2385992988,
+        3881194501
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 3276597375,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 58797235,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 4087619696,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 70888836,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "nearby": [
+          {
+            "resource": 3362141940,
+            "input": 0,
+            "output": 1
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 2977109590,
+            "input": 1,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 25,
+      "onSuccessRule": "c8d1eeea",
+      "onFailRule": "616feaa6",
+      "transports": [
+        {
+          "sink": 1472034979,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 4227589823,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 4169183147,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 439546173,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 4169183147,
+          "life": [
+            30.0,
+            30.0
+          ]
+        },
+        {
+          "sink": 439546173,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        }
+      ],
+      "transportId": 2385992988,
+      "handlerId": 3881194501,
+      "fromBinCount": 0
+    },
+    "978b279e": {
+      "id": "978b279e",
+      "byteOffset": 281861,
+      "raw": [
+        2542479262,
+        42008576,
+        4294967295,
+        126320,
+        4,
+        126368,
+        1,
+        4294967295,
+        0,
+        126380,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        5,
+        0,
+        1,
+        3369201386,
+        126392,
+        1,
+        1,
+        1634724518,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        126404,
+        1,
+        6,
+        2385992988,
+        3881194501
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 3276597375,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 58797235,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 4087619696,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 70888836,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "nearby": [
+          {
+            "resource": 3362141940,
+            "input": 0,
+            "output": 1
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 2977109590,
+            "input": 1,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 5,
+      "onSuccessRule": "c8d1eeea",
+      "onFailRule": "616feaa6",
+      "transports": [
+        {
+          "sink": 1472034979,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 4227589823,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 4169183147,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 439546173,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 4169183147,
+          "life": [
+            30.0,
+            30.0
+          ]
+        },
+        {
+          "sink": 439546173,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        }
+      ],
+      "transportId": 2385992988,
+      "handlerId": 3881194501,
+      "fromBinCount": 0
+    },
+    "978b279d": {
+      "id": "978b279d",
+      "byteOffset": 281501,
+      "raw": [
+        2542479261,
+        42008576,
+        4294967295,
+        126212,
+        4,
+        126260,
+        1,
+        4294967295,
+        0,
+        126272,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3369201386,
+        126284,
+        1,
+        1,
+        1634724518,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        126296,
+        1,
+        6,
+        2385992988,
+        3881194501
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 3276597375,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 58797235,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 4087619696,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 70888836,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "nearby": [
+          {
+            "resource": 3362141940,
+            "input": 0,
+            "output": 1
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 2977109590,
+            "input": 1,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 0,
+      "maxApply": 0,
+      "onSuccessRule": "c8d1eeea",
+      "onFailRule": "616feaa6",
+      "transports": [
+        {
+          "sink": 1472034979,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 4227589823,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 4169183147,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 439546173,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 4169183147,
+          "life": [
+            30.0,
+            30.0
+          ]
+        },
+        {
+          "sink": 439546173,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        }
+      ],
+      "transportId": 2385992988,
+      "handlerId": 3881194501,
+      "fromBinCount": 0
+    }
+  },
+  "residentialRoles": {
+    "2c59d37e-e5bc6ecd": {
+      "population": 60.0,
+      "workers": 40.0,
+      "shoppers": 20.0,
+      "children": 15.0
+    },
+    "a39164d9-f2c144d4": {
+      "population": 6.0,
+      "workers": 4.0,
+      "shoppers": 2.0,
+      "children": 2.0
+    },
+    "00ae26e4-f2c144d4": {
+      "population": 6.0,
+      "workers": 4.0,
+      "shoppers": 2.0,
+      "children": 2.0
+    },
+    "eb2880be-6d19c96d": {
+      "population": 6.0,
+      "workers": 4.0,
+      "shoppers": 2.0,
+      "children": 2.0
+    }
+  },
+  "propertySources": {
+    "00b1b104:48e0c000:593b61d2": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    "00b1b104:48e0c000:9ec474ff": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "330335291c340d0cf5ec6d38c308f8d4dfb84a0979a942defeeccc043087fbf2"
+    },
+    "00b1b104:48e0c000:6cf46e2f": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "d5547c8fe5f5810033174930eeb2fa67f556f4aa2df9dba79002a28ce9b42455"
+    },
+    "00b1b104:48e0c000:a8210868": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "48bd8a19fcf8f3a39e7ecbe79d8392ffd141e7a0082e7f28e163cce1e4f27fe1"
+    },
+    "00b1b104:48e0c000:ec561808": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "17f2fdbd9762a85262d741f976a116064492cc81f7750af4f98acd4758ddeb39"
+    },
+    "00b1b104:48e0c000:2bd0e3b2": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "1c55c07cd7839bc25e6b384d8859458c533aa0b35e712419659c8c4394c41992"
+    },
+    "00b1b104:40e0c000:2c59d37e": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "b4805b83e9ebaa2af3bbc4c8d31d6da08452a27120d9e6a69c22e1154c6b5e24"
+    },
+    "00b1b104:48e0c000:2bd3221d": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "ac6e0b807f0587bbbe694b709120676c6b7898fd6ef3bef6dcb38ffdf17575b6"
+    },
+    "00b1b104:40e0c000:a39164d9": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "5911d7dd87ad37b11518135bb6230277ee3fd13ca0050a2081d20177b7d5a352"
+    },
+    "00b1b104:40e0c000:00ae26e4": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "78c7c3d0542e54762f8a8525c5dff2aff7c80ed98833c79f1f4f017810581299"
+    },
+    "00b1b104:40e0c000:eb2880be": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "9afc0c1f311097b790d1083c0359519373669072cfadf64997bc27af3292575f"
+    }
+  },
+  "limitations": [
+    "Static departure graph stops at the first transport-bearing rule; this is not a complete commuter cycle.",
+    "Property specialization, controls, dynamic bin quantities, agent eligibility, sinks, trip scheduling and actual motion remain incomplete.",
+    "Residential role values are capacities, not proof of dispatched or employed workers."
+  ]
+}
