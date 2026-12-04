@@ -1,6 +1,6 @@
 # SimCity (2013) â€” native browser reconstruction
 
-Version 0.2.47 retains unchanged lot rendering while zoning instead of rebuilding the whole city for every added lot. A controlled Chrome test at 1,000 lots reduced median render-update CPU time from 46.9 ms to 1.3 ms; this is not a general FPS guarantee. Original zoning-tool and simulation parity remain unfinished. [Measurement and limits](docs/zoning-performance.md).
+Version 0.2.48 uses the recovered original planar segment-intersection routine in the live road graph and adds original Ctrl+R/C/I zoning shortcuts (form copy remains available). Existing lot-render reuse remains in place. Full original junction meshes, drag zoning and simulation parity are unfinished. [Road update and limits](docs/road-junctions.md).
 
 Version 0.2.46 withdraws the replacement rectangle-zoning interface introduced in 0.2.45. It did not reproduce the original road-frontage tool. Existing cities and pending area commands remain replayable. Original drag/CTRL roadside fill, unzoning and native zone/lot separation are being reconstructed; the remaining brush/parcel model is still provisional, not original-tool parity. [Correction and source evidence](docs/original-zoning-tools.md).
 

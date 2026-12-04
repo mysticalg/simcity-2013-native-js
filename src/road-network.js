@@ -1,4 +1,5 @@
 import { STREET_ENTRY } from "./road-surfaces.js";
+import { nativeZoningSegmentIntersection } from "./zoning-intersection.js";
 export const CAR_HANDLER = 0x54abdf8c;
 export function laneTable(rules, road, handler = CAR_HANDLER) {
   return rules?.paths[
@@ -18,9 +19,9 @@ export function transportAllowsPath(rules, road, transport) {
     transport.pathFilter === null || path.filters.includes(transport.pathFilter)
   );
 }
-const cross = (a, b) => a.x * b.y - a.y * b.x;
 const sub = (a, b) => ({ x: a.x - b.x, y: a.y - b.y });
-// Native lane availability; provisional planar junction and shortest-distance routing.
+// Native lane availability and planar segment intersection; graph construction,
+// endpoint assistance, junction surfaces and shortest-distance routing are provisional.
 // This derived graph is rebuilt only after geometry changes and is never networked.
 export function buildRoadNetwork(
   roads,
@@ -48,14 +49,15 @@ export function buildRoadNetwork(
       b = eligible[j],
       u = sub(a.b, a.a),
       v = sub(b.b, b.a),
-      w = sub(b.a, a.a),
-      den = cross(u, v);
-    if (Math.abs(den) > 1e-8) {
-      const t = cross(w, v) / den,
-        s = cross(w, u) / den;
-      if (t >= 0 && t <= 1 && s >= 0 && s <= 1) {
-        add(i, t);
-        add(j, s);
+      hit = nativeZoningSegmentIntersection([a.a,a.b,b.a,b.b].map(p=>[p.x,p.y]));
+    // Original routine returns one crossing or the two ends of a collinear
+    // overlap. Project its float points onto the stored road segments; source
+    // float rounding can put an accepted endpoint just beyond the double input.
+    for(const point of [hit.first,hit.second]){
+      if(!point)continue;
+      for(const [index,road,d] of [[i,a,u],[j,b,v]]){
+        const l2=dot(d,d);
+        if(l2)add(index,Math.max(0,Math.min(1,((point[0]-road.a.x)*d.x+(point[1]-road.a.y)*d.y)/l2)));
       }
     }
     // Endpoint attachment also handles parallel/overlapping segments and saved float controls.
