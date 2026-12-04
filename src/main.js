@@ -1,3 +1,4 @@
+import { SurroundingsField } from "./surroundings.js";
 import { RESOURCE_MAPS, MAP_MODE_COUNT } from "./resource-maps.js";
 import { assetUrl } from "./assets.js";
 import { City, snap, nearestOnRoad, residentialRoles } from "./simulation.js";
@@ -29,7 +30,7 @@ async function loadTerrainSite(uid, template = selectedTemplate) {
         const base = `./assets/regions/${template}/`,
           manifest = await (await fetch(assetUrl(base + "region.json"))).json(),
           site = manifest.sites.find((s) => s.uid === uid);
-        const [buffer, paths, ecology] = await Promise.all([
+        const [buffer, paths, ecology, surroundings] = await Promise.all([
           fetch(assetUrl(base + site.terrain.file)).then((r) =>
             r.arrayBuffer(),
           ),
@@ -37,11 +38,13 @@ async function loadTerrainSite(uid, template = selectedTemplate) {
           fetch(assetUrl(base + site.ecology.file)).then((r) =>
             r.arrayBuffer(),
           ),
+          fetch(assetUrl(base + site.surroundings.file)).then(r=>{if(!r.ok)throw Error("Original regional surroundings could not load");return r.arrayBuffer()}),
         ]);
         return {
           terrain: new HeightField(buffer, site.terrain, manifest),
           roads: bootstrapRoads(paths.curves),
           units: paths.units,
+          surroundings,
           ecology,
           manifest,
           site,
@@ -92,16 +95,23 @@ async function refreshCity() {
   city.roadTypes = view.roadTypes;
   if (terrainSite !== terrainKey) {
     const [material] = await Promise.all([terrainMaterial(layout, view.renderer), view.interchanges.prepare(layout.units)]);
+    const surroundings = new SurroundingsField(layout.surroundings,layout.site.surroundings,layout.terrain);
+    if(regionView.folder!==template||!regionView.ready){material.dispose();return;}
+    const surroundingsMaterial = await terrainMaterial({terrain:surroundings,ecology:regionView.ecology,manifest:layout.manifest,
+      site:{origin:layout.site.origin,maps:[],ecology:{...layout.manifest.ecology,origin:layout.manifest.ecology.origin.map((v,i)=>v-layout.site.origin[i])}}},
+      view.renderer,{detailTextures:material.userData.detailTextures});
     if (
       site !== selectedSite ||
       region !== selectedRegion ||
       sequence !== refreshSequence
     ) {
+      surroundingsMaterial.dispose();
       material.dispose();
       return;
     }
     view.setTerrain(layout.terrain, layout.roads, material);
     view.interchanges.set(layout.units, layout.manifest.seaZ);
+    view.setSurroundings(surroundings,surroundingsMaterial);
     terrainSite = terrainKey;
     setMapOverlay(view.overlayMode ?? 0);
   }

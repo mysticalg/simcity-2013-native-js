@@ -1,0 +1,64 @@
+{
+  "format": 1,
+  "package": "SimCity_RegionTerrain0.package",
+  "sourceSpacing": 8,
+  "displaySpacing": 16,
+  "sites": [
+    {
+      "site": 1026,
+      "origin": [
+        1024,
+        0
+      ],
+      "descriptor": {
+        "file": "1026-surroundings.f32",
+        "format": "f32-ring-le",
+        "size": 193,
+        "spacing": 16,
+        "origin": [
+          -1536,
+          -1536
+        ],
+        "innerHalfExtent": 1024
+      },
+      "bytes": 84480,
+      "sha256": "9580b272caff4dc9b2a5628f28eb93614d48bb0195ede3ee6004b6ad2867bb6c"
+    },
+    {
+      "site": 1027,
+      "origin": [
+        0,
+        -6144
+      ],
+      "descriptor": {
+        "file": "1027-surroundings.f32",
+        "format": "f32-ring-le",
+        "size": 193,
+        "spacing": 16,
+        "origin": [
+          -1536,
+          -1536
+        ],
+        "innerHalfExtent": 1024
+      },
+      "bytes": 84480,
+      "sha256": "b24ae1693c81a00ed5924165f51dad4ce7ea560ef5bb84f8647573f6b9aad4df"
+    }
+  ],
+  "sourceTiles": {
+    "03e421f0:db25018c:a6e0f548": "2b8471ed0259c686fedce7b0ffb87e0a7cbdf3de4da1f90d00ba0817e9e09e63",
+    "03e421f0:db25018c:9287ac0d": "9ed117ddb0200b2d8638bca348457450d49bb851a47045d1f417a09370a724f8",
+    "03e421f0:db25018c:3e954bfe": "bebc32664b8494ae7c59bfc096a42e1fb2680487558c225b278436a48b3eb06d",
+    "03e421f0:db25018c:beb168c1": "183a00b75e5ec2cded136580045a167f057bf92b33b88b813ea3f6e44a8efbd0",
+    "03e421f0:db25018c:d8423e2c": "d0f262a45674c7264a2393291e065cbea56a971541cfe2dcf472f0594c922ca6",
+    "03e421f0:db25018c:eade327b": "883b9cd567a8d126d0b7b9cc24989900fa5347a625b2651f7030392a9bb7eb3b",
+    "03e421f0:db25018c:0b370845": "316eea4f30434e1385348156022942096751cde75d0eb9248255067f0f16d8cc",
+    "03e421f0:db25018c:0c566190": "d5a128a3d185712cb6f2ae6b87afeaaabd1b5200708d4062d71e05d339b9122f",
+    "03e421f0:db25018c:551a8b06": "fb285591c5c11cbf457131f311238fb8204eafae4af68607153699e457af50a7",
+    "03e421f0:db25018c:c4c4a55f": "fa5e99f453416324a29907658870f99706918c56d16a94cc009a256b1e6ebd7c"
+  },
+  "limitations": [
+    "Original regional samples at 16m display spacing, not native terrain LOD or deformation.",
+    "The inner seam uses the current city boundary during rendering; source arrays are never changed."
+  ]
+}

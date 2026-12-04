@@ -1,0 +1,135 @@
+{
+  "format": 1,
+  "package": "SimCity_RegionTerrain0.package",
+  "sourceSpacing": 8,
+  "displaySpacing": 16,
+  "sites": [
+    {
+      "site": 1026,
+      "origin": [
+        -1536,
+        2560
+      ],
+      "descriptor": {
+        "file": "1026-surroundings.f32",
+        "format": "f32-ring-le",
+        "size": 193,
+        "spacing": 16,
+        "origin": [
+          -1536,
+          -1536
+        ],
+        "innerHalfExtent": 1024
+      },
+      "bytes": 84480,
+      "sha256": "f0563753394db55e3979295efc7eb390acab8d8b828a3a573056d6ad16fffe9a"
+    },
+    {
+      "site": 1027,
+      "origin": [
+        1024,
+        760
+      ],
+      "descriptor": {
+        "file": "1027-surroundings.f32",
+        "format": "f32-ring-le",
+        "size": 193,
+        "spacing": 16,
+        "origin": [
+          -1536,
+          -1536
+        ],
+        "innerHalfExtent": 1024
+      },
+      "bytes": 84480,
+      "sha256": "de7cd9d8a4a55f16945c105a8906c40e10d23978fb4b3437cf4881d5b9807ef0"
+    },
+    {
+      "site": 1028,
+      "origin": [
+        2550,
+        -1856
+      ],
+      "descriptor": {
+        "file": "1028-surroundings.f32",
+        "format": "f32-ring-le",
+        "size": 193,
+        "spacing": 16,
+        "origin": [
+          -1536,
+          -1536
+        ],
+        "innerHalfExtent": 1024
+      },
+      "bytes": 84480,
+      "sha256": "0b33df880ab5d22b3918e1e3cd0b16d479232fdeb8510f1430ba1d0dd56fd8d2"
+    },
+    {
+      "site": 1029,
+      "origin": [
+        0,
+        -2584
+      ],
+      "descriptor": {
+        "file": "1029-surroundings.f32",
+        "format": "f32-ring-le",
+        "size": 193,
+        "spacing": 16,
+        "origin": [
+          -1536,
+          -1536
+        ],
+        "innerHalfExtent": 1024
+      },
+      "bytes": 84480,
+      "sha256": "fe2dd3492e49ad0c51d1ae71ed2285f84ce35177d6a78284b71e9a073d40200c"
+    },
+    {
+      "site": 1030,
+      "origin": [
+        -2560,
+        -1656
+      ],
+      "descriptor": {
+        "file": "1030-surroundings.f32",
+        "format": "f32-ring-le",
+        "size": 193,
+        "spacing": 16,
+        "origin": [
+          -1536,
+          -1536
+        ],
+        "innerHalfExtent": 1024
+      },
+      "bytes": 84480,
+      "sha256": "8afcd2a9d2c82b9fcc9c331edbe58b2bdc3bc14d68007e855a5c405f25f04803"
+    }
+  ],
+  "sourceTiles": {
+    "03e421f0:beaf0510:9fa6aab2": "0077a9b6ae5f66b4dc7b2f699d1a7cbd83917e9520ee45d20f71a3339473736b",
+    "03e421f0:beaf0510:beb168c1": "0c146d7eceb986fbc0fbfc4098ca096f5e841d1afee8ad503fb3c80b04af8bac",
+    "03e421f0:beaf0510:d8423e2c": "0ea8d488e74678fbbdd87126b039358f1f21086f7913a7c7f9f4b4dff4ae48af",
+    "03e421f0:beaf0510:b7f52711": "f59e4a42132bfaae4aeba21f6dbb4ce4d0ac7f5b98491b74ceef5f6b58f97251",
+    "03e421f0:beaf0510:b9af73a2": "b1af9688b790148951b676a76a6fe0ddc44cd1f376a784c8b82a0659693f720c",
+    "03e421f0:beaf0510:7560250b": "43a4caeef031608ee5ede246d748334cfa10b67bad5cf0f9dbe2cfd446b0e8b8",
+    "03e421f0:beaf0510:9d5f5bef": "a4e852a5cdb9ab057b647e134d7b43bfa78995efdc5bd49579ca05369fc17824",
+    "03e421f0:beaf0510:d28c5f4c": "1fdada8b60c8423a0ca836f841bfa3020804f02a7ac74ea5bc120efac6a173e5",
+    "03e421f0:beaf0510:bebe1f21": "3a8819ab4be4fdfa84a51e3dc3027af1a6dfc4935386a3b2430438642e80dced",
+    "03e421f0:beaf0510:a6e0f548": "44a421d6d3c2b27743114e19c926727a72fb1b62b6929adea2c9c52552ac10b3",
+    "03e421f0:beaf0510:9287ac0d": "b0a52f5a6561e7876b63bbf896e65ccbf28e7fbcaee5f588940d1932fa1a37e2",
+    "03e421f0:beaf0510:3e954bfe": "c25cce4494c2f10575f9022485d0da4eea86c5793d7a73ee8fb1518c41a69742",
+    "03e421f0:beaf0510:eade327b": "d31103b01b658f2428e6d03d72e481c5e61010d4df89a20a2c9181a45ad6c3b8",
+    "03e421f0:beaf0510:9cec791c": "21f9d1202684e02bafe52213fc8193079ead553774edd2efb1f33db7c08ab360",
+    "03e421f0:beaf0510:780e784e": "137204ed44fd8faf67aa433669ea8fe8c751300bd70e3515ead5ac930936ffb3",
+    "03e421f0:beaf0510:2a9a3e3d": "c15d1a0a8ea28e8abfcac8e9f1c3217a005e32504fa68bc9d8f6e4207cd074d8",
+    "03e421f0:beaf0510:551a8b06": "a9adfadc8c27305b8031eedbed4753d37cb3dae751d1f5c9978720c6854a1060",
+    "03e421f0:beaf0510:c4c4a55f": "6a18d67f51429858b95890d2ddd37042d7cca73343017cdc3bc9d4317147d140",
+    "03e421f0:beaf0510:ac59ac17": "8acc4448b07ca4321028ef01d4c9aa3d5834b2730b673238c8c84bf53842d5c4",
+    "03e421f0:beaf0510:8afd2718": "79e2dd12772bc2a7f30e355a8b19d66c4baaf275536ca6860e8d6125bbf2e0fc",
+    "03e421f0:beaf0510:beea1f67": "5d79d22f4dddcb50e1e324fe5ec8c5fdaa74630f9cb4f5840cceea7fd1faed8a"
+  },
+  "limitations": [
+    "Original regional samples at 16m display spacing, not native terrain LOD or deformation.",
+    "The inner seam uses the current city boundary during rendering; source arrays are never changed."
+  ]
+}

@@ -1,3 +1,4 @@
+import { surroundingsGeometry } from "./surroundings.js";
 import { Interchanges } from "./interchanges.js";
 import { WindRotors } from "./wind-rotors.js";
 import { PlacementPreview } from "./placement-preview.js";
@@ -142,6 +143,15 @@ export class CityView {
     this.dirty = true;
     await this.ground.material.userData.selectOverlay?.(mode);
     this.dirty = true;
+  }
+  setSurroundings(field,material){
+    if(this.surroundings){this.scene.remove(this.surroundings);this.surroundings.geometry.dispose();this.surroundings.material.dispose();}
+    const data=surroundingsGeometry(field),geometry=new THREE.BufferGeometry();
+    geometry.setAttribute("position",new THREE.BufferAttribute(data.positions,3));geometry.setIndex(new THREE.BufferAttribute(data.indices,1));
+    geometry.computeVertexNormals();geometry.computeBoundingSphere();
+    this.surroundings=new THREE.Mesh(geometry,material);this.surroundings.name="original-regional-surroundings";
+    this.surroundings.receiveShadow=true;this.scene.add(this.surroundings);
+    this.water.scale.set(1.5,1.5,1);this.dirty=true;this.renderer.shadowMap.needsUpdate=true;
   }
   setTerrain(terrain, roads = [], material) {
     this.terrain = terrain;

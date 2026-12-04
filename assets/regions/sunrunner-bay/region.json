@@ -206,6 +206,17 @@
       "initialWind": {
         "direction": 90,
         "speed": 5
+      },
+      "surroundings": {
+        "file": "1026-surroundings.f32",
+        "format": "f32-ring-le",
+        "size": 193,
+        "spacing": 16,
+        "origin": [
+          -1536,
+          -1536
+        ],
+        "innerHalfExtent": 1024
       }
     },
     {
@@ -407,6 +418,17 @@
       "initialWind": {
         "direction": 90,
         "speed": 5
+      },
+      "surroundings": {
+        "file": "1027-surroundings.f32",
+        "format": "f32-ring-le",
+        "size": 193,
+        "spacing": 16,
+        "origin": [
+          -1536,
+          -1536
+        ],
+        "innerHalfExtent": 1024
       }
     }
   ],
@@ -879,6 +901,14 @@
         "prefixBytes": 2191554,
         "totalBytes": 2212958
       }
+    },
+    "1026-surroundings.f32": {
+      "bytes": 84480,
+      "sha256": "9580b272caff4dc9b2a5628f28eb93614d48bb0195ede3ee6004b6ad2867bb6c"
+    },
+    "1027-surroundings.f32": {
+      "bytes": 84480,
+      "sha256": "b24ae1693c81a00ed5924165f51dad4ce7ea560ef5bb84f8647573f6b9aad4df"
     }
   },
   "limitations": [

@@ -5,13 +5,13 @@ import { RESOURCE_MAPS, resourceMapLoader } from "./resource-maps.js";
 /** Native shader subset: original diffuse faces and installed getGrassAmount core.
  * Noise/control masks, distant colour maps and original lighting remain incomplete.
  */
-export async function terrainMaterial(layout, renderer) {
+export async function terrainMaterial(layout, renderer, { detailTextures } = {}) {
   const { terrain, ecology, manifest, site } = layout;
   const ecoDescriptor = site.ecology || manifest.ecology,
     size = terrain.size,
     spacing = terrain.spacing;
   const loader = new THREE.TextureLoader();
-  const details = await Promise.all(
+  const details = detailTextures ?? await Promise.all(
     ["dirt", "grass", "cliff", "sand"].map(async (slot) => {
       const texture = await loader.loadAsync(
         assetUrl(
@@ -65,9 +65,10 @@ export async function terrainMaterial(layout, renderer) {
   const material = new THREE.MeshStandardMaterial({ roughness: 1 });
   material.name = "Recovered SimCity terrain diffuse";
   material.addEventListener("dispose", () => {
-    for (const texture of [...details, eco, normals]) texture.dispose();
+    for (const texture of [...(detailTextures ? [] : details), eco, normals]) texture.dispose();
   });
   material.userData.sourceTextures = manifest.detailTextures;
+  material.userData.detailTextures = details;
   material.userData.initialWind = site.initialWind;
   const overlay = { value: 0 };
   const resourceTexture = { value: eco }, resourceHigh = { value: new THREE.Color() };
