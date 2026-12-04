@@ -35,8 +35,35 @@ def recover(root,out):
    if row['mode']!=0 or target[1:]!=[0,0]:raise ValueError('Changed native zoning target')
    row.update(target=f'{target[0]:08x}',field_0dbb7cb2=tool['0dbb7cb2'],field_0dbb7cb3=tool['0dbb7cb3'],zoneRules=[f'{r[0]:08x}' for r in simulation['08080d58']],graphicsZone=graphics['08a16042'])
   tools[category]=row
- linked={identity:engine.zones[int(identity,16)] for tool in tools.values() for identity in tool.get('zoneRules',[])}
- result={'format':1,'tools':tools,'sources':records,'zoneSource':{'package':latest.name,'tgi':':'.join(f'{v:08x}' for v in library),'sha256':hashlib.sha256(raw).hexdigest(),'totalZoneRules':engine.zone_count},'zoneRecords':linked,'limitations':['Tool records establish references, colors and stored field values, not the native geometry execution.','0dbb7cb2/3 semantics are not assumed to equal model lot dimensions.','The rectangle/parcel adapter is not original zoning. Native zone geometry, growth selection and unzoning remain unfinished.','Zone records retain raw headers and arrays. Their full execution semantics are not inferred from field values.']}
+ linked={identity:{**engine.zones[int(identity,16)],'schedule':engine.zone_schedule(int(identity,16))} for tool in tools.values() for identity in tool.get('zoneRules',[])}
+ # Resolve ZoneID through both leaf units and template families. Keep only
+ # matching ancestry receipts; unrelated package records are not bundled.
+ unresolved=[]
+ wanted={int(row['header'][-8:],16) for row in linked.values()};cache={};unit_sources={};matches={key:[] for key in wanted}
+ def flat(group,identity,stack=()):
+  key=(0x00b1b104,group,identity)
+  if key in stack:raise ValueError('Cyclic native zone unit ancestry')
+  if key in cache:return cache[key]
+  owner=next((p for p in packs if key in p.index),None)
+  if owner is None:raise ValueError('Missing native zone unit ancestry '+str(key))
+  payload=owner.get(key);value=props(payload);parent=value.get('00b2cccb')
+  inherited,ancestry=flat(parent[2] or group,parent[0],stack+(key,)) if parent else ({},[])
+  unit_sources[key]={'package':owner.path.name,'sha256':hashlib.sha256(payload).hexdigest()}
+  cache[key]=({**inherited,**value},ancestry+[key]);return cache[key]
+ for kind,group,identity in sorted(set(key for package in packs[:2] for key in package.index)):
+  if kind!=0x00b1b104 or group not in [0x40e0c000,0x48e0c000]:continue
+  try:value,ancestry=flat(group,identity)
+  except ValueError as error:
+   unresolved.append({'group':f'{group:08x}','unit':f'{identity:08x}','error':str(error)});continue
+  zone=value.get('092f9cb4')
+  if not zone or zone[0] not in wanted:continue
+  matches[zone[0]].append({'tgi':f'00b1b104:{group:08x}:{identity:08x}','visualReference':value.get('08e17ed7'),'ancestry':[':'.join(f'{v:08x}' for v in key) for key in ancestry]})
+ used={key for units in matches.values() for unit in units for key in unit['ancestry']}
+ for row in linked.values():
+  row['unitZoneID']=row['header'][-8:];row['unitMatches']=matches[int(row['unitZoneID'],16)]
+ if any(not row['unitMatches'] for row in linked.values()):raise ValueError('Unresolved native zone-to-unit target')
+ selected_sources={':'.join(f'{v:08x}' for v in key):value for key,value in unit_sources.items() if ':'.join(f'{v:08x}' for v in key) in used}
+ result={'format':1,'tools':tools,'sources':records,'zoneSource':{'package':latest.name,'tgi':':'.join(f'{v:08x}' for v in library),'sha256':hashlib.sha256(raw).hexdigest(),'totalZoneRules':engine.zone_count},'zoneRecords':linked,'unitSources':selected_sources,'unresolvedUnitAncestry':unresolved,'limitations':['Tool records establish references, colors and stored field values, not the native geometry execution.','0dbb7cb2/3 semantics are not assumed to equal model lot dimensions.','The rectangle/parcel adapter is not original zoning. Native zone geometry, growth selection and unzoning remain unfinished.','Zone records retain raw headers and arrays. Their full execution semantics are not inferred from field values.']}
  out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8',newline='\n');return result
 
 if __name__=='__main__':

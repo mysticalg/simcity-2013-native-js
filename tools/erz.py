@@ -90,6 +90,18 @@ class Erz:
     def words(self, count):
         return list(struct.unpack('>' + 'I' * count, self.take(count * 4)))
 
+    def zone_schedule(self, rule_id):
+        """Decode the common schedule pointer; do not execute zone selection."""
+        header=bytes.fromhex(self.zones[rule_id]['header'])
+        offset=struct.unpack_from('>I',header,8)[0]
+        if offset==0xffffffff:return None
+        if offset+68>len(self.pool):raise ValueError('Zone schedule exceeds pool bounds')
+        v=struct.unpack_from('<3i3I6ffIiff',self.pool,offset)
+        if not all(math.isfinite(n) for n in [*v[6:13],*v[15:17]]):raise ValueError('Invalid zone schedule values')
+        return dict(poolOffset=offset,priority=v[0],rate=v[1],counterOffset=v[2],
+                    windows=[dict(period=v[3+i],start=v[6+2*i],end=v[7+2*i]) for i in range(3)],
+                    triggerTime=v[12],triggerPeriod=v[13],triggerCount=v[14],triggerVariance=v[15],chance=v[16])
+
     def global_rule(self, rule_id):
         record = self.globals[rule_id]
         raw = record['raw']

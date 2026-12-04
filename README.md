@@ -1,5 +1,7 @@
 # SimCity (2013) â€” native browser reconstruction
 
+Version 0.2.47 retains unchanged lot rendering while zoning instead of rebuilding the whole city for every added lot. A controlled Chrome test at 1,000 lots reduced median render-update CPU time from 46.9 ms to 1.3 ms; this is not a general FPS guarantee. Original zoning-tool and simulation parity remain unfinished. [Measurement and limits](docs/zoning-performance.md).
+
 Version 0.2.46 withdraws the replacement rectangle-zoning interface introduced in 0.2.45. It did not reproduce the original road-frontage tool. Existing cities and pending area commands remain replayable. Original drag/CTRL roadside fill, unzoning and native zone/lot separation are being reconstructed; the remaining brush/parcel model is still provisional, not original-tool parity. [Correction and source evidence](docs/original-zoning-tools.md).
 
 Historical 0.2.45 (interface withdrawn in 0.2.46) added **Drag area** zoning alongside the paint brush, with a colored frontage preview and controller corner placement. Existing property is preserved. Serviced area-zoned frontage grows through medium density into original high-rise models; growth guidance appears beside the zoning controls. Traffic and walking Sims remain unfinished. [Controls, growth and limits](docs/area-zoning.md).

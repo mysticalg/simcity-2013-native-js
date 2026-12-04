@@ -507,10 +507,12 @@ export class CityView {
     return this.ray.ray.intersectPlane(this.plane, new THREE.Vector3());
   }
   clear(group) {
+    if(group===this.lots){this.lotKey=null;this.lastRevision=-1;}
     this.dirty = true;
     while (group.children.length) {
       const o = group.children.pop();
       o.parent = null;
+      if(o.name==='lot-render-entry')this.clear(o);
       if (o.userData.ephemeral)
         o.traverse((c) => {
           c.geometry?.dispose();
@@ -702,18 +704,28 @@ export class CityView {
         if (batch.length) this.roads.add(this.batchRoads(batch));
     }
     if (lotKey !== this.lotKey) {
+      const rebuildAll=this.lotKey===null;
       this.lotKey = lotKey;
-      this.clear(this.lots);
+      this.lotEntries??=new Map();
+      const live=new Set(city.lots.map(l=>l.id));
+      for(const [id,entry]of this.lotEntries)if(!live.has(id)){this.clear(entry.group);this.lots.remove(entry.group);this.lotEntries.delete(id);}
+
       for (const l of city.lots) {
+        const key=JSON.stringify([l.asset,l.x,l.y,l.w,l.h,l.angle,l.category,l.grown]),previous=this.lotEntries.get(l.id);
+        if(!rebuildAll&&previous?.key===key&&previous.group.parent===this.lots)continue;
+        if(previous){this.clear(previous.group);this.lots.remove(previous.group);}
+        const entryGroup=new THREE.Group();entryGroup.name='lot-render-entry';entryGroup.userData.lotId=l.id;
+        this.lotEntries.set(l.id,{key,group:entryGroup});this.lots.add(entryGroup);
+
         if (l.grown && !this.assetsReady) continue;
         const a = city.asset(l);
         if(l.grown&&!this.assetReady(a)){
           if(!this.pendingAssets.has(a.id))void this.prepareAsset(a).catch(error=>console.warn('Building unavailable',error));
-          this.lots.add(this.rectangle(l,colors[l.category]??0x9ca9a1,.16));
+          entryGroup.add(this.rectangle(l,colors[l.category]??0x9ca9a1,.16));
           continue;
         }
-        if(!l.grown&&!this.lotMaterials?.has(l.asset)){if(!this.pendingLotMaterials?.has(l.asset))void this.loadLotMaterial(l.asset).then(()=>{this.lastRevision=-1;this.lotKey=null;this.dirty=true;});this.lots.add(this.rectangle(l,colors[l.category],.32));}
-        else this.lots.add(this.lotSurface(l,!l.grown));
+        if(!l.grown&&!this.lotMaterials?.has(l.asset)){if(!this.pendingLotMaterials?.has(l.asset))void this.loadLotMaterial(l.asset).then(()=>{this.lastRevision=-1;this.lotKey=null;this.dirty=true;});entryGroup.add(this.rectangle(l,colors[l.category],.32));}
+        else entryGroup.add(this.lotSurface(l,!l.grown));
         if (!l.grown) continue;
         const template = this.models.get(a.model);
         if (!template) continue;
@@ -738,7 +750,7 @@ export class CityView {
           root.add(model);
         }
         root.userData.lotId = l.id;
-        this.lots.add(root);
+        entryGroup.add(root);
       }
     }
   }
