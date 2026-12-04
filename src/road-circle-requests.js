@@ -1,6 +1,11 @@
 // Original 007de060 circle/ellipse arc-request construction. Alignment and
 // terrain projection are supplied; 007dc960 must still build the arc geometry.
+import {nativeRoadArcFrame} from './road-arc-frame.js';
 const f=Math.fround,add=(a,b)=>f(a+b),sub=(a,b)=>f(a-b),mul=(a,b)=>f(a*b),finite=n=>Number.isFinite(n)&&Number.isFinite(f(n));
+export function prepareNativeCircleArcFrames(start,end,options,project){
+ const requests=nativeCircleArcRequests(start,end,options,project);
+ return {...requests,frames:requests.arcs.map(arc=>nativeRoadArcFrame(arc.start,arc.tangent,arc.end))};
+}
 export function nativeCircleArcRequests(start,end,options,project){
  const vector=p=>Array.isArray(p)&&p.length===3&&p.every(finite);
  const {basis,normalizationEpsilon,minimumExtent,radiusPadding,minimumAspectRatio,constrain,valid,reasonCode}=options??{};
