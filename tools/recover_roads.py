@@ -4,6 +4,7 @@ import argparse,json,hashlib,math,sqlite3
 from dbpf import Package
 from properties import props
 import textures
+from PIL import Image
 
 def recover(root,out):
     out.mkdir(parents=True,exist_ok=True);(out/'textures').mkdir(exist_ok=True)
@@ -67,6 +68,17 @@ def recover(root,out):
         catalog['paths'][f'{instance:08x}']=dict(name=names.get(instance,f'{instance:08x}'),appearance=key,ribbons=ribbons,surfaceWidth=half*2,unsupported=unsupported)
     for instance,descriptor in catalog['textures'].items():
         descriptor['sha256']=hashlib.sha256((out/descriptor['file']).read_bytes()).hexdigest()
+    # A clean, unmarked area of the original roadway atlas, without recolouring.
+    atlas=catalog['textures']['a855c9a1'];tile=out/'textures/junction-asphalt.png'
+    with Image.open(out/atlas['file']) as original:
+        if original.size!=(1024,64):raise ValueError('Original road atlas dimensions changed')
+        original.crop((0,0,64,64)).save(tile,optimize=True)
+    catalog['textures']['junction-asphalt']=dict(file='textures/junction-asphalt.png',width=64,height=64,sha256=hashlib.sha256(tile.read_bytes()).hexdigest())
+    street_tile=out/'textures/junction-street.png'
+    with Image.open(out/atlas['file']) as original:
+        original.crop((832,0,864,64)).save(street_tile,optimize=True)
+    catalog['textures']['junction-street']=dict(file='textures/junction-street.png',width=32,height=64,sha256=hashlib.sha256(street_tile.read_bytes()).hexdigest())
+    catalog['junctionSurface']=dict(texture='junction-asphalt',streetTexture='junction-street',streetEntries=['13e5fc33'],streetSource=dict(atlas='a855c9a1',atlasSha256=atlas['sha256'],rectangle=[832,0,864,64]),roadTexture='a855c9a1',preserveTextures=['9842b1a9'],period=[4,6],source=dict(atlas='a855c9a1',atlasSha256=atlas['sha256'],rectangle=[0,0,64,64]),limitations=['Browser-derived junction openings and convex corner patches, not recovered native turn meshes, signals or lane restrictions.'])
     buildable={0x13e5fc33,0x22a85851,0xf8900236,0xe5ce83a6,0x82e62ca6,0x0984f4ed,0x6fb8287e};menus=[]
     for package in packs:
         for menu_key in package.index:

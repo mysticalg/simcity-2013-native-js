@@ -3567,6 +3567,18 @@
       "height": 64,
       "file": "textures/9842b1a9.png",
       "sha256": "cd052f17dba707a4694eb37dd36cfb295ea4cb56c9d00bd8010c918d44df59e5"
+    },
+    "junction-asphalt": {
+      "file": "textures/junction-asphalt.png",
+      "width": 64,
+      "height": 64,
+      "sha256": "093699ee01fb4ebfb36153a017355eabd36a3c91d3a5dd7b86572d989935393d"
+    },
+    "junction-street": {
+      "file": "textures/junction-street.png",
+      "width": 32,
+      "height": 64,
+      "sha256": "fdc48c0ed921f0ed047c76a48f1e11452916eab04e9e3fa3bae4ddfd7a49a3b9"
     }
   },
   "sources": {
@@ -3862,5 +3874,43 @@
   "limitations": [
     "Model sweeps, junctions, retaining-wall geometry, normal maps and original road shaders remain incomplete.",
     "Road pricing and placement/terrain grading are not recovered by these appearances."
-  ]
+  ],
+  "junctionSurface": {
+    "texture": "junction-asphalt",
+    "streetTexture": "junction-street",
+    "streetEntries": [
+      "13e5fc33"
+    ],
+    "streetSource": {
+      "atlas": "a855c9a1",
+      "atlasSha256": "0c5eb9130f24cacb2ed0390112cef523ad403f388cf9dd73cba0fcaa36a5f56c",
+      "rectangle": [
+        832,
+        0,
+        864,
+        64
+      ]
+    },
+    "roadTexture": "a855c9a1",
+    "preserveTextures": [
+      "9842b1a9"
+    ],
+    "period": [
+      4,
+      6
+    ],
+    "source": {
+      "atlas": "a855c9a1",
+      "atlasSha256": "0c5eb9130f24cacb2ed0390112cef523ad403f388cf9dd73cba0fcaa36a5f56c",
+      "rectangle": [
+        0,
+        0,
+        64,
+        64
+      ]
+    },
+    "limitations": [
+      "Browser-derived junction openings and convex corner patches, not recovered native turn meshes, signals or lane restrictions."
+    ]
+  }
 }

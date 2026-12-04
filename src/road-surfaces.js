@@ -1,3 +1,4 @@
+import {roadJunctionPatches,JunctionIndex,cutJunctions,junctionSurface,ownedJunctionCut}from './road-junctions.js';
 // Original ribbon dimensions and UV intervals come from assets/roads/catalog.json.
 export const STREET_ENTRY = 0x13e5fc33;
 export const BUILDABLE_ROADS = [
@@ -17,10 +18,17 @@ export const roadWidth = (catalog, road) =>
 
 // Batches share the original diffuse atlases. Terrain draping and chord arc lengths
 // are provisional; native junctions, grading, model sweeps and bridges are not here.
-export function roadSurfaces(roads, catalog, height = () => 0, projection = null) {
+export function roadSurfaces(roads, catalog, height = () => 0, projection = null, network = null) {
   const batches = new Map(),
     fallback = [],
     phases = new Map(), activeKeys = new Set();
+  const junction=catalog?.junctionSurface;
+  const patches=junction?roadJunctionPatches(roads,network,road=>{
+    const profile=roadProfile(catalog,road);if(!profile)return null;
+    return {width:profile.surfaceWidth,carriageHalf:Math.max(0,...profile.ribbons.filter(r=>r.texture===junction.roadTexture).map(r=>Math.abs(r.offset[0])+Math.abs(r.worldSize[0]*r.scale[0])/2))};
+  }):[];
+  const patchIndex=new JunctionIndex(patches);
+  const roadOrder=new Map(roads.map((road,index)=>[road.id,index])),roadById=new Map(roads.map(road=>[road.id,road]));
   const append = local => {
     for(const [texture,source] of local){
       let target=batches.get(texture);
@@ -51,7 +59,10 @@ export function roadSurfaces(roads, catalog, height = () => 0, projection = null
         ? previous.distance
         : 0;
     phases.set(key, { b: road.b, distance: start + length });
-    const cacheKey=JSON.stringify([key,road.a.x,road.a.y,road.b.x,road.b.y,start]);
+    const half=profile.surfaceWidth/2,near=patchIndex.query({minX:Math.min(road.a.x,road.b.x)-half,maxX:Math.max(road.a.x,road.b.x)+half,minY:Math.min(road.a.y,road.b.y)-half,maxY:Math.max(road.a.y,road.b.y)+half});
+    const ownership=near.flatMap(patch=>patch.roads.includes(road.id)?patch.roads.filter(id=>roadOrder.get(id)<roadOrder.get(road.id)).map(id=>ownedJunctionCut(roadById.get(id),roadWidth(catalog,roadById.get(id)),patch)).filter(Boolean):[]);
+    const masks=[...near,...ownership];
+    const cacheKey=JSON.stringify([key,road.a.x,road.a.y,road.b.x,road.b.y,start,masks.map(p=>p.key)]);
     activeKeys.add(cacheKey);
     const cached=projection?.get(cacheKey);
     if(cached){append(cached);continue;}
@@ -90,7 +101,19 @@ export function roadSurfaces(roads, catalog, height = () => 0, projection = null
           batch.indices.push(a, a + 1, b, b, a + 1, b + 1);
         }
     }
+    if(masks.length)for(const [texture,batch]of localBatches){
+      if(junction.preserveTextures.includes(texture))continue;
+      const clipped=cutJunctions(batch,masks,height);if(clipped.indices.length)localBatches.set(texture,clipped);else localBatches.delete(texture);
+    }
     append(projection?projection.set(cacheKey,localBatches):localBatches);
+  }
+  const previous=new JunctionIndex([]);
+  for(const patch of patches){
+    const texture=patch.roads.every(id=>junction.streetEntries?.includes((roadById.get(id).sourceEntry??STREET_ENTRY).toString(16)))?junction.streetTexture:junction.texture;
+    const earlier=previous.query(patch.bounds),key='junction:'+texture+':'+patch.key+':'+earlier.map(p=>p.key).join('|');activeKeys.add(key);
+    let cached=projection?.get(key);
+    if(!cached){const surface=cutJunctions(junctionSurface(patch,height,junction.period),earlier,height),local=new Map(surface.indices.length?[[texture,surface]]:[]);cached=projection?projection.set(key,local):local}
+    append(cached);previous.add(patch);
   }
   projection?.prune(activeKeys);
   return { batches, fallback };

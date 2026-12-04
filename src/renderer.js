@@ -278,6 +278,7 @@ export class CityView {
         p.ribbons.map((r) => r.texture),
       ),
     );
+    if(this.roadTypes.junctionSurface){textures.add(this.roadTypes.junctionSurface.texture);textures.add(this.roadTypes.junctionSurface.streetTexture)}
     await Promise.all(
       [...textures].map(async (id) => {
         const texture = await new THREE.TextureLoader().loadAsync(
@@ -285,6 +286,7 @@ export class CityView {
         );
         texture.colorSpace = THREE.SRGBColorSpace;
         texture.wrapT = THREE.RepeatWrapping;
+        if([this.roadTypes.junctionSurface?.texture,this.roadTypes.junctionSurface?.streetTexture].includes(id))texture.wrapS=THREE.RepeatWrapping;
         texture.anisotropy = Math.min(
           4,
           this.renderer.capabilities.getMaxAnisotropy(),
@@ -656,6 +658,7 @@ export class CityView {
         this.roadTypes,
         (x, y) => this.terrain?.height(x, y) || 0,
         this.roadProjection,
+        city.roadNetwork,
       );
       for (const [texture, batch] of surfaces.batches) {
         const geometry = new THREE.BufferGeometry();
