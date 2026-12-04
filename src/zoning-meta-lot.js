@@ -120,3 +120,12 @@ export function appendNativeZoningMetaLot(s,index,id,{processOverlaps=true,workL
   while(stack.length){const result=stack.at(-1).next();if(result.done)stack.pop();else{const task=result.value;stack.push(task.kind==='append'?append(task.index,task.id,task.overlaps):merge(task.target,task.other));}}
   return groupAt(s,index);
 }
+// 008566d0 followed by 00857130(false) and manager pool release. This is
+// also used by the original scheduler when a short group joins a neighbour.
+export function mergeNativeZoningMetaLots(s,targetIndex,otherIndex){
+  validateStore(s);const target=groupAt(s,targetIndex);
+  if(targetIndex===otherIndex)return target;
+  const other=groupAt(s,otherIndex),count=other.members.length;
+  for(let i=0;i<count;i++)if(frontageAt(s,other.members[i]))appendNativeZoningMetaLot(s,targetIndex,other.members[i],{processOverlaps:false});
+  target.flags82=(target.flags82|other.flags82)&255;removeMergedGroup(s,other);return target;
+}
