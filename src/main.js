@@ -1,7 +1,7 @@
 import { SurroundingsField } from "./surroundings.js";
 import { RESOURCE_MAPS, MAP_MODE_COUNT } from "./resource-maps.js";
 import { assetUrl } from "./assets.js";
-import { City, nearestOnRoad, residentialRoles } from "./simulation.js";
+import { City, residentialRoles } from "./simulation.js";
 import { laneTable } from "./road-network.js";
 import { roadProfile, BUILDABLE_ROADS, STREET_ENTRY } from "./road-surfaces.js";
 import { CityView } from "./renderer.js";
@@ -514,14 +514,11 @@ $("map-overlay").onchange = () => setMapOverlay(Number($("map-overlay").value));
 function inspect(point) {
   inspectedLotId=null;
   $("unit-toggle").hidden=true;
-  const l = city.lots.find(
-    (l) =>
-      Math.abs(l.x - point.x) < l.w / 2 && Math.abs(l.y - point.y) < l.h / 2,
-  );
+  const l = city.lotAt(point);
   if (!l) {
     setTool("inspect");
-    const near = nearestOnRoad(point, city.roads);
-    if (near && near.distance <= city.roadWidth(near.road) / 2 + 2) {
+    const near = city.roadAt(point,2);
+    if (near) {
       const profile = roadProfile(city.roadTypes, near.road),
         lanes = laneTable(city.trafficRules, near.road);
       $("tool-title").textContent = profile?.name || "City road";

@@ -591,12 +591,14 @@ export class CityView {
     return mesh;
   }
   rectangle(lot, color, opacity = 0.4) {
+    const size=this.catalog.find(asset=>asset.id===lot.asset)?.size,
+      [width,height]=size??[lot.w,lot.h],angle=size?(lot.angle||0):0,c=Math.cos(angle),s=Math.sin(angle);
     const mesh = new THREE.Mesh(
       new THREE.PlaneGeometry(
-        lot.w,
-        lot.h,
-        Math.max(1, Math.ceil(lot.w / 8)),
-        Math.max(1, Math.ceil(lot.h / 8)),
+        width,
+        height,
+        Math.max(1, Math.ceil(width / 8)),
+        Math.max(1, Math.ceil(height / 8)),
       ),
       new THREE.MeshBasicMaterial({
         color,
@@ -606,14 +608,15 @@ export class CityView {
       }),
     );
     mesh.position.set(lot.x, lot.y, 0.25);
+    mesh.rotation.z=angle;
     if (this.terrain) {
       const positions = mesh.geometry.attributes.position;
       for (let i = 0; i < positions.count; i++)
         positions.setZ(
           i,
           this.terrain.height(
-            lot.x + positions.getX(i),
-            lot.y + positions.getY(i),
+            lot.x + positions.getX(i)*c-positions.getY(i)*s,
+            lot.y + positions.getX(i)*s+positions.getY(i)*c,
           ),
         );
     }

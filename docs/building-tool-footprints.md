@@ -1,0 +1,13 @@
+# Building tool footprint fixes
+
+Version 0.2.30 fixes browser construction geometry while retaining the installed lot dimensions and road appearances. This is a browser implementation correction; it is not a recovered native selection algorithm.
+
+The previous selection and lot-overlap checks used saved world-axis bounding boxes. A diagonally aligned rectangular lot therefore claimed empty corner space for picking, bulldozing and collision. Shared oriented-rectangle tests now use the original catalog dimensions and the saved angle. A cheap bounding-box rejection still precedes the separating-axis overlap test. The existing half-metre per-side overlap inset is retained. Saved world bounds remain unchanged for compatibility; no city migration or automatic movement occurs.
+
+Inspection and demolition call the same `City.lotAt` query. Zoning, missing-model outlines and construction-preview rectangles now use the original width/height and rotate with the lot. Their terrain samples are taken at rotated world coordinates. Actual rendered building/lot-surface transforms were already rotated and remain unchanged. Terrain/water admission still conservatively checks world bounds; complete native terrain grading is unfinished.
+
+Road inspection and demolition now query the complete recovered road footprint instead of a fixed twelve-metre centreline radius. This makes the outer edge of a 48-metre avenue usable. A narrower road cannot intercept selection outside its own footprint. Segment-end bounds prevent selecting roads through empty ground beyond their drawn ends. The inspection tool keeps a two-metre pointer tolerance; demolition uses the actual surface width. Regional gateways remain protected.
+
+Tests cover empty rotated-box corners, adjacent rotated lots with overlapping world bounds, real overlap/containment, complete avenue-width selection, finite endpoints and gateway protection. The browser check builds a diagonal road and zone with mouse controls, inspects and demolishes at the empty corner and actual lot centre, demolishes an avenue at its outer edge, and publishes one explicit manual-save batch. Five-minute region refresh and optional five-minute autosave are unchanged.
+
+The Dirt Road appearance is still incomplete. A resource previously unresolved by the base-package extractor (`2f4e681b:00000000:be2c0eb3`) exists in the installed DLC0 package, but it is a 32×32 white placeholder raster, not a road mesh. It cannot supply the missing native dirt-surface construction by itself. Dirt Road remains unavailable rather than being represented with substitute artwork. No installation files were changed.

@@ -4,6 +4,7 @@ import { buildRoadNetwork } from "./road-network.js";
 import { roadWidth, STREET_ENTRY, BUILDABLE_ROADS } from "./road-surfaces.js";
 import { initialBudgetCash } from "./bin-rules.js";
 import { settleCityBudget } from "./budget.js";
+import {containsLot,lotsOverlap} from "./lot-footprint.js";
 export const CITY_HALF = 1024;
 export const snap = (n, step = 8) => Math.round(n / step) * step;
 export function nearestOnRoad(p, roads) {
@@ -92,6 +93,19 @@ export class City {
   }
   asset(lot) {
     return this.catalog.find((a) => a.id === lot.asset);
+  }
+  lotAt(point){return this.lots.find(lot=>containsLot(point,lot,this.asset(lot)?.size));}
+  roadAt(point,tolerance=0){
+    if(!Number.isFinite(point?.x)||!Number.isFinite(point?.y))return null;
+    let best=null;
+    for(const road of this.roads){
+      const dx=road.b.x-road.a.x,dy=road.b.y-road.a.y,length=Math.hypot(dx,dy);if(!length)continue;
+      const along=((point.x-road.a.x)*dx+(point.y-road.a.y)*dy)/length;
+      if(along < -tolerance||along > length+tolerance)continue;
+      const near=nearestOnRoad(point,[road]);
+      if(near.distance<=this.roadWidth(road)/2+tolerance&&(!best||near.distance<best.distance))best=near;
+    }
+    return best;
   }
   assembly(asset) {
     if(this.assemblyCache.has(asset.id))return this.assemblyCache.get(asset.id);
@@ -263,7 +277,8 @@ export class City {
       this.lots.some(
         (l) =>
           Math.abs(l.x - lot.x) < (l.w + lot.w) / 2 - 1 &&
-          Math.abs(l.y - lot.y) < (l.h + lot.h) / 2 - 1,
+          Math.abs(l.y - lot.y) < (l.h + lot.h) / 2 - 1 &&
+          lotsOverlap(l,this.asset(l)?.size,lot,this.asset(lot)?.size),
       )
     )
       return "This lot is occupied.";
@@ -323,19 +338,15 @@ export class City {
     return {ok:true,message:this.unitIsOpen(lot)?"Utility reopened.":"Utility shut down."};
   }
   bulldoze(point) {
-    let idx = this.lots.findIndex(
-      (l) =>
-        Math.abs(l.x - point.x) <= l.w / 2 &&
-        Math.abs(l.y - point.y) <= l.h / 2,
-    );
+    const selected=this.lotAt(point),idx=selected?this.lots.indexOf(selected):-1;
     if (idx >= 0) {
       this.lots.splice(idx, 1);
       this.revision++;
       this.recompute();
       return { ok: true, message: "Lot cleared." };
     }
-    const n = nearestOnRoad(point, this.roads);
-    if (n?.distance < 12 && !n.road.gateway) {
+    const n = this.roadAt(point);
+    if (n && !n.road.gateway) {
       this.roads = this.roads.filter((r) => r.id !== n.road.id);
       this.revision++;
       this.recompute();
