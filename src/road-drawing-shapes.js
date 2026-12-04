@@ -5,6 +5,31 @@ import {nativeDistanceCurveSample} from './curve-distance.js';
 // This is an internal geometry component, not a replacement road-input tool.
 const f=Math.fround,add=(a,b)=>f(a+b),sub=(a,b)=>f(a-b),mul=(a,b)=>f(a*b);
 const finite=n=>Number.isFinite(n)&&Number.isFinite(f(n));
+// 00626890: distance to the control-point box is the lower bound;
+// the farthest control point supplies the original conservative upper bound.
+export function nativeRoadSearchBounds(controls,point){
+  const vector=p=>Array.isArray(p)&&p.length===3&&p.every(finite);
+  if(!Array.isArray(controls)||controls.length!==4||!controls.every(vector)||!vector(point))throw Error('Invalid original road search bounds');
+  const c=controls.map(p=>p.map(f)),p=point.map(f),distance=d=>add(add(mul(d[2],d[2]),mul(d[1],d[1])),mul(d[0],d[0]));
+  const clamped=p.map((value,axis)=>Math.max(Math.min(...c.map(v=>v[axis])),Math.min(Math.max(...c.map(v=>v[axis])),value)));
+  const lowerSquared=distance(p.map((n,i)=>sub(n,clamped[i])));
+  let upperSquared=distance(c[0].map((n,i)=>sub(n,p[i])));
+  for(let i=1;i<4;i++){const square=distance(c[i].map((n,axis)=>sub(n,p[axis])));if(square>upperSquared)upperSquared=square;}
+  return {lowerSquared,upperSquared};
+}
+// 00625710 bisects the complete 64-byte search record, not just geometry.
+// searchScale preserves the still-uninterpreted float at record offset 0x38.
+export function nativeSplitRoadSearchRecord(record){
+  const vector=p=>Array.isArray(p)&&p.length===3&&p.every(finite);
+  if(!Array.isArray(record?.controls)||record.controls.length!==4||!record.controls.every(vector)||!Array.isArray(record.range)||record.range.length!==2||!record.range.every(finite)||!finite(record.searchScale)||record.searchScale<0||!Number.isInteger(record.segmentIndex)||record.segmentIndex<0||record.segmentIndex>0x7fffffff)throw Error('Invalid original road search split record');
+  const left=Array.from({length:4},()=>[]),right=Array.from({length:4},()=>[]),half=(a,b)=>mul(add(a,b),.5);
+  for(let axis=0;axis<3;axis++){
+    const [a,b,c,d]=record.controls.map(p=>f(p[axis])),bc=half(c,b),ab=half(b,a),cd=half(d,c),abc=half(bc,ab),bcd=half(cd,bc),middle=half(bcd,abc);
+    [a,ab,abc,middle].forEach((n,i)=>left[i][axis]=n);[middle,bcd,cd,d].forEach((n,i)=>right[i][axis]=n);
+  }
+  const start=f(record.range[0]),end=f(record.range[1]),middle=half(start,end),searchScale=mul(f(record.searchScale),.5);
+  return [{controls:left,range:[start,middle],searchScale,segmentIndex:record.segmentIndex},{controls:right,range:[middle,end],searchScale,segmentIndex:record.segmentIndex}];
+}
 // 00624d40: bounded distance refinement used by the original road search.
 // Preserve float32 evaluation order, including repeated gradient terms.
 export function nativeRoadDistanceRefinement(controls,point,initial,iterations=8){
