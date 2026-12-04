@@ -3,9 +3,35 @@ import { validateUnitEvents, prepareUnitEvents, emitUnitEvents } from "./unit-ev
 import { specializeResourceProperties } from "./resource-properties.js";
 const scopes = ["local", "nearby", "map", "global"];
 export const AGENT_RESOURCE_FLAG = 0x02000000;
+export const CONNECTED_RESOURCE_FLAG = 0x80000000;
 const agentScope = rule => rule.raw?.[1] === AGENT_RESOURCE_FLAG;
-const scopeName = (rule, scope) => scope === 'nearby' && agentScope(rule) ? 'agent' : scope;
+const connectedScope = rule => rule.raw?.[1] === CONNECTED_RESOURCE_FLAG;
+const scopeName = (rule, scope) => scope !== 'nearby' ? scope : agentScope(rule) ? 'agent' : connectedScope(rule) ? 'connected' : scope;
 const scopeBins = (rule, context, scope) => context[scopeName(rule,scope)];
+function connectedTarget(unit) {
+  const valid = value => value && Number.isInteger(value.id) && value.id >= 0 &&
+    typeof value.local?.get === 'function' && Array.isArray(value.connected);
+  const target = unit?.connected?.[0];
+  if (!valid(unit) || unit.connected.length !== 1 || !valid(target) || target === unit ||
+      target.id === unit.id || target.local === unit.local || target.connected.filter(node=>node===unit).length !== 1)
+    throw Error('Unsupported or missing single connected-unit topology');
+  return target;
+}
+export function singleConnectedUnitContext(unit, extra = {}) {
+  if (!extra || typeof extra !== 'object' || Array.isArray(extra))
+    throw Error('Invalid native connected-unit context options');
+  if (['local','connected','unit'].some(key=>Object.hasOwn(extra,key)))
+    throw Error('Cannot replace native connected-unit context inventories');
+  const target = connectedTarget(unit);
+  return {...extra,unit,local:unit.local,connected:target.local};
+}
+function validateConnectedScope(rule,context) {
+  if (!connectedScope(rule)) return;
+  const target = connectedTarget(context.unit);
+  if (context.local !== context.unit.local || context.connected !== target.local ||
+      ['agent','nearby','map','global'].some(scope=>context[scope] === context.connected))
+    throw Error('Unsupported or aliased native connected-unit inventory');
+}
 function validateAgentScope(rule,context) {
   if (agentScope(rule) && (typeof context.agent?.get !== 'function' ||
       ['local','nearby','map','global'].some(scope => context[scope] === context.agent)))
@@ -55,7 +81,7 @@ function supported(rule) {
   )
     throw Error("Missing native UnitRule header");
   if (
-    (r[1] !== 0 && r[1] !== AGENT_RESOURCE_FLAG) ||
+    (r[1] !== 0 && r[1] !== AGENT_RESOURCE_FLAG && r[1] !== CONNECTED_RESOURCE_FLAG) ||
     r[12] ||
     r[14] ||
     r[17] ||
@@ -99,6 +125,7 @@ function binRule(rule, operations, minApply = 0, maxApply = 0) {
 export function countUnitRule(rule, context) {
   rule = specializeUnitRule(rule, context);
   supported(rule);
+  validateConnectedScope(rule,context);
   const control = rule.localControl;
   if (
     control &&
