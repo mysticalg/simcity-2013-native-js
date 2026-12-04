@@ -3,7 +3,12 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {nativeRectangleRoadLines,resolveNativeRoadDrawingBasis,nativeRoadConnectionRing,scoreNativeRoadAlignment,nativeRoadNodeDrawingBasis,nativeRoadAlignmentEndpoint,nativeRoadDrawingHitBasis,nativeDrawingRoadWidthGate,nativeDrawingCurvePoint,nativeRoadSearchCandidates,selectNativeRefinedRoadHit,nativeRoadDistanceSeed} from '../src/road-drawing-shapes.js';
 const fixture=JSON.parse(readFileSync(new URL('./fixtures/native-road-rectangle.json',import.meta.url),'utf8'));
-import {nativeRoadDistanceRefinement} from '../src/road-drawing-shapes.js';
+import {nativeRoadDistanceRefinement,nativePreparedRoadSearch} from '../src/road-drawing-shapes.js';
+test('prepared road search matches 120 original complete search and refinement executions',()=>{
+  const reference=JSON.parse(readFileSync(new URL('./fixtures/native-prepared-road-search.json',import.meta.url),'utf8'));
+  assert.equal(reference.cases.length,120);
+  for(const [index,row] of reference.cases.entries())assert.deepEqual(nativePreparedRoadSearch(row.records,row.point,row.radius),row.expected,`prepared search case ${index}`);
+});
 test('original curve-distance refinement matches all 144 native instruction reference results',()=>{
   const reference=JSON.parse(readFileSync(new URL('./fixtures/native-curve-refinement.json',import.meta.url),'utf8'));
   assert.equal(reference.cases.length,144);

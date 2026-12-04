@@ -42,6 +42,19 @@ export function nativeRoadDistanceSeed(controls,point){
   if(!finite(result))throw Error('Nonfinite original curve-distance seed');return result;
 }
 // Final winner selection and local-to-source parameter mapping in 00626b30.
+// Records are already prepared/subdivided by 006291f0; do not substitute raw
+// whole-road records when the original search would subdivide them.
+export function nativePreparedRoadSearch(records,point,radius){
+  if(!Array.isArray(records)||!Array.isArray(point)||point.length!==3||!point.every(finite))throw Error('Invalid original prepared road search');
+  const candidates=records.map(row=>{
+    const t=nativeRoadDistanceRefinement(row.controls,point,nativeRoadDistanceSeed(row.controls,point),8),o=sub(1,t);
+    const w=[mul(mul(o,o),o),mul(mul(mul(o,o),t),3),mul(mul(o,mul(t,t)),3),mul(mul(t,t),t)];
+    const r=[0,1,2].map(i=>sub(add(add(add(mul(f(row.controls[3][i]),w[3]),mul(f(row.controls[2][i]),w[2])),mul(f(row.controls[1][i]),w[1])),mul(f(row.controls[0][i]),w[0])),f(point[i])));
+    return {segmentIndex:row.segmentIndex,parameter:t,range:row.range,distanceSquared:add(add(mul(r[2],r[2]),mul(r[1],r[1])),mul(r[0],r[0]))};
+  });
+  return selectNativeRefinedRoadHit(candidates,radius);
+}
+// Final winner selection and local-to-source parameter mapping in 00626b30.
 // Candidate refinement/subdivision must supply these distances and ranges.
 export function selectNativeRefinedRoadHit(candidates,radius){
   if(!Array.isArray(candidates)||!finite(radius)||radius<0)throw Error('Invalid original nearest-road radius');
