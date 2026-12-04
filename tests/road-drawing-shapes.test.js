@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {nativeRectangleRoadLines,resolveNativeRoadDrawingBasis,nativeRoadConnectionRing,scoreNativeRoadAlignment,nativeRoadNodeDrawingBasis,nativeRoadAlignmentEndpoint,nativeRoadDrawingHitBasis,nativeDrawingRoadWidthGate} from '../src/road-drawing-shapes.js';
+import {nativeRectangleRoadLines,resolveNativeRoadDrawingBasis,nativeRoadConnectionRing,scoreNativeRoadAlignment,nativeRoadNodeDrawingBasis,nativeRoadAlignmentEndpoint,nativeRoadDrawingHitBasis,nativeDrawingRoadWidthGate,nativeDrawingCurvePoint} from '../src/road-drawing-shapes.js';
 const fixture=JSON.parse(readFileSync(new URL('./fixtures/native-road-rectangle.json',import.meta.url),'utf8'));
 
 test('native node adjacency retains endpoint bits and source ordering for closed and terminated rings',()=>{
@@ -100,4 +100,10 @@ test('original nearest-road width gate includes the half-width boundary and igno
  assert.equal(nativeDrawingRoadWidthGate([3,3,0],[0,0,0],8),false);
  assert.equal(nativeDrawingRoadWidthGate([0,0,3],[0,0,4],0),true);
  assert.throws(()=>nativeDrawingRoadWidthGate([0,0,0],[0,0,0],Infinity),/Invalid/);
+});
+
+test('drawing query evaluates factored cubic weights in three dimensions without changing controls',()=>{
+ const controls=[[0,0,0],[0,8,4],[8,8,8],[8,0,12]],before=structuredClone(controls);
+ assert.deepEqual(nativeDrawingCurvePoint(controls,0),controls[0]);assert.deepEqual(nativeDrawingCurvePoint(controls,1),controls[3]);assert.deepEqual(nativeDrawingCurvePoint(controls,.5),[4,6,6]);assert.deepEqual(controls,before);
+ assert.throws(()=>nativeDrawingCurvePoint(controls,NaN),/Invalid/);
 });

@@ -5,6 +5,14 @@ import {nativeDistanceCurveSample} from './curve-distance.js';
 // This is an internal geometry component, not a replacement road-input tool.
 const f=Math.fround,add=(a,b)=>f(a+b),sub=(a,b)=>f(a-b),mul=(a,b)=>f(a*b);
 const finite=n=>Number.isFinite(n)&&Number.isFinite(f(n));
+// 006243d0 uses factored Bernstein weights, unlike the expanded polynomial
+// evaluator used by zoning. Preserve its multiply and accumulation order.
+export function nativeDrawingCurvePoint(controls,parameter){
+  if(!Array.isArray(controls)||controls.length!==4||controls.some(p=>!Array.isArray(p)||p.length!==3||!p.every(finite))||!finite(parameter))throw Error('Invalid original drawing cubic');
+  const t=f(parameter),opposite=sub(1,t),w1=mul(mul(mul(opposite,opposite),t),3),w0=mul(mul(opposite,opposite),opposite),w3=mul(mul(t,t),t),w2=mul(mul(mul(opposite,t),t),3);
+  const result=[0,1,2].map(axis=>add(add(add(mul(f(controls[1][axis]),w1),mul(f(controls[3][axis]),w3)),mul(f(controls[2][axis]),w2)),mul(f(controls[0][axis]),w0)));
+  if(!result.every(finite))throw Error('Nonfinite original drawing cubic point');return result;
+}
 // Final planar-width gate in 00825396..008253d5. The original searches for
 // one nearest candidate first, then rejects it outside half its declared width.
 export function nativeDrawingRoadWidthGate(point,projectedPoint,roadWidth){
