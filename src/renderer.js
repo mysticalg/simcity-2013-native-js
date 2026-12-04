@@ -5,6 +5,7 @@ import { secondaryVisuals, unitPlacementMatrix } from "./unit-transforms.js";
 import { MAP_MODE_COUNT } from "./resource-maps.js";
 import { lotMaterial } from "./lot-material.js";
 import { roadSurfaces } from "./road-surfaces.js";
+import { RoadProjection } from "./road-projection.js";
 import { assetUrl } from "./assets.js";
 import * as THREE from "three";
 import { OrbitControls } from "../vendor/OrbitControls.js";
@@ -142,6 +143,7 @@ export class CityView {
   }
   setTerrain(terrain, roads = [], material) {
     this.terrain = terrain;
+    this.roadProjection = new RoadProjection((x,y)=>terrain.height(x,y));
     this.lotTrees?.invalidate();
     this.windRotors?.invalidate();
     const size = 257,
@@ -598,6 +600,7 @@ export class CityView {
         city.roads,
         this.roadTypes,
         (x, y) => this.terrain?.height(x, y) || 0,
+        this.roadProjection,
       );
       for (const [texture, batch] of surfaces.batches) {
         const geometry = new THREE.BufferGeometry();

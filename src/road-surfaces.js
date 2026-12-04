@@ -16,10 +16,20 @@ export const roadWidth = (catalog, road) =>
 
 // Batches share the original diffuse atlases. Terrain draping and chord arc lengths
 // are provisional; native junctions, grading, model sweeps and bridges are not here.
-export function roadSurfaces(roads, catalog, height = () => 0) {
+export function roadSurfaces(roads, catalog, height = () => 0, projection = null) {
   const batches = new Map(),
     fallback = [],
-    phases = new Map();
+    phases = new Map(), activeKeys = new Set();
+  const append = local => {
+    for(const [texture,source] of local){
+      let target=batches.get(texture);
+      if(!target)batches.set(texture,target={positions:[],uv:[],indices:[]});
+      const offset=target.positions.length/3;
+      for(const value of source.positions)target.positions.push(value);
+      for(const value of source.uv)target.uv.push(value);
+      for(const index of source.indices)target.indices.push(index+offset);
+    }
+  };
   for (const road of roads) {
     const profile = roadProfile(catalog, road);
     if (!profile?.ribbons.length) {
@@ -40,10 +50,15 @@ export function roadSurfaces(roads, catalog, height = () => 0) {
         ? previous.distance
         : 0;
     phases.set(key, { b: road.b, distance: start + length });
+    const cacheKey=JSON.stringify([key,road.a.x,road.a.y,road.b.x,road.b.y,start]);
+    activeKeys.add(cacheKey);
+    const cached=projection?.get(cacheKey);
+    if(cached){append(cached);continue;}
+    const localBatches=new Map();
     for (const ribbon of profile.ribbons) {
-      let batch = batches.get(ribbon.texture);
+      let batch = localBatches.get(ribbon.texture);
       if (!batch)
-        batches.set(
+        localBatches.set(
           ribbon.texture,
           (batch = { positions: [], uv: [], indices: [] }),
         );
@@ -72,6 +87,8 @@ export function roadSurfaces(roads, catalog, height = () => 0) {
           batch.indices.push(a, a + 1, b, b, a + 1, b + 1);
         }
     }
+    append(projection?projection.set(cacheKey,localBatches):localBatches);
   }
+  projection?.prune(activeKeys);
   return { batches, fallback };
 }
