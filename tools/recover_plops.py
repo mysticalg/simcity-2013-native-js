@@ -9,13 +9,20 @@ from rw4 import model
 import textures
 
 MENUS={
-    0x8251cb11:'Civic services', 0x05456823:'Civic services',
-    0x6d0235ee:'Civic services', 0x8e67b653:'Civic services',
-    0x29873fa2:'Civic services', 0x79f3ed13:'Civic services',
-    0x1ff4ea25:'Parks & recreation', 0x1ff4ea26:'Parks & recreation',
-    0x7a90e787:'Parks & recreation', 0x05cac7b5:'Parks & recreation',
-    0x28e3dacc:'Parks & recreation', 0x2af606c8:'Parks & recreation',
-    0x22404df3:'Parks & recreation', 0x8c673576:'Parks & recreation',
+    0x8251cb11:'Government',
+    0x05456823:'Health',
+    0x6d0235ee:'Fire',
+    0x8e67b653:'Police',
+    0x29873fa2:'Education',
+    0x79f3ed13:'Mass Transit',
+    0x1ff4ea25:'Parks',
+    0x1ff4ea26:'Parks',
+    0x7a90e787:'Parks',
+    0x05cac7b5:'Parks',
+    0x28e3dacc:'Parks',
+    0x2af606c8:'Parks',
+    0x22404df3:'Parks',
+    0x8c673576:'Parks',
 }
 
 
@@ -124,6 +131,7 @@ def recover(root,assets):
         limitations=['Original menu identities, models, material inputs, lots and declared prices are recovered.',
             'Service dispatch/coverage, school transport, park visitors and their full original simulation are not implemented by asset recovery.',
             'New geometry and material files are intended for lazy browser loading, not a larger startup download.'])
+    result['categoryClassification']=dict(basis='Official manual service categories and recovered localized menu identities. Category container membership has not been recovered from the original menu graph.',manual='https://eaassets-a.akamaihd.net/eahelp/manuals/simcity-manuals_PC.pdf',menus={f'{identity:08x}':group for identity,group in MENUS.items()})
     (assets/'plops/provenance.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8',newline='\n')
     return result
 

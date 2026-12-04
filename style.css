@@ -684,3 +684,9 @@ label[for="map-overlay"] { display: block; margin-top: 14px; margin-bottom: 5px;
   #connection-panel { top:181px; left:211px; right:8px; max-width:none; max-height:calc(100dvh - 300px); overflow:auto; padding:6px; font-size:11px; overflow-wrap:break-word; }
   #connection-panel button { max-width:100%; margin:4px 0; padding:6px; font-size:11px; white-space:normal; overflow-wrap:anywhere; }
 }
+
+#building-category { width:100%; padding:7px; margin-top:5px; border:1px solid #a8c8d9; border-radius:3px; color:#245568; background:white; }
+.density-road-actions { display:flex; gap:6px; margin:8px 0; }
+.density-road-actions button { flex:1; min-width:0; padding:8px 4px; font-size:12px; }
+#zoning-options label { display:block; margin-top:10px; font-size:12px; }
+#zone-upgrade-road,#density-upgrade-road { width:100%; padding:8px 4px; font-size:12px; }

@@ -13,8 +13,9 @@ const make=()=>new City(catalog,economy,{roadTypes,trafficRules});
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 
 test('fourteen original civic/park choices retain menu references, source prices and recoverable model/texture receipts',()=>{
- assert.equal(civic.length,14);assert.equal(civic.filter(a=>a.buildGroup==='Civic services').length,6);
- assert.equal(civic.filter(a=>a.buildGroup==='Parks & recreation').length,8);
+ assert.equal(civic.length,14);
+ assert.deepEqual(Object.fromEntries(['Government','Health','Fire','Police','Education','Mass Transit','Parks'].map(g=>[g,civic.filter(a=>a.buildGroup===g).length])),{Government:1,Health:1,Fire:1,Police:1,Education:1,'Mass Transit':1,Parks:8});
+ for(const asset of civic)assert.equal(asset.buildGroup,provenance.categoryClassification.menus[asset.nativeMenu]);
  assert.equal(catalog.filter(a=>a.category==='module').length,2);
  assert.equal(provenance.unitReferenceProperty,'0975695f');
  assert.deepEqual(provenance.selectable,civic.map(a=>a.id));

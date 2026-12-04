@@ -1260,5 +1260,25 @@
     "Original menu identities, models, material inputs, lots and declared prices are recovered.",
     "Service dispatch/coverage, school transport, park visitors and their full original simulation are not implemented by asset recovery.",
     "New geometry and material files are intended for lazy browser loading, not a larger startup download."
-  ]
+  ],
+  "categoryClassification": {
+    "basis": "Official manual service categories and recovered localized menu identities. Category container membership has not been recovered from the original menu graph.",
+    "manual": "https://eaassets-a.akamaihd.net/eahelp/manuals/simcity-manuals_PC.pdf",
+    "menus": {
+      "8251cb11": "Government",
+      "05456823": "Health",
+      "6d0235ee": "Fire",
+      "8e67b653": "Police",
+      "29873fa2": "Education",
+      "79f3ed13": "Mass Transit",
+      "1ff4ea25": "Parks",
+      "1ff4ea26": "Parks",
+      "7a90e787": "Parks",
+      "05cac7b5": "Parks",
+      "28e3dacc": "Parks",
+      "2af606c8": "Parks",
+      "22404df3": "Parks",
+      "8c673576": "Parks"
+    }
+  }
 }

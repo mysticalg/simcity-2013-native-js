@@ -3,6 +3,7 @@ import { RESOURCE_MAPS, MAP_MODE_COUNT } from "./resource-maps.js";
 import { assetUrl } from "./assets.js";
 import {constructionFrame} from "./construction-grid.js";
 import { City, residentialRoles,nearestOnRoad } from "./simulation.js";
+import { roadDensity } from "./density-development.js";
 import { laneTable } from "./road-network.js";
 import { roadProfile, BUILDABLE_ROADS, STREET_ENTRY } from "./road-surfaces.js";
 import { CityView } from "./renderer.js";
@@ -510,7 +511,9 @@ function toast(message) {
 }
 function setTool(next) {
   tool = next;
+  $("tool-panel").scrollTop=0;
   $("density-info").hidden=true;
+  $("zoning-options").hidden=!["r","c","i"].includes(tool)||(shared&&!mine);
   $("auto-demolish-options").hidden=!["road","r","c","i","power","water","civic"].includes(tool)||(shared&&!mine);
   inspectedLotId = null;
   $("unit-toggle").hidden = true;
@@ -535,6 +538,7 @@ function updateRoadChoice() {
   const choice = BUILDABLE_ROADS.find(r => r.entry === roadEntry);
   $("road-type").value = String(roadEntry);
   $("road-action").value=roadAction;
+  $("road-density").textContent=`Supports up to ${["no","low","medium","high"][roadDensity(city,{road:{sourceEntry:roadEntry}})]} density buildings.`;
   $("road-build-options").hidden=roadAction!=='build';
   if(tool==='road')$("auto-demolish-options").hidden=roadAction!=='build'||(shared&&!mine);
   if (tool === "road" && city) {
@@ -575,6 +579,31 @@ for (const choice of BUILDABLE_ROADS) {
   $("road-type").append(option);
 }
 $("road-type").onchange = () => { roadEntry = Number($("road-type").value); updateRoadChoice(); };
+const civicCategoryChoices=['Government','Health','Fire','Police','Education','Mass Transit','Parks'];
+const civicCategoryMemory=new Map();
+let civicCategory='Government';
+function populateCivicInventory(){
+  const choices=city.assets('civic').filter(asset=>asset.buildGroup===civicCategory);
+  const selector=$('building-type');selector.replaceChildren();
+  for(const asset of choices){const option=document.createElement('option');option.value=asset.id;option.textContent=asset.name+' · §'+city.constructionCost(asset).toLocaleString();selector.append(option);}
+  if(!choices.some(asset=>asset.id===civicAssetId))civicAssetId=choices.find(asset=>asset.id===civicCategoryMemory.get(civicCategory))?.id??choices[0]?.id;
+  selector.value=civicAssetId??'';$('building-category').value=civicCategory;
+  $('building-previous').disabled=$('building-next').disabled=choices.length<2;
+}
+function setCivicCategory(category){
+  if(!civicCategoryChoices.includes(category)||(shared&&!mine))return;
+  civicCategoryMemory.set(civicCategory,civicAssetId);civicCategory=category;
+  populateCivicInventory();lastPaint='';updateCivicChoice();view?.showGhost(null);if(started)sound('select');
+}
+function cycleCivicCategory(direction=1){setCivicCategory(civicCategoryChoices[(civicCategoryChoices.indexOf(civicCategory)+direction+civicCategoryChoices.length)%civicCategoryChoices.length]);}
+$('building-category').onchange=()=>setCivicCategory($('building-category').value);
+$('category-previous').onclick=()=>cycleCivicCategory(-1);
+$('category-next').onclick=()=>cycleCivicCategory(1);
+function chooseDensityRoad(level){setTool('road');setRoadAction('build');roadEntry=[0,STREET_ENTRY,0x22a85851,0xf8900236][level];updateRoadChoice();}
+for(const button of document.querySelectorAll('[data-density-road]'))button.onclick=()=>chooseDensityRoad(Number(button.dataset.densityRoad));
+function openRoadUpgrade(){setTool('road');setRoadAction('upgrade');}
+$('zone-upgrade-road').onclick=openRoadUpgrade;
+$('density-upgrade-road').onclick=openRoadUpgrade;
 function civicAsset(){return city?.catalog.find(asset=>asset.id===civicAssetId&&asset.category==='civic');}
 function updateRotationControls(){
   $("placement-rotation").hidden=!["power","water","civic"].includes(tool)||(shared&&!mine);
@@ -595,8 +624,9 @@ function civicHint(asset){return `§${city.constructionCost(asset).toLocaleStrin
 function updateCivicChoice(){
   const asset=civicAsset();if(!asset)return;
   $("building-type").value=asset.id;
+  civicCategoryMemory.set(civicCategory,asset.id);
   $("tool-title").textContent=asset.name;
-  $("tool-description").textContent=asset.buildGroup==='Parks & recreation'
+  $("tool-description").textContent=asset.buildGroup==='Parks'
     ? 'Place this original park beside a road. Visitor and land-value effects are still in development.'
     : 'Place this original civic building beside a road. Service vehicles, coverage and progression are still in development.';
   const thumbnail=$("building-thumbnail");thumbnail.hidden=!asset.thumbnail;
@@ -610,7 +640,7 @@ function updateCivicChoice(){
   }).catch(error=>{if(sequence===civicChoiceSequence){$("tool-hint").textContent='This building could not load.';toast(error.message);}});
 }
 function cycleCivicChoice(direction=1){
-  const choices=city?.assets('civic')??[];if(!choices.length)return;
+  const choices=city?.assets('civic').filter(asset=>asset.buildGroup===civicCategory)??[];if(!choices.length)return;
   const index=choices.findIndex(asset=>asset.id===civicAssetId);
   civicAssetId=choices[(index+direction+choices.length)%choices.length].id;
   lastPaint='';updateCivicChoice();view?.showGhost(null);if(started)sound('select');
@@ -797,6 +827,13 @@ window.addEventListener("keydown", (e) => {
     e.preventDefault();
     if(!e.repeat&&(!shared||mine))setTool({KeyR:'r',KeyC:'c',KeyI:'i'}[e.code]);
     return;
+  }
+  if(started&&!$('help-dialog').open&&(!shared||mine)&&e.shiftKey&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+    const category={KeyG:'Government',KeyH:'Health',KeyF:'Fire',KeyC:'Police',KeyE:'Education',KeyT:'Mass Transit',KeyU:'Parks'}[e.code];
+    if(category){e.preventDefault();if(!e.repeat){setTool('civic');setCivicCategory(category);}return;}
+  }
+  if(started&&tool==='civic'&&!$('help-dialog').open&&['BracketLeft','BracketRight'].includes(e.code)){
+    e.preventDefault();if(!e.repeat)cycleCivicCategory(e.code==='BracketRight'?1:-1);return;
   }
   if (e.code === "Space") {
     e.preventDefault();
@@ -1094,6 +1131,7 @@ function updateDensityInfo(){
   const status=city.densityStatus(lot),names=['No growth','Low','Medium','High'];$('density-info').hidden=false;
   const text=`${names[status.density]} density · Road allows ${names[status.limit].toLowerCase()} · ${status.density===3?'Maximum density':status.progress+'% toward next stage · '+status.reason}`;
   if($('density-summary').textContent!==text)$('density-summary').textContent=text;$('density-progress').value=status.progress;
+  $('density-upgrade-road').hidden=(shared&&!mine)||status.limit>=3;
 }
 function updateHud() {
   updateDensityInfo();
@@ -1190,7 +1228,7 @@ function gamepad(dt) {
     $("help").click();
     return;
   }
-  if (input.pressed[14] || input.pressed[15]) cycleMapOverlay(input.pressed[15] ? 1 : -1);
+  if (input.pressed[14] || input.pressed[15]) {if(tool==='civic')cycleCivicCategory(input.pressed[15]?1:-1);else cycleMapOverlay(input.pressed[15] ? 1 : -1);}
   if (input.pressed[3]) $("save").click();
   view.pan(rx * dt * 220, -ry * dt * 220);
   if (input.down[12] || input.down[13]) {
@@ -1330,13 +1368,8 @@ function frame(now) {
     regionDefinitions = definitions;
     city = new City(catalog, economyRules, {clock,unitControls});
     city.developmentPolicy=1;city.maintenancePolicy=1;
-    const groups=new Map();
-    for(const asset of catalog.filter(asset=>asset.category==='civic')){
-      let group=groups.get(asset.buildGroup);
-      if(!group){group=document.createElement('optgroup');group.label=asset.buildGroup;groups.set(asset.buildGroup,group);$("building-type").append(group);}
-      const option=document.createElement('option');option.value=asset.id;option.textContent=asset.name+' · §'+city.constructionCost(asset).toLocaleString();group.append(option);
-      civicAssetId??=asset.id;
-    }
+    for(const category of civicCategoryChoices){const option=document.createElement('option');option.value=category;option.textContent=category;$('building-category').append(option);}
+    populateCivicInventory();
     view = new CityView(canvas, catalog);
     if (!shared) await (modelsReady = view.load());
     view.sync(city);

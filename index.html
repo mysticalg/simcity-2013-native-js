@@ -64,7 +64,7 @@
       <header>
         <img src="./assets/ui/logo.png" alt="SimCity" /><span class="city-name"
           >New city</span
-        ><small id="creator-name"></small><span class="build">Multiplayer development · 0.2.49</span>
+        ><small id="creator-name"></small><span class="build">Multiplayer development · 0.2.50</span>
         <div class="header-actions">
           <label><input id="autosave" type="checkbox" /> Autosave (5 min)</label
           ><button id="save">Save city</button
@@ -99,7 +99,14 @@
         <div class="hint" id="tool-hint">Drag roads · Click or paint zones</div>
         <div id="auto-demolish-options" hidden><label><input id="construction-grid" type="checkbox" checked /> Snapping grid (G)</label><br /><label class="auto-demolish-option"><input id="auto-demolish" type="checkbox" /> Auto-demolish</label>
         <p class="small">Clear red-highlighted lots or road segments. No refund. Entrance protected.</p></div>
-        <div id="density-info" hidden><p id="density-summary"></p><progress id="density-progress" max="100" value="0" aria-label="Density development progress"></progress></div>
+        <div id="zoning-options" hidden>
+          <p class="small">Density follows the adjoining road. Leave clear land for larger buildings, and provide power, water and jobs.</p>
+          <label>Build roads for density</label>
+          <div class="density-road-actions"><button type="button" data-density-road="1">Low</button><button type="button" data-density-road="2">Medium</button><button type="button" data-density-road="3">High</button></div>
+          <button id="zone-upgrade-road" type="button">Upgrade existing roads</button>
+          <p class="small">Choose a road, then build or upgrade it on the map. Existing zoning stays in place.</p>
+        </div>
+        <div id="density-info" hidden><p id="density-summary"></p><progress id="density-progress" max="100" value="0" aria-label="Density development progress"></progress><button id="density-upgrade-road" type="button">Upgrade adjoining road</button></div>
         <button id="unit-toggle" hidden type="button" aria-pressed="false">Shut down</button>
         <small class="unit-toggle-note">Shut down to stop supply and the recovered utility maintenance charge.</small>
         <div id="road-options" hidden>
@@ -108,15 +115,19 @@
             <div id="road-build-options">
           <label for="road-type">Road type</label>
           <select id="road-type" aria-label="Road type"></select>
+          <p id="road-density" class="small" aria-live="polite"></p>
             </div>
             <p class="small">Q / E or controller X: cycle. R: build/upgrade · Shift+R: downgrade. Controller triggers: road action.</p>
         </div>
         <div id="building-options" hidden>
+          <label for="building-category">Service category</label>
+          <select id="building-category" aria-label="Service category"></select>
+          <div class="tool-choice-actions"><button id="category-previous" type="button" aria-label="Previous service category">← Category</button><button id="category-next" type="button" aria-label="Next service category">Category →</button></div>
           <label for="building-type">Choose a building or park</label>
           <select id="building-type" aria-label="Building or park"></select>
           <div class="tool-choice-actions"><button id="building-previous" type="button" aria-label="Previous building or park">← Previous</button><button id="building-next" type="button" aria-label="Next building or park">Next →</button></div>
           <img id="building-thumbnail" alt="Selected original building" hidden />
-          <p class="small">Q / E or controller X: change building. R or controller triggers: rotate.</p>
+          <p class="small">Q / E or controller X: change building. [ / ] or D-pad left / right: category. R or controller triggers: rotate.</p>
         </div>
         <div id="placement-rotation" hidden>
           <label for="rotation-value">Placement rotation <output id="rotation-value" aria-live="polite">+0°</output></label>
@@ -273,12 +284,12 @@
           </dd>
           <dt>Keyboard</dt>
           <dd>
-            0–8: tools. Ctrl+R / C / I: residential / commercial / industrial zoning. WASD: pan. Q / E: road type, civic choice or utility rotation. R: rotate civic plops. Placement rotation buttons rotate utilities and plops; Previous / Next changes the selected plop. Space:
+            0–8: tools. Ctrl+R / C / I: residential / commercial / industrial zoning. WASD: pan. Q / E: road type, civic choice or utility rotation. [ / ]: service category. Shift+G/H/F/C/E/T/U: Government/Health/Fire/Police/Education/Mass Transit/Parks. R: rotate civic plops. Placement rotation buttons rotate utilities and plops; Previous / Next changes the selected plop. Space:
             pause your city. M: map view. Escape: inspect. O: switch the selected utility.
           </dd>
           <dt>Control pad</dt>
           <dd>
-            Left/right D-pad: map view. Left stick: cursor. Right stick: pan.
+            Left/right D-pad: service category while placing civic buildings, map view otherwise. Left stick: cursor. Right stick: pan.
             A: inspect / place / start road, A again: end road. B: cancel.
             X: road type / rotation; while inspecting a utility, switch it on/off.
             LB / RB: tools. In Roads, triggers select build/upgrade/downgrade. D-pad up / down: zoom. L3: reset your city (confirmation). R3: toggle auto-demolish while constructing.
@@ -287,6 +298,8 @@
             / down scrolls and left / right adjusts effects volume.
           </dd>
         </dl>
+        <h3>Building density</h3>
+        <p>The zoning panel links to low, medium and high density roads and the road upgrade tool. Road capacity limits development; zoning itself remains residential, commercial or industrial. Inspect a zoned building for density progress and the reason it is waiting. A larger building also needs clear land and sufficient services. The current growth timing and frontage brush remain provisional.</p>
         <h3>Region play</h3>
         <p>
           Each city has its own pause and speed controls. Regional summaries
