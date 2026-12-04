@@ -1,3 +1,4 @@
+import { LotTrees } from "./lot-trees.js";
 import { secondaryVisuals, unitPlacementMatrix } from "./unit-transforms.js";
 import { MAP_MODE_COUNT } from "./resource-maps.js";
 import { lotMaterial } from "./lot-material.js";
@@ -93,6 +94,8 @@ export class CityView {
     this.roads = new THREE.Group();
     this.lots = new THREE.Group();
     this.scene.add(this.roads, this.lots);
+    this.lotTrees = new LotTrees(this.scene,()=>{this.lastRevision=-1;this.dirty=true});
+    this.cityActive = false;
     this.assetsReady = false;
     this.models = new Map();
     this.textureCache = new Map();
@@ -119,6 +122,9 @@ export class CityView {
     this.camera.updateProjectionMatrix();
     this.dirty = true;
   }
+  setActive(active) {
+    this.cityActive=active;this.lastRevision=-1;
+  }
   async setOverlay(mode) {
     if (!Number.isInteger(mode) || mode < 0 || mode >= MAP_MODE_COUNT) throw Error("Unknown terrain overlay");
     this.overlayMode = mode;
@@ -130,6 +136,7 @@ export class CityView {
   }
   setTerrain(terrain, roads = [], material) {
     this.terrain = terrain;
+    this.lotTrees?.invalidate();
     const size = 257,
       positions = [],
       indices = [],
@@ -553,6 +560,7 @@ export class CityView {
   }
   sync(city) {
     if (this.lastRevision === city.revision) return;
+    if (this.assetsReady && this.cityActive) this.lotTrees.sync(city,this.terrain);
     this.lastRevision = city.revision;
     const roadKey = JSON.stringify(city.roads),
       lotKey = JSON.stringify(

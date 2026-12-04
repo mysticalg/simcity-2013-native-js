@@ -643,6 +643,7 @@ $("play").onclick = async (event) => {
     $("region-select").disabled = $("region-site").disabled = false;
   }
   started = true;
+  view.setActive(true);
   $("start").hidden = true;
   $("start").style.display = "none";
   toast(
@@ -715,6 +716,7 @@ $("load").onclick = () => {
     retryBatch = null;
     regionClient.watch(null, null);
     started = false;
+    view.setActive(false);
     drag = null;
     padRoad = null;
     $("start").hidden = false;

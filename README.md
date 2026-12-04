@@ -19,6 +19,7 @@ The SQL-backed hosted server supports public Cape Trinity, Sunrunner Bay and Whi
 - City ownership and saves persist in SQLite on the server. Use Save city to publish pending edits. Optional autosave runs every five minutes; guest cookies retain ownership across reloads. Leaving or closing with unsaved work warns before discarding it. Concurrent saves from another tab are rejected and retain your local draft.
 - Keyboard, mouse and standard browser Gamepad API controls, connection/disconnection handling and dead zones.
 - Original recovered UI sound effects enabled by default; Start unlocks audio, with mute and volume controls.
+- Wind plants and water towers include their original resource-backed tree slots and source tree models. These load only when needed and render in shared instanced batches; seasonal and terrain-wide forest behavior remains incomplete. [Tree recovery details](docs/original-lot-trees.md).
 - All assets used by the hosted runtime are bundled in this repository.
 
 ## Recovered evidence and remaining limits

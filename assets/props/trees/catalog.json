@@ -1,0 +1,400 @@
+{
+  "format": 1,
+  "assets": {
+    "b5923139-a8a8d19e": [
+      {
+        "resource": "14984c69",
+        "part": 2,
+        "model": "1113b131",
+        "slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "transforms": [
+          {
+            "flags": 15,
+            "unknown": 0.3110640048980713,
+            "matrix": [
+              -5.6465478337486275e-06,
+              -1.0,
+              0.0,
+              1.0,
+              -5.6465478337486275e-06,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              4.223718166351318,
+              50.60422897338867,
+              -1.0
+            ]
+          },
+          {
+            "flags": 15,
+            "unknown": 0.3100000023841858,
+            "matrix": [
+              3.1391647326017846e-07,
+              -1.0,
+              0.0,
+              1.0,
+              3.1391647326017846e-07,
+              0.0,
+              -0.0,
+              0.0,
+              1.0,
+              44.532432556152344,
+              50.599998474121094,
+              -1.0
+            ]
+          },
+          {
+            "flags": 15,
+            "unknown": 0.3100000023841858,
+            "matrix": [
+              3.1391647326017846e-07,
+              -1.0,
+              0.0,
+              1.0,
+              3.1391647326017846e-07,
+              0.0,
+              -0.0,
+              0.0,
+              1.0,
+              -17.88538360595703,
+              41.6988410949707,
+              -1.0
+            ]
+          },
+          {
+            "flags": 15,
+            "unknown": 0.3100000023841858,
+            "matrix": [
+              3.1391647326017846e-07,
+              -1.0,
+              0.0,
+              1.0,
+              3.1391647326017846e-07,
+              0.0,
+              -0.0,
+              0.0,
+              1.0,
+              -35.025638580322266,
+              41.6988410949707,
+              -1.0
+            ]
+          }
+        ],
+        "initialBin": {
+          "amount": 10,
+          "capacity": 10
+        }
+      },
+      {
+        "resource": "14984c68",
+        "part": 3,
+        "model": "89d658df",
+        "slots": [
+          0,
+          1,
+          2
+        ],
+        "transforms": [
+          {
+            "flags": 15,
+            "unknown": 0.35054299235343933,
+            "matrix": [
+              -5.6465478337486275e-06,
+              -1.0,
+              0.0,
+              1.0,
+              -5.6465478337486275e-06,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              15.554916381835938,
+              50.80545425415039,
+              -1.0
+            ]
+          },
+          {
+            "flags": 15,
+            "unknown": 0.3499999940395355,
+            "matrix": [
+              3.1391647326017846e-07,
+              -1.0,
+              0.0,
+              1.0,
+              3.1391647326017846e-07,
+              0.0,
+              -0.0,
+              0.0,
+              1.0,
+              33.92840576171875,
+              50.810001373291016,
+              -1.0
+            ]
+          },
+          {
+            "flags": 15,
+            "unknown": 0.3499999940395355,
+            "matrix": [
+              3.1391647326017846e-07,
+              -1.0,
+              0.0,
+              1.0,
+              3.1391647326017846e-07,
+              0.0,
+              -0.0,
+              0.0,
+              1.0,
+              -26.442291259765625,
+              41.90884017944336,
+              -1.0
+            ]
+          }
+        ],
+        "initialBin": {
+          "amount": 10,
+          "capacity": 10
+        }
+      }
+    ],
+    "bbf240b9-bbf240b9": [
+      {
+        "resource": "14984c6b",
+        "part": 0,
+        "model": "4df43690",
+        "slots": [
+          0,
+          1,
+          2
+        ],
+        "transforms": [
+          {
+            "flags": 15,
+            "unknown": 0.21033699810504913,
+            "matrix": [
+              1.0,
+              0.0,
+              -0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              5.60001277923584,
+              -16.433162689208984,
+              -0.8352659940719604
+            ]
+          },
+          {
+            "flags": 15,
+            "unknown": 0.20749899744987488,
+            "matrix": [
+              1.0,
+              0.0,
+              -0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              -11.412935256958008,
+              -0.7293480038642883,
+              -0.8352659940719604
+            ]
+          },
+          {
+            "flags": 15,
+            "unknown": 0.21574300527572632,
+            "matrix": [
+              1.0,
+              0.0,
+              -0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              6.978374004364014,
+              13.615769386291504,
+              -0.8352659940719604
+            ]
+          }
+        ],
+        "initialBin": {
+          "amount": 10,
+          "capacity": 10
+        }
+      }
+    ]
+  },
+  "models": {
+    "1113b131": {
+      "mesh": "props/trees/1113b131.json",
+      "texture": "props/trees/1113b131.png",
+      "source": {
+        "package": "SimCity_Graphics.package",
+        "tgi": [
+          "2f4e681b",
+          "00000000",
+          "1113b131"
+        ],
+        "sha256": "af835068175bc4f41fdc1da2c5427fecf73797dad43a571f3e2d62a15f793051"
+      },
+      "triangles": 1774
+    },
+    "89d658df": {
+      "mesh": "props/trees/89d658df.json",
+      "texture": "props/trees/89d658df.png",
+      "source": {
+        "package": "SimCity_Graphics.package",
+        "tgi": [
+          "2f4e681b",
+          "00000000",
+          "89d658df"
+        ],
+        "sha256": "ce46b09a5bb3315bb61fc27afef000351c1aa81052d3ffa5513e90880682ce99"
+      },
+      "triangles": 1646
+    },
+    "4df43690": {
+      "mesh": "props/trees/4df43690.json",
+      "texture": "props/trees/4df43690.png",
+      "source": {
+        "package": "SimCity_Graphics.package",
+        "tgi": [
+          "2f4e681b",
+          "00000000",
+          "4df43690"
+        ],
+        "sha256": "d3a38b9edb83eee33093c1bd715eca9a5b8b95ffacd97b57c08b6169a45b2da6"
+      },
+      "triangles": 370
+    }
+  },
+  "sources": {
+    "00b1b104:48e0c000:593b61d2": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    "00b1b104:48e0c000:9ec474ff": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "330335291c340d0cf5ec6d38c308f8d4dfb84a0979a942defeeccc043087fbf2"
+    },
+    "00b1b104:48e0c000:f98bcb35": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "8e848beae304d636489cc661765f19a7238da6e59d93164b5f44f3bde89a17b6"
+    },
+    "00b1b104:48e0c000:2a25cf66": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "56da5daf4744f3ba608f0e3997c65320c38ffb48b562d0550f7ef00b17cef23d"
+    },
+    "00b1b104:48e0c000:6d766518": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "fa20a0a38a00b699256721d2621e8a89050ba3f7ff256af9ed7afb112e5da419"
+    },
+    "00b1b104:40e0c000:b5923139": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "bed9fc718b7a843f8c92f63b6b2c896f5ff022c29010c0c760a94ddbe89b832b"
+    },
+    "00b1b104:40e1c000:593b61d2": {
+      "package": "SimCity_Game.package",
+      "sha256": "0e633cb77638b8a88e74445139b86251f51ac380ff8dbc4af06befd4e33fe629"
+    },
+    "00b1b104:40e1c000:9ec474ff": {
+      "package": "SimCity_Game.package",
+      "sha256": "0d902c30ee77b8041e7129ff8cef682f325dfee8775e38ae1f4252aeb3755150"
+    },
+    "00b1b104:40e1c000:f98bcb35": {
+      "package": "SimCity_Game.package",
+      "sha256": "a723074a16feef05e2a8ee3583fbe7101db0c3c2fade8f8f82f4f3a8c055f2e4"
+    },
+    "00b1b104:40e1c000:2a25cf66": {
+      "package": "SimCity_Game.package",
+      "sha256": "4652f5e6149206d2a39edbe966e8ac12a9b20e7b60eda78e3a131326356ae94b"
+    },
+    "00b1b104:40e1c000:6d766518": {
+      "package": "SimCity_Game.package",
+      "sha256": "a55228257812dadd78dae85c1728c939155afcc3db614a34c9dc90c289f3fb28"
+    },
+    "00b1b104:40e1c000:b5923139": {
+      "package": "SimCity_Game.package",
+      "sha256": "eb2b9e24106beb0ae04e3bf1b4816d9080b846faa12f2abb803f5522032f2776"
+    },
+    "00b1b104:40e0c100:14984c69": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "031481ee474d34ef63341820eb57c919e0bb4091168894af2938125cfc44ea95"
+    },
+    "00b1b104:40e02d00:ada2724e": {
+      "package": "SimCity_Game.package",
+      "sha256": "56e020f57012283a6447b801c555ca683acad2932c54e6a925f94f018ec24ddb"
+    },
+    "00b1b104:40002d00:5f804d7e": {
+      "package": "SimCity_App.package",
+      "sha256": "2ba254c69629a1446b82c7aada59027c4e6f6fc212cbd041f7d7eb3e646b8c2f"
+    },
+    "00b1b104:40002d00:c602cd31": {
+      "package": "SimCity_App.package",
+      "sha256": "c9951bc2b39742cd8c401f1437a48e26c3801f6040f0c41f316443f5aac8ecdb"
+    },
+    "00b1b104:40e0c100:14984c68": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "5b6440030016b9461bb3c1b56475d0687b2d0b96cb6171d2d232057ce13cd175"
+    },
+    "00b1b104:40e02d00:ada2724f": {
+      "package": "SimCity_Game.package",
+      "sha256": "278d63fa163a31a02e532bdfddd1bd12272bbad25f66fd1e643f9feb87618a9c"
+    },
+    "00b1b104:48e0c000:8ce11ad2": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "5ebecb4923292f0e937e1bf94ab63d7209728b89e487c18f88be0d4194b1f09a"
+    },
+    "00b1b104:40e0c000:bbf240b9": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "09066877ac8ee8ca3737804a2e6328a1b5a6aed6f67232a92e94cbc92cc19dd7"
+    },
+    "00b1b104:40e1c000:8ce11ad2": {
+      "package": "SimCity_Game.package",
+      "sha256": "2b2552c8225cf18fd4c3d9f8c75250831c5582d67465f8ffffa67e04ac039035"
+    },
+    "00b1b104:40e1c000:bbf240b9": {
+      "package": "SimCity_Game.package",
+      "sha256": "c7819976c5e2765fdfa5daf338259c98d8fa884b87f1c7a8aa54ebe7d6b1cde2"
+    },
+    "00b1b104:40e0c100:14984c6b": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "84720fae33d7f15ccef269033c507ed177836975a7fa1113b7946798050641f0"
+    },
+    "00b1b104:40e02d00:ada2724c": {
+      "package": "SimCity_Game.package",
+      "sha256": "90374be253859bc5c71b77bf982eec5ceef966bcf48d006030c047c595949969"
+    }
+  },
+  "seasonLookup": {
+    "tgi": [
+      "00b1b104",
+      "3fff0000",
+      "e085813d"
+    ],
+    "checkedPackages": [
+      "SimCity-Scripts_287520926.package",
+      "SimCity_Game.package",
+      "SimCity_Graphics.package",
+      "SimCity_App.package"
+    ],
+    "presentInCheckedPackages": false
+  },
+  "resourceInitSha256": "c7f2064d9a646c8726b34877188042ae7afb4a34152c8fde54136d514a0c4ff7",
+  "limitations": [
+    "Original full initial tree bins and authored slots only; runtime bin updates are not yet projected.",
+    "Original impostor source meshes are rendered as 3D instances. Lighting/alpha cutoff are browser presentation adaptations.",
+    "No terrain forest scatter, native seasonal cache or original impostor atlas renderer is claimed."
+  ]
+}
