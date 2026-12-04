@@ -497,5 +497,51 @@
       "value": 1.52587890625e-05
     },
     "limitations": "Raw native time units; schedule/reference tests supply explicit no-op prepare and motion consumers. No live movement is claimed."
+  },
+  "laneDistance": {
+    "laneUpdate": "007339e0",
+    "distanceLookup": "006c4f50",
+    "inverseLookup": "006c5060",
+    "curveTableBuilder": "006c68e0",
+    "curvePoint": "006243d0",
+    "sampleCount": 10,
+    "tableStride": 80,
+    "tableOffset": 160,
+    "tableCountOffset": 344,
+    "parameterStep": {
+      "address": "00d257d4",
+      "value": 0.10000000149011612
+    },
+    "callSites": {
+      "0073452c": "006c6810",
+      "0073454f": "006c6860",
+      "006c6843": "006c4f50",
+      "006c6894": "006c5060",
+      "00733cd1": "006c68e0",
+      "006c6905": "006243d0",
+      "006c6975": "006243d0"
+    },
+    "limitations": "Curve sampling and cursor arithmetic are verified separately on synthetic native state. Queue traversal, route decisions, lane transitions, arrival and live agent creation are not established by these helpers."
+  },
+  "ordinaryLaneMotion": {
+    "function": "007339e0",
+    "speedIntegration": "0071db30",
+    "speedIntegrationCallSite": "00733ada",
+    "verifiedRawFlags": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "stoppingThreshold": {
+      "address": "00d852bc",
+      "value": 0.5
+    },
+    "agentProvider": "00728e30",
+    "commonRecordLifetimeOffset": 0,
+    "commonRecordElapsedOffset": 88,
+    "lanePreviousParameterOffset": 0,
+    "laneNextParameterOffset": 4,
+    "limitations": "Complete original lane-update executions are bounded to ordinary, valid, non-expiring records without endpoint overflow. Agent-pool lookup is an explicit provider. Other flags, expired stop countdowns, lane/route transitions and pose commit require additional original state."
   }
 }

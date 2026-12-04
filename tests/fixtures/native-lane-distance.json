@@ -1,0 +1,7776 @@
+{
+  "routines": [
+    "006c4f50",
+    "006c5060"
+  ],
+  "sourceExecutableSha256": "4e5f136a7bf58a52c4b97ed9c9a615a118d4a696e13aa8caa6a0a51fd4516d35",
+  "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+  "scope": "Complete original ten-sample lane distance lookup and inverse, with synthetic cumulative tables. The caller addition is reproduced as the original fadd/fstp float argument. Table construction, routes and transitions are excluded.",
+  "sampleCount": 10,
+  "parameterStep": {
+    "address": "00d257d4",
+    "value": 0.10000000149011612
+  },
+  "cases": [
+    {
+      "input": {
+        "table": null,
+        "parameter": 2.0,
+        "direction": 0,
+        "travel": 17.975984573364258,
+        "inverseDistance": 2.344731092453003
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": null,
+        "parameter": 0.8999999761581421,
+        "direction": 1,
+        "travel": 4.579272747039795,
+        "inverseDistance": 18.63229751586914
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": null,
+        "parameter": 0.20000000298023224,
+        "direction": 0,
+        "travel": 11.227592468261719,
+        "inverseDistance": 1.938270926475525
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": null,
+        "parameter": -1.0,
+        "direction": 1,
+        "travel": 10.996020317077637,
+        "inverseDistance": -12.7344388961792
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": null,
+        "parameter": 1.0,
+        "direction": 0,
+        "travel": 7.610864162445068,
+        "inverseDistance": -19.802467346191406
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": null,
+        "parameter": 0.5,
+        "direction": 1,
+        "travel": 19.48359489440918,
+        "inverseDistance": -5.852777004241943
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": null,
+        "parameter": 1.0,
+        "direction": 0,
+        "travel": 13.311837196350098,
+        "inverseDistance": -5.62529182434082
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": null,
+        "parameter": 1.100000023841858,
+        "direction": 1,
+        "travel": 14.143962860107422,
+        "inverseDistance": 0.6802753210067749
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": null,
+        "parameter": 0.0,
+        "direction": 0,
+        "travel": 18.695951461791992,
+        "inverseDistance": -11.213149070739746
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": null,
+        "parameter": 2.0,
+        "direction": 1,
+        "travel": 13.71291732788086,
+        "inverseDistance": 11.098566055297852
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": null,
+        "parameter": 0.20000000298023224,
+        "direction": 0,
+        "travel": 2.9725706577301025,
+        "inverseDistance": 15.313627243041992
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": null,
+        "parameter": 0.5,
+        "direction": 1,
+        "travel": 6.510635852813721,
+        "inverseDistance": 11.715031623840332
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": null,
+        "parameter": -1.0,
+        "direction": 0,
+        "travel": 9.753402709960938,
+        "inverseDistance": 16.37499237060547
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": null,
+        "parameter": 0.0,
+        "direction": 1,
+        "travel": 17.176816940307617,
+        "inverseDistance": 3.432830333709717
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": null,
+        "parameter": 0.10000000149011612,
+        "direction": 0,
+        "travel": 19.158199310302734,
+        "inverseDistance": -8.906424522399902
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": null,
+        "parameter": 0.0,
+        "direction": 1,
+        "travel": 17.519580841064453,
+        "inverseDistance": -19.84288215637207
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parameter": 0.0,
+        "direction": 0,
+        "travel": 0.4199092984199524,
+        "inverseDistance": -11.593955993652344
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 0.4199092984199524
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 11.593955993652344
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parameter": 2.0,
+        "direction": 1,
+        "travel": 0.28477808833122253,
+        "inverseDistance": -16.014896392822266
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 0.28477808833122253
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 16.014896392822266
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parameter": 0.8999999761581421,
+        "direction": 0,
+        "travel": 0.4785005748271942,
+        "inverseDistance": 0.0
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 0.4785005748271942
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parameter": -1.0,
+        "direction": 1,
+        "travel": 0.3327209949493408,
+        "inverseDistance": -4.267096996307373
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 0.3327209949493408
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 4.267096996307373
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parameter": -1.0,
+        "direction": 0,
+        "travel": 0.09802524000406265,
+        "inverseDistance": -2.35817813873291
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 0.09802524000406265
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 2.35817813873291
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parameter": 0.5,
+        "direction": 1,
+        "travel": 0.15516024827957153,
+        "inverseDistance": -14.642168998718262
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 0.15516024827957153
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 14.642168998718262
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parameter": 1.100000023841858,
+        "direction": 0,
+        "travel": 0.8027730584144592,
+        "inverseDistance": 6.911525249481201
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 0.8027730584144592
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 6.911525249481201
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parameter": 0.8999999761581421,
+        "direction": 1,
+        "travel": 0.49249398708343506,
+        "inverseDistance": -19.061084747314453
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 0.49249398708343506
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 19.061084747314453
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parameter": 1.0,
+        "direction": 0,
+        "travel": 0.7579157948493958,
+        "inverseDistance": 17.849170684814453
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 0.7579157948493958
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 17.849170684814453
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parameter": 0.5,
+        "direction": 1,
+        "travel": 0.4425886869430542,
+        "inverseDistance": 19.796222686767578
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 0.4425886869430542
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 19.796222686767578
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parameter": 0.10000000149011612,
+        "direction": 0,
+        "travel": 0.7836430668830872,
+        "inverseDistance": 15.478170394897461
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 0.7836430668830872
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 15.478170394897461
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parameter": 0.10000000149011612,
+        "direction": 1,
+        "travel": 0.5564095377922058,
+        "inverseDistance": 0.0
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 0.5564095377922058
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parameter": 1.100000023841858,
+        "direction": 0,
+        "travel": 0.0641324445605278,
+        "inverseDistance": 1.5195564031600952
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 0.0641324445605278
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 1.5195564031600952
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parameter": 0.0,
+        "direction": 1,
+        "travel": 0.37629276514053345,
+        "inverseDistance": -18.160991668701172
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 0.37629276514053345
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 18.160991668701172
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parameter": 0.20000000298023224,
+        "direction": 0,
+        "travel": 0.9665130376815796,
+        "inverseDistance": -12.347954750061035
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 0.9665130376815796
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 12.347954750061035
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parameter": 2.0,
+        "direction": 1,
+        "travel": 0.48365479707717896,
+        "inverseDistance": 7.601213455200195
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 0.48365479707717896
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 7.601213455200195
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          100.0
+        ],
+        "parameter": 1.100000023841858,
+        "direction": 0,
+        "travel": 40.53867721557617,
+        "inverseDistance": 15.964402198791504
+      },
+      "expected": {
+        "distance": 100.0,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 40.53868103027344
+        },
+        "inverse": {
+          "parameter": 0.1596440225839615,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          100.0
+        ],
+        "parameter": 0.10000000149011612,
+        "direction": 1,
+        "travel": 19.353044509887695,
+        "inverseDistance": 10.746675491333008
+      },
+      "expected": {
+        "distance": 90.0,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 9.353042602539062
+        },
+        "inverse": {
+          "parameter": 0.8925333023071289,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          100.0
+        ],
+        "parameter": 1.100000023841858,
+        "direction": 0,
+        "travel": 10.472599983215332,
+        "inverseDistance": 19.958898544311523
+      },
+      "expected": {
+        "distance": 100.0,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 10.472602844238281
+        },
+        "inverse": {
+          "parameter": 0.19958898425102234,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          100.0
+        ],
+        "parameter": 0.10000000149011612,
+        "direction": 1,
+        "travel": 32.09185028076172,
+        "inverseDistance": 32.518150329589844
+      },
+      "expected": {
+        "distance": 90.0,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 22.09185028076172
+        },
+        "inverse": {
+          "parameter": 0.6748185157775879,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          100.0
+        ],
+        "parameter": 0.8999999761581421,
+        "direction": 0,
+        "travel": 11.490694046020508,
+        "inverseDistance": 100.0
+      },
+      "expected": {
+        "distance": 89.99999237060547,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 1.4906845092773438
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          100.0
+        ],
+        "parameter": 2.0,
+        "direction": 1,
+        "travel": 2.7738564014434814,
+        "inverseDistance": 76.21572875976562
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.9722614288330078,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.23784272372722626,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          100.0
+        ],
+        "parameter": 1.0,
+        "direction": 0,
+        "travel": 27.46156883239746,
+        "inverseDistance": 101.72053527832031
+      },
+      "expected": {
+        "distance": 100.0,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 27.461570739746094
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 1.7205352783203125
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          100.0
+        ],
+        "parameter": 1.0,
+        "direction": 1,
+        "travel": 1.1007320880889893,
+        "inverseDistance": 118.10264587402344
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.9889926910400391,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 18.102645874023438
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          100.0
+        ],
+        "parameter": 1.100000023841858,
+        "direction": 0,
+        "travel": 32.321189880371094,
+        "inverseDistance": 37.40019226074219
+      },
+      "expected": {
+        "distance": 100.0,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 32.321197509765625
+        },
+        "inverse": {
+          "parameter": 0.3740019202232361,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          100.0
+        ],
+        "parameter": -1.0,
+        "direction": 1,
+        "travel": 29.228055953979492,
+        "inverseDistance": 39.68949890136719
+      },
+      "expected": {
+        "distance": 100.0,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 29.228057861328125
+        },
+        "inverse": {
+          "parameter": 0.6031050086021423,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          100.0
+        ],
+        "parameter": 0.8999999761581421,
+        "direction": 0,
+        "travel": 21.370962142944336,
+        "inverseDistance": 46.0181770324707
+      },
+      "expected": {
+        "distance": 89.99999237060547,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 11.370956420898438
+        },
+        "inverse": {
+          "parameter": 0.4601817727088928,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          100.0
+        ],
+        "parameter": 1.100000023841858,
+        "direction": 1,
+        "travel": 34.27707290649414,
+        "inverseDistance": 19.034351348876953
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.6572292447090149,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.8096565008163452,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          100.0
+        ],
+        "parameter": 1.100000023841858,
+        "direction": 0,
+        "travel": 7.390252113342285,
+        "inverseDistance": 82.23400115966797
+      },
+      "expected": {
+        "distance": 100.0,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 7.390251159667969
+        },
+        "inverse": {
+          "parameter": 0.8223400115966797,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          100.0
+        ],
+        "parameter": -1.0,
+        "direction": 1,
+        "travel": 33.850341796875,
+        "inverseDistance": 100.0
+      },
+      "expected": {
+        "distance": 100.0,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 33.850341796875
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          100.0
+        ],
+        "parameter": 0.20000000298023224,
+        "direction": 0,
+        "travel": 7.32498025894165,
+        "inverseDistance": 106.20612335205078
+      },
+      "expected": {
+        "distance": 20.0,
+        "advance": {
+          "parameter": 0.2732498049736023,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 6.206123352050781
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          100.0
+        ],
+        "parameter": -1.0,
+        "direction": 1,
+        "travel": 25.296127319335938,
+        "inverseDistance": 84.85027313232422
+      },
+      "expected": {
+        "distance": 100.0,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 25.296127319335938
+        },
+        "inverse": {
+          "parameter": 0.1514972746372223,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          100.0
+        ],
+        "parameter": 0.0,
+        "direction": 0,
+        "travel": 34.16416549682617,
+        "inverseDistance": 23.125383377075195
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.3416416645050049,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.23125383257865906,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          100.0
+        ],
+        "parameter": 0.8999999761581421,
+        "direction": 1,
+        "travel": 2.4265270233154297,
+        "inverseDistance": 93.21975708007812
+      },
+      "expected": {
+        "distance": 10.000005722045898,
+        "advance": {
+          "parameter": 0.8757346868515015,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.06780242919921875,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          100.0
+        ],
+        "parameter": 0.5,
+        "direction": 0,
+        "travel": 5.484427452087402,
+        "inverseDistance": 49.1739387512207
+      },
+      "expected": {
+        "distance": 50.0,
+        "advance": {
+          "parameter": 0.5548442602157593,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.4917393922805786,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          100.0
+        ],
+        "parameter": 0.20000000298023224,
+        "direction": 1,
+        "travel": 15.247025489807129,
+        "inverseDistance": 11.726301193237305
+      },
+      "expected": {
+        "distance": 80.0,
+        "advance": {
+          "parameter": 0.047529757022857666,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.8827370405197144,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          100.0
+        ],
+        "parameter": -1.0,
+        "direction": 0,
+        "travel": 4.73237419128418,
+        "inverseDistance": 37.95135498046875
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.047323744744062424,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.37951356172561646,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          100.0
+        ],
+        "parameter": 0.8999999761581421,
+        "direction": 1,
+        "travel": 25.42626953125,
+        "inverseDistance": 68.96673583984375
+      },
+      "expected": {
+        "distance": 10.000005722045898,
+        "advance": {
+          "parameter": 0.6457372307777405,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.31033265590667725,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          100.0
+        ],
+        "parameter": 0.10000000149011612,
+        "direction": 0,
+        "travel": 5.315176010131836,
+        "inverseDistance": 100.0
+      },
+      "expected": {
+        "distance": 10.0,
+        "advance": {
+          "parameter": 0.1531517654657364,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          100.0
+        ],
+        "parameter": 0.10000000149011612,
+        "direction": 1,
+        "travel": 22.462928771972656,
+        "inverseDistance": 7.360673904418945
+      },
+      "expected": {
+        "distance": 90.0,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 12.462928771972656
+        },
+        "inverse": {
+          "parameter": 0.9263932704925537,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          100.0
+        ],
+        "parameter": 2.0,
+        "direction": 0,
+        "travel": 29.80852699279785,
+        "inverseDistance": 50.17185592651367
+      },
+      "expected": {
+        "distance": 100.0,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 29.80853271484375
+        },
+        "inverse": {
+          "parameter": 0.5017185807228088,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          100.0
+        ],
+        "parameter": 0.10000000149011612,
+        "direction": 1,
+        "travel": 9.661823272705078,
+        "inverseDistance": 37.27384948730469
+      },
+      "expected": {
+        "distance": 90.0,
+        "advance": {
+          "parameter": 0.0033818036317825317,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.6272615194320679,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          100.0
+        ],
+        "parameter": 2.0,
+        "direction": 0,
+        "travel": 0.8737645745277405,
+        "inverseDistance": 103.2850341796875
+      },
+      "expected": {
+        "distance": 100.0,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 0.8737640380859375
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 3.2850341796875
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          100.0
+        ],
+        "parameter": 1.100000023841858,
+        "direction": 1,
+        "travel": 35.4068489074707,
+        "inverseDistance": 101.35465240478516
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.6459314823150635,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 1.3546524047851562
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          100.0
+        ],
+        "parameter": 0.0,
+        "direction": 0,
+        "travel": 4.297202110290527,
+        "inverseDistance": 24.698081970214844
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.04297202453017235,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.24698081612586975,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          100.0
+        ],
+        "parameter": 0.0,
+        "direction": 1,
+        "travel": 26.311904907226562,
+        "inverseDistance": 91.86894989013672
+      },
+      "expected": {
+        "distance": 100.0,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 26.311904907226562
+        },
+        "inverse": {
+          "parameter": 0.08131050318479538,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          100.0
+        ],
+        "parameter": 0.0,
+        "direction": 0,
+        "travel": 0.4047084152698517,
+        "inverseDistance": 74.0234375
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.004047084134072065,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.740234375,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          100.0
+        ],
+        "parameter": 0.8999999761581421,
+        "direction": 1,
+        "travel": 3.6363255977630615,
+        "inverseDistance": 100.0
+      },
+      "expected": {
+        "distance": 10.000005722045898,
+        "advance": {
+          "parameter": 0.8636367321014404,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          49.054779052734375,
+          49.121559143066406,
+          101.2328109741211,
+          101.2328109741211,
+          117.6657943725586,
+          133.9171142578125,
+          169.30076599121094,
+          169.30076599121094,
+          228.0281524658203,
+          228.0281524658203
+        ],
+        "parameter": 2.0,
+        "direction": 0,
+        "travel": 31.636215209960938,
+        "inverseDistance": 122.78361511230469
+      },
+      "expected": {
+        "distance": 228.0281524658203,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 31.636215209960938
+        },
+        "inverse": {
+          "parameter": 0.5314916968345642,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          24.94300079345703,
+          24.94300079345703,
+          24.94300079345703,
+          25.39453125,
+          25.39453125,
+          64.52659606933594,
+          77.56182861328125,
+          137.37574768066406,
+          147.41041564941406,
+          158.48040771484375
+        ],
+        "parameter": 0.5,
+        "direction": 1,
+        "travel": 64.0877914428711,
+        "inverseDistance": 115.6386947631836
+      },
+      "expected": {
+        "distance": 133.08587646484375,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 38.693267822265625
+        },
+        "inverse": {
+          "parameter": 0.5445854067802429,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          52.95464324951172,
+          91.32095336914062,
+          94.80055236816406,
+          94.80055236816406,
+          127.2789306640625,
+          165.0569305419922,
+          188.47772216796875,
+          188.47772216796875,
+          241.18846130371094,
+          286.20635986328125
+        ],
+        "parameter": 0.5,
+        "direction": 0,
+        "travel": 36.193389892578125,
+        "inverseDistance": 83.25241088867188
+      },
+      "expected": {
+        "distance": 127.2789306640625,
+        "advance": {
+          "parameter": 0.5958054661750793,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.17896971106529236,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          54.97060012817383,
+          98.07219696044922,
+          109.27970886230469,
+          109.27970886230469,
+          147.4640655517578,
+          199.178955078125,
+          199.178955078125,
+          199.178955078125,
+          247.02536010742188,
+          280.46923828125
+        ],
+        "parameter": 1.100000023841858,
+        "direction": 1,
+        "travel": 80.93852233886719,
+        "inverseDistance": 293.42205810546875
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.8007352352142334,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 12.95281982421875
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          41.10912322998047,
+          84.72916412353516,
+          99.25506591796875,
+          111.70085144042969,
+          111.70085144042969,
+          154.6217803955078,
+          195.53817749023438,
+          230.3712615966797,
+          244.7886199951172
+        ],
+        "parameter": 1.0,
+        "direction": 0,
+        "travel": 67.36124420166016,
+        "inverseDistance": 205.69097900390625
+      },
+      "expected": {
+        "distance": 244.7886199951172,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 67.36125183105469
+        },
+        "inverse": {
+          "parameter": 0.8291470408439636,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          47.8400993347168,
+          101.75858306884766,
+          118.57649230957031,
+          118.57649230957031,
+          118.57649230957031,
+          175.2449188232422,
+          203.783935546875,
+          245.7986602783203,
+          291.3033447265625,
+          305.9076232910156
+        ],
+        "parameter": -1.0,
+        "direction": 1,
+        "travel": 82.36759948730469,
+        "inverseDistance": 209.6222686767578
+      },
+      "expected": {
+        "distance": 305.9076232910156,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 82.36758422851562
+        },
+        "inverse": {
+          "parameter": 0.18984907865524292,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          29.117708206176758,
+          51.16554260253906,
+          51.16554260253906,
+          103.52882385253906,
+          103.52882385253906,
+          155.3031463623047,
+          155.3031463623047,
+          196.06655883789062,
+          221.0515594482422
+        ],
+        "parameter": 0.5,
+        "direction": 0,
+        "travel": 31.144487380981445,
+        "inverseDistance": 96.85214233398438
+      },
+      "expected": {
+        "distance": 103.52882385253906,
+        "advance": {
+          "parameter": 0.6601543426513672,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.48724931478500366,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          7.488325595855713,
+          50.10127639770508,
+          99.15870666503906,
+          99.15870666503906,
+          142.4945068359375,
+          142.4945068359375,
+          186.6044921875,
+          223.02650451660156,
+          243.76046752929688,
+          257.9425964355469
+        ],
+        "parameter": 0.8999999761581421,
+        "direction": 1,
+        "travel": 30.225753784179688,
+        "inverseDistance": 243.13949584960938
+      },
+      "expected": {
+        "distance": 14.182137489318848,
+        "advance": {
+          "parameter": 0.7739394307136536,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.11716561764478683,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          30.606760025024414,
+          30.606760025024414,
+          76.81570434570312,
+          78.38003540039062,
+          122.98802947998047,
+          140.36383056640625,
+          161.63221740722656,
+          161.63221740722656,
+          183.0282745361328,
+          226.42910766601562
+        ],
+        "parameter": 0.10000000149011612,
+        "direction": 0,
+        "travel": 14.887920379638672,
+        "inverseDistance": 226.42910766601562
+      },
+      "expected": {
+        "distance": 30.606760025024414,
+        "advance": {
+          "parameter": 0.23221871256828308,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          45.6777229309082,
+          100.31471252441406,
+          113.01634979248047,
+          163.6913299560547,
+          170.68008422851562,
+          170.68008422851562,
+          170.68008422851562,
+          203.1895294189453,
+          203.1895294189453,
+          208.8837432861328
+        ],
+        "parameter": 0.0,
+        "direction": 1,
+        "travel": 53.067359924316406,
+        "inverseDistance": 169.99163818359375
+      },
+      "expected": {
+        "distance": 208.8837432861328,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 53.06736755371094
+        },
+        "inverse": {
+          "parameter": 0.08514458686113358,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          36.15259552001953,
+          50.037132263183594,
+          50.037132263183594,
+          90.44596862792969,
+          115.57160186767578,
+          115.57160186767578,
+          159.58457946777344,
+          210.7599334716797,
+          226.12612915039062,
+          284.8877258300781
+        ],
+        "parameter": -1.0,
+        "direction": 0,
+        "travel": 104.96951293945312,
+        "inverseDistance": 110.4566879272461
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.4578036963939667,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.4796426594257355,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          25.043058395385742,
+          25.043058395385742,
+          25.043058395385742,
+          60.30262756347656,
+          89.42765045166016,
+          95.67620849609375,
+          113.44855499267578,
+          113.44855499267578,
+          146.35006713867188
+        ],
+        "parameter": 1.100000023841858,
+        "direction": 1,
+        "travel": 51.48487091064453,
+        "inverseDistance": 57.88270568847656
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.6870207786560059,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.5967028737068176,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          38.247982025146484,
+          48.106719970703125,
+          48.106719970703125,
+          48.106719970703125,
+          48.106719970703125,
+          97.82122039794922,
+          113.10133361816406,
+          133.2026824951172,
+          186.2969970703125,
+          212.70179748535156
+        ],
+        "parameter": 0.10000000149011612,
+        "direction": 0,
+        "travel": 10.639145851135254,
+        "inverseDistance": 115.99820709228516
+      },
+      "expected": {
+        "distance": 38.247982025146484,
+        "advance": {
+          "parameter": 0.5015697479248047,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.7144113183021545,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          22.029592514038086,
+          64.75646209716797,
+          105.58660125732422,
+          128.61569213867188,
+          161.9876251220703,
+          213.53732299804688,
+          213.53732299804688,
+          261.1622314453125,
+          314.9183044433594,
+          374.05633544921875
+        ],
+        "parameter": 1.100000023841858,
+        "direction": 1,
+        "travel": 73.11038970947266,
+        "inverseDistance": 150.09332275390625
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.8740078806877136,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.7218912839889526,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          0.0,
+          34.65642166137695,
+          42.885013580322266,
+          59.41991424560547,
+          90.84632873535156,
+          141.06626892089844,
+          199.36895751953125,
+          206.7061767578125,
+          210.31549072265625
+        ],
+        "parameter": 0.5,
+        "direction": 0,
+        "travel": 37.34911346435547,
+        "inverseDistance": 193.54571533203125
+      },
+      "expected": {
+        "distance": 59.41991424560547,
+        "advance": {
+          "parameter": 0.6117935180664062,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.7900120615959167,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          39.02655792236328,
+          78.95500183105469,
+          91.03684997558594,
+          95.83686065673828,
+          142.53631591796875,
+          142.53631591796875,
+          158.9307403564453,
+          158.9307403564453,
+          190.59927368164062,
+          237.34461975097656
+        ],
+        "parameter": 1.0,
+        "direction": 1,
+        "travel": 11.96068000793457,
+        "inverseDistance": 98.42145538330078
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.9744130969047546,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.49226295948028564,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.17091378569602966,
+          19.92917823791504,
+          19.92917823791504,
+          55.16022491455078,
+          77.37287902832031,
+          101.02710723876953,
+          143.7484893798828,
+          177.95126342773438,
+          208.00634765625,
+          231.38864135742188
+        ],
+        "parameter": 0.8999999761581421,
+        "direction": 0,
+        "travel": 74.02849578857422,
+        "inverseDistance": 148.8488311767578
+      },
+      "expected": {
+        "distance": 208.00633239746094,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 50.64617919921875
+        },
+        "inverse": {
+          "parameter": 0.7149120569229126,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          37.9387321472168,
+          37.9387321472168,
+          37.9387321472168,
+          85.61913299560547,
+          94.36553192138672,
+          94.36553192138672,
+          109.96730041503906,
+          164.06195068359375,
+          164.06195068359375,
+          199.41664123535156
+        ],
+        "parameter": -1.0,
+        "direction": 1,
+        "travel": 13.05606460571289,
+        "inverseDistance": 199.41664123535156
+      },
+      "expected": {
+        "distance": 199.41664123535156,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 13.056060791015625
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          13.007070541381836,
+          20.064512252807617,
+          41.741939544677734,
+          60.760459899902344,
+          76.53050231933594,
+          76.53050231933594,
+          76.53050231933594,
+          129.0185546875,
+          167.95974731445312,
+          184.8293914794922
+        ],
+        "parameter": 0.20000000298023224,
+        "direction": 0,
+        "travel": 46.20323181152344,
+        "inverseDistance": 14.106441497802734
+      },
+      "expected": {
+        "distance": 20.064512252807617,
+        "advance": {
+          "parameter": 0.434922456741333,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.11557747423648834,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          38.62144470214844,
+          84.17875671386719,
+          84.17875671386719,
+          113.58961486816406,
+          141.35984802246094,
+          161.81846618652344,
+          190.74844360351562,
+          192.33193969726562,
+          192.33193969726562
+        ],
+        "parameter": 1.0,
+        "direction": 1,
+        "travel": 69.78305053710938,
+        "inverseDistance": 151.0775909423828
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.5322622060775757,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.2057793289422989,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          11.060389518737793,
+          11.060389518737793,
+          56.49776840209961,
+          76.79857635498047,
+          126.97212982177734,
+          126.97212982177734,
+          131.6389617919922,
+          182.57272338867188,
+          182.57272338867188,
+          182.75904846191406
+        ],
+        "parameter": 1.0,
+        "direction": 0,
+        "travel": 28.936542510986328,
+        "inverseDistance": 24.655885696411133
+      },
+      "expected": {
+        "distance": 182.75904846191406,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 28.936538696289062
+        },
+        "inverse": {
+          "parameter": 0.2299214005470276,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          46.2578010559082,
+          49.18486022949219,
+          68.24480438232422,
+          68.24480438232422,
+          68.24480438232422,
+          69.69017028808594,
+          126.54962921142578,
+          181.28216552734375,
+          227.84652709960938,
+          285.8695983886719
+        ],
+        "parameter": 0.0,
+        "direction": 1,
+        "travel": 45.358585357666016,
+        "inverseDistance": 174.2218780517578
+      },
+      "expected": {
+        "distance": 285.8695983886719,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 45.35858154296875
+        },
+        "inverse": {
+          "parameter": 0.6737917065620422,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          49.693016052246094,
+          68.12548065185547,
+          68.12548065185547,
+          69.09031677246094,
+          109.39471435546875,
+          109.39471435546875,
+          109.39471435546875,
+          157.7176513671875,
+          217.567626953125,
+          221.79103088378906
+        ],
+        "parameter": 0.20000000298023224,
+        "direction": 0,
+        "travel": 56.85851287841797,
+        "inverseDistance": 223.9928436279297
+      },
+      "expected": {
+        "distance": 68.12548065185547,
+        "advance": {
+          "parameter": 0.7322605848312378,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 2.201812744140625
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          1.765610933303833,
+          12.463751792907715,
+          15.182089805603027,
+          41.170589447021484,
+          41.170589447021484,
+          79.2093734741211,
+          79.2093734741211,
+          79.2093734741211,
+          98.89112854003906,
+          129.15370178222656
+        ],
+        "parameter": 0.8999999761581421,
+        "direction": 1,
+        "travel": 37.749534606933594,
+        "inverseDistance": 135.1272430419922
+      },
+      "expected": {
+        "distance": 30.262590408325195,
+        "advance": {
+          "parameter": 0.5525016784667969,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 5.973541259765625
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          31.638158798217773,
+          42.81037139892578,
+          74.11151123046875,
+          78.58580017089844,
+          92.71733093261719,
+          130.49794006347656,
+          187.77865600585938,
+          188.0275421142578,
+          188.0275421142578,
+          242.352783203125
+        ],
+        "parameter": 0.5,
+        "direction": 0,
+        "travel": 88.635498046875,
+        "inverseDistance": 224.40472412109375
+      },
+      "expected": {
+        "distance": 92.71733093261719,
+        "advance": {
+          "parameter": 0.6887819170951843,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.9669618606567383,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          54.46673583984375,
+          85.96772003173828,
+          88.50252532958984,
+          111.75753021240234,
+          159.4457550048828,
+          196.0230712890625,
+          210.8746337890625,
+          210.8746337890625,
+          269.14251708984375,
+          318.62469482421875
+        ],
+        "parameter": 1.100000023841858,
+        "direction": 1,
+        "travel": 128.24363708496094,
+        "inverseDistance": 145.51547241210938
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.5845751166343689,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.5373550653457642,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          16.86477279663086,
+          35.753700256347656,
+          35.753700256347656,
+          55.014705657958984,
+          100.33565521240234,
+          117.26744079589844,
+          117.26744079589844,
+          156.34898376464844,
+          156.34898376464844,
+          190.42343139648438
+        ],
+        "parameter": 0.0,
+        "direction": 0,
+        "travel": 72.48011779785156,
+        "inverseDistance": 190.42343139648438
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.4385371804237366,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          6.374581813812256,
+          49.53767013549805,
+          61.719486236572266,
+          111.29730987548828,
+          162.93597412109375,
+          179.2065887451172,
+          179.2065887451172,
+          224.59388732910156,
+          253.73385620117188,
+          255.7668914794922
+        ],
+        "parameter": -1.0,
+        "direction": 1,
+        "travel": 99.49002838134766,
+        "inverseDistance": 209.74935913085938
+      },
+      "expected": {
+        "distance": 255.7668914794922,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 99.49003601074219
+        },
+        "inverse": {
+          "parameter": 0.19184455275535583,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          15.418487548828125,
+          15.418487548828125,
+          19.569515228271484,
+          27.21935272216797,
+          66.32093811035156,
+          109.33150482177734,
+          154.55062866210938,
+          154.55062866210938,
+          190.32366943359375
+        ],
+        "parameter": 1.100000023841858,
+        "direction": 0,
+        "travel": 62.19142150878906,
+        "inverseDistance": 84.3923568725586
+      },
+      "expected": {
+        "distance": 190.32366943359375,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 62.19142150878906
+        },
+        "inverse": {
+          "parameter": 0.6420162320137024,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          51.48088836669922,
+          51.48088836669922,
+          69.51709747314453,
+          125.69551086425781,
+          175.6944122314453,
+          217.03887939453125,
+          260.365234375,
+          291.4891052246094,
+          295.85003662109375
+        ],
+        "parameter": 1.100000023841858,
+        "direction": 1,
+        "travel": 78.78194427490234,
+        "inverseDistance": 268.5158996582031
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.7000674605369568,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.15309569239616394,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          26.74672508239746,
+          34.198909759521484,
+          62.25587844848633,
+          77.31246948242188,
+          121.02313232421875,
+          122.3272476196289,
+          149.4259796142578,
+          149.4259796142578,
+          189.2532196044922,
+          189.2532196044922
+        ],
+        "parameter": 0.8999999761581421,
+        "direction": 0,
+        "travel": 4.642697811126709,
+        "inverseDistance": 152.21958923339844
+      },
+      "expected": {
+        "distance": 189.2532196044922,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 4.6427001953125
+        },
+        "inverse": {
+          "parameter": 0.8070143461227417,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          37.08750915527344,
+          67.2825927734375,
+          85.7833480834961,
+          126.02164459228516,
+          126.02164459228516,
+          126.02164459228516,
+          176.14132690429688,
+          223.59320068359375,
+          231.73666381835938,
+          247.10084533691406
+        ],
+        "parameter": 1.100000023841858,
+        "direction": 1,
+        "travel": 63.57839584350586,
+        "inverseDistance": 132.42327880859375
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.71555495262146,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.3718077540397644,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          36.4229850769043,
+          47.32441329956055,
+          79.99398040771484,
+          90.16112518310547,
+          112.02333068847656,
+          117.08826446533203,
+          126.78981018066406,
+          150.26939392089844,
+          188.70889282226562,
+          188.70889282226562
+        ],
+        "parameter": 0.26025938987731934,
+        "direction": 0,
+        "travel": 31.65194320678711,
+        "inverseDistance": 138.79910278320312
+      },
+      "expected": {
+        "distance": 67.01089477539062,
+        "advance": {
+          "parameter": 0.43888774514198303,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.7511478066444397,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          40.511539459228516,
+          82.84642028808594,
+          124.79660034179688,
+          127.6097183227539,
+          127.6097183227539,
+          185.7633056640625,
+          241.84078979492188,
+          282.9067687988281,
+          331.6654357910156,
+          370.5097351074219
+        ],
+        "parameter": 0.18576084077358246,
+        "direction": 1,
+        "travel": 130.7998046875,
+        "inverseDistance": 230.22662353515625
+      },
+      "expected": {
+        "distance": 293.69146728515625,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 53.981536865234375
+        },
+        "inverse": {
+          "parameter": 0.521793007850647,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          50.095394134521484,
+          77.9017105102539,
+          132.76223754882812,
+          132.76223754882812,
+          132.76223754882812,
+          157.0140380859375,
+          157.0140380859375,
+          212.51263427734375,
+          217.7299041748047,
+          245.46656799316406
+        ],
+        "parameter": 0.6343273520469666,
+        "direction": 0,
+        "travel": 27.490880966186523,
+        "inverseDistance": 49.10768508911133
+      },
+      "expected": {
+        "distance": 157.0140380859375,
+        "advance": {
+          "parameter": 0.7495343685150146,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.09802834689617157,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          53.418121337890625,
+          65.66127014160156,
+          107.88575744628906,
+          115.80995178222656,
+          141.486328125,
+          141.486328125,
+          167.21078491210938,
+          226.07363891601562,
+          277.6987609863281
+        ],
+        "parameter": -0.03424457460641861,
+        "direction": 1,
+        "travel": 38.642189025878906,
+        "inverseDistance": 277.6987609863281
+      },
+      "expected": {
+        "distance": 277.6987609863281,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 38.642181396484375
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          56.139095306396484,
+          88.42118835449219,
+          89.79227447509766,
+          108.97913360595703,
+          127.30281829833984,
+          168.65126037597656,
+          227.0238037109375,
+          227.0238037109375,
+          234.14013671875,
+          286.8385314941406
+        ],
+        "parameter": 0.4697802662849426,
+        "direction": 0,
+        "travel": 60.489593505859375,
+        "inverseDistance": 25.352157592773438
+      },
+      "expected": {
+        "distance": 121.76544952392578,
+        "advance": {
+          "parameter": 0.6233051419258118,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.04515954107046127,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          3.076202392578125,
+          31.420196533203125,
+          31.420196533203125,
+          86.89912414550781,
+          106.28343200683594,
+          158.53887939453125,
+          163.4918212890625,
+          169.14695739746094,
+          228.79014587402344,
+          273.67059326171875
+        ],
+        "parameter": 0.9104450345039368,
+        "direction": 1,
+        "travel": 106.22565460205078,
+        "inverseDistance": 48.79054641723633
+      },
+      "expected": {
+        "distance": 40.192684173583984,
+        "advance": {
+          "parameter": 0.5401275753974915,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.8934442400932312,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          53.37128829956055,
+          82.79005432128906,
+          83.44671630859375,
+          86.03115844726562,
+          86.03115844726562,
+          144.20062255859375,
+          179.09548950195312,
+          195.14401245117188,
+          244.41722106933594,
+          277.9610900878906
+        ],
+        "parameter": 0.7461910843849182,
+        "direction": 0,
+        "travel": 35.16017150878906,
+        "inverseDistance": 168.1457061767578
+      },
+      "expected": {
+        "distance": 186.50848388671875,
+        "advance": {
+          "parameter": 0.8538317680358887,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.6686206459999084,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          3.457581043243408,
+          23.35900115966797,
+          34.514102935791016,
+          51.42574691772461,
+          104.02412414550781,
+          132.1997528076172,
+          176.49761962890625,
+          232.52110290527344,
+          271.8559875488281
+        ],
+        "parameter": 0.4062003195285797,
+        "direction": 1,
+        "travel": 36.15141296386719,
+        "inverseDistance": 75.50015258789062
+      },
+      "expected": {
+        "distance": 236.29330444335938,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 0.588714599609375
+        },
+        "inverse": {
+          "parameter": 0.8354462385177612,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          0.0,
+          8.536369323730469,
+          14.44942855834961,
+          19.228425979614258,
+          49.280948638916016,
+          70.99803161621094,
+          102.0908203125,
+          122.36985778808594,
+          168.82984924316406
+        ],
+        "parameter": 0.7150724530220032,
+        "direction": 0,
+        "travel": 57.01429748535156,
+        "inverseDistance": 122.00237274169922
+      },
+      "expected": {
+        "distance": 75.68447875976562,
+        "advance": {
+          "parameter": 0.922231912612915,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.8981878757476807,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          9.04981803894043,
+          19.810428619384766,
+          19.810428619384766,
+          79.23816680908203,
+          85.46743774414062,
+          85.46743774414062,
+          113.46978759765625,
+          114.59649658203125,
+          114.59649658203125,
+          150.56764221191406
+        ],
+        "parameter": 1.0551942586898804,
+        "direction": 1,
+        "travel": 59.5127067565918,
+        "inverseDistance": 70.07491302490234
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.6199536323547363,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.42013978958129883,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          57.7512092590332,
+          96.87987518310547,
+          134.22706604003906,
+          160.94677734375,
+          179.9832000732422,
+          179.9832000732422,
+          239.96084594726562,
+          239.96084594726562,
+          239.96084594726562,
+          273.72442626953125
+        ],
+        "parameter": 0.7071336507797241,
+        "direction": 0,
+        "travel": 93.13549041748047,
+        "inverseDistance": 57.98418045043945
+      },
+      "expected": {
+        "distance": 239.96084594726562,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 59.371917724609375
+        },
+        "inverse": {
+          "parameter": 0.1005953997373581,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          7.619575500488281,
+          8.865629196166992,
+          13.20147705078125,
+          68.27957153320312,
+          80.6939468383789,
+          91.57971954345703,
+          143.57725524902344,
+          143.57725524902344,
+          191.81553649902344
+        ],
+        "parameter": 0.2915126383304596,
+        "direction": 1,
+        "travel": 49.07770538330078,
+        "inverseDistance": 184.5895233154297
+      },
+      "expected": {
+        "distance": 183.0556640625,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 40.31782531738281
+        },
+        "inverse": {
+          "parameter": 0.19483475387096405,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          59.34479522705078,
+          85.98005676269531,
+          122.79016876220703,
+          122.79016876220703,
+          155.57286071777344,
+          175.15286254882812,
+          232.9376983642578,
+          255.8643341064453,
+          277.2686767578125,
+          316.44000244140625
+        ],
+        "parameter": 0.3190242350101471,
+        "direction": 0,
+        "travel": 45.29042434692383,
+        "inverseDistance": 316.44000244140625
+      },
+      "expected": {
+        "distance": 122.79016876220703,
+        "advance": {
+          "parameter": 0.5638801455497742,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          0.0,
+          35.01194381713867,
+          84.04027557373047,
+          84.04027557373047,
+          112.4462661743164,
+          112.4462661743164,
+          131.44366455078125,
+          143.5791015625,
+          180.6808319091797
+        ],
+        "parameter": 0.7326782941818237,
+        "direction": 1,
+        "travel": 14.678251266479492,
+        "inverseDistance": 196.04220581054688
+      },
+      "expected": {
+        "distance": 62.02653884887695,
+        "advance": {
+          "parameter": 0.5701816082000732,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 15.361373901367188
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          30.380298614501953,
+          49.1201057434082,
+          103.26953887939453,
+          142.54872131347656,
+          180.50363159179688,
+          180.50363159179688,
+          201.6299285888672,
+          202.07275390625,
+          202.07275390625,
+          216.87548828125
+        ],
+        "parameter": 0.872205376625061,
+        "direction": 0,
+        "travel": 33.772804260253906,
+        "inverseDistance": 158.04644775390625
+      },
+      "expected": {
+        "distance": 202.07275390625,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 18.970062255859375
+        },
+        "inverse": {
+          "parameter": 0.4408319592475891,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          25.899717330932617,
+          27.32481575012207,
+          82.49811553955078,
+          82.49811553955078,
+          86.4959487915039,
+          138.9169464111328,
+          167.22030639648438,
+          213.4346923828125,
+          261.9487609863281,
+          313.74505615234375
+        ],
+        "parameter": 0.48373356461524963,
+        "direction": 1,
+        "travel": 81.32377624511719,
+        "inverseDistance": 55.375553131103516
+      },
+      "expected": {
+        "distance": 227.8994140625,
+        "advance": {
+          "parameter": 0.017459064722061157,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.8926222324371338,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          49.3217658996582,
+          49.3217658996582,
+          64.79161071777344,
+          64.79161071777344,
+          96.02693939208984,
+          148.09042358398438,
+          198.46336364746094,
+          217.6533660888672,
+          250.51466369628906,
+          279.7787170410156
+        ],
+        "parameter": 0.24078108370304108,
+        "direction": 0,
+        "travel": 103.6727066040039,
+        "inverseDistance": 104.51747131347656
+      },
+      "expected": {
+        "distance": 55.63053512573242,
+        "advance": {
+          "parameter": 0.6222596168518066,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.5163080096244812,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          0.0,
+          36.5619010925293,
+          61.66831588745117,
+          91.8877944946289,
+          140.22067260742188,
+          192.13140869140625,
+          199.2650909423828,
+          239.11532592773438,
+          242.90283203125
+        ],
+        "parameter": 0.0948655977845192,
+        "direction": 1,
+        "travel": 26.96573257446289,
+        "inverseDistance": 167.88050842285156
+      },
+      "expected": {
+        "distance": 242.90283203125,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 26.965728759765625
+        },
+        "inverse": {
+          "parameter": 0.4441900849342346,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          12.595869064331055,
+          49.79560089111328,
+          50.75030517578125,
+          50.75030517578125,
+          84.01594543457031,
+          132.217529296875,
+          139.52073669433594,
+          159.68603515625,
+          189.2749786376953,
+          212.32369995117188
+        ],
+        "parameter": 0.3802172839641571,
+        "direction": 0,
+        "travel": 33.22288513183594,
+        "inverseDistance": 10.208477973937988
+      },
+      "expected": {
+        "distance": 50.75030517578125,
+        "advance": {
+          "parameter": 0.49987149238586426,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.08104623854160309,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          13.463804244995117,
+          29.26105308532715,
+          57.42496109008789,
+          69.80960083007812,
+          75.5194091796875,
+          122.13996887207031,
+          169.32232666015625,
+          212.8631591796875,
+          269.8055419921875
+        ],
+        "parameter": -0.04694594442844391,
+        "direction": 1,
+        "travel": 63.92333221435547,
+        "inverseDistance": 277.1308288574219
+      },
+      "expected": {
+        "distance": 269.8055419921875,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 63.92333984375
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 7.325286865234375
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          2.0947601795196533,
+          48.71476745605469,
+          48.71476745605469,
+          49.81385040283203,
+          96.5990219116211,
+          146.39317321777344,
+          198.86422729492188,
+          212.00733947753906,
+          248.8902587890625
+        ],
+        "parameter": -0.026082899421453476,
+        "direction": 0,
+        "travel": 87.80615997314453,
+        "inverseDistance": 165.73440551757812
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.5812059044837952,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.7368607521057129,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          51.16634750366211,
+          74.53758239746094,
+          91.09014129638672,
+          150.92572021484375,
+          150.92572021484375,
+          184.84310913085938,
+          234.89334106445312,
+          267.1333312988281,
+          293.5575866699219,
+          304.3186340332031
+        ],
+        "parameter": 0.7605167031288147,
+        "direction": 1,
+        "travel": 10.18079662322998,
+        "inverseDistance": 304.3186340332031
+      },
+      "expected": {
+        "distance": 49.914710998535156,
+        "advance": {
+          "parameter": 0.7289385795593262,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          37.4780158996582,
+          47.51084518432617,
+          80.45446014404297,
+          80.45446014404297,
+          95.07726287841797,
+          127.24104309082031,
+          177.1201934814453,
+          177.1201934814453,
+          226.70896911621094,
+          226.70896911621094
+        ],
+        "parameter": 0.3797697424888611,
+        "direction": 0,
+        "travel": 69.37029266357422,
+        "inverseDistance": -10.65282154083252
+      },
+      "expected": {
+        "distance": 80.45446014404297,
+        "advance": {
+          "parameter": 0.6452769041061401,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 10.65282154083252
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          20.335357666015625,
+          41.506980895996094,
+          52.517738342285156,
+          52.517738342285156,
+          61.09376907348633,
+          83.07328033447266,
+          83.07328033447266,
+          87.92493438720703,
+          93.42388916015625,
+          93.42388916015625
+        ],
+        "parameter": 0.15857212245464325,
+        "direction": 1,
+        "travel": 35.15515899658203,
+        "inverseDistance": 70.82225799560547
+      },
+      "expected": {
+        "distance": 60.687862396240234,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 2.41912841796875
+        },
+        "inverse": {
+          "parameter": 0.11070429533720016,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          4.723255634307861,
+          46.196231842041016,
+          62.48344039916992,
+          120.13700103759766,
+          120.13700103759766,
+          150.03768920898438,
+          177.1221923828125,
+          225.31239318847656,
+          243.46096801757812,
+          254.38514709472656
+        ],
+        "parameter": 0.3960365355014801,
+        "direction": 0,
+        "travel": 20.742996215820312,
+        "inverseDistance": 16.360713958740234
+      },
+      "expected": {
+        "distance": 117.85191345214844,
+        "advance": {
+          "parameter": 0.5617307424545288,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.12806034088134766,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          13.217952728271484,
+          13.217952728271484,
+          62.816654205322266,
+          83.9107437133789,
+          106.64926147460938,
+          141.57571411132812,
+          200.34332275390625,
+          233.98826599121094,
+          253.8943634033203,
+          298.7165832519531
+        ],
+        "parameter": 0.725415050983429,
+        "direction": 1,
+        "travel": 116.68387603759766,
+        "inverseDistance": 73.80595397949219
+      },
+      "expected": {
+        "distance": 89.82237243652344,
+        "advance": {
+          "parameter": 0.43650010228157043,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.7730193138122559,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          53.425376892089844,
+          67.70906829833984,
+          67.70906829833984,
+          86.76717376708984,
+          146.31600952148438,
+          159.55392456054688,
+          190.86685180664062,
+          205.95765686035156,
+          216.47134399414062,
+          219.7578125
+        ],
+        "parameter": 0.8977458477020264,
+        "direction": 0,
+        "travel": 69.7061767578125,
+        "inverseDistance": -18.30811309814453
+      },
+      "expected": {
+        "distance": 216.23434448242188,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 66.18270874023438
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 18.30811309814453
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          57.491275787353516,
+          57.79103469848633,
+          96.58045196533203,
+          119.26091766357422,
+          136.33934020996094,
+          171.25376892089844,
+          171.25376892089844,
+          176.75253295898438,
+          228.6040496826172,
+          249.1665802001953
+        ],
+        "parameter": 0.5355332493782043,
+        "direction": 1,
+        "travel": 51.15206527709961,
+        "inverseDistance": 235.8262939453125
+      },
+      "expected": {
+        "distance": 100.42100524902344,
+        "advance": {
+          "parameter": 0.3044666647911072,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.023204021155834198,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          23.028350830078125,
+          52.9456787109375,
+          58.753726959228516,
+          114.30670166015625,
+          125.69544219970703,
+          168.14112854003906,
+          205.0741424560547,
+          236.5514678955078,
+          277.11614990234375,
+          332.6855773925781
+        ],
+        "parameter": -0.006601832341402769,
+        "direction": 0,
+        "travel": 9.822754859924316,
+        "inverseDistance": 238.75497436523438
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.04265505075454712,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.8054320812225342,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          20.56463623046875,
+          20.56463623046875,
+          80.05272674560547,
+          124.72557830810547,
+          141.01211547851562,
+          141.01211547851562,
+          179.00880432128906,
+          208.4334259033203,
+          233.6655731201172,
+          233.6655731201172
+        ],
+        "parameter": 0.3221572935581207,
+        "direction": 1,
+        "travel": 24.630556106567383,
+        "inverseDistance": -0.34105437994003296
+      },
+      "expected": {
+        "distance": 143.7145538330078,
+        "advance": {
+          "parameter": 0.27523496747016907,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 0.34105437994003296
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          7.837769985198975,
+          47.58262634277344,
+          88.64360046386719,
+          127.67121887207031,
+          127.67121887207031,
+          140.3366241455078,
+          140.3366241455078,
+          197.6905517578125,
+          197.6905517578125,
+          197.6905517578125
+        ],
+        "parameter": 0.3455817401409149,
+        "direction": 0,
+        "travel": 76.6795883178711,
+        "inverseDistance": 197.6905517578125
+      },
+      "expected": {
+        "distance": 106.43305969238281,
+        "advance": {
+          "parameter": 0.7745825052261353,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          44.91550827026367,
+          75.99199676513672,
+          86.74198913574219,
+          115.84820556640625,
+          115.84820556640625,
+          137.24481201171875,
+          150.23745727539062,
+          187.10055541992188,
+          216.9239044189453,
+          243.62106323242188
+        ],
+        "parameter": 0.8966050148010254,
+        "direction": 1,
+        "travel": 18.684846878051758,
+        "inverseDistance": 130.24090576171875
+      },
+      "expected": {
+        "distance": 27.70966148376465,
+        "advance": {
+          "parameter": 0.833953320980072,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.39152055978775024,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          8.752781867980957,
+          26.686664581298828,
+          56.85914611816406,
+          58.752655029296875,
+          59.95914840698242,
+          116.88790893554688,
+          171.87200927734375,
+          212.85523986816406,
+          226.54052734375,
+          245.5134735107422
+        ],
+        "parameter": -0.09308143705129623,
+        "direction": 0,
+        "travel": 58.5664176940918,
+        "inverseDistance": 110.00019073486328
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.39016443490982056,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.5879011750221252,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          21.39803695678711,
+          22.448644638061523,
+          63.6883430480957,
+          123.56390380859375,
+          145.37066650390625,
+          179.0427703857422,
+          219.57472229003906,
+          235.6582489013672,
+          235.6582489013672,
+          251.2457733154297
+        ],
+        "parameter": 0.9795539379119873,
+        "direction": 1,
+        "travel": 55.020164489746094,
+        "inverseDistance": 127.02218627929688
+      },
+      "expected": {
+        "distance": 3.1870405673980713,
+        "advance": {
+          "parameter": 0.634530246257782,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.4030251204967499,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          29.03797721862793,
+          57.38343811035156,
+          82.53084564208984,
+          104.20181274414062,
+          119.26506805419922,
+          146.0970916748047,
+          152.96275329589844,
+          152.96275329589844,
+          181.08529663085938,
+          209.3984832763672
+        ],
+        "parameter": 0.3438628017902374,
+        "direction": 0,
+        "travel": 56.718475341796875,
+        "inverseDistance": 203.89756774902344
+      },
+      "expected": {
+        "distance": 92.03633880615234,
+        "advance": {
+          "parameter": 0.6387104988098145,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.9805712103843689,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          53.22169494628906,
+          69.86016845703125,
+          69.86016845703125,
+          101.121826171875,
+          101.4763412475586,
+          152.43157958984375,
+          206.63787841796875,
+          216.47059631347656,
+          216.47059631347656,
+          268.4369201660156
+        ],
+        "parameter": 0.21101462841033936,
+        "direction": 1,
+        "travel": 77.30612182617188,
+        "inverseDistance": 81.80291748046875
+      },
+      "expected": {
+        "distance": 198.57675170898438,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 7.445953369140625
+        },
+        "inverse": {
+          "parameter": 0.6630967855453491,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          43.086395263671875,
+          59.82891082763672,
+          67.80859375,
+          101.32968139648438,
+          110.79410552978516,
+          158.5098114013672,
+          158.5098114013672,
+          213.71290588378906,
+          216.45399475097656,
+          216.45399475097656
+        ],
+        "parameter": 1.0812249183654785,
+        "direction": 0,
+        "travel": 17.02179527282715,
+        "inverseDistance": 98.19183349609375
+      },
+      "expected": {
+        "distance": 216.45399475097656,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 17.02178955078125
+        },
+        "inverse": {
+          "parameter": 0.39063918590545654,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          44.819217681884766,
+          70.48556518554688,
+          92.13810729980469,
+          141.9438934326172,
+          149.75537109375,
+          159.6562957763672,
+          186.28964233398438,
+          186.28964233398438,
+          186.28964233398438,
+          192.9072265625
+        ],
+        "parameter": 0.8899765610694885,
+        "direction": 1,
+        "travel": 0.49323728680610657,
+        "inverseDistance": 22.71212387084961
+      },
+      "expected": {
+        "distance": 6.617584228515625,
+        "advance": {
+          "parameter": 0.6981480121612549,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.6395699381828308,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          40.89728927612305,
+          40.89728927612305,
+          83.92235565185547,
+          112.8627700805664,
+          139.77072143554688,
+          187.09999084472656,
+          232.58349609375,
+          265.30377197265625,
+          279.9786682128906,
+          324.6495361328125
+        ],
+        "parameter": 0.5141884088516235,
+        "direction": 0,
+        "travel": 65.0731201171875,
+        "inverseDistance": 143.13536071777344
+      },
+      "expected": {
+        "distance": 146.48599243164062,
+        "advance": {
+          "parameter": 0.6537758111953735,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.5071089863777161,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          10.465927124023438,
+          10.465927124023438,
+          27.911697387695312,
+          43.226993560791016,
+          53.791160583496094,
+          53.791160583496094,
+          103.35638427734375,
+          145.67654418945312,
+          192.8853759765625,
+          192.8853759765625
+        ],
+        "parameter": 0.13158470392227173,
+        "direction": 1,
+        "travel": 48.2955207824707,
+        "inverseDistance": 192.8853759765625
+      },
+      "expected": {
+        "distance": 182.41944885253906,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 37.82958984375
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          18.37308120727539,
+          18.37308120727539,
+          34.83516311645508,
+          72.42176055908203,
+          95.07134246826172,
+          95.07134246826172,
+          122.83153533935547,
+          122.83153533935547,
+          123.2447509765625,
+          142.15077209472656
+        ],
+        "parameter": 0.314333438873291,
+        "direction": 0,
+        "travel": 20.5080509185791,
+        "inverseDistance": 80.8667221069336
+      },
+      "expected": {
+        "distance": 40.22261047363281,
+        "advance": {
+          "parameter": 0.36889559030532837,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.43728530406951904,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          5.029656410217285,
+          20.402345657348633,
+          69.62342071533203,
+          69.62342071533203,
+          83.41417694091797,
+          84.97488403320312,
+          97.49884796142578,
+          97.49884796142578,
+          143.0240020751953,
+          143.0240020751953
+        ],
+        "parameter": 0.7986481189727783,
+        "direction": 1,
+        "travel": 30.208616256713867,
+        "inverseDistance": 77.23294067382812
+      },
+      "expected": {
+        "distance": 45.52515411376953,
+        "advance": {
+          "parameter": 0.2952597737312317,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.2922140061855316,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          13.250167846679688,
+          38.82964324951172,
+          49.19511413574219,
+          85.01751708984375,
+          88.3580322265625,
+          136.25439453125,
+          182.6261749267578,
+          209.7416229248047,
+          210.24566650390625
+        ],
+        "parameter": -0.07488439232110977,
+        "direction": 0,
+        "travel": 82.83946990966797,
+        "inverseDistance": 5.759861946105957
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.49391987919807434,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.14347010850906372,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          16.64566421508789,
+          48.476993560791016,
+          76.72918701171875,
+          96.91805267333984,
+          96.91805267333984,
+          104.64585876464844,
+          135.1201629638672,
+          151.2509765625,
+          172.62327575683594,
+          225.2791748046875
+        ],
+        "parameter": -0.044079165905714035,
+        "direction": 1,
+        "travel": 40.524261474609375,
+        "inverseDistance": 32.68918228149414
+      },
+      "expected": {
+        "distance": 225.2791748046875,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 40.524261474609375
+        },
+        "inverse": {
+          "parameter": 0.9379192590713501,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          26.291723251342773,
+          69.1750717163086,
+          117.09786224365234,
+          117.09786224365234,
+          129.1320343017578,
+          176.013671875,
+          212.51295471191406,
+          265.3938293457031,
+          272.2629089355469,
+          293.2598876953125
+        ],
+        "parameter": 0.32971900701522827,
+        "direction": 0,
+        "travel": 105.24775695800781,
+        "inverseDistance": 61.584716796875
+      },
+      "expected": {
+        "distance": 117.09786224365234,
+        "advance": {
+          "parameter": 0.718593955039978,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.18230000138282776,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          30.06741714477539,
+          73.43524169921875,
+          125.64044952392578,
+          147.37387084960938,
+          187.75486755371094,
+          203.8732452392578,
+          248.3901824951172,
+          292.93328857421875,
+          307.7868347167969,
+          317.76837158203125
+        ],
+        "parameter": 0.8161432147026062,
+        "direction": 1,
+        "travel": 113.64788055419922,
+        "inverseDistance": 229.22071838378906
+      },
+      "expected": {
+        "distance": 22.437244415283203,
+        "advance": {
+          "parameter": 0.48496416211128235,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.22894811630249023,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          11.894362449645996,
+          63.36298751831055,
+          122.78900909423828,
+          137.07452392578125,
+          143.83238220214844,
+          158.4912109375,
+          213.1954803466797,
+          255.73345947265625,
+          261.631103515625
+        ],
+        "parameter": -0.07049498707056046,
+        "direction": 0,
+        "travel": 90.09396362304688,
+        "inverseDistance": 42.96956253051758
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.34498193860054016,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.2603769898414612,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          19.59779930114746,
+          19.59779930114746,
+          19.59779930114746,
+          32.9842529296875,
+          91.04443359375,
+          150.58485412597656,
+          184.24098205566406,
+          186.28057861328125,
+          186.28057861328125,
+          186.28057861328125
+        ],
+        "parameter": 0.8776443004608154,
+        "direction": 1,
+        "travel": 73.34295654296875,
+        "inverseDistance": 35.88611602783203
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.5367703437805176,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.5996802449226379,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          37.55563735961914,
+          94.94959259033203,
+          134.02943420410156,
+          149.74261474609375,
+          184.7495574951172,
+          184.7495574951172,
+          223.76438903808594,
+          226.8464813232422,
+          252.264892578125,
+          300.7586669921875
+        ],
+        "parameter": 0.6092755794525146,
+        "direction": 0,
+        "travel": 83.74998474121094,
+        "inverseDistance": 300.7586669921875
+      },
+      "expected": {
+        "distance": 188.36839294433594,
+        "advance": {
+          "parameter": 0.9409403204917908,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          33.48429489135742,
+          49.193660736083984,
+          73.26725769042969,
+          73.26725769042969,
+          103.45587921142578,
+          119.38192749023438,
+          119.38192749023438,
+          137.94908142089844,
+          147.87115478515625,
+          185.87144470214844
+        ],
+        "parameter": 0.6007370948791504,
+        "direction": 1,
+        "travel": 43.85189437866211,
+        "inverseDistance": 25.90987205505371
+      },
+      "expected": {
+        "distance": 66.48951721191406,
+        "advance": {
+          "parameter": 0.4074954390525818,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.9318166375160217,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          40.81125259399414,
+          56.17024612426758,
+          95.7114028930664,
+          95.7114028930664,
+          151.34632873535156,
+          151.34632873535156,
+          163.23338317871094,
+          163.23338317871094,
+          193.0470428466797,
+          193.0470428466797
+        ],
+        "parameter": 0.7457775473594666,
+        "direction": 0,
+        "travel": 64.19174194335938,
+        "inverseDistance": 44.8736572265625
+      },
+      "expected": {
+        "distance": 163.23338317871094,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 34.378082275390625
+        },
+        "inverse": {
+          "parameter": 0.12644967436790466,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          1.425567865371704,
+          24.461957931518555,
+          64.87409210205078,
+          111.84862518310547,
+          137.6969757080078,
+          154.90232849121094,
+          214.69204711914062,
+          262.5054931640625,
+          296.87939453125
+        ],
+        "parameter": 0.7683846354484558,
+        "direction": 1,
+        "travel": 100.18904113769531,
+        "inverseDistance": 43.80606460571289
+      },
+      "expected": {
+        "distance": 101.09008026123047,
+        "advance": {
+          "parameter": 0.4654102921485901,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.8802730441093445,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          22.282329559326172,
+          50.170677185058594,
+          96.93791198730469,
+          135.6605987548828,
+          150.7620086669922,
+          166.93101501464844,
+          187.06773376464844,
+          191.1344451904297,
+          237.23292541503906
+        ],
+        "parameter": 0.5462396740913391,
+        "direction": 0,
+        "travel": 66.43207550048828,
+        "inverseDistance": 75.2777328491211
+      },
+      "expected": {
+        "distance": 142.64344787597656,
+        "advance": {
+          "parameter": 0.9389190673828125,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.3536851406097412,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          38.917213439941406,
+          64.05838012695312,
+          64.05838012695312,
+          84.69496154785156,
+          112.45172119140625,
+          151.29957580566406,
+          188.39402770996094,
+          233.95655822753906,
+          292.7884216308594,
+          322.9322509765625
+        ],
+        "parameter": 0.2862612307071686,
+        "direction": 1,
+        "travel": 72.65999603271484,
+        "inverseDistance": 103.4829330444336
+      },
+      "expected": {
+        "distance": 258.8738708496094,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 8.60162353515625
+        },
+        "inverse": {
+          "parameter": 0.7681597471237183,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          8.939765930175781,
+          40.43815612792969,
+          70.36819458007812,
+          101.40544128417969,
+          132.0386505126953,
+          132.0386505126953,
+          149.2559051513672,
+          194.95826721191406,
+          219.7238006591797,
+          260.2319030761719
+        ],
+        "parameter": 0.4895269274711609,
+        "direction": 0,
+        "travel": 57.04888916015625,
+        "inverseDistance": 42.45425033569336
+      },
+      "expected": {
+        "distance": 128.83041381835938,
+        "advance": {
+          "parameter": 0.7801345586776733,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.2067360281944275,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          19.651321411132812,
+          58.59675216674805,
+          86.87007904052734,
+          107.55680084228516,
+          107.55680084228516,
+          140.87342834472656,
+          146.6051483154297,
+          147.82962036132812,
+          161.5768585205078,
+          161.5768585205078
+        ],
+        "parameter": 0.2916019856929779,
+        "direction": 1,
+        "travel": 32.31084442138672,
+        "inverseDistance": 141.28842163085938
+      },
+      "expected": {
+        "distance": 77.0811767578125,
+        "advance": {
+          "parameter": 0.18353614211082458,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.10163591057062149,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          0.0,
+          29.170007705688477,
+          51.75313949584961,
+          95.32833099365234,
+          137.17999267578125,
+          153.51405334472656,
+          178.7445831298828,
+          182.76242065429688,
+          218.8487548828125
+        ],
+        "parameter": 0.5876465439796448,
+        "direction": 0,
+        "travel": 17.90959358215332,
+        "inverseDistance": 142.9016876220703
+      },
+      "expected": {
+        "distance": 132.00985717773438,
+        "advance": {
+          "parameter": 0.6779932379722595,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.6350292563438416,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          12.470309257507324,
+          68.21603393554688,
+          95.0501937866211,
+          132.79769897460938,
+          184.09515380859375,
+          184.09515380859375,
+          209.51144409179688,
+          209.51144409179688,
+          223.16677856445312,
+          261.64031982421875
+        ],
+        "parameter": 0.8765472173690796,
+        "direction": 1,
+        "travel": 61.892784118652344,
+        "inverseDistance": 261.64031982421875
+      },
+      "expected": {
+        "distance": 41.67609786987305,
+        "advance": {
+          "parameter": 0.44926899671554565,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          37.95425796508789,
+          37.95425796508789,
+          44.490482330322266,
+          61.102447509765625,
+          86.20209503173828,
+          86.20209503173828,
+          110.7283935546875,
+          127.96442413330078,
+          168.75775146484375
+        ],
+        "parameter": 0.19930371642112732,
+        "direction": 0,
+        "travel": 43.9881706237793,
+        "inverseDistance": 119.1101303100586
+      },
+      "expected": {
+        "distance": 37.68998718261719,
+        "advance": {
+          "parameter": 0.5819761157035828,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.8486291766166687,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          32.96244430541992,
+          41.2913703918457,
+          44.44475555419922,
+          44.44475555419922,
+          92.20079040527344,
+          92.92285919189453,
+          102.85955047607422,
+          150.3721160888672,
+          150.3721160888672,
+          207.04336547851562
+        ],
+        "parameter": -0.012888507917523384,
+        "direction": 1,
+        "travel": 66.13433074951172,
+        "inverseDistance": 110.42504119873047
+      },
+      "expected": {
+        "distance": 207.04336547851562,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 66.13433837890625
+        },
+        "inverse": {
+          "parameter": 0.6371901035308838,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          42.5569953918457,
+          90.88711547851562,
+          126.86598205566406,
+          142.7716064453125,
+          162.60044860839844,
+          187.277099609375,
+          224.6621856689453,
+          224.6621856689453,
+          269.19781494140625,
+          290.0013122558594
+        ],
+        "parameter": 0.8142393827438354,
+        "direction": 0,
+        "travel": 1.3806371688842773,
+        "inverseDistance": 60.10464859008789
+      },
+      "expected": {
+        "distance": 231.0037841796875,
+        "advance": {
+          "parameter": 0.8173394799232483,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.13630791008472443,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          46.94976043701172,
+          46.94976043701172,
+          72.70201873779297,
+          82.46395874023438,
+          82.46395874023438,
+          125.16849517822266,
+          166.03460693359375,
+          166.03460693359375,
+          183.87506103515625
+        ],
+        "parameter": -0.043574534356594086,
+        "direction": 1,
+        "travel": 46.13161087036133,
+        "inverseDistance": 63.596431732177734
+      },
+      "expected": {
+        "distance": 183.87506103515625,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 46.13160705566406
+        },
+        "inverse": {
+          "parameter": 0.6885495185852051,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          52.88006591796875,
+          52.88006591796875,
+          78.5654525756836,
+          131.3166046142578,
+          164.3657989501953,
+          188.18295288085938,
+          246.3577880859375,
+          258.0793151855469,
+          272.4306945800781,
+          272.4306945800781
+        ],
+        "parameter": 0.303361713886261,
+        "direction": 0,
+        "travel": 15.429876327514648,
+        "inverseDistance": 232.25668334960938
+      },
+      "expected": {
+        "distance": 80.33879089355469,
+        "advance": {
+          "parameter": 0.3326120376586914,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.6757608652114868,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          24.61783790588379,
+          26.67930793762207,
+          26.67930793762207,
+          55.38607406616211,
+          56.032649993896484,
+          99.99100494384766,
+          133.67535400390625,
+          133.67535400390625,
+          189.73033142089844,
+          229.82334899902344
+        ],
+        "parameter": 0.7560954093933105,
+        "direction": 1,
+        "travel": 22.601354598999023,
+        "inverseDistance": 174.19207763671875
+      },
+      "expected": {
+        "distance": 96.14799499511719,
+        "advance": {
+          "parameter": 0.6329025030136108,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.4379218518733978,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          21.401920318603516,
+          75.72291564941406,
+          123.14891815185547,
+          152.0693359375,
+          158.9210205078125,
+          213.58322143554688,
+          246.60491943359375,
+          264.68243408203125,
+          297.6015319824219,
+          297.6015319824219
+        ],
+        "parameter": 0.6359189748764038,
+        "direction": 0,
+        "travel": 34.25723648071289,
+        "inverseDistance": 240.68679809570312
+      },
+      "expected": {
+        "distance": 225.44427490234375,
+        "advance": {
+          "parameter": 0.7724468111991882,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.6820781230926514,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          40.00646209716797,
+          84.61034393310547,
+          121.25738525390625,
+          130.21873474121094,
+          163.95323181152344,
+          166.47293090820312,
+          208.6398468017578,
+          245.39195251464844,
+          245.39195251464844,
+          246.36585998535156
+        ],
+        "parameter": 0.7126542925834656,
+        "direction": 1,
+        "travel": 14.425891876220703,
+        "inverseDistance": 244.05763244628906
+      },
+      "expected": {
+        "distance": 33.07529067993164,
+        "advance": {
+          "parameter": 0.6768178939819336,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.005769655108451843,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          20.506393432617188,
+          21.12912940979004,
+          60.59949493408203,
+          107.0592269897461,
+          131.7015380859375,
+          132.1466522216797,
+          176.3309783935547,
+          200.7146453857422,
+          258.4907531738281,
+          258.4907531738281
+        ],
+        "parameter": 0.7539082765579224,
+        "direction": 0,
+        "travel": 57.937931060791016,
+        "inverseDistance": 258.4907531738281
+      },
+      "expected": {
+        "distance": 189.47579956054688,
+        "advance": {
+          "parameter": 0.8808276653289795,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          57.943450927734375,
+          96.09591674804688,
+          96.09591674804688,
+          136.6400604248047,
+          158.20094299316406,
+          181.0486297607422,
+          228.2270050048828,
+          279.3897399902344,
+          294.8577575683594,
+          294.8577575683594
+        ],
+        "parameter": 0.9774814248085022,
+        "direction": 1,
+        "travel": 3.9039247035980225,
+        "inverseDistance": 49.81639099121094
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.8747613430023193,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.732864499092102,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          56.47073745727539,
+          64.12073516845703,
+          95.67945098876953,
+          133.56005859375,
+          137.4447479248047,
+          190.76138305664062,
+          190.76138305664062,
+          231.78919982910156,
+          231.78919982910156,
+          244.69976806640625
+        ],
+        "parameter": 0.10176242142915726,
+        "direction": 0,
+        "travel": 14.264145851135254,
+        "inverseDistance": 5.253298759460449
+      },
+      "expected": {
+        "distance": 56.60556411743164,
+        "advance": {
+          "parameter": 0.22138546407222748,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.009302692487835884,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          5.181092262268066,
+          15.594466209411621,
+          35.02122497558594,
+          35.02122497558594,
+          35.02122497558594,
+          76.8875503540039,
+          84.98680877685547,
+          121.06782531738281,
+          122.9016342163086,
+          159.77284240722656
+        ],
+        "parameter": 0.33760619163513184,
+        "direction": 1,
+        "travel": 50.104217529296875,
+        "inverseDistance": 37.10375213623047
+      },
+      "expected": {
+        "distance": 124.75161743164062,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 15.082992553710938
+        },
+        "inverse": {
+          "parameter": 0.8873190879821777,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          0.0,
+          0.0,
+          28.595252990722656,
+          61.915225982666016,
+          107.12973022460938,
+          127.36622619628906,
+          162.8059844970703,
+          204.92251586914062,
+          229.90957641601562
+        ],
+        "parameter": 0.7048354148864746,
+        "direction": 0,
+        "travel": 12.128660202026367,
+        "inverseDistance": 63.885902404785156
+      },
+      "expected": {
+        "distance": 129.07989501953125,
+        "advance": {
+          "parameter": 0.7390587329864502,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.5043585300445557,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          52.5836296081543,
+          78.83649444580078,
+          115.08370208740234,
+          115.08370208740234,
+          175.00413513183594,
+          219.11813354492188,
+          247.8813018798828,
+          261.60321044921875,
+          269.95703125,
+          312.7951965332031
+        ],
+        "parameter": 0.9044841527938843,
+        "direction": 1,
+        "travel": 7.72692346572876,
+        "inverseDistance": 164.6223602294922
+      },
+      "expected": {
+        "distance": 40.91725158691406,
+        "advance": {
+          "parameter": 0.8304987549781799,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.4552217721939087,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          56.63003921508789,
+          85.29407501220703,
+          139.75640869140625,
+          167.59861755371094,
+          167.59861755371094,
+          192.00123596191406,
+          192.26513671875,
+          192.26513671875,
+          194.1697998046875,
+          250.86154174804688
+        ],
+        "parameter": 0.23737184703350067,
+        "direction": 0,
+        "travel": 30.041532516479492,
+        "inverseDistance": 213.01766967773438
+      },
+      "expected": {
+        "distance": 105.64765167236328,
+        "advance": {
+          "parameter": 0.2925320267677307,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.9332462549209595,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          10.656256675720215,
+          60.965301513671875,
+          114.10684967041016,
+          122.1124496459961,
+          143.4218292236328,
+          185.5167999267578,
+          244.11024475097656,
+          274.2154235839844,
+          277.32818603515625,
+          277.32818603515625
+        ],
+        "parameter": 0.26524701714515686,
+        "direction": 1,
+        "travel": 95.79723358154297,
+        "inverseDistance": 132.11175537109375
+      },
+      "expected": {
+        "distance": 181.6896209716797,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 0.158660888671875
+        },
+        "inverse": {
+          "parameter": 0.5042632222175598,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          58.54720687866211,
+          81.5233383178711,
+          91.7458724975586,
+          100.04241943359375,
+          122.65995025634766,
+          155.50343322753906,
+          179.23106384277344,
+          182.3975830078125,
+          182.3975830078125,
+          182.3975830078125
+        ],
+        "parameter": 0.18403352797031403,
+        "direction": 0,
+        "travel": 5.950057029724121,
+        "inverseDistance": 202.29991149902344
+      },
+      "expected": {
+        "distance": 77.8548583984375,
+        "advance": {
+          "parameter": 0.2223191112279892,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 19.902328491210938
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          51.3735466003418,
+          101.8819580078125,
+          124.99073028564453,
+          159.72109985351562,
+          172.0271453857422,
+          229.9140167236328,
+          274.7230224609375,
+          332.18463134765625,
+          371.345703125,
+          375.015380859375
+        ],
+        "parameter": 0.744570255279541,
+        "direction": 1,
+        "travel": 104.207275390625,
+        "inverseDistance": 375.015380859375
+      },
+      "expected": {
+        "distance": 74.68156433105469,
+        "advance": {
+          "parameter": 0.5416319370269775,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          21.818742752075195,
+          21.818742752075195,
+          35.2266731262207,
+          35.2266731262207,
+          48.284210205078125,
+          74.88789367675781,
+          74.88789367675781,
+          131.0649871826172,
+          161.2696075439453,
+          201.62843322753906
+        ],
+        "parameter": 0.4324003756046295,
+        "direction": 0,
+        "travel": 29.330272674560547,
+        "inverseDistance": 124.99613952636719
+      },
+      "expected": {
+        "distance": 39.45736312866211,
+        "advance": {
+          "parameter": 0.577069878578186,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.7891969084739685,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          37.669979095458984,
+          52.60382080078125,
+          77.51249694824219,
+          95.27762603759766,
+          128.13323974609375,
+          161.9250946044922,
+          182.5591583251953,
+          235.01551818847656,
+          246.2018280029297,
+          289.75677490234375
+        ],
+        "parameter": 0.734930694103241,
+        "direction": 1,
+        "travel": 93.42057037353516,
+        "inverseDistance": 2.788119077682495
+      },
+      "expected": {
+        "distance": 88.87423706054688,
+        "advance": {
+          "parameter": 0.43708452582359314,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.9935986399650574,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          56.74138641357422,
+          60.604896545410156,
+          60.604896545410156,
+          83.38229370117188,
+          110.56388854980469,
+          122.8004379272461,
+          180.9829864501953,
+          218.55889892578125,
+          260.45989990234375,
+          297.4252014160156
+        ],
+        "parameter": 0.28773775696754456,
+        "direction": 0,
+        "travel": 43.72462844848633,
+        "inverseDistance": 270.14508056640625
+      },
+      "expected": {
+        "distance": 60.604896545410156,
+        "advance": {
+          "parameter": 0.4770640432834625,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.9262007474899292,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          55.01356887817383,
+          92.83968353271484,
+          150.52099609375,
+          176.64712524414062,
+          181.46485900878906,
+          228.49757385253906,
+          256.7029724121094,
+          278.1139831542969,
+          278.1139831542969
+        ],
+        "parameter": 0.4172653257846832,
+        "direction": 1,
+        "travel": 43.299903869628906,
+        "inverseDistance": 41.05498123168945
+      },
+      "expected": {
+        "distance": 123.08222961425781,
+        "advance": {
+          "parameter": 0.33275264501571655,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.7303538918495178,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          54.35898208618164,
+          68.5608901977539,
+          68.5608901977539,
+          103.74562072753906,
+          140.08187866210938,
+          178.2141876220703,
+          179.48863220214844,
+          190.40179443359375,
+          211.05694580078125,
+          230.5348358154297
+        ],
+        "parameter": 1.0581095218658447,
+        "direction": 0,
+        "travel": 9.923189163208008,
+        "inverseDistance": 214.51776123046875
+      },
+      "expected": {
+        "distance": 230.5348358154297,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 9.923187255859375
+        },
+        "inverse": {
+          "parameter": 0.9177679419517517,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          32.798397064208984,
+          49.694007873535156,
+          49.694007873535156,
+          106.43880462646484,
+          120.34940338134766,
+          143.3946075439453,
+          183.45774841308594,
+          230.67031860351562,
+          230.67031860351562,
+          247.031982421875
+        ],
+        "parameter": 0.9194271564483643,
+        "direction": 1,
+        "travel": 30.333663940429688,
+        "inverseDistance": 126.37569427490234
+      },
+      "expected": {
+        "distance": 13.183063507080078,
+        "advance": {
+          "parameter": 0.7424834370613098,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.5013316869735718,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          17.7382869720459,
+          58.67961502075195,
+          68.10994720458984,
+          120.55351257324219,
+          132.6172637939453,
+          143.1088409423828,
+          159.9905548095703,
+          180.60032653808594,
+          203.1387481689453,
+          211.0078582763672
+        ],
+        "parameter": 0.20441237092018127,
+        "direction": 0,
+        "travel": 24.54391860961914,
+        "inverseDistance": 146.7977294921875
+      },
+      "expected": {
+        "distance": 59.0957145690918,
+        "advance": {
+          "parameter": 0.32961219549179077,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.62185138463974,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          34.099884033203125,
+          61.096065521240234,
+          84.7823486328125,
+          137.730224609375,
+          137.730224609375,
+          139.7383270263672,
+          198.68907165527344,
+          239.46688842773438,
+          298.06793212890625
+        ],
+        "parameter": 0.7205440998077393,
+        "direction": 1,
+        "travel": 104.92549896240234,
+        "inverseDistance": 95.96439361572266
+      },
+      "expected": {
+        "distance": 146.21868896484375,
+        "advance": {
+          "parameter": 0.24750246107578278,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.8083733916282654,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          39.97837829589844,
+          73.44158935546875,
+          116.96537017822266,
+          116.96537017822266,
+          157.18548583984375,
+          168.02386474609375,
+          192.34512329101562,
+          231.7796173095703,
+          266.3408508300781
+        ],
+        "parameter": 0.5825269222259521,
+        "direction": 0,
+        "travel": 96.20804595947266,
+        "inverseDistance": 266.3408508300781
+      },
+      "expected": {
+        "distance": 150.1577911376953,
+        "advance": {
+          "parameter": 0.9422040581703186,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          3.3117542266845703,
+          23.749969482421875,
+          23.749969482421875,
+          61.10010528564453,
+          62.89511489868164,
+          112.774658203125,
+          158.62149047851562,
+          158.62149047851562,
+          168.16978454589844
+        ],
+        "parameter": 0.7643458843231201,
+        "direction": 1,
+        "travel": 63.49258041381836,
+        "inverseDistance": 20.746992111206055
+      },
+      "expected": {
+        "distance": 25.89457130432129,
+        "advance": {
+          "parameter": 0.6318517327308655,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.7755736708641052,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          46.62771224975586,
+          78.2048568725586,
+          109.25234985351562,
+          127.25575256347656,
+          158.347412109375,
+          204.65899658203125,
+          204.65899658203125,
+          222.1416015625,
+          222.1416015625
+        ],
+        "parameter": 1.0713465213775635,
+        "direction": 0,
+        "travel": 61.01043701171875,
+        "inverseDistance": 194.8943328857422
+      },
+      "expected": {
+        "distance": 222.1416015625,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 61.01043701171875
+        },
+        "inverse": {
+          "parameter": 0.6789153218269348,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          12.241965293884277,
+          52.12791061401367,
+          65.97879791259766,
+          65.97879791259766,
+          95.07887268066406,
+          151.80816650390625,
+          193.25559997558594,
+          237.0966796875,
+          237.0966796875,
+          244.94813537597656
+        ],
+        "parameter": 0.8740297555923462,
+        "direction": 1,
+        "travel": 65.57052612304688,
+        "inverseDistance": 90.64274597167969
+      },
+      "expected": {
+        "distance": 7.8514556884765625,
+        "advance": {
+          "parameter": 0.6475734710693359,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.6060250401496887,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          32.063743591308594,
+          49.9318733215332,
+          100.3368148803711,
+          118.76213836669922,
+          137.5084686279297,
+          185.22061157226562,
+          185.22061157226562,
+          185.22061157226562,
+          185.22061157226562,
+          215.59548950195312
+        ],
+        "parameter": 0.41460055112838745,
+        "direction": 0,
+        "travel": 61.3078498840332,
+        "inverseDistance": 209.0841827392578
+      },
+      "expected": {
+        "distance": 121.49920654296875,
+        "advance": {
+          "parameter": 0.5949414372444153,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.9785635471343994,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          6.776029109954834,
+          6.776029109954834,
+          63.36383056640625,
+          121.10714721679688,
+          163.2378387451172,
+          215.7237091064453,
+          223.6197509765625,
+          244.013916015625,
+          260.9672546386719
+        ],
+        "parameter": -0.09311140328645706,
+        "direction": 1,
+        "travel": 96.41944885253906,
+        "inverseDistance": 101.36868286132812
+      },
+      "expected": {
+        "distance": 260.9672546386719,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 96.41946411132812
+        },
+        "inverse": {
+          "parameter": 0.5913619995117188,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          48.71665573120117,
+          102.46188354492188,
+          107.73365020751953,
+          165.3026123046875,
+          165.3026123046875,
+          182.4148406982422,
+          241.6581573486328,
+          299.3935852050781,
+          306.34759521484375,
+          318.0518798828125
+        ],
+        "parameter": 0.5488360524177551,
+        "direction": 0,
+        "travel": 97.28955841064453,
+        "inverseDistance": -10.900148391723633
+      },
+      "expected": {
+        "distance": 173.6595458984375,
+        "advance": {
+          "parameter": 0.7507330179214478,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 10.900148391723633
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          5.824498653411865,
+          52.783538818359375,
+          52.783538818359375,
+          54.58966064453125,
+          98.88507080078125,
+          144.72459411621094,
+          175.2180633544922,
+          230.98861694335938,
+          262.8682861328125,
+          312.5160827636719
+        ],
+        "parameter": 1.0399444103240967,
+        "direction": 1,
+        "travel": 31.52675437927246,
+        "inverseDistance": 34.45542526245117
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.9364991784095764,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.9306002855300903,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          53.86693572998047,
+          53.86693572998047,
+          79.25872802734375,
+          128.86831665039062,
+          148.9503631591797,
+          167.06900024414062,
+          167.06900024414062,
+          167.06900024414062,
+          226.17494201660156,
+          239.0354461669922
+        ],
+        "parameter": 0.9804469347000122,
+        "direction": 0,
+        "travel": 72.61497497558594,
+        "inverseDistance": 215.19650268554688
+      },
+      "expected": {
+        "distance": 236.52081298828125,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 70.10035705566406
+        },
+        "inverse": {
+          "parameter": 0.8814258575439453,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          36.13229751586914,
+          71.29949188232422,
+          95.96534729003906,
+          109.15186309814453,
+          109.15186309814453,
+          135.7100067138672,
+          167.38601684570312,
+          194.71788024902344,
+          246.52786254882812,
+          286.0677490234375
+        ],
+        "parameter": 0.24923115968704224,
+        "direction": 1,
+        "travel": 111.60993194580078,
+        "inverseDistance": 286.0677490234375
+      },
+      "expected": {
+        "distance": 202.62496948242188,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 28.167144775390625
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          49.95744323730469,
+          96.93295288085938,
+          123.5426254272461,
+          169.95260620117188,
+          214.11599731445312,
+          263.6357116699219,
+          263.6357116699219,
+          263.6357116699219,
+          270.9466552734375,
+          270.9466552734375
+        ],
+        "parameter": 0.04560810327529907,
+        "direction": 0,
+        "travel": 64.55610656738281,
+        "inverseDistance": 105.01919555664062
+      },
+      "expected": {
+        "distance": 22.784643173217773,
+        "advance": {
+          "parameter": 0.179580420255661,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.2303883582353592,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          18.606277465820312,
+          61.89809799194336,
+          120.84867858886719,
+          125.3926773071289,
+          140.9447021484375,
+          182.5318603515625,
+          215.99171447753906,
+          227.23374938964844,
+          263.69500732421875,
+          309.40362548828125
+        ],
+        "parameter": 0.026363274082541466,
+        "direction": 1,
+        "travel": 123.48678588867188,
+        "inverseDistance": 210.14573669433594
+      },
+      "expected": {
+        "distance": 304.4984130859375,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 118.58157348632812
+        },
+        "inverse": {
+          "parameter": 0.26337477564811707,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          59.24500274658203,
+          99.13553619384766,
+          144.10850524902344,
+          179.354248046875,
+          219.09207153320312,
+          240.9671173095703,
+          260.1175537109375,
+          260.1175537109375,
+          270.16632080078125,
+          270.16632080078125
+        ],
+        "parameter": 0.12336128950119019,
+        "direction": 0,
+        "travel": 68.63996887207031,
+        "inverseDistance": 35.2801513671875
+      },
+      "expected": {
+        "distance": 68.5639419555664,
+        "advance": {
+          "parameter": 0.28464725613594055,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.05954958125948906,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          41.78113555908203,
+          83.25552368164062,
+          83.25552368164062,
+          135.0015869140625,
+          182.4938201904297,
+          233.56329345703125,
+          245.69122314453125,
+          290.6031188964844,
+          343.8684387207031,
+          387.4627685546875
+        ],
+        "parameter": 1.0315673351287842,
+        "direction": 1,
+        "travel": 72.8056869506836,
+        "inverseDistance": 76.59567260742188
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.8451588153839111,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.8380435109138489,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          51.444522857666016,
+          102.36091613769531,
+          158.92295837402344,
+          203.33865356445312,
+          233.38819885253906,
+          239.19381713867188,
+          267.82159423828125,
+          318.5998840332031,
+          326.2862854003906,
+          356.62579345703125
+        ],
+        "parameter": 0.4632917046546936,
+        "direction": 0,
+        "travel": 14.08859634399414,
+        "inverseDistance": 300.1315612792969
+      },
+      "expected": {
+        "distance": 222.35751342773438,
+        "advance": {
+          "parameter": 0.552671492099762,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.7636294960975647,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          23.551734924316406,
+          52.226802825927734,
+          111.30435180664062,
+          111.30435180664062,
+          140.32464599609375,
+          165.61993408203125,
+          214.4645233154297,
+          237.48033142089844,
+          295.8211669921875,
+          325.51275634765625
+        ],
+        "parameter": 0.9107483625411987,
+        "direction": 1,
+        "travel": 74.81216430664062,
+        "inverseDistance": 341.6155090332031
+      },
+      "expected": {
+        "distance": 26.500240325927734,
+        "advance": {
+          "parameter": 0.7423006296157837,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 16.102752685546875
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          47.839725494384766,
+          47.839725494384766,
+          56.59032440185547,
+          108.45111846923828,
+          137.12669372558594,
+          158.20217895507812,
+          179.74879455566406,
+          179.74879455566406,
+          180.40928649902344,
+          209.17112731933594
+        ],
+        "parameter": 0.5093212723731995,
+        "direction": 0,
+        "travel": 5.945221900939941,
+        "inverseDistance": 109.82072448730469
+      },
+      "expected": {
+        "distance": 139.09120178222656,
+        "advance": {
+          "parameter": 0.5375304818153381,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.4047762155532837,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          31.286054611206055,
+          31.286054611206055,
+          62.870758056640625,
+          73.03226470947266,
+          73.03226470947266,
+          86.29499816894531,
+          135.9048309326172,
+          164.1543426513672,
+          187.7118377685547,
+          232.96839904785156
+        ],
+        "parameter": 0.11579570919275284,
+        "direction": 1,
+        "travel": 44.3697624206543,
+        "inverseDistance": 43.03369903564453
+      },
+      "expected": {
+        "distance": 201.68234252929688,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 13.083709716796875
+        },
+        "inverse": {
+          "parameter": 0.9049116969108582,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          56.40741729736328,
+          58.71383285522461,
+          103.86717224121094,
+          105.08541870117188,
+          105.08541870117188,
+          162.07357788085938,
+          162.07357788085938,
+          200.0792694091797,
+          251.04000854492188,
+          251.04000854492188
+        ],
+        "parameter": 0.226201131939888,
+        "direction": 0,
+        "travel": 49.75124740600586,
+        "inverseDistance": 251.04000854492188
+      },
+      "expected": {
+        "distance": 70.54451751708984,
+        "advance": {
+          "parameter": 0.5266903638839722,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          0.0,
+          42.83135986328125,
+          62.392189025878906,
+          103.51779174804688,
+          152.80288696289062,
+          152.80288696289062,
+          163.0138702392578,
+          163.0138702392578,
+          163.0138702392578
+        ],
+        "parameter": 0.6346603035926819,
+        "direction": 1,
+        "travel": 15.705727577209473,
+        "inverseDistance": -2.3966431617736816
+      },
+      "expected": {
+        "distance": 10.210983276367188,
+        "advance": {
+          "parameter": 0.5681329369544983,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 2.3966431617736816
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          47.2772102355957,
+          88.1861572265625,
+          143.91029357910156,
+          161.60031127929688,
+          170.53245544433594,
+          176.22207641601562,
+          235.83314514160156,
+          239.07110595703125,
+          239.07110595703125,
+          244.48240661621094
+        ],
+        "parameter": 0.6468636989593506,
+        "direction": 0,
+        "travel": 79.81153869628906,
+        "inverseDistance": -16.417036056518555
+      },
+      "expected": {
+        "distance": 204.15802001953125,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 39.48713684082031
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 16.417036056518555
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          27.338199615478516,
+          27.338199615478516,
+          27.974882125854492,
+          82.6549072265625,
+          112.09255981445312,
+          160.90809631347656,
+          191.03407287597656,
+          231.33090209960938,
+          231.84918212890625,
+          279.6443176269531
+        ],
+        "parameter": 0.11109822243452072,
+        "direction": 1,
+        "travel": 21.406112670898438,
+        "inverseDistance": -15.850114822387695
+      },
+      "expected": {
+        "distance": 252.30612182617188,
+        "advance": {
+          "parameter": 0.021698951721191406,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 15.850114822387695
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          16.141803741455078,
+          61.14394760131836,
+          80.40064239501953,
+          80.40064239501953,
+          136.82672119140625,
+          169.25320434570312,
+          224.14093017578125,
+          224.5972900390625,
+          242.18930053710938,
+          290.6951599121094
+        ],
+        "parameter": 1.0660359859466553,
+        "direction": 0,
+        "travel": 68.67476654052734,
+        "inverseDistance": 40.08430480957031
+      },
+      "expected": {
+        "distance": 290.6951599121094,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 68.67477416992188
+        },
+        "inverse": {
+          "parameter": 0.15320302546024323,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          51.44297409057617,
+          81.44634246826172,
+          126.44074249267578,
+          178.19100952148438,
+          178.19100952148438,
+          237.0814666748047,
+          257.3620300292969,
+          302.62060546875,
+          355.0743408203125,
+          355.0743408203125
+        ],
+        "parameter": -0.09161493182182312,
+        "direction": 1,
+        "travel": 139.1437530517578,
+        "inverseDistance": 23.736164093017578
+      },
+      "expected": {
+        "distance": 355.0743408203125,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 139.14373779296875
+        },
+        "inverse": {
+          "parameter": 0.8547484278678894,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          0.0,
+          29.34566879272461,
+          29.34566879272461,
+          79.36141967773438,
+          134.11585998535156,
+          180.56362915039062,
+          227.9179229736328,
+          227.9179229736328,
+          263.30078125
+        ],
+        "parameter": 0.24210794270038605,
+        "direction": 0,
+        "travel": 26.01360511779785,
+        "inverseDistance": 156.46612548828125
+      },
+      "expected": {
+        "distance": 12.356856346130371,
+        "advance": {
+          "parameter": 0.41804391145706177,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.6481191515922546,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          11.263354301452637,
+          52.9329948425293,
+          110.00598907470703,
+          165.42271423339844,
+          209.58932495117188,
+          210.9519805908203,
+          252.12466430664062,
+          255.5677947998047,
+          256.6936950683594,
+          293.9134521484375
+        ],
+        "parameter": 0.9530573487281799,
+        "direction": 1,
+        "travel": 7.366123676300049,
+        "inverseDistance": 51.58799743652344
+      },
+      "expected": {
+        "distance": 17.471954345703125,
+        "advance": {
+          "parameter": 0.9332664012908936,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.676199734210968,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          39.030818939208984,
+          43.56148910522461,
+          89.31509399414062,
+          123.81546783447266,
+          152.48094177246094,
+          197.90048217773438,
+          197.90048217773438,
+          205.5647430419922,
+          228.3174591064453,
+          261.9744567871094
+        ],
+        "parameter": 1.0542556047439575,
+        "direction": 0,
+        "travel": 10.862576484680176,
+        "inverseDistance": 28.052507400512695
+      },
+      "expected": {
+        "distance": 261.9744567871094,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 10.862579345703125
+        },
+        "inverse": {
+          "parameter": 0.07187271118164062,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          23.349496841430664,
+          38.48863983154297,
+          38.48863983154297,
+          43.32901382446289,
+          67.09034729003906,
+          90.83293151855469,
+          136.3834991455078,
+          190.72567749023438,
+          190.72567749023438
+        ],
+        "parameter": -0.00718549033626914,
+        "direction": 1,
+        "travel": 56.21224594116211,
+        "inverseDistance": 190.72567749023438
+      },
+      "expected": {
+        "distance": 190.72567749023438,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 56.212249755859375
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          39.32950973510742,
+          61.441650390625,
+          105.53321075439453,
+          149.71878051757812,
+          166.38609313964844,
+          181.98507690429688,
+          188.9268341064453,
+          188.9268341064453,
+          188.9268341064453,
+          188.9268341064453
+        ],
+        "parameter": 0.23430562019348145,
+        "direction": 0,
+        "travel": 47.286651611328125,
+        "inverseDistance": 151.4958038330078
+      },
+      "expected": {
+        "distance": 76.56753540039062,
+        "advance": {
+          "parameter": 0.34146371483802795,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.4106617271900177,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          57.12782287597656,
+          92.80172729492188,
+          92.80172729492188,
+          134.40060424804688,
+          134.40060424804688,
+          148.8524627685547,
+          203.6058807373047,
+          254.4701690673828,
+          254.4701690673828,
+          293.0884704589844
+        ],
+        "parameter": 0.38300132751464844,
+        "direction": 1,
+        "travel": 56.485843658447266,
+        "inverseDistance": 192.36233520507812
+      },
+      "expected": {
+        "distance": 165.75912475585938,
+        "advance": {
+          "parameter": 0.13844738900661469,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.31904956698417664,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          29.69411277770996,
+          29.69411277770996,
+          29.69411277770996,
+          62.84464645385742,
+          62.84464645385742,
+          94.3310775756836,
+          125.29096984863281,
+          125.29096984863281,
+          138.8946533203125,
+          192.85121154785156
+        ],
+        "parameter": -0.041240353137254715,
+        "direction": 0,
+        "travel": 52.9990119934082,
+        "inverseDistance": 110.95915985107422
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.3703002333641052,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.6537084579467773,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          6.402068614959717,
+          47.68455505371094,
+          72.42668151855469,
+          72.42668151855469,
+          72.42668151855469,
+          105.5606689453125,
+          134.80453491210938,
+          139.7167205810547,
+          173.2362518310547,
+          232.0409393310547
+        ],
+        "parameter": 0.6614880561828613,
+        "direction": 1,
+        "travel": 26.68102264404297,
+        "inverseDistance": 45.99638366699219
+      },
+      "expected": {
+        "distance": 108.49879455566406,
+        "advance": {
+          "parameter": 0.5737444162368774,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.921781063079834,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          51.705101013183594,
+          69.57341003417969,
+          96.91485595703125,
+          96.91485595703125,
+          110.66828155517578,
+          110.66828155517578,
+          138.38934326171875,
+          142.08547973632812,
+          171.5790557861328,
+          180.88816833496094
+        ],
+        "parameter": 0.5327240824699402,
+        "direction": 0,
+        "travel": 8.424491882324219,
+        "inverseDistance": 19.474014282226562
+      },
+      "expected": {
+        "distance": 110.66828155517578,
+        "advance": {
+          "parameter": 0.6303902268409729,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.037663623690605164,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          21.99093246459961,
+          21.99093246459961,
+          21.99093246459961,
+          36.85555648803711,
+          36.85555648803711,
+          96.58311462402344,
+          105.53456115722656,
+          105.53456115722656,
+          148.7890625,
+          165.24867248535156
+        ],
+        "parameter": 0.9241209030151367,
+        "direction": 1,
+        "travel": 5.788051605224609,
+        "inverseDistance": 155.9407501220703
+      },
+      "expected": {
+        "distance": 12.489409446716309,
+        "advance": {
+          "parameter": 0.8957973718643188,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.04232616350054741,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          15.545736312866211,
+          56.95119857788086,
+          82.41048431396484,
+          108.77470397949219,
+          124.94812774658203,
+          161.32843017578125,
+          186.35549926757812,
+          187.43519592285156,
+          187.43519592285156,
+          232.94786071777344
+        ],
+        "parameter": 0.4821111559867859,
+        "direction": 0,
+        "travel": 66.9531478881836,
+        "inverseDistance": 94.69123077392578
+      },
+      "expected": {
+        "distance": 122.05488586425781,
+        "advance": {
+          "parameter": 0.9034558534622192,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.3465811312198639,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          52.532569885253906,
+          52.532569885253906,
+          70.75125885009766,
+          73.8445053100586,
+          87.69340515136719,
+          124.75076293945312,
+          124.75076293945312,
+          164.1873321533203,
+          218.58535766601562,
+          229.68197631835938
+        ],
+        "parameter": 0.7090234160423279,
+        "direction": 1,
+        "travel": 71.12638854980469,
+        "inverseDistance": 96.15762329101562
+      },
+      "expected": {
+        "distance": 101.3726806640625,
+        "advance": {
+          "parameter": 0.2255251407623291,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.7222473621368408,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          49.78368377685547,
+          49.78368377685547,
+          59.65985107421875,
+          70.25025177001953,
+          113.55903625488281,
+          113.98270416259766,
+          120.66522216796875,
+          168.0526885986328,
+          187.05972290039062,
+          213.83700561523438
+        ],
+        "parameter": 0.9027294516563416,
+        "direction": 0,
+        "travel": 68.17791748046875,
+        "inverseDistance": 213.83700561523438
+      },
+      "expected": {
+        "distance": 187.79058837890625,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 42.131500244140625
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          3.561183214187622,
+          17.92057991027832,
+          70.85580444335938,
+          85.02838134765625,
+          136.19842529296875,
+          188.41497802734375,
+          188.41497802734375,
+          211.35243225097656,
+          251.24444580078125,
+          310.4436950683594
+        ],
+        "parameter": 0.7991116642951965,
+        "direction": 1,
+        "travel": 95.49605560302734,
+        "inverseDistance": 105.30464935302734
+      },
+      "expected": {
+        "distance": 99.2950210571289,
+        "advance": {
+          "parameter": 0.45984798669815063,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.7729116082191467,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.6824498772621155,
+          59.52056884765625,
+          67.90250396728516,
+          76.23516082763672,
+          103.2264633178711,
+          136.66184997558594,
+          178.96595764160156,
+          178.96595764160156,
+          237.7825164794922,
+          284.0018310546875
+        ],
+        "parameter": 0.4380321204662323,
+        "direction": 0,
+        "travel": 99.20044708251953,
+        "inverseDistance": 17.488927841186523
+      },
+      "expected": {
+        "distance": 86.50052642822266,
+        "advance": {
+          "parameter": 0.8114508986473083,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.12856392562389374,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          13.771346092224121,
+          67.84933471679688,
+          67.84933471679688,
+          87.38995361328125,
+          87.38995361328125,
+          87.38995361328125,
+          141.44842529296875,
+          186.47166442871094,
+          239.68443298339844,
+          296.59912109375
+        ],
+        "parameter": 0.4239680767059326,
+        "direction": 1,
+        "travel": 62.08657455444336,
+        "inverseDistance": 92.439453125
+      },
+      "expected": {
+        "distance": 209.20916748046875,
+        "advance": {
+          "parameter": 0.1213248074054718,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.8332402110099792,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          3.4492597579956055,
+          3.4492597579956055,
+          23.683963775634766,
+          35.6046142578125,
+          37.2137565612793,
+          75.45307159423828,
+          87.58615112304688,
+          117.06204223632812,
+          117.06204223632812,
+          147.64158630371094
+        ],
+        "parameter": 0.8780991435050964,
+        "direction": 0,
+        "travel": 16.528032302856445,
+        "inverseDistance": 117.05934143066406
+      },
+      "expected": {
+        "distance": 117.06204223632812,
+        "advance": {
+          "parameter": 0.9540493488311768,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.7999908328056335,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          20.00582504272461,
+          38.847476959228516,
+          89.72530364990234,
+          142.2423095703125,
+          142.2423095703125,
+          142.277099609375,
+          152.55020141601562,
+          152.55020141601562,
+          162.51841735839844,
+          169.04141235351562
+        ],
+        "parameter": 0.05730300024151802,
+        "direction": 1,
+        "travel": 3.7377846240997314,
+        "inverseDistance": 117.1380386352539
+      },
+      "expected": {
+        "distance": 157.5774688720703,
+        "advance": {
+          "parameter": 0.03861955925822258,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.2256612777709961,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          38.04479217529297,
+          83.70069122314453,
+          110.06275177001953,
+          150.568603515625,
+          197.19349670410156,
+          222.9823760986328,
+          222.9823760986328,
+          267.9494934082031,
+          293.7488708496094,
+          312.3948974609375
+        ],
+        "parameter": 0.9690793752670288,
+        "direction": 0,
+        "travel": 109.91495513916016,
+        "inverseDistance": 313.1611022949219
+      },
+      "expected": {
+        "distance": 306.6294250488281,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 104.14947509765625
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 0.766204833984375
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          10.708111763000488,
+          38.510589599609375,
+          70.82600402832031,
+          95.30815124511719,
+          117.2241439819336,
+          135.9615936279297,
+          139.45362854003906,
+          198.07823181152344,
+          257.767578125,
+          284.497314453125
+        ],
+        "parameter": 0.6288461685180664,
+        "direction": 1,
+        "travel": 39.423709869384766,
+        "inverseDistance": 205.5469512939453
+      },
+      "expected": {
+        "distance": 147.5283966064453,
+        "advance": {
+          "parameter": 0.4102073907852173,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.3331848382949829,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          10.701128959655762,
+          19.378488540649414,
+          43.63405227661133,
+          60.1912727355957,
+          60.1912727355957,
+          65.98054504394531,
+          125.26915740966797,
+          125.26915740966797,
+          143.54714965820312
+        ],
+        "parameter": 0.4412349760532379,
+        "direction": 0,
+        "travel": 3.6256773471832275,
+        "inverseDistance": 32.19125747680664
+      },
+      "expected": {
+        "distance": 50.46141815185547,
+        "advance": {
+          "parameter": 0.4631328582763672,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.35282406210899353,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          50.604331970214844,
+          83.20355224609375,
+          123.62663269042969,
+          123.62663269042969,
+          151.24771118164062,
+          165.61094665527344,
+          216.68051147460938,
+          216.68051147460938,
+          264.61663818359375,
+          311.2274169921875
+        ],
+        "parameter": 1.0266648530960083,
+        "direction": 1,
+        "travel": 10.530314445495605,
+        "inverseDistance": 311.2274169921875
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.9774079918861389,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          5.286752223968506,
+          5.286752223968506,
+          12.367659568786621,
+          63.329429626464844,
+          70.35722351074219,
+          70.35722351074219,
+          129.2023468017578,
+          142.0031280517578,
+          191.15188598632812
+        ],
+        "parameter": 0.3212079107761383,
+        "direction": 0,
+        "travel": 11.875153541564941,
+        "inverseDistance": -17.501331329345703
+      },
+      "expected": {
+        "distance": 6.788464069366455,
+        "advance": {
+          "parameter": 0.4123542904853821,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 17.501331329345703
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          52.30571365356445,
+          100.66858673095703,
+          128.1852569580078,
+          146.37939453125,
+          146.37939453125,
+          204.7027130126953,
+          212.886962890625,
+          217.82077026367188,
+          252.5852508544922,
+          264.4317321777344
+        ],
+        "parameter": 0.18445131182670593,
+        "direction": 1,
+        "travel": 25.33466911315918,
+        "inverseDistance": 48.037784576416016
+      },
+      "expected": {
+        "distance": 171.28294372558594,
+        "advance": {
+          "parameter": 0.1320667713880539,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.771080732345581,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          31.143207550048828,
+          55.14142608642578,
+          66.74433135986328,
+          88.91920471191406,
+          119.57539367675781,
+          119.57539367675781,
+          170.5058135986328,
+          170.5058135986328,
+          170.5058135986328
+        ],
+        "parameter": 0.47300955653190613,
+        "direction": 0,
+        "travel": 13.152240753173828,
+        "inverseDistance": 161.78204345703125
+      },
+      "expected": {
+        "distance": 82.9341049194336,
+        "advance": {
+          "parameter": 0.5233790874481201,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.7828711867332458,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          26.872323989868164,
+          64.73098754882812,
+          119.6611557006836,
+          133.33482360839844,
+          134.43492126464844,
+          152.00271606445312,
+          157.1256866455078,
+          167.99386596679688,
+          227.41868591308594,
+          273.5660095214844
+        ],
+        "parameter": 1.091888189315796,
+        "direction": 1,
+        "travel": 7.062199592590332,
+        "inverseDistance": 271.8184509277344
+      },
+      "expected": {
+        "distance": 0.0,
+        "advance": {
+          "parameter": 0.9846963882446289,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.006503172218799591,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          21.84229850769043,
+          41.750022888183594,
+          78.36456298828125,
+          81.56876373291016,
+          81.56876373291016,
+          109.928955078125,
+          164.34349060058594,
+          217.41265869140625,
+          235.3180694580078
+        ],
+        "parameter": 0.6079012155532837,
+        "direction": 0,
+        "travel": 8.049266815185547,
+        "inverseDistance": 255.2518310546875
+      },
+      "expected": {
+        "distance": 83.80955505371094,
+        "advance": {
+          "parameter": 0.6362835168838501,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 19.933761596679688
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          59.996585845947266,
+          82.07714080810547,
+          100.79367065429688,
+          129.7931365966797,
+          175.20863342285156,
+          233.49476623535156,
+          291.8499450683594,
+          327.37109375,
+          327.37109375
+        ],
+        "parameter": 0.6935035586357117,
+        "direction": 1,
+        "travel": 125.7276840209961,
+        "inverseDistance": 129.72264099121094
+      },
+      "expected": {
+        "distance": 97.6628646850586,
+        "advance": {
+          "parameter": 0.4109894037246704,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.63849937915802,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          57.35708236694336,
+          109.69921112060547,
+          109.69921112060547,
+          157.40579223632812,
+          172.29258728027344,
+          231.70272827148438,
+          289.5547790527344,
+          289.5547790527344,
+          289.5547790527344,
+          299.25439453125
+        ],
+        "parameter": 0.9649462103843689,
+        "direction": 0,
+        "travel": 81.4189224243164,
+        "inverseDistance": 263.1718444824219
+      },
+      "expected": {
+        "distance": 295.85430908203125,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 78.01882934570312
+        },
+        "inverse": {
+          "parameter": 0.6543958783149719,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          0.0,
+          23.193340301513672,
+          46.82288360595703,
+          46.82288360595703,
+          46.82288360595703,
+          46.82288360595703,
+          84.11150360107422,
+          84.11150360107422,
+          86.262939453125
+        ],
+        "parameter": 0.16070453822612762,
+        "direction": 1,
+        "travel": 2.028625726699829,
+        "inverseDistance": 19.579076766967773
+      },
+      "expected": {
+        "distance": 86.262939453125,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 2.02862548828125
+        },
+        "inverse": {
+          "parameter": 0.7532628774642944,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          31.19449806213379,
+          31.19449806213379,
+          37.496517181396484,
+          86.19831085205078,
+          108.03350830078125,
+          162.97906494140625,
+          162.97906494140625,
+          169.67469787597656,
+          220.30125427246094,
+          262.4410095214844
+        ],
+        "parameter": 0.07433554530143738,
+        "direction": 0,
+        "travel": 13.046863555908203,
+        "inverseDistance": 262.4410095214844
+      },
+      "expected": {
+        "distance": 23.188600540161133,
+        "advance": {
+          "parameter": 0.27998971939086914,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          15.780827522277832,
+          58.21969223022461,
+          110.5798110961914,
+          145.68478393554688,
+          154.48147583007812,
+          172.12225341796875,
+          172.12225341796875,
+          195.88279724121094,
+          219.2920379638672,
+          274.42071533203125
+        ],
+        "parameter": 0.28059104084968567,
+        "direction": 1,
+        "travel": 34.74557876586914,
+        "inverseDistance": 247.7030792236328
+      },
+      "expected": {
+        "distance": 174.0034637451172,
+        "advance": {
+          "parameter": 0.2142322063446045,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.12577073276042938,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          36.93804168701172,
+          71.36038970947266,
+          113.88285827636719,
+          145.6221466064453,
+          152.00457763671875,
+          191.83612060546875,
+          208.3471221923828,
+          208.3471221923828,
+          226.19129943847656,
+          239.34169006347656
+        ],
+        "parameter": 0.053796663880348206,
+        "direction": 0,
+        "travel": 85.53255462646484,
+        "inverseDistance": 233.39639282226562
+      },
+      "expected": {
+        "distance": 19.87143325805664,
+        "advance": {
+          "parameter": 0.2800602614879608,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.9547899961471558,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          28.93259048461914,
+          70.55592346191406,
+          111.96037292480469,
+          111.96037292480469,
+          144.38534545898438,
+          155.56996154785156,
+          199.06756591796875,
+          248.17645263671875,
+          259.91033935546875,
+          273.74761962890625
+        ],
+        "parameter": 0.7048121690750122,
+        "direction": 1,
+        "travel": 87.31201934814453,
+        "inverseDistance": 63.223472595214844
+      },
+      "expected": {
+        "distance": 72.31684875488281,
+        "advance": {
+          "parameter": 0.40665650367736816,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.7233289480209351,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          4.7602620124816895,
+          20.438213348388672,
+          39.30940628051758,
+          97.18499755859375,
+          108.20469665527344,
+          113.03056335449219,
+          113.03056335449219,
+          168.23130798339844,
+          180.6693572998047,
+          211.78582763671875
+        ],
+        "parameter": 0.1314985752105713,
+        "direction": 0,
+        "travel": 45.803462982177734,
+        "inverseDistance": 204.7297821044922
+      },
+      "expected": {
+        "distance": 9.698593139648438,
+        "advance": {
+          "parameter": 0.32797837257385254,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.9773237705230713,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          52.60952377319336,
+          52.60952377319336,
+          52.60952377319336,
+          63.63934326171875,
+          123.31029510498047,
+          176.88174438476562,
+          185.3372802734375,
+          245.0663299560547,
+          245.0663299560547,
+          250.6581573486328
+        ],
+        "parameter": 0.6798437833786011,
+        "direction": 1,
+        "travel": 54.658443450927734,
+        "inverseDistance": 75.11652374267578
+      },
+      "expected": {
+        "distance": 67.02519226074219,
+        "advance": {
+          "parameter": 0.5105732679367065,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.5974984765052795,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          2.421501636505127,
+          19.02789878845215,
+          19.02789878845215,
+          59.96087646484375,
+          73.80795288085938,
+          132.12826538085938,
+          142.45535278320312,
+          160.59359741210938,
+          160.59359741210938,
+          160.59359741210938
+        ],
+        "parameter": 0.9448359608650208,
+        "direction": 0,
+        "travel": 11.883293151855469,
+        "inverseDistance": 134.15029907226562
+      },
+      "expected": {
+        "distance": 160.59359741210938,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 11.88330078125
+        },
+        "inverse": {
+          "parameter": 0.6195799112319946,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          44.95651626586914,
+          102.1211929321289,
+          156.4858856201172,
+          168.17242431640625,
+          186.00685119628906,
+          226.11239624023438,
+          280.9435119628906,
+          280.9435119628906,
+          280.9435119628906,
+          295.82000732421875
+        ],
+        "parameter": 0.11545360833406448,
+        "direction": 1,
+        "travel": 75.26495361328125,
+        "inverseDistance": 9.569527626037598
+      },
+      "expected": {
+        "distance": 242.0294952392578,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 21.47442626953125
+        },
+        "inverse": {
+          "parameter": 0.9356734752655029,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          47.64051055908203,
+          70.05523681640625,
+          100.98123931884766,
+          105.48173522949219,
+          129.4213409423828,
+          129.4213409423828,
+          181.8904266357422,
+          226.17861938476562,
+          264.6400146484375,
+          278.68865966796875
+        ],
+        "parameter": 0.4693872332572937,
+        "direction": 0,
+        "travel": 20.752906799316406,
+        "inverseDistance": 127.06136322021484
+      },
+      "expected": {
+        "distance": 122.09276580810547,
+        "advance": {
+          "parameter": 0.6255852580070496,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.49014195799827576,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          0.0,
+          49.26774597167969,
+          91.07881927490234,
+          145.87681579589844,
+          194.3001251220703,
+          205.501953125,
+          252.86648559570312,
+          252.86648559570312,
+          277.1453552246094
+        ],
+        "parameter": 0.42863860726356506,
+        "direction": 1,
+        "travel": 35.853721618652344,
+        "inverseDistance": 277.1453552246094
+      },
+      "expected": {
+        "distance": 170.37315368652344,
+        "advance": {
+          "parameter": 0.35178229212760925,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          5.272355556488037,
+          23.669145584106445,
+          79.05082702636719,
+          104.04402160644531,
+          106.4018783569336,
+          139.51734924316406,
+          139.51734924316406,
+          175.64283752441406,
+          195.9860076904297,
+          213.74127197265625
+        ],
+        "parameter": 0.5852588415145874,
+        "direction": 0,
+        "travel": 48.548309326171875,
+        "inverseDistance": 168.28427124023438
+      },
+      "expected": {
+        "distance": 134.6357421875,
+        "advance": {
+          "parameter": 0.8370699882507324,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.7796305418014526,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          27.90761375427246,
+          27.90761375427246,
+          59.1994514465332,
+          83.57410430908203,
+          132.06796264648438,
+          143.60714721679688,
+          159.00311279296875,
+          159.00311279296875,
+          163.32115173339844
+        ],
+        "parameter": 0.5303968787193298,
+        "direction": 1,
+        "travel": 62.45144271850586,
+        "inverseDistance": -1.4680718183517456
+      },
+      "expected": {
+        "distance": 65.00642395019531,
+        "advance": {
+          "parameter": 0.32542410492897034,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 1.4680718183517456
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          52.304080963134766,
+          95.87177276611328,
+          95.87177276611328,
+          95.87177276611328,
+          138.426025390625,
+          189.47291564941406,
+          239.1188507080078,
+          239.1188507080078,
+          244.97296142578125,
+          290.3400573730469
+        ],
+        "parameter": 0.9096682667732239,
+        "direction": 0,
+        "travel": 11.126888275146484,
+        "inverseDistance": 33.441497802734375
+      },
+      "expected": {
+        "distance": 249.35916137695312,
+        "advance": {
+          "parameter": 0.9341946244239807,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.06393668800592422,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          35.57093811035156,
+          35.57093811035156,
+          39.46510314941406,
+          39.46510314941406,
+          52.73688888549805,
+          52.73688888549805,
+          52.73688888549805,
+          102.2436752319336,
+          123.1131362915039,
+          154.3338623046875
+        ],
+        "parameter": 0.869982123374939,
+        "direction": 1,
+        "travel": 39.292484283447266,
+        "inverseDistance": 0.4676263630390167
+      },
+      "expected": {
+        "distance": 37.48529815673828,
+        "advance": {
+          "parameter": 0.7501329183578491,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.9985021948814392,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          0.0,
+          0.0,
+          23.483152389526367,
+          28.968257904052734,
+          29.410661697387695,
+          30.967206954956055,
+          34.54585266113281,
+          92.22562408447266,
+          104.45065307617188,
+          104.45065307617188
+        ],
+        "parameter": 0.976030170917511,
+        "direction": 0,
+        "travel": 10.772640228271484,
+        "inverseDistance": 5.336948394775391
+      },
+      "expected": {
+        "distance": 104.45065307617188,
+        "advance": {
+          "parameter": 1.0,
+          "overflow": 10.77264404296875
+        },
+        "inverse": {
+          "parameter": 0.2227267175912857,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          31.654136657714844,
+          31.654136657714844,
+          73.89105987548828,
+          73.89105987548828,
+          87.38131713867188,
+          101.74067687988281,
+          110.20691680908203,
+          120.75840759277344,
+          132.3061065673828,
+          177.74969482421875
+        ],
+        "parameter": 0.4064115583896637,
+        "direction": 1,
+        "travel": 7.88030481338501,
+        "inverseDistance": 72.18272399902344
+      },
+      "expected": {
+        "distance": 102.99369812011719,
+        "advance": {
+          "parameter": 0.28339046239852905,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.6451947093009949,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          30.329809188842773,
+          75.07933044433594,
+          78.0963134765625,
+          123.7291488647461,
+          136.35980224609375,
+          136.35980224609375,
+          136.35980224609375,
+          179.0515899658203,
+          199.49986267089844,
+          241.7646484375
+        ],
+        "parameter": 0.06028299033641815,
+        "direction": 0,
+        "travel": 9.929598808288574,
+        "inverseDistance": 12.103858947753906
+      },
+      "expected": {
+        "distance": 18.283716201782227,
+        "advance": {
+          "parameter": 0.09302173554897308,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.03990746662020683,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          47.0825309753418,
+          77.63397979736328,
+          129.56552124023438,
+          129.56552124023438,
+          148.47654724121094,
+          168.40806579589844,
+          199.88970947265625,
+          239.2796173095703,
+          296.8110046386719,
+          309.54766845703125
+        ],
+        "parameter": 0.36604252457618713,
+        "direction": 1,
+        "travel": 36.8310661315918,
+        "inverseDistance": 91.1642074584961
+      },
+      "expected": {
+        "distance": 179.98214721679688,
+        "advance": {
+          "parameter": 0.22907766699790955,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.7469505071640015,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          12.352821350097656,
+          13.4562406539917,
+          13.4562406539917,
+          27.98379898071289,
+          53.51581573486328,
+          78.22659301757812,
+          129.9432830810547,
+          144.19615173339844,
+          191.19741821289062,
+          191.19741821289062
+        ],
+        "parameter": 0.547844648361206,
+        "direction": 0,
+        "travel": 32.45349884033203,
+        "inverseDistance": 191.19741821289062
+      },
+      "expected": {
+        "distance": 65.3386001586914,
+        "advance": {
+          "parameter": 0.6378321051597595,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 1.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          45.53437805175781,
+          90.30889892578125,
+          90.30889892578125,
+          98.73714447021484,
+          109.71361541748047,
+          123.33562469482422,
+          162.1428985595703,
+          208.77784729003906,
+          208.77784729003906,
+          208.77784729003906
+        ],
+        "parameter": 0.14566022157669067,
+        "direction": 1,
+        "travel": 69.59938049316406,
+        "inverseDistance": 62.02995300292969
+      },
+      "expected": {
+        "distance": 142.79931640625,
+        "advance": {
+          "parameter": 0.0,
+          "overflow": 3.620849609375
+        },
+        "inverse": {
+          "parameter": 0.6603295803070068,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          22.64878273010254,
+          46.97522735595703,
+          46.97522735595703,
+          102.013916015625,
+          106.4465103149414,
+          151.54966735839844,
+          202.76031494140625,
+          225.78822326660156,
+          279.84271240234375,
+          331.79180908203125
+        ],
+        "parameter": 0.32789942622184753,
+        "direction": 0,
+        "travel": 107.08255004882812,
+        "inverseDistance": 151.4216766357422
+      },
+      "expected": {
+        "distance": 62.3306999206543,
+        "advance": {
+          "parameter": 0.6348825693130493,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.5997162461280823,
+          "overflow": 0.0
+        }
+      }
+    },
+    {
+      "input": {
+        "table": [
+          41.30615997314453,
+          41.30615997314453,
+          79.73699188232422,
+          79.73699188232422,
+          79.73699188232422,
+          85.29871368408203,
+          85.29871368408203,
+          101.30973815917969,
+          113.94699096679688,
+          154.04714965820312
+        ],
+        "parameter": 0.957383930683136,
+        "direction": 1,
+        "travel": 39.468475341796875,
+        "inverseDistance": 119.63007354736328
+      },
+      "expected": {
+        "distance": 17.089126586914062,
+        "advance": {
+          "parameter": 0.7761402726173401,
+          "overflow": 0.0
+        },
+        "inverse": {
+          "parameter": 0.08332189917564392,
+          "overflow": 0.0
+        }
+      }
+    }
+  ]
+}

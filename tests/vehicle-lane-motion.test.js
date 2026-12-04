@@ -1,0 +1,13 @@
+import{test}from'node:test';import assert from'node:assert/strict';import{readFileSync}from'node:fs';import{nativeVehicleLaneMotion}from'../src/vehicle-lane-motion.js';
+const source=JSON.parse(readFileSync(new URL('./fixtures/native-vehicle-lane-motion.json',import.meta.url)));
+test('speed and lane record output match 128 complete original lane updates with only agent lookup supplied',()=>{assert.equal(source.routine,'007339e0');assert.deepEqual(source.providerBoundaries,['00728e30']);assert.equal(source.cases.length,128);for(const[index,row]of source.cases.entries())assert.deepEqual(nativeVehicleLaneMotion(row.input),row.expected,`complete ordinary lane update ${index}`);});
+test('ordinary movement is bound to the original lane routine, speed integrator and half-unit threshold',()=>{const handler=JSON.parse(readFileSync(new URL('../assets/rules/vehicle-handler-source.json',import.meta.url))),motion=handler.ordinaryLaneMotion;assert.equal(handler.sourceCodeSha256,source.sourceCodeSha256);assert.equal(motion.function,source.routine);assert.equal(motion.speedIntegration,'0071db30');assert.equal(motion.agentProvider,source.providerBoundaries[0]);assert.deepEqual(motion.verifiedRawFlags,[0,1,2,3]);assert.equal(motion.stoppingThreshold.value,.5);assert.equal(motion.laneNextParameterOffset,4);});
+test('original half-unit stopping snap follows timer integration and precedes lane travel',()=>{
+ const input={samples:Array.from({length:10},(_,i)=>(i+1)*3),parameter:.5,direction:0,flags:1,currentSpeed:.4,targetSpeed:0,speedChange:0,acceleration:2,delta:.1,elapsed:0,stopCountdown:4,stoppedTime:2,lifetime:1000},before=structuredClone(input),first=nativeVehicleLaneMotion(input);
+ assert.equal(first.currentSpeed,0);assert.equal(first.stopCountdown,5);assert.equal(first.stoppedTime,0);assert.equal(first.nextParameter,.5);assert.deepEqual(input,before);
+ const next=nativeVehicleLaneMotion({...input,...first,parameter:first.nextParameter});assert.equal(next.stopCountdown,Math.fround(5-Math.fround(.1)));assert.equal(next.stoppedTime,Math.fround(.1));
+});
+test('unsupported lifecycle, intersection flags and boundary crossings cannot silently turn into clamped or fabricated routes',()=>{
+ const input={...source.cases[0].input,currentSpeed:30,targetSpeed:30,delta:.1,parameter:.999,samples:Array.from({length:10},(_,i)=>(i+1)*3)},before=structuredClone(input);
+ assert.throws(()=>nativeVehicleLaneMotion(input),/transition/);assert.throws(()=>nativeVehicleLaneMotion({...input,flags:1<<10}),/special flag/);assert.throws(()=>nativeVehicleLaneMotion({...input,stopCountdown:0}),/lifecycle/);assert.throws(()=>nativeVehicleLaneMotion({...input,lifetime:0,elapsed:1}),/expiry/);assert.deepEqual(input,before);
+});
