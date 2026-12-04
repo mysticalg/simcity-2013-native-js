@@ -20,9 +20,22 @@ export class RegionClient extends EventTarget {
       },
       body: body === undefined ? undefined : JSON.stringify(body),
     });
-    const result = await response.json();
-    if (!response.ok)
-      throw Error(result.error || `Region service: ${response.status}`);
+    // Reverse proxies can return HTML error pages before the API is reached.
+    // Decode deliberately so those failures retain a useful status, not a JSON
+    // SyntaxError. The save caller retains its draft and idempotent request ID.
+    const text=await response.text();let result;
+    try{result=JSON.parse(text);}catch{
+      const error=new Error(response.status===413
+        ? 'The save exceeds the server request limit. Your unsaved changes are retained; try Save again after the server is updated.'
+        : response.status===401
+          ? 'Your region session is unavailable. Keep this tab open to retain unsaved changes.'
+          : `The region service returned an unexpected response (HTTP ${response.status}). Your changes are retained; try Save again.`);
+      error.status=response.status;error.code='non_json_response';throw error;
+    }
+    if(!response.ok){const error=new Error(response.status===413
+      ? 'The save exceeds the server request limit. Your unsaved changes are retained.'
+      : result.error||`Region service: ${response.status}`);error.status=response.status;error.code=result.error;throw error;}
+    if(!result||typeof result!=='object')throw Error('The region service returned an invalid response. Your changes are retained.');
     return result;
   }
   async start() {

@@ -1,4 +1,5 @@
 # SimCity (2013) â€” native browser reconstruction
+Version 0.2.38 fixes manual saves failing above 16 KB: the proxy now matches the API’s 2 MB limit, and HTML service failures produce a readable error while retaining the draft and retry ID. Existing open tabs can retry Save without first reloading. [Save fix and verification](docs/save-request-limit.md).
 Version 0.2.37 replaces the 30 FPS draw gate with a drift-resistant 60 FPS active-render target, preserving idle redraw suppression. A controlled RX 580 / Chrome 1600×1000 test increased camera-motion rendering from about 23 to 60 FPS with the same scene. [Measurement and limits](docs/frame-rate.md).
 Version 0.2.36 adds road upgrade/downgrade tools using the original type links, preserving existing junctions and nearby lots. Upgrade pricing remains provisional. [Road actions and source evidence](docs/road-upgrades.md).
 Version 0.2.35 adds owner city reset, optional construction auto-demolish, road-aligned building placement and a bounded snapping grid. Reset is available from the region screen even when a city cannot load. [Controls and limits](docs/construction-tools.md).
