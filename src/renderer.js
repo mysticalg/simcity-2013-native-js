@@ -1,3 +1,4 @@
+import { Interchanges } from "./interchanges.js";
 import { WindRotors } from "./wind-rotors.js";
 import { PlacementPreview } from "./placement-preview.js";
 import { LotTrees } from "./lot-trees.js";
@@ -97,6 +98,7 @@ export class CityView {
     this.roads = new THREE.Group();
     this.lots = new THREE.Group();
     this.scene.add(this.roads, this.lots);
+    this.interchanges = new Interchanges(this.scene);
     this.lotTrees = new LotTrees(this.scene,()=>{this.lastRevision=-1;this.dirty=true});
     this.windRotors=new WindRotors(this.scene,this.catalog,slots=>this.material(slots),()=>{this.lastRevision=-1;this.dirty=true;this.renderer.shadowMap.needsUpdate=true});
     this.cityActive = false;

@@ -41,6 +41,7 @@ async function loadTerrainSite(uid, template = selectedTemplate) {
         return {
           terrain: new HeightField(buffer, site.terrain, manifest),
           roads: bootstrapRoads(paths.curves),
+          units: paths.units,
           ecology,
           manifest,
           site,
@@ -90,7 +91,7 @@ async function refreshCity() {
   city.terrain = layout.terrain;
   city.roadTypes = view.roadTypes;
   if (terrainSite !== terrainKey) {
-    const material = await terrainMaterial(layout, view.renderer);
+    const [material] = await Promise.all([terrainMaterial(layout, view.renderer), view.interchanges.prepare(layout.units)]);
     if (
       site !== selectedSite ||
       region !== selectedRegion ||
@@ -100,6 +101,7 @@ async function refreshCity() {
       return;
     }
     view.setTerrain(layout.terrain, layout.roads, material);
+    view.interchanges.set(layout.units, layout.manifest.seaZ);
     terrainSite = terrainKey;
     setMapOverlay(view.overlayMode ?? 0);
   }
