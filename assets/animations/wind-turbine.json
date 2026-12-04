@@ -1,0 +1,201 @@
+{
+  "controllerProperties": {
+    "0840f516": 2,
+    "0ce1fa3c": [
+      825623898,
+      0,
+      0
+    ],
+    "0d369188": [
+      2420778213,
+      0,
+      0
+    ],
+    "0d3785b3": [
+      0.0,
+      0.05000000074505806
+    ]
+  },
+  "assemblyFingerprint": "5b3f25e91978bf16714946f6758a766aa2988432551d90a89eebfad6b7a62870",
+  "glslSha256": "39db8942fddeadff0b80c5c6828dfb2af210c8ae756e3f829743d6a6a8b839a3",
+  "format": 1,
+  "asset": "d552c1f3-5dc95780",
+  "propertySources": {
+    "00b1b104:40e1c000:593b61d2": {
+      "package": "SimCity_Game.package",
+      "sha256": "0e633cb77638b8a88e74445139b86251f51ac380ff8dbc4af06befd4e33fe629"
+    },
+    "00b1b104:40e1c000:9ec474ff": {
+      "package": "SimCity_Game.package",
+      "sha256": "0d902c30ee77b8041e7129ff8cef682f325dfee8775e38ae1f4252aeb3755150"
+    },
+    "00b1b104:40e1c000:f98bcb35": {
+      "package": "SimCity_Game.package",
+      "sha256": "a723074a16feef05e2a8ee3583fbe7101db0c3c2fade8f8f82f4f3a8c055f2e4"
+    },
+    "00b1b104:40e1c000:c34674d9": {
+      "package": "SimCity_Game.package",
+      "sha256": "754130b4b97f7434c789826d372f07eef48b24c275490d2184529938ef82f806"
+    },
+    "00b1b104:40e1c000:0e82c8d7": {
+      "package": "SimCity_Game.package",
+      "sha256": "aedc067a59abbe1cfa244a5772f4a75dfe08fbf819953f009a7f3be56c1f533c"
+    },
+    "00b1b104:40e1c000:d552c1f3": {
+      "package": "SimCity_Game.package",
+      "sha256": "efe67e0163b652e5cc2f101ed6c5abf464097dbc8f03bbbdde4c78ff2a438bea"
+    },
+    "00b1b104:40e02d00:6baa04bd": {
+      "package": "SimCity_Game.package",
+      "sha256": "9254aecd3db559b655ee8940faa1530812a4004f9e559be96d83d614e553098c"
+    },
+    "00b1b104:40e02d00:b9e5bb7b": {
+      "package": "SimCity_Game.package",
+      "sha256": "3dd86db53313326576b3fabee8a0fe8eff2fa8a8f18e430ea533be79aff524f0"
+    }
+  },
+  "model": {
+    "package": "SimCity_Game.package",
+    "tgi": [
+      "2f4e681b",
+      "00000000",
+      "c6f270e5"
+    ],
+    "sha256": "d5ab42ca566127aa55df4a5cac8320a32e0ff0708d4bbe3eab714ea6b06035cd"
+  },
+  "combinedModel": {
+    "package": "SimCity_Game.package",
+    "tgi": [
+      "2f4e681b",
+      "00000000",
+      "b9e5bb7b"
+    ],
+    "sha256": "17a0c198cc9477a5d2ab30a3de878a761a8bca7a90eca24180c01ad621f54093"
+  },
+  "combinedVerticesEqualParts": true,
+  "clipId": "2a72b9a8",
+  "clip": {
+    "skeleton": "2cc62f0f",
+    "length": 1.1979167461395264,
+    "flags": 1,
+    "fieldC": 0,
+    "field1C": 0,
+    "field24": 12,
+    "channels": [
+      {
+        "id": "7bd05f71",
+        "stride": 32,
+        "components": 257,
+        "keys": [
+          {
+            "time": 0.0,
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "time": 1.1979167461395264,
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      {
+        "id": "a9c561d6",
+        "stride": 32,
+        "components": 257,
+        "keys": [
+          {
+            "time": 0.0,
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "translation": [
+              0.0,
+              5.535999774932861,
+              63.02750015258789
+            ]
+          },
+          {
+            "time": 1.1979167461395264,
+            "rotation": [
+              0.0,
+              0.13052618503570557,
+              0.0,
+              0.9914448857307434
+            ],
+            "translation": [
+              0.0,
+              5.535999774932861,
+              63.02750015258789
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "clipPayload": {
+    "base": 352,
+    "bytes": 336,
+    "sha256": "0ea2fbb9611533f04373446ef61c5f962cf59093854d617531f708eaf404baff"
+  },
+  "shader": {
+    "package": "SimCity_App.package",
+    "tgi": [
+      "0469a3f7",
+      "40212002",
+      "00000002"
+    ],
+    "sha256": "7300404bc278f37468cee8a3a88c207d090812401ad44cde0a2e1a781503f38d",
+    "helpers": [
+      {
+        "name": "float3 rotateQ(",
+        "offset": 161927,
+        "bytes": 124,
+        "sha256": "6b50d5b6c58c7ec6337ab64989bab6e3bc77321a8f1ebfb673a61f7b0ece3f76"
+      },
+      {
+        "name": "float4 unpackAxisAnim(",
+        "offset": 162052,
+        "bytes": 343,
+        "sha256": "bf51325c11d2bd57272f728b7001d175c6d2f03a82783e45e9163387a719d82b"
+      },
+      {
+        "name": "float4 unpackTransAngle(",
+        "offset": 162396,
+        "bytes": 380,
+        "sha256": "c31f10da019cda01dad5f0b16d21ec57bedc99c9d0e18a38951b0c4fd5784f8e"
+      },
+      {
+        "name": "void animMorphRot(",
+        "offset": 162777,
+        "bytes": 990,
+        "sha256": "3ed1eb8dceb0f60097c5117067515cdbaed1e78e5fc56bf1ee49f501578e4e5e"
+      }
+    ]
+  },
+  "limitations": [
+    "Native geometry and explicit-phase shader deformation; automatic native phase control is not established.",
+    "The retained run clip is a bounded interval, not proof of a continuous looping rotation."
+  ]
+}

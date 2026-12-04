@@ -1,3 +1,4 @@
+import { WindRotors } from "./wind-rotors.js";
 import { LotTrees } from "./lot-trees.js";
 import { secondaryVisuals, unitPlacementMatrix } from "./unit-transforms.js";
 import { MAP_MODE_COUNT } from "./resource-maps.js";
@@ -95,6 +96,7 @@ export class CityView {
     this.lots = new THREE.Group();
     this.scene.add(this.roads, this.lots);
     this.lotTrees = new LotTrees(this.scene,()=>{this.lastRevision=-1;this.dirty=true});
+    this.windRotors=new WindRotors(this.scene,this.catalog,slots=>this.material(slots),()=>{this.lastRevision=-1;this.dirty=true;this.renderer.shadowMap.needsUpdate=true});
     this.cityActive = false;
     this.assetsReady = false;
     this.models = new Map();
@@ -137,6 +139,7 @@ export class CityView {
   setTerrain(terrain, roads = [], material) {
     this.terrain = terrain;
     this.lotTrees?.invalidate();
+    this.windRotors?.invalidate();
     const size = 257,
       positions = [],
       indices = [],
@@ -560,7 +563,10 @@ export class CityView {
   }
   sync(city) {
     if (this.lastRevision === city.revision) return;
-    if (this.assetsReady && this.cityActive) this.lotTrees.sync(city,this.terrain);
+    if (this.assetsReady && this.cityActive) {
+      this.lotTrees.sync(city,this.terrain);
+      this.windRotors.sync(city,this.terrain,this.secondaryModels);
+    }
     this.lastRevision = city.revision;
     const roadKey = JSON.stringify(city.roads),
       lotKey = JSON.stringify(
