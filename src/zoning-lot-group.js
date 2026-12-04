@@ -3,12 +3,17 @@
 const f=Math.fround,finite=n=>Number.isFinite(n)&&Number.isFinite(f(n)),uint32=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff;
 const handle=id=>id===null||(typeof id==='string'&&/^[0-9a-f]{16}$/.test(id)&&parseInt(id.slice(8),16)<=0x7fffffff);
 function groupState(group){
-  if(!group||!finite(group.weight)||!finite(group.start)||!finite(group.end)||!uint32(group.categoryMask)||!Array.isArray(group.center)||group.center.length!==3||!group.center.every(finite)||![group.previous,group.next,group.pathId,group.anchorId].every(handle)||!Array.isArray(group.members)||!group.members.every(id=>id!==null&&handle(id))||!Array.isArray(group.parcels)||group.parcels.some(i=>!Number.isInteger(i)||i<0||i>0x7fffffff))throw Error('Invalid native LotGroup state');
+  if(!group||!finite(group.weight)||!finite(group.start)||!finite(group.end)||!uint32(group.categoryMask)||!Array.isArray(group.center)||group.center.length!==3||!group.center.every(finite)||![group.previous,group.next,group.pathId,group.anchorId].every(handle)||!Array.isArray(group.members)||!Array.isArray(group.parcels))throw Error('Invalid native LotGroup state');
+}
+export function validateNativeZoningLotGroupSnapshot(group){
+  groupState(group);
+  if(!group.members.every(id=>id!==null&&handle(id))||group.parcels.some(i=>!Number.isInteger(i)||i<0||i>0x7fffffff))throw Error('Invalid native LotGroup snapshot collections');
 }
 function frontageState(row){
   if(!row||row.id===null||!handle(row.id)||![row.previous,row.next,row.pathId].every(handle)||![row.start,row.end,row.frontageLength].every(finite)||!Array.isArray(row.center)||row.center.length!==3||!row.center.every(finite)||!Array.isArray(row.parcelIndices)||row.parcelIndices.some(i=>!Number.isInteger(i)||i< -1||i>0x7fffffff))throw Error('Invalid native LotGroup frontage');
 }
 function parcelAt(parcels,index){
+  if(!Number.isInteger(index)||index<0||index>0x7fffffff)throw Error('Invalid native LotGroup parcel index');
   const parcel=parcels.get(index);
   if(!parcel||typeof parcel.active!=='boolean'||!uint32(parcel.mask)||!uint32(parcel.references)||!parcel.references)throw Error('Invalid native LotGroup parcel reference');
   return parcel;
@@ -28,6 +33,10 @@ function release(parcels,indices,destroyParcel){for(const index of indices){cons
 export function emptyNativeZoningLotGroup(categoryMask){
   if(!uint32(categoryMask))throw Error('Invalid native LotGroup category mask');
   return {weight:0,previous:null,next:null,start:0,end:0,parcels:[],center:[0,0,0],pathId:null,anchorId:null,members:[],categoryMask};
+}
+export function clearNativeZoningLotGroupParcels(group,parcels,{destroyParcel}={}){
+  groupState(group);preflight(parcels,group.parcels,[],destroyParcel);
+  release(parcels,group.parcels,destroyParcel);group.parcels=[];group.previous=null;group.next=null;
 }
 export function initializeNativeZoningLotGroup(group,frontage,parcels,{destroyParcel}={}){
   groupState(group);frontageState(frontage);

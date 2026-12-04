@@ -53,7 +53,7 @@ export function allocateNativeZoningFrontage(store,{geometry,dimensions,metadata
   const shape=preparedShape(geometry,dimensions,metadata,store);
   const cornerIndices=shape.corners.map(point=>{const index=store.cornerPool.allocate();store.corners[index]=point;return index;});
   const id=store.frontagePool.allocate(),parcelId=store.parcelPool.allocate(),parcelIndex=parseInt(parcelId.slice(8),16);
-  const record={id,pathId:null,pathLength:0,pathAllowed:false,zoneId:0xffffffff,zoneMetrics:[-1,Math.max(...shape.edgeSquared),-1,-1,-1,-1],dimensions:shape.dimensions,field40:f(geometry.field0),field44:f(geometry.field8),color:geometry.color,field54:geometry.field10,processorIndex:-1,groupIndex:-1,area:shape.area,frontageLength:shape.frontageLength,bounds:shape.bounds,previous:null,next:null,start:0,end:0,edgeSquared:shape.edgeSquared,outward:shape.outward,parcelIndices:[],blockedByte:geometry.blockedByte,center:shape.center};
+  const record={id,pathId:null,pathLength:0,pathAllowed:false,zoneId:0xffffffff,zoneMetrics:[-1,Math.max(...shape.edgeSquared),-1,-1,-1,-1],dimensions:shape.dimensions,field40:f(geometry.field0),field44:f(geometry.field8),color:geometry.color,field54:geometry.field10,processorIndex:-1,groupIndex:-1,placedHandle:null,overlaps:[],area:shape.area,frontageLength:shape.frontageLength,bounds:shape.bounds,previous:null,next:null,start:0,end:0,edgeSquared:shape.edgeSquared,outward:shape.outward,parcelIndices:[],blockedByte:geometry.blockedByte,center:shape.center};
   store.frontages.set(id,record);
   const parcel={id:parcelId,corners:shape.order.map(i=>cornerIndices[i]),owner:id,references:0,mask:1};
   store.parcels.set(parcelId,parcel);

@@ -37,6 +37,7 @@ export class NativeZoningGenerationPool{
     return identity(index,this.#values[index]);
   }
   isLive(id){const h=decode(id);return !!h&&h.index<this.#values.length&&(h.generation&1)===0&&this.#values[h.index]===h.generation;}
+  handleAt(index){return Number.isInteger(index)&&index>=0&&index<this.#values.length&&(this.#values[index]&1)===0?identity(index,this.#values[index]):null;}
   release(id){
     if(!this.isLive(id))throw Error('Absent or stale native zoning handle');
     const {index}=decode(id);this.#values[index]++;this.#free.push(index);
