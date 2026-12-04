@@ -189,7 +189,7 @@ function recordDraft(command) {
     previous.value += command.value;
   else draft.push(command);
   $("save").textContent = "Save city *";
-  if(!regionClient?.online)offlinePending=true;
+  if(regionClient?.connectionState==='offline')offlinePending=true;
   persistRecovery();
 }
 function sharedCommand(command) {
@@ -999,7 +999,7 @@ function persistRecovery(){
 }
 function updateConnectionStatus(){
   if(!regionClient)return;
-  $('connection-status').textContent=recoveryConflict?'Cloud city changed or edit access was revoked. Offline work is retained; it will not overwrite the cloud. Export pending work or reopen after resolving the conflict.':!regionClient.online?'Region service unavailable. Cached cities remain playable; pending work stays in this browser and syncs on reconnection.':offlinePending?'Connected. Pending offline work is ready to sync.':'Online region connected. Save manually or enable 5-minute autosave.';
+  $('connection-status').textContent=regionClient.lastError?.status===401?'This guest session is unavailable. Cached work is retained under its original identity; use your previous guest identity to reconnect.':regionClient.connectionState==='checking'?'Checking the region connection. Cached cities are ready to play.':recoveryConflict?'Cloud city changed or edit access was revoked. Offline work is retained; it will not overwrite the cloud. Export pending work or reopen after resolving the conflict.':!regionClient.online?'Region service unavailable. Cached cities remain playable; pending work stays in this browser and syncs on reconnection.':offlinePending?'Connected. Pending offline work is ready to sync.':'Online region connected. Save manually or enable 5-minute autosave.';
   $('connect-online').hidden=!independentFrontend;
   $('export-recovery').hidden=!draft.length;$('discard-recovery').hidden=!recoveryConflict;
 }
@@ -1007,6 +1007,7 @@ async function reconnectCity(){
   if(reconnectFlight||saveFlight||openingSite)return;reconnectFlight=true;
   try{
     if(!regionClient.online){await regionClient.start();rememberConnection();}
+    if(!regionClient.online)return;
     if(!started){await regionChoices(true);return;}
     if(!offlinePending||!mine||!draft.length)return;
     // Idempotent in-flight batches must be retried first: they may already have
@@ -1056,8 +1057,10 @@ $('connect-online').onclick=()=>{
   const receive=async event=>{
     if(event.origin!==backendBase.origin||event.source!==popup||event.data?.type!=='simcity-session'||event.data.nonce!==nonce||typeof event.data.token!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(event.data.token))return;
     window.removeEventListener('message',receive);popup.close();
-    if(draft.length){toast('Save or export pending work before connecting another identity.');return;}
-    regionClient.token=event.data.token;regionClient.stopped=false;
+    if(started||draft.length){toast('Return to Region and save or export pending work before connecting another identity.');return;}
+    if(regionClient.startFlight)await regionClient.startFlight.catch(()=>{});
+    if(started||draft.length){toast('Return to Region before changing guest identity.');return;}
+    regionClient.token=event.data.token;regionClient.identity=undefined;if(regionClient.cache)regionClient.cache.identity=undefined;regionClient.regionCache=null;regionClient.snapshots.clear();regionClient.stopped=false;
     try{await regionClient.start();rememberConnection();await regionChoices(true);updateConnectionStatus();}catch(error){toast(error.message);}
   };
   window.addEventListener('message',receive);setTimeout(()=>window.removeEventListener('message',receive),120000);
@@ -1316,14 +1319,14 @@ function frame(now) {
         if(event.detail.type==='online')updateConnectionStatus();
         if(event.detail.type==='cache_error'){toast('Browser recovery storage is unavailable. Keep this tab open and export pending work.');$('export-recovery').hidden=false;}
       });
-      try{await regionClient.start();rememberConnection();}catch(error){$('connection-status').textContent='Online regions unavailable. Previously cached cities will appear when available. Connect online to open an uncached city.';}
+      try{await regionClient.start({preferCache:true});rememberConnection();}catch(error){$('connection-status').textContent='Online regions unavailable. Previously cached cities will appear when available. Connect online to open an uncached city.';}
 
       setInterval(() => {
         if (!document.hidden)
           void regionClient
             .start()
             .then(() => {
-              rememberConnection();if(started)return reconnectCity();return regionChoices();
+              rememberConnection();if(started)return regionClient.online?reconnectCity():undefined;return regionChoices();
             })
             .catch((error) => toast(error.message));
       }, 300000);
@@ -1372,6 +1375,7 @@ function frame(now) {
       refreshCity,
     };
     requestAnimationFrame(frame);
+    if(regionClient?.cachedStartup)void reconnectCity();
   } catch (e) {
     console.error(e);
     $("loading-error").textContent = e.message;

@@ -29,3 +29,11 @@ Automated checks cover browser journal generations/revisions, command replay, an
 A real Chrome flow used a separate static frontend and API. With the API returning HTML 503, mouse road construction and simulation continued. Reload restored the exact city. A network-restoration event automatically saved it. An accepted save with a lost response retried without advancing its revision twice. A second guest edited the same Open city; the first editor’s conflicting pending work and the cloud version both survived, and confirmed discard loaded the cloud state. No game asset request went to the backend. These tests use task-owned test cities, not destructive edits to public cities.
 
 The existing 11-civic-lot motion scene remained about 60 FPS on Chrome/RX 580 at 1600×1000, with no idle draws, city writes, warnings or browser errors. This is a bounded hardware/scene check.
+
+## Cache-first startup (0.2.41)
+
+Previously, reopening cached work could wait for successive five-second session/city request timeouts. Cached region browsing and city opening now return without making an API request. After the interface becomes usable, one background session/region check determines connectivity. Overlapping reconnect checks share one in-flight check; browsing a confirmed offline cache adds no network retries. The region retry cadence remains five minutes, plus explicit Reconnect and the browser’s network-restoration event.
+
+Checking is distinct from confirmed offline: normal online drafts restored from cache stay manual, whereas confirmed outage work remains eligible for automatic reconnect recovery. A changed guest identity is rejected before replacing the cached identity or its credential. An explicit previous-guest connection waits for any existing session check and requires returning to Region first.
+
+263 automated tests pass. The complete browser recovery flow also opens the cached city while the background API response is deliberately withheld, before releasing that request. It observes exactly one background request and retains the manual-save, offline replay, idempotency, conflict and duplicate-tab guarantees tested above. The bounded local run reopened the cached city in 2.77 seconds including the interface and renderer; this is not a cross-device startup guarantee.

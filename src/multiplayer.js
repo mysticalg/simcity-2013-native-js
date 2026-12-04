@@ -7,7 +7,7 @@ export class RegionClient extends EventTarget {
     this.base = new URL(base);
     this.token=token;
     this.crossOrigin=!!globalThis.location&&this.base.origin!==location.origin;
-    this.identity=identity;this.cache=storage?new RegionCache(storage,this.base.origin+this.base.pathname,identity):null;this.online=false;
+    this.identity=identity;this.cache=storage?new RegionCache(storage,this.base.origin+this.base.pathname,identity):null;this.online=false;this.connectionState="checking";
     this.stopped = false;
     this.retry = 300000;
     this.snapshots = new Map();
@@ -15,10 +15,10 @@ export class RegionClient extends EventTarget {
     this.watching = null;
   }
   cacheWrite(...args){try{this.cache?.write(...args);}catch(error){this.dispatchEvent(new CustomEvent('change',{detail:{type:'cache_error',message:error.message}}));}}
-  connection(online){if(this.online===online)return;this.online=online;this.dispatchEvent(new CustomEvent("change",{detail:{type:online?'online':'offline'}}));}
+  connection(online){const state=online?"online":"offline";if(this.connectionState===state)return;this.connectionState=state;this.online=online;this.dispatchEvent(new CustomEvent("change",{detail:{type:online?'online':'offline'}}));}
   async request(path,body){
-    try{const result=await this.performRequest(path,body);this.connection(true);return result;}
-    catch(error){if(!error.status||error.status>=500)this.connection(false);throw error;}
+    try{const result=await this.performRequest(path,body);this.lastError=null;this.connection(true);return result;}
+    catch(error){this.lastError=error;if(!error.status||error.status>=500||error.status===401||error.code==='non_json_response')this.connection(false);throw error;}
   }
   async performRequest(path, body) {
     const response = await fetch(new URL(`api/${path}`, this.base), {
@@ -50,16 +50,29 @@ export class RegionClient extends EventTarget {
     if(!result||typeof result!=='object')throw Error('The region service returned an invalid response. Your changes are retained.');
     return result;
   }
-  async start() {
-    try{
-      const session=await this.request("session", {});
-      if(session.token)this.token=session.token;this.displayName=session.displayName;
-      if(session.identity){this.identity=session.identity;if(this.cache)this.cache.identity=this.identity;}
-      if(!this.crossOrigin)this.connect();
-      return await this.regions();
-    }catch(error){const cached=this.cache?.read('regions');if(!cached)throw error;this.regionCache=cached;return cached;}
+  async start({preferCache=false}={}) {
+    if(preferCache){
+      const cached=this.cache?.read('regions');
+      if(cached){this.cachedStartup=true;this.regionCache=cached;this.regionCachedAt=Date.now();return cached;}
+    }
+    if(this.startFlight)return this.startFlight;
+    this.startFlight=(async()=>{
+      try{
+        const session=await this.request('session',{});
+        if(this.identity&&session.identity&&session.identity!==this.identity){
+          const error=Object.assign(Error('The guest identity changed. Existing cached work is retained under its original identity.'),{status:401});
+          this.lastError=error;this.connection(false);throw error;
+        }
+        if(session.token)this.token=session.token;this.displayName=session.displayName;
+        if(session.identity){this.identity=session.identity;if(this.cache)this.cache.identity=this.identity;}
+        if(!this.crossOrigin)this.connect();
+        return await this.regions(true);
+      }catch(error){const cached=this.cache?.read('regions');if(!cached)throw error;this.regionCache=cached;return cached;}
+    })();
+    try{return await this.startFlight;}finally{this.startFlight=null;}
   }
   async regions(fresh = false) {
+    if(this.connectionState==='offline'){const cached=this.cache?.read('regions');if(cached)return cached;}
     if (!fresh && this.regionCache && Date.now() - this.regionCachedAt < 300000)
       return this.regionCache;
     try{this.regionCache=await this.request('regions');this.regionCachedAt=Date.now();this.cacheWrite('regions',this.regionCache);return this.regionCache;}
@@ -69,6 +82,7 @@ export class RegionClient extends EventTarget {
     return `regions/${encodeURIComponent(region)}/cities/${uid}`;
   }
   async city(region, uid) {
+    if(!this.online){const cached=this.cache?.read('city',region,uid);if(cached)return {...cached,offline:this.connectionState==='offline',unverified:this.connectionState==='checking'};}
     const key = this.path(region, uid),
       previous = this.snapshots.get(key),
       sequence = (this.sequences.get(key) || 0) + 1;
