@@ -23,3 +23,7 @@ This is one explicitly invoked leaf, not complete power production or delivery. 
 ## Verification and limits
 
 Tests check native registration categories and links, declared capacities/amounts, dynamic operand substitution using a read-only global amount context, the wind threshold and configured output, and rejection of the original guarded records without bin changes. No global capacity is fabricated for these tests. Property specialization and arithmetic follow the available development-engine reference combined with installed data; they are not a gameplay trace from the current executable. Automatic timing, native phase accumulation, full power delivery and region interactions remain incomplete. There are no new timers, network reads during play, or save writes.
+
+## Global capacity recovery
+
+The later [global declaration recovery](original-global-bins.md) supplies real capacities for the reset sequence. Tests now execute `f148ba4c` and `4456e083` against initialized source local bins and selected global observations with original capacities. Subsequent dispatch, flag/agent gates and automatic phase control remain incomplete.

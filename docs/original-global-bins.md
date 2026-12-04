@@ -1,0 +1,21 @@
+# Original global resource declarations
+
+`tools/recover_global_bins.py` reads explicit bundle columns `0a8df590` (resource IDs), `0a8df591` (capacities) and `0a8df592` (initial amounts) from the latest installed main script package. The source-column interpretation follows the independent capacity-array analysis and retail tool-count consumer documented in OpenSCP `docs/re/building-count-limits-20261020.md`; its `src-tauri/src/game_assets/count_limits.rs` reads the same capacity columns. The installed `1978ff2c` table supplies independently matching starting wind values, and `e225ef24` supplies Simoleons. Source property payloads and the entire script package retain SHA-256 receipts.
+
+The resulting development document `assets/rules/global-bins.json` retains 2,613 explicit rows from 76 bundles, covering 2,558 distinct resource IDs. Five IDs have differing capacity declarations: `219a9401`, `5646a3ea`, `78271b4c`, `7e3dc132` and `7f64e15f`. Their source rows remain separate. This extractor does not choose an override order or infer a merge policy from numeric values. It covers the main package's explicit declarations, not complete inherited/addon precedence or every possible live override.
+
+Each of the ten extracted city layouts contains 2,426 observed global amounts. Of these, 2,416 have one unambiguous declared capacity, five match conflicting declarations and five have no match in this main-package extraction (`1ae35812`, `4b9b8a08`, `a2b9f676`, `bb11d72c`, `c0f24959`). All 2,416 unambiguous observations fit their declared capacity in every layout. The unmatched observations are retained; they are not assigned the signed-integer maximum or zero capacity. This comparison checks compatibility of these selected data, not the full original load process.
+
+`src/global-bins.js` constructs only explicitly selected resource IDs using observed snapshot amounts and unambiguous original declarations. It rejects missing observations/declarations, conflicting rows, unsupported negative or overflowing amounts and duplicate requests. A partial bin set stays partial; absence is never treated as zero or an unlimited bin. The full forensic declaration document is not downloaded by normal gameplay.
+
+## Budget integration
+
+`tools/recover_rules.py` now projects the money, adjusted-income and adjusted-expense declarations directly from the same source package into the already-required compact budget document. Each projected value retains its property TGI, row index and payload hash. All three capacities are explicitly `2147483647`; this previously assumed limit is now source-backed. Original Simoleons starts at 50,000 in its declaration and in all ten bootstrap observations. The browser and server city constructor now read this declared initial amount instead of a numeric constant. Restored player saves retain their saved cash.
+
+`settleAdjustedBudget` also reads the three original capacities instead of using the `ResourceBins` default. Missing or malformed budget declarations fail before execution. Input income/expenses, fractional-to-integer approximation and hourly dispatch remain the existing provisional city model. Recovering capacities does not establish their original producers, scheduler or full economy. This adds no runtime request, timer, save field or city write.
+
+## Wind execution bridge
+
+Global WindSpeed is declared with capacity 150, starting amount five. Direction has capacity 359, starting amount 90. These differ from the turbine's local wind/animation capacities of 600. Source rule `f148ba4c` can now execute its reset and global contribution operations using initialized original local bins and a selected global bin set with real capacities. `4456e083` then adds the turbine's declared local `4c47d5c0` amount one, producing local wind six while the global observation remains five. Both records return their original continuation IDs. The animation resource remains zero, pending the subsequent native gate.
+
+This explicitly invoked sequence is tested through the existing UnitRule interpreter. Its periodic entry flags, active state, later connection/agent test, unsupported property/bin modes and native phase controller remain unresolved. It is not automatically dispatched by the live utility loop, and no simulation time or traffic behavior is invented by this bridge.

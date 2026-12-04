@@ -21,6 +21,44 @@
     "adjustedExpenses": 1840332184,
     "adjustedIncome": 3737293454
   },
+  "binDeclarations": {
+    "money": {
+      "resource": 932594546,
+      "capacity": 2147483647,
+      "amount": 50000,
+      "sources": [
+        {
+          "tgi": "00b1b104:40e0c700:e225ef24",
+          "index": 0,
+          "sha256": "9b03e300e634b8a0c96cf6add0a48b80708a937bc2de42301fcbdfbe4354b34a"
+        }
+      ]
+    },
+    "adjustedExpenses": {
+      "resource": 1840332184,
+      "capacity": 2147483647,
+      "amount": 0,
+      "sources": [
+        {
+          "tgi": "00b1b104:40e0c700:1c75043f",
+          "index": 4,
+          "sha256": "e019dff71289cbd5c59602c3c0487cc617f3ec876a0aebafed202b28075e9942"
+        }
+      ]
+    },
+    "adjustedIncome": {
+      "resource": 3737293454,
+      "capacity": 2147483647,
+      "amount": 0,
+      "sources": [
+        {
+          "tgi": "00b1b104:40e0c700:1c75043f",
+          "index": 5,
+          "sha256": "e019dff71289cbd5c59602c3c0487cc617f3ec876a0aebafed202b28075e9942"
+        }
+      ]
+    }
+  },
   "resourceNames": {
     "932594546": "kResourceIDSimoleons",
     "1840332184": "kResourceIDAdjustedExpenses",

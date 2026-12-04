@@ -1,7 +1,7 @@
 import { initialCityMinute } from "./sim-clock.js";
 import { buildRoadNetwork } from "./road-network.js";
 import { roadWidth, STREET_ENTRY, BUILDABLE_ROADS } from "./road-surfaces.js";
-import { settleAdjustedBudget } from "./bin-rules.js";
+import { initialBudgetCash, settleAdjustedBudget } from "./bin-rules.js";
 export const CITY_HALF = 1024;
 export const snap = (n, step = 8) => Math.round(n / step) * step;
 export function nearestOnRoad(p, roads) {
@@ -40,7 +40,7 @@ export class City {
     this.trafficRules = site.trafficRules;
     this.clock = site.clock;
     this.minute = site.clock ? initialCityMinute(site.clock, site.initialTicks ?? 0) : 480;
-    this.cash = 50000;
+    this.cash = initialBudgetCash(economyRules);
     this.tax = 9;
     this.speed = 1;
     this.nextId = 1;
