@@ -680,3 +680,7 @@ label[for="map-overlay"] { display: block; margin-top: 14px; margin-bottom: 5px;
 #density-info p { margin:8px 0; font-size:12px; }
 
 #connection-panel{position:absolute;top:64px;right:14px;max-width:420px;z-index:35;padding:8px;background:#edf6f8ed;color:#143d52;font-size:12px;border-radius:4px}#connection-panel button{margin:4px;font-size:12px}#connection-panel:has(#connect-online:not([hidden])){z-index:60}
+@media(max-width:560px){
+  #connection-panel { top:181px; left:211px; right:8px; max-width:none; max-height:calc(100dvh - 300px); overflow:auto; padding:6px; font-size:11px; overflow-wrap:break-word; }
+  #connection-panel button { max-width:100%; margin:4px 0; padding:6px; font-size:11px; white-space:normal; overflow-wrap:anywhere; }
+}
