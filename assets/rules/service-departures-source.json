@@ -1,0 +1,300 @@
+{
+  "format": 1,
+  "source": {
+    "package": "SimCity-Scripts_287520926.package",
+    "tgi": "08068aeb:40800200:622b9cd7",
+    "sha256": "a388e3c15080a4721e7d0047da180f6ee9f38292060c67892fa34b952564c381"
+  },
+  "agentTestCensus": {
+    "rows": 2747,
+    "zeroToFLTMax": 0,
+    "ranges": [
+      {
+        "bits": [
+          0,
+          1120403456
+        ],
+        "count": 6
+      },
+      {
+        "bits": [
+          0,
+          1128267776
+        ],
+        "count": 130
+      },
+      {
+        "bits": [
+          0,
+          1128792064
+        ],
+        "count": 1
+      },
+      {
+        "bits": [
+          0,
+          1133903872
+        ],
+        "count": 24
+      },
+      {
+        "bits": [
+          0,
+          1137180672
+        ],
+        "count": 555
+      },
+      {
+        "bits": [
+          0,
+          1145569280
+        ],
+        "count": 4
+      },
+      {
+        "bits": [
+          0,
+          2139095038
+        ],
+        "count": 1331
+      },
+      {
+        "bits": [
+          1065353216,
+          1128267776
+        ],
+        "count": 386
+      },
+      {
+        "bits": [
+          1065353216,
+          2139095038
+        ],
+        "count": 276
+      },
+      {
+        "bits": [
+          1128333312,
+          2139095038
+        ],
+        "count": 16
+      },
+      {
+        "bits": [
+          1137180672,
+          2139095038
+        ],
+        "count": 18
+      }
+    ]
+  },
+  "rules": {
+    "528cf9d7": {
+      "id": "528cf9d7",
+      "byteOffset": 2832557,
+      "raw": [
+        1384970711,
+        33554432,
+        4294967295,
+        4294967295,
+        0,
+        984788,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        3902770648,
+        4294967295,
+        0,
+        1,
+        3902770648,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        2461985119,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [
+          {
+            "resource": 2461985119,
+            "input": 0,
+            "output": 1
+          }
+        ],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "e89f8dd8",
+      "onFailRule": "e89f8dd8",
+      "transports": [],
+      "transportId": 2461985119,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "e89f8dd8": {
+      "id": "e89f8dd8",
+      "byteOffset": 2832701,
+      "raw": [
+        3902770648,
+        8388608,
+        4294967295,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        2,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "00000000",
+      "onFailRule": "00000000",
+      "transports": [
+        {
+          "sink": 2815106108,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 1390759195,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        }
+      ],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    }
+  },
+  "createRule": "528cf9d7",
+  "sendRule": "e89f8dd8",
+  "transports": {
+    "92bee95f": {
+      "entry": 2461985119,
+      "handler": 1420550028,
+      "bins": [
+        {
+          "resource": 2461985116,
+          "amount": 0,
+          "capacity": 1
+        },
+        {
+          "resource": 2461985119,
+          "amount": 0,
+          "capacity": 1
+        },
+        {
+          "resource": 1664109457,
+          "amount": 0,
+          "capacity": 1
+        },
+        {
+          "resource": 408865432,
+          "amount": 0,
+          "capacity": 4
+        },
+        {
+          "resource": 4249512003,
+          "amount": 0,
+          "capacity": 10000000
+        },
+        {
+          "resource": 2926601827,
+          "amount": 0,
+          "capacity": 10000000
+        }
+      ]
+    }
+  },
+  "prototypeSources": {
+    "00b1b104:48e0c600:905d2917": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "1db5c7c9766946c173769d2167d514924cee38668bcb35e544574d4106a31c7f"
+    },
+    "00b1b104:48e0c600:0b2742c0": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "c61eb5b45cb3857f2773b3fb5427ef1560172b57adad34f41a97a24ee2cd47f7"
+    },
+    "00b1b104:40e0c600:92bee95f": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "9ae1ff45701402bcfb6b6ff90ffb1159ff41d47d338ecb304291982d73be932f"
+    }
+  },
+  "limitations": [
+    "This pair starts after the original fire-station eligibility and vehicle-availability gates; it is not an automatically scheduled departure root.",
+    "Handler handoff is an explicit browser consumer boundary, not native route attachment, reservation, vehicle movement or a completed fire service."
+  ]
+}
