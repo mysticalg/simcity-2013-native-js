@@ -65,6 +65,9 @@ export class RegionClient extends EventTarget {
         }
         if(session.token)this.token=session.token;this.displayName=session.displayName;
         if(session.identity){this.identity=session.identity;if(this.cache)this.cache.identity=this.identity;}
+        // Persist credentials before the slower region download. A refresh
+        // during that request must not strand an otherwise valid guest.
+        this.dispatchEvent(new CustomEvent('change',{detail:{type:'session'}}));
         if(!this.crossOrigin)this.connect();
         return await this.regions(true);
       }catch(error){const cached=this.cache?.read('regions');if(!cached)throw error;this.regionCache=cached;return cached;}

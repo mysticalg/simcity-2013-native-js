@@ -12,13 +12,13 @@ const civic=catalog.filter(a=>a.category==='civic'),provenance=json('plops/prove
 const make=()=>new City(catalog,economy,{roadTypes,trafficRules});
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 
-test('fourteen original civic/park choices retain menu references, source prices and recoverable model/texture receipts',()=>{
- assert.equal(civic.length,14);
- assert.deepEqual(Object.fromEntries(['Government','Health','Fire','Police','Education','Mass Transit','Parks'].map(g=>[g,civic.filter(a=>a.buildGroup===g).length])),{Government:1,Health:1,Fire:1,Police:1,Education:1,'Mass Transit':1,Parks:8});
+test('eighteen original civic/park choices retain menu references, source prices and recoverable model/texture receipts',()=>{
+ assert.equal(civic.length,18);
+ assert.deepEqual(Object.fromEntries(['Government','Health','Fire','Police','Education','Mass Transit','Parks'].map(g=>[g,civic.filter(a=>a.buildGroup===g).length])),{Government:1,Health:2,Fire:1,Police:1,Education:4,'Mass Transit':1,Parks:8});
  for(const asset of civic)assert.equal(asset.buildGroup,provenance.categoryClassification.menus[asset.nativeMenu]);
- assert.equal(catalog.filter(a=>a.category==='module').length,2);
+ assert.equal(catalog.filter(a=>a.category==='module').length,8);
  assert.equal(provenance.unitReferenceProperty,'0975695f');
- assert.deepEqual(provenance.selectable,civic.map(a=>a.id));
+ assert.deepEqual(provenance.selectable,catalog.filter(a=>a.addedBy==='civic-plops'&&a.category!=='module').map(a=>a.id));
  for(const asset of catalog.filter(a=>a.addedBy==='civic-plops')){
   assert.equal(asset.lazy,true);
   for(const [key,value]of Object.entries(asset.props))assert.equal(definitions.assets[asset.id].floatProperties[key],value);
@@ -34,7 +34,7 @@ test('fourteen original civic/park choices retain menu references, source prices
 
 test('each selected building plops its own original identity and footprint, with declared construction and upkeep',()=>{
  for(const asset of civic){
-  const city=make(),cash=city.cash;
+  const city=make();city.cash=1000000;const cash=city.cash;
   const result=city.plop({x:asset.size[0]/2+24,y:-600},'civic',0,asset.id);
   assert.equal(result.ok,true,asset.name+': '+result.message);
   const lot=city.lots[0];assert.equal(lot.asset,asset.id);assert.equal(lot.grown,true);assert.equal(lot.occupancy,1);
@@ -49,6 +49,16 @@ test('authored school/bus-depot attachments contribute their recovered prices an
  assert.deepEqual(school.attachments,['8c4245a6-346556a6']);assert.equal(school.buildCost,16000);assert.equal(school.upkeep,400);
  assert.deepEqual(depot.attachments,['06dca4b9-06dca4b9']);assert.equal(depot.buildCost,20000);assert.equal(depot.upkeep,300);
  const town=civic.find(a=>a.unitId==='2d8850b8');assert.equal(town.buildCost,0);assert.equal(town.upkeep,200);
+});
+
+test('expanded service inventory retains original budgets and High School bus-lot assembly',()=>{
+ const hospital=civic.find(a=>a.unitId==='e02667a4'),school=civic.find(a=>a.unitId==='64f750e2'),college=civic.find(a=>a.unitId==='a826fa3e'),university=civic.find(a=>a.unitId==='4250ae35');
+ assert.deepEqual([hospital.buildCost,school.buildCost,college.buildCost,university.buildCost],[120000,60000,42000,88000]);
+ assert.deepEqual([hospital.upkeep,school.upkeep,college.upkeep,university.upkeep],[1700,1100,500,1600]);
+ assert.deepEqual(school.attachments,['67de8c40-ee84b0b0']);
+ const city=make(),before=city.serialize();
+ assert.equal(city.plop({x:hospital.size[0]/2+24,y:-600},'civic',0,hospital.id).ok,false);
+ assert.equal(city.serialize(),before,'An unaffordable hospital cannot partially debit or create lots');
 });
 
 test('a catalog selection cannot plop a module or cross-category asset; civic identity survives compact snapshots',()=>{

@@ -1869,6 +1869,1349 @@
           "source": "00b1b104:40e0c700:54e477a9"
         }
       ]
+    },
+    "a230f2dc-a230f2dc": {
+      "unit": "a230f2dc",
+      "properties": {
+        "09ae19d7": {
+          "value": 105.0,
+          "source": "00b1b104:40e0c000:a230f2dc",
+          "present": true
+        },
+        "0ad65f07": {
+          "value": [
+            260897934,
+            0,
+            0
+          ],
+          "source": "00b1b104:48e0c000:0e82c8d7",
+          "present": true
+        },
+        "0ad65f08": {
+          "value": [
+            2467381325,
+            0,
+            0
+          ],
+          "source": "00b1b104:48e0c000:0e82c8d7",
+          "present": true
+        },
+        "0cec98ab": {
+          "value": null,
+          "source": null,
+          "present": false
+        }
+      },
+      "enabledBundles": [
+        "1b26b735",
+        "a6fd95ee",
+        "44f5cf6c",
+        "77612fd4",
+        "3575bfd4",
+        "8086d38a",
+        "8ba6d35d",
+        "a6367625",
+        "4a42f50e",
+        "e7690450",
+        "ff3a51ed",
+        "93074bca",
+        "2a2459b7",
+        "24d06689",
+        "d98ace6f",
+        "e3391e19",
+        "cb7cea90",
+        "9ddabab2",
+        "5b721eb9",
+        "78cb77bd",
+        "1e8bd4b1"
+      ],
+      "playerProviders": [
+        {
+          "bundle": "44f5cf6c",
+          "rules": [
+            "9400af3f"
+          ],
+          "source": "00b1b104:40e0c700:44f5cf6c"
+        },
+        {
+          "bundle": "77612fd4",
+          "rules": [
+            "aab0d089",
+            "30bdd166"
+          ],
+          "source": "00b1b104:40e0c700:77612fd4"
+        },
+        {
+          "bundle": "8ba6d35d",
+          "rules": [
+            "2e2cd5d2",
+            "2e2cd5d3",
+            "2a83f372",
+            "2a83f373",
+            "8b1e8294",
+            "8b1e8295",
+            "302be934",
+            "302be935"
+          ],
+          "source": "00b1b104:40e0c700:8ba6d35d"
+        },
+        {
+          "bundle": "93074bca",
+          "rules": [
+            "db0087b1"
+          ],
+          "source": "00b1b104:40e0c700:93074bca"
+        },
+        {
+          "bundle": "24d06689",
+          "rules": [
+            "c64f641c",
+            "b6c5a6d2",
+            "d7ed16be",
+            "725e4fdc",
+            "c7005dd4",
+            "5ed54297",
+            "4da04c3e",
+            "01021041"
+          ],
+          "source": "00b1b104:40e0c700:24d06689"
+        },
+        {
+          "bundle": "e3391e19",
+          "rules": [],
+          "source": "00b1b104:40e0c700:e3391e19"
+        },
+        {
+          "bundle": "5b721eb9",
+          "rules": [
+            "86e3a7e6"
+          ],
+          "source": "00b1b104:40e0c700:5b721eb9"
+        },
+        {
+          "bundle": "1e8bd4b1",
+          "rules": [
+            "7f6b8ebc"
+          ],
+          "source": "00b1b104:40e0c700:1e8bd4b1"
+        }
+      ]
+    },
+    "9122c84d-9453a5dd": {
+      "unit": "9122c84d",
+      "properties": {
+        "09ae19d7": {
+          "value": 40.0,
+          "source": "00b1b104:40e0c000:9122c84d",
+          "present": true
+        },
+        "0ad65f07": {
+          "value": [
+            260897934,
+            0,
+            0
+          ],
+          "source": "00b1b104:48e0c000:6d766518",
+          "present": true
+        },
+        "0ad65f08": {
+          "value": [
+            2467381325,
+            0,
+            0
+          ],
+          "source": "00b1b104:48e0c000:6d766518",
+          "present": true
+        },
+        "0cec98ab": {
+          "value": null,
+          "source": null,
+          "present": false
+        }
+      },
+      "enabledBundles": [
+        "1b26b735",
+        "a6fd95ee",
+        "44f5cf6c",
+        "77612fd4",
+        "3575bfd4",
+        "8086d38a",
+        "8ba6d35d",
+        "a6367625",
+        "4a42f50e",
+        "e7690450",
+        "ff3a51ed",
+        "4cf9b596",
+        "e447343a",
+        "dffa74fc",
+        "d0e7979f",
+        "406ccc43",
+        "e0c02e1f",
+        "30645625",
+        "b741fa37",
+        "f236bb93",
+        "11d271cd",
+        "18ca40a1",
+        "ee31e6b8",
+        "d9ea45d4",
+        "2b1e8f1d",
+        "8272746d",
+        "6404fa6e",
+        "16761677",
+        "cc153ace",
+        "408e22d8",
+        "4106b159",
+        "cf341cac",
+        "9a1bfb2f"
+      ],
+      "playerProviders": [
+        {
+          "bundle": "44f5cf6c",
+          "rules": [
+            "9400af3f"
+          ],
+          "source": "00b1b104:40e0c700:44f5cf6c"
+        },
+        {
+          "bundle": "77612fd4",
+          "rules": [
+            "aab0d089",
+            "30bdd166"
+          ],
+          "source": "00b1b104:40e0c700:77612fd4"
+        },
+        {
+          "bundle": "8ba6d35d",
+          "rules": [
+            "2e2cd5d2",
+            "2e2cd5d3",
+            "2a83f372",
+            "2a83f373",
+            "8b1e8294",
+            "8b1e8295",
+            "302be934",
+            "302be935"
+          ],
+          "source": "00b1b104:40e0c700:8ba6d35d"
+        },
+        {
+          "bundle": "4cf9b596",
+          "rules": [
+            "ba16c37e"
+          ],
+          "source": "00b1b104:40e0c700:4cf9b596"
+        },
+        {
+          "bundle": "406ccc43",
+          "rules": [],
+          "source": "00b1b104:40e0c700:406ccc43"
+        },
+        {
+          "bundle": "30645625",
+          "rules": [
+            "57f18705",
+            "bf56d06b",
+            "ca3367a7",
+            "5c9fa729",
+            "1e6325dd",
+            "3555ddf1",
+            "c8d1eeea"
+          ],
+          "source": "00b1b104:40e0c700:30645625"
+        }
+      ]
+    },
+    "2efe7959-2efe7959": {
+      "unit": "2efe7959",
+      "properties": {
+        "09ae19d7": {
+          "value": 425.0,
+          "source": "00b1b104:40e0c000:2efe7959",
+          "present": true
+        },
+        "0ad65f07": {
+          "value": [
+            260897934,
+            0,
+            0
+          ],
+          "source": "00b1b104:40e0c000:2efe7959",
+          "present": true
+        },
+        "0ad65f08": {
+          "value": [
+            2467381325,
+            0,
+            0
+          ],
+          "source": "00b1b104:40e0c000:2efe7959",
+          "present": true
+        },
+        "0cec98ab": {
+          "value": null,
+          "source": null,
+          "present": false
+        }
+      },
+      "enabledBundles": [
+        "1b26b735",
+        "a6fd95ee",
+        "44f5cf6c",
+        "77612fd4",
+        "3575bfd4",
+        "8086d38a",
+        "8ba6d35d",
+        "a6367625",
+        "4a42f50e",
+        "e7690450",
+        "ff3a51ed",
+        "93074bca",
+        "2a2459b7",
+        "24d06689",
+        "d98ace6f",
+        "e3391e19",
+        "cb7cea90",
+        "9ddabab2",
+        "5b721eb9",
+        "78cb77bd",
+        "560db862",
+        "2a06e939",
+        "28dc2213"
+      ],
+      "playerProviders": [
+        {
+          "bundle": "44f5cf6c",
+          "rules": [
+            "9400af3f"
+          ],
+          "source": "00b1b104:40e0c700:44f5cf6c"
+        },
+        {
+          "bundle": "77612fd4",
+          "rules": [
+            "aab0d089",
+            "30bdd166"
+          ],
+          "source": "00b1b104:40e0c700:77612fd4"
+        },
+        {
+          "bundle": "8ba6d35d",
+          "rules": [
+            "2e2cd5d2",
+            "2e2cd5d3",
+            "2a83f372",
+            "2a83f373",
+            "8b1e8294",
+            "8b1e8295",
+            "302be934",
+            "302be935"
+          ],
+          "source": "00b1b104:40e0c700:8ba6d35d"
+        },
+        {
+          "bundle": "93074bca",
+          "rules": [
+            "db0087b1"
+          ],
+          "source": "00b1b104:40e0c700:93074bca"
+        },
+        {
+          "bundle": "24d06689",
+          "rules": [
+            "c64f641c",
+            "b6c5a6d2",
+            "d7ed16be",
+            "725e4fdc",
+            "c7005dd4",
+            "5ed54297",
+            "4da04c3e",
+            "01021041"
+          ],
+          "source": "00b1b104:40e0c700:24d06689"
+        },
+        {
+          "bundle": "e3391e19",
+          "rules": [],
+          "source": "00b1b104:40e0c700:e3391e19"
+        },
+        {
+          "bundle": "5b721eb9",
+          "rules": [
+            "86e3a7e6"
+          ],
+          "source": "00b1b104:40e0c700:5b721eb9"
+        },
+        {
+          "bundle": "560db862",
+          "rules": [
+            "7f6b8ebc"
+          ],
+          "source": "00b1b104:40e0c700:560db862"
+        }
+      ]
+    },
+    "94c243eb-94c243eb": {
+      "unit": "94c243eb",
+      "properties": {
+        "09ae19d7": {
+          "value": 25.0,
+          "source": "00b1b104:40e0c000:94c243eb",
+          "present": true
+        },
+        "0ad65f07": {
+          "value": [
+            260897934,
+            0,
+            0
+          ],
+          "source": "00b1b104:40e0c000:94c243eb",
+          "present": true
+        },
+        "0ad65f08": {
+          "value": [
+            2467381325,
+            0,
+            0
+          ],
+          "source": "00b1b104:40e0c000:94c243eb",
+          "present": true
+        },
+        "0cec98ab": {
+          "value": null,
+          "source": null,
+          "present": false
+        }
+      },
+      "enabledBundles": [
+        "1b26b735",
+        "a6fd95ee",
+        "44f5cf6c",
+        "77612fd4",
+        "3575bfd4",
+        "8086d38a",
+        "8ba6d35d",
+        "a6367625",
+        "4a42f50e",
+        "e7690450",
+        "ff3a51ed",
+        "4cf9b596",
+        "825b4ca4",
+        "1b946073",
+        "e447343a",
+        "dffa74fc",
+        "cde7d1e2",
+        "d0e7979f",
+        "406ccc43",
+        "e0c02e1f",
+        "30645625",
+        "b741fa37",
+        "f236bb93",
+        "11d271cd",
+        "18ca40a1",
+        "ee31e6b8",
+        "d9ea45d4",
+        "2b1e8f1d",
+        "8272746d",
+        "6404fa6e",
+        "16761677",
+        "cc153ace",
+        "8937fc0d",
+        "4106b159",
+        "1b0544e9",
+        "683fe8d8",
+        "f0d5fbae",
+        "5287b349",
+        "6572b740",
+        "114b720a",
+        "e1700a3f",
+        "cf341cac",
+        "9a1bfb2f"
+      ],
+      "playerProviders": [
+        {
+          "bundle": "44f5cf6c",
+          "rules": [
+            "9400af3f"
+          ],
+          "source": "00b1b104:40e0c700:44f5cf6c"
+        },
+        {
+          "bundle": "77612fd4",
+          "rules": [
+            "aab0d089",
+            "30bdd166"
+          ],
+          "source": "00b1b104:40e0c700:77612fd4"
+        },
+        {
+          "bundle": "8ba6d35d",
+          "rules": [
+            "2e2cd5d2",
+            "2e2cd5d3",
+            "2a83f372",
+            "2a83f373",
+            "8b1e8294",
+            "8b1e8295",
+            "302be934",
+            "302be935"
+          ],
+          "source": "00b1b104:40e0c700:8ba6d35d"
+        },
+        {
+          "bundle": "4cf9b596",
+          "rules": [
+            "ba16c37e"
+          ],
+          "source": "00b1b104:40e0c700:4cf9b596"
+        },
+        {
+          "bundle": "825b4ca4",
+          "rules": [
+            "83688714"
+          ],
+          "source": "00b1b104:40e0c700:825b4ca4"
+        },
+        {
+          "bundle": "406ccc43",
+          "rules": [],
+          "source": "00b1b104:40e0c700:406ccc43"
+        },
+        {
+          "bundle": "30645625",
+          "rules": [
+            "57f18705",
+            "bf56d06b",
+            "ca3367a7",
+            "5c9fa729",
+            "1e6325dd",
+            "3555ddf1",
+            "c8d1eeea"
+          ],
+          "source": "00b1b104:40e0c700:30645625"
+        },
+        {
+          "bundle": "5287b349",
+          "rules": [
+            "f6b8e264"
+          ],
+          "source": "00b1b104:40e0c700:5287b349"
+        }
+      ]
+    },
+    "51201103-51201103": {
+      "unit": "51201103",
+      "properties": {
+        "09ae19d7": {
+          "value": 1200.0,
+          "source": "00b1b104:40e0c000:51201103",
+          "present": true
+        },
+        "0ad65f07": {
+          "value": [
+            260897934,
+            0,
+            0
+          ],
+          "source": "00b1b104:40e0c000:51201103",
+          "present": true
+        },
+        "0ad65f08": {
+          "value": [
+            2467381325,
+            0,
+            0
+          ],
+          "source": "00b1b104:40e0c000:51201103",
+          "present": true
+        },
+        "0cec98ab": {
+          "value": null,
+          "source": null,
+          "present": false
+        }
+      },
+      "enabledBundles": [
+        "1b26b735",
+        "a6fd95ee",
+        "44f5cf6c",
+        "77612fd4",
+        "3575bfd4",
+        "8086d38a",
+        "8ba6d35d",
+        "a6367625",
+        "e7690450",
+        "ff3a51ed",
+        "4922a3a5",
+        "93074bca",
+        "2a2459b7",
+        "24d06689",
+        "d98ace6f",
+        "e3391e19",
+        "cb7cea90",
+        "9ddabab2",
+        "5b721eb9",
+        "78cb77bd",
+        "c5d3efa3",
+        "567d2ba9",
+        "5af6b7b8"
+      ],
+      "playerProviders": [
+        {
+          "bundle": "44f5cf6c",
+          "rules": [
+            "9400af3f"
+          ],
+          "source": "00b1b104:40e0c700:44f5cf6c"
+        },
+        {
+          "bundle": "77612fd4",
+          "rules": [
+            "aab0d089",
+            "30bdd166"
+          ],
+          "source": "00b1b104:40e0c700:77612fd4"
+        },
+        {
+          "bundle": "8ba6d35d",
+          "rules": [
+            "2e2cd5d2",
+            "2e2cd5d3",
+            "2a83f372",
+            "2a83f373",
+            "8b1e8294",
+            "8b1e8295",
+            "302be934",
+            "302be935"
+          ],
+          "source": "00b1b104:40e0c700:8ba6d35d"
+        },
+        {
+          "bundle": "4922a3a5",
+          "rules": [
+            "0b89ddd2"
+          ],
+          "source": "00b1b104:40e0c700:4922a3a5"
+        },
+        {
+          "bundle": "93074bca",
+          "rules": [
+            "db0087b1"
+          ],
+          "source": "00b1b104:40e0c700:93074bca"
+        },
+        {
+          "bundle": "24d06689",
+          "rules": [
+            "c64f641c",
+            "b6c5a6d2",
+            "d7ed16be",
+            "725e4fdc",
+            "c7005dd4",
+            "5ed54297",
+            "4da04c3e",
+            "01021041"
+          ],
+          "source": "00b1b104:40e0c700:24d06689"
+        },
+        {
+          "bundle": "e3391e19",
+          "rules": [],
+          "source": "00b1b104:40e0c700:e3391e19"
+        },
+        {
+          "bundle": "5b721eb9",
+          "rules": [
+            "86e3a7e6"
+          ],
+          "source": "00b1b104:40e0c700:5b721eb9"
+        },
+        {
+          "bundle": "c5d3efa3",
+          "rules": [
+            "7f6b8ebc"
+          ],
+          "source": "00b1b104:40e0c700:c5d3efa3"
+        }
+      ]
+    },
+    "da87b792-da87b792": {
+      "unit": "da87b792",
+      "properties": {
+        "09ae19d7": {
+          "value": 100.0,
+          "source": "00b1b104:40e0c000:da87b792",
+          "present": true
+        },
+        "0ad65f07": {
+          "value": [
+            260897934,
+            0,
+            0
+          ],
+          "source": "00b1b104:40e0c000:da87b792",
+          "present": true
+        },
+        "0ad65f08": {
+          "value": [
+            2467381325,
+            0,
+            0
+          ],
+          "source": "00b1b104:40e0c000:da87b792",
+          "present": true
+        },
+        "0cec98ab": {
+          "value": null,
+          "source": null,
+          "present": false
+        }
+      },
+      "enabledBundles": [
+        "1b26b735",
+        "a6fd95ee",
+        "44f5cf6c",
+        "77612fd4",
+        "3575bfd4",
+        "8086d38a",
+        "8ba6d35d",
+        "a6367625",
+        "4a42f50e",
+        "e7690450",
+        "ff3a51ed",
+        "4cf9b596",
+        "825b4ca4",
+        "1b946073",
+        "e447343a",
+        "dffa74fc",
+        "cde7d1e2",
+        "d0e7979f",
+        "406ccc43",
+        "e0c02e1f",
+        "30645625",
+        "b741fa37",
+        "f236bb93",
+        "11d271cd",
+        "18ca40a1",
+        "ee31e6b8",
+        "d9ea45d4",
+        "2b1e8f1d",
+        "8272746d",
+        "6404fa6e",
+        "16761677",
+        "cc153ace",
+        "56b64524",
+        "4106b159",
+        "234b6693",
+        "78cb77bd",
+        "cf341cac",
+        "f0d5fbae",
+        "148fbf48"
+      ],
+      "playerProviders": [
+        {
+          "bundle": "44f5cf6c",
+          "rules": [
+            "9400af3f"
+          ],
+          "source": "00b1b104:40e0c700:44f5cf6c"
+        },
+        {
+          "bundle": "77612fd4",
+          "rules": [
+            "aab0d089",
+            "30bdd166"
+          ],
+          "source": "00b1b104:40e0c700:77612fd4"
+        },
+        {
+          "bundle": "8ba6d35d",
+          "rules": [
+            "2e2cd5d2",
+            "2e2cd5d3",
+            "2a83f372",
+            "2a83f373",
+            "8b1e8294",
+            "8b1e8295",
+            "302be934",
+            "302be935"
+          ],
+          "source": "00b1b104:40e0c700:8ba6d35d"
+        },
+        {
+          "bundle": "4cf9b596",
+          "rules": [
+            "ba16c37e"
+          ],
+          "source": "00b1b104:40e0c700:4cf9b596"
+        },
+        {
+          "bundle": "825b4ca4",
+          "rules": [
+            "83688714"
+          ],
+          "source": "00b1b104:40e0c700:825b4ca4"
+        },
+        {
+          "bundle": "406ccc43",
+          "rules": [],
+          "source": "00b1b104:40e0c700:406ccc43"
+        },
+        {
+          "bundle": "30645625",
+          "rules": [
+            "57f18705",
+            "bf56d06b",
+            "ca3367a7",
+            "5c9fa729",
+            "1e6325dd",
+            "3555ddf1",
+            "c8d1eeea"
+          ],
+          "source": "00b1b104:40e0c700:30645625"
+        }
+      ]
+    },
+    "3a2900b1-3a2900b1": {
+      "unit": "3a2900b1",
+      "properties": {
+        "09ae19d7": {
+          "value": 756.0,
+          "source": "00b1b104:40e0c000:3a2900b1",
+          "present": true
+        },
+        "0ad65f07": {
+          "value": [
+            260897934,
+            0,
+            0
+          ],
+          "source": "00b1b104:40e0c000:3a2900b1",
+          "present": true
+        },
+        "0ad65f08": {
+          "value": [
+            2467381325,
+            0,
+            0
+          ],
+          "source": "00b1b104:40e0c000:3a2900b1",
+          "present": true
+        },
+        "0cec98ab": {
+          "value": null,
+          "source": null,
+          "present": false
+        }
+      },
+      "enabledBundles": [
+        "1b26b735",
+        "a6fd95ee",
+        "44f5cf6c",
+        "77612fd4",
+        "3575bfd4",
+        "8086d38a",
+        "8ba6d35d",
+        "a6367625",
+        "4a42f50e",
+        "e7690450",
+        "ff3a51ed",
+        "93074bca",
+        "2a2459b7",
+        "24d06689",
+        "d98ace6f",
+        "e3391e19",
+        "cb7cea90",
+        "9ddabab2",
+        "5b721eb9",
+        "78cb77bd",
+        "e3e8b8a6",
+        "2a06e939",
+        "28dc2213"
+      ],
+      "playerProviders": [
+        {
+          "bundle": "44f5cf6c",
+          "rules": [
+            "9400af3f"
+          ],
+          "source": "00b1b104:40e0c700:44f5cf6c"
+        },
+        {
+          "bundle": "77612fd4",
+          "rules": [
+            "aab0d089",
+            "30bdd166"
+          ],
+          "source": "00b1b104:40e0c700:77612fd4"
+        },
+        {
+          "bundle": "8ba6d35d",
+          "rules": [
+            "2e2cd5d2",
+            "2e2cd5d3",
+            "2a83f372",
+            "2a83f373",
+            "8b1e8294",
+            "8b1e8295",
+            "302be934",
+            "302be935"
+          ],
+          "source": "00b1b104:40e0c700:8ba6d35d"
+        },
+        {
+          "bundle": "93074bca",
+          "rules": [
+            "db0087b1"
+          ],
+          "source": "00b1b104:40e0c700:93074bca"
+        },
+        {
+          "bundle": "24d06689",
+          "rules": [
+            "c64f641c",
+            "b6c5a6d2",
+            "d7ed16be",
+            "725e4fdc",
+            "c7005dd4",
+            "5ed54297",
+            "4da04c3e",
+            "01021041"
+          ],
+          "source": "00b1b104:40e0c700:24d06689"
+        },
+        {
+          "bundle": "e3391e19",
+          "rules": [],
+          "source": "00b1b104:40e0c700:e3391e19"
+        },
+        {
+          "bundle": "5b721eb9",
+          "rules": [
+            "86e3a7e6"
+          ],
+          "source": "00b1b104:40e0c700:5b721eb9"
+        },
+        {
+          "bundle": "e3e8b8a6",
+          "rules": [
+            "7f6b8ebc"
+          ],
+          "source": "00b1b104:40e0c700:e3e8b8a6"
+        }
+      ]
+    },
+    "6e296726-6e296726": {
+      "unit": "6e296726",
+      "properties": {
+        "09ae19d7": {
+          "value": 100.0,
+          "source": "00b1b104:40e0c000:6e296726",
+          "present": true
+        },
+        "0ad65f07": {
+          "value": [
+            260897934,
+            0,
+            0
+          ],
+          "source": "00b1b104:40e0c000:6e296726",
+          "present": true
+        },
+        "0ad65f08": {
+          "value": [
+            2467381325,
+            0,
+            0
+          ],
+          "source": "00b1b104:40e0c000:6e296726",
+          "present": true
+        },
+        "0cec98ab": {
+          "value": null,
+          "source": null,
+          "present": false
+        }
+      },
+      "enabledBundles": [
+        "1b26b735",
+        "a6fd95ee",
+        "44f5cf6c",
+        "77612fd4",
+        "3575bfd4",
+        "8086d38a",
+        "8ba6d35d",
+        "a6367625",
+        "4a42f50e",
+        "e7690450",
+        "ff3a51ed",
+        "4cf9b596",
+        "825b4ca4",
+        "1b946073",
+        "e447343a",
+        "dffa74fc",
+        "cde7d1e2",
+        "d0e7979f",
+        "406ccc43",
+        "e0c02e1f",
+        "30645625",
+        "b741fa37",
+        "f236bb93",
+        "11d271cd",
+        "18ca40a1",
+        "ee31e6b8",
+        "d9ea45d4",
+        "2b1e8f1d",
+        "8272746d",
+        "6404fa6e",
+        "16761677",
+        "cc153ace",
+        "00c3dc49",
+        "4106b159",
+        "1b0544e9",
+        "16d55f40",
+        "0baf748a",
+        "114b720a",
+        "e1700a3f",
+        "cf341cac",
+        "f0d5fbae",
+        "9a1bfb2f"
+      ],
+      "playerProviders": [
+        {
+          "bundle": "44f5cf6c",
+          "rules": [
+            "9400af3f"
+          ],
+          "source": "00b1b104:40e0c700:44f5cf6c"
+        },
+        {
+          "bundle": "77612fd4",
+          "rules": [
+            "aab0d089",
+            "30bdd166"
+          ],
+          "source": "00b1b104:40e0c700:77612fd4"
+        },
+        {
+          "bundle": "8ba6d35d",
+          "rules": [
+            "2e2cd5d2",
+            "2e2cd5d3",
+            "2a83f372",
+            "2a83f373",
+            "8b1e8294",
+            "8b1e8295",
+            "302be934",
+            "302be935"
+          ],
+          "source": "00b1b104:40e0c700:8ba6d35d"
+        },
+        {
+          "bundle": "4cf9b596",
+          "rules": [
+            "ba16c37e"
+          ],
+          "source": "00b1b104:40e0c700:4cf9b596"
+        },
+        {
+          "bundle": "825b4ca4",
+          "rules": [
+            "83688714"
+          ],
+          "source": "00b1b104:40e0c700:825b4ca4"
+        },
+        {
+          "bundle": "406ccc43",
+          "rules": [],
+          "source": "00b1b104:40e0c700:406ccc43"
+        },
+        {
+          "bundle": "30645625",
+          "rules": [
+            "57f18705",
+            "bf56d06b",
+            "ca3367a7",
+            "5c9fa729",
+            "1e6325dd",
+            "3555ddf1",
+            "c8d1eeea"
+          ],
+          "source": "00b1b104:40e0c700:30645625"
+        }
+      ]
+    },
+    "ceaa14ae-ceaa14ae": {
+      "unit": "ceaa14ae",
+      "properties": {
+        "09ae19d7": {
+          "value": 200.0,
+          "source": "00b1b104:40e0c000:ceaa14ae",
+          "present": true
+        },
+        "0ad65f07": {
+          "value": [
+            1626720268,
+            0,
+            0
+          ],
+          "source": "00b1b104:48e0c000:191d9ec9",
+          "present": true
+        },
+        "0ad65f08": {
+          "value": [
+            3232477083,
+            0,
+            0
+          ],
+          "source": "00b1b104:48e0c000:191d9ec9",
+          "present": true
+        },
+        "0cec98ab": {
+          "value": null,
+          "source": null,
+          "present": false
+        }
+      },
+      "enabledBundles": [
+        "1b26b735",
+        "a6fd95ee",
+        "44f5cf6c",
+        "77612fd4",
+        "3575bfd4",
+        "8086d38a",
+        "8ba6d35d",
+        "a6367625",
+        "4a42f50e",
+        "e7690450",
+        "ff3a51ed",
+        "ea2b32bb",
+        "93074bca",
+        "2a2459b7",
+        "24d06689",
+        "d98ace6f",
+        "e3391e19",
+        "cb7cea90",
+        "9ddabab2",
+        "a8d0e850",
+        "d1bbd940"
+      ],
+      "playerProviders": [
+        {
+          "bundle": "44f5cf6c",
+          "rules": [
+            "9400af3f"
+          ],
+          "source": "00b1b104:40e0c700:44f5cf6c"
+        },
+        {
+          "bundle": "77612fd4",
+          "rules": [
+            "aab0d089",
+            "30bdd166"
+          ],
+          "source": "00b1b104:40e0c700:77612fd4"
+        },
+        {
+          "bundle": "8ba6d35d",
+          "rules": [
+            "2e2cd5d2",
+            "2e2cd5d3",
+            "2a83f372",
+            "2a83f373",
+            "8b1e8294",
+            "8b1e8295",
+            "302be934",
+            "302be935"
+          ],
+          "source": "00b1b104:40e0c700:8ba6d35d"
+        },
+        {
+          "bundle": "ea2b32bb",
+          "rules": [
+            "6aeb504e"
+          ],
+          "source": "00b1b104:40e0c700:ea2b32bb"
+        },
+        {
+          "bundle": "93074bca",
+          "rules": [
+            "db0087b1"
+          ],
+          "source": "00b1b104:40e0c700:93074bca"
+        },
+        {
+          "bundle": "24d06689",
+          "rules": [
+            "c64f641c",
+            "b6c5a6d2",
+            "d7ed16be",
+            "725e4fdc",
+            "c7005dd4",
+            "5ed54297",
+            "4da04c3e",
+            "01021041"
+          ],
+          "source": "00b1b104:40e0c700:24d06689"
+        },
+        {
+          "bundle": "e3391e19",
+          "rules": [],
+          "source": "00b1b104:40e0c700:e3391e19"
+        },
+        {
+          "bundle": "a8d0e850",
+          "rules": [
+            "4ed6176e"
+          ],
+          "source": "00b1b104:40e0c700:a8d0e850"
+        },
+        {
+          "bundle": "d1bbd940",
+          "rules": [
+            "77864671"
+          ],
+          "source": "00b1b104:40e0c700:d1bbd940"
+        }
+      ]
+    },
+    "244f51db-244f51db": {
+      "unit": "244f51db",
+      "properties": {
+        "09ae19d7": {
+          "value": 200.0,
+          "source": "00b1b104:40e0c000:244f51db",
+          "present": true
+        },
+        "0ad65f07": {
+          "value": [
+            1626720268,
+            0,
+            0
+          ],
+          "source": "00b1b104:40e0c000:244f51db",
+          "present": true
+        },
+        "0ad65f08": {
+          "value": [
+            3232477083,
+            0,
+            0
+          ],
+          "source": "00b1b104:40e0c000:244f51db",
+          "present": true
+        },
+        "0cec98ab": {
+          "value": null,
+          "source": null,
+          "present": false
+        }
+      },
+      "enabledBundles": [
+        "1b26b735",
+        "a6fd95ee",
+        "44f5cf6c",
+        "77612fd4",
+        "3575bfd4",
+        "8086d38a",
+        "8ba6d35d",
+        "a6367625",
+        "4a42f50e",
+        "e7690450",
+        "ff3a51ed",
+        "4cf9b596",
+        "d7c62954",
+        "54ab8b16",
+        "48939d96",
+        "e447343a",
+        "cde7d1e2",
+        "d0e7979f",
+        "406ccc43",
+        "e0c02e1f",
+        "30645625",
+        "b741fa37",
+        "f236bb93",
+        "11d271cd",
+        "18ca40a1",
+        "ee31e6b8",
+        "d9ea45d4",
+        "2b1e8f1d",
+        "8272746d",
+        "6404fa6e",
+        "16761677",
+        "cc153ace",
+        "6e4e4262",
+        "472644e9",
+        "111f869c",
+        "9a1bfb2f"
+      ],
+      "playerProviders": [
+        {
+          "bundle": "44f5cf6c",
+          "rules": [
+            "9400af3f"
+          ],
+          "source": "00b1b104:40e0c700:44f5cf6c"
+        },
+        {
+          "bundle": "77612fd4",
+          "rules": [
+            "aab0d089",
+            "30bdd166"
+          ],
+          "source": "00b1b104:40e0c700:77612fd4"
+        },
+        {
+          "bundle": "8ba6d35d",
+          "rules": [
+            "2e2cd5d2",
+            "2e2cd5d3",
+            "2a83f372",
+            "2a83f373",
+            "8b1e8294",
+            "8b1e8295",
+            "302be934",
+            "302be935"
+          ],
+          "source": "00b1b104:40e0c700:8ba6d35d"
+        },
+        {
+          "bundle": "4cf9b596",
+          "rules": [
+            "ba16c37e"
+          ],
+          "source": "00b1b104:40e0c700:4cf9b596"
+        },
+        {
+          "bundle": "48939d96",
+          "rules": [
+            "50eb35ff"
+          ],
+          "source": "00b1b104:40e0c700:48939d96"
+        },
+        {
+          "bundle": "406ccc43",
+          "rules": [],
+          "source": "00b1b104:40e0c700:406ccc43"
+        },
+        {
+          "bundle": "30645625",
+          "rules": [
+            "57f18705",
+            "bf56d06b",
+            "ca3367a7",
+            "5c9fa729",
+            "1e6325dd",
+            "3555ddf1",
+            "c8d1eeea"
+          ],
+          "source": "00b1b104:40e0c700:30645625"
+        },
+        {
+          "bundle": "111f869c",
+          "rules": [],
+          "source": "00b1b104:40e0c700:111f869c"
+        }
+      ]
     }
   },
   "sources": {
@@ -2115,6 +3458,182 @@
     "00b1b104:40e0c700:54e477a9": {
       "package": "SimCity-Scripts_287520926.package",
       "sha256": "17a1b6113c46ec6acd697c0049fa52598cca8946d43e4e9b0fbe45eca81b7011"
+    },
+    "00b1b104:40e0c000:a230f2dc": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "64bd7eb50351b7155067bde2385caa131397ed8c82a3e78ff76dd6aa4d1cfc0f"
+    },
+    "00b1b104:40e0c700:1e8bd4b1": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "334835e37c0cfc3b5d2c779abe2652207e096cb55b81a8acf44a9cef3b7e4350"
+    },
+    "00b1b104:40e0c000:9122c84d": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "b0745a3827f20cc8ec539145a0a0b8fa4fc234af5e8ef1e37dfe2ba0e11476b8"
+    },
+    "00b1b104:40e0c700:408e22d8": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "16dec8c6ca0b199a67f6d1d320566a710fc61f94e5e48d7c523d2089850e238d"
+    },
+    "00b1b104:40e0c000:2efe7959": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "74dd8e7bc6d1f900e9fb8c92835553389f61a470aa176d5ad48edd6400a2a22e"
+    },
+    "00b1b104:40e0c700:560db862": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "88ba0cc327cd89e18d15e2b204026ca1f30199a77bb81695a29323abfaa893a0"
+    },
+    "00b1b104:40e0c700:2a06e939": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "134bc1a5c36be52b5881cbecceea32f8f6bfce5d6019c45ec3cf893602548cb3"
+    },
+    "00b1b104:40e0c700:28dc2213": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "78042ae54b19c31d4ec576ea9c72c3f99b04ec89944d603b447b5e2564922e70"
+    },
+    "00b1b104:40e0c000:94c243eb": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "236ab4d58b78e1ccb8e77befddcdea6db48102a8966ba936efd6c3f95a058244"
+    },
+    "00b1b104:40e0c700:825b4ca4": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "2832e2c13dbdc4e06e7f633ecc45ec2e8bf811bb60132defcfe799fc34787c6d"
+    },
+    "00b1b104:40e0c700:1b946073": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "66a536c7b5895be37e6f249c77f5f015e6f4216d09dd1020e36c22d0983ca13c"
+    },
+    "00b1b104:40e0c700:8937fc0d": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "9a98b79b4dec9576ac3572187799066ea90de870175f268001600ef07b3d4a81"
+    },
+    "00b1b104:40e0c700:1b0544e9": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "ad4910a73046c2b807f9a718ad999ee83da7ed03445d76fad9511959eeb00cdf"
+    },
+    "00b1b104:40e0c700:683fe8d8": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "ade0c53f42e0699dc08fe2b1765a1a20e3edfd51641b1d68cb47252dd18366e4"
+    },
+    "00b1b104:40e0c700:f0d5fbae": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "0a7b630dac29ad41b4140b73c5611d5d92656fea55d4ed90dd34a64ede10537b"
+    },
+    "00b1b104:40e0c700:5287b349": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "eef9ab396460d63a70a331556e2f3df5cce705cfbe0eac56873b0c7ced71c5fb"
+    },
+    "00b1b104:40e0c700:6572b740": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "78bbed88c4cf9ee6d3108d300ecbf3fc72feb0ae1ac3d1f31fb0a4137948b9e1"
+    },
+    "00b1b104:40e0c700:114b720a": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "e35ad16b9676c1c9562333cf0beb548b9eb2b2aef5fb2e17314f6efdf76049b8"
+    },
+    "00b1b104:40e0c700:e1700a3f": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "6a4eaf107f788c2629f0537415205935610329f17251da0635fce9fea714088e"
+    },
+    "00b1b104:40e0c000:51201103": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "2fc5911c5cb0de296def7c2744ef32580a2945dfe8f38f1aaa8a247bb62a9b33"
+    },
+    "00b1b104:40e0c700:4922a3a5": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "f6b419da7f4b2dc53e5a076b7611fae97658905261810ecb0afa48bde88ff374"
+    },
+    "00b1b104:40e0c700:c5d3efa3": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "61ecb07b70177e51cb7790446eac9b63f5df591f17164d6d734f416521ffa8b9"
+    },
+    "00b1b104:40e0c700:567d2ba9": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "16880da718de18e79e0466d3f974f3d561b71dcc5c33f3c6a5926bedfab2df53"
+    },
+    "00b1b104:40e0c700:5af6b7b8": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "857b4458cdba3a7474b0a7770c6dd0aff875035485e75439a077f2c0fda78ea1"
+    },
+    "00b1b104:40e0c000:da87b792": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "d215948e23305a4043a83b995c913d412384cfb30b2fc2955898dd591ad37e3f"
+    },
+    "00b1b104:40e0c700:56b64524": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "d991a1e6ed02e890643eb45e4dfd86f8bd38d54de821d13d815cef596b54abef"
+    },
+    "00b1b104:40e0c700:234b6693": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "6ef708c5a43fb8b2991da0e3d169fed2a120f6c4c294e261874e53e39a343de7"
+    },
+    "00b1b104:40e0c000:3a2900b1": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "f201ba279502fdde087e59b247f7788a694a2208ce354edb1df8026e9ab02fbb"
+    },
+    "00b1b104:40e0c700:e3e8b8a6": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "6199663694332a351d9b438d3b7c8333e75a13ca4db42ec4e2f67d0d25429adf"
+    },
+    "00b1b104:40e0c000:6e296726": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "badc44c2a0f29491e467f912bf59b04c679358399e8387efe732ca59f6e735dd"
+    },
+    "00b1b104:40e0c700:00c3dc49": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "8fa47bb0b48cb89e0b7ec5c3a5c5aad784dc1a53c72f82b269cf9cf2d7f2696a"
+    },
+    "00b1b104:40e0c700:16d55f40": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "8fc355d372fc561d6a612f1fc2286ecb4ba40daabf76d7ac1b6bfc0e83114b93"
+    },
+    "00b1b104:40e0c700:0baf748a": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "5e6d839fbc9bcb854abe07148a952aa7288b0f9cd438bd6a3ef2741e3ad82843"
+    },
+    "00b1b104:48e0c000:191d9ec9": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "5738dcadfb5b14eb953b31c4c723b55a639b78cc1d02f27ad2cdc9b50e8b9e6b"
+    },
+    "00b1b104:40e0c000:ceaa14ae": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "abe15a80ae20e5027d68fb33948eb5f8e2150202654681e4ecc39c8086df9685"
+    },
+    "00b1b104:40e0c700:ea2b32bb": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "9d7c8cb53b07f893bf52188665401ed6a3575b0165c7cd38a83f71d0be93b429"
+    },
+    "00b1b104:40e0c700:d1bbd940": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "509e1b3cfb760c29cb717fde8b1ef1bc47110314e1c69414e82fbc41c65eb721"
+    },
+    "00b1b104:40e0c000:244f51db": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "ec43e9ecd4d499a9f39f8ef0ffcbb7dcc1c5741bdf05cb7f114b28b0d8338a7b"
+    },
+    "00b1b104:40e0c700:d7c62954": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "8fbed01b0e2234a2092a1845a778ff899c8f7fab95a079b006173599e3500a5d"
+    },
+    "00b1b104:40e0c700:54ab8b16": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "623521be555185f263d6af6e646ea3322bb41ff8fe139386e0853e1fba269084"
+    },
+    "00b1b104:40e0c700:48939d96": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "415f568f23e523ce6b2591473a8e6787146e55708be244d028d2eeddf72b9988"
+    },
+    "00b1b104:40e0c700:6e4e4262": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "eb9c1f5c980855baa23728f6f2b40ea5c4b909e1183eadc35b4a4ad57d41b229"
+    },
+    "00b1b104:40e0c700:472644e9": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "3dfc9a13a769665eb04f5e145de96c0745765c094abdacbe61769480cfb620c3"
+    },
+    "00b1b104:40e0c700:111f869c": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "25601c562c94dfa6e78f5f6aed55ae4115abe17740f7cf6068a248c7324eab54"
     }
   },
   "limitations": [

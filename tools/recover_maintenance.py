@@ -62,8 +62,11 @@ def recover(root, output):
     catalog = json.loads((Path(__file__).resolve().parents[1]/'assets/catalog.json').read_text(encoding='utf-8'))
     assets = {}
     fields = ['09ae19d7', '0ad65f07', '0ad65f08', '0cec98ab']
+    utility_ids={a['id'] for a in catalog if a['category'] in ['power','water','turbine']}
     for asset in catalog:
-        if int(asset['unitId'], 16) not in [0xb5923139, 0xd552c1f3, 0xbbf240b9]:
+        if asset['id'] in utility_ids:utility_ids.update(asset.get('attachments',[]))
+    for asset in catalog:
+        if asset['id'] not in utility_ids:
             continue
         unit, origins = flat(0x40e0c000, int(asset['unitId'], 16))
         excluded = {ref[0] for ref in unit.get('0a0209b2', [])}

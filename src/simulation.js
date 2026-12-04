@@ -127,9 +127,8 @@ export class City {
     visit(asset,new Set());this.assemblyCache.set(asset.id,result);return result;
   }
   constructionUnits(asset){
-    if(asset.category==='power')return [asset,this.assets('turbine')[0]];
-    if(asset.category==='water')return [asset];
-    if(asset.category==='civic')return this.assembly(asset);
+    if(asset.unitId==='b5923139')return [asset,this.assets('turbine')[0]];
+    if(['power','water','civic'].includes(asset.category))return this.assembly(asset);
     return [];
   }
   constructionCost(asset){return this.constructionUnits(asset).reduce((sum,unit)=>sum+getProp(unit,'0a8a41da'),0);}
@@ -253,10 +252,10 @@ export class City {
     const candidates = this.assets(category).filter(asset=>!["r","c","i"].includes(category)||(this.developmentPolicy===1?asset.density===1:asset.addedBy!=="density-growth"));
     if (!candidates.length) return null;
     const low = candidates.filter((a) => !a.name.includes("D2"));
-    const chosen = assetId===undefined ? (low.length ? low : candidates)[
+    const chosen = assetId===undefined ? (['power','water'].includes(category)?candidates[0]:(low.length ? low : candidates)[
       this.lots.filter((l) => l.category === category).length %
         (low.length || candidates.length)
-    ] : candidates.find(asset=>asset.id===assetId);
+    ]) : candidates.find(asset=>asset.id===assetId);
     if(!chosen)return null;
     const size = chosen.size;
     let x = snap(point.x),
@@ -386,7 +385,7 @@ export class City {
     return {
       ok: true,
       message: ["power","water","civic"].includes(category)
-        ? `${category==='civic'?this.asset(lot).name:category==='power'?'Wind plant':'Water tower'} built · §${cost.toLocaleString()}`
+        ? `${this.asset(lot).name} built · §${cost.toLocaleString()}`
         : "Zone marked. Buildings grow beside connected roads.",
       clearedLots:plan.clearedLots.length,clearedRoads:plan.clearedRoads.length,
     };
@@ -425,7 +424,7 @@ export class City {
     const near=nearestOnRoad(lot,this.roads);this.roadAccessCache.set(lot,{roadKey:this.connectionKey,x:lot.x,y:lot.y,near});return near;
   }
   jobSlots(lot){
-    const asset=this.asset(lot),units=lot.category==='civic'?this.assembly(asset):lot.category==='power'?this.constructionUnits(asset):[asset];
+    const asset=this.asset(lot),units=['civic','power','water'].includes(lot.category)?this.constructionUnits(asset):[asset];
     if(lot.category==='r'||!lot.grown||lot.abandoned)return {capacity:0,open:0};
     let capacity=0,open=0;
     for(const unit of units){
@@ -438,8 +437,8 @@ export class City {
   }
   maintenanceCost(lot){
     if(this.maintenancePolicy===1&&this.unitControlRules?.assets[lot.asset])return utilityMaintenanceTotal(this.unitControlRules,this.economyRules,lot.asset,lot.unitControls);
-    const asset=this.asset(lot),units=lot.category==='civic'?this.assembly(asset):[asset];
-    return units.reduce((sum,unit)=>sum+getProp(unit,'09ae19d7'),0)+(lot.category==='power'?getProp(this.assets('turbine')[0],'09ae19d7'):0);
+    const asset=this.asset(lot),units=['civic','power','water'].includes(lot.category)?this.constructionUnits(asset):[asset];
+    return units.reduce((sum,unit)=>sum+getProp(unit,'09ae19d7'),0);
   }
   connectedRoads() {
     const key = JSON.stringify(this.roads) + !!this.trafficRules;
@@ -486,7 +485,7 @@ export class City {
         shoppers += roles.shoppers * l.occupancy;
         children += roles.children * l.occupancy;
       }
-      const units=l.category==='civic'?this.assembly(a):[a];
+      const units=['civic','power','water'].includes(l.category)?this.constructionUnits(a):[a];
       const slots=this.jobSlots(l);jobs+=slots.open;jobCapacity+=slots.capacity;
       expenses+=this.maintenanceCost(l);
       if (l.connected) {
@@ -498,11 +497,10 @@ export class City {
           l.occupancy;
         if (l.category === "power" && this.unitIsOpen(l))
           power +=
-            getProp(this.assets("turbine")[0], "0bc4ff33", 208) /
-            Math.max(1, getProp(this.assets("turbine")[0], "0afb9883", 2));
+            units.reduce((sum,unit)=>sum+(unit.category==='turbine'?getProp(unit,"0bc4ff33"):unit.category==='module'?getProp(unit,"0afb9881"):0)/Math.max(1,getProp(unit,"0afb9883",2)),0);
         if (l.category === "water" && this.unitIsOpen(l))
           water +=
-            getProp(a, "0cd9c693", 80) / Math.max(1, getProp(a, "0c09da83", 2));
+            units.reduce((sum,unit)=>sum+(unit.waterProducer===false?0:getProp(unit,"0cd9c693"))/Math.max(1,getProp(unit,"0c09da83",2)),0);
         if (["r", "c", "i"].includes(l.category))
           income += (getProp(a, "0a7917c4", 10) * l.occupancy * this.tax) / 9;
       }

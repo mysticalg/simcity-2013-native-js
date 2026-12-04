@@ -3484,6 +3484,956 @@
             0
           ]
         }
+      },
+      "a230f2dc-a230f2dc": {
+        "definition": {
+          "layers": [
+            {
+              "core": true,
+              "declarations": []
+            },
+            {
+              "bundle": "77612fd4",
+              "core": false,
+              "declarations": [
+                {
+                  "resource": 276811212,
+                  "capacity": 1000000000,
+                  "amount": 0
+                },
+                {
+                  "resource": 815204315,
+                  "capacity": 1,
+                  "amount": 1
+                },
+                {
+                  "resource": 3572642349,
+                  "capacity": 1,
+                  "amount": 1
+                },
+                {
+                  "resource": 4227066323,
+                  "capacity": 0,
+                  "amount": 0
+                }
+              ],
+              "propertyMappings": {
+                "capacity": [
+                  {
+                    "resource": 4227066323,
+                    "property": 162404823,
+                    "unitValue": 105.0,
+                    "unitValueIsFloat": true,
+                    "multiplier": 1.0
+                  }
+                ],
+                "amount": [
+                  {
+                    "resource": 4227066323,
+                    "property": 162404823,
+                    "unitValue": 105.0,
+                    "unitValueIsFloat": true,
+                    "multiplier": 1.0
+                  }
+                ]
+              },
+              "ruleRegistrations": {
+                "08080d58": [],
+                "08327d49": [
+                  [
+                    1536090292,
+                    0,
+                    0
+                  ],
+                  [
+                    3574530744,
+                    0,
+                    0
+                  ]
+                ],
+                "08327d4d": [
+                  [
+                    4198929331,
+                    0,
+                    0
+                  ]
+                ],
+                "08327d52": [
+                  [
+                    3329163713,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "floatProperties": {
+          "09ae19d7": 105.0
+        },
+        "keyProperties": {
+          "0ad65f07": [
+            260897934,
+            0,
+            0
+          ]
+        }
+      },
+      "9122c84d-9453a5dd": {
+        "definition": {
+          "layers": [
+            {
+              "core": true,
+              "declarations": []
+            },
+            {
+              "bundle": "77612fd4",
+              "core": false,
+              "declarations": [
+                {
+                  "resource": 276811212,
+                  "capacity": 1000000000,
+                  "amount": 0
+                },
+                {
+                  "resource": 815204315,
+                  "capacity": 1,
+                  "amount": 1
+                },
+                {
+                  "resource": 3572642349,
+                  "capacity": 1,
+                  "amount": 1
+                },
+                {
+                  "resource": 4227066323,
+                  "capacity": 0,
+                  "amount": 0
+                }
+              ],
+              "propertyMappings": {
+                "capacity": [
+                  {
+                    "resource": 4227066323,
+                    "property": 162404823,
+                    "unitValue": 40.0,
+                    "unitValueIsFloat": true,
+                    "multiplier": 1.0
+                  }
+                ],
+                "amount": [
+                  {
+                    "resource": 4227066323,
+                    "property": 162404823,
+                    "unitValue": 40.0,
+                    "unitValueIsFloat": true,
+                    "multiplier": 1.0
+                  }
+                ]
+              },
+              "ruleRegistrations": {
+                "08080d58": [],
+                "08327d49": [
+                  [
+                    1536090292,
+                    0,
+                    0
+                  ],
+                  [
+                    3574530744,
+                    0,
+                    0
+                  ]
+                ],
+                "08327d4d": [
+                  [
+                    4198929331,
+                    0,
+                    0
+                  ]
+                ],
+                "08327d52": [
+                  [
+                    3329163713,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "floatProperties": {
+          "09ae19d7": 40.0
+        },
+        "keyProperties": {
+          "0ad65f07": [
+            260897934,
+            0,
+            0
+          ]
+        }
+      },
+      "2efe7959-2efe7959": {
+        "definition": {
+          "layers": [
+            {
+              "core": true,
+              "declarations": []
+            },
+            {
+              "bundle": "77612fd4",
+              "core": false,
+              "declarations": [
+                {
+                  "resource": 276811212,
+                  "capacity": 1000000000,
+                  "amount": 0
+                },
+                {
+                  "resource": 815204315,
+                  "capacity": 1,
+                  "amount": 1
+                },
+                {
+                  "resource": 3572642349,
+                  "capacity": 1,
+                  "amount": 1
+                },
+                {
+                  "resource": 4227066323,
+                  "capacity": 0,
+                  "amount": 0
+                }
+              ],
+              "propertyMappings": {
+                "capacity": [
+                  {
+                    "resource": 4227066323,
+                    "property": 162404823,
+                    "unitValue": 425.0,
+                    "unitValueIsFloat": true,
+                    "multiplier": 1.0
+                  }
+                ],
+                "amount": [
+                  {
+                    "resource": 4227066323,
+                    "property": 162404823,
+                    "unitValue": 425.0,
+                    "unitValueIsFloat": true,
+                    "multiplier": 1.0
+                  }
+                ]
+              },
+              "ruleRegistrations": {
+                "08080d58": [],
+                "08327d49": [
+                  [
+                    1536090292,
+                    0,
+                    0
+                  ],
+                  [
+                    3574530744,
+                    0,
+                    0
+                  ]
+                ],
+                "08327d4d": [
+                  [
+                    4198929331,
+                    0,
+                    0
+                  ]
+                ],
+                "08327d52": [
+                  [
+                    3329163713,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "floatProperties": {
+          "09ae19d7": 425.0
+        },
+        "keyProperties": {
+          "0ad65f07": [
+            260897934,
+            0,
+            0
+          ]
+        }
+      },
+      "94c243eb-94c243eb": {
+        "definition": {
+          "layers": [
+            {
+              "core": true,
+              "declarations": []
+            },
+            {
+              "bundle": "77612fd4",
+              "core": false,
+              "declarations": [
+                {
+                  "resource": 276811212,
+                  "capacity": 1000000000,
+                  "amount": 0
+                },
+                {
+                  "resource": 815204315,
+                  "capacity": 1,
+                  "amount": 1
+                },
+                {
+                  "resource": 3572642349,
+                  "capacity": 1,
+                  "amount": 1
+                },
+                {
+                  "resource": 4227066323,
+                  "capacity": 0,
+                  "amount": 0
+                }
+              ],
+              "propertyMappings": {
+                "capacity": [
+                  {
+                    "resource": 4227066323,
+                    "property": 162404823,
+                    "unitValue": 25.0,
+                    "unitValueIsFloat": true,
+                    "multiplier": 1.0
+                  }
+                ],
+                "amount": [
+                  {
+                    "resource": 4227066323,
+                    "property": 162404823,
+                    "unitValue": 25.0,
+                    "unitValueIsFloat": true,
+                    "multiplier": 1.0
+                  }
+                ]
+              },
+              "ruleRegistrations": {
+                "08080d58": [],
+                "08327d49": [
+                  [
+                    1536090292,
+                    0,
+                    0
+                  ],
+                  [
+                    3574530744,
+                    0,
+                    0
+                  ]
+                ],
+                "08327d4d": [
+                  [
+                    4198929331,
+                    0,
+                    0
+                  ]
+                ],
+                "08327d52": [
+                  [
+                    3329163713,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "floatProperties": {
+          "09ae19d7": 25.0
+        },
+        "keyProperties": {
+          "0ad65f07": [
+            260897934,
+            0,
+            0
+          ]
+        }
+      },
+      "51201103-51201103": {
+        "definition": {
+          "layers": [
+            {
+              "core": true,
+              "declarations": []
+            },
+            {
+              "bundle": "77612fd4",
+              "core": false,
+              "declarations": [
+                {
+                  "resource": 276811212,
+                  "capacity": 1000000000,
+                  "amount": 0
+                },
+                {
+                  "resource": 815204315,
+                  "capacity": 1,
+                  "amount": 1
+                },
+                {
+                  "resource": 3572642349,
+                  "capacity": 1,
+                  "amount": 1
+                },
+                {
+                  "resource": 4227066323,
+                  "capacity": 0,
+                  "amount": 0
+                }
+              ],
+              "propertyMappings": {
+                "capacity": [
+                  {
+                    "resource": 4227066323,
+                    "property": 162404823,
+                    "unitValue": 1200.0,
+                    "unitValueIsFloat": true,
+                    "multiplier": 1.0
+                  }
+                ],
+                "amount": [
+                  {
+                    "resource": 4227066323,
+                    "property": 162404823,
+                    "unitValue": 1200.0,
+                    "unitValueIsFloat": true,
+                    "multiplier": 1.0
+                  }
+                ]
+              },
+              "ruleRegistrations": {
+                "08080d58": [],
+                "08327d49": [
+                  [
+                    1536090292,
+                    0,
+                    0
+                  ],
+                  [
+                    3574530744,
+                    0,
+                    0
+                  ]
+                ],
+                "08327d4d": [
+                  [
+                    4198929331,
+                    0,
+                    0
+                  ]
+                ],
+                "08327d52": [
+                  [
+                    3329163713,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "floatProperties": {
+          "09ae19d7": 1200.0
+        },
+        "keyProperties": {
+          "0ad65f07": [
+            260897934,
+            0,
+            0
+          ]
+        }
+      },
+      "da87b792-da87b792": {
+        "definition": {
+          "layers": [
+            {
+              "core": true,
+              "declarations": []
+            },
+            {
+              "bundle": "77612fd4",
+              "core": false,
+              "declarations": [
+                {
+                  "resource": 276811212,
+                  "capacity": 1000000000,
+                  "amount": 0
+                },
+                {
+                  "resource": 815204315,
+                  "capacity": 1,
+                  "amount": 1
+                },
+                {
+                  "resource": 3572642349,
+                  "capacity": 1,
+                  "amount": 1
+                },
+                {
+                  "resource": 4227066323,
+                  "capacity": 0,
+                  "amount": 0
+                }
+              ],
+              "propertyMappings": {
+                "capacity": [
+                  {
+                    "resource": 4227066323,
+                    "property": 162404823,
+                    "unitValue": 100.0,
+                    "unitValueIsFloat": true,
+                    "multiplier": 1.0
+                  }
+                ],
+                "amount": [
+                  {
+                    "resource": 4227066323,
+                    "property": 162404823,
+                    "unitValue": 100.0,
+                    "unitValueIsFloat": true,
+                    "multiplier": 1.0
+                  }
+                ]
+              },
+              "ruleRegistrations": {
+                "08080d58": [],
+                "08327d49": [
+                  [
+                    1536090292,
+                    0,
+                    0
+                  ],
+                  [
+                    3574530744,
+                    0,
+                    0
+                  ]
+                ],
+                "08327d4d": [
+                  [
+                    4198929331,
+                    0,
+                    0
+                  ]
+                ],
+                "08327d52": [
+                  [
+                    3329163713,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "floatProperties": {
+          "09ae19d7": 100.0
+        },
+        "keyProperties": {
+          "0ad65f07": [
+            260897934,
+            0,
+            0
+          ]
+        }
+      },
+      "3a2900b1-3a2900b1": {
+        "definition": {
+          "layers": [
+            {
+              "core": true,
+              "declarations": []
+            },
+            {
+              "bundle": "77612fd4",
+              "core": false,
+              "declarations": [
+                {
+                  "resource": 276811212,
+                  "capacity": 1000000000,
+                  "amount": 0
+                },
+                {
+                  "resource": 815204315,
+                  "capacity": 1,
+                  "amount": 1
+                },
+                {
+                  "resource": 3572642349,
+                  "capacity": 1,
+                  "amount": 1
+                },
+                {
+                  "resource": 4227066323,
+                  "capacity": 0,
+                  "amount": 0
+                }
+              ],
+              "propertyMappings": {
+                "capacity": [
+                  {
+                    "resource": 4227066323,
+                    "property": 162404823,
+                    "unitValue": 756.0,
+                    "unitValueIsFloat": true,
+                    "multiplier": 1.0
+                  }
+                ],
+                "amount": [
+                  {
+                    "resource": 4227066323,
+                    "property": 162404823,
+                    "unitValue": 756.0,
+                    "unitValueIsFloat": true,
+                    "multiplier": 1.0
+                  }
+                ]
+              },
+              "ruleRegistrations": {
+                "08080d58": [],
+                "08327d49": [
+                  [
+                    1536090292,
+                    0,
+                    0
+                  ],
+                  [
+                    3574530744,
+                    0,
+                    0
+                  ]
+                ],
+                "08327d4d": [
+                  [
+                    4198929331,
+                    0,
+                    0
+                  ]
+                ],
+                "08327d52": [
+                  [
+                    3329163713,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "floatProperties": {
+          "09ae19d7": 756.0
+        },
+        "keyProperties": {
+          "0ad65f07": [
+            260897934,
+            0,
+            0
+          ]
+        }
+      },
+      "6e296726-6e296726": {
+        "definition": {
+          "layers": [
+            {
+              "core": true,
+              "declarations": []
+            },
+            {
+              "bundle": "77612fd4",
+              "core": false,
+              "declarations": [
+                {
+                  "resource": 276811212,
+                  "capacity": 1000000000,
+                  "amount": 0
+                },
+                {
+                  "resource": 815204315,
+                  "capacity": 1,
+                  "amount": 1
+                },
+                {
+                  "resource": 3572642349,
+                  "capacity": 1,
+                  "amount": 1
+                },
+                {
+                  "resource": 4227066323,
+                  "capacity": 0,
+                  "amount": 0
+                }
+              ],
+              "propertyMappings": {
+                "capacity": [
+                  {
+                    "resource": 4227066323,
+                    "property": 162404823,
+                    "unitValue": 100.0,
+                    "unitValueIsFloat": true,
+                    "multiplier": 1.0
+                  }
+                ],
+                "amount": [
+                  {
+                    "resource": 4227066323,
+                    "property": 162404823,
+                    "unitValue": 100.0,
+                    "unitValueIsFloat": true,
+                    "multiplier": 1.0
+                  }
+                ]
+              },
+              "ruleRegistrations": {
+                "08080d58": [],
+                "08327d49": [
+                  [
+                    1536090292,
+                    0,
+                    0
+                  ],
+                  [
+                    3574530744,
+                    0,
+                    0
+                  ]
+                ],
+                "08327d4d": [
+                  [
+                    4198929331,
+                    0,
+                    0
+                  ]
+                ],
+                "08327d52": [
+                  [
+                    3329163713,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "floatProperties": {
+          "09ae19d7": 100.0
+        },
+        "keyProperties": {
+          "0ad65f07": [
+            260897934,
+            0,
+            0
+          ]
+        }
+      },
+      "ceaa14ae-ceaa14ae": {
+        "definition": {
+          "layers": [
+            {
+              "core": true,
+              "declarations": []
+            },
+            {
+              "bundle": "77612fd4",
+              "core": false,
+              "declarations": [
+                {
+                  "resource": 276811212,
+                  "capacity": 1000000000,
+                  "amount": 0
+                },
+                {
+                  "resource": 815204315,
+                  "capacity": 1,
+                  "amount": 1
+                },
+                {
+                  "resource": 3572642349,
+                  "capacity": 1,
+                  "amount": 1
+                },
+                {
+                  "resource": 4227066323,
+                  "capacity": 0,
+                  "amount": 0
+                }
+              ],
+              "propertyMappings": {
+                "capacity": [
+                  {
+                    "resource": 4227066323,
+                    "property": 162404823,
+                    "unitValue": 200.0,
+                    "unitValueIsFloat": true,
+                    "multiplier": 1.0
+                  }
+                ],
+                "amount": [
+                  {
+                    "resource": 4227066323,
+                    "property": 162404823,
+                    "unitValue": 200.0,
+                    "unitValueIsFloat": true,
+                    "multiplier": 1.0
+                  }
+                ]
+              },
+              "ruleRegistrations": {
+                "08080d58": [],
+                "08327d49": [
+                  [
+                    1536090292,
+                    0,
+                    0
+                  ],
+                  [
+                    3574530744,
+                    0,
+                    0
+                  ]
+                ],
+                "08327d4d": [
+                  [
+                    4198929331,
+                    0,
+                    0
+                  ]
+                ],
+                "08327d52": [
+                  [
+                    3329163713,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "floatProperties": {
+          "09ae19d7": 200.0
+        },
+        "keyProperties": {
+          "0ad65f07": [
+            1626720268,
+            0,
+            0
+          ]
+        }
+      },
+      "244f51db-244f51db": {
+        "definition": {
+          "layers": [
+            {
+              "core": true,
+              "declarations": []
+            },
+            {
+              "bundle": "77612fd4",
+              "core": false,
+              "declarations": [
+                {
+                  "resource": 276811212,
+                  "capacity": 1000000000,
+                  "amount": 0
+                },
+                {
+                  "resource": 815204315,
+                  "capacity": 1,
+                  "amount": 1
+                },
+                {
+                  "resource": 3572642349,
+                  "capacity": 1,
+                  "amount": 1
+                },
+                {
+                  "resource": 4227066323,
+                  "capacity": 0,
+                  "amount": 0
+                }
+              ],
+              "propertyMappings": {
+                "capacity": [
+                  {
+                    "resource": 4227066323,
+                    "property": 162404823,
+                    "unitValue": 200.0,
+                    "unitValueIsFloat": true,
+                    "multiplier": 1.0
+                  }
+                ],
+                "amount": [
+                  {
+                    "resource": 4227066323,
+                    "property": 162404823,
+                    "unitValue": 200.0,
+                    "unitValueIsFloat": true,
+                    "multiplier": 1.0
+                  }
+                ]
+              },
+              "ruleRegistrations": {
+                "08080d58": [],
+                "08327d49": [
+                  [
+                    1536090292,
+                    0,
+                    0
+                  ],
+                  [
+                    3574530744,
+                    0,
+                    0
+                  ]
+                ],
+                "08327d4d": [
+                  [
+                    4198929331,
+                    0,
+                    0
+                  ]
+                ],
+                "08327d52": [
+                  [
+                    3329163713,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "floatProperties": {
+          "09ae19d7": 200.0
+        },
+        "keyProperties": {
+          "0ad65f07": [
+            1626720268,
+            0,
+            0
+          ]
+        }
       }
     }
   },

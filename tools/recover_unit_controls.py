@@ -40,7 +40,10 @@ def recover(root,out):
         if r['localControl']!=expected or r['minApply']!=1 or r['maxApply']!=1 or r['raw'][1] or r['fromBinCount'] or r['propertyOperations'] or r['successEvents'] or r['failureEvents'] or r['agentTests'] or r['transports'] or any(r['controlTailWords']):raise ValueError('Switch program needs further native recovery')
     if rules[f'{root_rule:08x}']['onFailRule']!=f'{initialize:08x}' or rules[f'{root_rule:08x}']['raw'][22]!=1 or rules[f'{root_rule:08x}']['onSuccessRule']!='00000000' or any(rules[f'{initialize:08x}'][k]!='00000000' for k in ['onSuccessRule','onFailRule']):raise ValueError('Changed original switch continuations')
     catalog=json.loads((Path(__file__).resolve().parents[1]/'assets/catalog.json').read_text(encoding='utf-8'));by_unit={int(a['unitId'],16):a for a in catalog};assets={};units={}
-    for id in [0xb5923139,0xd552c1f3,0xbbf240b9]:
+    utility_ids={a['id'] for a in catalog if a['category'] in ['power','water','turbine']}
+    for a in catalog:
+        if a['id'] in utility_ids:utility_ids.update(a.get('attachments',[]))
+    for id in [int(a['unitId'],16) for a in catalog if a['id'] in utility_ids]:
         a=by_unit[id];unit=flat(0x40e0c000,id);visual=flat(0x40e1c000,id)
         enabled={ref[0] for h in range(0x0a0209a2,0x0a0209a6) for ref in unit.get(f'{h:08x}',[])}-{ref[0] for ref in unit.get('0a0209b2',[])}
         if 0x44f5cf6c not in enabled or visual.get('0ca52005')!=1:raise ValueError('Unsupported original utility switch binding')

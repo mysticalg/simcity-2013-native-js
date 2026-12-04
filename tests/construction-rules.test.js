@@ -1,7 +1,7 @@
 import{test}from'node:test';import assert from'node:assert/strict';import{readFileSync}from'node:fs';import{createHash}from'node:crypto';import{ResourceBins}from'../src/bin-rules.js';import{specializeResourceProperties}from'../src/resource-properties.js';import{runUnitRule}from'../src/unit-rules.js';import{stageConstruction}from'../src/budget.js';import{City}from'../src/simulation.js';import{createRegionServer}from'../server/app.js';
 const json=p=>JSON.parse(readFileSync('assets/'+p)),catalog=json('catalog.json'),program=json('rules/economy.json'),source=json('rules/construction-source.json'),init=json('rules/resource-init.json');
-test('original creation-bound debit and preflight retain raw property bytes and typed costs for nineteen units',()=>{
- assert.equal(Object.keys(source.bindings).length,19);assert.equal(Object.values(source.bindings).filter(b=>b.createProvider).length,6);assert.equal(source.source.sha256,program.source.sha256);
+test('original creation-bound debit and preflight retain raw property bytes and typed costs for expanded utility assemblies',()=>{
+ assert.equal(Object.keys(source.bindings).length,34);assert.equal(Object.values(source.bindings).filter(b=>b.createProvider).length,12);assert.equal(source.source.sha256,program.source.sha256);
  for(const[name,mode]of[['gate',2],['debit',0]]){
   const rule=program.construction[name];assert.deepEqual(rule,source.rules[name]);const op=rule.propertyOperations[0],bytes=Buffer.alloc(20);bytes.writeUInt32BE(op.property,0);bytes.writeFloatBE(op.multiplier,4);bytes.writeFloatBE(op.addend,8);bytes.writeUInt32BE(op.data32,12);bytes.writeUInt16BE(op.data16,16);bytes[18]=op.data8;bytes[19]=op.opId;assert.equal(op.data8,mode);assert.equal(createHash('sha256').update(bytes).digest('hex'),source.instructionHashes[name]);
  }
