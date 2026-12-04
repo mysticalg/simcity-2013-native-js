@@ -23,6 +23,7 @@ export async function createRegionServer({
   secure = false,
   cookiePath = "/",
   syncIntervalMs = 10000,
+  pagesOrigin = "https://mysticalg.github.io",
 } = {}) {
   if (!/^\/[a-zA-Z0-9/_-]*$/.test(cookiePath))
     throw Error("Invalid session cookie path");
@@ -106,6 +107,7 @@ export async function createRegionServer({
   };
   const guestSession = (req) =>
     store.session(
+      req.headers.authorization?.match(/^Bearer ([A-Za-z0-9_-]{43})$/)?.[1] ||
       req.headers.cookie
         ?.split(";")
         .map((v) => v.trim())
@@ -133,6 +135,14 @@ export async function createRegionServer({
     try {
       const url = new URL(req.url, "http://localhost"),
         path = url.pathname;
+      const expected = origin || `http://${req.headers.host}`;
+      if(path.startsWith('/api/')&&req.headers.origin===pagesOrigin){
+        res.setHeader('Access-Control-Allow-Origin',pagesOrigin);
+        res.setHeader('Vary','Origin');
+        if(req.method==='OPTIONS'){
+          res.writeHead(204,{'Access-Control-Allow-Methods':'GET, POST','Access-Control-Allow-Headers':'Content-Type, Authorization, X-SimCity-Region-Templates','Access-Control-Max-Age':'3600'});return res.end();
+        }
+      }
       if (!path.startsWith("/api/")) {
         if (req.method !== "GET" && req.method !== "HEAD")
           return send(res, 405, { error: "method" });
@@ -140,7 +150,7 @@ export async function createRegionServer({
           path === "/" ? "/region.html" : path,
         ).slice(1);
         if (
-          !/^(index\.html|region\.html|style\.css|src\/|assets\/|vendor\/)/.test(
+          !/^(index\.html|region\.html|connect\.html|style\.css|src\/|assets\/|vendor\/)/.test(
             rel,
           )
         )
@@ -154,7 +164,7 @@ export async function createRegionServer({
           .replaceAll("\\", "/")
           .replace(/^\//, "");
         if (
-          !/^(index\.html$|region\.html$|style\.css$|src\/|assets\/|vendor\/)/.test(
+          !/^(index\.html$|region\.html$|connect\.html$|style\.css$|src\/|assets\/|vendor\/)/.test(
             normalized,
           )
         )
@@ -185,22 +195,35 @@ export async function createRegionServer({
         });
         return res.end(req.method === "HEAD" ? undefined : data);
       }
-      const expected = origin || `http://${req.headers.host}`;
-      if (req.method !== "GET" && req.headers.origin !== expected)
+      if (req.method !== "GET" && req.headers.origin !== expected && req.headers.origin !== pagesOrigin)
         return send(res, 403, { error: "origin" });
       let session = guestSession(req);
+      if(path==='/api/pages-session'&&req.method==='POST'){
+        if(req.headers.origin!==expected)return send(res,403,{error:'origin'});
+        if(!session){session=store.createSession();res.setHeader('Set-Cookie',`simcity_session=${session.secret}; Path=${cookiePath}; HttpOnly; SameSite=Strict; Max-Age=2592000${secure?'; Secure':''}`);}
+        const linked=store.linkedSession(session.guest);
+        return send(res,200,{ok:true,token:linked.secret});
+      }
       if (path === "/api/session" && req.method === "POST") {
+        const pages=req.headers.origin===pagesOrigin;
+        if(req.headers.authorization&&!session)return send(res,401,{error:'session_expired'});
+        let issued;
         if (!session) {
           const created = store.createSession();
+          issued=pages?created.secret:undefined;
           session = created;
           res.setHeader(
             "Set-Cookie",
             `simcity_session=${created.secret}; Path=${cookiePath}; HttpOnly; SameSite=Strict; Max-Age=2592000${secure ? "; Secure" : ""}`,
           );
         }
-        return send(res, 200, { ok: true });
+        return send(res, 200, { ok: true, identity:session.guest, displayName:store.displayName(session.guest),...(issued?{token:issued}:{}) });
       }
       if (!session) return send(res, 401, { error: "session_required" });
+      if(path==='/api/profile'&&req.method==='POST'){
+        let data='';for await(const chunk of req){data+=chunk;if(Buffer.byteLength(data)>1024)return send(res,413,{error:'body_too_large'});}
+        const profile=JSON.parse(data);return send(res,200,{ok:true,displayName:store.setDisplayName(session.guest,profile.displayName)});
+      }
       if (path === "/api/regions" && req.method === "GET")
         return send(
           res,
@@ -214,7 +237,7 @@ export async function createRegionServer({
             ),
         );
       const match = path.match(
-        /^\/api\/regions\/([a-z0-9-]+)\/cities\/(\d+)(?:\/(claim|commands|reset))?$/,
+        /^\/api\/regions\/([a-z0-9-]+)\/cities\/(\d+)(?:\/(claim|commands|reset|permissions))?$/,
       );
       if (!match) return send(res, 404, { error: "not_found" });
       const [, regionId, uidString, action] = match,
@@ -226,6 +249,9 @@ export async function createRegionServer({
           uid,
           name: site.name,
           mine: site.owner === session.guest,
+          editable:!!site.owner&&(site.owner===session.guest||!site.protected),
+          protected:!!site.protected,
+          creatorName:site.owner?store.displayName(site.owner):null,
           claimed: !!site.owner,
           revision: site.revision,
           ...encodeSnapshot(
@@ -253,7 +279,7 @@ export async function createRegionServer({
         }
         return send(res, 200, result);
       }
-      if (!["commands","reset"].includes(action)) return send(res, 404, { error: "not_found" });
+      if (!["commands","reset","permissions"].includes(action)) return send(res, 404, { error: "not_found" });
       let body = "";
       for await (const chunk of req) {
         body += chunk;
@@ -261,6 +287,15 @@ export async function createRegionServer({
           return send(res, 413, { error: "body_too_large" });
       }
       const command = JSON.parse(body);
+      if(action==='permissions'){
+        if(typeof command.protected!=='boolean'||!Number.isSafeInteger(command.revision)||command.revision<0)throw Error('invalid_command');
+        const result=store.edit(regionId,uid,session.guest,command.revision,command.id,state=>{
+          store.db.prepare('UPDATE sites SET protected=? WHERE region=? AND uid=?').run(Number(command.protected),regionId,uid);
+          return {state,result:{ok:true,protected:command.protected}};
+        },{ownerOnly:true});
+        if(result.ok)notify({type:'city_changed',region:regionId,uid,revision:result.revision});
+        return send(res,200,result);
+      }
       if(action==='reset'){
         if(command?.confirm!==true||!Number.isSafeInteger(command.revision)||command.revision<0)throw Error('invalid_command');
         // Do not parse/restore the old save: this route must recover broken cities.

@@ -6,7 +6,7 @@ import { once } from "node:events";
 import { createServer, request as httpRequest } from "node:http";
 import { readFileSync } from "node:fs";
 test("content-hashed assets are cached; mismatched versions cannot poison future cache entries", async () => {
-  const { server, close } = await createRegionServer();
+  const { server, close,store } = await createRegionServer();
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const base = `http://127.0.0.1:${server.address().port}`,
     manifest = JSON.parse(
@@ -83,7 +83,7 @@ test("prefix-stripping proxy serves the game with a path-scoped guest cookie", a
 });
 
 test("two HTTP guests share claims and server-validated city edits", async () => {
-  const { server, close } = await createRegionServer();
+  const { server, close,store } = await createRegionServer();
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const base = `http://127.0.0.1:${server.address().port}`;
   const request = async (
@@ -131,6 +131,7 @@ test("two HTTP guests share claims and server-validated city edits", async () =>
     const owner = claims[0].data.ok ? a : b,
       other = claims[0].data.ok ? b : a;
     assert.equal((await request(city, other)).data.mine, false);
+    store.db.exec('UPDATE sites SET protected=1');
     const build = {
       id: "build_road_01",
       revision: 0,

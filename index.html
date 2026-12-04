@@ -1,46 +1,308 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-build="__SIMCITY_BUILD__">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta
-      http-equiv="refresh"
-      content="0;url=https://www.id-recordings.com/simcity/"
-    />
-    <link rel="canonical" href="https://www.id-recordings.com/simcity/" />
+    <meta name="theme-color" content="#143d52" />
+    <title>SimCity · Native browser development</title>
     <link rel="icon" href="./assets/ui/r.png" />
-    <title>SimCity · Shared browser regions</title>
-    <style>
-      body {
-        font: 18px system-ui;
-        max-width: 650px;
-        margin: 15vh auto;
-        padding: 24px;
-        color: #143d52;
-        background: #edf6f8;
+    <link rel="stylesheet" href="./style.css?v=__SIMCITY_BUILD__" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three.module.js?v=__SIMCITY_BUILD__",
+          "./src/offline-city.js": "./src/offline-city.js?v=__SIMCITY_BUILD__",
+          "./src/assets.js": "./src/assets.js?v=__SIMCITY_BUILD__",
+          "./src/snapshots.js": "./src/snapshots.js?v=__SIMCITY_BUILD__",
+          "./vendor/three.core.js": "./vendor/three.core.js?v=__SIMCITY_BUILD__",
+          "./vendor/OrbitControls.js": "./vendor/OrbitControls.js?v=__SIMCITY_BUILD__",
+          "./src/bin-rules.js": "./src/bin-rules.js?v=__SIMCITY_BUILD__",
+          "./src/budget.js": "./src/budget.js?v=__SIMCITY_BUILD__",
+          "./src/unit-controls.js": "./src/unit-controls.js?v=__SIMCITY_BUILD__",
+          "./src/unit-events.js": "./src/unit-events.js?v=__SIMCITY_BUILD__",
+          "./src/resource-properties.js": "./src/resource-properties.js?v=__SIMCITY_BUILD__",
+          "./src/unit-rules.js": "./src/unit-rules.js?v=__SIMCITY_BUILD__",
+          "./src/global-rules.js": "./src/global-rules.js?v=__SIMCITY_BUILD__",
+          "./src/transactions.js": "./src/transactions.js?v=__SIMCITY_BUILD__",
+          "./src/sink-admission.js": "./src/sink-admission.js?v=__SIMCITY_BUILD__",
+          "./src/input.js": "./src/input.js?v=__SIMCITY_BUILD__",
+          "./src/multiplayer.js": "./src/multiplayer.js?v=__SIMCITY_BUILD__",
+          "./src/region-view.js": "./src/region-view.js?v=__SIMCITY_BUILD__",
+          "./src/lot-material.js": "./src/lot-material.js?v=__SIMCITY_BUILD__",
+          "./src/sim-clock.js": "./src/sim-clock.js?v=__SIMCITY_BUILD__",
+          "./src/density-development.js": "./src/density-development.js?v=__SIMCITY_BUILD__",
+          "./src/render-cadence.js": "./src/render-cadence.js?v=__SIMCITY_BUILD__",
+          "./src/construction-grid.js": "./src/construction-grid.js?v=__SIMCITY_BUILD__",
+          "./src/road-network.js": "./src/road-network.js?v=__SIMCITY_BUILD__",
+          "./src/highways.js": "./src/highways.js?v=__SIMCITY_BUILD__",
+          "./src/highway-geometry.js": "./src/highway-geometry.js?v=__SIMCITY_BUILD__",
+          "./src/surroundings.js": "./src/surroundings.js?v=__SIMCITY_BUILD__",
+          "./src/interchanges.js": "./src/interchanges.js?v=__SIMCITY_BUILD__",
+          "./src/interchange-transforms.js": "./src/interchange-transforms.js?v=__SIMCITY_BUILD__",
+          "./src/road-projection.js": "./src/road-projection.js?v=__SIMCITY_BUILD__",
+          "./src/road-surfaces.js": "./src/road-surfaces.js?v=__SIMCITY_BUILD__",
+          "./src/renderer.js": "./src/renderer.js?v=__SIMCITY_BUILD__",
+          "./src/simulation.js": "./src/simulation.js?v=__SIMCITY_BUILD__",
+          "./src/terrain-material.js": "./src/terrain-material.js?v=__SIMCITY_BUILD__",
+          "./src/terrain.js": "./src/terrain.js?v=__SIMCITY_BUILD__"
+        }
       }
-      a {
-        color: #087fa8;
-      }
-      footer {
-        margin-top: 4rem;
-        font-size: 13px;
-      }
-    </style>
+    </script>
   </head>
-  <body>
-    <h1>SimCity shared browser regions</h1>
-    <p>
-      <a href="https://www.id-recordings.com/simcity/"
-        >Open the multiplayer development build</a
-      >
-    </p>
-    <p>
-      Original terrain and assets, guest city claims and shared saves. The full
-      original simulation and traffic are still in development.
-    </p>
-    <footer>
-      <a href="https://buymeacoffee.com/dhooksterm">Buy Me a Coffee</a>
-    </footer>
+  <body data-multiplayer="true" data-independent="true">
+    <main id="game">
+      <canvas
+        id="city"
+        aria-label="City map. Use the toolbar to draw roads and zone buildings."
+      ></canvas>
+      <header>
+        <img src="./assets/ui/logo.png" alt="SimCity" /><span class="city-name"
+          >New city</span
+        ><small id="creator-name"></small><span class="build">Multiplayer development · 0.2.40</span>
+        <div class="header-actions">
+          <label><input id="autosave" type="checkbox" /> Autosave (5 min)</label
+          ><button id="save">Save city</button
+          ><button id="load">Load city</button
+          ><button id="city-permission" hidden title="Open permits other players to edit and reset. Protected permits only the owner.">Open</button><button id="reset-city" hidden>Reset city</button
+          ><button id="help" aria-label="Controls and build information">
+            Help</button
+          ><button id="mute" aria-pressed="false">Sound on</button>
+        </div>
+      </header>
+      <section class="status" aria-label="City statistics">
+        <div>
+          <small>TREASURY</small><strong id="cash">§50,000</strong
+          ><span id="budget">§0 / hour</span>
+        </div>
+        <div>
+          <small>RESIDENTS</small><strong id="population">0</strong
+          ><span id="happiness">Starting fresh</span>
+        </div>
+        <div>
+          <small>POWER / WATER</small
+          ><strong id="utilities">Not connected</strong
+          ><span id="jobs">0 jobs</span>
+        </div>
+      </section>
+      <aside id="tool-panel">
+        <h1 id="tool-title">Welcome, Mayor.</h1>
+        <p id="tool-description">
+          Connect a road to the regional entrance, then zone homes and jobs
+          beside it.
+        </p>
+        <div class="hint" id="tool-hint">Drag roads · Click or paint zones</div>
+        <div id="auto-demolish-options" hidden><label><input id="construction-grid" type="checkbox" checked /> Snapping grid (G)</label><br /><label class="auto-demolish-option"><input id="auto-demolish" type="checkbox" /> Auto-demolish</label>
+        <p class="small">Clear red-highlighted lots or road segments. No refund. Entrance protected.</p></div>
+        <div id="density-info" hidden><p id="density-summary"></p><progress id="density-progress" max="100" value="0" aria-label="Density development progress"></progress></div>
+        <button id="unit-toggle" hidden type="button" aria-pressed="false">Shut down</button>
+        <small class="unit-toggle-note">Stops utility supply. Maintenance charges currently stay unchanged.</small>
+        <div id="road-options" hidden>
+            <label for="road-action">Road action</label>
+            <select id="road-action"><option value="build">Build</option><option value="upgrade">Upgrade</option><option value="downgrade">Downgrade</option></select>
+            <div id="road-build-options">
+          <label for="road-type">Road type</label>
+          <select id="road-type" aria-label="Road type"></select>
+            </div>
+            <p class="small">Q / E or controller X: cycle. R: build/upgrade · Shift+R: downgrade. Controller triggers: road action.</p>
+        </div>
+        <div id="building-options" hidden>
+          <label for="building-type">Choose a building or park</label>
+          <select id="building-type" aria-label="Building or park"></select>
+          <img id="building-thumbnail" alt="Selected original building" hidden />
+          <p class="small">Q / E or controller X: change building. R or controller triggers: rotate.</p>
+        </div>
+        <label for="map-overlay">Map view</label>
+        <select id="map-overlay" aria-label="Map view">
+          <option value="0">City</option>
+          <option value="1">Groundwater terrain</option>
+          <option value="2">Soil</option>
+          <option value="3">Forest density</option>
+          <option value="4">Water table</option>
+          <option value="5">Coal deposits</option>
+          <option value="6">Ore deposits</option>
+          <option value="7">Oil reservoir</option>
+          <option value="8">Wind field</option>
+        </select>
+        <div id="map-legend" hidden role="status">
+          <span>Low</span><span class="map-ramp"></span><span>High</span>
+          <small>Original starting conditions. Depletion is not yet simulated.</small>
+          <small id="wind-summary" hidden></small>
+        </div>
+        <label id="tax-label"
+          >Tax rate <output id="tax-value">9%</output
+          ><input
+            id="tax"
+            type="range"
+            min="1"
+            max="20"
+            value="9"
+            aria-label="Tax rate"
+        /></label>
+      </aside>
+      <div id="entrance" hidden>
+        Regional entrance<span>Connect a road here</span>
+      </div>
+      <div id="toast" role="status">
+        Loading original buildings and materials…
+      </div>
+      <div class="time">
+        <span id="clock">Day 1 · 08:00</span
+        ><button data-speed="0" aria-label="Pause simulation">Ⅱ</button
+        ><button
+          data-speed="1"
+          class="active"
+          aria-label="Turtle speed"
+          title="Turtle"
+        >
+          1×</button
+        ><button data-speed="3" aria-label="Llama speed" title="Llama">
+          3×</button
+        ><button data-speed="10" aria-label="Cheetah speed" title="Cheetah">
+          10×
+        </button>
+      </div>
+      <nav class="toolbar" aria-label="Build tools">
+        <button data-tool="inspect" class="active" aria-label="Inspect city">
+          <span class="inspect-icon">⌖</span><span>Inspect</span
+          ><kbd>0</kbd></button
+        ><button data-tool="road">
+          <img src="./assets/ui/roads.png" alt="" /><span>Roads</span
+          ><kbd>1</kbd></button
+        ><button data-tool="r">
+          <img src="./assets/ui/r.png" alt="" /><span>Residential</span
+          ><kbd>2</kbd></button
+        ><button data-tool="c">
+          <img src="./assets/ui/c.png" alt="" /><span>Commercial</span
+          ><kbd>3</kbd></button
+        ><button data-tool="i">
+          <img src="./assets/ui/i.png" alt="" /><span>Industrial</span
+          ><kbd>4</kbd></button
+        ><button data-tool="power">
+          <img src="./assets/ui/power.png" alt="" /><span>Power</span
+          ><kbd>5</kbd></button
+        ><button data-tool="water">
+          <img src="./assets/ui/water.png" alt="" /><span>Water</span
+          ><kbd>6</kbd></button
+        ><button data-tool="bulldoze">
+          <img src="./assets/ui/bulldoze.png" alt="" /><span>Bulldoze</span
+          ><kbd>7</kbd>
+        </button><button data-tool="civic">
+          <img src="./assets/ui/civic.png" alt="" /><span>Plops</span><kbd>8</kbd>
+        </button>
+      </nav>
+      <footer>
+        <span id="pad">Keyboard & mouse</span
+        ><span>WASD pan · Wheel zoom · Middle drag orbit · Right drag pan</span
+        ><a
+          href="https://buymeacoffee.com/dhooksterm"
+          target="_blank"
+          rel="noreferrer"
+          >Buy Me a Coffee</a
+        >
+      </footer>
+      <div id="pad-cursor" hidden aria-hidden="true"></div>
+      <aside id="connection-panel"><span id="connection-status" role="status">Connecting to online regions…</span><button id="connect-online" hidden>Use previous guest identity</button><button id="retry-online">Reconnect</button><button id="export-recovery" hidden>Export pending work</button><button id="discard-recovery" hidden>Discard pending work & load cloud</button></aside>
+      <div id="start" class="overlay">
+        <section class="dialog start-dialog">
+          <img class="start-logo" src="./assets/ui/logo.png" alt="SimCity" />
+          <h1 id="region-heading">Build a region together.</h1>
+          <div id="region-map-wrap">
+            <canvas
+              id="region-map"
+              aria-label="Cape Trinity region. Tap a city plot, or choose a city using the list below."
+            ></canvas>
+            <div id="region-labels" aria-label="Cities in this region"></div>
+          </div>
+          <p>
+            An early native JavaScript port using recovered PC game assets.
+            Roads, zoning and basic services are playable. Full original
+            simulation and visual fidelity are still in development.
+          </p>
+          <p class="small" id="region-summary">Loading public regions…</p>
+          <label for="region-select">Choose a free public region</label
+          ><select id="region-select" aria-label="Public region"></select>
+          <label for="region-site">Choose a city site</label
+          ><select id="region-site" aria-label="City site"></select
+          ><button id="play" class="primary" disabled>Connecting…</button>
+          <button
+            id="preview"
+            disabled
+            title="Read-only preview · controller X"
+          >
+            Preview site
+          </button>
+          <button id="reset-selected" hidden type="button">Reset my city</button>
+          <p class="small">
+            Original sound effects are on. Start unlocks browser audio.<br />No
+            emulator or local game files are needed to play.
+          </p>
+          <details><summary>Optional mayor name</summary><label for="display-name">Display name (does not change ownership)</label><input id="display-name" maxlength="40" autocomplete="nickname" placeholder="Guest mayor"/><button id="save-name">Save name</button></details><p id="loading-error" role="alert"></p>
+        </section>
+      </div>
+      <dialog id="reset-dialog" aria-labelledby="reset-heading" aria-describedby="reset-description">
+        <h2 id="reset-heading">Start this city over?</h2>
+        <p id="reset-description">This permanently removes saved buildings, zones and city roads, and discards unsaved changes. Original terrain, entrance roads and starting funds will be restored. Ownership stays unchanged. Other cities are unaffected.</p>
+        <p id="reset-status" role="status" aria-live="polite"></p>
+        <div class="reset-actions"><button id="reset-cancel" type="button" autofocus>Keep city</button><button id="reset-confirm" type="button">Reset city permanently</button></div>
+        <p class="small">Controller: left/right chooses · A confirms the focused button · B cancels.</p>
+      </dialog>
+      <dialog id="help-dialog">
+        <h2 id="help-heading" tabindex="-1">Build your city</h2>
+        <p>
+          Draw a road from the existing regional entrance. Mark residential,
+          commercial and industrial zones beside connected roads. Buildings grow
+          as time advances. Add wind power and a water tower to support them.
+        </p>
+        <dl>
+          <dt>Mouse</dt>
+          <dd>
+            Left click / drag: build. Right drag: pan. Middle drag: orbit.
+            Wheel: zoom. G: construction grid. Buildings align to nearby roads; R rotates civic buildings in quarter turns. In Roads, R switches build/upgrade; Shift+R selects downgrade.
+          </dd>
+          <dt>Keyboard</dt>
+          <dd>
+            0–8: tools. WASD: pan. Q / E: road type, civic choice or utility rotation. R: rotate civic plops. Space:
+            pause your city. M: map view. Escape: inspect. O: switch the selected utility.
+          </dd>
+          <dt>Control pad</dt>
+          <dd>
+            Left/right D-pad: map view. Left stick: cursor. Right stick: pan.
+            A: inspect / place / start road, A again: end road. B: cancel.
+            X: road type / rotation; while inspecting a utility, switch it on/off.
+            LB / RB: tools. In Roads, triggers select build/upgrade/downgrade. D-pad up / down: zoom. L3: reset your city (confirmation). R3: toggle auto-demolish while constructing.
+            On the region screen, X previews a site without claiming it; Y opens reset for your selected city. Start:
+            pause your city. Back: Help. Y: save city. In Help, A / B closes, up
+            / down scrolls and left / right adjusts effects volume.
+          </dd>
+        </dl>
+        <h3>Region play</h3>
+        <p>
+          Each city has its own pause and speed controls. Regional summaries
+          refresh every five minutes and when you open the region. City edits publish
+          only with Save city or optional five-minute autosave, which starts off.
+          Hidden tabs stop subscribing to city updates. Cities
+          not being viewed stay parked.
+        </p>
+        <h3>Development build</h3>
+        <p>
+          Original meshes, material textures, UI icons, effects, footprints,
+          unit populations, construction and maintenance values are recovered
+          from the installed PC game. Shared cities use original terrain heights
+          and starting avenue curves; terrain materials and road surfaces remain
+          provisional. Growth timing, road pricing, utilities, taxes and traffic
+          behavior remain provisional. Traffic agents, disasters and the
+          complete GlassBox rule VM are not implemented.
+        </p>
+        <p>
+          The pad mappings have software checks only; a physical controller has
+          not yet been verified.
+        </p>
+        <label
+          >Effects volume
+          <input id="volume" type="range" min="0" max="100" value="45" /></label
+        ><button id="close-help" class="primary">Return to city</button>
+      </dialog>
+    </main>
+    <script type="module" src="./src/main.js?v=__SIMCITY_BUILD__"></script>
   </body>
 </html>

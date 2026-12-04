@@ -27,6 +27,7 @@ test("public city ownership, retries and saves survive a database restart", () =
       store.claim("cape", 1026, bob.guest, "{}").code,
       "already_claimed",
     );
+    store.db.exec('UPDATE sites SET protected=1');
     assert.equal(
       store.edit("cape", 1026, bob.guest, 0, "command_01", () => {
         throw Error("must not run");

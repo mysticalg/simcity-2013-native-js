@@ -9,6 +9,7 @@ test('owner reset recovers invalid saved data, retains claim and original site l
   assert.equal((await(await request('claim',{})).json()).ok,true);
   const initial=app.store.city('cape-trinity',1027),original=JSON.parse(initial.state);
   app.store.db.prepare('UPDATE sites SET state=? WHERE region=? AND uid=?').run('{broken','cape-trinity',1027);
+  app.store.db.exec('UPDATE sites SET protected=1');
   const command={confirm:true,revision:0,id:'reset_original_city'};
   assert.equal((await(await request('reset',command,visitor)).json()).code,'not_owner');
   assert.equal((await request('reset',command,owner,'https://wrong.example')).status,403);

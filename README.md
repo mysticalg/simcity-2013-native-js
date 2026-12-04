@@ -1,4 +1,5 @@
 # SimCity (2013) â€” native browser reconstruction
+Version 0.2.40 hosts the actual game and assets independently on GitHub Pages. The same shared city can continue from its browser cache during a region-server outage, retain pending work through reload and sync on reconnection, with explicit conflict handling. Cities default to Open; owners can protect them. Guest play needs no login; creator display names are optional. [Architecture, controls and limits](docs/pages-offline-regions.md).
 Version 0.2.39 adds automatic road- and space-limited low/medium/high RCI development, original building normal maps and textured zone ground. Growth timing and demand remain provisional. Inspect shows development progress and blockers. Saves remain explicit or optional every five minutes. [Evidence, compatibility and limits](docs/density-and-textures.md).
 Version 0.2.38 fixes manual saves failing above 16 KB: the proxy now matches the API’s 2 MB limit, and HTML service failures produce a readable error while retaining the draft and retry ID. Existing open tabs can retry Save without first reloading. [Save fix and verification](docs/save-request-limit.md).
 Version 0.2.37 replaces the 30 FPS draw gate with a drift-resistant 60 FPS active-render target, preserving idle redraw suppression. A controlled RX 580 / Chrome 1600×1000 test increased camera-motion rendering from about 23 to 60 FPS with the same scene. [Measurement and limits](docs/frame-rate.md).
@@ -11,7 +12,7 @@ Version 0.2.31 recovers original bus/commuter destination groups and implements 
 Version 0.2.30 fixes rotated lot selection/overlap and construction outlines, and allows demolition across the full visible road width. [Building-tool fixes](docs/building-tool-footprints.md).
 Version 0.2.29 adds the original High Density Streetcar Avenue, including its authored rail ribbons, construction cost and separate tram lane declaration. Streetcar vehicles and service operation remain unfinished. [Recovery and limits](docs/streetcar-avenue.md).
 
-[Play multiplayer development](https://www.id-recordings.com/simcity/) Â· [Pages entry](https://mysticalg.github.io/simcity-2013-native-js/) Â· [Source](https://github.com/mysticalg/simcity-2013-native-js)
+[Play on GitHub Pages](https://mysticalg.github.io/simcity-2013-native-js/) Â· [Region service](https://www.id-recordings.com/simcity/) Â· [Source](https://github.com/mysticalg/simcity-2013-native-js)
 
 **Visible construction update (0.2.28):** road-edge/end snapping and free-angle roads fix missed joins. Open **Plops** (keyboard **8**) for fourteen original civic buildings and parks, with original model previews, prices and upkeep. New models load only when selected or needed by a city. Service vehicles, coverage, visitors and progression are still in development. [Changes and controls](docs/road-joins-and-civic-plops.md).
 

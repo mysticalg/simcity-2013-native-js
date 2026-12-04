@@ -25,6 +25,7 @@ test('owner and spectator watches never advance or persist independent city cloc
   for(const ws of sockets){ws.send(JSON.stringify({type:'watch'}));ws.close();}
   await new Promise(r=>setTimeout(r,60));
   for(let i=0;i<2;i++) {assert.deepEqual((await req(paths[i])).state,before[i].state);assert.equal(host.store.city('cape-trinity',1026+i).updated,updated[i]);}
+  host.store.db.exec('UPDATE sites SET protected=1');
   const batch={type:'batch',id:'clock_saved_batch',revision:before[1].revision,actions:[{type:'speed',value:3},{type:'ticks',value:7}]};
   assert.equal((await req(paths[1]+'/commands',batch,spectator)).code,'not_owner');
   assert.equal((await req(paths[1]+'/commands',batch)).ok,true);

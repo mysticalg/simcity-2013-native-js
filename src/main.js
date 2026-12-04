@@ -7,6 +7,7 @@ import { laneTable } from "./road-network.js";
 import { roadProfile, BUILDABLE_ROADS, STREET_ENTRY } from "./road-surfaces.js";
 import { CityView } from "./renderer.js";
 import { PadInput } from "./input.js";
+import { replayCityCommand } from "./offline-city.js";
 import { RegionClient } from "./multiplayer.js";
 import { HeightField, bootstrapRoads } from "./terrain.js";
 import { terrainMaterial } from "./terrain-material.js";
@@ -58,10 +59,17 @@ async function loadTerrainSite(uid, template = selectedTemplate) {
   return siteCache.get(key);
 }
 const shared = document.body.dataset.multiplayer === "true";
+const independentFrontend=location.hostname.endsWith('github.io')||document.body.dataset.independent==='true';
+const backendBase=independentFrontend?new URL('https://www.id-recordings.com/simcity/'):new URL('./',location.href);
+const connectionKey='simcity-connection:'+backendBase.href;
+let savedConnection={};try{savedConnection=JSON.parse(localStorage.getItem(connectionKey)||'{}');}catch{}
+let releaseCityLock,lockedCity;
+let offlinePending=false,reconnectFlight=false,recoveryConflict=false,retryBatchState;
 let regionClient,
   selectedSite,
   serverRevision = 0,
   mine = false,
+  ownsCity=false,
   refreshSequence = 0;
 async function refreshCity() {
   if (!selectedSite) return;
@@ -83,7 +91,7 @@ async function refreshCity() {
   inspectedLotId=null;
   $("unit-toggle").hidden=true;
   serverRevision = snapshot.revision;
-  mine = snapshot.mine && !previewMode;
+  ownsCity=snapshot.mine;mine=(snapshot.mine||snapshot.editable)&&!previewMode;
   city.trafficRules = view.trafficRules;
   if (snapshot.state) city.restore(snapshot.state);
   else
@@ -99,6 +107,15 @@ async function refreshCity() {
       }).serialize(),
     );
   city.developmentPolicy=1;
+  city.terrain=layout.terrain;city.roadTypes=view.roadTypes;
+  const recovery=regionClient.cache?.pending(region,site);
+  if(recovery){
+    if(recovery.revision!==snapshot.revision)throw Error('The cached city and pending revision differ. Your recovery data is retained.');
+    draft=structuredClone(recovery.draft);offlinePending=true;
+    const batch=regionClient.cache.read('batch',region,site);retryBatch=batch?.batch;retryBatchState=batch?.state;
+    for(const command of draft)replayCityCommand(city,command);
+    recoveryConflict=snapshot.remoteRevision!==undefined&&(snapshot.remoteRevision!==serverRevision||snapshot.remoteEditable===false);
+  }
   city.terrain = layout.terrain;
   city.roadTypes = view.roadTypes;
   if (terrainSite !== terrainKey) {
@@ -126,9 +143,11 @@ async function refreshCity() {
     setMapOverlay(view.overlayMode ?? 0);
   }
   document.querySelector(".city-name").textContent =
-    `${snapshot.name} · ${mine ? "Your city" : snapshot.claimed ? "Visiting" : "Unclaimed site"}`;
+    `${snapshot.name} · ${ownsCity ? "Your city" : mine ? "Open city" : snapshot.claimed ? "Visiting" : "Unclaimed site"}`;
+  $("creator-name").textContent=snapshot.creatorName?`Built by ${snapshot.creatorName}`:"Unclaimed city";
   $("save").disabled = !mine;
   $("reset-city").hidden=!mine;
+  $("city-permission").hidden=!ownsCity;$("city-permission").textContent=snapshot.protected?"Protected 🔒":"Open 🔓";$("city-permission").dataset.protected=String(!!snapshot.protected);
   for (const button of document.querySelectorAll("[data-speed]")) {
     button.disabled = !mine;
     button.classList.toggle(
@@ -153,7 +172,8 @@ async function refreshCity() {
   $("tax").value = city.tax;
   $("tax-value").textContent = `${city.tax}%`;
   view.sync(city);
-  updateHud();
+  $('save').textContent=draft.length?'Save city *':'Save city';
+  updateConnectionStatus();updateHud();
 }
 let draft = [],
   saveFlight,
@@ -169,6 +189,8 @@ function recordDraft(command) {
     previous.value += command.value;
   else draft.push(command);
   $("save").textContent = "Save city *";
+  if(!regionClient?.online)offlinePending=true;
+  persistRecovery();
 }
 function sharedCommand(command) {
   if (!mine) return;
@@ -223,6 +245,8 @@ async function saveRegion() {
     id: crypto.randomUUID(),
   };
   const batch = retryBatch;
+  retryBatchState??=JSON.parse(city.serialize());
+  try{regionClient.cache?.write('batch',{batch,state:retryBatchState},selectedRegion,selectedSite);}catch(error){toast('Recovery cache could not be written: '+error.message);}
   saveFlight = (async () => {
     pendingCommand = true;
     try {
@@ -233,12 +257,13 @@ async function saveRegion() {
         batch,
         batch.id,
       );
-      if (!result.ok)
+      if (!result.ok){
+        if(['stale_revision','not_owner'].includes(result.code))recoveryConflict=true;
         throw Error(
           result.code === "stale_revision"
             ? "Another tab saved this city. Your unsaved work is retained; close the other tab before resolving the conflict."
             : result.code || "Save rejected",
-        );
+        );}
       serverRevision = result.revision;
       // A tick entry can grow during the request. Subtract only the saved ticks.
       for (const action of batch.actions) {
@@ -250,10 +275,13 @@ async function saveRegion() {
           draft[0].value -= action.value;
         else draft.shift();
       }
-      retryBatch = null;
+      const committedSnapshot={uid:selectedSite,name:document.querySelector('.city-name').textContent.split(' · ')[0],creatorName:$("creator-name").textContent.replace(/^Built by /,''),mine:ownsCity,editable:true,protected:$("city-permission").dataset.protected==="true",claimed:true,revision:serverRevision,state:retryBatchState};
+      retryBatch = null;retryBatchState=null;offlinePending=false;recoveryConflict=false;
+      regionClient.cache?.commit(selectedRegion,selectedSite,committedSnapshot,draft.length?{revision:serverRevision,draft,offlinePending:false}:null);updateConnectionStatus();
       $("save").textContent = draft.length ? "Save city *" : "Save city";
       toast("City saved to the region.");
     } catch (error) {
+      if(!regionClient.online)offlinePending=true;persistRecovery();updateConnectionStatus();
       toast(`Not saved: ${error.message}`);
     } finally {
       pendingCommand = false;
@@ -262,8 +290,9 @@ async function saveRegion() {
   })();
   return saveFlight;
 }
-function openCityReset(target){
+async function openCityReset(target){
   if(!target||openingSite||resetFlight||saveFlight){toast('Wait for the current city operation to finish.');return;}
+  try{await acquireCityLock(target.region,target.uid);}catch(error){toast(error.message);return;}
   resetTarget={...target,id:crypto.randomUUID()};keys.clear();drag=null;padRoad=null;view?.showGhost(null);
   $('reset-heading').textContent=`Start ${target.name} over?`;$('reset-status').textContent='';
   $('reset-cancel').disabled=$('reset-confirm').disabled=false;$('reset-dialog').showModal();$('reset-cancel').focus();
@@ -272,6 +301,7 @@ $('reset-selected').onclick=()=>openCityReset(regionResetTarget);
 $('reset-city').onclick=()=>{if(mine&&started)openCityReset({region:selectedRegion,uid:selectedSite,revision:serverRevision,name:document.querySelector('.city-name').textContent.split(' · ')[0]});};
 $('reset-cancel').onclick=()=>{if(!resetFlight)$('reset-dialog').close();};
 $('reset-dialog').addEventListener('cancel',event=>{if(resetFlight)event.preventDefault();});
+$('reset-dialog').addEventListener('close',()=>{if(!started){releaseCityLock?.();releaseCityLock=null;}});
 $('reset-confirm').onclick=async()=>{
   if(!resetTarget||resetFlight)return;const target=resetTarget;let committed=false;resetFlight=true;
   $('reset-cancel').disabled=$('reset-confirm').disabled=true;$('reset-status').textContent='Resetting city…';
@@ -279,6 +309,8 @@ $('reset-confirm').onclick=async()=>{
     const result=await regionClient.reset(target.region,target.uid,target.revision,target.id);
     if(!result.ok)throw Error(result.code==='stale_revision'?'The city changed in another tab. Close this dialog, refresh the region and confirm again.':result.code||'Reset rejected');
     committed=true;
+    regionClient.cache?.remove('draft',target.region,target.uid);regionClient.cache?.remove('batch',target.region,target.uid);regionClient.cache?.remove('city',target.region,target.uid);
+    retryBatchState=null;offlinePending=false;recoveryConflict=false;
     if(selectedRegion===target.region&&selectedSite===target.uid){
       draft=[];retryBatch=null;serverRevision=result.revision;accumulator=0;inspectedLotId=null;$('save').textContent='Save city';
       if(started){openingSite=true;try{await refreshCity();setTool('inspect');}finally{openingSite=false;}}
@@ -322,20 +354,22 @@ async function regionChoices(fresh = false) {
   for (const site of active.sites) {
     const option = document.createElement("option");
     option.value = site.uid;
-    option.textContent = `${site.name} - ${site.mine ? "Your city" : site.claimed ? "Visit city" : "Available to claim"}`;
+    option.textContent = `${site.name} - ${site.mine ? "Your city" : site.editable ? "Open — editable" : site.claimed ? "Protected — visit only" : "Available to claim"}`;
     select.append(option);
   }
   if ([...select.options].some((o) => o.value === previous))
     select.value = previous;
   const update = () => {
     const site = active.sites.find((s) => s.uid === Number(select.value));
-    regionResetTarget=site.mine?{region:selectedRegion,uid:site.uid,revision:site.revision,name:site.name}:null;
-    $("reset-selected").hidden=!site.mine;
+    regionResetTarget=(site.mine||site.editable)?{region:selectedRegion,uid:site.uid,revision:site.revision,name:site.name}:null;
+    $("reset-selected").hidden=!(site.mine||site.editable);
     $("reset-selected").disabled=openingSite;
     $("play").textContent = site.mine
       ? "Continue city"
-      : site.claimed
-        ? "Visit city"
+      : site.editable
+        ? "Edit open city"
+        : site.claimed
+        ? "Visit protected city"
         : "Claim city & play";
     regionView?.update(active.sites, Number(select.value));
   };
@@ -793,6 +827,7 @@ $("play").onclick = async (event) => {
     $("preview").disabled = true;
     try {
       selectedSite = Number($("region-site").value);
+      await acquireCityLock(selectedRegion,selectedSite);
       regionClient.watch(selectedRegion, selectedSite, true);
       await (modelsReady ??= view.load());
       const before = await regionClient.city(selectedRegion, selectedSite);
@@ -802,10 +837,11 @@ $("play").onclick = async (event) => {
           throw Error("Someone just claimed this site. Choose another city.");
       }
       draft = [];
-      retryBatch = null;
+      retryBatch = null;retryBatchState=null;offlinePending=false;recoveryConflict=false;
       await refreshCity();
       lastSave = performance.now();
     } catch (error) {
+      releaseCityLock?.();releaseCityLock=null;
       openingSite = false;
       toast(error.message);
       await regionChoices().catch((error) => toast(error.message));
@@ -820,6 +856,7 @@ $("play").onclick = async (event) => {
     $("region-select").disabled = $("region-site").disabled = false;
   }
   started = true;
+  if(offlinePending&&regionClient.online)void reconnectCity();
   view.setActive(true);
   $("start").hidden = true;
   $("start").style.display = "none";
@@ -885,13 +922,14 @@ $("load").onclick = () => {
     if (
       draft.length &&
       !confirm(
-        "Leave this city and discard unsaved changes? Choose Cancel, then Save city to keep them.",
+        "Leave this city? Pending changes stay cached in this browser and resume when you reopen it. Choose Cancel to keep building now.",
       )
     )
       return;
     draft = [];
-    retryBatch = null;
+    retryBatch = null;retryBatchState=null;offlinePending=false;recoveryConflict=false;
     regionClient.watch(null, null);
+    releaseCityLock?.();releaseCityLock=null;
     started = false;
     view.setActive(false);
     drag = null;
@@ -933,6 +971,97 @@ document.addEventListener("visibilitychange", () => {
     else void regionChoices().catch((error) => toast(error.message));
   }
 });
+async function acquireCityLock(region,uid){
+  const key=`simcity-city:${backendBase.href}:${regionClient.identity}:${region}:${uid}`;
+  if(lockedCity===key)return;
+  releaseCityLock?.();releaseCityLock=null;
+  if(!navigator.locks)throw Error('This browser cannot coordinate recovery between tabs. Use an up-to-date browser.');
+  const acquired=await new Promise((resolve,reject)=>{
+    navigator.locks.request(key,{ifAvailable:true},async lock=>{
+      if(!lock){resolve(false);return;}
+      lockedCity=key;resolve(true);await new Promise(release=>releaseCityLock=release);if(lockedCity===key)lockedCity=null;
+    }).catch(reject);
+  });
+  if(!acquired)throw Error('This city is already open in another tab. Return to Region or close that tab before opening it here.');
+}
+function rememberConnection(){
+  if(!regionClient.identity)return;
+  savedConnection={identity:regionClient.identity,...(regionClient.token?{token:regionClient.token}:{})};
+  localStorage.setItem(connectionKey,JSON.stringify(savedConnection));
+  if(regionClient.displayName)$('display-name').value=regionClient.displayName;
+}
+function persistRecovery(){
+  if(!regionClient?.cache?.identity||!selectedSite)return;
+  try{
+    if(draft.length)regionClient.cache.write('draft',{revision:serverRevision,draft,offlinePending},selectedRegion,selectedSite);
+    else regionClient.cache.remove('draft',selectedRegion,selectedSite);
+  }catch(error){$('connection-status').textContent='Browser recovery storage is full or unavailable. Keep this tab open and export pending work.';$('export-recovery').hidden=false;}
+}
+function updateConnectionStatus(){
+  if(!regionClient)return;
+  $('connection-status').textContent=recoveryConflict?'Cloud city changed or edit access was revoked. Offline work is retained; it will not overwrite the cloud. Export pending work or reopen after resolving the conflict.':!regionClient.online?'Region service unavailable. Cached cities remain playable; pending work stays in this browser and syncs on reconnection.':offlinePending?'Connected. Pending offline work is ready to sync.':'Online region connected. Save manually or enable 5-minute autosave.';
+  $('connect-online').hidden=!independentFrontend;
+  $('export-recovery').hidden=!draft.length;$('discard-recovery').hidden=!recoveryConflict;
+}
+async function reconnectCity(){
+  if(reconnectFlight||saveFlight||openingSite)return;reconnectFlight=true;
+  try{
+    if(!regionClient.online){await regionClient.start();rememberConnection();}
+    if(!started){await regionChoices(true);return;}
+    if(!offlinePending||!mine||!draft.length)return;
+    // Idempotent in-flight batches must be retried first: they may already have
+    // reached the server before its response was lost.
+    if(!retryBatch){
+      const remote=await regionClient.request(regionClient.path(selectedRegion,selectedSite));
+      if(!(remote.mine||remote.editable)||remote.revision!==serverRevision){recoveryConflict=true;updateConnectionStatus();return;}
+    }
+    const hadRetry=!!retryBatch;
+    await saveRegion();
+    if(hadRetry&&regionClient.online&&!recoveryConflict&&draft.length)await saveRegion();
+  }catch(error){persistRecovery();updateConnectionStatus();}
+  finally{reconnectFlight=false;}
+}
+$('save-name').onclick=async()=>{try{const result=await regionClient.request('profile',{displayName:$('display-name').value});regionClient.displayName=result.displayName;toast('Display name saved. Ownership is unchanged.');if(!started)await regionChoices(true);}catch(error){toast(error.message);}};
+$('city-permission').onclick=async()=>{
+  if(!ownsCity||saveFlight||openingSite)return;
+  if(!regionClient.online){toast('Reconnect before changing city permissions.');return;}
+  if(draft.length){toast('Pause and Save city before changing permissions.');return;}
+  const button=$('city-permission');button.disabled=true;
+  try{
+    const result=await regionClient.request(regionClient.path(selectedRegion,selectedSite)+'/permissions',{revision:serverRevision,id:crypto.randomUUID(),protected:button.dataset.protected!=='true'});
+    if(!result.ok)throw Error(result.code||'Permission change rejected');
+    serverRevision=result.revision;button.dataset.protected=String(result.protected);button.textContent=result.protected?'Protected 🔒':'Open 🔓';
+    const cached=regionClient.cache?.read('city',selectedRegion,selectedSite);if(cached)regionClient.cache.write('city',{...cached,revision:serverRevision,protected:result.protected},selectedRegion,selectedSite);
+    toast(result.protected?'Protected: only the owner can edit or reset this city.':'Open: other players can edit or reset this city. Ownership is unchanged.');
+  }catch(error){toast(error.message);}finally{button.disabled=false;}
+};
+$('discard-recovery').onclick=async()=>{
+  if(!recoveryConflict||!confirm('Discard this browser’s pending changes and load the cloud city? Export pending work first if you want to keep a copy.'))return;
+  const cached=regionClient.cache?.read('city',selectedRegion,selectedSite);if(cached)regionClient.cache.commit(selectedRegion,selectedSite,cached,null);
+  draft=[];retryBatch=null;retryBatchState=null;offlinePending=false;recoveryConflict=false;
+  regionClient.snapshots.delete(regionClient.path(selectedRegion,selectedSite));
+  openingSite=true;try{await refreshCity();}catch(error){toast(error.message);}finally{openingSite=false;}
+};
+$('retry-online').onclick=()=>{void reconnectCity();};
+window.addEventListener('online',()=>{void reconnectCity();});
+$('export-recovery').onclick=()=>{
+  const recovery={format:1,region:selectedRegion,uid:selectedSite,revision:serverRevision,base:regionClient.cache?.read('city',selectedRegion,selectedSite),draft,retryBatch,state:JSON.parse(city.serialize())};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(recovery)],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download=`simcity-recovery-${selectedRegion}-${selectedSite}.json`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+$('connect-online').onclick=()=>{
+  if(started){toast('Return to Region before changing guest identity.');return;}
+  const nonce=crypto.randomUUID(),url=new URL('connect.html',backendBase);url.searchParams.set('nonce',nonce);
+  const popup=window.open(url,'simcity-online-link','popup,width=600,height=500');
+  if(!popup){toast('Allow the connection window to connect your existing online cities.');return;}
+  const receive=async event=>{
+    if(event.origin!==backendBase.origin||event.source!==popup||event.data?.type!=='simcity-session'||event.data.nonce!==nonce||typeof event.data.token!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(event.data.token))return;
+    window.removeEventListener('message',receive);popup.close();
+    if(draft.length){toast('Save or export pending work before connecting another identity.');return;}
+    regionClient.token=event.data.token;regionClient.stopped=false;
+    try{await regionClient.start();rememberConnection();await regionChoices(true);updateConnectionStatus();}catch(error){toast(error.message);}
+  };
+  window.addEventListener('message',receive);setTimeout(()=>window.removeEventListener('message',receive),120000);
+};
 function updateDensityInfo(){
   const lot=city?.lots.find(l=>l.id===inspectedLotId);if(!lot||!['r','c','i'].includes(lot.category)){$('density-info').hidden=true;return;}
   const status=city.densityStatus(lot),names=['No growth','Low','Medium','High'];$('density-info').hidden=false;
@@ -1181,14 +1310,20 @@ function frame(now) {
     view.sync(city);
     updateHud();
     if (shared) {
-      regionClient = new RegionClient();
-      await regionClient.start();
+      regionClient=new RegionClient(backendBase,{token:savedConnection.token,identity:savedConnection.identity,storage:localStorage});
+      regionClient.addEventListener('change',event=>{
+        if(event.detail.type==='offline'){if(draft.length)offlinePending=true;persistRecovery();updateConnectionStatus();}
+        if(event.detail.type==='online')updateConnectionStatus();
+        if(event.detail.type==='cache_error'){toast('Browser recovery storage is unavailable. Keep this tab open and export pending work.');$('export-recovery').hidden=false;}
+      });
+      try{await regionClient.start();rememberConnection();}catch(error){$('connection-status').textContent='Online regions unavailable. Previously cached cities will appear when available. Connect online to open an uncached city.';}
+
       setInterval(() => {
         if (!document.hidden)
           void regionClient
-            .regions(true)
+            .start()
             .then(() => {
-              if (!started) return regionChoices();
+              rememberConnection();if(started)return reconnectCity();return regionChoices();
             })
             .catch((error) => toast(error.message));
       }, 300000);
@@ -1197,7 +1332,7 @@ function frame(now) {
         $("region-site").dispatchEvent(new Event("change"));
       });
       await regionView.load();
-      await regionChoices();
+      try{await regionChoices();}catch{ $('play').disabled=true;$('preview').disabled=true; }
       regionClient.addEventListener("change", (event) => {
         const message = event.detail;
         if (document.hidden) return;
@@ -1224,7 +1359,8 @@ function frame(now) {
       $("save").textContent = "Save city";
       $("load").textContent = "Region";
     }
-    $("play").disabled = false;
+    if(!shared||$('region-site').options.length)$("play").disabled = false;
+    updateConnectionStatus();
     if (!shared) $("play").textContent = "Start city";
     toast("Original assets loaded.");
     window.simcityDev = {
@@ -1251,7 +1387,7 @@ $("autosave").onchange = (event) => {
 };
 window.addEventListener("beforeunload", (event) => {
   if (draft.length) {
-    event.preventDefault();
+    persistRecovery();event.preventDefault();
     event.returnValue = "";
   }
 });

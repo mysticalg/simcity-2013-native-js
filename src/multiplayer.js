@@ -1,21 +1,33 @@
+import { RegionCache } from "./offline-city.js";
 import { mergeSnapshot } from "./snapshots.js";
-/** Same-origin guest transport. City commands are executed by the server. */
+/** Guest region transport. Authoritative city commands are replayed by the server. */
 export class RegionClient extends EventTarget {
-  constructor(base = new URL("./", location.href)) {
+  constructor(base = new URL("./", location.href),{token,identity,storage}={}) {
     super();
     this.base = new URL(base);
+    this.token=token;
+    this.crossOrigin=!!globalThis.location&&this.base.origin!==location.origin;
+    this.identity=identity;this.cache=storage?new RegionCache(storage,this.base.origin+this.base.pathname,identity):null;this.online=false;
     this.stopped = false;
-    this.retry = 1000;
+    this.retry = 300000;
     this.snapshots = new Map();
     this.sequences = new Map();
     this.watching = null;
   }
-  async request(path, body) {
+  cacheWrite(...args){try{this.cache?.write(...args);}catch(error){this.dispatchEvent(new CustomEvent('change',{detail:{type:'cache_error',message:error.message}}));}}
+  connection(online){if(this.online===online)return;this.online=online;this.dispatchEvent(new CustomEvent("change",{detail:{type:online?'online':'offline'}}));}
+  async request(path,body){
+    try{const result=await this.performRequest(path,body);this.connection(true);return result;}
+    catch(error){if(!error.status||error.status>=500)this.connection(false);throw error;}
+  }
+  async performRequest(path, body) {
     const response = await fetch(new URL(`api/${path}`, this.base), {
       method: body === undefined ? "GET" : "POST",
-      credentials: "same-origin",
+      credentials: this.crossOrigin?"omit":"same-origin",
+      signal:AbortSignal.timeout(5000),
       headers: {
         "Content-Type": "application/json",
+        ...(this.token?{Authorization:`Bearer ${this.token}`} : {}),
         ...(path === "regions" ? { "X-SimCity-Region-Templates": "1" } : {}),
       },
       body: body === undefined ? undefined : JSON.stringify(body),
@@ -39,16 +51,19 @@ export class RegionClient extends EventTarget {
     return result;
   }
   async start() {
-    await this.request("session", {});
-    this.connect();
-    return this.regions();
+    try{
+      const session=await this.request("session", {});
+      if(session.token)this.token=session.token;this.displayName=session.displayName;
+      if(session.identity){this.identity=session.identity;if(this.cache)this.cache.identity=this.identity;}
+      if(!this.crossOrigin)this.connect();
+      return await this.regions();
+    }catch(error){const cached=this.cache?.read('regions');if(!cached)throw error;this.regionCache=cached;return cached;}
   }
   async regions(fresh = false) {
     if (!fresh && this.regionCache && Date.now() - this.regionCachedAt < 300000)
       return this.regionCache;
-    this.regionCache = await this.request("regions");
-    this.regionCachedAt = Date.now();
-    return this.regionCache;
+    try{this.regionCache=await this.request('regions');this.regionCachedAt=Date.now();this.cacheWrite('regions',this.regionCache);return this.regionCache;}
+    catch(error){const cached=this.cache?.read('regions');if(cached)return cached;throw error;}
   }
   path(region, uid) {
     return `regions/${encodeURIComponent(region)}/cities/${uid}`;
@@ -58,13 +73,12 @@ export class RegionClient extends EventTarget {
       previous = this.snapshots.get(key),
       sequence = (this.sequences.get(key) || 0) + 1;
     this.sequences.set(key, sequence);
-    const snapshot = mergeSnapshot(
-      await this.request(
-        key + (previous?.layoutKey ? `?layout=${previous.layoutKey}` : ""),
-      ),
-      previous,
-    );
-    if (this.sequences.get(key) === sequence) this.snapshots.set(key, snapshot);
+    let snapshot;
+    try{snapshot=mergeSnapshot(await this.request(key+(previous?.layoutKey?`?layout=${previous.layoutKey}`:'')),previous);}
+    catch(error){const cached=this.cache?.read('city',region,uid);if(!cached)throw Error('This city has not been cached yet. Reconnect to the region service to open it.');return {...cached,offline:true};}
+    const pending=this.cache?.pending(region,uid),cached=this.cache?.read('city',region,uid);
+    if(pending&&cached){return {...cached,remoteRevision:snapshot.revision,remoteMine:snapshot.mine,remoteEditable:!!(snapshot.mine||snapshot.editable)};}
+    if(this.sequences.get(key)===sequence){this.snapshots.set(key,snapshot);this.cacheWrite('city',snapshot,region,uid);}
     return snapshot;
   }
   watch(region, uid, paused = false) {
@@ -90,7 +104,7 @@ export class RegionClient extends EventTarget {
     });
   }
   connect() {
-    if (this.stopped) return;
+    if (this.stopped || this.socket?.readyState===0 || this.socket?.readyState===1) return;
     const url = new URL("ws", this.base);
     url.protocol = url.protocol === "https:" ? "wss:" : "ws:";
     this.socket = new WebSocket(url);
@@ -98,7 +112,7 @@ export class RegionClient extends EventTarget {
       try {
         const message = JSON.parse(event.data);
         if (message.type === "connected") {
-          this.retry = 1000;
+          this.retry = 300000;
           if (this.watching) this.socket.send(JSON.stringify(this.watching));
         }
         if (message.type === "region_changed" && this.regionCache) {
@@ -119,7 +133,7 @@ export class RegionClient extends EventTarget {
       );
       if (!this.stopped) {
         this.timer = setTimeout(() => this.connect(), this.retry);
-        this.retry = Math.min(30000, this.retry * 2);
+        this.retry = 300000;
       }
     };
     this.socket.onerror = () => this.socket.close();

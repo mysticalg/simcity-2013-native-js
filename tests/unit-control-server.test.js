@@ -24,6 +24,7 @@ test("server replay keeps a utility toggle single-use on retries and rejects vis
  try{
   const owner=(await request('/api/session',null,{})).cookie,visitor=(await request('/api/session',null,{})).cookie,path='/api/regions/cape-trinity/cities/1027';
   assert.equal((await request(path+'/claim',owner,{})).data.ok,true);
+  app.store.db.exec('UPDATE sites SET protected=1');
   const build={id:'native_switch_build',revision:0,type:'batch',actions:[{type:'plop',category:'power',point,rotation},{type:'toggle',lotId}]};
   assert.equal((await request(path+'/commands',owner,build)).data.ok,true);
   assert.equal((await request(path+'/commands',owner,build)).data.revision,1,'A retry must not toggle the native switch back on');

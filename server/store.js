@@ -19,6 +19,10 @@ export class RegionStore {
       CREATE TABLE IF NOT EXISTS actions(region TEXT NOT NULL, uid INTEGER NOT NULL, id TEXT NOT NULL,
         guest TEXT NOT NULL, result TEXT NOT NULL, PRIMARY KEY(region,uid,id),
         FOREIGN KEY(region,uid) REFERENCES sites(region,uid));`);
+    if(!this.db.prepare('PRAGMA table_info(sites)').all().some(column=>column.name==='protected'))
+      this.db.exec('ALTER TABLE sites ADD COLUMN protected INTEGER NOT NULL DEFAULT 0');
+    if(!this.db.prepare('PRAGMA table_info(guests)').all().some(column=>column.name==='displayName'))
+      this.db.exec("ALTER TABLE guests ADD COLUMN displayName TEXT NOT NULL DEFAULT 'Guest mayor'");
   }
   transaction(fn) {
     this.db.exec("BEGIN IMMEDIATE");
@@ -57,12 +61,23 @@ export class RegionStore {
       guest = token(),
       now = this.now();
     this.transaction(() => {
-      this.db.prepare("INSERT INTO guests VALUES(?,?)").run(guest, now);
+      this.db.prepare("INSERT INTO guests(id,created) VALUES(?,?)").run(guest, now);
       this.db
         .prepare("INSERT INTO sessions VALUES(?,?,?)")
         .run(digest(secret), guest, now + this.sessionMs);
     });
     return { secret, guest, expires: now + this.sessionMs };
+  }
+  linkedSession(guest){
+    if(!this.db.prepare('SELECT id FROM guests WHERE id=?').get(guest))throw Error('Unknown guest');
+    const secret=token(),expires=this.now()+this.sessionMs;
+    this.db.prepare('INSERT INTO sessions VALUES(?,?,?)').run(digest(secret),guest,expires);
+    return {secret,guest,expires};
+  }
+  displayName(guest){return this.db.prepare('SELECT displayName FROM guests WHERE id=?').get(guest)?.displayName||'Guest mayor';}
+  setDisplayName(guest,name){
+    if(typeof name!=='string'||!name.trim()||name.trim().length>40||/[\u0000-\u001f\u007f]/.test(name))throw Error('invalid_command');
+    this.db.prepare('UPDATE guests SET displayName=? WHERE id=?').run(name.trim(),guest);return name.trim();
   }
   listRegions(guest) {
     return this.db
@@ -72,13 +87,15 @@ export class RegionStore {
         ...region,
         sites: this.db
           .prepare(
-            "SELECT uid,name,owner,revision,updated FROM sites WHERE region=? ORDER BY uid",
+            "SELECT uid,name,owner,revision,updated,protected FROM sites WHERE region=? ORDER BY uid",
           )
           .all(region.id)
           .map(({ owner, ...site }) => ({
             ...site,
             claimed: !!owner,
             mine: owner === guest,
+            editable:!!owner&&(owner===guest||!site.protected),
+            creatorName:owner?this.displayName(owner):null,
           })),
       }));
   }
@@ -106,12 +123,12 @@ export class RegionStore {
     );
   }
   // Called only with a server-validated simulation command, never an uploaded browser save.
-  edit(region, uid, guest, revision, actionId, apply) {
+  edit(region, uid, guest, revision, actionId, apply, {ownerOnly=false}={}) {
     if (typeof actionId !== "string" || !/^[a-zA-Z0-9_-]{8,80}$/.test(actionId))
       return { ok: false, code: "invalid_action_id" };
     return this.transaction(() => {
       const site = this.city(region, uid);
-      if (!site || site.owner !== guest)
+      if (!site || !site.owner || (site.owner !== guest && (ownerOnly||site.protected)))
         return { ok: false, code: "not_owner" };
       const previous = this.db
         .prepare(

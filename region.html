@@ -11,6 +11,7 @@
       {
         "imports": {
           "three": "./vendor/three.module.js?v=__SIMCITY_BUILD__",
+          "./src/offline-city.js": "./src/offline-city.js?v=__SIMCITY_BUILD__",
           "./src/assets.js": "./src/assets.js?v=__SIMCITY_BUILD__",
           "./src/snapshots.js": "./src/snapshots.js?v=__SIMCITY_BUILD__",
           "./vendor/three.core.js": "./vendor/three.core.js?v=__SIMCITY_BUILD__",
@@ -57,12 +58,12 @@
       <header>
         <img src="./assets/ui/logo.png" alt="SimCity" /><span class="city-name"
           >New city</span
-        ><span class="build">Multiplayer development · 0.2.39</span>
+        ><small id="creator-name"></small><span class="build">Multiplayer development · 0.2.40</span>
         <div class="header-actions">
           <label><input id="autosave" type="checkbox" /> Autosave (5 min)</label
           ><button id="save">Save city</button
           ><button id="load">Load city</button
-          ><button id="reset-city" hidden>Reset city</button
+          ><button id="city-permission" hidden title="Open permits other players to edit and reset. Protected permits only the owner.">Open</button><button id="reset-city" hidden>Reset city</button
           ><button id="help" aria-label="Controls and build information">
             Help</button
           ><button id="mute" aria-pressed="false">Sound on</button>
@@ -200,6 +201,7 @@
         >
       </footer>
       <div id="pad-cursor" hidden aria-hidden="true"></div>
+      <aside id="connection-panel"><span id="connection-status" role="status">Connecting to online regions…</span><button id="connect-online" hidden>Use previous guest identity</button><button id="retry-online">Reconnect</button><button id="export-recovery" hidden>Export pending work</button><button id="discard-recovery" hidden>Discard pending work & load cloud</button></aside>
       <div id="start" class="overlay">
         <section class="dialog start-dialog">
           <img class="start-logo" src="./assets/ui/logo.png" alt="SimCity" />
@@ -234,12 +236,12 @@
             Original sound effects are on. Start unlocks browser audio.<br />No
             emulator or local game files are needed to play.
           </p>
-          <p id="loading-error" role="alert"></p>
+          <details><summary>Optional mayor name</summary><label for="display-name">Display name (does not change ownership)</label><input id="display-name" maxlength="40" autocomplete="nickname" placeholder="Guest mayor"/><button id="save-name">Save name</button></details><p id="loading-error" role="alert"></p>
         </section>
       </div>
       <dialog id="reset-dialog" aria-labelledby="reset-heading" aria-describedby="reset-description">
         <h2 id="reset-heading">Start this city over?</h2>
-        <p id="reset-description">This permanently removes saved buildings, zones and city roads, and discards unsaved changes. Original terrain, entrance roads and starting funds will be restored. You keep your city claim. Other cities are unaffected.</p>
+        <p id="reset-description">This permanently removes saved buildings, zones and city roads, and discards unsaved changes. Original terrain, entrance roads and starting funds will be restored. Ownership stays unchanged. Other cities are unaffected.</p>
         <p id="reset-status" role="status" aria-live="polite"></p>
         <div class="reset-actions"><button id="reset-cancel" type="button" autofocus>Keep city</button><button id="reset-confirm" type="button">Reset city permanently</button></div>
         <p class="small">Controller: left/right chooses · A confirms the focused button · B cancels.</p>
