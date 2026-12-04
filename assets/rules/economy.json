@@ -501,5 +501,228 @@
     ],
     "onSuccessRule": "00000000",
     "onFailRule": "00000000"
+  },
+  "construction": {
+    "gate": {
+      "id": "6cfdf716",
+      "byteOffset": 321461,
+      "raw": [
+        1828583190,
+        0,
+        4294967295,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        143752,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [],
+        "map": [],
+        "global": [
+          {
+            "resource": 932594546,
+            "input": 0,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 0,
+      "maxApply": 1,
+      "onSuccessRule": "00000000",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [
+        {
+          "byteOffset": 4376388,
+          "property": 176832986,
+          "multiplier": 1.0,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 0,
+          "data8": 2,
+          "opId": 10
+        }
+      ],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "debit": {
+      "id": "d79e57a5",
+      "byteOffset": 321749,
+      "raw": [
+        3617478565,
+        0,
+        4294967295,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        143852,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [],
+        "map": [],
+        "global": [
+          {
+            "resource": 932594546,
+            "input": 0,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "00000000",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [
+        {
+          "byteOffset": 4376436,
+          "property": 176832986,
+          "multiplier": 1.0,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 0,
+          "data8": 0,
+          "opId": 10
+        }
+      ],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "bindings": {
+      "b5923139-a8a8d19e": {
+        "debitOnCreate": false
+      },
+      "d552c1f3-5dc95780": {
+        "debitOnCreate": true
+      },
+      "bbf240b9-bbf240b9": {
+        "debitOnCreate": false
+      },
+      "2d8850b8-853e01ea": {
+        "debitOnCreate": false
+      },
+      "30236d71-30236d71": {
+        "debitOnCreate": false
+      },
+      "e917279c-4de9912b": {
+        "debitOnCreate": false
+      },
+      "18d36a29-18d36a29": {
+        "debitOnCreate": false
+      },
+      "8c4245a6-346556a6": {
+        "debitOnCreate": true
+      },
+      "c264a268-c264a268": {
+        "debitOnCreate": false
+      },
+      "06dca4b9-06dca4b9": {
+        "debitOnCreate": true
+      },
+      "0403377d-0403377d": {
+        "debitOnCreate": false
+      },
+      "beaa1c33-beaa1c33": {
+        "debitOnCreate": false
+      },
+      "beaa1c30-beaa1c30": {
+        "debitOnCreate": false
+      },
+      "ac6d23f5-ac6d23f5": {
+        "debitOnCreate": false
+      },
+      "025f1c3f-7137a3c8": {
+        "debitOnCreate": true
+      },
+      "5421719e-69f4e9f1": {
+        "debitOnCreate": true
+      },
+      "6514772e-6514772e": {
+        "debitOnCreate": false
+      },
+      "412b4b21-412b4b21": {
+        "debitOnCreate": false
+      },
+      "86442b54-fd446873": {
+        "debitOnCreate": true
+      }
+    }
   }
 }

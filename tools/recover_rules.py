@@ -96,6 +96,8 @@ def recover(package_path, output):
                        str(RAW_INCOME):'kResourceIDIncome',str(RAW_EXPENSES):'kResourceIDExpenses'},
         adjustmentRoot=f'{adjustment_ids[0]:08x}', adjustmentRules=adjustments,
         debit=debit, credit=credit)
+    from recover_construction import attach_construction
+    attach_construction(result,package,parsed,Path(package_path).parents[2])
     Path(output).parent.mkdir(parents=True, exist_ok=True)
     Path(output).write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8', newline='\n')
     return result

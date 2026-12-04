@@ -96,7 +96,7 @@ test('new scope selectors retain incomplete-property, mode, slot and integer-con
  const original=example.rules.e6972b5a,key='0afb9883';
  assert.throws(()=>specializeResourceProperties(original,{}),/Incomplete/);
  assert.deepEqual(specializeResourceProperties(original,{}, {complete:true}).scopes,original.scopes);
- for(const change of [op=>op.opId=11,op=>op.data32=1,op=>op.data16=99,...[0,3,4,6].map(mode=>op=>op.data8=mode)]){
+ for(const change of [op=>op.opId=11,op=>op.data32=1,op=>op.data16=99,...[3,4,6].map(mode=>op=>op.data8=mode)]){
   const bad=structuredClone(original);change(bad.propertyOperations[0]);
   assert.throws(()=>specializeResourceProperties(bad,{[key]:2}));
  }

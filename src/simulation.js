@@ -5,7 +5,7 @@ import { initialCityMinute } from "./sim-clock.js";
 import { buildRoadNetwork } from "./road-network.js";
 import { roadWidth, STREET_ENTRY, BUILDABLE_ROADS } from "./road-surfaces.js";
 import { initialBudgetCash } from "./bin-rules.js";
-import { settleCityBudget } from "./budget.js";
+import { stageConstruction,settleCityBudget } from "./budget.js";
 import {containsLot,lotsOverlap} from "./lot-footprint.js";
 export const CITY_HALF = 1024;
 export const snap = (n, step = 8) => Math.round(n / step) * step;
@@ -120,12 +120,13 @@ export class City {
     };
     visit(asset,new Set());this.assemblyCache.set(asset.id,result);return result;
   }
-  constructionCost(asset) {
-    if(asset.category==='power')return getProp(asset,'0a8a41da')+getProp(this.assets('turbine')[0],'0a8a41da');
-    if(asset.category==='water')return getProp(asset,'0a8a41da');
-    if(asset.category==='civic')return this.assembly(asset).reduce((sum,unit)=>sum+getProp(unit,'0a8a41da'),0);
-    return 0;
+  constructionUnits(asset){
+    if(asset.category==='power')return [asset,this.assets('turbine')[0]];
+    if(asset.category==='water')return [asset];
+    if(asset.category==='civic')return this.assembly(asset);
+    return [];
   }
+  constructionCost(asset){return this.constructionUnits(asset).reduce((sum,unit)=>sum+getProp(unit,'0a8a41da'),0);}
   roadWidth(road) {
     return roadWidth(this.roadTypes, road);
   }
@@ -354,10 +355,12 @@ export class City {
     const lot = this.parcel(point, category, rotation, assetId,alignRoad),plan=this.placementPlan(lot,autoDemolish);
     if(!plan.ok)return {ok:false,message:plan.message};
     const {cost}=plan;
+    const charge=stageConstruction(this.economyRules,this.cash,this.constructionUnits(this.asset(lot)));
+    if(!charge.ok)return {ok:false,message:charge.message};
     const unitControls=this.unitControlRules?.assets[lot.asset]?initializeUnitControls(this.unitControlRules,lot.asset):undefined;
     if(plan.clearedLots.length){const cleared=new Set(plan.clearedLots);this.lots=this.lots.filter(lot=>!cleared.has(lot));}
     if(plan.clearedRoads.length){const cleared=new Set(plan.clearedRoads);this.roads=this.roads.filter(road=>!cleared.has(road));}
-    this.cash -= cost;
+    this.cash=charge.cash;
     lot.id = this.nextId++;
     if (["power","water","civic"].includes(category)) {
       lot.grown = true;
