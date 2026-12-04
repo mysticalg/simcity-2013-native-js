@@ -40,11 +40,21 @@ class Erz:
         self.zone_version, self.zone_count = self.u32(), self.u32()
         if (self.map_version, self.global_version, self.zone_version) != (5, 8, 2):
             raise ValueError("Unsupported ERZ section versions")
+        self.zones = {}
         for _ in range(self.zone_count):
-            self.take(21)
-            self.take(self.u32() * 12)
-            self.take(self.u32() * 12)
-            self.take(self.u32() * 8)
+            offset = self.pos
+            header = self.take(21)
+            identity = struct.unpack_from('>I', header)[0]
+            if identity in self.zones:
+                raise ValueError('Duplicate original zone rule ID')
+            # Preserve exact stored rows without assigning guessed execution
+            # semantics to their fields or the native zone-geometry handler.
+            arrays = []
+            for width in [12, 12, 8]:
+                count = self.u32()
+                raw = self.take(count * width)
+                arrays.append([raw[i:i+width].hex() for i in range(0,len(raw),width)])
+            self.zones[identity] = dict(offset=offset,header=header.hex(),arrays=arrays)
         self.unit_prop_map = {}
         for _ in range(self.u32()):
             rule,index=self.words(2)

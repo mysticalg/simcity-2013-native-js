@@ -1,0 +1,9 @@
+# Original zoning-tool reconstruction
+
+The 0.2.45 rectangle interface was a replacement parcel-selection tool and did not reproduce SimCity 2013 zoning. It is withdrawn from the live interface in 0.2.46. Area command replay remains for pending drafts and older open tabs, avoiding any city-data deletion. The earlier brush also remains a provisional parcel adapter; no original tool parity is claimed.
+
+EA’s manual specifies click/drag **along roads**, CTRL highlighting/filling a road side, and a separate unzoning tool (CTRL+U). It does not describe the rectangle/brush selector introduced here. [Official manual, Zones and Clearing Zones](https://eaassets-a.akamaihd.net/eahelp/manuals/simcity-manuals_PC.pdf).
+
+Installed tool records use factory action 6fe8d729, cToolMetaLotZone. Residential D625659E targets C51657E5, commercial D2C7EA02 targets 617C1F67, industrial C19B0BD5 targets 1C8B3668. Dezone 7C7A8F59 has mode field 09769ccd=1 and no target. The three zone tools use field values 24/48, 48/48 and 80/48 at 0dbb7cb2/3. Their exact dimensions/interpretation still need tool-execution evidence; they are not assumed to equal a grown building’s footprint. Color/opacity and source hashes are retained in the source receipt.
+
+Each tool target resolves independently into a simulation zone registration (40e0c300) and a graphics zone record (40e0c100). Simulation registrations reference 22 residential, 30 commercial and 18 industrial zone rules. This is a different layer from choosing a model/parcel when the mouse paints. Native zone geometry, frontage selection on curved/junction roads, unzoning behavior, growth selection and native parcel assembly require further implementation and verification. These requirements are not satisfied by substituting a rectangle raster, generic grid or the existing individual-plop code.

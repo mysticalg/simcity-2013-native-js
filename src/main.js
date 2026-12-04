@@ -1,4 +1,3 @@
-import {areaZonePlan} from './area-zoning.js';
 import { SurroundingsField } from "./surroundings.js";
 import { RESOURCE_MAPS, MAP_MODE_COUNT } from "./resource-maps.js";
 import { assetUrl } from "./assets.js";
@@ -181,7 +180,6 @@ let draft = [],
   saveFlight,
   retryBatch;
 const AUTOSAVE_MS = 300000;
-let zoneMode=localStorage.getItem("simcity-zone-mode")==="brush"?"brush":"area",areaPreviewKey="",areaPreviewPlan,areaPreviewAt=0;
 let gridEnabled=localStorage.getItem("simcity-construction-grid")!=="false";
 let autoDemolish=localStorage.getItem("simcity-auto-demolish")==="true",constructionPreviewKey="",constructionPreviewPlan=null;
 let autosaveEnabled =
@@ -204,9 +202,6 @@ function sharedCommand(command) {
       break;
     case "road-change":
       result=city.changeRoad(command.roadId,command.direction);
-      break;
-    case "zone-area":
-      result=city.zoneArea(command.a,command.b,command.category);
       break;
     case "plop":
       result = city.plop(command.point, command.category, command.rotation, command.asset,command.autoDemolish===true,command.alignRoad===true);
@@ -524,7 +519,6 @@ function setTool(next) {
   lastPaint = "";
   for (const b of document.querySelectorAll("[data-tool]"))
     b.classList.toggle("active", b.dataset.tool === tool);
-  $("zone-options").hidden = !["r","c","i"].includes(tool)||(shared&&!mine);
   $("road-options").hidden = tool !== "road" || (shared && !mine);
   $("building-options").hidden = tool !== "civic" || (shared && !mine);
   const [title, description, hint] = descriptions[tool];
@@ -726,17 +720,6 @@ function act(point) {
     updateHud();
   }
 }
-function zonePoint(point){return {x:Math.round(point.x/8)*8,y:Math.round(point.y/8)*8};}
-function beginArea(point){drag={...zonePoint(point),area:true};areaPreviewKey='';}
-function areaPlan(point){const end=zonePoint(point),key=JSON.stringify([drag.x,drag.y,end,tool,city.revision]);if(key!==areaPreviewKey){if(areaPreviewKey&&performance.now()-areaPreviewAt<100)return areaPreviewPlan;areaPreviewAt=performance.now();areaPreviewKey=key;areaPreviewPlan=areaZonePlan(city,drag,end,tool);}return areaPreviewPlan;}
-function finishArea(point){
- if(!point){drag=null;view.showGhost(null);return;}
- const command={type:'zone-area',a:{x:drag.x,y:drag.y},b:zonePoint(point),category:tool};
- if(shared)sharedCommand(command);else{const result=city.zoneArea(command.a,command.b,tool);toast(result.message);sound(result.ok?'select':'alert');view.sync(city);updateHud();}
- drag=null;view.showGhost(null);
-}
-$('zone-mode').value=zoneMode;
-$('zone-mode').onchange=()=>{zoneMode=$('zone-mode').value;localStorage.setItem('simcity-zone-mode',zoneMode);drag=null;view?.showGhost(null);};
 function beginRoad(point) {
   drag = { x: point.x, y: point.y };
 }
@@ -768,7 +751,6 @@ canvas.addEventListener("pointerdown", (e) => {
   if (!point) return;
   lastPaint = "";
   if (tool === "road") {if(roadAction==='build')beginRoad(point);else changeRoadAt(point);}
-  else if(["r","c","i"].includes(tool)&&zoneMode==="area")beginArea(point);
   else {
     drag = ['r','c','i','bulldoze'].includes(tool)?{painting:true}:null;
     act(point);
@@ -781,8 +763,7 @@ canvas.addEventListener("pointermove", (e) => {
 });
 canvas.addEventListener("pointerup", (e) => {
   if (e.button === 0 && drag) {
-    if(drag.area)finishArea(view.worldAt(e.clientX,e.clientY));
-    else if (tool === "road") finishRoad(view.worldAt(e.clientX, e.clientY));
+    if (tool === "road") finishRoad(view.worldAt(e.clientX, e.clientY));
     drag = null;
     lastPaint = "";
   }
@@ -1208,7 +1189,7 @@ function gamepad(dt) {
     padRoad = null;
     setTool("inspect");
   }
-  if (input.pressed[2]) { if(["r","c","i"].includes(tool)){$("zone-mode").value=zoneMode==="area"?"brush":"area";$("zone-mode").dispatchEvent(new Event("change"));} else if (tool === "road") cycleRoadChoice(); else if(tool==='civic')cycleCivicChoice(); else if(tool==="inspect"&&!$("unit-toggle").hidden&&!$("unit-toggle").disabled)$("unit-toggle").click(); else rotation += Math.PI / 2; }
+  if (input.pressed[2]) { if (tool === "road") cycleRoadChoice(); else if(tool==='civic')cycleCivicChoice(); else if(tool==="inspect"&&!$("unit-toggle").hidden&&!$("unit-toggle").disabled)$("unit-toggle").click(); else rotation += Math.PI / 2; }
   if(tool==='civic'&&(input.pressed[6]||input.pressed[7]))rotation+=(input.pressed[7]?1:-1)*Math.PI/2;
   if(tool==='road'&&(input.pressed[6]||input.pressed[7]))cycleRoadAction(input.pressed[7]?1:-1);
   if (input.pressed[0]) {
@@ -1222,8 +1203,7 @@ function gamepad(dt) {
           beginRoad(point);
           padRoad = true;
         }
-      } else if(["r","c","i"].includes(tool)&&zoneMode==="area"){if(drag?.area)finishArea(point);else beginArea(point);}
-      else act(point);
+      } else act(point);
     }
   }
 }
@@ -1255,8 +1235,7 @@ function frame(now) {
     const point = tool !== "inspect" && (mouseOverCanvas||hadPad) ? view.worldAt(mouse.x, mouse.y) : null;
     view.showConstructionGrid(point&&gridEnabled&&(tool!=="road"||roadAction==='build')&&["road","r","c","i","power","water","civic"].includes(tool)?constructionFrame(tool==='road'?null:nearestOnRoad(point,city.roads)):null,point);
     if (point) {
-      if(drag?.area){const plan=areaPlan(point);view.showAreaZone(plan,tool);if($("tool-hint").textContent!==plan.message)$("tool-hint").textContent=plan.message;}
-      else if(tool==='road'&&roadAction!=='build'){
+      if(tool==='road'&&roadAction!=='build'){
         const key=`${point.x.toFixed(2)},${point.y.toFixed(2)},${city.revision},${city.cash},${roadAction}`;
         if(roadPreviewKey!==key){const near=city.roadAt(point,2);roadPreviewPlan=near?city.roadChangePlan(near.road.id,roadAction):{ok:false,message:'Point at a city road.'};roadPreviewKey=key;}
         const plan=roadPreviewPlan;
