@@ -18,8 +18,8 @@ function eligible(candidate, tool) {
       !int32(candidate.field10) || !uint32(candidate.pathType))
     throw Error('Invalid native zoning candidate');
   if (candidate.blockedByte !== 0) return false;
-  // Keep the raw +0x10 sentinel check. Its full object meaning is unresolved;
-  // calling it proof of a usable road connection would reverse this branch.
+  // Keep the signed +0x10 sentinel check. Loaded-city records identify it as
+  // the zone resource value; it is not proof of a usable road connection.
   if (tool.mode !== 1 && candidate.field10 !== -1) return false;
   const type = candidate.pathType;
   return type < 256 && (tool.pathTypeMask[type >>> 5] & (1 << (type & 31))) !== 0;
