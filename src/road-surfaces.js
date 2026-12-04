@@ -3,6 +3,8 @@ export const STREET_ENTRY = 0x13e5fc33;
 export const BUILDABLE_ROADS = [
   { entry: STREET_ENTRY, name: "Low Density Street" },
   { entry: 0x22a85851, name: "Medium Density Street" },
+  { entry: 0xf8900236, name: "High Density Street" },
+  { entry: 0xe5ce83a6, name: "Medium Density Avenue" },
   { entry: 0x82e62ca6, name: "High Density Avenue" },
 ];
 export const roadProfile = (catalog, road) =>

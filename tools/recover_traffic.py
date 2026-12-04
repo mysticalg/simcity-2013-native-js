@@ -27,7 +27,7 @@ def recover(root, output):
         receipts[':'.join(f'{n:08x}' for n in key)]={'package':source.name,'sha256':hashlib.sha256(raw).hexdigest()}
         cache[key]={**base,**value};return cache[key]
     paths={}
-    for instance in [0x82e62ca6,0x173e62c1,0x6f3f4505,0x61dc7636,0x13e5fc33,0x22a85851,0xf8900236]:
+    for instance in [0x82e62ca6,0x173e62c1,0x6f3f4505,0x61dc7636,0x13e5fc33,0x22a85851,0xf8900236,0xe5ce83a6]:
         value=flat(0x40e0c400,instance)
         columns=[value[f'{k:08x}'] for k in range(0x0bd81a2d,0x0bd81a32)]
         if len({len(c) for c in columns})!=1:raise ValueError('Unaligned lane table')

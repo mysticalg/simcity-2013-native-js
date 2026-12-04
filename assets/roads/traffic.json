@@ -331,6 +331,56 @@
         1314637397,
         4085123152
       ]
+    },
+    "e5ce83a6": {
+      "rows": [
+        {
+          "handler": 3402857424,
+          "lanesPerDirection": 2,
+          "width": 5.449999809265137,
+          "offset": 4.5,
+          "unknown_0bd81a30": 0.0
+        },
+        {
+          "handler": 1420550028,
+          "lanesPerDirection": 2,
+          "width": 5.449999809265137,
+          "offset": 4.5,
+          "unknown_0bd81a30": 0.0
+        },
+        {
+          "handler": 3881194501,
+          "lanesPerDirection": 1,
+          "width": 3.0,
+          "offset": 21.149999618530273,
+          "unknown_0bd81a30": 0.0
+        }
+      ],
+      "unitCost": 10.0,
+      "costResource": 932594546,
+      "filters": [
+        2543632942,
+        924053297,
+        2605891741,
+        2717657286,
+        2724972826,
+        3279775261,
+        3771543842,
+        3210638274,
+        1576715044,
+        1484607929,
+        2734276331,
+        731841328,
+        483624987,
+        541648513,
+        1248794913,
+        3235307246,
+        1663107803,
+        990798792,
+        990798795,
+        1314637397,
+        4051567878
+      ]
     }
   },
   "carAgents": {
@@ -1563,6 +1613,14 @@
     "00b1b104:40e0c400:f8900236": {
       "package": "SimCity-Scripts_287520926.package",
       "sha256": "e57622f64415ff78c466ea819c1809409bf60ac9dffab6f6c2c6bb33ee469e53"
+    },
+    "00b1b104:40e0c400:f5dffcc2": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "b51305c45f22858133d7258b85d0917a4b793fd2fc873edde1bee9008dd3f213"
+    },
+    "00b1b104:40e0c400:e5ce83a6": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "80832961e4fb335b36702c89d3fb33f39b7f49ea2880758489dca013d5b5b1fa"
     },
     "00b1b104:48e0c600:f7989474": {
       "package": "SimCity-Scripts_287520926.package",

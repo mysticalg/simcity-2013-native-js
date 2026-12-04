@@ -12,6 +12,10 @@ Road geometry rebuilds only when the road layout changes. Runtime loads only the
 
 ## Construction choices (0.2.2)
 
-Construction now accepts three recovered ordinary path entries: Low Density Street `13e5fc33`, Medium Density Street `22a85851`, and High Density Avenue `82e62ca6`. Their source unit costs are 4, 8 and 20 respectively, rendered widths 24, 24 and 48 metres, and car lanes per direction 1, 2 and 3. The UI offers a labeled select; Q/E and controller X cycle choices. Physical-controller behavior remains unverified.
+Construction now accepts five recovered ordinary path entries: Low Density Street `13e5fc33`, Medium Density Street `22a85851`, High Density Street `f8900236`, Medium Density Avenue `e5ce83a6` and High Density Avenue `82e62ca6`. Their source unit costs are 4, 8, 10, 10 and 20 respectively, rendered widths 24, 24, 24, 48 and 48 metres, and car lanes per direction 1, 2, 2, 2 and 3. The UI offers a labeled select; Q/E and controller X cycle choices. Physical-controller behavior remains unverified.
 
 Each draft command preserves its source entry through explicit Save batch replay, serialized city state and reload. Older commands without an entry retain the default low-density street. Unknown entries and authored city-boundary variants are rejected for construction. Wider road footprints are checked against water and existing lots; the road ghost displays the selected width. Terrain grading, curved-road pricing, junctions, native bridge models and upgrading existing roads remain unfinished. Selecting a higher road density does not yet reproduce original building-density growth. Straight chord length times recovered unit cost remains the current construction-price calculation.
+
+## Expanded road tools in 0.2.13
+
+High Density Street and Medium Density Avenue use original menu references (`d13bb4a6`), path declarations and textured appearances. `assets/roads/tool-menus.json` retains the source menu TGIs, title references and payload hashes for all five choices; this development evidence is not fetched during play. The medium avenue adds seven supported ribbons, sharing the two existing road texture atlases. No additional texture files or material batches are required. Model sweeps, native junctions, road upgrades, grading and complete density/traffic behavior remain unfinished.

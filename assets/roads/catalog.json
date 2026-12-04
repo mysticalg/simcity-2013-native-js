@@ -2360,6 +2360,402 @@
         }
       ]
     },
+    "e5ce83a6": {
+      "name": "Medium Density Avenue",
+      "appearance": [
+        3855516582,
+        11645188,
+        156601214
+      ],
+      "ribbons": [
+        {
+          "component": "8362f0cc",
+          "offset": [
+            20.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.5,
+            1.5
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "worldSize": [
+            8.0,
+            16.0
+          ],
+          "uvStart": [
+            0.37450000643730164,
+            0.0
+          ],
+          "uvEnd": [
+            0.125,
+            1.0
+          ],
+          "texture": "ca93f86d"
+        },
+        {
+          "component": "ff99423a",
+          "offset": [
+            13.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "worldSize": [
+            6.0,
+            4.0
+          ],
+          "uvStart": [
+            0.09375,
+            0.0
+          ],
+          "uvEnd": [
+            0.1875,
+            1.0
+          ],
+          "texture": "a855c9a1"
+        },
+        {
+          "component": "ff99423a",
+          "offset": [
+            7.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            -1.0,
+            1.0,
+            1.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "worldSize": [
+            6.0,
+            4.0
+          ],
+          "uvStart": [
+            0.09375,
+            0.0
+          ],
+          "uvEnd": [
+            0.1875,
+            1.0
+          ],
+          "texture": "a855c9a1"
+        },
+        {
+          "component": "104d7368",
+          "offset": [
+            0.0,
+            0.0,
+            0.10000000149011612
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "worldSize": [
+            8.0,
+            16.0
+          ],
+          "uvStart": [
+            0.5625,
+            0.0
+          ],
+          "uvEnd": [
+            0.8125,
+            1.0
+          ],
+          "texture": "ca93f86d"
+        },
+        {
+          "component": "ff99423a",
+          "offset": [
+            -7.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "worldSize": [
+            6.0,
+            4.0
+          ],
+          "uvStart": [
+            0.09375,
+            0.0
+          ],
+          "uvEnd": [
+            0.1875,
+            1.0
+          ],
+          "texture": "a855c9a1"
+        },
+        {
+          "component": "ff99423a",
+          "offset": [
+            -13.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            -1.0,
+            1.0,
+            1.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "worldSize": [
+            6.0,
+            4.0
+          ],
+          "uvStart": [
+            0.09375,
+            0.0
+          ],
+          "uvEnd": [
+            0.1875,
+            1.0
+          ],
+          "texture": "a855c9a1"
+        },
+        {
+          "component": "1295790d",
+          "offset": [
+            -20.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.5,
+            1.5
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "worldSize": [
+            8.0,
+            16.0
+          ],
+          "uvStart": [
+            0.125,
+            1.0
+          ],
+          "uvEnd": [
+            0.37450000643730164,
+            0.0
+          ],
+          "texture": "ca93f86d"
+        }
+      ],
+      "surfaceWidth": 48.0,
+      "unsupported": [
+        {
+          "component": [
+            574319613,
+            0,
+            227811395
+          ],
+          "reason": "rotated/upright ribbon",
+          "ribbon": {
+            "component": "223b6bfd",
+            "offset": [
+              24.0,
+              0.0,
+              -10.0
+            ],
+            "scale": [
+              5.0,
+              2.0,
+              5.0
+            ],
+            "rotation": [
+              0.0,
+              90.0,
+              0.0
+            ],
+            "worldSize": [
+              4.0,
+              4.0
+            ],
+            "uvStart": [
+              0.0,
+              0.0
+            ],
+            "uvEnd": [
+              1.0,
+              1.0
+            ],
+            "texture": "808b841c"
+          }
+        },
+        {
+          "component": [
+            2326510681,
+            0,
+            227811395
+          ],
+          "reason": "rotated/upright ribbon",
+          "ribbon": {
+            "component": "8aabbc59",
+            "offset": [
+              -24.0,
+              0.0,
+              -10.0
+            ],
+            "scale": [
+              5.0,
+              2.0,
+              2.0
+            ],
+            "rotation": [
+              0.0,
+              -90.0,
+              0.0
+            ],
+            "worldSize": [
+              4.0,
+              4.0
+            ],
+            "uvStart": [
+              1.0,
+              0.0
+            ],
+            "uvEnd": [
+              0.0,
+              1.0
+            ],
+            "texture": "808b841c"
+          }
+        },
+        {
+          "component": [
+            2489028601,
+            0,
+            0
+          ],
+          "reason": "model sweep or non-ribbon"
+        },
+        {
+          "component": [
+            2489028601,
+            0,
+            0
+          ],
+          "reason": "model sweep or non-ribbon"
+        },
+        {
+          "component": [
+            1695256583,
+            0,
+            0
+          ],
+          "reason": "model sweep or non-ribbon"
+        },
+        {
+          "component": [
+            1695256583,
+            0,
+            0
+          ],
+          "reason": "model sweep or non-ribbon"
+        },
+        {
+          "component": [
+            1072175728,
+            0,
+            0
+          ],
+          "reason": "model sweep or non-ribbon"
+        },
+        {
+          "component": [
+            1072175728,
+            0,
+            0
+          ],
+          "reason": "model sweep or non-ribbon"
+        },
+        {
+          "component": [
+            1072175728,
+            0,
+            0
+          ],
+          "reason": "model sweep or non-ribbon"
+        },
+        {
+          "component": [
+            1072175728,
+            0,
+            0
+          ],
+          "reason": "model sweep or non-ribbon"
+        },
+        {
+          "component": [
+            1103287363,
+            0,
+            227811395
+          ],
+          "reason": "model sweep or non-ribbon"
+        },
+        {
+          "component": [
+            3367249227,
+            0,
+            227811395
+          ],
+          "reason": "model sweep or non-ribbon"
+        },
+        {
+          "component": [
+            1946334486,
+            0,
+            227811395
+          ],
+          "reason": "model sweep or non-ribbon"
+        }
+      ]
+    },
     "f6f599e2": {
       "name": "Dirt Road (CB)",
       "appearance": [
@@ -2573,6 +2969,46 @@
     "00b1b104:00000000:0353e6e1": {
       "package": "SimCity_Game.package",
       "sha256": "dab9f50449b89013d4082d688176fe77e3ddd852840b9f9aaa2545dc919930d1"
+    },
+    "00b1b104:40e1c400:e5ce83a6": {
+      "package": "SimCity_Game.package",
+      "sha256": "52788fb05ac4d1cb8f0e6e72f5e9d516f32f71e64d176893c1f933b5f61d1e6e"
+    },
+    "00b1b104:09558b7e:e5ce83a6": {
+      "package": "SimCity_Game.package",
+      "sha256": "d0aa24b4675cc46cac62586a277909e6ef90410922af097646e51a8bf4719207"
+    },
+    "00b1b104:0d942043:223b6bfd": {
+      "package": "SimCity_Game.package",
+      "sha256": "63ae9372cb0f9da0a94e11bdcb95dee3e8d6f3d3db93d463668c1b49b75f568b"
+    },
+    "00b1b104:0d942043:8aabbc59": {
+      "package": "SimCity_Game.package",
+      "sha256": "b6f4ab3925c02c3e8c8a779e7b351263492964787c1cca8952eb53aadf875633"
+    },
+    "00b1b104:0d942043:ff99423a": {
+      "package": "SimCity_Game.package",
+      "sha256": "32e3a817221cee65ef9eb466af0f2246ac2552c5d78eedc13541bd7090c2f3df"
+    },
+    "00b1b104:0d942043:104d7368": {
+      "package": "SimCity_Game.package",
+      "sha256": "52b7fb4ebfa162ad122f29778dacb80066ca8eecdd8fc02109e85fc5d8031d08"
+    },
+    "00b1b104:00000000:945b8ff9": {
+      "package": "SimCity_Game.package",
+      "sha256": "f33436030165a9353f15ae208c3b716289faf59ca799aaaa75cb119e3368bc3f"
+    },
+    "00b1b104:00000000:650b9007": {
+      "package": "SimCity_Game.package",
+      "sha256": "a652abf1ab011d85382807db44be41020984a0e0bf21588c0ded7e684fcd5feb"
+    },
+    "00b1b104:0d942043:41c2d443": {
+      "package": "SimCity_Game.package",
+      "sha256": "d6340301d11319baa59752f2aa9cd91653f6fb3a09b1d87d70f2d60cffc50fd8"
+    },
+    "00b1b104:0d942043:c8b4254b": {
+      "package": "SimCity_Game.package",
+      "sha256": "a0e7e49a85c4064d23ae139c0cd7e2ea20eae9b8ffe9625298a6181f924a9588"
     },
     "00b1b104:48e1c400:84139ba1": {
       "package": "SimCity_Game.package",

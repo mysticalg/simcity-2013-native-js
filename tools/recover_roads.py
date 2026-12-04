@@ -33,7 +33,7 @@ def recover(root,out):
             image_cache[instance]=descriptor
         return image_cache[instance]
     catalog={'paths':{},'textures':{},'sources':sources,'limitations':['Model sweeps, junctions, retaining-wall geometry, normal maps and original road shaders remain incomplete.','Road pricing and placement/terrain grading are not recovered by these appearances.']}
-    ids=[0x82e62ca6,0x173e62c1,0x6f3f4505,0x61dc7636,0x13e5fc33,0x22a85851,0xf8900236,0xf6f599e2]
+    ids=[0x82e62ca6,0x173e62c1,0x6f3f4505,0x61dc7636,0x13e5fc33,0x22a85851,0xf8900236,0xe5ce83a6,0xf6f599e2]
     for instance in ids:
         path=flat(0x40e1c400,instance)
         if not path or '09532375' not in path:raise ValueError('Missing original road path')
@@ -65,6 +65,16 @@ def recover(root,out):
         catalog['paths'][f'{instance:08x}']=dict(name=names.get(instance,f'{instance:08x}'),appearance=key,ribbons=ribbons,surfaceWidth=half*2,unsupported=unsupported)
     for instance,descriptor in catalog['textures'].items():
         descriptor['sha256']=hashlib.sha256((out/descriptor['file']).read_bytes()).hexdigest()
+    buildable={0x13e5fc33,0x22a85851,0xf8900236,0xe5ce83a6,0x82e62ca6};menus=[]
+    for package in packs:
+        for menu_key in package.index:
+            if menu_key[:2]!=(0xb1b104,0x09878a01):continue
+            raw=package.get(menu_key);value=props(raw);ref=value.get('d13bb4a6')
+            if ref and ref[0] in buildable:
+                menus.append(dict(pathEntry=f'{ref[0]:08x}',title=value.get('0a09f5fa'),
+                                  source=dict(package=package.path.name,tgi=':'.join(f'{n:08x}' for n in menu_key),sha256=hashlib.sha256(raw).hexdigest())))
+    if {row['pathEntry'] for row in menus}!={f'{n:08x}' for n in buildable}:raise ValueError('Missing native ordinary road menu reference')
+    (out/'tool-menus.json').write_text(json.dumps(dict(format=1,pathReferenceProperty='d13bb4a6',menus=menus),indent=2)+'\n',encoding='utf-8',newline='\n')
     (out/'catalog.json').write_text(json.dumps(catalog,indent=2)+'\n',encoding='utf-8',newline='\n')
     return catalog
 
