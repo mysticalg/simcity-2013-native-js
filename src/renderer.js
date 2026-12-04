@@ -1,3 +1,4 @@
+import { lotMaterial } from "./lot-material.js";
 import { roadSurfaces } from "./road-surfaces.js";
 import { assetUrl } from "./assets.js";
 import * as THREE from "three";
@@ -220,6 +221,15 @@ export class CityView {
     this.trafficRules = await (
       await fetch(assetUrl("./assets/roads/traffic-runtime.json"))
     ).json();
+    this.lotDefinitions = await (await fetch(assetUrl("./assets/lots/catalog.json"))).json();
+    const helper = await (await fetch(assetUrl("./assets/"+this.lotDefinitions.shader.file))).text();
+    this.lotMaterials = new Map();
+    await Promise.all(Object.entries(this.lotDefinitions.assets).map(async ([id,definition]) => {
+      const [atlas,mask]=await Promise.all([this.texture(this.lotDefinitions.images[definition.atlas]),this.texture(this.lotDefinitions.images[definition.mask])]);
+      atlas.colorSpace=THREE.SRGBColorSpace;
+      mask.colorSpace=THREE.NoColorSpace;mask.minFilter=mask.magFilter=THREE.LinearFilter;mask.generateMipmaps=false;mask.needsUpdate=true;
+      this.lotMaterials.set(id,lotMaterial(definition,atlas,mask,helper));
+    }));
     this.roadMaterials = new Map();
     const textures = new Set(
       Object.values(this.roadTypes.paths).flatMap((p) =>
@@ -480,6 +490,22 @@ export class CityView {
     mesh.userData.ephemeral = true;
     return mesh;
   }
+  lotSurface(lot) {
+    const definition=this.lotDefinitions?.assets[lot.asset],material=this.lotMaterials?.get(lot.asset);
+    if(!definition||!material)throw Error("Missing original lot surface");
+    const [width,height]=definition.size,angle=lot.angle||0,c=Math.cos(angle),s=Math.sin(angle);
+    const [ox,oy]=definition.offset;
+    const mesh=new THREE.Mesh(new THREE.PlaneGeometry(width,height,Math.max(1,Math.ceil(width/8)),Math.max(1,Math.ceil(height/8))),material);
+    mesh.position.set(lot.x+ox*c-oy*s,lot.y+ox*s+oy*c,.06);mesh.rotation.z=angle;
+    const positions=mesh.geometry.attributes.position;
+    for(let i=0;i<positions.count;i++){
+      const x=positions.getX(i),y=positions.getY(i);
+      positions.setZ(i,this.terrain?.height(mesh.position.x+x*c-y*s,mesh.position.y+x*s+y*c)||0);
+    }
+    mesh.geometry.computeVertexNormals();mesh.geometry.computeBoundingSphere();
+    mesh.receiveShadow=true;mesh.userData.ephemeral=true;mesh.userData.shared=true;mesh.userData.lotSurface=lot.asset;
+    return mesh;
+  }
   rectangle(lot, color, opacity = 0.4) {
     const mesh = new THREE.Mesh(
       new THREE.PlaneGeometry(
@@ -575,7 +601,7 @@ export class CityView {
       for (const l of city.lots) {
         const a = city.asset(l);
         this.lots.add(
-          this.rectangle(l, colors[l.category], l.grown ? 0.12 : 0.6),
+          l.grown ? this.lotSurface(l) : this.rectangle(l, colors[l.category], 0.6),
         );
         if (!l.grown) continue;
         const template = this.models.get(a.model);
