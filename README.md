@@ -1,6 +1,8 @@
 # SimCity (2013) â€” native browser reconstruction
 
-Version 0.2.53 adds directly accessible construction categories and selectable original building thumbnails with prices. Road-shape construction and moving Sims/traffic remain unfinished.
+Version 0.2.54 adds the original Hospital, High School (including its bus-lot attachment), Community College and University to the Health/Education inventories, with recovered models, textures, lots, prices and upkeep. Placement and save identity work; health coverage, teaching, students and service traffic remain unfinished. Additional power/water facilities and road shapes are still pending.
+
+Version 0.2.53 added directly accessible construction categories and selectable original building thumbnails with prices. Road-shape construction and moving Sims/traffic remain unfinished.
 
 Version 0.2.52 added staged city-loading feedback, remembers guest credentials before region downloads finish, and hides Reconnect while online. Cached city ownership and pending edits remain isolated by identity. Visible pedestrian/vehicle simulation is still unfinished; traffic rule data does not yet create visible agents.
 

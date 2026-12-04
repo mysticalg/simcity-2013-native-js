@@ -9,6 +9,10 @@ from rw4 import model
 import textures
 
 MENUS={
+    0x20fd2e32: 'Health',
+    0xaf3eaa80: 'Education',
+    0xb01cede4: 'Education',
+    0x4a8e26df: 'Education',
     0x8251cb11:'Government',
     0x05456823:'Health',
     0x6d0235ee:'Fire',
