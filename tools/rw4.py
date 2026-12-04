@@ -32,7 +32,8 @@ def model(b):
      uv.extend(struct.unpack_from('<ff',vb,p))
      topuv.extend(struct.unpack_from('<ff',vb,p+8) if typ==3 else (0,0))
     if usage==10 and typ==4:
-     color.extend([vb[p+1]/255,vb[p+2]/255,vb[p+3]/255]);columns.append(vb[p+1])
+     # D3DCOLOR is packed ARGB: little-endian bytes are B, G, R, A.
+     color.extend([vb[p+2]/255,vb[p+1]/255,vb[p]/255]);columns.append(vb[p+2])
   if not pos:continue
   tex={};ma=bindings.get(mi)
   if ma is not None:
