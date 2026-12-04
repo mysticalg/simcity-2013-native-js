@@ -6,7 +6,8 @@ const flagWord = (words = [0, 0]) =>
   BigInt(unsigned(words[0])) | (BigInt(unsigned(words[1])) << 32n);
 
 export class ResourceBins {
-  constructor(entries = []) {
+  constructor(entries = [], { allowOverCapacity = false } = {}) {
+    this.allowOverCapacity = allowOverCapacity;
     this.bins = new Map();
     for (const [resource, amount, capacity = INT32_MAX] of entries)
       this.set(resource, amount, capacity);
@@ -18,7 +19,8 @@ export class ResourceBins {
       capacity < 0 ||
       capacity > INT32_MAX ||
       amount < 0 ||
-      amount > capacity
+      amount > INT32_MAX ||
+      (!this.allowOverCapacity && amount > capacity)
     )
       throw Error("Invalid resource-bin amount or capacity");
     this.bins.set(unsigned(resource), { amount, capacity });
@@ -69,7 +71,7 @@ export function countBinRule(rule, bins, flags = 0n) {
     if (op.output > op.input)
       count = Math.min(
         count,
-        Math.floor((bin.capacity - bin.amount) / (op.output - op.input)),
+        Math.max(0, Math.floor((bin.capacity - bin.amount) / (op.output - op.input))),
       );
   }
   if (count > 0 && count < rule.minApply)

@@ -13,3 +13,34 @@ test('installed water tower binds its float production property to WaterMin on t
  assert.deepEqual(mapping,{resource:0x2b6a5afe,property:0x0cd9c693,unitValue:80,unitValueIsFloat:true,multiplier:1});
  assert.ok(data.sources['00b1b104:40e0c700:a8d0e850']);
 });
+import { initializeResourceBins } from '../src/resource-init.js';
+import { runUnitRule } from '../src/unit-rules.js';
+import { runBinRule } from '../src/bin-rules.js';
+test('native water declarations initialize WaterMin then execute the original dynamic production record',()=>{
+ const original=JSON.stringify(data.assets['bbf240b9-bbf240b9']);
+ const {bins,trace}=initializeResourceBins(data.assets['bbf240b9-bbf240b9']);
+ assert.deepEqual(bins.get(0x2b6a5afe),{amount:80,capacity:65535});
+ assert.deepEqual(bins.get(0xd5ce61f8),{amount:1,capacity:0});
+ const {rule}=JSON.parse(readFileSync(new URL('./fixtures/water-dynamic.json',import.meta.url)));
+ const result=runUnitRule(rule,{local:bins});assert.equal(result.ok,true);assert.equal(result.applied,1);
+ assert.deepEqual(bins.get(2079986297),{amount:80,capacity:65535});
+ assert.ok(trace.some(x=>x.resource===0x2b6a5afe&&x.after===80));
+ assert.equal(JSON.stringify(data.assets['bbf240b9-bbf240b9']),original);
+ const produce={id:'bounds',operations:[{resource:0xd5ce61f8,input:0,output:1}]};
+ assert.equal(runBinRule(produce,bins).ok,false);assert.equal(bins.get(0xd5ce61f8).amount,1);
+});
+test('native declaration merges use maximum values, ordinary bindings override, and core mappings stay skipped',()=>{
+ const declaration=(capacity,amount)=>({resource:1,capacity,amount});
+ const mapping={resource:1,property:2,unitValue:6,unitValueIsFloat:true,multiplier:1};
+ const definition={layers:[
+ {core:true,bundle:null,declarations:[declaration(10,2)],propertyMappings:{capacity:[],amount:[mapping]}},
+ {core:false,bundle:'one',declarations:[declaration(5,3)],propertyMappings:{capacity:[],amount:[]}},
+ ]};
+ assert.deepEqual(initializeResourceBins(definition).bins.get(1),{amount:3,capacity:10});
+ definition.layers.push({core:false,bundle:'two',declarations:[],propertyMappings:{capacity:[{...mapping,unitValue:4}],amount:[mapping]}});
+ assert.deepEqual(initializeResourceBins(definition).bins.get(1),{amount:4,capacity:4});
+});
+test('unverified fractional conversion fails without mutating installed definitions',()=>{
+ const asset=data.assets['6f1126f9-1947678f'],before=JSON.stringify(asset);
+ assert.throws(()=>initializeResourceBins(asset),/fractional/);assert.equal(JSON.stringify(asset),before);
+});
