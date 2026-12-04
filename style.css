@@ -690,3 +690,6 @@ label[for="map-overlay"] { display: block; margin-top: 14px; margin-bottom: 5px;
 .density-road-actions button { flex:1; min-width:0; padding:8px 4px; font-size:12px; }
 #zoning-options label { display:block; margin-top:10px; font-size:12px; }
 #zone-upgrade-road,#density-upgrade-road { width:100%; padding:8px 4px; font-size:12px; }
+#city-loading:not([hidden]){position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:rgba(12,35,44,.88);color:#fff;cursor:progress}
+#city-loading>div{width:min(440px,calc(100vw - 48px));padding:30px;background:#174958;border:1px solid #83b8c5;border-radius:12px;box-shadow:0 12px 60px #0008;text-align:center}
+#city-loading progress{width:100%;height:12px;accent-color:#82d7e8}#city-loading p{min-height:2.5em}#city-loading small{color:#c5e1e6}

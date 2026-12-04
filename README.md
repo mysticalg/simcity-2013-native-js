@@ -1,6 +1,8 @@
 # SimCity (2013) â€” native browser reconstruction
 
-Version 0.2.51 fixes building material selection: packed Direct3D vertex colours now supply the red channel as the original shader expects. All 31 model exports have corrected material indices, restoring authored walls, windows, roofs and trim. Geometry, animation extensions and city save formats are preserved. Original per-building palette variation remains separate unfinished work.
+Version 0.2.52 adds staged city-loading feedback, remembers guest credentials before region downloads finish, and hides Reconnect while online. Cached city ownership and pending edits remain isolated by identity. Visible pedestrian/vehicle simulation is still unfinished; traffic rule data does not yet create visible agents.
+
+Version 0.2.51 fixed building material selection: packed Direct3D vertex colours now supply the red channel as the original shader expects. All 31 model exports have corrected material indices, restoring authored walls, windows, roofs and trim. Geometry, animation extensions and city save formats are preserved. Original per-building palette variation remains separate unfinished work.
 
 Version 0.2.50 adds distinct Government, Health, Fire, Police, Education, Mass Transit and Parks inventory categories, category navigation and original service-menu keyboard shortcuts. Zoning now exposes low/medium/high density road choices and existing-road upgrades; inspecting a zoned building shows its development progress. Density is governed by adjoining road capacity, not a separate high-density paint tool. Original frontage zoning, curved-road tools, service simulation and traffic remain incomplete. [Construction controls](docs/construction-tools.md).
 

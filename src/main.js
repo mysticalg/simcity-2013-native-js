@@ -25,6 +25,12 @@ let selectedRegion = "cape-trinity",
 const siteCache = new Map();
 let terrainSite;
 let openingSite = false;
+async function cityLoading(message){
+  $('city-loading').hidden=false;$('city-loading-message').textContent=message;
+  document.body.setAttribute('aria-busy','true');
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+}
+function finishCityLoading(){$('city-loading').hidden=true;document.body.removeAttribute('aria-busy');}
 let previewMode = false;
 let resetTarget=null,regionResetTarget=null,resetFlight=false;
 async function loadTerrainSite(uid, template = selectedTemplate) {
@@ -80,6 +86,7 @@ async function refreshCity() {
     template = selectedTemplate,
     sequence = ++refreshSequence;
   const snapshot = await regionClient.city(selectedRegion, site);
+  if(openingSite)await cityLoading('Loading original terrain and region assets…');
   const layout = await loadTerrainSite(site, template);
   const terrainKey = `${template}:${site}`;
   if (
@@ -121,6 +128,7 @@ async function refreshCity() {
   city.terrain = layout.terrain;
   city.roadTypes = view.roadTypes;
   if (terrainSite !== terrainKey) {
+    if(openingSite)await cityLoading('Preparing terrain textures and transport…');
     const [material] = await Promise.all([terrainMaterial(layout, view.renderer), view.interchanges.prepare(layout.units), view.highways.prepare(regionView.curves,layout.site.origin), view.railways.prepare(regionView.curves,layout.site.origin)]);
     const surroundings = new SurroundingsField(layout.surroundings,layout.site.surroundings,layout.terrain);
     if(regionView.folder!==template||!regionView.ready){material.dispose();return;}
@@ -879,6 +887,7 @@ function setSpeed(speed) {
 for (const b of document.querySelectorAll("[data-speed]"))
   b.onclick = () => setSpeed(Number(b.dataset.speed));
 $("play").onclick = async (event) => {
+  if(openingSite)return;
   if (shared) {
     previewMode = event?.currentTarget?.id === "preview";
     openingSite = true;
@@ -887,10 +896,14 @@ $("play").onclick = async (event) => {
     $("play").disabled = true;
     $("preview").disabled = true;
     try {
+      await cityLoading('Opening city and restoring your guest session…');
+      if(!regionClient.online){await regionClient.start();rememberConnection();}
       selectedSite = Number($("region-site").value);
       await acquireCityLock(selectedRegion,selectedSite);
       regionClient.watch(selectedRegion, selectedSite, true);
-      await (modelsReady ??= view.load());
+      await cityLoading('Loading original buildings and textures…');
+      try{await (modelsReady ??= view.load());}catch(error){modelsReady=null;throw error;}
+      await cityLoading('Loading city and checking saved progress…');
       const before = await regionClient.city(selectedRegion, selectedSite);
       if (!before.claimed && !previewMode) {
         const claim = await regionClient.claim(selectedRegion, selectedSite);
@@ -909,6 +922,7 @@ $("play").onclick = async (event) => {
       $("play").disabled = false;
       $("preview").disabled = false;
       $("region-select").disabled = $("region-site").disabled = false;
+      finishCityLoading();
       return;
     }
     openingSite = false;
@@ -921,6 +935,8 @@ $("play").onclick = async (event) => {
   view.setActive(true);
   $("start").hidden = true;
   $("start").style.display = "none";
+  view.sync(city);view.dirty=true;view.render(performance.now());
+  finishCityLoading();
   toast(
     shared && !mine
       ? "Visiting city. Return to Region to claim an available site."
@@ -1062,6 +1078,8 @@ function updateConnectionStatus(){
   if(!regionClient)return;
   $('connection-status').textContent=regionClient.lastError?.status===401?'This guest session is unavailable. Cached work is retained under its original identity; use your previous guest identity to reconnect.':regionClient.connectionState==='checking'?'Checking the region connection. Cached cities are ready to play.':recoveryConflict?'Cloud city changed or edit access was revoked. Offline work is retained; it will not overwrite the cloud. Export pending work or reopen after resolving the conflict.':!regionClient.online?'Region service unavailable. Cached cities remain playable; pending work stays in this browser and syncs on reconnection.':offlinePending?'Connected. Pending offline work is ready to sync.':'Online region connected. Save manually or enable 5-minute autosave.';
   $('connect-online').hidden=!independentFrontend;
+  $('retry-online').hidden=regionClient.online&&!offlinePending&&!recoveryConflict;
+  $('retry-online').disabled=regionClient.connectionState==='checking';
   $('export-recovery').hidden=!draft.length;$('discard-recovery').hidden=!recoveryConflict;
 }
 async function reconnectCity(){
@@ -1377,6 +1395,7 @@ function frame(now) {
     if (shared) {
       regionClient=new RegionClient(backendBase,{token:savedConnection.token,identity:savedConnection.identity,storage:localStorage});
       regionClient.addEventListener('change',event=>{
+        if(event.detail.type==='session')rememberConnection();
         if(event.detail.type==='offline'){if(draft.length)offlinePending=true;persistRecovery();updateConnectionStatus();}
         if(event.detail.type==='online')updateConnectionStatus();
         if(event.detail.type==='cache_error'){toast('Browser recovery storage is unavailable. Keep this tab open and export pending work.');$('export-recovery').hidden=false;}
