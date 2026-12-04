@@ -27,3 +27,9 @@ Legacy commands without the alignment flag keep their previous absolute rotation
 ## Verification
 
 Automated tests cover recovery from invalid JSON, owner/origin/revision protection, idempotence, unchanged neighboring claims, rollback, failed-placement preservation, exact replacement charges, rotated/finite footprint clearance, oblique frame snapping, original lot spacing, bounded/draped guides and preview/commit agreement. Actual mouse flows build and replace a utility, place an aligned original civic asset beside an angled road, save once, cancel and confirm owner resets in both city and region screens, then reload with the claim retained. Hosted verification uses a fresh read-only visitor draft; it does not reset or build in anyone's public city.
+
+## Tool-panel placement controls (0.2.49)
+
+Power, water and civic placement now expose counterclockwise/clockwise quarter-turn buttons and Reset. The displayed angle is the additional rotation relative to the existing nearby-road alignment. GUI buttons, keyboard Q/E for utilities, R for civic plops, controller X for utilities and civic triggers all update the same rotation state; moving back to the map shows the selected footprint/model preview. Choosing or rotating a tool changes no city data until placement. Unsupported tools do not accumulate hidden placement rotations.
+
+Civic inventory has Previous/Next buttons alongside its grouped selector and original thumbnail. These use the same selection/loading path as Q/E and controller X. Original Ctrl+R/C/I zoning shortcuts are discoverable in toolbar tooltips, accessibility shortcut metadata and Help. Controls are hidden for read-only site previews, and the scrollable tool panel keeps them reachable on small screens. This is native browser GUI wiring for existing building actions, not a claim that unfinished transport, original zoning or node construction has become playable.

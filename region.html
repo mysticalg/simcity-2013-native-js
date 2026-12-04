@@ -64,7 +64,7 @@
       <header>
         <img src="./assets/ui/logo.png" alt="SimCity" /><span class="city-name"
           >New city</span
-        ><small id="creator-name"></small><span class="build">Multiplayer development · 0.2.48</span>
+        ><small id="creator-name"></small><span class="build">Multiplayer development · 0.2.49</span>
         <div class="header-actions">
           <label><input id="autosave" type="checkbox" /> Autosave (5 min)</label
           ><button id="save">Save city</button
@@ -114,8 +114,14 @@
         <div id="building-options" hidden>
           <label for="building-type">Choose a building or park</label>
           <select id="building-type" aria-label="Building or park"></select>
+          <div class="tool-choice-actions"><button id="building-previous" type="button" aria-label="Previous building or park">← Previous</button><button id="building-next" type="button" aria-label="Next building or park">Next →</button></div>
           <img id="building-thumbnail" alt="Selected original building" hidden />
           <p class="small">Q / E or controller X: change building. R or controller triggers: rotate.</p>
+        </div>
+        <div id="placement-rotation" hidden>
+          <label for="rotation-value">Placement rotation <output id="rotation-value" aria-live="polite">+0°</output></label>
+          <div class="rotation-actions"><button id="rotate-left" type="button" aria-label="Rotate counterclockwise 90 degrees">↶ 90°</button><button id="rotate-reset" type="button" aria-label="Reset placement rotation">Reset</button><button id="rotate-right" type="button" aria-label="Rotate clockwise 90 degrees">↷ 90°</button></div>
+          <p class="small">Relative to nearby road alignment. Preview before placing.</p>
         </div>
         <label for="map-overlay">Map view</label>
         <select id="map-overlay" aria-label="Map view">
@@ -174,13 +180,13 @@
         ><button data-tool="road">
           <img src="./assets/ui/roads.png" alt="" /><span>Roads</span
           ><kbd>1</kbd></button
-        ><button data-tool="r">
+        ><button data-tool="r" aria-keyshortcuts="2 Control+R" title="2 or Ctrl+R">
           <img src="./assets/ui/r.png" alt="" /><span>Residential</span
           ><kbd>2</kbd></button
-        ><button data-tool="c">
+        ><button data-tool="c" aria-keyshortcuts="3 Control+C" title="3 or Ctrl+C">
           <img src="./assets/ui/c.png" alt="" /><span>Commercial</span
           ><kbd>3</kbd></button
-        ><button data-tool="i">
+        ><button data-tool="i" aria-keyshortcuts="4 Control+I" title="4 or Ctrl+I">
           <img src="./assets/ui/i.png" alt="" /><span>Industrial</span
           ><kbd>4</kbd></button
         ><button data-tool="power">
@@ -267,7 +273,7 @@
           </dd>
           <dt>Keyboard</dt>
           <dd>
-            0–8: tools. WASD: pan. Q / E: road type, civic choice or utility rotation. R: rotate civic plops. Space:
+            0–8: tools. Ctrl+R / C / I: residential / commercial / industrial zoning. WASD: pan. Q / E: road type, civic choice or utility rotation. R: rotate civic plops. Placement rotation buttons rotate utilities and plops; Previous / Next changes the selected plop. Space:
             pause your city. M: map view. Escape: inspect. O: switch the selected utility.
           </dd>
           <dt>Control pad</dt>

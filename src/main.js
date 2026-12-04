@@ -521,6 +521,7 @@ function setTool(next) {
     b.classList.toggle("active", b.dataset.tool === tool);
   $("road-options").hidden = tool !== "road" || (shared && !mine);
   $("building-options").hidden = tool !== "civic" || (shared && !mine);
+  updateRotationControls();
   const [title, description, hint] = descriptions[tool];
   $("tool-title").textContent = title;
   $("tool-description").textContent = description;
@@ -575,6 +576,21 @@ for (const choice of BUILDABLE_ROADS) {
 }
 $("road-type").onchange = () => { roadEntry = Number($("road-type").value); updateRoadChoice(); };
 function civicAsset(){return city?.catalog.find(asset=>asset.id===civicAssetId&&asset.category==='civic');}
+function updateRotationControls(){
+  $("placement-rotation").hidden=!["power","water","civic"].includes(tool)||(shared&&!mine);
+  const degrees=((Math.round(rotation/(Math.PI/2))%4+4)%4)*90;
+  $("rotation-value").textContent=`+${degrees}°`;
+}
+function setPlacementRotation(next){
+  if(!["power","water","civic"].includes(tool)||(shared&&!mine))return;
+  rotation=next;updateRotationControls();view?.showGhost(null);if(started)sound('select');
+}
+function rotatePlacement(direction){setPlacementRotation(rotation+direction*Math.PI/2);}
+$("rotate-left").onclick=()=>rotatePlacement(1);
+$("rotate-right").onclick=()=>rotatePlacement(-1);
+$("rotate-reset").onclick=()=>setPlacementRotation(0);
+$("building-previous").onclick=()=>cycleCivicChoice(-1);
+$("building-next").onclick=()=>cycleCivicChoice(1);
 function civicHint(asset){return `§${city.constructionCost(asset).toLocaleString()} construction · §${asset.upkeep.toLocaleString()} / hour`;}
 function updateCivicChoice(){
   const asset=civicAsset();if(!asset)return;
@@ -795,10 +811,10 @@ window.addEventListener("keydown", (e) => {
   if (e.key === "Escape") setTool("inspect");
   if(e.code==="KeyG"&&!e.repeat&&started&&["road","r","c","i","power","water","civic"].includes(tool))$("construction-grid").click();
   if (e.code === "KeyM") cycleMapOverlay();
-  if (e.code === "KeyQ") { if (tool === "road") cycleRoadChoice(); else if(tool==='civic')cycleCivicChoice(-1); else rotation += Math.PI / 2; }
-  if (e.code === "KeyE") { if (tool === "road") cycleRoadChoice(-1); else if(tool==='civic')cycleCivicChoice(); else rotation -= Math.PI / 2; }
+  if (e.code === "KeyQ") { if (tool === "road") cycleRoadChoice(); else if(tool==='civic')cycleCivicChoice(-1); else rotatePlacement(1); }
+  if (e.code === "KeyE") { if (tool === "road") cycleRoadChoice(-1); else if(tool==='civic')cycleCivicChoice(); else rotatePlacement(-1); }
   if (e.code === "KeyR"&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
-    if(tool==='civic')rotation+=Math.PI/2;
+    if(tool==='civic')rotatePlacement(1);
     else{const next=e.shiftKey?'downgrade':tool==='road'&&roadAction!=='build'?'build':'upgrade';setTool('road');setRoadAction(next);}
   }
 });
@@ -1194,8 +1210,8 @@ function gamepad(dt) {
     padRoad = null;
     setTool("inspect");
   }
-  if (input.pressed[2]) { if (tool === "road") cycleRoadChoice(); else if(tool==='civic')cycleCivicChoice(); else if(tool==="inspect"&&!$("unit-toggle").hidden&&!$("unit-toggle").disabled)$("unit-toggle").click(); else rotation += Math.PI / 2; }
-  if(tool==='civic'&&(input.pressed[6]||input.pressed[7]))rotation+=(input.pressed[7]?1:-1)*Math.PI/2;
+  if (input.pressed[2]) { if (tool === "road") cycleRoadChoice(); else if(tool==='civic')cycleCivicChoice(); else if(tool==="inspect"&&!$("unit-toggle").hidden&&!$("unit-toggle").disabled)$("unit-toggle").click(); else rotatePlacement(1); }
+  if(tool==='civic'&&(input.pressed[6]||input.pressed[7]))rotatePlacement(input.pressed[7]?1:-1);
   if(tool==='road'&&(input.pressed[6]||input.pressed[7]))cycleRoadAction(input.pressed[7]?1:-1);
   if (input.pressed[0]) {
     lastPaint = "";

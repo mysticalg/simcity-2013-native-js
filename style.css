@@ -648,6 +648,10 @@ label[for="map-overlay"] { display: block; margin-top: 14px; margin-bottom: 5px;
 #building-thumbnail { display:block; width:88px; height:88px; object-fit:contain; margin:8px auto; }
 #building-thumbnail[hidden] { display:none; }
 #building-options label { display:block; margin-top:12px; font-size:12px; }
+.tool-choice-actions,.rotation-actions { display:flex; gap:6px; margin:8px 0; }
+.tool-choice-actions button,.rotation-actions button { flex:1; min-width:0; padding:8px 4px; font-size:12px; }
+#placement-rotation label { display:flex; justify-content:space-between; align-items:center; margin-top:12px; font-size:12px; }
+#rotation-value { font-variant-numeric:tabular-nums; font-weight:700; }
 @media(max-width:560px){
   .toolbar { width:calc(100% - 12px); box-sizing:border-box; gap:0; padding:3px 2px; }
   .toolbar button { flex:1; min-width:0; width:auto; padding:4px 1px; height:64px; font-size:7px; gap:4px; }
