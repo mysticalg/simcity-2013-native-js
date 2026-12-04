@@ -49,6 +49,14 @@ def recover(root,output):
     secondary_path=base/'assets/rules/secondary-units.json';secondary=json.loads(secondary_path.read_text(encoding='utf-8'))
     resource_path=base/'assets/rules/resource-init.json';resources=json.loads(resource_path.read_text(encoding='utf-8'))
     plant='b5923139-a8a8d19e';turbine='d552c1f3-5dc95780'
+    game=Package(root/'SimCityData/SimCity_Game.package');ui_key=(0x67771f5c,0x40464200,0x7ccc548c)
+    ui_raw=game.get(ui_key);ui_text=ui_raw.decode('utf-8');identities={}
+    for name in ['kResourceIDPowerToTransmit','kResourceIDPeakPower']:
+        found=re.findall(r'simcity\.'+name+r'=(\d+);',ui_text)
+        if len(found)!=1:raise ValueError('Missing/ambiguous original peak-power UI identity')
+        identities[name]=int(found[0])
+    if identities['kResourceIDPowerToTransmit']!=wind['rules']['61f012d8']['scopes']['local'][0]['resource'] or identities['kResourceIDPeakPower']!=wind['rules']['61f012d8']['fromBinOperations'][0]['sourceResource']:
+        raise ValueError('Original peak-power resource identities changed')
     child=secondary['assets'][plant]['secondary']
     if len(child)!=1 or child[0]['unitId']!=secondary['assets'][turbine]['unitId'] or child[0]['connected'] is not True or child[0]['chance']!=1:
         raise ValueError('Unsupported original deterministic wind connection')
@@ -71,6 +79,7 @@ def recover(root,output):
         return [bins[key] for key in sorted(bins)]
     result=dict(format=1,flag=0x80000000,compiledSource=dict(package=compiled.path.name,
         tgi=':'.join(f'{v:08x}' for v in key),sha256=hashlib.sha256(raw).hexdigest()),matches=matches,rules=rules,
+        identities=dict(ids=identities,source=dict(package=game.path.name,tgi=':'.join(f'{v:08x}' for v in ui_key),sha256=hashlib.sha256(ui_raw).hexdigest())),
         currentMainSource=main_source,windExample=dict(plant=plant,turbine=turbine,rule=wind['rules']['61f012d8'],source=wind['source'],
             selectedBins={plant:selected_bins(plant),turbine:selected_bins(turbine)},
             files=[dict(file=p.relative_to(base).as_posix(),sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in [wind_path,secondary_path,resource_path]]),

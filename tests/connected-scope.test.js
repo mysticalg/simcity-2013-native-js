@@ -19,6 +19,8 @@ test('sixteen complete literal connected tables match the selector and retain so
   }
   assert.deepEqual(source.windExample.rule,wind.rules['61f012d8']);
   assert.equal(source.currentMainSource.sha256,wind.source.sha256);
+  assert.deepEqual(source.identities.ids,{kResourceIDPowerToTransmit:0x757068cf,kResourceIDPeakPower:0x4563d883});
+  assert.equal(source.identities.source.sha256,json('assets/rules/unit-controls-source.json').uiSource.sha256);
   for(const file of source.windExample.files)assert.equal(createHash('sha256').update(readFileSync(file.file)).digest('hex'),file.sha256);
   for(const node of tree().nodes)for(const row of source.windExample.selectedBins[node.asset])
     assert.deepEqual(node.local.get(row.resource),{amount:row.amount,capacity:row.capacity});

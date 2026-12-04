@@ -37,7 +37,7 @@ The interpreter also supports the original free-capacity operand form, matched t
 
 Original dynamic `atMost` and `atLeast` resource comparisons now resolve through the shared unit/global interpreter, backed by readable-script and compiled-row matches. Their connected-unit, agent and scheduling gates remain mandatory. [Dynamic predicate recovery](docs/original-dynamic-predicates.md).
 
-Original single-link resource rules now execute against explicit reciprocal unit connections. The recovered wind plant/turbine tree passes native contribution accounting without double-counting; the live utility loop and general module dispatch remain unfinished. [Connected-unit recovery](docs/original-connected-scope.md).
+Original single-link resource rules now execute against explicit reciprocal unit connections. The recovered wind plant/turbine tree passes native peak-power contribution accounting without double-counting; the live utility loop and general module dispatch remain unfinished. [Connected-unit recovery](docs/original-connected-scope.md).
 
 ## Recovered evidence and remaining limits
 
