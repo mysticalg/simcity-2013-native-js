@@ -1,3 +1,4 @@
+import { RegionalHighways } from "./highways.js";
 import { surroundingsGeometry } from "./surroundings.js";
 import { Interchanges } from "./interchanges.js";
 import { WindRotors } from "./wind-rotors.js";
@@ -100,6 +101,7 @@ export class CityView {
     this.lots = new THREE.Group();
     this.scene.add(this.roads, this.lots);
     this.interchanges = new Interchanges(this.scene);
+    this.highways = new RegionalHighways(this.scene,()=>this.roadMaterials);
     this.lotTrees = new LotTrees(this.scene,()=>{this.lastRevision=-1;this.dirty=true});
     this.windRotors=new WindRotors(this.scene,this.catalog,slots=>this.material(slots),()=>{this.lastRevision=-1;this.dirty=true;this.renderer.shadowMap.needsUpdate=true});
     this.cityActive = false;

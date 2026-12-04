@@ -2,7 +2,7 @@
 
 [Play multiplayer development](https://www.id-recordings.com/simcity/) Â· [Pages entry](https://mysticalg.github.io/simcity-2013-native-js/) Â· [Source](https://github.com/mysticalg/simcity-2013-native-js)
 
-The original city-entry interchange is now rendered at its shipped site transforms, with its recovered road atlas. A bounded band of original regional ground now surrounds the city; surrounding highways and full traffic behavior remain incomplete. [Surroundings recovery](docs/original-surroundings.md). [Road recovery](docs/original-roads.md).
+The original city-entry interchange is now rendered at its shipped site transforms, with its recovered road atlas. A bounded band of original regional ground now surrounds the city; the ordinary regional freeway now follows its original curves around that band. Dedicated bridges, rail/tunnels and full traffic behavior remain incomplete. [Freeway recovery](docs/original-highways.md). [Surroundings recovery](docs/original-surroundings.md). [Road recovery](docs/original-roads.md).
 
 An editable JavaScript/WebGL reconstruction using assets and unit configuration recovered from the installed PC game. The current release is an early playable development slice, **not a finished port or a fidelity claim**. It contains no emulator, streamed desktop, ROM picker or local installation dependency at play time.
 

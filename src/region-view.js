@@ -102,6 +102,7 @@ export class RegionView {
     }
     this.terrain = terrain;
     this.ecology = ecology;
+    this.curves = paths.curves;
     this.manifest = manifest;
     this.folder = folder;
     this.ready = true;
