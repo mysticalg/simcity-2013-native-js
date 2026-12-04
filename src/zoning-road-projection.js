@@ -32,6 +32,10 @@ export function nativeRoadCurveFrame(controls,parameter){
   const normal=[sub(mul(lateral[1],tangent[2]),mul(lateral[2],tangent[1])),sub(mul(lateral[2],tangent[0]),mul(lateral[0],tangent[2])),sub(mul(lateral[0],tangent[1]),mul(lateral[1],tangent[0]))];
   return {point,lateral,tangent,normal};
 }
+export function sampleNativeRoadCurve(controls,parameter){
+  validateCurve(controls,parameter);
+  return evaluate(controls,parameter);
+}
 export function nativeZoningRoadProjection({point,controls,parameter,field0c}){
   if(!Array.isArray(point)||point.length!==3||!point.every(finite)||!finite(field0c))
     throw Error('Expected native query point and road field +0c');

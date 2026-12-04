@@ -32,7 +32,7 @@ def native_ranges(records,selected):
     count=max([index(row) for row in records],default=-1)+1
     u.mem_write(GEN,b'\xff'*(max(1,count)*4));w32(WORLD+0xdc,GEN+count*4)
     for row in records:
-        at=address(row);u.mem_write(at,bytes(0x108));w32(GEN+index(row)*4,int(row['id'][:8],16));w32(at,row['pathIndex']);w32(at+0x10,row['zoneIndex'])
+        at=address(row);u.mem_write(at,bytes(0x108));w32(GEN+index(row)*4,int(row['id'][:8],16));w32(at,row['pathIndex']);w32(at+0x10,row['zoneId'])
         u.mem_write(at+0xa0,struct.pack('<ff',row['start'],row['end']))
         w32(at+0x8c,int(row['next'][-8:],16) if row['next'] else -1);w32(at+0x90,int(row['next'][:8],16) if row['next'] else -1)
     selected_rows=[next(row for row in records if row['id']==identity) for identity in selected]
@@ -52,9 +52,9 @@ def native_ranges(records,selected):
         if u.reg_read(UC_X86_REG_EIP)!=0x6ef9a9:raise ValueError('Range assembly did not terminate')
     result=[]
     for at in range(BUFFER,r32(OUT+4),16):
-        path,start,end,zone=struct.unpack('<iffi',u.mem_read(at,16));result.append(dict(pathIndex=path,start=start,end=end,zoneIndex=zone))
+        path,start,end,zone=struct.unpack('<iffI',u.mem_read(at,16));result.append(dict(pathIndex=path,start=start,end=end,zoneId=zone))
     return result
-def row(n,start,end,path=1,zone=-1,next_id=None,generation=1):return dict(id=f'{generation:08x}{n:08x}',pathIndex=path,zoneIndex=zone,start=start,end=end,next=next_id)
+def row(n,start,end,path=1,zone=-1,next_id=None,generation=1):return dict(id=f'{generation:08x}{n:08x}',pathIndex=path,zoneId=zone&0xffffffff,start=start,end=end,next=next_id)
 def identity(n,generation=1):return f'{generation:08x}{n:08x}'
 cases=[]
 records=[row(1,0,.2,next_id=identity(2)),row(2,.2,.4,next_id=identity(3)),row(3,.4,.6)]
@@ -63,12 +63,16 @@ for mutate in ['stale','gap','zone','path','overlap','equal','reverse']:
     rows=json.loads(json.dumps(records))
     if mutate=='stale':rows[0]['next']=identity(2,2)
     if mutate=='gap':rows[1]['start']=.3
-    if mutate=='zone':rows[1]['zoneIndex']=2
+    if mutate=='zone':rows[1]['zoneId']=2
     if mutate=='path':rows[1]['pathIndex']=2
     if mutate=='overlap':rows[0]['end']=.8;rows[0]['next']=None
     if mutate=='equal':rows[1]['start']=0
     if mutate=='reverse':rows[0]['start']=.8;rows[0]['end']=.2
     cases.append((rows,[identity(3),identity(1),identity(2)]))
+for zone in [0xc51657e5,0x617c1f67,0x1c8b3668]:
+    rows=json.loads(json.dumps(records))
+    for r in rows:r['zoneId']=zone
+    cases.append((rows,[identity(1),identity(2),identity(3)]))
 cases.extend([(records,[]),(records,[identity(1),identity(1),identity(2)])])
 rng=random.Random(65401034)
 for _ in range(100):

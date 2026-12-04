@@ -2,7 +2,7 @@
 // original-style live record identities and explicit next-record links.
 // This produces ranges only; it does not paint, destroy or create buildings.
 const idPattern=/^[0-9a-f]{16}$/;
-const int32=n=>Number.isInteger(n)&&n>=-0x80000000&&n<=0x7fffffff;
+const uint32=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff;
 function indexOf(id){
   if(typeof id!=='string'||!idPattern.test(id)||id==='ffffffffffffffff')
     throw Error('Invalid native zoning record identity');
@@ -16,7 +16,7 @@ export function nativeZoningIntervals(selectedIds,records){
   const live=new Map(),indices=new Set();
   for(const row of records){
     const index=indexOf(row?.id);
-    if(indices.has(index)||!Number.isInteger(row.pathIndex)||row.pathIndex<0||row.pathIndex>0x7fffffff||!int32(row.zoneIndex)||!finite(row.start)||!finite(row.end))
+    if(indices.has(index)||!Number.isInteger(row.pathIndex)||row.pathIndex<0||row.pathIndex>0x7fffffff||!uint32(row.zoneId)||!finite(row.start)||!finite(row.end))
       throw Error('Invalid or ambiguous live native zoning record');
     if(row.next!==null)indexOf(row.next);
     indices.add(index);live.set(row.id,{...row,index,start:Math.fround(row.start),end:Math.fround(row.end)});
@@ -30,10 +30,10 @@ export function nativeZoningIntervals(selectedIds,records){
   const ranges=[];let current=null;
   for(let i=0;i<selected.length;i++){
     const row=selected[i],following=selected[i+1];
-    if(!current){current={pathIndex:row.pathIndex,start:row.start,end:row.end,zoneIndex:row.zoneIndex,lotIds:[]};ranges.push(current);}
+    if(!current){current={pathIndex:row.pathIndex,start:row.start,end:row.end,zoneId:row.zoneId,lotIds:[]};ranges.push(current);}
     current.lotIds.push(row.id);
     const next=live.get(row.next);
-    if(!following||row.pathIndex!==following.pathIndex||next!==following||next.zoneIndex!==row.zoneIndex){
+    if(!following||row.pathIndex!==following.pathIndex||next!==following||next.zoneId!==row.zoneId){
       current.end=row.end;current=null;
     }
   }
