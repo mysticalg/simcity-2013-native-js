@@ -33,6 +33,14 @@ The native road-hit call uses radius 96 and flags 0,0,1. This first road-hit sea
 
 Road topology changes, frontage parcel generation, drag state transitions, rezone lifecycle and growth remain unfinished. Reconstructing the projection does not establish a working original zoning tool.
 
+## Frontage-to-command range assembly
+
+The tool commit routine `007e3060` calls `006efe10` for selected MetaLots, or `006eff40` in its alternate selection mode. Both collect references to 0x108-byte zoning records and call `006ef540`. That assembler groups records by their signed first word, sorts each group by float `+a0` with the record address as a tie break, and constructs 16-byte command rows from the group key, first `+a0`, final `+a4`, and signed `+10` value.
+
+`src/zoning-intervals.js` reconstructs this range assembly using explicit live record identities: low 32 bits are the signed pool index, high 32 bits the generation. The next-record link at `+8c/+90` must resolve to the exact following selected record, and the two `+10` zone-index values must agree before a range continues. Consequently, numeric gaps can stay within one explicitly linked range, while overlapping coordinates do not join disconnected records. Road-part and zone boundaries split commands; duplicate selections are retained as in the prepared native loop. The module keeps the selected record IDs as additional browser-side provenance.
+
+The caller supplies a live pool and complete links; stale handles cannot resolve by their index alone. A pool with two active generations at the same index is rejected. This is command-range construction, not original parcel generation, lifecycle execution, a binary save format, or a replacement painting UI. It is not connected to the provisional live brush.
+
 ## Differential verification
 
 `tests/fixtures/native-zoning-selection.json` contains synthetic inputs and outputs from offline execution of the captured instructions, using Unicorn for internal analysis only. The spatial-query result, object resolution and transport interface are supplied stubs; the eligibility and nearest-candidate loop execute their original instructions. The browser code imports neither Unicorn nor executable bytes.
@@ -42,3 +50,5 @@ Road topology changes, frontage parcel generation, drag state transitions, rezon
 To regenerate with a private matching capture receipt, install Python's `unicorn` package in an analysis environment and run `python tools/verify_native_zoning_selection.py --receipt <private-capture-receipt.json>`. The verifier checks both source and captured-code hashes and never opens the game process. Ordinary `npm test` uses the synthetic fixture and needs no installation or private capture.
 
 `tests/fixtures/native-zoning-projection.json` contains 183 additional cases from original projection and frame instructions, with explicit road-hit/parameter, curve retrieval, property lookup and spatial-query stubs. They cover straight, curved, sloped, reversed-side, endpoint-clamped, zero-length and vertical geometry. `tests/zoning-road-projection.test.js` compares all frame components and projected X/Y values exactly, with an explicit null result for the original's nonfinite projection cases. Regenerate with `python tools/verify_native_zoning_projection.py --receipt <private-capture-receipt.json>`; the optional `--dump` argument locates a relocated private capture.
+
+`tests/fixtures/native-zoning-intervals.json` contains 110 cases from original comparators `006d8350`/`006d8310` and the prepared per-road merge block `006ef7c3`–`006ef9a9`. Group/output allocation, the live record pool and invalid-handle sentinel are supplied by the harness; no original lifecycle is executed. Tests compare the resulting command rows for chains, missing/stale links, road/zone splits, float ties, overlaps, numeric gaps, reversed intervals and duplicate selections. Regenerate with `python tools/verify_native_zoning_intervals.py --receipt <private-capture-receipt.json>`.
