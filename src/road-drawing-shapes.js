@@ -5,6 +5,38 @@ import {nativeDistanceCurveSample} from './curve-distance.js';
 // This is an internal geometry component, not a replacement road-input tool.
 const f=Math.fround,add=(a,b)=>f(a+b),sub=(a,b)=>f(a-b),mul=(a,b)=>f(a*b);
 const finite=n=>Number.isFinite(n)&&Number.isFinite(f(n));
+// Candidate preparation from 006291f0 and its gather/cull/subdivide helpers.
+// Spatial pool enumeration and accelerated lookup remain separate.
+export function nativePrepareRoadSearch(controls,point,segmentIndices,tolerance,radius){
+  if(!Array.isArray(controls)||!Array.isArray(point)||point.length!==3||!point.every(finite)||!Array.isArray(segmentIndices)||controls.length!==segmentIndices.length||!finite(tolerance)||tolerance<=0||!finite(radius)||radius<0)throw Error('Invalid original road preparation inputs');
+  const maximum=3.4028234663852886e38;
+  let lowerSquared=f(radius)>=maximum?maximum:mul(f(radius),f(radius)),upperSquared=lowerSquared,records=[];
+  for(let i=0;i<controls.length;i++){
+    const record={controls:controls[i],range:[0,1],searchScale:1,segmentIndex:segmentIndices[i]};
+    // Validate the complete record using the same input domain as subdivision.
+    nativeSplitRoadSearchRecord(record);
+    const bounds=nativeRoadSearchBounds(record.controls,point);
+    if(bounds.lowerSquared<upperSquared){lowerSquared=Math.min(lowerSquared,bounds.lowerSquared);upperSquared=Math.min(upperSquared,bounds.upperSquared);records.push({...structuredClone(record),lowerSquared:bounds.lowerSquared});}
+  }
+  records=records.filter(row=>row.lowerSquared<upperSquared);
+  let iterations=0;
+  while(records.length&&f(tolerance)<sub(f(Math.sqrt(upperSquared)),f(Math.sqrt(lowerSquared)))){
+    if(++iterations>64||records.length>100000)throw Error('Original road preparation exceeded verified resource bounds');
+    const oldCount=records.length,split=records.flatMap(nativeSplitRoadSearchRecord);lowerSquared=maximum;
+    records=split.map(record=>{const bounds=nativeRoadSearchBounds(record.controls,point);lowerSquared=Math.min(lowerSquared,bounds.lowerSquared);upperSquared=Math.min(upperSquared,bounds.upperSquared);return {...record,lowerSquared:bounds.lowerSquared};});
+    records=records.filter(row=>row.lowerSquared<upperSquared);
+    if(records.length>oldCount&&records.length>100)break;
+  }
+  // The original performs three backward bubble passes, not a complete sort.
+  for(let pass=0;pass<3;pass++)for(let i=records.length-2;i>=pass;i--)if(records[i+1].lowerSquared<records[i].lowerSquared)[records[i],records[i+1]]=[records[i+1],records[i]];
+  return {records,lowerSquared,upperSquared};
+}
+// Brute-search geometry path after source pool filtering. The original caller
+// supplies tolerance/radius and eligible curve identities; no spatial shortcuts.
+export function nativeRoadCurveSearch(controls,point,segmentIndices,tolerance,radius){
+  const prepared=nativePrepareRoadSearch(controls,point,segmentIndices,tolerance,radius);
+  return nativePreparedRoadSearch(prepared.records,point,radius);
+}
 // 00626890: distance to the control-point box is the lower bound;
 // the farthest control point supplies the original conservative upper bound.
 export function nativeRoadSearchBounds(controls,point){
