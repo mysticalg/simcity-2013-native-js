@@ -41,6 +41,14 @@ The tool commit routine `007e3060` calls `006efe10` for selected MetaLots, or `0
 
 The caller supplies a live pool and complete links; stale handles cannot resolve by their index alone. A pool with two active generations at the same index is rejected. This is command-range construction, not original parcel generation, lifecycle execution, a binary save format, or a replacement painting UI. It is not connected to the provisional live brush.
 
+## Parcel-generation code located
+
+A second read-only inspection retrieved bounded compiler class-name fields identified through validated read-only RTTI locators. It did not capture heap memory or a raw runtime data section. The loaded names identify `SC::cZoningSplineGeoHelperFuncObj` at vtable `00d25e68`, `SC::cZoningGame` at `00d25f2c`, and `SC::cLotBasedZoneHandler` at `00d2a1a8`. These map the installed version directly instead of assuming the older reference documents' function addresses still apply.
+
+The spline helper's method `00860390` allocates a 0x4c-byte parcel record, initializes its placed-lot handle to -1/-1, writes four corner references through `00862570`, and sets its mask/owner fields. Its vertex creation/update methods are `00860330`/`0085f7b0`. Caller `006dc8e0` reads typed float property `09e6794c`, collects curve data, and passes width, bounds, callback and a 128-unit parameter into geometry routine `0085f9e0`. That routine offsets copies of the cubic chain, estimates lengths, evaluates curves, and emits/updates quad and vertex callbacks. Its curve-offset helper is `006251e0` and its recursive length helper is `00625e90`.
+
+The private geometry harness executes those recovered geometry instructions with supplied allocation, memory-copy and callback interfaces. A controlled straight-curve input completed the full routine and produced one quad with four vertices, plus the expected update/release callbacks. Callback releases are recorded without assuming the original pool's complete reference-count/lifecycle semantics. This is a reference for the next JavaScript translation, not an implemented geometry builder or a trace proving the live city's execution path. In particular, the offset helper uses approximate RSQRTSS instructions; the offline instruction engine does not establish the original CPU's exact approximation error.
+
 ## Differential verification
 
 `tests/fixtures/native-zoning-selection.json` contains synthetic inputs and outputs from offline execution of the captured instructions, using Unicorn for internal analysis only. The spatial-query result, object resolution and transport interface are supplied stubs; the eligibility and nearest-candidate loop execute their original instructions. The browser code imports neither Unicorn nor executable bytes.
