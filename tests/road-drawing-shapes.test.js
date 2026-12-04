@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {nativeRectangleRoadLines,resolveNativeRoadDrawingBasis,nativeRoadConnectionRing,scoreNativeRoadAlignment,nativeRoadNodeDrawingBasis,nativeRoadAlignmentEndpoint,nativeRoadDrawingHitBasis} from '../src/road-drawing-shapes.js';
+import {nativeRectangleRoadLines,resolveNativeRoadDrawingBasis,nativeRoadConnectionRing,scoreNativeRoadAlignment,nativeRoadNodeDrawingBasis,nativeRoadAlignmentEndpoint,nativeRoadDrawingHitBasis,nativeDrawingRoadWidthGate} from '../src/road-drawing-shapes.js';
 const fixture=JSON.parse(readFileSync(new URL('./fixtures/native-road-rectangle.json',import.meta.url),'utf8'));
 
 test('native node adjacency retains endpoint bits and source ordering for closed and terminated rings',()=>{
@@ -92,4 +92,12 @@ test('road-interior alignment uses the native cubic tangent rather than its endp
  assert.equal(result.pathA,0xf8900236);assert.equal(result.pathB,-1);assert.ok(result.basis[1]>40);assert.ok(result.basis[2]>0);
  assert.deepEqual(nativeRoadDrawingHitBasis(state,{segmentIndex:0,parameter:0},[0,0,0],[80,40,0],options),{basis:[100,100,0],pathA:0xf8900236,pathB:-1});
  assert.equal(nativeRoadDrawingHitBasis(state,null,[0,0,0],[80,40,0],options),null);
+});
+
+test('original nearest-road width gate includes the half-width boundary and ignores height',()=>{
+ assert.equal(nativeDrawingRoadWidthGate([4,0,100],[0,0,-100],8),true);
+ assert.equal(nativeDrawingRoadWidthGate([4.001,0,0],[0,0,0],8),false);
+ assert.equal(nativeDrawingRoadWidthGate([3,3,0],[0,0,0],8),false);
+ assert.equal(nativeDrawingRoadWidthGate([0,0,3],[0,0,4],0),true);
+ assert.throws(()=>nativeDrawingRoadWidthGate([0,0,0],[0,0,0],Infinity),/Invalid/);
 });

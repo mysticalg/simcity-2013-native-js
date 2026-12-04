@@ -5,6 +5,16 @@ import {nativeDistanceCurveSample} from './curve-distance.js';
 // This is an internal geometry component, not a replacement road-input tool.
 const f=Math.fround,add=(a,b)=>f(a+b),sub=(a,b)=>f(a-b),mul=(a,b)=>f(a*b);
 const finite=n=>Number.isFinite(n)&&Number.isFinite(f(n));
+// Final planar-width gate in 00825396..008253d5. The original searches for
+// one nearest candidate first, then rejects it outside half its declared width.
+export function nativeDrawingRoadWidthGate(point,projectedPoint,roadWidth){
+  const valid=p=>Array.isArray(p)&&p.length===3&&p.every(finite);
+  if(!valid(point)||!valid(projectedPoint)||!finite(roadWidth)||roadWidth<0)throw Error('Invalid original drawing-road width query');
+  const x=sub(f(projectedPoint[0]),f(point[0])),y=sub(f(projectedPoint[1]),f(point[1]));
+  const distanceSquared=add(mul(x,x),mul(y,y)),limit=mul(mul(f(roadWidth),f(roadWidth)),.25);
+  if(!finite(distanceSquared)||!finite(limit))throw Error('Nonfinite original drawing-road width gate');
+  return distanceSquared<=limit;
+}
 // 007c9cb0 after the spatial query: junction direction at an eligible endpoint,
 // otherwise the original segment cubic's derivative at the supplied hit.
 export function nativeRoadDrawingHitBasis(state,hit,start,end,options){
