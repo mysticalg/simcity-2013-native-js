@@ -75,12 +75,20 @@ function beginAppend(s,group,frontage){
   }
   frontage.groupIndex=group.index;
 }
-function removeMergedGroup(s,group){
+function resetGroup(s,group,detachFrontages){
   clearNativeZoningLotGroupParcels(group,s.parcelsByIndex,{destroyParcel:s.destroyParcel});
   const processor=processorAt(s,group.processorIndex);
   if(processor){for(let i=0;i<group.members.length;i++)if(processor.field0c>4)processor.field0c-=4;processor.dirty=true;}
+  if(detachFrontages)for(const id of group.members){const row=frontageAt(s,id);if(row)row.groupIndex=-1;}
   group.processorIndex=-1;group.members=[];group.anchorId=null;group.boundary=false;group.mixedPath=false;
+}
+function removeMergedGroup(s,group){
+  resetGroup(s,group,false);
   const id=s.groupPool.handleAt(group.index);if(id===null)throw Error('Native MetaLot group was already removed');s.groupPool.release(id);
+}
+export function resetNativeZoningMetaLot(s,index,{detachFrontages=false}={}){
+  validateStore(s);if(typeof detachFrontages!=='boolean')throw Error('Invalid native MetaLot detach option');
+  const group=groupAt(s,index);resetGroup(s,group,detachFrontages);return group;
 }
 export function appendNativeZoningMetaLot(s,index,id,{processOverlaps=true,workLimit=1000000}={}){
   validateStore(s);if(typeof processOverlaps!=='boolean'||!Number.isInteger(workLimit)||workLimit<1)throw Error('Invalid native MetaLot work options');

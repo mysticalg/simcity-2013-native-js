@@ -3,7 +3,7 @@ import argparse,hashlib,json,random,struct
 from pathlib import Path
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE
 from unicorn.x86_const import UC_X86_REG_EAX,UC_X86_REG_ECX,UC_X86_REG_ESP,UC_X86_REG_EIP
-p=argparse.ArgumentParser(description=__doc__);p.add_argument('--receipt',type=Path,required=True);p.add_argument('--dump',type=Path);p.add_argument('--out',type=Path,default=Path(__file__).resolve().parents[1]/'tests/fixtures/native-zoning-scheduler.json');args=p.parse_args()
+p=argparse.ArgumentParser(description=__doc__);p.add_argument('--receipt',type=Path,required=True);p.add_argument('--dump',type=Path);p.add_argument('--out',type=Path,default=Path(__file__).resolve().parents[1]/'tests/fixtures/native-zoning-scheduler.json');p.add_argument('--lifecycle-out',type=Path,default=Path(__file__).resolve().parents[1]/'tests/fixtures/native-zoning-lifecycle.json');args=p.parse_args()
 receipt=json.loads(args.receipt.read_text(encoding='utf-8'));dump=args.dump or Path(receipt['dump'])
 if not dump.exists() and not args.dump:dump=args.receipt.parent/dump.name
 code=dump.read_bytes();raw=Path(receipt['module']).read_bytes()
@@ -30,22 +30,31 @@ def vector(at,base,values,stride=4):
  for i,v in enumerate(values):wh(base+stride*i,v) if stride==8 else w32(base+stride*i,v)
 def empty_group(i,flags=0):
  at=GROUP+0xbc*i;u.mem_write(at,bytes(0xbc));w32(at,0xd2b550)
+ for off in [0x84,0xa0]:w32(at+off+4,at+off+4);w32(at+off+8,at+off+4)
  for off in [8,0x10,0x3c,0x4c]:wh(at+off,None)
  vector(at+0x20,0x20040000+4096*i,[]);vector(at+0x54,0x20040800+4096*i,[],8);w32(at+0x64,1);w32(at+0x68,i);w32(at+0x70,-1);w32(at+0x74,-1);floats(at+0x7c,[15]);u.mem_write(at+0x82,bytes([flags]))
 def ret(value=0,pop=0):
  sp=u.reg_read(UC_X86_REG_ESP);u.reg_write(UC_X86_REG_EAX,value);u.reg_write(UC_X86_REG_EIP,r32(sp));u.reg_write(UC_X86_REG_ESP,sp+4+pop)
-created=[];entities={}
+created=[];entities={};heap=0x200d0000
 def hook(uc,at,size,data):
+ global heap
  sp=uc.reg_read(UC_X86_REG_ESP);this=uc.reg_read(UC_X86_REG_ECX)
  if at==0x8581e0:
-  i=r32(sp+4);empty_group(i,r32(sp+8)&255);created.append(i);ret(this,8)
+  i=r32(sp+4);empty_group(i,r32(sp+8)&255);created.append(i);w32(MANAGER+0x4c,max(r32(MANAGER+0x4c),GROUP+0xbc*(i+1)));ret(this,8)
  elif at==0x842450:ret(this,4) # Destination storage prepared by constructor interface.
  elif at==0x842850:ret(0,4) # Fixed-capacity backing storage, no reallocation.
  elif at==0x856cf0:ret() # Temporary storage has no independent owned buffers.
  elif at==0x30000100:
   key=rh(r32(sp+4));ret(ENTITY+0x400*int(key[-8:],16) if key in entities else 0,4)
  elif at==0x30000200:ret(TRANSPORT)
-for at in [0x8581e0,0x842450,0x842850,0x856cf0,0x30000100,0x30000200]:u.hook_add(UC_HOOK_CODE,hook,begin=at,end=at)
+ elif at==0x402290:
+  size=r32(sp+4);address=heap;heap=(heap+size+15)&~15
+  if not size or heap>0x20100000:raise ValueError('Native fixture heap exhausted')
+  ret(address)
+ elif at==0x401270:ret() # Bounded fixture storage reclaimed at next setup.
+ elif at==0x4034f0:ret() # Source debug-text collection is outside gameplay state.
+ elif at==0x30000300:ret(this,4) # Group storage/buffer destruction interface.
+for at in [0x8581e0,0x842450,0x842850,0x856cf0,0x30000100,0x30000200,0x402290,0x401270,0x4034f0,0x30000300]:u.hook_add(UC_HOOK_CODE,hook,begin=at,end=at)
 def call(at,this,*values):
  sp=0x1000f000;w32(sp,STOP)
  for i,v in enumerate(values):w32(sp+4+4*i,v)
@@ -53,16 +62,19 @@ def call(at,this,*values):
  if u.reg_read(UC_X86_REG_EIP)!=STOP:raise ValueError('Native zoning scheduler exceeded bounded execution')
  return u.reg_read(UC_X86_REG_EAX)
 def setup(row):
- global created,entities
+ global created,entities,heap
  created=[];u.mem_write(GAME,bytes(0x100000));u.mem_write(0x10000000,bytes(0x10000))
+ heap=0x200d0000;w32(0xd2b554,0x30000300)
  for at in [0xdff590,0xdff594,0xe0c36c,0xe0c370]:w32(at,-1)
  w32(0xfe1400,GAME);w32(0xfe1404,PROCESSORS);w32(PROCESSORS+0x3c,0x20039000)
  w32(GAME+0xc,WORLD);w32(WORLD,WVT);w32(WVT+0x8c,0x30000100);w32(WVT+0x17c,0x30000200);w32(TRANSPORT+0xd0,TYPES)
- w32(MANAGER,GAME);vector(MANAGER+0x28,FREE,[]);vector(MANAGER+0x38,MFLAGS,[]);w32(MANAGER+0x48,GROUP)
+ w32(MANAGER,GAME);w32(MANAGER+4,row.get('lastZoneId',0));vector(MANAGER+0x28,FREE,[]);vector(MANAGER+0x38,MFLAGS,[]);w32(MANAGER+0x48,GROUP);w32(MANAGER+0x4c,GROUP)
  w32(GAME+0xa54,0x2003e000);w32(GAME+0xa58,7)
+ for i,(key,value) in enumerate(row.get('neighbors',[])):
+  node=0x2003e100+32*i;bucket=0x2003e000+(int(key[-8:],16)%7)*4;wh(node,key);wh(node+8,value);w32(node+0x10,r32(bucket));w32(bucket,node)
  fs=row['frontages'];vector(GAME+0xd8,FLAGS,[0]*len(fs));w32(GAME+0xe8,FRONTAGES);vector(GAME+0x44,PFLAGS,[0]*len(fs));w32(GAME+0x54,PARCELS)
  for i,r in enumerate(fs):
-  at=FRONTAGES+0x108*i;wh(at,ident(0));w32(at+0x10,r['zoneId']);u.mem_write(at+0xc,bytes([r.get('pathAllowed',True)]));w32(at+0x50,0xff112233);w32(at+0x54,0x12345678);w32(at+0x58,r.get('processorIndex',-1));w32(at+0xc8,-1)
+  at=FRONTAGES+0x108*i;wh(at,r.get('pathId',ident(0)));w32(at+0x10,r['zoneId']);u.mem_write(at+0xc,bytes([r.get('pathAllowed',True)]));w32(at+0x50,0xff112233);w32(at+0x54,0x12345678);w32(at+0x58,r.get('processorIndex',-1));w32(at+0xc8,-1)
   wh(at+0x84,r['previous']);wh(at+0x8c,r['next']);wh(at+0x94,ident(i));wh(at+0xdc,r.get('placedHandle'));floats(at+0xa0,[i*.1,(i+1)*.1]);floats(at+0x68,[r['frontageLength']]);floats(at+0xec,[i*8,0,0]);floats(at+0x38,[8,8]);vector(at+0xcc,0x20080000+128*i,[i]);u.mem_write(at+0xe8,bytes([r.get('blockedByte',0)]))
   pa=PARCELS+0x4c*i;w32(pa+0x18,1);w32(pa+0x1c,1);wh(pa+0x20,ident(i));w32(pa+0x28,-1)
   overlaps=r.get('overlaps',[]);base=0x20090000+2048*i;vector(at+0xf8,base,[0]*len(overlaps),40)
@@ -79,6 +91,7 @@ def setup(row):
  for i,members in enumerate(row.get('initialGroups',[])):
   call(0x6234b0,MANAGER+0x28);empty_group(i)
   for id in members:wh(ID,id);call(0x859840,GROUP+0xbc*i,ID,0)
+ w32(MANAGER+0x4c,GROUP+0xbc*len(row.get('initialGroups',[])))
  created=[]
 def snapshot(row):
  n=(r32(MANAGER+0x3c)-MFLAGS)//4;groups=[]
@@ -158,3 +171,70 @@ for _ in range(48):
  add(r)
 header={'format':1,'sourceSha256':source_sha,'codeSha256':code_sha,'routines':['00842920','00842bc0','00842f20','00841e80','0085e7a0','0085e600','00859840','008566d0','00857130'],'scope':'Original three seed loops, zero-mask eligibility, immediate-next/scan-previous short-group finalizer, real derived append/merge/reset and pool allocate/release. Synthetic roads, frontages, entity/transport getters and overlaps. Constructor/copy/resizing/temporary destructor supplied as preallocated storage interfaces. Runtime overlap threshold explicitly supplied, not recovered. No manager clear, preview caches, overlap producer, input or rendering.'}
 text=json.dumps(header,indent=2)[:-2]+',\n  "cases": [\n'+',\n'.join('    '+json.dumps(row,separators=(',',':'),allow_nan=False) for row in cases)+'\n  ]\n}\n';args.out.parent.mkdir(parents=True,exist_ok=True);args.out.write_text(text,encoding='utf-8',newline='\n');print(json.dumps({'nativeSchedulerCases':len(cases),'fixture':str(args.out)}))
+
+def cache_entries(header):
+ result=[];seen=set()
+ def walk(node):
+  if node==0:return
+  if node in seen or len(seen)>128:raise ValueError('Invalid native cache tree')
+  seen.add(node);walk(r32(node+4));result.append(rh(node+0x10));walk(r32(node))
+ walk(r32(header+0xc));return result
+
+def lifecycle(row):
+ global created
+ setup(row)
+ for i,config in enumerate(row.get('groupState',[])):
+  at=GROUP+0xbc*i
+  for field,off in [('boundary',0x80),('mixedPath',0x81)]:
+   if field in config:u.mem_write(at+off,bytes([config[field]]))
+  for field,off in [('boundaryHandles',0x84),('pathHandles',0xa0)]:
+   for id in config.get(field,[]):wh(ID,id);call(0x695b20,at+off,ID+32,ID,0)
+  if config.get('staleFirstMember'):wh(r32(at+0x54),ident(int(row['initialGroups'][i][0][-8:],16),2))
+  if 'processorIndex' in config:
+   slot=config['processorIndex'];w32(at+0x74,slot)
+   if slot>=0:w32(0x20039000+0x1b4*slot+0xc,4+4*len(row['initialGroups'][i]))
+ steps=[]
+ for action in row['actions']:
+  created=[];op=action['operation'];index=action.get('index',0)
+  if op=='cache':call(0x856d90,GROUP+0xbc*index)
+  elif op=='reset':call(0x857130,GROUP+0xbc*index,int(action['detachFrontages']))
+  elif op=='clear':call(0x8420f0,MANAGER)
+  elif op=='activate':call(0x843250,MANAGER,action['zoneId'])
+  else:raise ValueError('Invalid lifecycle fixture operation')
+  result=snapshot(row);result['lastZoneId']=r32(MANAGER+4);result['processorCounts']=[r32(0x20039000+0x1b4*i+0xc) for i in range(3)]
+  for group in result['groups']:
+   at=GROUP+0xbc*group['index'];group['boundaryHandles']=cache_entries(at+0x84);group['pathHandles']=cache_entries(at+0xa0)
+  steps.append(result)
+ return steps
+life=[]
+def add_life(row):row['expected']=lifecycle(row);life.append(row)
+for boundary in [False,True]:
+ for mixed in [False,True]:
+  for paths in [1,2,3]:
+   for neighbor in [False,True]:
+    r=base(6);r['initialGroups']=[[ident(1),ident(2),ident(3)]];r['groupState']=[{'boundary':boundary,'mixedPath':mixed,'boundaryHandles':[ident(99)],'pathHandles':[ident(98)]}]
+    for i,v in enumerate(r['frontages']):v['pathId']=ident(i%paths)
+    if neighbor:
+     r['frontages'][1]['next']=None;r['frontages'][3]['previous']=None;r['neighbors']=[[ident(1),ident(0)],[ident(3),ident(4)]]
+    r['actions']=[{'operation':'cache'},{'operation':'cache'}];add_life(r)
+for same_index in [False,True]:
+ r=base(6);r['initialGroups']=[[ident(1),ident(2),ident(3)]];r['groupState']=[{'boundary':True,'mixedPath':True}]
+ for i,v in enumerate(r['frontages']):v['pathId']=ident(0 if same_index else i,2*(i%2))
+ r['actions']=[{'operation':'cache'}];add_life(r)
+for invalid_path in [False,True]:
+ r=base(6);r['initialGroups']=[[ident(1),ident(2),ident(3)]];r['groupState']=[{'boundary':True,'mixedPath':True}]
+ for i,id in zip([1,2,3],[None if invalid_path else ident(0,2),ident(0,4),ident(1,6)]):r['frontages'][i]['pathId']=id
+ r['actions']=[{'operation':'cache'}];add_life(r)
+for stale in [False,True]:
+ for detach in [False,True]:
+  for processor in [-1,0]:
+   r=base(6);r['initialGroups']=[[ident(1),ident(2),ident(3)],[ident(4)]];r['groupState']=[{'boundary':True,'mixedPath':True,'processorIndex':processor,'staleFirstMember':stale,'boundaryHandles':[ident(0)],'pathHandles':[ident(0)]},{}];r['actions']=[{'operation':'reset','detachFrontages':detach}];add_life(r)
+for stale_link in [False,True]:
+ r=base(6);r['initialGroups']=[[ident(1),ident(2),ident(3)]];r['groupState']=[{'boundary':True,'mixedPath':False}];r['neighbors']=[[ident(1),ident(5)]];r['frontages'][1]['next']=ident(0,2) if stale_link else None;r['actions']=[{'operation':'cache'}];add_life(r)
+for zone in [0xffffffff,0xc51657e5,0x617c1f67,0x1c8b3668]:
+ for processor in [-1,0]:
+  r=base(12,zone=zone);r['initialGroups']=[[ident(0),ident(1)],[ident(7),ident(8)]];r['groupState']=[{'processorIndex':processor},{}];r['lastZoneId']=0x12345678;r['actions']=[{'operation':'cache','index':0},{'operation':'clear'},{'operation':'activate','zoneId':0x617c1f67},{'operation':'activate','zoneId':0x1c8b3668}];add_life(r)
+for prior in cases[:20]:
+ r=json.loads(json.dumps({k:v for k,v in prior.items() if k!='expected'}));r['initialGroups']=[[ident(1),ident(2)]];r['actions']=[{'operation':'activate','zoneId':r['options']['zoneId']}];add_life(r)
+life_header={'format':1,'sourceSha256':source_sha,'codeSha256':code_sha,'routines':['00856d90','00857130','006db9f0','008420f0','00623450','00843250'],'scope':'Original boundary/path cache loop, full detach/reset, manager clear and activation ordering, including real seed/append/merge/pool instructions. Original ordered-tree insert/free instructions execute with bounded allocation/release interfaces. Group buffer destruction and debug-text collection are supplied interfaces. Geometry, road order, overlaps, entity/transport buffers and runtime overlap threshold supplied. No live drag or rendered preview mesh.'}
+text=json.dumps(life_header,indent=2)[:-2]+',\n  "cases": [\n'+',\n'.join('    '+json.dumps(row,separators=(',',':'),allow_nan=False) for row in life)+'\n  ]\n}\n';args.lifecycle_out.parent.mkdir(parents=True,exist_ok=True);args.lifecycle_out.write_text(text,encoding='utf-8',newline='\n');print(json.dumps({'nativeLifecycleCases':len(life),'nativeLifecycleSteps':sum(len(r['actions']) for r in life),'fixture':str(args.lifecycle_out)}))

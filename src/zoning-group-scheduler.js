@@ -73,9 +73,13 @@ export function finalizeNativeZoningGroup(s,index,{allowPrevious=true,limit=-1,w
   store(s);if(!Number.isInteger(index)||typeof allowPrevious!=='boolean'||!finite(limit))throw Error('Invalid native zoning group finalization');
   return finalize(s,index,allowPrevious,limit,budget(workLimit));
 }
-export function seedNativeZoningMetaLots(s,{roads,pathMask,zoneId,overlapThreshold,phase='all',workLimit=1000000}={}){
+export function validateNativeZoningSchedule(s,{roads,pathMask,zoneId,overlapThreshold,phase='all',workLimit=1000000}={}){
   store(s);if(!Array.isArray(roads)||!Array.isArray(pathMask)||pathMask.length!==8||!pathMask.every(uint32)||!uint32(zoneId)||!finite(overlapThreshold)||!['all','attached','zoned','empty'].includes(phase))throw Error('Invalid native zoning group schedule');
   for(const road of roads)if(!road||!uint32(road.pathType)||!Number.isInteger(road.skipByte)||road.skipByte<0||road.skipByte>255||!Array.isArray(road.endpointAt20)||road.endpointAt20.length!==2||!road.endpointAt20.every(handle))throw Error('Invalid native zoning road iteration record');
+  budget(workLimit);
+}
+export function seedNativeZoningMetaLots(s,{roads,pathMask,zoneId,overlapThreshold,phase='all',workLimit=1000000}={}){
+  validateNativeZoningSchedule(s,{roads,pathMask,zoneId,overlapThreshold,phase,workLimit});
   const tick=budget(workLimit),created=[];
   const allocate=()=>{s.groupPool.preflight(1);const index=indexOf(s.groupPool.allocate());s.groups.set(index,emptyNativeZoningMetaLot(index,1,{flags82:0}));created.push(index);return index;};
   const dirty=row=>{
