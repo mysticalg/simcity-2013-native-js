@@ -23,7 +23,9 @@ export function sinkAdmission(sink, unit, handler) {
     if (bin.amount === (test.invert ? bin.capacity : 0))
       return { capacity: 0, reason: "bin-test", resource: test.resource };
   }
-  if (sink.resource === null)
+  if (!unit.local || typeof unit.local.get !== "function")
+    throw Error("Missing native sink bin state");
+  if (sink.resource === null && !sink.connected)
     return { capacity: 10, reason: "no-key-resource" };
   if (sink.connected && !Array.isArray(unit.connected))
     throw Error("Missing explicit native connected-unit state");
@@ -34,16 +36,21 @@ export function sinkAdmission(sink, unit, handler) {
     amount = 0,
     found = false;
   for (const provider of providers) {
-    const bin = provider.local?.get(sink.resource);
+    if (!provider?.local || typeof provider.local.get !== "function")
+      throw Error("Missing native connected provider bin state");
+    const bin = provider.local.get(sink.resource);
     if (!bin) continue;
     found = true;
     capacity += bin.capacity;
     amount += bin.amount;
   }
-  if (!found) throw Error("Missing native sink key bin");
+  if (!found)
+    return sink.connected
+      ? { capacity: 0, reason: "no-connected-key-bin" }
+      : { capacity: 10, reason: "no-key-bin" };
   if (capacity > 0x7fffffff || amount > 0x7fffffff)
     throw Error("Unsupported connected sink integer overflow");
-  const available = sink.invert ? capacity - amount : amount;
+  const available = sink.invert ? amount : capacity - amount;
   return { capacity: available, reason: available ? "available" : "full" };
 }
 
@@ -55,7 +62,11 @@ export function admittedSinkBindings(data, asset, unit, handler) {
   for (const binding of bindings) {
     const sink = data.sinks[binding.sink];
     if (!sink) throw Error("Unresolved original sink entry");
-    const admission = sinkAdmission(sink, unit, handler);
+    const admission = sinkAdmission(
+      binding.keyResource ? { ...sink, resource: binding.keyResource } : sink,
+      unit,
+      handler,
+    );
     if (admission.capacity)
       result.push({ ...binding, capacity: admission.capacity });
   }

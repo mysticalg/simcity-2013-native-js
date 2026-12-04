@@ -17,9 +17,9 @@ const state = () => ({
     ...sink.binTests.map((t) => [t.resource, 0, 4]),
   ]),
 });
-test("original workplace admission requires active flags, accepted handler and remaining bin space", () => {
+test("original workplace admission requires active flags, accepted handler, wanted amount and bin tests", () => {
   const unit = state();
-  assert.equal(sinkAdmission(sink, unit, 0x54abdf8c).capacity, 5);
+  assert.equal(sinkAdmission(sink, unit, 0x54abdf8c).capacity, 2);
   unit.localFlags |= 1n << 8n;
   assert.equal(sinkAdmission(sink, unit, 0x54abdf8c).reason, "flags");
   unit.localFlags = 1n << 19n;
@@ -28,7 +28,7 @@ test("original workplace admission requires active flags, accepted handler and r
   test.amount = test.capacity;
   assert.equal(sinkAdmission(sink, unit, 0x54abdf8c).reason, "bin-test");
   test.amount = 0;
-  unit.local.get(sink.resource).amount = 7;
+  unit.local.get(sink.resource).amount = 0;
   assert.equal(sinkAdmission(sink, unit, 0x54abdf8c).capacity, 0);
   unit.simulating = false;
   assert.equal(sinkAdmission(sink, unit, 0x54abdf8c).reason, "not-simulating");
@@ -49,7 +49,7 @@ test("sink evaluation does not invent missing state or ignore unresolved modifie
   );
   const unit = state();
   unit.connected = [{ local: new ResourceBins([[sink.resource, 1, 3]]) }];
-  assert.equal(sinkAdmission(connected, unit, 0x54abdf8c).capacity, 7);
+  assert.equal(sinkAdmission(connected, unit, 0x54abdf8c).capacity, 3);
 });
 test("native transport filter absence permits paths; explicit unknown filters never fall back to all paths", () => {
   const car = traffic.carAgents["40e0c600:66b91bdf"],
@@ -111,4 +111,26 @@ test("small live routing data matches recovered evidence and omits unused source
   assert.equal(Object.keys(live.carAgents).length, 1);
   assert.equal(live.sources, undefined);
   assert.ok(JSON.stringify(live).length < JSON.stringify(traffic).length / 4);
+});
+
+test("native sink key inversion, missing-key fallback and per-registration overrides remain distinct", () => {
+ const unit = state();
+ assert.equal(sinkAdmission({...sink,invert:false},unit,0x54abdf8c).capacity,5);
+ unit.local.get(sink.resource).amount=7;
+ assert.equal(sinkAdmission({...sink,invert:false},unit,0x54abdf8c).capacity,0);
+ assert.equal(sinkAdmission(sink,unit,0x54abdf8c).capacity,7);
+ const absent={...sink,resource:123};
+ assert.equal(sinkAdmission(absent,unit,0x54abdf8c).capacity,10);
+ unit.connected=[];
+ assert.equal(sinkAdmission({...absent,connected:true},unit,0x54abdf8c).capacity,0);
+ assert.equal(sinkAdmission({...sink,resource:null},unit,0x54abdf8c).capacity,10);
+ const overrides={...data,bindings:{fixture:[{sink:"1bb6f93b",rule:"one",keyResource:456},{sink:"1bb6f93b",rule:"two",keyResource:0}]}};
+ unit.local.set(456,4,9);
+ const admitted=admittedSinkBindings(overrides,"fixture",unit,0x54abdf8c);
+ assert.deepEqual(admitted.map(row=>row.capacity),[4,7]);
+ assert.equal(data.sinks["1bb6f93b"].resource,sink.resource);
+ unit.local.get(456).amount=0;
+ assert.deepEqual(admittedSinkBindings(overrides,"fixture",unit,0x54abdf8c).map(row=>row.rule),["two"]);
+ unit.localFlags=0n;
+ assert.equal(sinkAdmission(absent,unit,0x54abdf8c).capacity,0,"fallback cannot bypass admission tests");
 });
