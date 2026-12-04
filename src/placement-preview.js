@@ -38,7 +38,7 @@ export class PlacementPreview {
     return object;
   }
   update(lot, valid, {catalog, models, secondary, rotor, height}) {
-    const asset = lot && ['power','water'].includes(lot.category)
+    const asset = lot && ['power','water','civic'].includes(lot.category)
       ? catalog.find(asset => asset.id === lot.asset) : null;
     if (!asset || !models.has(asset.model)) {
       this.group.visible = false;

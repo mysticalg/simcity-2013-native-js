@@ -1,7 +1,7 @@
 import { SurroundingsField } from "./surroundings.js";
 import { RESOURCE_MAPS, MAP_MODE_COUNT } from "./resource-maps.js";
 import { assetUrl } from "./assets.js";
-import { City, snap, nearestOnRoad, residentialRoles } from "./simulation.js";
+import { City, nearestOnRoad, residentialRoles } from "./simulation.js";
 import { laneTable } from "./road-network.js";
 import { roadProfile, BUILDABLE_ROADS, STREET_ENTRY } from "./road-surfaces.js";
 import { CityView } from "./renderer.js";
@@ -169,7 +169,7 @@ function sharedCommand(command) {
       result = city.road(command.a, command.b, command.sourceEntry);
       break;
     case "plop":
-      result = city.plop(command.point, command.category, command.rotation);
+      result = city.plop(command.point, command.category, command.rotation, command.asset);
       break;
     case "toggle":
       result=city.toggleUnit(command.lotId);
@@ -314,7 +314,7 @@ async function regionChoices(fresh = false) {
 }
 
 const $ = (id) => document.getElementById(id),
-  tools = ["inspect", "road", "r", "c", "i", "power", "water", "bulldoze"];
+  tools = ["inspect", "road", "r", "c", "i", "power", "water", "bulldoze", "civic"];
 const descriptions = {
   inspect: [
     "Welcome, Mayor.",
@@ -323,7 +323,7 @@ const descriptions = {
   ],
   road: [
     "Roads",
-    "Drag to draw a straight road. Join the regional entrance so residents can reach your city.",
+    "Drag in any direction. Roads snap to nearby road edges and ends so your city joins the regional entrance.",
     "§4 / metre · provisional pricing",
   ],
   r: [
@@ -356,6 +356,7 @@ const descriptions = {
     "Clear zones, buildings or city roads. The regional entrance stays in place.",
     "Click to remove · No refund",
   ],
+  civic: ["Buildings & parks","Choose an original civic building or park, then place it beside a road.","Original construction prices and upkeep"],
 };
 let city,
   view,
@@ -373,6 +374,10 @@ let city,
   lastSave = 0,
   toastUntil = 0,
   padRoad = null,
+  civicAssetId = null,
+  civicReady = false,
+  civicChoiceSequence = 0,
+  mouseOverCanvas = false,
   hadPad = false;
 const keys = new Set(),
   pad = new PadInput();
@@ -431,11 +436,13 @@ function setTool(next) {
   for (const b of document.querySelectorAll("[data-tool]"))
     b.classList.toggle("active", b.dataset.tool === tool);
   $("road-options").hidden = tool !== "road" || (shared && !mine);
+  $("building-options").hidden = tool !== "civic" || (shared && !mine);
   const [title, description, hint] = descriptions[tool];
   $("tool-title").textContent = title;
   $("tool-description").textContent = description;
   $("tool-hint").textContent = hint;
   if (tool === "road") updateRoadChoice();
+  if (tool === "civic") updateCivicChoice();
   view?.showGhost(null);
   if (started) sound("select");
 }
@@ -458,6 +465,32 @@ for (const choice of BUILDABLE_ROADS) {
   $("road-type").append(option);
 }
 $("road-type").onchange = () => { roadEntry = Number($("road-type").value); updateRoadChoice(); };
+function civicAsset(){return city?.catalog.find(asset=>asset.id===civicAssetId&&asset.category==='civic');}
+function civicHint(asset){return `§${city.constructionCost(asset).toLocaleString()} construction · §${asset.upkeep.toLocaleString()} / hour`;}
+function updateCivicChoice(){
+  const asset=civicAsset();if(!asset)return;
+  $("building-type").value=asset.id;
+  $("tool-title").textContent=asset.name;
+  $("tool-description").textContent=asset.buildGroup==='Parks & recreation'
+    ? 'Place this original park beside a road. Visitor and land-value effects are still in development.'
+    : 'Place this original civic building beside a road. Service vehicles, coverage and progression are still in development.';
+  const thumbnail=$("building-thumbnail");thumbnail.hidden=!asset.thumbnail;
+  if(asset.thumbnail)thumbnail.src=assetUrl('./assets/'+asset.thumbnail);
+  const sequence=++civicChoiceSequence;civicReady=false;
+  $("tool-hint").textContent='Loading building…';
+  if(!view?.assetsReady)return;
+  void view.prepareAsset(asset).then(()=>{
+    if(sequence!==civicChoiceSequence||tool!=='civic')return;
+    civicReady=true;$("tool-hint").textContent=civicHint(asset);
+  }).catch(error=>{if(sequence===civicChoiceSequence){$("tool-hint").textContent='This building could not load.';toast(error.message);}});
+}
+function cycleCivicChoice(direction=1){
+  const choices=city?.assets('civic')??[];if(!choices.length)return;
+  const index=choices.findIndex(asset=>asset.id===civicAssetId);
+  civicAssetId=choices[(index+direction+choices.length)%choices.length].id;
+  lastPaint='';updateCivicChoice();view?.showGhost(null);if(started)sound('select');
+}
+$("building-type").onchange=()=>{civicAssetId=$("building-type").value;lastPaint='';updateCivicChoice();if(started)sound('select');};
 function setMapOverlay(mode) {
   view?.setOverlay(mode).catch(error => toast(error.message));
   $("map-overlay").value = String(mode);
@@ -512,7 +545,7 @@ function inspect(point) {
     i: "Industrial building",
     power: "Wind power plant",
     water: "Water tower",
-  }[l.category];
+  }[l.category]??a.name;
   $("tool-description").textContent = !l.grown
     ? "Zoned land. Waiting for development."
     : `${city.canToggle(l)&&!city.unitIsOpen(l)?"Shut down · ":""}${l.connected ? "Road connected" : "No regional road connection"} · ${l.powered ? "Power supplied" : "No power"} · ${l.watered ? "Water supplied" : "No water"}`;
@@ -530,6 +563,7 @@ $("unit-toggle").onclick=()=>{
 };
 function act(point) {
   if (!point || !started) return;
+  if(tool==='civic'&&!civicReady){toast('Wait for the building to finish loading.');return;}
   let result;
   if (tool === "inspect") {
     inspect(point);
@@ -538,14 +572,15 @@ function act(point) {
   if (shared) {
     if (tool === "bulldoze") void sharedCommand({ type: "bulldoze", point });
     else if (tool !== "road") {
-      const lot = city.parcel(point, tool, rotation),
-        token = lot ? `${lot.x},${lot.y},${tool}` : "";
+      const lot = city.parcel(point, tool, rotation,tool==='civic'?civicAssetId:undefined),
+        token = lot ? `${lot.x},${lot.y},${tool}${tool==='civic'?','+lot.asset:''}` : "";
       if (token === lastPaint) return;
       lastPaint = token;
       void sharedCommand({
         type: "plop",
         point,
         category: tool,
+        ...(tool==='civic'?{asset:civicAssetId}:{}),
         rotation: ((rotation % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2),
       });
     }
@@ -553,11 +588,11 @@ function act(point) {
   }
   if (tool === "bulldoze") result = city.bulldoze(point);
   else if (tool !== "road") {
-    const lot = city.parcel(point, tool, rotation);
-    const token = lot ? `${lot.x},${lot.y},${tool}` : "";
+    const lot = city.parcel(point, tool, rotation,tool==='civic'?civicAssetId:undefined);
+    const token = lot ? `${lot.x},${lot.y},${tool}${tool==='civic'?','+lot.asset:''}` : "";
     if (token === lastPaint) return;
     lastPaint = token;
-    result = city.plop(point, tool, rotation);
+    result = city.plop(point, tool, rotation,tool==='civic'?civicAssetId:undefined);
   }
   if (result) {
     toast(result.message);
@@ -567,7 +602,7 @@ function act(point) {
   }
 }
 function beginRoad(point) {
-  drag = { x: snap(point.x), y: snap(point.y) };
+  drag = { x: point.x, y: point.y };
 }
 function finishRoad(point) {
   if (!drag || !point) return;
@@ -588,6 +623,8 @@ function finishRoad(point) {
   updateHud();
 }
 const canvas = $("city");
+canvas.addEventListener('pointerenter',()=>{mouseOverCanvas=true;});
+canvas.addEventListener('pointerleave',()=>{mouseOverCanvas=false;view?.showGhost(null);});
 canvas.addEventListener("pointerdown", (e) => {
   if (e.button !== 0 || !started || $("help-dialog").open) return;
   canvas.setPointerCapture(e.pointerId);
@@ -596,7 +633,7 @@ canvas.addEventListener("pointerdown", (e) => {
   lastPaint = "";
   if (tool === "road") beginRoad(point);
   else {
-    drag = { painting: true };
+    drag = ['r','c','i','bulldoze'].includes(tool)?{painting:true}:null;
     act(point);
   }
 });
@@ -618,7 +655,8 @@ canvas.addEventListener("pointercancel", () => {
 });
 canvas.addEventListener("contextmenu", (e) => e.preventDefault());
 window.addEventListener("keydown", (e) => {
-  if (["INPUT", "TEXTAREA", "SELECT", "BUTTON"].includes(e.target.tagName)) return;
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)||
+      (e.target.tagName==='BUTTON'&&['Space','Enter'].includes(e.code))) return;
   if (e.code === "Space") {
     e.preventDefault();
     if (e.repeat) return;
@@ -628,11 +666,12 @@ window.addEventListener("keydown", (e) => {
   if(e.code==="KeyO"&&!e.repeat&&!$("help-dialog").open&&started&&tool==="inspect"&&!$("unit-toggle").hidden&&!$("unit-toggle").disabled){$("unit-toggle").click();return;}
   keys.add(e.code);
   const k = Number(e.key);
-  if (e.key.length === 1 && k >= 0 && k <= 7) setTool(tools[k]);
+  if (e.key.length === 1 && k >= 0 && k < tools.length) setTool(tools[k]);
   if (e.key === "Escape") setTool("inspect");
   if (e.code === "KeyM") cycleMapOverlay();
-  if (e.code === "KeyQ") { if (tool === "road") cycleRoadChoice(); else rotation += Math.PI / 2; }
-  if (e.code === "KeyE") { if (tool === "road") cycleRoadChoice(-1); else rotation -= Math.PI / 2; }
+  if (e.code === "KeyQ") { if (tool === "road") cycleRoadChoice(); else if(tool==='civic')cycleCivicChoice(-1); else rotation += Math.PI / 2; }
+  if (e.code === "KeyE") { if (tool === "road") cycleRoadChoice(-1); else if(tool==='civic')cycleCivicChoice(); else rotation -= Math.PI / 2; }
+  if (e.code === "KeyR"&&tool==='civic'&&!e.repeat)rotation+=Math.PI/2;
 });
 window.addEventListener("keyup", (e) => keys.delete(e.code));
 window.addEventListener("blur", () => {
@@ -906,7 +945,8 @@ function gamepad(dt) {
     padRoad = null;
     setTool("inspect");
   }
-  if (input.pressed[2]) { if (tool === "road") cycleRoadChoice(); else if(tool==="inspect"&&!$("unit-toggle").hidden&&!$("unit-toggle").disabled)$("unit-toggle").click(); else rotation += Math.PI / 2; }
+  if (input.pressed[2]) { if (tool === "road") cycleRoadChoice(); else if(tool==='civic')cycleCivicChoice(); else if(tool==="inspect"&&!$("unit-toggle").hidden&&!$("unit-toggle").disabled)$("unit-toggle").click(); else rotation += Math.PI / 2; }
+  if(tool==='civic'&&(input.pressed[6]||input.pressed[7]))rotation+=(input.pressed[7]?1:-1)*Math.PI/2;
   if (input.pressed[0]) {
     lastPaint = "";
     const point = view.worldAt(mouse.x, mouse.y);
@@ -946,18 +986,16 @@ function frame(now) {
       accumulator--;
       ticks++;
     }
-    const point = tool !== "inspect" ? view.worldAt(mouse.x, mouse.y) : null;
+    const point = tool !== "inspect" && (mouseOverCanvas||hadPad) ? view.worldAt(mouse.x, mouse.y) : null;
     if (point) {
       if (tool === "road" && drag && !drag.painting) {
-        const b = { x: snap(point.x), y: snap(point.y) };
-        if (Math.abs(b.x - drag.x) > Math.abs(b.y - drag.y)) b.y = drag.y;
-        else b.x = drag.x;
-        view.showGhost(null, true, { a: drag, b, width: city.roadWidth({sourceEntry: roadEntry}) });
-      } else if (["r", "c", "i", "power", "water"].includes(tool)) {
-        const lot = city.parcel(point, tool, rotation);
-        view.showGhost(lot, !city.canPlace(lot));
+        const endpoints=city.roadEndpoints(drag,point);
+        view.showGhost(null, true, endpoints ? {...endpoints,width:city.roadWidth({sourceEntry:roadEntry})} : null);
+      } else if (["r", "c", "i", "power", "water", "civic"].includes(tool)) {
+        const lot = city.parcel(point, tool, rotation,tool==='civic'?civicAssetId:undefined);
+        view.showGhost(tool==='civic'&&!civicReady?null:lot, !city.canPlace(lot));
       } else view.showGhost(null);
-    }
+    } else view.showGhost(null);
     if (autosaveEnabled && now - lastSave >= AUTOSAVE_MS) {
       if (shared) void saveRegion();
       else
@@ -1013,6 +1051,13 @@ function frame(now) {
     );
     regionDefinitions = definitions;
     city = new City(catalog, economyRules, {clock,unitControls});
+    const groups=new Map();
+    for(const asset of catalog.filter(asset=>asset.category==='civic')){
+      let group=groups.get(asset.buildGroup);
+      if(!group){group=document.createElement('optgroup');group.label=asset.buildGroup;groups.set(asset.buildGroup,group);$("building-type").append(group);}
+      const option=document.createElement('option');option.value=asset.id;option.textContent=asset.name+' · §'+city.constructionCost(asset).toLocaleString();group.append(option);
+      civicAssetId??=asset.id;
+    }
     view = new CityView(canvas, catalog);
     if (!shared) await (modelsReady = view.load());
     view.sync(city);

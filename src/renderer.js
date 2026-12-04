@@ -18,6 +18,7 @@ const colors = {
   i: 0xe0c34b,
   power: 0xc6c9c6,
   water: 0xa2c9d0,
+  civic: 0x8ab8c5,
 };
 export class CityView {
   constructor(canvas, catalog) {
@@ -32,7 +33,7 @@ export class CityView {
     this.renderer.shadowMap.needsUpdate = true;
     this.dirty = true;
     this.lastDraw = 0;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.2;
@@ -266,13 +267,11 @@ export class CityView {
     this.lotDefinitions = await (await fetch(assetUrl("./assets/lots/catalog.json"))).json();
     const helper = await (await fetch(assetUrl("./assets/"+this.lotDefinitions.shader.file))).text();
     this.lotMaterials = new Map();
-    await Promise.all(Object.entries(this.lotDefinitions.assets).map(async ([id,definition]) => {
-      const [atlas,mask,normals]=await Promise.all([this.texture(this.lotDefinitions.images[definition.atlas]),this.texture(this.lotDefinitions.images[definition.mask]),this.texture(this.lotDefinitions.images[definition.normal])]);
-      normals.colorSpace=THREE.NoColorSpace;
-      atlas.colorSpace=THREE.SRGBColorSpace;
-      mask.colorSpace=THREE.NoColorSpace;mask.minFilter=mask.magFilter=THREE.LinearFilter;mask.generateMipmaps=false;mask.needsUpdate=true;
-      this.lotMaterials.set(id,lotMaterial(definition,atlas,mask,helper,normals));
-    }));
+    this.lotShader = helper;
+    this.pendingLotMaterials = new Map();
+    this.pendingModels = new Map();
+    this.pendingAssets = new Map();
+    await Promise.all(this.catalog.filter(asset=>!asset.lazy).map(asset=>this.loadLotMaterial(asset.id)));
     this.roadMaterials = new Map();
     const textures = new Set(
       Object.values(this.roadTypes.paths).flatMap((p) =>
@@ -302,61 +301,99 @@ export class CityView {
     );
     this.roadKey = null;
     this.lastRevision = -1;
-    await Promise.all(
-      [...new Map(this.catalog.map((a) => [a.model, a])).values()].map(
-        async (a) => {
-          if (this.models.has(a.model)) return;
-          const r = await fetch(assetUrl(`./assets/${a.model}`));
-          if (!r.ok) throw Error(`Missing model ${a.model}`);
-          const data = await r.json();
-          const group = new THREE.Group();
-          for (const m of data) {
-            const geo = new THREE.BufferGeometry();
-            geo.setAttribute(
-              "position",
-              new THREE.Float32BufferAttribute(m.position, 3),
-            );
-            geo.setIndex(m.indices);
-            if (m.normal.length === m.position.length)
-              geo.setAttribute(
-                "normal",
-                new THREE.Float32BufferAttribute(m.normal, 3),
-              );
-            else geo.computeVertexNormals();
-            if (m.uv.length === (m.position.length / 3) * 2)
-              geo.setAttribute("uv", new THREE.Float32BufferAttribute(m.uv, 2));
-            geo.setAttribute(
-              "scTop",
-              new THREE.Float32BufferAttribute(
-                m.topuv.length
-                  ? m.topuv
-                  : new Array((m.position.length / 3) * 2).fill(0),
-                2,
-              ),
-            );
-            geo.setAttribute(
-              "scColumn",
-              new THREE.Float32BufferAttribute(
-                m.columns.length
-                  ? m.columns
-                  : new Array(m.position.length / 3).fill(0),
-                1,
-              ),
-            );
-            const mat = await this.material(m.textures);
-            const mesh = new THREE.Mesh(geo, mat);
-            mesh.castShadow = true;
-            mesh.receiveShadow = true;
-            group.add(mesh);
-          }
-          this.models.set(a.model, group);
-        },
-      ),
-    );
+    await Promise.all(this.catalog.filter(asset=>!asset.lazy).map(asset=>this.loadModel(asset)));
     this.assetsReady = true;
     this.lastRevision = -1;
     this.lotKey = null;
     this.dirty = true;
+  }
+  async loadModel(a) {
+    if(this.models.has(a.model))return this.models.get(a.model);
+    if(this.pendingModels.has(a.model))return this.pendingModels.get(a.model);
+    const pending=(async()=>{
+      const r = await fetch(assetUrl(`./assets/${a.model}`));
+      if (!r.ok) throw Error(`Missing model ${a.model}`);
+      const data = await r.json();
+      const group = new THREE.Group();
+      for (const m of data) {
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute(
+          "position",
+          new THREE.Float32BufferAttribute(m.position, 3),
+        );
+        geo.setIndex(m.indices);
+        if (m.normal.length === m.position.length)
+          geo.setAttribute(
+            "normal",
+            new THREE.Float32BufferAttribute(m.normal, 3),
+          );
+        else geo.computeVertexNormals();
+        if (m.uv.length === (m.position.length / 3) * 2)
+          geo.setAttribute("uv", new THREE.Float32BufferAttribute(m.uv, 2));
+        geo.setAttribute(
+          "scTop",
+          new THREE.Float32BufferAttribute(
+            m.topuv.length
+              ? m.topuv
+              : new Array((m.position.length / 3) * 2).fill(0),
+            2,
+          ),
+        );
+        geo.setAttribute(
+          "scColumn",
+          new THREE.Float32BufferAttribute(
+            m.columns.length
+              ? m.columns
+              : new Array(m.position.length / 3).fill(0),
+            1,
+          ),
+        );
+        const mat = await this.material(m.textures);
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        group.add(mesh);
+      }
+      this.models.set(a.model, group);
+      return group;
+    })();
+    this.pendingModels.set(a.model,pending);
+    return pending;
+  }
+  async loadLotMaterial(id) {
+    if(this.lotMaterials.has(id))return this.lotMaterials.get(id);
+    if(this.pendingLotMaterials.has(id))return this.pendingLotMaterials.get(id);
+    const pending=(async()=>{
+      const definition=this.lotDefinitions.assets[id];
+      if(!definition)throw Error('Missing original lot surface');
+      const [atlas,mask,normals]=await Promise.all([this.texture(this.lotDefinitions.images[definition.atlas]),this.texture(this.lotDefinitions.images[definition.mask]),this.texture(this.lotDefinitions.images[definition.normal])]);
+      normals.colorSpace=THREE.NoColorSpace;
+      atlas.colorSpace=THREE.SRGBColorSpace;
+      mask.colorSpace=THREE.NoColorSpace;mask.minFilter=mask.magFilter=THREE.LinearFilter;mask.generateMipmaps=false;mask.needsUpdate=true;
+      const material=lotMaterial(definition,atlas,mask,this.lotShader,normals);
+      this.lotMaterials.set(id,material);
+      return material;
+    })();
+    this.pendingLotMaterials.set(id,pending);
+    return pending;
+  }
+  assetReady(asset) {
+    return this.models.has(asset.model)&&this.lotMaterials.has(asset.id)&&
+      (this.secondaryModels.get(asset.id)??[]).every(child=>this.models.has(this.catalog.find(a=>a.id===child.asset)?.model));
+  }
+  prepareAsset(asset) {
+    if(this.assetReady(asset))return Promise.resolve(asset);
+    if(this.pendingAssets.has(asset.id))return this.pendingAssets.get(asset.id);
+    const pending=Promise.all([this.loadModel(asset),this.loadLotMaterial(asset.id),
+      ...(this.secondaryModels.get(asset.id)??[]).map(child=>{
+        const definition=this.catalog.find(a=>a.id===child.asset);
+        if(!definition)throw Error('Missing original attached building');
+        return this.loadModel(definition);
+      })]).then(()=>{
+        this.lastRevision=-1;this.lotKey=null;this.ghostKey=null;this.dirty=true;return asset;
+      });
+    this.pendingAssets.set(asset.id,pending);
+    return pending;
   }
   async texture(desc) {
     if (!desc?.file) return null;
@@ -653,6 +690,11 @@ export class CityView {
       for (const l of city.lots) {
         if (l.grown && !this.assetsReady) continue;
         const a = city.asset(l);
+        if(l.grown&&!this.assetReady(a)){
+          if(!this.pendingAssets.has(a.id))void this.prepareAsset(a).catch(error=>console.warn('Building unavailable',error));
+          this.lots.add(this.rectangle(l,colors[l.category]??0x9ca9a1,.16));
+          continue;
+        }
         this.lots.add(
           l.grown ? this.lotSurface(l) : this.rectangle(l, colors[l.category], 0.6),
         );

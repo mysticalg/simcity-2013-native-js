@@ -4248,5 +4248,818 @@
         ]
       }
     ]
+  },
+  {
+    "id": "2d8850b8-853e01ea",
+    "unitId": "2d8850b8",
+    "name": "Town Hall",
+    "category": "civic",
+    "model": "models/853e01ea.json",
+    "modelId": "853e01ea",
+    "size": [
+      144.0,
+      144.0
+    ],
+    "props": {
+      "0a8a41da": 0.0,
+      "09ae19d7": 200.0,
+      "0a7917c3": 34.0,
+      "0a7917cb": 34.0,
+      "0b88904e": 162.0,
+      "0afb9882": 72.0,
+      "0c09da65": 81.0,
+      "0c09da6a": 72.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          -8.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Civic services",
+    "attachments": [],
+    "thumbnail": "ui/plops/2d8850b8.png",
+    "buildCost": 0.0,
+    "upkeep": 200.0,
+    "nativeMenu": "8251cb11"
+  },
+  {
+    "id": "30236d71-30236d71",
+    "unitId": "30236d71",
+    "name": "Clinic",
+    "category": "civic",
+    "model": "models/30236d71.json",
+    "modelId": "30236d71",
+    "size": [
+      72.0,
+      72.0
+    ],
+    "props": {
+      "0a8a41da": 20000.0,
+      "09ae19d7": 400.0,
+      "0a7917c3": 12.0,
+      "0a7917cb": 12.0,
+      "0b88904e": 15.0,
+      "0afb9882": 72.0,
+      "0c09da65": 15.0,
+      "0c09da6a": 72.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          4.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Civic services",
+    "attachments": [],
+    "thumbnail": "ui/plops/30236d71.png",
+    "buildCost": 20000.0,
+    "upkeep": 400.0,
+    "nativeMenu": "05456823"
+  },
+  {
+    "id": "e917279c-4de9912b",
+    "unitId": "e917279c",
+    "name": "Fire Station",
+    "category": "civic",
+    "model": "models/4de9912b.json",
+    "modelId": "4de9912b",
+    "size": [
+      48.0,
+      48.0
+    ],
+    "props": {
+      "0a8a41da": 20000.0,
+      "09ae19d7": 400.0,
+      "0a7917c3": 13.0,
+      "0a7917cb": 17.0,
+      "0b88904e": 15.0,
+      "0afb9882": 72.0,
+      "0c09da65": 15.0,
+      "0c09da6a": 72.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          4.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Civic services",
+    "attachments": [],
+    "thumbnail": "ui/plops/e917279c.png",
+    "buildCost": 20000.0,
+    "upkeep": 400.0,
+    "nativeMenu": "6d0235ee"
+  },
+  {
+    "id": "18d36a29-18d36a29",
+    "unitId": "18d36a29",
+    "name": "Police Station",
+    "category": "civic",
+    "model": "models/18d36a29.json",
+    "modelId": "18d36a29",
+    "size": [
+      72.0,
+      72.0
+    ],
+    "props": {
+      "0a8a41da": 30000.0,
+      "09ae19d7": 400.0,
+      "0a7917c3": 7.0,
+      "0a7917cb": 17.0,
+      "0b88904e": 90.0,
+      "0afb9882": 72.0,
+      "0c09da65": 90.0,
+      "0c09da6a": 72.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          12.0,
+          4.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Civic services",
+    "attachments": [],
+    "thumbnail": "ui/plops/18d36a29.png",
+    "buildCost": 30000.0,
+    "upkeep": 400.0,
+    "nativeMenu": "8e67b653"
+  },
+  {
+    "id": "8c4245a6-346556a6",
+    "unitId": "8c4245a6",
+    "name": "Grade School attached unit",
+    "category": "module",
+    "model": "models/346556a6.json",
+    "modelId": "346556a6",
+    "size": [
+      8.0,
+      16.0
+    ],
+    "props": {
+      "0a8a41da": 3000.0,
+      "09ae19d7": 100.0,
+      "0a7917c3": 2.0,
+      "0a7917cb": 2.0,
+      "0b88904e": 12.0,
+      "0afb9882": 72.0,
+      "0c09da65": 16.0,
+      "0c09da6a": 72.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          -2.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Civic services",
+    "attachments": [],
+    "buildCost": 3000.0,
+    "upkeep": 100.0
+  },
+  {
+    "id": "c264a268-c264a268",
+    "unitId": "c264a268",
+    "name": "Grade School",
+    "category": "civic",
+    "model": "models/c264a268.json",
+    "modelId": "c264a268",
+    "size": [
+      96.0,
+      96.0
+    ],
+    "props": {
+      "0a8a41da": 13000.0,
+      "09ae19d7": 300.0,
+      "0a7917c3": 25.0,
+      "0a7917cb": 85.0,
+      "0b88904e": 90.0,
+      "0afb9882": 72.0,
+      "0c09da65": 90.0,
+      "0c09da6a": 72.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          -14.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Civic services",
+    "attachments": [
+      "8c4245a6-346556a6"
+    ],
+    "thumbnail": "ui/plops/c264a268.png",
+    "buildCost": 16000.0,
+    "upkeep": 400.0,
+    "nativeMenu": "29873fa2"
+  },
+  {
+    "id": "06dca4b9-06dca4b9",
+    "unitId": "06dca4b9",
+    "name": "Shuttle Bus Depot attached unit",
+    "category": "module",
+    "model": "models/06dca4b9.json",
+    "modelId": "06dca4b9",
+    "size": [
+      20.0,
+      20.0
+    ],
+    "props": {
+      "0a8a41da": 7000.0,
+      "09ae19d7": 100.0,
+      "0a7917c3": 2.0,
+      "0a7917cb": 2.0,
+      "0b88904e": 80.0,
+      "0afb9882": 72.0,
+      "0c09da65": 16.0,
+      "0c09da6a": 72.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          2.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Civic services",
+    "attachments": [],
+    "buildCost": 7000.0,
+    "upkeep": 100.0
+  },
+  {
+    "id": "0403377d-0403377d",
+    "unitId": "0403377d",
+    "name": "Shuttle Bus Depot",
+    "category": "civic",
+    "model": "models/0403377d.json",
+    "modelId": "0403377d",
+    "size": [
+      160.0,
+      80.0
+    ],
+    "props": {
+      "0a8a41da": 13000.0,
+      "09ae19d7": 200.0,
+      "0a7917c3": 12.0,
+      "0a7917cb": 7.0,
+      "0b88904e": 6.0,
+      "0afb9882": 72.0,
+      "0c09da65": 6.0,
+      "0c09da6a": 72.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          -16.0,
+          16.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Civic services",
+    "attachments": [
+      "06dca4b9-06dca4b9"
+    ],
+    "thumbnail": "ui/plops/0403377d.png",
+    "buildCost": 20000.0,
+    "upkeep": 300.0,
+    "nativeMenu": "79f3ed13"
+  },
+  {
+    "id": "beaa1c33-beaa1c33",
+    "unitId": "beaa1c33",
+    "name": "Rides Playground (\u00a7)",
+    "category": "civic",
+    "model": "models/beaa1c33.json",
+    "modelId": "beaa1c33",
+    "size": [
+      32.0,
+      24.0
+    ],
+    "props": {
+      "0a8a41da": 100.0,
+      "09ae19d7": 10.0,
+      "0a7917c3": 7.0,
+      "0a7917cb": 5000.0,
+      "0b88904e": 3.0,
+      "0afb9882": 72.0,
+      "0c09da65": 3.0,
+      "0c09da6a": 72.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Parks & recreation",
+    "attachments": [],
+    "thumbnail": "ui/plops/beaa1c33.png",
+    "buildCost": 100.0,
+    "upkeep": 10.0,
+    "nativeMenu": "1ff4ea25"
+  },
+  {
+    "id": "beaa1c30-beaa1c30",
+    "unitId": "beaa1c30",
+    "name": "Swings Playground (\u00a7)",
+    "category": "civic",
+    "model": "models/beaa1c30.json",
+    "modelId": "beaa1c30",
+    "size": [
+      32.0,
+      24.0
+    ],
+    "props": {
+      "0a8a41da": 100.0,
+      "09ae19d7": 10.0,
+      "0a7917c3": 7.0,
+      "0a7917cb": 5000.0,
+      "0b88904e": 3.0,
+      "0afb9882": 72.0,
+      "0c09da65": 3.0,
+      "0c09da6a": 72.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Parks & recreation",
+    "attachments": [],
+    "thumbnail": "ui/plops/beaa1c30.png",
+    "buildCost": 100.0,
+    "upkeep": 10.0,
+    "nativeMenu": "1ff4ea26"
+  },
+  {
+    "id": "ac6d23f5-ac6d23f5",
+    "unitId": "ac6d23f5",
+    "name": "Blacktop Park (\u00a7)",
+    "category": "civic",
+    "model": "models/ac6d23f5.json",
+    "modelId": "ac6d23f5",
+    "size": [
+      32.0,
+      24.0
+    ],
+    "props": {
+      "0a8a41da": 100.0,
+      "09ae19d7": 10.0,
+      "0a7917c3": 7.0,
+      "0a7917cb": 5000.0,
+      "0b88904e": 3.0,
+      "0afb9882": 72.0,
+      "0c09da65": 3.0,
+      "0c09da6a": 72.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Parks & recreation",
+    "attachments": [],
+    "thumbnail": "ui/plops/ac6d23f5.png",
+    "buildCost": 100.0,
+    "upkeep": 10.0,
+    "nativeMenu": "7a90e787"
+  },
+  {
+    "id": "025f1c3f-7137a3c8",
+    "unitId": "025f1c3f",
+    "name": "Colorful Path Park (\u00a7\u00a7)",
+    "category": "civic",
+    "model": "models/7137a3c8.json",
+    "modelId": "7137a3c8",
+    "size": [
+      48.0,
+      48.0
+    ],
+    "props": {
+      "0a8a41da": 400.0,
+      "09ae19d7": 40.0,
+      "0a7917cb": 0.0,
+      "0b88904e": 3.0,
+      "0afb9882": 72.0,
+      "0c09da65": 6.0,
+      "0c09da6a": 72.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Parks & recreation",
+    "attachments": [],
+    "thumbnail": "ui/plops/025f1c3f.png",
+    "buildCost": 400.0,
+    "upkeep": 40.0,
+    "nativeMenu": "05cac7b5"
+  },
+  {
+    "id": "5421719e-69f4e9f1",
+    "unitId": "5421719e",
+    "name": "Wavy Path Park (\u00a7\u00a7)",
+    "category": "civic",
+    "model": "models/69f4e9f1.json",
+    "modelId": "69f4e9f1",
+    "size": [
+      48.0,
+      48.0
+    ],
+    "props": {
+      "0a8a41da": 400.0,
+      "09ae19d7": 40.0,
+      "0a7917cb": 0.0,
+      "0b88904e": 3.0,
+      "0afb9882": 72.0,
+      "0c09da65": 6.0,
+      "0c09da6a": 72.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Parks & recreation",
+    "attachments": [],
+    "thumbnail": "ui/plops/5421719e.png",
+    "buildCost": 400.0,
+    "upkeep": 40.0,
+    "nativeMenu": "28e3dacc"
+  },
+  {
+    "id": "6514772e-6514772e",
+    "unitId": "6514772e",
+    "name": "Straight Path Park (\u00a7\u00a7)",
+    "category": "civic",
+    "model": "models/6514772e.json",
+    "modelId": "6514772e",
+    "size": [
+      48.0,
+      48.0
+    ],
+    "props": {
+      "0a8a41da": 400.0,
+      "09ae19d7": 40.0,
+      "0a7917c3": 7.0,
+      "0a7917cb": 5000.0,
+      "0b88904e": 3.0,
+      "0afb9882": 72.0,
+      "0c09da65": 3.0,
+      "0c09da6a": 72.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Parks & recreation",
+    "attachments": [],
+    "thumbnail": "ui/plops/6514772e.png",
+    "buildCost": 400.0,
+    "upkeep": 40.0,
+    "nativeMenu": "2af606c8"
+  },
+  {
+    "id": "412b4b21-412b4b21",
+    "unitId": "412b4b21",
+    "name": "Medium Skate Park (\u00a7\u00a7)",
+    "category": "civic",
+    "model": "models/412b4b21.json",
+    "modelId": "412b4b21",
+    "size": [
+      56.0,
+      48.0
+    ],
+    "props": {
+      "0a8a41da": 800.0,
+      "09ae19d7": 80.0,
+      "0a7917c3": 7.0,
+      "0a7917cb": 5000.0,
+      "0b88904e": 3.0,
+      "0afb9882": 72.0,
+      "0c09da65": 3.0,
+      "0c09da6a": 72.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Parks & recreation",
+    "attachments": [],
+    "thumbnail": "ui/plops/412b4b21.png",
+    "buildCost": 800.0,
+    "upkeep": 80.0,
+    "nativeMenu": "22404df3"
+  },
+  {
+    "id": "86442b54-fd446873",
+    "unitId": "86442b54",
+    "name": "Small Fountain Park (\u00a7\u00a7\u00a7)",
+    "category": "civic",
+    "model": "models/fd446873.json",
+    "modelId": "fd446873",
+    "size": [
+      56.0,
+      48.0
+    ],
+    "props": {
+      "0a8a41da": 1200.0,
+      "09ae19d7": 120.0,
+      "0a7917cb": 0.0,
+      "0b88904e": 3.0,
+      "0afb9882": 72.0,
+      "0c09da65": 6.0,
+      "0c09da6a": 72.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Parks & recreation",
+    "attachments": [],
+    "thumbnail": "ui/plops/86442b54.png",
+    "buildCost": 1200.0,
+    "upkeep": 120.0,
+    "nativeMenu": "8c673576"
   }
 ]

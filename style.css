@@ -644,3 +644,15 @@ label[for="map-overlay"] { display: block; margin-top: 14px; margin-bottom: 5px;
 
 #unit-toggle[hidden] + .unit-toggle-note { display: none; }
 .unit-toggle-note { display: block; margin: 6px 0 12px; line-height: 1.4; }
+#building-type { width:100%; padding:7px; margin-top:5px; border:1px solid #a8c8d9; border-radius:3px; color:#245568; background:white; }
+#building-thumbnail { display:block; width:88px; height:88px; object-fit:contain; margin:8px auto; }
+#building-thumbnail[hidden] { display:none; }
+#building-options label { display:block; margin-top:12px; font-size:12px; }
+@media(max-width:560px){
+  .toolbar { width:calc(100% - 12px); box-sizing:border-box; gap:0; padding:3px 2px; }
+  .toolbar button { flex:1; min-width:0; width:auto; padding:4px 1px; height:64px; font-size:7px; gap:4px; }
+  .toolbar img { width:28px; height:28px; }
+  .toolbar .inspect-icon { font-size:28px; line-height:28px; }
+  .toolbar kbd { display:none; }
+  #building-thumbnail { width:64px; height:64px; }
+}

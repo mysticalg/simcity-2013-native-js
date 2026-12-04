@@ -2,6 +2,8 @@
 
 [Play multiplayer development](https://www.id-recordings.com/simcity/) Â· [Pages entry](https://mysticalg.github.io/simcity-2013-native-js/) Â· [Source](https://github.com/mysticalg/simcity-2013-native-js)
 
+**Visible construction update (0.2.28):** road-edge/end snapping and free-angle roads fix missed joins. Open **Plops** (keyboard **8**) for fourteen original civic buildings and parks, with original model previews, prices and upkeep. New models load only when selected or needed by a city. Service vehicles, coverage, visitors and progression are still in development. [Changes and controls](docs/road-joins-and-civic-plops.md).
+
 The original city-entry interchange is now rendered at its shipped site transforms, with its recovered road atlas. A bounded band of original regional ground now surrounds the city; the ordinary regional freeway now follows its original curves around that band. Original ordinary railway track ribbons now follow their authored regional curves too. Dedicated bridges/tunnels, rail foundations and full traffic behavior remain incomplete. [Railway recovery](docs/original-railways.md). [Freeway recovery](docs/original-highways.md). [Surroundings recovery](docs/original-surroundings.md). [Road recovery](docs/original-roads.md).
 
 An editable JavaScript/WebGL reconstruction using assets and unit configuration recovered from the installed PC game. The current release is an early playable development slice, **not a finished port or a fidelity claim**. It contains no emulator, streamed desktop, ROM picker or local installation dependency at play time.

@@ -16,12 +16,28 @@ export function nearestOnRoad(p, roads) {
         0,
         Math.min(1, ((p.x - road.a.x) * dx + (p.y - road.a.y) * dy) / l2),
       );
+    if (!l2) continue;
     const q = { x: road.a.x + t * dx, y: road.a.y + t * dy },
       distance = Math.hypot(p.x - q.x, p.y - q.y);
     if (!best || distance < best.distance)
       best = { road, point: q, distance, t, angle: Math.atan2(dy, dx) };
   }
   return best;
+}
+// Construction assistance over the actual recovered road footprint. The
+// tolerance/grid are reconstruction choices, not a claim of native snapping.
+export function roadEndpoints(a, b, roads, catalog) {
+  if (![a?.x,a?.y,b?.x,b?.y].every(Number.isFinite)) return null;
+  const resolve = point => {
+    let best = null;
+    for (const road of roads) {
+      const near = nearestOnRoad(point,[road]);
+      if (near && near.distance <= roadWidth(catalog,road)/2+8 &&
+          (!best || near.distance < best.distance)) best = near;
+    }
+    return best ? {...best.point} : {x:snap(point.x),y:snap(point.y)};
+  };
+  return {a:resolve(a),b:resolve(b)};
 }
 export const getProp = (asset, key, fallback = 0) =>
   Number(asset?.props[key] ?? fallback);
@@ -38,6 +54,7 @@ export class City {
     this.economyRules = economyRules;
     this.unitControlRules = site.unitControls;
     this.catalog = catalog;
+    this.assemblyCache = new Map();
     this.terrain = site.terrain;
     this.roadTypes = site.roadTypes;
     this.trafficRules = site.trafficRules;
@@ -76,8 +93,27 @@ export class City {
   asset(lot) {
     return this.catalog.find((a) => a.id === lot.asset);
   }
+  assembly(asset) {
+    if(this.assemblyCache.has(asset.id))return this.assemblyCache.get(asset.id);
+    const result=[];
+    const visit=(item,seen)=>{
+      if(!item||seen.has(item.id)||seen.size>8)throw Error('Missing or cyclic original building attachment');
+      result.push(item);const next=new Set(seen).add(item.id);
+      for(const id of item.attachments??[])visit(this.catalog.find(a=>a.id===id),next);
+    };
+    visit(asset,new Set());this.assemblyCache.set(asset.id,result);return result;
+  }
+  constructionCost(asset) {
+    if(asset.category==='power')return getProp(asset,'0a8a41da')+getProp(this.assets('turbine')[0],'0a8a41da');
+    if(asset.category==='water')return getProp(asset,'0a8a41da');
+    if(asset.category==='civic')return this.assembly(asset).reduce((sum,unit)=>sum+getProp(unit,'0a8a41da'),0);
+    return 0;
+  }
   roadWidth(road) {
     return roadWidth(this.roadTypes, road);
+  }
+  roadEndpoints(a,b) {
+    return roadEndpoints(a,b,this.roads,this.roadTypes);
   }
   roadClearance(lot, road) {
     const size = this.asset(lot)?.size || [lot.w, lot.h];
@@ -107,20 +143,11 @@ export class City {
         ok: false,
         message: "This development city has reached its road limit.",
       };
-    a = { x: snap(a.x), y: snap(a.y) };
-    b = { x: snap(b.x), y: snap(b.y) };
-    if (Math.abs(b.x - a.x) >= Math.abs(b.y - a.y)) b.y = a.y;
-    else b.x = a.x;
-    // Shipped avenue controls are floating-point, not aligned to the build grid.
-    // Attach near endpoints after grid snapping so new streets actually connect.
-    for (const key of ["a", "b"]) {
-      const point = key === "a" ? a : b,
-        near = nearestOnRoad(point, this.roads);
-      if (near?.distance < 8) {
-        if (key === "a") a = { ...near.point };
-        else b = { ...near.point };
-      }
-    }
+    const endpoints=this.roadEndpoints(a,b);
+    if (!endpoints) return {ok:false,message:"Choose two valid road endpoints."};
+    ({a,b}=endpoints);
+    if(this.roads.some(road=>nearestOnRoad(a,[road])?.distance<1e-6&&nearestOnRoad(b,[road])?.distance<1e-6))
+      return {ok:false,message:"That stretch already has a road."};
     const length = Math.hypot(a.x - b.x, a.y - b.y);
     if (length < 8) return { ok: false, message: "Drag to draw a road." };
     if (this.terrain) {
@@ -164,14 +191,15 @@ export class City {
     this.recompute();
     return { ok: true, message: `Road built · §${cost.toLocaleString()}` };
   }
-  parcel(point, category, rotation = 0) {
+  parcel(point, category, rotation = 0, assetId) {
     const candidates = this.assets(category);
     if (!candidates.length) return null;
     const low = candidates.filter((a) => !a.name.includes("D2"));
-    const chosen = (low.length ? low : candidates)[
+    const chosen = assetId===undefined ? (low.length ? low : candidates)[
       this.lots.filter((l) => l.category === category).length %
         (low.length || candidates.length)
-    ];
+    ] : candidates.find(asset=>asset.id===assetId);
+    if(!chosen)return null;
     const size = chosen.size;
     let x = snap(point.x),
       y = snap(point.y),
@@ -254,27 +282,22 @@ export class City {
       return "Place beside a road.";
     return "";
   }
-  plop(point, category, rotation = 0) {
+  plop(point, category, rotation = 0, assetId) {
     if (this.lots.length >= 5000)
       return {
         ok: false,
         message: "This development city has reached its lot limit.",
       };
-    const lot = this.parcel(point, category, rotation),
+    const lot = this.parcel(point, category, rotation, assetId),
       reason = this.canPlace(lot);
     if (reason) return { ok: false, message: reason };
-    let cost = 0;
-    if (category === "power")
-      cost =
-        getProp(this.asset(lot), "0a8a41da") +
-        getProp(this.assets("turbine")[0], "0a8a41da");
-    if (category === "water") cost = getProp(this.asset(lot), "0a8a41da");
+    const cost=this.constructionCost(this.asset(lot));
     if (cost > this.cash)
       return { ok: false, message: "Not enough simoleons." };
     const unitControls=this.unitControlRules?.assets[lot.asset]?initializeUnitControls(this.unitControlRules,lot.asset):undefined;
     this.cash -= cost;
     lot.id = this.nextId++;
-    if (category === "power" || category === "water") {
+    if (["power","water","civic"].includes(category)) {
       lot.grown = true;
       lot.occupancy = 1;
     }
@@ -284,8 +307,8 @@ export class City {
     this.recompute();
     return {
       ok: true,
-      message: cost
-        ? `${category === "power" ? "Wind plant" : "Water tower"} built · §${cost.toLocaleString()}`
+      message: ["power","water","civic"].includes(category)
+        ? `${category==='civic'?this.asset(lot).name:category==='power'?'Wind plant':'Water tower'} built · §${cost.toLocaleString()}`
         : "Zone marked. Buildings grow beside connected roads.",
     };
   }
@@ -364,17 +387,18 @@ export class City {
         shoppers += roles.shoppers * l.occupancy;
         children += roles.children * l.occupancy;
       }
+      const units=l.category==='civic'?this.assembly(a):[a];
       if (l.category !== "r")
-        jobs += getProp(a, "0a7917c3", getProp(a, "0a7917cb") / 2);
-      expenses += getProp(a, "09ae19d7");
+        jobs += units.reduce((sum,unit)=>sum+getProp(unit,"0a7917c3",getProp(unit,"0a7917cb")/2),0);
+      expenses += units.reduce((sum,unit)=>sum+getProp(unit,"09ae19d7"),0);
       if (l.category === "power")
         expenses += getProp(this.assets("turbine")[0], "09ae19d7");
       if (l.connected) {
         powerNeed +=
-          (getProp(a, "0b88904e") / Math.max(1, getProp(a, "0afb9882", 72))) *
+          units.reduce((sum,unit)=>sum+getProp(unit,"0b88904e")/Math.max(1,getProp(unit,"0afb9882",72)),0) *
           l.occupancy;
         waterNeed +=
-          (getProp(a, "0c09da65") / Math.max(1, getProp(a, "0c09da6a", 72))) *
+          units.reduce((sum,unit)=>sum+getProp(unit,"0c09da65")/Math.max(1,getProp(unit,"0c09da6a",72)),0) *
           l.occupancy;
         if (l.category === "power" && this.unitIsOpen(l))
           power +=

@@ -1906,11 +1906,11 @@
       },
       {
         "file": "assets/rules/secondary-units.json",
-        "sha256": "2240ae9f073b9882eb3bce3481a2d4e3db1d59dee0971c40777613eae09d0831"
+        "sha256": "b20ae2295edcbf58e65199e7ebe4455ddcb6a41f90f2019624258446041f8ba3"
       },
       {
         "file": "assets/rules/resource-init.json",
-        "sha256": "c7f2064d9a646c8726b34877188042ae7afb4a34152c8fde54136d514a0c4ff7"
+        "sha256": "529de65ca8f8d6a65a037866dc84ae7e92e29451133cd4df20407cc4204464d8"
       }
     ]
   },

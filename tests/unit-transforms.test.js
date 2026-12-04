@@ -45,6 +45,6 @@ test("secondary visuals reject cycles and unsupported probabilistic transforms",
     const bad=structuredClone(runtime);change(bad);
     assert.throws(()=>secondaryVisuals(plant,catalog,bad));
   }
-  for (const asset of catalog.filter(a=>a.id!==plant.id))
+  for (const asset of catalog.filter(a=>!runtime.assets[a.id]))
     assert.deepEqual(secondaryVisuals(asset,catalog,runtime),[]);
 });

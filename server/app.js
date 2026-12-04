@@ -299,17 +299,19 @@ export async function createRegionServer({
               case "plop":
                 if (
                   !point(command.point) ||
-                  !["r", "c", "i", "power", "water"].includes(
+                  !["r", "c", "i", "power", "water", "civic"].includes(
                     command.category,
                   ) ||
                   !Number.isFinite(command.rotation) ||
-                  Math.abs(command.rotation) > Math.PI * 2
+                  Math.abs(command.rotation) > Math.PI * 2 ||
+                  (command.asset!==undefined&&(typeof command.asset!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{8}$/.test(command.asset)))
                 )
                   throw Error("invalid_command");
                 result = city.plop(
                   command.point,
                   command.category,
                   command.rotation,
+                  command.asset,
                 );
                 break;
               case "toggle":

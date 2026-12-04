@@ -54,7 +54,7 @@
       <header>
         <img src="./assets/ui/logo.png" alt="SimCity" /><span class="city-name"
           >New city</span
-        ><span class="build">Multiplayer development · 0.2.27</span>
+        ><span class="build">Multiplayer development · 0.2.28</span>
         <div class="header-actions">
           <label><input id="autosave" type="checkbox" /> Autosave (5 min)</label
           ><button id="save">Save city</button
@@ -92,6 +92,12 @@
           <label for="road-type">Road type</label>
           <select id="road-type" aria-label="Road type"></select>
           <p class="small">Q / E or controller X: change road type.</p>
+        </div>
+        <div id="building-options" hidden>
+          <label for="building-type">Choose a building or park</label>
+          <select id="building-type" aria-label="Building or park"></select>
+          <img id="building-thumbnail" alt="Selected original building" hidden />
+          <p class="small">Q / E or controller X: change building. R or controller triggers: rotate.</p>
         </div>
         <label for="map-overlay">Map view</label>
         <select id="map-overlay" aria-label="Map view">
@@ -168,6 +174,8 @@
         ><button data-tool="bulldoze">
           <img src="./assets/ui/bulldoze.png" alt="" /><span>Bulldoze</span
           ><kbd>7</kbd>
+        </button><button data-tool="civic">
+          <img src="./assets/ui/civic.png" alt="" /><span>Plops</span><kbd>8</kbd>
         </button>
       </nav>
       <footer>
@@ -232,7 +240,7 @@
           </dd>
           <dt>Keyboard</dt>
           <dd>
-            0–7: tools. WASD: pan. Q / E: road type or service rotation. Space:
+            0–8: tools. WASD: pan. Q / E: road type, civic choice or utility rotation. R: rotate civic plops. Space:
             pause your city. M: map view. Escape: inspect. O: switch the selected utility.
           </dd>
           <dt>Control pad</dt>
