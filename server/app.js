@@ -5,7 +5,7 @@ import { resolve, extname, dirname } from "node:path";
 import { RegionStore } from "./store.js";
 import { City } from "../src/simulation.js";
 import { WebSocketServer } from "ws";
-import { HeightField, bootstrapRoads } from "../src/terrain.js";
+import { HeightField, bootstrapRoads,indexAuthoredRoadCurves } from "../src/terrain.js";
 import { encodeSnapshot } from "./snapshots.js";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -71,6 +71,7 @@ export async function createRegionServer({
             ),
             initialTicks: site.initialTicks,
             roads: bootstrapRoads(paths.curves),
+            authoredRoadCurves:indexAuthoredRoadCurves(paths.curves),
           });
         }),
       );

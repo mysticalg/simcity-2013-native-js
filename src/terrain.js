@@ -94,10 +94,16 @@ export class HeightField {
 }
 
 export function bootstrapRoads(curves) {
+  return bootstrapRoadData(curves).roads;
+}
+// Keep the existing sampled city-road layout byte-for-byte compatible, while
+// retaining its exact correspondence to the authored three-dimensional curves.
+export function bootstrapRoadData(curves) {
   const roads = [];
+  const sources=[];
   // Original visible city avenues and their authored entrance sections.
   const entries = new Set([0x82e62ca6, 0x173e62c1, 0x6f3f4505, 0x61dc7636]);
-  for (const curve of curves) {
+  for (const [curveIndex,curve] of curves.entries()) {
     if (!entries.has(curve.entryId)) continue;
     const p = curve.controls;
     const at = (t) => {
@@ -125,7 +131,8 @@ export function bootstrapRoads(curves) {
     for (let i = 0; i < steps; i++) {
       const a = at(i / steps),
         b = at((i + 1) / steps);
-      if ([a, b].every((q) => Math.abs(q.x) <= 1024 && Math.abs(q.y) <= 1024))
+      if ([a, b].every((q) => Math.abs(q.x) <= 1024 && Math.abs(q.y) <= 1024)){
+        sources.push({curveIndex,range:[i/steps,(i+1)/steps]});
         roads.push({
           id: roads.length,
           a,
@@ -133,7 +140,29 @@ export function bootstrapRoads(curves) {
           gateway: true,
           sourceEntry: curve.entryId,
         });
+      }
     }
   }
-  return roads;
+  return {roads,sources};
+}
+
+const authoredRoadKey=road=>JSON.stringify([road.sourceEntry,road.a.x,road.a.y,road.b.x,road.b.y]);
+// Local asset-derived index; no per-segment control arrays enter city saves.
+// Only exact saved geometry matches are accepted. Proximity is not provenance.
+export function indexAuthoredRoadCurves(curves){
+  const {roads,sources}=bootstrapRoadData(curves),index=new Map();
+  const controls=new Map();
+  for(let i=0;i<roads.length;i++){
+    const source=sources[i],curve=curves[source.curveIndex];
+    if(!Array.isArray(curve.controls)||curve.controls.length!==4||curve.controls.some(p=>!Array.isArray(p)||p.length!==3||!p.every(Number.isFinite)))throw Error('Invalid authored road cubic');
+    if(!controls.has(source.curveIndex))controls.set(source.curveIndex,Object.freeze(curve.controls.map(p=>Object.freeze([...p]))));
+    const key=authoredRoadKey(roads[i]),record=Object.freeze({curveIndex:source.curveIndex,range:Object.freeze([...source.range]),controls:controls.get(source.curveIndex)});
+    index.set(key,index.has(key)?null:record);
+  }
+  return index;
+}
+export function resolveAuthoredRoadCurve(index,road){
+  if(!(index instanceof Map))throw Error('Missing authored road index');
+  if(!road?.gateway||!road.a||!road.b||![road.a.x,road.a.y,road.b.x,road.b.y].every(Number.isFinite))return null;
+  return index.get(authoredRoadKey(road))??null;
 }

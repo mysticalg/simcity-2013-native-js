@@ -1,4 +1,5 @@
 import {areaZonePlan} from './area-zoning.js';
+import {resolveAuthoredRoadCurve} from './terrain.js';
 import {knownSinkFlags} from "./sink-admission.js";
 import {utilityMaintenanceTotal} from "./utility-maintenance.js";
 import {advanceDensity,densityDevelopmentPlan,densityOf,DENSITY_WAIT,roadDensity} from "./density-development.js";
@@ -63,6 +64,7 @@ export class City {
     this.maintenancePolicy=0;this.developmentPolicy=0;this.densityPlanCache=new WeakMap();this.roadAccessCache=new WeakMap();
     this.assemblyCache = new Map();
     this.terrain = site.terrain;
+    this.authoredRoadCurves=site.authoredRoadCurves;
     this.roadTypes = site.roadTypes;
     this.trafficRules = site.trafficRules;
     this.clock = site.clock;
@@ -134,6 +136,7 @@ export class City {
   roadWidth(road) {
     return roadWidth(this.roadTypes, road);
   }
+  authoredRoadCurve(road){return this.authoredRoadCurves?resolveAuthoredRoadCurve(this.authoredRoadCurves,road):null;}
   roadEndpoints(a,b) {
     return roadEndpoints(a,b,this.roads,this.roadTypes);
   }

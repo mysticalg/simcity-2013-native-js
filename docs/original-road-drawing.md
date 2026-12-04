@@ -46,3 +46,11 @@ This completes the tested geometry preparation/refinement path for supplied elig
 Five composition checks cover a genuinely curved nearest road versus its chord, junction tangents, nearest-candidate width rejection, inactive/masked segments, preview identity clearing and executable constant bindings. These are composition tests; no new complete-original-world-query trace is claimed.
 
 `tools/recover_road_alignment.py` verifies the original executable hash before reading its constants: endpoint parameters 0.1/0.9, strict planar distance-squared threshold 1, normalization epsilon approximately 1e-8 and secondary junction score threshold 0.1. `assets/rules/road-alignment-source.json` retains file offsets and source addresses. The runtime default orientation and current style resolver are deliberately not guessed. Browser integration still needs to provide faithful transport pools and drawing state, plus preview/validation/commit for each shape.
+
+## Retaining authored curve correspondence
+
+The browser city currently stores regional entrances as sampled straight segments. `bootstrapRoadData` now retains each accepted sample's original source-curve index and parameter interval separately. `indexAuthoredRoadCurves` builds an asset-derived exact-geometry lookup with shared immutable 3D control arrays. `resolveAuthoredRoadCurve` rejects non-entrance roads, near matches and ambiguous duplicate geometry; it does not infer source identity by distance.
+
+Client layout loading and server layout initialization construct this lookup once per original city site. `City.authoredRoadCurve` exposes it after restoring an existing city without changing the save format or adding source-control arrays to commands/snapshots. An independent comparison against the preceding committed bootstrap implementation confirms byte-identical serialized road arrays across all 10 bundled original sites. Three tests cover all-region source correspondence, exact-match guards, ambiguity, original Z coordinates and save/reload without extra curve payloads.
+
+This preserves original source geometry for the drawing-query bridge; it is not an original live transport-node pool. City-built roads and native junction topology still require their actual construction state. No new road tool or traffic movement is claimed by this lookup.

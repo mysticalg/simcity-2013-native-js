@@ -10,7 +10,7 @@ import { CityView } from "./renderer.js";
 import { PadInput } from "./input.js";
 import { replayCityCommand } from "./offline-city.js";
 import { RegionClient } from "./multiplayer.js";
-import { HeightField, bootstrapRoads } from "./terrain.js";
+import { HeightField, bootstrapRoads,indexAuthoredRoadCurves } from "./terrain.js";
 import { terrainMaterial } from "./terrain-material.js";
 import { RegionView } from "./region-view.js";
 const $ = (id) => document.getElementById(id),
@@ -49,6 +49,7 @@ async function loadTerrainSite(uid, template = selectedTemplate) {
         return {
           terrain: new HeightField(buffer, site.terrain, manifest),
           roads: bootstrapRoads(paths.curves),
+          authoredRoadCurves:indexAuthoredRoadCurves(paths.curves),
           units: paths.units,
           surroundings,
           ecology,
@@ -119,6 +120,7 @@ async function refreshCity() {
     recoveryConflict=snapshot.remoteRevision!==undefined&&(snapshot.remoteRevision!==serverRevision||snapshot.remoteEditable===false);
   }
   city.terrain = layout.terrain;
+  city.authoredRoadCurves=layout.authoredRoadCurves;
   city.roadTypes = view.roadTypes;
   if (terrainSite !== terrainKey) {
     const [material] = await Promise.all([terrainMaterial(layout, view.renderer), view.interchanges.prepare(layout.units), view.highways.prepare(regionView.curves,layout.site.origin), view.railways.prepare(regionView.curves,layout.site.origin)]);
