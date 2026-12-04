@@ -1,8 +1,17 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {nativeRectangleRoadLines,resolveNativeRoadDrawingBasis} from '../src/road-drawing-shapes.js';
+import {nativeRectangleRoadLines,resolveNativeRoadDrawingBasis,nativeRoadConnectionRing} from '../src/road-drawing-shapes.js';
 const fixture=JSON.parse(readFileSync(new URL('./fixtures/native-road-rectangle.json',import.meta.url),'utf8'));
+
+test('native node adjacency retains endpoint bits and source ordering for closed and terminated rings',()=>{
+  const segments=new Map([[0,{nextConnections:[5,-1]}],[2,{nextConnections:[-1,2]}],[1,{nextConnections:[0,-1]}]]);
+  assert.deepEqual(nativeRoadConnectionRing([0],segments,0),[0,5,2]);
+  segments.get(1).nextConnections[0]=-1;assert.deepEqual(nativeRoadConnectionRing([0],segments,0),[0,5,2]);
+  assert.deepEqual(nativeRoadConnectionRing([-1],segments,0),[]);
+  segments.get(1).nextConnections[0]=5;assert.throws(()=>nativeRoadConnectionRing([0],segments,0),/different cycle/);
+  assert.throws(()=>nativeRoadConnectionRing([6],segments,0),/Missing original/);
+});
 
 test('committed road alignment takes priority and preview alignment cannot leak committed path identities',()=>{
   const calls=[],hit={basis:[0,1,0],pathA:42,pathB:81};

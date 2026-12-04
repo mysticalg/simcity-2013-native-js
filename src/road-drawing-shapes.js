@@ -3,6 +3,21 @@
 // This is an internal geometry component, not a replacement road-input tool.
 const f=Math.fround,add=(a,b)=>f(a+b),sub=(a,b)=>f(a-b),mul=(a,b)=>f(a*b);
 const finite=n=>Number.isFinite(n)&&Number.isFinite(f(n));
+// 00609cd0 / 0060a160 and the ring termination in 007c9cb0. Encoded
+// connections retain their endpoint bit; adjacency is not sorted by angle.
+export function nativeRoadConnectionRing(nodeHeads,segments,nodeIndex){
+  if(!Array.isArray(nodeHeads)||!Number.isInteger(nodeIndex)||nodeIndex<0||nodeIndex>=nodeHeads.length||!(segments instanceof Map))throw Error('Invalid original road node');
+  const valid=n=>Number.isInteger(n)&&(n===-1||(n>=0&&n<=0x7fffffff));
+  const first=nodeHeads[nodeIndex];if(!valid(first))throw Error('Invalid original road connection head');
+  const result=[],seen=new Set();let connection=first;
+  while(connection!==-1){
+    if(seen.has(connection)){if(connection===first)break;throw Error('Original road adjacency entered a different cycle');}
+    seen.add(connection);result.push(connection);
+    const row=segments.get(connection>>1),next=row?.nextConnections?.[connection&1];
+    if(!valid(next))throw Error('Missing original road endpoint adjacency');connection=next;
+  }
+  return result;
+}
 // 007ccc00: query committed transport first, then the preview transport when
 // enabled. A preview hit contributes orientation but never committed path IDs.
 export function resolveNativeRoadDrawingBasis({defaultBasis,queryCommitted,queryPreview,allowPreview=true}={}){
