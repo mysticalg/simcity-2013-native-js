@@ -1,0 +1,50 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import * as THREE from 'three';
+import {readFileSync} from 'node:fs';
+import {PlacementPreview} from '../src/placement-preview.js';
+import {secondaryVisuals, unitPlacementMatrix} from '../src/unit-transforms.js';
+const read = name => JSON.parse(readFileSync(new URL(name, import.meta.url)));
+const catalog=read('../assets/catalog.json'), secondaryData=read('../assets/rules/secondary-runtime.json');
+const parent=catalog.find(a=>a.category==='power'), turbine=catalog.find(a=>a.category==='turbine');
+
+test('construction preview uses the same original placement and child pose as the built assembly',()=>{
+  const models=new Map();
+  const sourceMaterial=new THREE.MeshStandardMaterial();
+  const hook=()=>{};sourceMaterial.onBeforeCompile=hook;
+  for(const asset of [parent,turbine]){
+    const source=new THREE.Group();
+    source.add(new THREE.Mesh(new THREE.BoxGeometry(),sourceMaterial));
+    models.set(asset.model,source);
+  }
+  const preview=new PlacementPreview(), secondary=new Map([[parent.id,secondaryVisuals(parent,catalog,secondaryData)]]);
+  const context={catalog,models,secondary,rotor:{geometry:new THREE.BoxGeometry(),material:sourceMaterial},height:()=>12};
+  const lot={asset:parent.id,category:'power',x:100,y:70,angle:Math.PI/2};
+  assert.equal(preview.update(lot,true,context),true);
+  preview.group.updateMatrixWorld(true);
+  const child=preview.group.children.find(o=>o.userData.secondaryUnit);
+  const rotor=preview.group.children.find(o=>o.userData.nativeRotorPreview);
+  assert.deepEqual(child.matrix.elements,secondary.get(parent.id)[0].matrix);
+  assert.deepEqual(rotor.matrix.elements,child.matrix.elements);
+  assert.deepEqual(preview.group.children[0].matrix.elements,unitPlacementMatrix(parent).elements);
+  const pose=new THREE.Vector3().setFromMatrixPosition(child.matrixWorld);
+  assert.ok(Math.abs(pose.x-123.75)<1e-6);
+  assert.ok(Math.abs(pose.y-92.5)<1e-6);
+  assert.ok(Math.abs(pose.z-12.48)<1e-6);
+  const model=preview.group.children[0].children[0];
+  assert.equal(model.geometry,models.get(parent.model).children[0].geometry);
+  assert.equal(model.material.onBeforeCompile,hook);
+  assert.equal(model.material.opacity,.55);
+  assert.equal(model.castShadow,false);
+  assert.notEqual(model.material,sourceMaterial);
+  assert.equal(sourceMaterial.opacity,1);
+  assert.equal(sourceMaterial.depthWrite,true);
+  preview.update({...lot,x:120},true,context);
+  assert.equal(preview.group.children[0].children[0],model,'moving the preview reuses its source clone');
+  preview.update(lot,false,context);
+  assert.notEqual(preview.group.children[0].children[0].material,model.material);
+  preview.update(lot,true,context);
+  assert.equal(preview.group.children[0].children[0].material,model.material,'valid material variant is cached');
+  preview.update(null,true,context);
+  assert.equal(preview.group.visible,false);
+});

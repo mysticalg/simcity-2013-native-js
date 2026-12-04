@@ -1,4 +1,5 @@
 import { WindRotors } from "./wind-rotors.js";
+import { PlacementPreview } from "./placement-preview.js";
 import { LotTrees } from "./lot-trees.js";
 import { secondaryVisuals, unitPlacementMatrix } from "./unit-transforms.js";
 import { MAP_MODE_COUNT } from "./resource-maps.js";
@@ -106,6 +107,8 @@ export class CityView {
     this.plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
     this.ghost = new THREE.Group();
     this.scene.add(this.ghost);
+    this.placementPreview = new PlacementPreview();
+    this.scene.add(this.placementPreview.group);
     this.reticle = new THREE.Group();
     this.scene.add(this.reticle);
     this.lastRevision = -1;
@@ -126,6 +129,7 @@ export class CityView {
   }
   setActive(active) {
     this.cityActive=active;this.lastRevision=-1;
+    if (!active) this.showGhost(null);
   }
   async setOverlay(mode) {
     if (!Number.isInteger(mode) || mode < 0 || mode >= MAP_MODE_COUNT) throw Error("Unknown terrain overlay");
@@ -228,6 +232,7 @@ export class CityView {
     this.dirty = true;
     this.clear(this.ghost);
     this.ghostKey = null;
+    this.placementPreview.group.visible = false;
   }
   async load() {
     this.roadTypes = await (
@@ -662,10 +667,13 @@ export class CityView {
     }
   }
   showGhost(lot, valid = true, road = null) {
-    const key = JSON.stringify([lot?.x, lot?.y, lot?.w, lot?.h, valid, road]);
+    const key = JSON.stringify([lot?.x, lot?.y, lot?.w, lot?.h, lot?.asset, lot?.angle,
+      this.assetsReady, !!this.windRotors.template, valid, road]);
     if (this.ghostKey === key) return;
     this.ghostKey = key;
     this.clear(this.ghost);
+    this.dirty = true;
+    this.placementPreview.group.visible = false;
     if (road) {
       this.ghost.add(
         this.roadMesh(road.a, road.b, road.width ?? 9, valid ? 0x93e8d7 : 0xf27b6b, 1),
@@ -674,6 +682,13 @@ export class CityView {
     }
     if (!lot) return;
     this.ghost.add(this.rectangle(lot, valid ? 0xe1fff2 : 0xf87169, 0.65));
+    if (this.assetsReady && this.cityActive) {
+      this.placementPreview.update(lot, valid, {
+        catalog:this.catalog, models:this.models, secondary:this.secondaryModels,
+        rotor:this.windRotors.template, height:(x,y)=>this.terrain?.height(x,y)||0,
+      });
+      if (lot.category === 'power' && !this.windRotors.template) void this.windRotors.load();
+    }
   }
   pan(dx, dy) {
     if (!dx && !dy) return;
