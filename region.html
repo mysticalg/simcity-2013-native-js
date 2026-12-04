@@ -42,7 +42,7 @@
       <header>
         <img src="./assets/ui/logo.png" alt="SimCity" /><span class="city-name"
           >New city</span
-        ><span class="build">Multiplayer development · 0.2.6</span>
+        ><span class="build">Multiplayer development · 0.2.7</span>
         <div class="header-actions">
           <label><input id="autosave" type="checkbox" /> Autosave (5 min)</label
           ><button id="save">Save city</button
@@ -85,10 +85,15 @@
           <option value="1">Groundwater terrain</option>
           <option value="2">Soil</option>
           <option value="3">Forest density</option>
+          <option value="4">Water table</option>
+          <option value="5">Coal deposits</option>
+          <option value="6">Ore deposits</option>
+          <option value="7">Oil reservoir</option>
+          <option value="8">Wind field</option>
         </select>
         <div id="map-legend" hidden role="status">
           <span>Low</span><span class="map-ramp"></span><span>High</span>
-          <small>Original terrain field. Initial conditions; city consumption is not reflected.</small>
+          <small>Original starting conditions. Depletion is not yet simulated.</small>
         </div>
         <label id="tax-label"
           >Tax rate <output id="tax-value">9%</output

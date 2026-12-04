@@ -1,0 +1,13 @@
+# Original city resource fields
+
+Version 0.2.7 adds water-table, coal, ore, oil and wind-field overlays to the playable city and read-only preview. Keyboard M and the existing controller map navigation cycle all nine views. These are the actual shipped signed integer bootstrap maps already bundled for every original city site, rather than generated mineral deposits or the blue ecology channel previously offered as groundwater terrain.
+
+`tools/recover_map_evidence.py` verifies all five identities against the installed UI resource `67771f5c:40464200:7ccc548c`. The resulting source hash and identities are retained in `assets/rules/map-fields.json`. Existing per-template manifests retain the map bytes and source bootstrap receipts. This release does not modify or re-extract the installation.
+
+Each 128 by 128 field is fetched only when selected. Concurrent reads are deduplicated, failed reads can retry, and completed reads and GPU textures are reused while that city's material is active. Changing cities disposes its textures. Late reads cannot replace a newer selection or populate a disposed material. A field uses the existing terrain draw rather than adding geometry or draw calls. No field selection is a command, SQL write or regional publication.
+
+Signed little-endian values are retained exactly in CPU memory. For display only, positive values are normalized against the current city's maximum into an 8-bit nearest-sampled texture. Zero fields stay empty, and negative values display as zero without changing their native values. The palette and normalization are presentation choices, not recovered native visualization formulas. The map covers the city-local 2048 metre square; its cell ordering follows the recovered bootstrap grid convention.
+
+These are initial fields. Water depletion, mineral extraction and wind updates are not implemented. In particular, the Wind map is distinct from the original WindSpeed global resource and cannot be presented as speed or turbine output. Utilities and growth retain the simulation limitations documented elsewhere.
+
+Validation: all 11 original city sites contain correctly sized fields; signed decoding, empty fields, malformed sizes, deduplication and retry paths are tested. Fresh-browser checks cover all five overlays, no map prefetch at the menu or city entry, five lazy reads, no repeated reads when switching back, keyboard navigation, cross-template selection retention, no idle frames, no save/claim requests and no browser/WebGL errors. These checks do not establish physical controller behavior or native simulation parity.

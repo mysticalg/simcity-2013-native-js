@@ -1,5 +1,6 @@
 import { assetUrl } from "./assets.js";
 import * as THREE from "three";
+import { RESOURCE_MAPS, resourceMapLoader } from "./resource-maps.js";
 
 /** Native shader subset: original diffuse faces and installed getGrassAmount core.
  * Noise/control masks, distant colour maps and original lighting remain incomplete.
@@ -68,10 +69,43 @@ export async function terrainMaterial(layout, renderer) {
   });
   material.userData.sourceTextures = manifest.detailTextures;
   const overlay = { value: 0 };
+  const resourceTexture = { value: eco }, resourceHigh = { value: new THREE.Color() };
+  const resourceTextures = new Map();
+  let disposed = false, requestedMode = 0;
+  const loadResource = resourceMapLoader(layout, async file => {
+    const response = await fetch(assetUrl(`./assets/regions/${layout.manifest.id}/${file}`));
+    if (!response.ok) throw Error("Original resource map could not load");
+    return response.arrayBuffer();
+  });
+  material.addEventListener("dispose", () => {
+    disposed = true;
+    for (const texture of resourceTextures.values()) texture.dispose();
+    resourceTextures.clear();
+  });
+  material.userData.selectOverlay = async mode => {
+    requestedMode = mode;
+    overlay.value = mode < 4 ? mode : 0;
+    if (mode < 4) return;
+    const field = await loadResource(mode);
+    if (disposed || requestedMode !== mode) return;
+    if (!resourceTextures.has(mode)) {
+      const texture = new THREE.DataTexture(field.pixels, field.size, field.size, THREE.RedFormat);
+      texture.magFilter = texture.minFilter = THREE.NearestFilter;
+      texture.generateMipmaps = false;
+      texture.needsUpdate = true;
+      resourceTextures.set(mode, texture);
+    }
+    resourceTexture.value = resourceTextures.get(mode);
+    resourceHigh.value.set(RESOURCE_MAPS[mode].color);
+    material.userData.resourceRange = [field.minimum, field.maximum];
+    overlay.value = mode;
+  };
   material.userData.overlayUniform = overlay;
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, {
       scOverlay: overlay,
+      scResource: resourceTexture,
+      scResourceHigh: resourceHigh,
       scDirt: { value: details[0] },
       scGrass: { value: details[1] },
       scCliff: { value: details[2] },
@@ -106,6 +140,8 @@ varying vec3 scWorld;
 uniform sampler2D scDirt,scGrass,scCliff,scSand,scEco,scNormals;
 uniform vec3 scOrigin;
 uniform float scOverlay;
+uniform sampler2D scResource;
+uniform vec3 scResourceHigh;
 vec3 scOverlayColor;
 uniform vec4 scEcoInfo,scNormalInfo;`,
       )
@@ -117,6 +153,10 @@ vec3 ecoChannels=texture2D(scEco,ecoUV).rgb;
 // Original ecology channels; this readable palette is a presentation choice.
 float overlayAmount=scOverlay<1.5?ecoChannels.b:(scOverlay<2.5?ecoChannels.r:ecoChannels.g);
 vec3 overlayHigh=scOverlay<1.5?vec3(0.08,0.55,1.0):(scOverlay<2.5?vec3(1.0,0.64,0.13):vec3(0.15,0.9,0.3));
+if(scOverlay>3.5) {
+  overlayAmount=texture2D(scResource,clamp((scWorld.xy+1024.0)/2048.0,0.0,1.0)).r;
+  overlayHigh=scResourceHigh;
+}
 scOverlayColor=mix(vec3(0.045,0.065,0.085),overlayHigh,overlayAmount);
 vec2 normalUV=clamp((scWorld.xy-scNormalInfo.xy+scNormalInfo.z*0.5)/(scNormalInfo.z*scNormalInfo.w),0.0,1.0);
 vec3 terrainNormal=normalize(texture2D(scNormals,normalUV).rgb*2.0-1.0);
@@ -142,6 +182,6 @@ diffuseColor.rgb=ground*weights.z+cliffX*weights.x+cliffY*weights.y;
       "if(scOverlay>0.5) outgoingLight=scOverlayColor;\n#include <opaque_fragment>",
     );
   };
-  material.customProgramCacheKey = () => "simcity-original-terrain-v2";
+  material.customProgramCacheKey = () => "simcity-original-terrain-v3";
   return material;
 }

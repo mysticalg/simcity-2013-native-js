@@ -6,12 +6,13 @@ An editable JavaScript/WebGL reconstruction using assets and unit configuration 
 
 ## Economy multiplayer update
 
-Nine Cape Trinity instances and one original Sunrunner Bay instance provide **29 city sites across 10 public regions** using shared cached assets. These use two distinct original templates. Preview any site without claiming it. Regional summaries refresh every **five minutes** and on entering region view. City clocks and pause/speed controls are independent; edits and simulation stay local until **Save city**, or **Autosave (5 min)** when enabled. Autosave is off by default. There are no per-click or per-plop region writes. [Performance details and remaining fidelity limits](docs/economy-mode.md).
+Nine Cape Trinity instances, one original Sunrunner Bay instance and one original Whitewater Valley instance provide **34 city sites across 11 public regions** using shared cached assets. These use three distinct original templates. Preview any site without claiming it. Regional summaries refresh every **five minutes** and on entering region view. City clocks and pause/speed controls are independent; edits and simulation stay local until **Save city**, or **Autosave (5 min)** when enabled. Autosave is off by default. There are no per-click or per-plop region writes. [Performance details and remaining fidelity limits](docs/economy-mode.md).
 
 ## Playable now
 
-The SQL-backed hosted server supports public Cape Trinity and Sunrunner Bay guest claims, read-only site previews and city visits and shared server-executed construction. Its cities use original heightfields, avenue curves, ecology fields and recovered ground textures. Fresh isolated browser sessions verified the hosted claim/edit/visit workflow and shared updates. The Pages entry forwards to the shared game. See [server setup and limits](server/README.md) and [terrain recovery](docs/terrain.md).
+The SQL-backed hosted server supports public Cape Trinity, Sunrunner Bay and Whitewater Valley guest claims, read-only site previews and city visits and shared server-executed construction. Its cities use original heightfields, avenue curves, ecology fields and recovered ground textures. Fresh isolated browser sessions verified the hosted claim/edit/visit workflow and shared updates. The Pages entry forwards to the shared game. See [server setup and limits](server/README.md) and [terrain recovery](docs/terrain.md).
 
+- Select original water-table, coal, ore, oil and wind starting-field overlays. Each field downloads only on selection; repeated selections use the cache. These fields do not yet simulate depletion or changing weather.
 - Draw roads connected to the regional entrance; paint residential, commercial and industrial lots.
 - Grow original buildings, supply wind power and water, inspect connectivity, collect a budget and bulldoze lots or roads. The two original adjusted-budget resource records now run through native resource-bin arithmetic; their input totals and timing are still provisional.
 - City ownership and saves persist in SQLite on the server. Use Save city to publish pending edits. Optional autosave runs every five minutes; guest cookies retain ownership across reloads. Leaving or closing with unsaved work warns before discarding it. Concurrent saves from another tab are rejected and retain your local draft.
@@ -21,7 +22,7 @@ The SQL-backed hosted server supports public Cape Trinity and Sunrunner Bay gues
 
 ## Recovered evidence and remaining limits
 
-The source is the installed **PC SimCity / SimCity (2013)** executable with file/product version **10.3.4.0**. Its version file records build `382229380`, changelist `980213`, February 10, 2017. Cities of Tomorrow data is present. This is separate from SimCity SNES and SimCity 4 projects.
+The source is the installed **PC SimCity / SimCity (2013)** executable with file/product version **10.3.4.0**. The current version file records build `672506761`, changelist `997255`, April 24, 2026. A read-only recheck on December 4 found no changes in the 15 tracked extraction inputs or either located SimCity executable. This does not establish that every component or DLC is installed. Cities of Tomorrow data is present. This is separate from SimCity SNES and SimCity 4 projects.
 
 `docs/installation-snapshot.json` records observed files, versions, sizes and SHA-256 hashes. The app package contains 2,489 resources. The latest available main script package, `SimCity-Scripts_287520926.package`, contains 10,367 property resources and one compiled rule library. All 10,367 property resources parse with exact byte consumption. No source installation file was modified.
 

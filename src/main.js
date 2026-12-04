@@ -1,3 +1,4 @@
+import { RESOURCE_MAPS, MAP_MODE_COUNT } from "./resource-maps.js";
 import { assetUrl } from "./assets.js";
 import { City, snap, nearestOnRoad, residentialRoles } from "./simulation.js";
 import { laneTable } from "./road-network.js";
@@ -422,13 +423,17 @@ for (const choice of BUILDABLE_ROADS) {
 }
 $("road-type").onchange = () => { roadEntry = Number($("road-type").value); updateRoadChoice(); };
 function setMapOverlay(mode) {
-  view?.setOverlay(mode);
+  view?.setOverlay(mode).catch(error => toast(error.message));
   $("map-overlay").value = String(mode);
   $("map-legend").hidden = mode === 0;
-  $("map-legend").style.setProperty("--map-color", ["", "#168dff", "#ffa321", "#26e64d"][mode]);
+  $("map-legend").querySelector("small").textContent = mode === 8
+    ? "Original wind field, not wind speed. Starting conditions only."
+    : mode >= 4 ? "Original starting field, scaled to this city’s maximum. Depletion is not yet simulated."
+    : "Original terrain field. Starting conditions; consumption is not reflected.";
+  $("map-legend").style.setProperty("--map-color", (RESOURCE_MAPS[mode]?.color || ["", "#168dff", "#ffa321", "#26e64d"][mode]));
 }
 function cycleMapOverlay(direction = 1) {
-  setMapOverlay((Number($("map-overlay").value) + direction + 4) % 4);
+  setMapOverlay((Number($("map-overlay").value) + direction + MAP_MODE_COUNT) % MAP_MODE_COUNT);
 }
 $("map-overlay").onchange = () => setMapOverlay(Number($("map-overlay").value));
 function inspect(point) {

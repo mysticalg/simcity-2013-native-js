@@ -1,3 +1,4 @@
+import { MAP_MODE_COUNT } from "./resource-maps.js";
 import { lotMaterial } from "./lot-material.js";
 import { roadSurfaces } from "./road-surfaces.js";
 import { assetUrl } from "./assets.js";
@@ -117,11 +118,13 @@ export class CityView {
     this.camera.updateProjectionMatrix();
     this.dirty = true;
   }
-  setOverlay(mode) {
-    if (![0, 1, 2, 3].includes(mode)) throw Error("Unknown terrain overlay");
+  async setOverlay(mode) {
+    if (!Number.isInteger(mode) || mode < 0 || mode >= MAP_MODE_COUNT) throw Error("Unknown terrain overlay");
     this.overlayMode = mode;
     const uniform = this.ground.material.userData.overlayUniform;
-    if (uniform) uniform.value = mode;
+    if (uniform) uniform.value = mode < 4 ? mode : 0;
+    this.dirty = true;
+    await this.ground.material.userData.selectOverlay?.(mode);
     this.dirty = true;
   }
   setTerrain(terrain, roads = [], material) {
@@ -168,7 +171,7 @@ export class CityView {
         vertexColors: true,
         roughness: 1,
       });
-    this.setOverlay(this.overlayMode ?? 0);
+    this.setOverlay(this.overlayMode ?? 0).catch(error => console.error(error));
     this.ground.position.z = 0;
     if (!this.water) {
       this.water = new THREE.Mesh(
