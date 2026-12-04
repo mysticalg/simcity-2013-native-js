@@ -60,6 +60,8 @@ function supported(rule) {
     throw Error(
       "Unsupported native unit action, dynamic quantity, property limit, event or agent test",
     );
+  if (rule.propertyOperations?.some(op => op.opId !== 0 || op.data32 || op.data16 || op.data8))
+    throw Error("Unsupported native property specialization");
   if (
     r[13] !== 0xffffffff &&
     (!rule.localControl ||

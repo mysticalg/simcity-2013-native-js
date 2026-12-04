@@ -45,10 +45,23 @@ class Erz:
             self.take(self.u32() * 12)
             self.take(self.u32() * 12)
             self.take(self.u32() * 8)
-        self.take(self.u32() * 8)
-        for _ in range(2):
+        self.unit_prop_map = {}
+        for _ in range(self.u32()):
+            rule,index=self.words(2)
+            if rule in self.unit_prop_map:raise ValueError('Duplicate UnitRule property mapping')
+            self.unit_prop_map[rule]=index
+        self.unit_prop_sets=[]
+        for _ in range(self.u32()):
+            operations=[]
             for _ in range(self.u32()):
-                self.take(self.u32() * 20)
+                offset=self.pos
+                prop,mul,add,d32,d16,d8,op=struct.unpack('>IffIHBB',self.take(20))
+                operations.append(dict(byteOffset=offset,property=prop,multiplier=mul,addend=add,data32=d32,data16=d16,data8=d8,opId=op))
+            self.unit_prop_sets.append(operations)
+        if any(index>=len(self.unit_prop_sets) for index in self.unit_prop_map.values()):
+            raise ValueError('UnitRule property mapping exceeds set bounds')
+        for _ in range(self.u32()):
+            self.take(self.u32()*20)
         self.pool = self.take(self.u32())
         if self.pos != len(data):
             raise ValueError('Unconsumed ERZ bytes')
@@ -108,4 +121,4 @@ class Erz:
             control_tail=list(words[8:16])
         return dict(id=f'{rule_id:08x}',byteOffset=record['offset'],raw=raw,scopes=scopes,schedule=schedule,
                     minApply=raw[15],maxApply=raw[16],onSuccessRule=f'{raw[19]:08x}',onFailRule=f'{raw[23]:08x}',
-                    transports=record['transports'],transportId=raw[34],handlerId=raw[35],fromBinCount=raw[12],fromBinOperations=from_bins,localControl=local_control,controlTailWords=control_tail)
+                    transports=record['transports'],transportId=raw[34],handlerId=raw[35],propertyOperations=self.unit_prop_sets[self.unit_prop_map[rule_id]] if rule_id in self.unit_prop_map else [],fromBinCount=raw[12],fromBinOperations=from_bins,localControl=local_control,controlTailWords=control_tail)

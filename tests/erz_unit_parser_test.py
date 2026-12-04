@@ -27,6 +27,7 @@ class DynamicBins(unittest.TestCase):
         import json
         fixture=json.loads((Path(__file__).parent/'fixtures/water-dynamic.json').read_text())['rule']
         reader=Erz.__new__(Erz)
+        reader.unit_prop_map={};reader.unit_prop_sets=[]
         raw=list(fixture['raw']);raw[3]=0;raw[11]=12
         reader.units={int(fixture['id'],16):dict(raw=raw,offset=fixture['byteOffset'],transports=[])}
         reader.pool=struct.pack('<Iii',2079986297,0,999999)+bytes.fromhex('00200000fe5a6a2b')
@@ -35,6 +36,22 @@ class DynamicBins(unittest.TestCase):
         self.assertEqual(parsed['fromBinOperations'][0]['writeMode'],2)
         reader.pool=reader.pool[:-1]
         with self.assertRaisesRegex(ValueError,'dynamic bin operations'):reader.unit_rule(int(fixture['id'],16))
+
+class ScheduleProperties(unittest.TestCase):
+    def test_original_big_endian_schedule_property_op_and_mapping_bounds(self):
+        original=(Path(__file__).parent/'fixtures/water-rate-property.bin').read_bytes()
+        raw=[0]*36;raw[0]=0x0e1b2486
+        for i in [2,3,5,7,9,11,13]:raw[i]=0xffffffff
+        def build(index):
+            return (struct.pack('>3IBI',5,2,14,0,1)+struct.pack('>36I',*raw)+
+                    struct.pack('>6I',5,0,8,0,2,0)+struct.pack('>5I',1,raw[0],index,1,1)+original+struct.pack('>2I',0,0))
+        parsed=Erz(build(0)).unit_rule(raw[0])
+        op=parsed['propertyOperations'][0]
+        self.assertEqual(op['property'],0x0c09da83)
+        self.assertEqual((op['multiplier'],op['addend'],op['opId']),(1.0,0.0,0))
+        self.assertEqual((op['data32'],op['data16'],op['data8']),(0,0,0))
+        with self.assertRaisesRegex(ValueError,'set bounds'):Erz(build(1))
+        with self.assertRaises(ValueError):Erz(build(0)[:-3])
 
 if __name__=='__main__':unittest.main()
 
