@@ -660,7 +660,7 @@ function inspect(point) {
   $("tool-hint").textContent =
     l.category === "r"
       ? `${Math.floor((a.props["0a7917cb"] || 0) * l.occupancy)} / ${a.props["0a7917cb"] || 0} residents · Worker capacity ${residentialRoles(a).workers}`
-      : `${Math.floor(a.props["0a7917c3"] || 0)} jobs · ${(a.displayName||a.name).replaceAll("_", " ")}`;
+      : `${Math.floor(city.jobSlots(l).open)} open / ${Math.floor(city.jobSlots(l).capacity)} estimated job slots · ${(a.displayName||a.name).replaceAll("_", " ")}`;
 }
 $("unit-toggle").onclick=()=>{
   const lot=city.lots.find(l=>l.id===inspectedLotId);
@@ -1091,7 +1091,7 @@ function updateHud() {
   $("happiness").textContent = `${s.happiness}% satisfaction`;
   $("utilities").textContent =
     `${s.power > 0 ? "Power on" : "No power"} · ${s.water > 0 && s.power > 0 ? "Water on" : "No water"}`;
-  $("jobs").textContent = `${s.jobs.toLocaleString()} jobs`;
+  $("jobs").textContent = `${s.jobs.toLocaleString()} open / ${(s.jobCapacity??s.jobs).toLocaleString()} est. job slots`;
   $("clock").textContent =
     `Day ${Math.floor(city.minute / 1440) + 1} · ${String(Math.floor((city.minute % 1440) / 60)).padStart(2, "0")}:${String(Math.floor(city.minute % 60)).padStart(2, "0")}`;
 }

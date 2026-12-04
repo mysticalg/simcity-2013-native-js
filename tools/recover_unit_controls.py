@@ -59,6 +59,8 @@ def recover(root,out):
     runtime=dict(format=1,playerRule=player,rootRule=f'{root_rule:08x}',initializeRule=f'{initialize:08x}',flags=flags,declaration=declaration,rules=rules,assets=assets,units=units)
     from recover_utility_maintenance import attach_maintenance
     attach_maintenance(runtime,root,packs[0],engine)
+    from recover_workforce_gates import attach_workforce
+    attach_workforce(runtime,root,raw)
     out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(runtime,separators=(',',':'))+'\n',encoding='utf-8',newline='\n')
     evidence=dict(**runtime,sources=sources,
         uiSource=dict(package=packs[1].path.name,tgi=':'.join(f'{v:08x}' for v in ui_key),sha256=hashlib.sha256(ui).hexdigest(),controlByteOffset=len(text[:start].encode('utf-8')),controlSha256=hashlib.sha256(control.encode('utf-8')).hexdigest()),

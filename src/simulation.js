@@ -1,3 +1,4 @@
+import {knownSinkFlags} from "./sink-admission.js";
 import {utilityMaintenanceTotal} from "./utility-maintenance.js";
 import {advanceDensity,densityDevelopmentPlan,densityOf,DENSITY_WAIT,roadDensity} from "./density-development.js";
 import {constructionFrame,snapInFrame} from "./construction-grid.js";
@@ -81,6 +82,7 @@ export class City {
     this.stats = {
       population: 0,
       jobs: 0,
+      jobCapacity: 0,
       income: 0,
       expenses: 0,
       power: 0,
@@ -413,6 +415,18 @@ export class City {
     if(previous&&previous.roadKey===this.connectionKey&&previous.x===lot.x&&previous.y===lot.y)return previous.near;
     const near=nearestOnRoad(lot,this.roads);this.roadAccessCache.set(lot,{roadKey:this.connectionKey,x:lot.x,y:lot.y,near});return near;
   }
+  jobSlots(lot){
+    const asset=this.asset(lot),units=lot.category==='civic'?this.assembly(asset):lot.category==='power'?this.constructionUnits(asset):[asset];
+    if(lot.category==='r'||!lot.grown||lot.abandoned)return {capacity:0,open:0};
+    let capacity=0,open=0;
+    for(const unit of units){
+      const count=getProp(unit,'0a7917c3',getProp(unit,'0a7917cb')/2);capacity+=count;
+      const profile=this.unitControlRules?.workforce?.profiles[unit.id],state=lot.unitControls?.units.find(state=>state.asset===unit.id);
+      if(profile&&state){const bit=1n<<BigInt(this.unitControlRules.flags.OpenForBusiness),result=knownSinkFlags(profile.commonFlags,{knownMask:bit,flags:state.open?bit:0n});if(result.status==='blocked')continue;}
+      open+=count;
+    }
+    return {capacity,open};
+  }
   maintenanceCost(lot){
     if(this.maintenancePolicy===1&&this.unitControlRules?.assets[lot.asset])return utilityMaintenanceTotal(this.unitControlRules,this.economyRules,lot.asset,lot.unitControls);
     const asset=this.asset(lot),units=lot.category==='civic'?this.assembly(asset):[asset];
@@ -446,6 +460,7 @@ export class City {
       children = 0;
     let population = 0,
       jobs = 0,
+      jobCapacity = 0,
       income = 0,
       expenses = 0,
       power = 0,
@@ -463,8 +478,7 @@ export class City {
         children += roles.children * l.occupancy;
       }
       const units=l.category==='civic'?this.assembly(a):[a];
-      if (l.category !== "r")
-        jobs += units.reduce((sum,unit)=>sum+getProp(unit,"0a7917c3",getProp(unit,"0a7917cb")/2),0);
+      const slots=this.jobSlots(l);jobs+=slots.open;jobCapacity+=slots.capacity;
       expenses+=this.maintenanceCost(l);
       if (l.connected) {
         powerNeed +=
@@ -506,6 +520,7 @@ export class City {
       shoppers: Math.floor(shoppers),
       children: Math.floor(children),
       jobs: Math.floor(jobs),
+      jobCapacity:Math.floor(jobCapacity),
       income,
       expenses,
       power,

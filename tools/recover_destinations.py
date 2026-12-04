@@ -44,6 +44,7 @@ def recover(root,output):
                 if f'{sink[0]:08x}' in sinks:rows.append(dict(sink=f'{sink[0]:08x}',rule=f'{rule[0]:08x}',keyResource=key[0],bundle=f'{id:08x}' if id is not None else None))
         bindings[asset['id']]=rows
     result=dict(format=1,departureSource=departures['source'],transports=transports,sinks=sinks,bindings=bindings,sources=sources,limitations=['Sink capacity predicates and static base-game bindings do not implement transaction delivery or scheduling.','Nonzero capacity modifiers and unknown sink properties require additional recovery.','Bindings preserve duplicate rows; a sink ID is not a unique delivery-rule identity. Addon overrides are not resolved here.'])
+    if output is None:return result
     output.parent.mkdir(parents=True,exist_ok=True);output.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8',newline='\n');return result
 
 if __name__=='__main__':

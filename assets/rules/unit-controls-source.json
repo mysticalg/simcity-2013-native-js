@@ -1690,6 +1690,48 @@
       }
     }
   },
+  "workforce": {
+    "format": 1,
+    "profiles": {
+      "b5923139-a8a8d19e": {
+        "workerSinkCount": 6,
+        "commonFlags": [
+          {
+            "bit": 8,
+            "value": false
+          },
+          {
+            "bit": 11,
+            "value": false
+          },
+          {
+            "bit": 13,
+            "value": false
+          },
+          {
+            "bit": 15,
+            "value": false
+          },
+          {
+            "bit": 16,
+            "value": false
+          },
+          {
+            "bit": 19,
+            "value": true
+          },
+          {
+            "bit": 20,
+            "value": false
+          },
+          {
+            "bit": 28,
+            "value": false
+          }
+        ]
+      }
+    }
+  },
   "sources": {
     "00b1b104:40e0c700:44f5cf6c": {
       "package": "SimCity-Scripts_287520926.package",
