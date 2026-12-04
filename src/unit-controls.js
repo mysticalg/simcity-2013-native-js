@@ -1,5 +1,5 @@
 import {ResourceBins} from "./bin-rules.js";
-import {runUnitRule} from "./unit-rules.js";
+import {runUnitRule,runUnitRuleChain} from "./unit-rules.js";
 const bit=n=>1n<<BigInt(n);
 function binding(program,asset){
   const value=program?.assets?.[asset];
@@ -34,14 +34,10 @@ export function toggleUnitControls(program,asset,state){
   // if a later attached unit fails its original player-rule chain.
   const trace=[];
   const units=state.units.map(unit=>{
-    const ctx=context(program,unit);let id=program.rootRule,steps=0;
-    while(id!=='00000000'&&id!=='ffffffff'){
-      if(++steps>2||!program.rules[id])throw Error("Unsupported original utility switch continuation");
-      const applied=runUnitRule(program.rules[id],ctx);trace.push({asset:unit.asset,rule:id,ok:applied.ok});
-      if(applied.nextCount!==0&&applied.nextCount!==1)throw Error("Unsupported original utility switch application count");
-      id=applied.nextRule;
-      if(id==='00000000'&&!applied.ok)throw Error("Original utility switch rule refused the action");
-    }
+    const ctx=context(program,unit);
+    const chain=runUnitRuleChain(program.rules,program.rootRule,ctx,{maxSteps:2});
+    trace.push(...chain.trace.map(applied=>({asset:unit.asset,rule:applied.id,ok:applied.ok})));
+    if(!chain.trace.at(-1)?.ok)throw Error("Original utility switch rule refused the action");
     return result(program,unit.asset,ctx);
   });
   const next={format:1,units};validateUnitControls(program,asset,next);return {state:next,trace};

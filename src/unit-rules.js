@@ -201,3 +201,49 @@ export function runUnitRule(rule, context) {
     nextCount: rule.raw[18],
   };
 }
+
+const identity = value => typeof value === 'string' && /^[0-9a-f]{8}$/.test(value);
+const hex = value => value.toString(16).padStart(8,'0');
+
+export class NativeRuleChainError extends Error {
+  constructor(rule, trace, cause) {
+    super(`UnitRule chain stopped at ${rule}: ${cause.message}`,{cause});
+    this.name = 'NativeRuleChainError';
+    this.rule = rule;
+    this.trace = trace;
+  }
+}
+
+// Explicit immediate continuations only. This does not schedule a root, create
+// an agent, choose connections, multiply branch counts or skip an unknown rule.
+export function runUnitRuleChain(rules, root, context, {maxSteps=64}={}) {
+  if (!rules || typeof rules !== 'object' || Array.isArray(rules) || !identity(root) ||
+      !Number.isInteger(maxSteps) || maxSteps < 1 || maxSteps > 4096)
+    throw Error('Invalid native UnitRule chain or execution bound');
+  const trace = [];
+  let next = root;
+  while (next !== '00000000') {
+    try {
+      if (trace.length >= maxSteps) throw Error('Native UnitRule chain execution bound reached');
+      const rule = Object.hasOwn(rules,next) ? rules[next] : null;
+      if (!rule || rule.id !== next) throw Error('Missing original continuation rule');
+      if (!Array.isArray(rule.raw) || rule.raw.length !== 36 ||
+          rule.raw[0] !== parseInt(next,16)) throw Error('Missing matching original chain header');
+      for (const [branch,slot] of [['onSuccessRule',18],['onFailRule',22]]) {
+        const target = rule[branch], count = rule.raw[slot], rawTarget = rule.raw[slot+1];
+        if (!identity(target) || !Number.isInteger(rawTarget) || rawTarget < 0 || rawTarget > 0xffffffff ||
+            target !== hex(rawTarget) || (target !== '00000000' && count !== 1))
+          throw Error('Unsupported native continuation identity or branch count');
+      }
+      const result = runUnitRule(rule,context);
+      trace.push({id:next,...result});
+      if (!identity(result.nextRule)) throw Error('Native UnitRule write did not yield a continuation');
+      next = result.nextRule;
+    } catch (cause) {
+      // Earlier native writes/events are retained. A partial chain is an error,
+      // with its exact stopping identity and completed trace, never success.
+      throw new NativeRuleChainError(next,trace,cause);
+    }
+  }
+  return {trace};
+}

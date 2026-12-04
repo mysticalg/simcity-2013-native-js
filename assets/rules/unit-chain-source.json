@@ -1,0 +1,2931 @@
+{
+  "format": 1,
+  "compiledSource": {
+    "package": "HeroesAndVillains-Scripts_277156632.package",
+    "tgi": "08068aeb:40800201:8a65f150",
+    "sha256": "1ade27c70f180eb29dc5361ae859794b49c6bc77c9b4d185a498431023e3302e"
+  },
+  "matches": [
+    {
+      "name": "RobotTarget_Rule_R",
+      "rule": "1a6a0e76",
+      "byteOffset": 44969,
+      "branches": [
+        {
+          "command": "chain Evacuation_BeginDisasterEvacuation",
+          "kind": "chain",
+          "targetName": "Evacuation_BeginDisasterEvacuation",
+          "target": "4eece7be",
+          "sourceLine": 28,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:2389e3e2",
+        "sha256": "637a2a7fc2bdfa7bce9f2f58cea9c9c046e6579fbe3fa932c155827f3fbcf727"
+      }
+    },
+    {
+      "name": "RobotTarget_Rule_C",
+      "rule": "1a6a0e67",
+      "byteOffset": 45113,
+      "branches": [
+        {
+          "command": "chain Evacuation_BeginDisasterEvacuation",
+          "kind": "chain",
+          "targetName": "Evacuation_BeginDisasterEvacuation",
+          "target": "4eece7be",
+          "sourceLine": 36,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:2389e3e2",
+        "sha256": "637a2a7fc2bdfa7bce9f2f58cea9c9c046e6579fbe3fa932c155827f3fbcf727"
+      }
+    },
+    {
+      "name": "RobotTarget_Rule_I",
+      "rule": "1a6a0e6d",
+      "byteOffset": 45257,
+      "branches": [
+        {
+          "command": "chain Evacuation_BeginDisasterEvacuation",
+          "kind": "chain",
+          "targetName": "Evacuation_BeginDisasterEvacuation",
+          "target": "4eece7be",
+          "sourceLine": 44,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:2389e3e2",
+        "sha256": "637a2a7fc2bdfa7bce9f2f58cea9c9c046e6579fbe3fa932c155827f3fbcf727"
+      }
+    },
+    {
+      "name": "HeroBase_Switch",
+      "rule": "e6081619",
+      "byteOffset": 5705,
+      "branches": [
+        {
+          "command": "onSuccess HeroBase_Switch_On",
+          "kind": "onSuccess",
+          "targetName": "HeroBase_Switch_On",
+          "target": "e0701a77",
+          "sourceLine": 15,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        },
+        {
+          "command": "onFail HeroBase_Switch_Off",
+          "kind": "onFail",
+          "targetName": "HeroBase_Switch_Off",
+          "target": "cf79b58b",
+          "sourceLine": 16,
+          "fields": [
+            "onFailRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:2ec2f2f2",
+        "sha256": "b279745733ca20459256d9e266893c5489b33b9f032a3910816789cab1c36556"
+      }
+    },
+    {
+      "name": "HeroBase_Switch_Off",
+      "rule": "cf79b58b",
+      "byteOffset": 5993,
+      "branches": [
+        {
+          "command": "onSuccess HeroBase_ProcessPrison_Escape",
+          "kind": "onSuccess",
+          "targetName": "HeroBase_ProcessPrison_Escape",
+          "target": "eddef99d",
+          "sourceLine": 28,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:2ec2f2f2",
+        "sha256": "b279745733ca20459256d9e266893c5489b33b9f032a3910816789cab1c36556"
+      }
+    },
+    {
+      "name": "HeroBase_ProcessPrison",
+      "rule": "2339b791",
+      "byteOffset": 6137,
+      "branches": [
+        {
+          "command": "onSuccess HeroBase_ProcessPrison_Escape",
+          "kind": "onSuccess",
+          "targetName": "HeroBase_ProcessPrison_Escape",
+          "target": "eddef99d",
+          "sourceLine": 45,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:2ec2f2f2",
+        "sha256": "b279745733ca20459256d9e266893c5489b33b9f032a3910816789cab1c36556"
+      }
+    },
+    {
+      "name": "HeroBase_ProcessEscape",
+      "rule": "28224a31",
+      "byteOffset": 6425,
+      "branches": [
+        {
+          "command": "onSuccess HeroBase_ProcessEscape_Return",
+          "kind": "onSuccess",
+          "targetName": "HeroBase_ProcessEscape_Return",
+          "target": "aadda5ce",
+          "sourceLine": 66,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:2ec2f2f2",
+        "sha256": "b279745733ca20459256d9e266893c5489b33b9f032a3910816789cab1c36556"
+      }
+    },
+    {
+      "name": "HeroBase_MaxisManReturn",
+      "rule": "534d2ae1",
+      "byteOffset": 6713,
+      "branches": [
+        {
+          "command": "chain HeroBase_MaxisManReturn_EmptyHeroPoints",
+          "kind": "chain",
+          "targetName": "HeroBase_MaxisManReturn_EmptyHeroPoints",
+          "target": "f1b3f9c6",
+          "sourceLine": 90,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:2ec2f2f2",
+        "sha256": "b279745733ca20459256d9e266893c5489b33b9f032a3910816789cab1c36556"
+      }
+    },
+    {
+      "name": "HeroBase_MaxisManReturn_EmptyHeroPoints",
+      "rule": "f1b3f9c6",
+      "byteOffset": 6857,
+      "branches": [
+        {
+          "command": "chain HeroBase_MaxisManReturn_EmptyHeroPoints_FromCriminals",
+          "kind": "chain",
+          "targetName": "HeroBase_MaxisManReturn_EmptyHeroPoints_FromCriminals",
+          "target": "dcc27449",
+          "sourceLine": 97,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:2ec2f2f2",
+        "sha256": "b279745733ca20459256d9e266893c5489b33b9f032a3910816789cab1c36556"
+      }
+    },
+    {
+      "name": "HeroBase_MaxisManReturn_EmptyHeroPoints_FromCriminals",
+      "rule": "dcc27449",
+      "byteOffset": 7001,
+      "branches": [
+        {
+          "command": "chain HeroBase_MaxisManReturn_EmptyHeroTrackingPoints",
+          "kind": "chain",
+          "targetName": "HeroBase_MaxisManReturn_EmptyHeroTrackingPoints",
+          "target": "b4ff5f1d",
+          "sourceLine": 104,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:2ec2f2f2",
+        "sha256": "b279745733ca20459256d9e266893c5489b33b9f032a3910816789cab1c36556"
+      }
+    },
+    {
+      "name": "HeroBase_MaxisManReturn_EmptyHeroTrackingPoints",
+      "rule": "b4ff5f1d",
+      "byteOffset": 7145,
+      "branches": [
+        {
+          "command": "chain HeroBase_MaxisManReturn_CheckGarageUnlock",
+          "kind": "chain",
+          "targetName": "HeroBase_MaxisManReturn_CheckGarageUnlock",
+          "target": "24f13c03",
+          "sourceLine": 111,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:2ec2f2f2",
+        "sha256": "b279745733ca20459256d9e266893c5489b33b9f032a3910816789cab1c36556"
+      }
+    },
+    {
+      "name": "HeroBase_MaxisManReturn_CheckGarageUnlock",
+      "rule": "24f13c03",
+      "byteOffset": 7289,
+      "branches": [
+        {
+          "command": "chain HeroBase_MaxisManReturn_CheckReticulatorUnlock",
+          "kind": "chain",
+          "targetName": "HeroBase_MaxisManReturn_CheckReticulatorUnlock",
+          "target": "fafb955a",
+          "sourceLine": 119,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:2ec2f2f2",
+        "sha256": "b279745733ca20459256d9e266893c5489b33b9f032a3910816789cab1c36556"
+      }
+    },
+    {
+      "name": "HeroBase_MaxisManReturn_CheckReticulatorUnlock",
+      "rule": "fafb955a",
+      "byteOffset": 7433,
+      "branches": [
+        {
+          "command": "chain HeroBase_MaxisManReturn_ImprisonDrVu",
+          "kind": "chain",
+          "targetName": "HeroBase_MaxisManReturn_ImprisonDrVu",
+          "target": "6cb6500e",
+          "sourceLine": 126,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:2ec2f2f2",
+        "sha256": "b279745733ca20459256d9e266893c5489b33b9f032a3910816789cab1c36556"
+      }
+    },
+    {
+      "name": "HeroBase_MaxisManSummonToNeedsAmbulance",
+      "rule": "a017997a",
+      "byteOffset": 7721,
+      "branches": [
+        {
+          "command": "onSuccess HeroBase_MaxisManSendToNeedsAmbulance",
+          "kind": "onSuccess",
+          "targetName": "HeroBase_MaxisManSendToNeedsAmbulance",
+          "target": "45c15d55",
+          "sourceLine": 148,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:2ec2f2f2",
+        "sha256": "b279745733ca20459256d9e266893c5489b33b9f032a3910816789cab1c36556"
+      }
+    },
+    {
+      "name": "VillainGarage_Switch",
+      "rule": "1830164c",
+      "byteOffset": 41537,
+      "branches": [
+        {
+          "command": "onSuccess VillainGarage_Switch_On",
+          "kind": "onSuccess",
+          "targetName": "VillainGarage_Switch_On",
+          "target": "3dcd8ca4",
+          "sourceLine": 21,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        },
+        {
+          "command": "onFail VillainGarage_Switch_Off",
+          "kind": "onFail",
+          "targetName": "VillainGarage_Switch_Off",
+          "target": "f69472a2",
+          "sourceLine": 22,
+          "fields": [
+            "onFailRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:3ef3df2d",
+        "sha256": "717679457362f390d3ba7b8f5c0f7d09e84a4e3b87fc53f32d1c217b2f0e713e"
+      }
+    },
+    {
+      "name": "VillainGarage_DrVu_Patrol",
+      "rule": "e5dae67e",
+      "byteOffset": 41969,
+      "branches": [
+        {
+          "command": "onSuccess VillainGarage_DrVu_Patrol_Send",
+          "kind": "onSuccess",
+          "targetName": "VillainGarage_DrVu_Patrol_Send",
+          "target": "ecde97c3",
+          "sourceLine": 53,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:3ef3df2d",
+        "sha256": "717679457362f390d3ba7b8f5c0f7d09e84a4e3b87fc53f32d1c217b2f0e713e"
+      }
+    },
+    {
+      "name": "VillainGarage_DrVuReturn",
+      "rule": "1a7bd5b3",
+      "byteOffset": 42305,
+      "branches": [
+        {
+          "command": "onSuccess VillainGarage_DrVuReturn_SendToBase",
+          "kind": "onSuccess",
+          "targetName": "VillainGarage_DrVuReturn_SendToBase",
+          "target": "d8a222ac",
+          "sourceLine": 67,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:3ef3df2d",
+        "sha256": "717679457362f390d3ba7b8f5c0f7d09e84a4e3b87fc53f32d1c217b2f0e713e"
+      }
+    },
+    {
+      "name": "VillainGarage_DrVuReturn_SendToBase",
+      "rule": "d8a222ac",
+      "byteOffset": 42449,
+      "branches": [
+        {
+          "command": "chain VillainGarage_DrVuReturn_SendXP",
+          "kind": "chain",
+          "targetName": "VillainGarage_DrVuReturn_SendXP",
+          "target": "49230168",
+          "sourceLine": 74,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:3ef3df2d",
+        "sha256": "717679457362f390d3ba7b8f5c0f7d09e84a4e3b87fc53f32d1c217b2f0e713e"
+      }
+    },
+    {
+      "name": "VillainGarage_DrVuReturn_SendXP",
+      "rule": "49230168",
+      "byteOffset": 42593,
+      "branches": [
+        {
+          "command": "chain VillainGarage_DrVuReturn_CheckLabUnlock",
+          "kind": "chain",
+          "targetName": "VillainGarage_DrVuReturn_CheckLabUnlock",
+          "target": "77b70393",
+          "sourceLine": 81,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:3ef3df2d",
+        "sha256": "717679457362f390d3ba7b8f5c0f7d09e84a4e3b87fc53f32d1c217b2f0e713e"
+      }
+    },
+    {
+      "name": "HeroGarage_Switch",
+      "rule": "0354ee41",
+      "byteOffset": 8213,
+      "branches": [
+        {
+          "command": "onSuccess HeroGarage_Switch_On",
+          "kind": "onSuccess",
+          "targetName": "HeroGarage_Switch_On",
+          "target": "452ec0bf",
+          "sourceLine": 9,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        },
+        {
+          "command": "onFail HeroGarage_Switch_Off",
+          "kind": "onFail",
+          "targetName": "HeroGarage_Switch_Off",
+          "target": "9f996073",
+          "sourceLine": 10,
+          "fields": [
+            "onFailRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:3f4ffdfa",
+        "sha256": "2015b9edec78193094b4ffefb7051fb99bb6b32146d28694ea83e3a916ef5749"
+      }
+    },
+    {
+      "name": "HeroGarage_Switch_On",
+      "rule": "452ec0bf",
+      "byteOffset": 8357,
+      "branches": [
+        {
+          "command": "onSuccess HeroGarage_Switch_On_Base_1",
+          "kind": "onSuccess",
+          "targetName": "HeroGarage_Switch_On_Base_1",
+          "target": "2a13383d",
+          "sourceLine": 17,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:3f4ffdfa",
+        "sha256": "2015b9edec78193094b4ffefb7051fb99bb6b32146d28694ea83e3a916ef5749"
+      }
+    },
+    {
+      "name": "HeroGarage_Switch_On_Base_1",
+      "rule": "2a13383d",
+      "byteOffset": 8501,
+      "branches": [
+        {
+          "command": "chain HeroGarage_Switch_On_Base_2",
+          "kind": "chain",
+          "targetName": "HeroGarage_Switch_On_Base_2",
+          "target": "2a13383e",
+          "sourceLine": 23,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:3f4ffdfa",
+        "sha256": "2015b9edec78193094b4ffefb7051fb99bb6b32146d28694ea83e3a916ef5749"
+      }
+    },
+    {
+      "name": "HeroGarage_Switch_On_Base_2",
+      "rule": "2a13383e",
+      "byteOffset": 8645,
+      "branches": [
+        {
+          "command": "chain HeroGarage_Switch_On_Base_3",
+          "kind": "chain",
+          "targetName": "HeroGarage_Switch_On_Base_3",
+          "target": "2a13383f",
+          "sourceLine": 28,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:3f4ffdfa",
+        "sha256": "2015b9edec78193094b4ffefb7051fb99bb6b32146d28694ea83e3a916ef5749"
+      }
+    },
+    {
+      "name": "HeroGarage_MaxisManReturn",
+      "rule": "396d08a9",
+      "byteOffset": 9077,
+      "branches": [
+        {
+          "command": "onSuccess HeroGarage_MaxisManReturn_EmptyHeroPoints",
+          "kind": "onSuccess",
+          "targetName": "HeroGarage_MaxisManReturn_EmptyHeroPoints",
+          "target": "cace792e",
+          "sourceLine": 52,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:3f4ffdfa",
+        "sha256": "2015b9edec78193094b4ffefb7051fb99bb6b32146d28694ea83e3a916ef5749"
+      }
+    },
+    {
+      "name": "HeroGarage_MaxisManReturn_EmptyHeroPoints",
+      "rule": "cace792e",
+      "byteOffset": 9221,
+      "branches": [
+        {
+          "command": "chain HeroGarage_MaxisManReturn_EmptyHeroPoints_FromCriminals",
+          "kind": "chain",
+          "targetName": "HeroGarage_MaxisManReturn_EmptyHeroPoints_FromCriminals",
+          "target": "954aef71",
+          "sourceLine": 59,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:3f4ffdfa",
+        "sha256": "2015b9edec78193094b4ffefb7051fb99bb6b32146d28694ea83e3a916ef5749"
+      }
+    },
+    {
+      "name": "HeroGarage_MaxisManReturn_EmptyHeroPoints_FromCriminals",
+      "rule": "954aef71",
+      "byteOffset": 9365,
+      "branches": [
+        {
+          "command": "chain HeroGarage_MaxisManReturn_EmptyHeroTrackingPoints",
+          "kind": "chain",
+          "targetName": "HeroGarage_MaxisManReturn_EmptyHeroTrackingPoints",
+          "target": "88030fb5",
+          "sourceLine": 66,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:3f4ffdfa",
+        "sha256": "2015b9edec78193094b4ffefb7051fb99bb6b32146d28694ea83e3a916ef5749"
+      }
+    },
+    {
+      "name": "HeroGarage_MaxisManReturn_EmptyHeroTrackingPoints",
+      "rule": "88030fb5",
+      "byteOffset": 9509,
+      "branches": [
+        {
+          "command": "chain HeroGarage_MaxisManReturn_CheckReticulatorUnlock",
+          "kind": "chain",
+          "targetName": "HeroGarage_MaxisManReturn_CheckReticulatorUnlock",
+          "target": "635d7f92",
+          "sourceLine": 73,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:3f4ffdfa",
+        "sha256": "2015b9edec78193094b4ffefb7051fb99bb6b32146d28694ea83e3a916ef5749"
+      }
+    },
+    {
+      "name": "HeroGarage_MaxisManReturn_CheckReticulatorUnlock",
+      "rule": "635d7f92",
+      "byteOffset": 9653,
+      "branches": [
+        {
+          "command": "chain HeroGarage_MaxisManReturn_TestDrVuImprisoned",
+          "kind": "chain",
+          "targetName": "HeroGarage_MaxisManReturn_TestDrVuImprisoned",
+          "target": "56789751",
+          "sourceLine": 81,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:3f4ffdfa",
+        "sha256": "2015b9edec78193094b4ffefb7051fb99bb6b32146d28694ea83e3a916ef5749"
+      }
+    },
+    {
+      "name": "HeroGarage_MaxisManReturn_TestDrVuImprisoned",
+      "rule": "56789751",
+      "byteOffset": 9797,
+      "branches": [
+        {
+          "command": "onSuccess HeroGarage_MaxisManReturn_TransferDrVuImprisoned",
+          "kind": "onSuccess",
+          "targetName": "HeroGarage_MaxisManReturn_TransferDrVuImprisoned",
+          "target": "24b29eb4",
+          "sourceLine": 87,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        },
+        {
+          "command": "onFail HeroGarage_MaxisManReturn_SendToBase",
+          "kind": "onFail",
+          "targetName": "HeroGarage_MaxisManReturn_SendToBase",
+          "target": "46c8933e",
+          "sourceLine": 88,
+          "fields": [
+            "onFailRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:3f4ffdfa",
+        "sha256": "2015b9edec78193094b4ffefb7051fb99bb6b32146d28694ea83e3a916ef5749"
+      }
+    },
+    {
+      "name": "HeroGarage_MaxisManReturn_TransferDrVuImprisoned",
+      "rule": "24b29eb4",
+      "byteOffset": 9941,
+      "branches": [
+        {
+          "command": "chain HeroGarage_MaxisManReturn_SendToBase",
+          "kind": "chain",
+          "targetName": "HeroGarage_MaxisManReturn_SendToBase",
+          "target": "46c8933e",
+          "sourceLine": 94,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:3f4ffdfa",
+        "sha256": "2015b9edec78193094b4ffefb7051fb99bb6b32146d28694ea83e3a916ef5749"
+      }
+    },
+    {
+      "name": "HeroReticulator_Switch",
+      "rule": "117b4044",
+      "byteOffset": 11501,
+      "branches": [
+        {
+          "command": "onSuccess HeroReticulator_Switch_On",
+          "kind": "onSuccess",
+          "targetName": "HeroReticulator_Switch_On",
+          "target": "29d380dc",
+          "sourceLine": 7,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        },
+        {
+          "command": "onFail HeroReticulator_Switch_Off",
+          "kind": "onFail",
+          "targetName": "HeroReticulator_Switch_Off",
+          "target": "abf3cdda",
+          "sourceLine": 8,
+          "fields": [
+            "onFailRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:570cb3c5",
+        "sha256": "491151ce9f95c9dd44cbbd23050185b925fba3cbf0bd3e3d3befe1b00c12fd78"
+      }
+    },
+    {
+      "name": "HeroReticulator_MaxisManReturn",
+      "rule": "8669ac18",
+      "byteOffset": 13169,
+      "branches": [
+        {
+          "command": "onSuccess HeroReticulator_MaxisManReturn_EmptyHeroPoints",
+          "kind": "onSuccess",
+          "targetName": "HeroReticulator_MaxisManReturn_EmptyHeroPoints",
+          "target": "b2d66f73",
+          "sourceLine": 81,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:570cb3c5",
+        "sha256": "491151ce9f95c9dd44cbbd23050185b925fba3cbf0bd3e3d3befe1b00c12fd78"
+      }
+    },
+    {
+      "name": "HeroReticulator_MaxisManReturn_EmptyHeroPoints",
+      "rule": "b2d66f73",
+      "byteOffset": 13313,
+      "branches": [
+        {
+          "command": "chain HeroReticulator_MaxisManReturn_EmptyTrackingPoints",
+          "kind": "chain",
+          "targetName": "HeroReticulator_MaxisManReturn_EmptyTrackingPoints",
+          "target": "91ebbc28",
+          "sourceLine": 88,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:570cb3c5",
+        "sha256": "491151ce9f95c9dd44cbbd23050185b925fba3cbf0bd3e3d3befe1b00c12fd78"
+      }
+    },
+    {
+      "name": "HeroReticulator_MaxisManReturn_EmptyTrackingPoints",
+      "rule": "91ebbc28",
+      "byteOffset": 13457,
+      "branches": [
+        {
+          "command": "chain HeroReticulator_MaxisManReturn_TestDrVuImprisoned",
+          "kind": "chain",
+          "targetName": "HeroReticulator_MaxisManReturn_TestDrVuImprisoned",
+          "target": "9bab09ee",
+          "sourceLine": 93,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:570cb3c5",
+        "sha256": "491151ce9f95c9dd44cbbd23050185b925fba3cbf0bd3e3d3befe1b00c12fd78"
+      }
+    },
+    {
+      "name": "HeroReticulator_MaxisManReturn_TestDrVuImprisoned",
+      "rule": "9bab09ee",
+      "byteOffset": 13601,
+      "branches": [
+        {
+          "command": "onSuccess HeroReticulator_MaxisManReturn_TransferDrVuImprisoned",
+          "kind": "onSuccess",
+          "targetName": "HeroReticulator_MaxisManReturn_TransferDrVuImprisoned",
+          "target": "17df9fc3",
+          "sourceLine": 100,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        },
+        {
+          "command": "onFail HeroReticulator_MaxisManReturn_SendToBase",
+          "kind": "onFail",
+          "targetName": "HeroReticulator_MaxisManReturn_SendToBase",
+          "target": "464c4ded",
+          "sourceLine": 101,
+          "fields": [
+            "onFailRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:570cb3c5",
+        "sha256": "491151ce9f95c9dd44cbbd23050185b925fba3cbf0bd3e3d3befe1b00c12fd78"
+      }
+    },
+    {
+      "name": "HeroReticulator_MaxisManReturn_TransferDrVuImprisoned",
+      "rule": "17df9fc3",
+      "byteOffset": 13745,
+      "branches": [
+        {
+          "command": "chain HeroReticulator_MaxisManReturn_SendToBase",
+          "kind": "chain",
+          "targetName": "HeroReticulator_MaxisManReturn_SendToBase",
+          "target": "464c4ded",
+          "sourceLine": 107,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:570cb3c5",
+        "sha256": "491151ce9f95c9dd44cbbd23050185b925fba3cbf0bd3e3d3befe1b00c12fd78"
+      }
+    },
+    {
+      "name": "VillainBase_Switch",
+      "rule": "e40db9d0",
+      "byteOffset": 27533,
+      "branches": [
+        {
+          "command": "onSuccess VillainBase_Switch_On",
+          "kind": "onSuccess",
+          "targetName": "VillainBase_Switch_On",
+          "target": "a83022b8",
+          "sourceLine": 16,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        },
+        {
+          "command": "onFail VillainBase_Switch_Off",
+          "kind": "onFail",
+          "targetName": "VillainBase_Switch_Off",
+          "target": "73c69b76",
+          "sourceLine": 17,
+          "fields": [
+            "onFailRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:573ad901",
+        "sha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7"
+      }
+    },
+    {
+      "name": "VillainBase_ConvertToHenchmen",
+      "rule": "bb80d0ae",
+      "byteOffset": 27965,
+      "branches": [
+        {
+          "command": "onSuccess VillainBase_ConvertToHenchmen_AddToCrimeMap",
+          "kind": "onSuccess",
+          "targetName": "VillainBase_ConvertToHenchmen_AddToCrimeMap",
+          "target": "9cdba2a1",
+          "sourceLine": 38,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:573ad901",
+        "sha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7"
+      }
+    },
+    {
+      "name": "VillainBase_ConvertToHenchmen_AddToCrimeMap",
+      "rule": "9cdba2a1",
+      "byteOffset": 28109,
+      "branches": [
+        {
+          "command": "chain VillainBase_ConvertToHenchmen_CountHenchmen",
+          "kind": "chain",
+          "targetName": "VillainBase_ConvertToHenchmen_CountHenchmen",
+          "target": "1222a056",
+          "sourceLine": 45,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:573ad901",
+        "sha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7"
+      }
+    },
+    {
+      "name": "VillainBase_ConvertToHenchmen_CountHenchmen",
+      "rule": "1222a056",
+      "byteOffset": 28253,
+      "branches": [
+        {
+          "command": "chain VillainBase_ConvertToHenchmen_CountAbsentHenchmen",
+          "kind": "chain",
+          "targetName": "VillainBase_ConvertToHenchmen_CountAbsentHenchmen",
+          "target": "cc9efff5",
+          "sourceLine": 52,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:573ad901",
+        "sha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7"
+      }
+    },
+    {
+      "name": "VillainBase_ConvertToHenchmen_CountAbsentHenchmen",
+      "rule": "cc9efff5",
+      "byteOffset": 28397,
+      "branches": [
+        {
+          "command": "chain VillainBase_ConvertToHenchmen_25Percent",
+          "kind": "chain",
+          "targetName": "VillainBase_ConvertToHenchmen_25Percent",
+          "target": "ad153635",
+          "sourceLine": 58,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:573ad901",
+        "sha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7"
+      }
+    },
+    {
+      "name": "VillainBase_ConvertToHenchmen_25Percent",
+      "rule": "ad153635",
+      "byteOffset": 28541,
+      "branches": [
+        {
+          "command": "onSuccess VillainBase_ConvertToHenchmen_Violence",
+          "kind": "onSuccess",
+          "targetName": "VillainBase_ConvertToHenchmen_Violence",
+          "target": "f89be55e",
+          "sourceLine": 64,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        },
+        {
+          "command": "onFail VillainBase_ConvertToHenchmen_56Percent",
+          "kind": "onFail",
+          "targetName": "VillainBase_ConvertToHenchmen_56Percent",
+          "target": "27810d63",
+          "sourceLine": 65,
+          "fields": [
+            "onFailRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:573ad901",
+        "sha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7"
+      }
+    },
+    {
+      "name": "VillainBase_ConvertToHenchmen_56Percent",
+      "rule": "27810d63",
+      "byteOffset": 28685,
+      "branches": [
+        {
+          "command": "onSuccess VillainBase_ConvertToHenchmen_Thief",
+          "kind": "onSuccess",
+          "targetName": "VillainBase_ConvertToHenchmen_Thief",
+          "target": "20961c3f",
+          "sourceLine": 71,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        },
+        {
+          "command": "onFail VillainBase_ConvertToHenchmen_9Percent",
+          "kind": "onFail",
+          "targetName": "VillainBase_ConvertToHenchmen_9Percent",
+          "target": "f3bcc941",
+          "sourceLine": 72,
+          "fields": [
+            "onFailRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:573ad901",
+        "sha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7"
+      }
+    },
+    {
+      "name": "VillainBase_ConvertToHenchmen_9Percent",
+      "rule": "f3bcc941",
+      "byteOffset": 28829,
+      "branches": [
+        {
+          "command": "onSuccess VillainBase_ConvertToHenchmen_WhiteCollar",
+          "kind": "onSuccess",
+          "targetName": "VillainBase_ConvertToHenchmen_WhiteCollar",
+          "target": "1f70f833",
+          "sourceLine": 78,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        },
+        {
+          "command": "onFail VillainBase_ConvertToHenchmen_Vandal",
+          "kind": "onFail",
+          "targetName": "VillainBase_ConvertToHenchmen_Vandal",
+          "target": "5f06293b",
+          "sourceLine": 79,
+          "fields": [
+            "onFailRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:573ad901",
+        "sha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7"
+      }
+    },
+    {
+      "name": "VillainBase_SendHenchmen",
+      "rule": "2cdc7bfa",
+      "byteOffset": 33725,
+      "branches": [
+        {
+          "command": "onSuccess VillainBase_CheckCriminalsForSend",
+          "kind": "onSuccess",
+          "targetName": "VillainBase_CheckCriminalsForSend",
+          "target": "dfa333f9",
+          "sourceLine": 172,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:573ad901",
+        "sha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7"
+      }
+    },
+    {
+      "name": "VillainBase_CheckCriminalsForSend",
+      "rule": "dfa333f9",
+      "byteOffset": 33869,
+      "branches": [
+        {
+          "command": "onSuccess VillainBase_SendCriminalType_CriminalArsonistLight",
+          "kind": "onSuccess",
+          "targetName": "VillainBase_SendCriminalType_CriminalArsonistLight",
+          "target": "2822bbe6",
+          "sourceLine": 179,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:573ad901",
+        "sha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7"
+      }
+    },
+    {
+      "name": "VillainBase_ProcessEscape",
+      "rule": "6082ec3e",
+      "byteOffset": 37181,
+      "branches": [
+        {
+          "command": "onSuccess VillainBase_ProcessEscape_Return",
+          "kind": "onSuccess",
+          "targetName": "VillainBase_ProcessEscape_Return",
+          "target": "7ee36d2f",
+          "sourceLine": 305,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:573ad901",
+        "sha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7"
+      }
+    },
+    {
+      "name": "VillainBase_AbsorbCriminal",
+      "rule": "812fdeac",
+      "byteOffset": 37613,
+      "branches": [
+        {
+          "command": "onSuccess VillainBase_AbsorbCriminal_RemoveCriminalHome",
+          "kind": "onSuccess",
+          "targetName": "VillainBase_AbsorbCriminal_RemoveCriminalHome",
+          "target": "d048e379",
+          "sourceLine": 326,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:573ad901",
+        "sha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7"
+      }
+    },
+    {
+      "name": "VillainBase_AbsorbCriminal_RemoveCriminalHome",
+      "rule": "d048e379",
+      "byteOffset": 37757,
+      "branches": [
+        {
+          "command": "chain VillainBase_AbsorbCriminal_CheckAgent",
+          "kind": "chain",
+          "targetName": "VillainBase_AbsorbCriminal_CheckAgent",
+          "target": "da48da30",
+          "sourceLine": 332,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:573ad901",
+        "sha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7"
+      }
+    },
+    {
+      "name": "VillainBase_AbsorbCriminal_CheckAgent",
+      "rule": "da48da30",
+      "byteOffset": 37901,
+      "branches": [
+        {
+          "command": "onSuccess VillainBase_AbsorbCriminalXP",
+          "kind": "onSuccess",
+          "targetName": "VillainBase_AbsorbCriminalXP",
+          "target": "0a183f84",
+          "sourceLine": 340,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        },
+        {
+          "command": "onFail VillainBase_AbsorbCriminal_RemoveHenchman",
+          "kind": "onFail",
+          "targetName": "VillainBase_AbsorbCriminal_RemoveHenchman",
+          "target": "3d2f4dfb",
+          "sourceLine": 341,
+          "fields": [
+            "onFailRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:573ad901",
+        "sha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7"
+      }
+    },
+    {
+      "name": "VillainBase_AbsorbCriminalXP",
+      "rule": "0a183f84",
+      "byteOffset": 38189,
+      "branches": [
+        {
+          "command": "onSuccess VillainBase_AbsorbCriminalXP_Apply",
+          "kind": "onSuccess",
+          "targetName": "VillainBase_AbsorbCriminalXP_Apply",
+          "target": "05eeb8a5",
+          "sourceLine": 353,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        },
+        {
+          "command": "onFail VillainBase_AbsorbCriminal_CriminalShoplifter",
+          "kind": "onFail",
+          "targetName": "VillainBase_AbsorbCriminal_CriminalShoplifter",
+          "target": "a802f9b2",
+          "sourceLine": 354,
+          "fields": [
+            "onFailRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:573ad901",
+        "sha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7"
+      }
+    },
+    {
+      "name": "VillainBase_AbsorbCriminalXP_Apply",
+      "rule": "05eeb8a5",
+      "byteOffset": 38333,
+      "branches": [
+        {
+          "command": "chain VillainBase_AbsorbCriminalXP_ClearTemp",
+          "kind": "chain",
+          "targetName": "VillainBase_AbsorbCriminalXP_ClearTemp",
+          "target": "8a399ab4",
+          "sourceLine": 360,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:573ad901",
+        "sha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7"
+      }
+    },
+    {
+      "name": "VillainBase_AbsorbCriminalXP_ClearTemp",
+      "rule": "8a399ab4",
+      "byteOffset": 38477,
+      "branches": [
+        {
+          "command": "chain VillainBase_AbsorbCriminal_CriminalShoplifter",
+          "kind": "chain",
+          "targetName": "VillainBase_AbsorbCriminal_CriminalShoplifter",
+          "target": "a802f9b2",
+          "sourceLine": 366,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:573ad901",
+        "sha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7"
+      }
+    },
+    {
+      "name": "VillainBase_CheckUnlocks",
+      "rule": "dd57855b",
+      "byteOffset": 39773,
+      "branches": [
+        {
+          "command": "chain VillainBase_CheckUnlocks_2",
+          "kind": "chain",
+          "targetName": "VillainBase_CheckUnlocks_2",
+          "target": "e828d908",
+          "sourceLine": 403,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:573ad901",
+        "sha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7"
+      }
+    },
+    {
+      "name": "VillainBase_CheckRelocks",
+      "rule": "db28cde9",
+      "byteOffset": 40061,
+      "branches": [
+        {
+          "command": "onSuccess VillainBase_CheckRelocks_2",
+          "kind": "onSuccess",
+          "targetName": "VillainBase_CheckRelocks_2",
+          "target": "50af27ce",
+          "sourceLine": 416,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        },
+        {
+          "command": "onFail VillainBase_Relock_1",
+          "kind": "onFail",
+          "targetName": "VillainBase_Relock_1",
+          "target": "f674c6d6",
+          "sourceLine": 417,
+          "fields": [
+            "onFailRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:573ad901",
+        "sha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7"
+      }
+    },
+    {
+      "name": "VillainBase_Relock_1",
+      "rule": "f674c6d6",
+      "byteOffset": 40205,
+      "branches": [
+        {
+          "command": "chain VillainBase_CheckRelocks_2",
+          "kind": "chain",
+          "targetName": "VillainBase_CheckRelocks_2",
+          "target": "50af27ce",
+          "sourceLine": 423,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:573ad901",
+        "sha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7"
+      }
+    },
+    {
+      "name": "VillainBase_CheckRelocks_2",
+      "rule": "50af27ce",
+      "byteOffset": 40349,
+      "branches": [
+        {
+          "command": "onFail VillainBase_Relock_2",
+          "kind": "onFail",
+          "targetName": "VillainBase_Relock_2",
+          "target": "f674c6d5",
+          "sourceLine": 430,
+          "fields": [
+            "onFailRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:573ad901",
+        "sha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7"
+      }
+    },
+    {
+      "name": "VillainBase_FightMaxisMan",
+      "rule": "1a65f588",
+      "byteOffset": 40637,
+      "branches": [
+        {
+          "command": "onSuccess VillainBase_FightMaxisMan_Lose",
+          "kind": "onSuccess",
+          "targetName": "VillainBase_FightMaxisMan_Lose",
+          "target": "7f3acba8",
+          "sourceLine": 446,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:573ad901",
+        "sha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7"
+      }
+    },
+    {
+      "name": "VillainBase_FightMaxisMan_Lose",
+      "rule": "7f3acba8",
+      "byteOffset": 40781,
+      "branches": [
+        {
+          "command": "chain VillainBase_FightMaxisMan_Return",
+          "kind": "chain",
+          "targetName": "VillainBase_FightMaxisMan_Return",
+          "target": "cf82cfa5",
+          "sourceLine": 456,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:573ad901",
+        "sha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7"
+      }
+    },
+    {
+      "name": "VillainBase_FightMaxisMan_Return",
+      "rule": "cf82cfa5",
+      "byteOffset": 40925,
+      "branches": [
+        {
+          "command": "chain VillainBase_FightMaxisMan_ClearHenchmen",
+          "kind": "chain",
+          "targetName": "VillainBase_FightMaxisMan_ClearHenchmen",
+          "target": "c32ba722",
+          "sourceLine": 463,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:573ad901",
+        "sha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7"
+      }
+    },
+    {
+      "name": "HeroEmergencyResponse_CrimeInProgress",
+      "rule": "acda8c72",
+      "byteOffset": 14033,
+      "branches": [
+        {
+          "command": "onSuccess HeroEmergencyResponse_Crime_TestForZombies",
+          "kind": "onSuccess",
+          "targetName": "HeroEmergencyResponse_Crime_TestForZombies",
+          "target": "5d843c77",
+          "sourceLine": 9,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:766099d1",
+        "sha256": "6383d18d66847721ce73c3e66fd4ecb96e4d6fa82ab5d6871d5c2c6f854a3648"
+      }
+    },
+    {
+      "name": "HeroEmergencyResponse_Crime_TestForZombies",
+      "rule": "5d843c77",
+      "byteOffset": 14177,
+      "branches": [
+        {
+          "command": "onSuccess HeroEmergencyResponse_Crime_ClearZombies",
+          "kind": "onSuccess",
+          "targetName": "HeroEmergencyResponse_Crime_ClearZombies",
+          "target": "c7380091",
+          "sourceLine": 18,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        },
+        {
+          "command": "onFail HeroEmergencyResponse_Crime_TestForCriminal",
+          "kind": "onFail",
+          "targetName": "HeroEmergencyResponse_Crime_TestForCriminal",
+          "target": "4a9c2a49",
+          "sourceLine": 19,
+          "fields": [
+            "onFailRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:766099d1",
+        "sha256": "6383d18d66847721ce73c3e66fd4ecb96e4d6fa82ab5d6871d5c2c6f854a3648"
+      }
+    },
+    {
+      "name": "HeroEmergencyResponse_Crime_ClearZombies",
+      "rule": "c7380091",
+      "byteOffset": 14321,
+      "branches": [
+        {
+          "command": "chain HeroEmergencyResponse_ReturnMaxisMan",
+          "kind": "chain",
+          "targetName": "HeroEmergencyResponse_ReturnMaxisMan",
+          "target": "6ed8a6e0",
+          "sourceLine": 26,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:766099d1",
+        "sha256": "6383d18d66847721ce73c3e66fd4ecb96e4d6fa82ab5d6871d5c2c6f854a3648"
+      }
+    },
+    {
+      "name": "HeroEmergencyResponse_Crime_TestForCriminal",
+      "rule": "4a9c2a49",
+      "byteOffset": 14465,
+      "branches": [
+        {
+          "command": "onSuccess HeroEmergencyResponse_Crime_RemoveCrimeMap",
+          "kind": "onSuccess",
+          "targetName": "HeroEmergencyResponse_Crime_RemoveCrimeMap",
+          "target": "17216615",
+          "sourceLine": 42,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        },
+        {
+          "command": "onFail HeroEmergencyResponse_Crime_FailToFindCrime",
+          "kind": "onFail",
+          "targetName": "HeroEmergencyResponse_Crime_FailToFindCrime",
+          "target": "bb3de4f3",
+          "sourceLine": 44,
+          "fields": [
+            "onFailRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:766099d1",
+        "sha256": "6383d18d66847721ce73c3e66fd4ecb96e4d6fa82ab5d6871d5c2c6f854a3648"
+      }
+    },
+    {
+      "name": "HeroEmergencyResponse_Crime_FailToFindCrime",
+      "rule": "bb3de4f3",
+      "byteOffset": 14609,
+      "branches": [
+        {
+          "command": "chain HeroEmergencyResponse_ReturnMaxisMan",
+          "kind": "chain",
+          "targetName": "HeroEmergencyResponse_ReturnMaxisMan",
+          "target": "6ed8a6e0",
+          "sourceLine": 51,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:766099d1",
+        "sha256": "6383d18d66847721ce73c3e66fd4ecb96e4d6fa82ab5d6871d5c2c6f854a3648"
+      }
+    },
+    {
+      "name": "HeroEmergencyResponse_Crime_RemoveCrimeMap",
+      "rule": "17216615",
+      "byteOffset": 14753,
+      "branches": [
+        {
+          "command": "chain HeroEmergencyResponse_Crime_Capture_CriminalShoplifter",
+          "kind": "chain",
+          "targetName": "HeroEmergencyResponse_Crime_Capture_CriminalShoplifter",
+          "target": "ee643841",
+          "sourceLine": 59,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:766099d1",
+        "sha256": "6383d18d66847721ce73c3e66fd4ecb96e4d6fa82ab5d6871d5c2c6f854a3648"
+      }
+    },
+    {
+      "name": "HeroEmergencyResponse_Crime_DepositAtJail",
+      "rule": "a64e29e6",
+      "byteOffset": 21617,
+      "branches": [
+        {
+          "command": "onSuccess HeroEmergencyResponse_Crime_DepositAtJail_TransferCriminal",
+          "kind": "onSuccess",
+          "targetName": "HeroEmergencyResponse_Crime_DepositAtJail_TransferCriminal",
+          "target": "eaf34f2f",
+          "sourceLine": 152,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:766099d1",
+        "sha256": "6383d18d66847721ce73c3e66fd4ecb96e4d6fa82ab5d6871d5c2c6f854a3648"
+      }
+    },
+    {
+      "name": "HeroEmergencyResponse_Crime_DepositAtJail_TransferCriminal",
+      "rule": "eaf34f2f",
+      "byteOffset": 21761,
+      "branches": [
+        {
+          "command": "chain HeroEmergencyResponse_Crime_DepositAtFullJail",
+          "kind": "chain",
+          "targetName": "HeroEmergencyResponse_Crime_DepositAtFullJail",
+          "target": "6b1850fd",
+          "sourceLine": 163,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:766099d1",
+        "sha256": "6383d18d66847721ce73c3e66fd4ecb96e4d6fa82ab5d6871d5c2c6f854a3648"
+      }
+    },
+    {
+      "name": "HeroEmergencyResponse_Crime_DepositAtFullJail",
+      "rule": "6b1850fd",
+      "byteOffset": 21905,
+      "branches": [
+        {
+          "command": "chain HeroEmergencyResponse_Crime_TransferCriminalType",
+          "kind": "chain",
+          "targetName": "HeroEmergencyResponse_Crime_TransferCriminalType",
+          "target": "014f412f",
+          "sourceLine": 177,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:766099d1",
+        "sha256": "6383d18d66847721ce73c3e66fd4ecb96e4d6fa82ab5d6871d5c2c6f854a3648"
+      }
+    },
+    {
+      "name": "HeroEmergencyResponse_Crime_TransferCriminalType",
+      "rule": "014f412f",
+      "byteOffset": 22049,
+      "branches": [
+        {
+          "command": "chain HeroEmergencyResponse_ReturnMaxisMan",
+          "kind": "chain",
+          "targetName": "HeroEmergencyResponse_ReturnMaxisMan",
+          "target": "6ed8a6e0",
+          "sourceLine": 202,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:766099d1",
+        "sha256": "6383d18d66847721ce73c3e66fd4ecb96e4d6fa82ab5d6871d5c2c6f854a3648"
+      }
+    },
+    {
+      "name": "HeroEmergencyResponse_ActiveFire",
+      "rule": "df4ad7ae",
+      "byteOffset": 22193,
+      "branches": [
+        {
+          "command": "onSuccess HeroEmergencyResponse_ActiveFire_IncrementGlobal",
+          "kind": "onSuccess",
+          "targetName": "HeroEmergencyResponse_ActiveFire_IncrementGlobal",
+          "target": "4ab45c59",
+          "sourceLine": 222,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        },
+        {
+          "command": "onFail HeroEmergencyResponse_ActiveFire_TestResend",
+          "kind": "onFail",
+          "targetName": "HeroEmergencyResponse_ActiveFire_TestResend",
+          "target": "ee2701d8",
+          "sourceLine": 223,
+          "fields": [
+            "onFailRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:766099d1",
+        "sha256": "6383d18d66847721ce73c3e66fd4ecb96e4d6fa82ab5d6871d5c2c6f854a3648"
+      }
+    },
+    {
+      "name": "HeroEmergencyResponse_ActiveFire_IncrementGlobal",
+      "rule": "4ab45c59",
+      "byteOffset": 22337,
+      "branches": [
+        {
+          "command": "chain HeroEmergencyResponse_ActiveFire_TestResend",
+          "kind": "chain",
+          "targetName": "HeroEmergencyResponse_ActiveFire_TestResend",
+          "target": "ee2701d8",
+          "sourceLine": 229,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:766099d1",
+        "sha256": "6383d18d66847721ce73c3e66fd4ecb96e4d6fa82ab5d6871d5c2c6f854a3648"
+      }
+    },
+    {
+      "name": "HeroEmergencyResponse_ActiveFire_TestResend",
+      "rule": "ee2701d8",
+      "byteOffset": 22481,
+      "branches": [
+        {
+          "command": "onSuccess Flammable_CleanupFire",
+          "kind": "onSuccess",
+          "targetName": "Flammable_CleanupFire",
+          "target": "846eb953",
+          "sourceLine": 235,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        },
+        {
+          "command": "onFail HeroEmergencyResponse_ReturnMaxisMan_Flammable_CleanupFire",
+          "kind": "onFail",
+          "targetName": "HeroEmergencyResponse_ReturnMaxisMan_Flammable_CleanupFire",
+          "target": "feef3695",
+          "sourceLine": 236,
+          "fields": [
+            "onFailRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:766099d1",
+        "sha256": "6383d18d66847721ce73c3e66fd4ecb96e4d6fa82ab5d6871d5c2c6f854a3648"
+      }
+    },
+    {
+      "name": "HeroEmergencyResponse_Health_TestReturn",
+      "rule": "0c0a3eeb",
+      "byteOffset": 24677,
+      "branches": [
+        {
+          "command": "chain HeroEmergencyResponse_Health_TestReturn_Send",
+          "kind": "chain",
+          "targetName": "HeroEmergencyResponse_Health_TestReturn_Send",
+          "target": "79b38df8",
+          "sourceLine": 304,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:766099d1",
+        "sha256": "6383d18d66847721ce73c3e66fd4ecb96e4d6fa82ab5d6871d5c2c6f854a3648"
+      }
+    },
+    {
+      "name": "HeroEmergencyResponse_Health_TestReturn_Send",
+      "rule": "79b38df8",
+      "byteOffset": 24821,
+      "branches": [
+        {
+          "command": "onSuccess Injury_CheckForPlague",
+          "kind": "onSuccess",
+          "targetName": "Injury_CheckForPlague",
+          "target": "ad3b72f8",
+          "sourceLine": 311,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        },
+        {
+          "command": "onFail HeroEmergencyResponse_ReturnMaxisMan_Injury_CheckForPlague",
+          "kind": "onFail",
+          "targetName": "HeroEmergencyResponse_ReturnMaxisMan_Injury_CheckForPlague",
+          "target": "c3988f42",
+          "sourceLine": 312,
+          "fields": [
+            "onFailRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:766099d1",
+        "sha256": "6383d18d66847721ce73c3e66fd4ecb96e4d6fa82ab5d6871d5c2c6f854a3648"
+      }
+    },
+    {
+      "name": "HeroBase_SetCost",
+      "rule": "53518894",
+      "byteOffset": 3473,
+      "branches": [
+        {
+          "command": "chain HeroBase_SetCost_Police",
+          "kind": "chain",
+          "targetName": "HeroBase_SetCost_Police",
+          "target": "679d49dd",
+          "sourceLine": 112,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:8c487cb7",
+        "sha256": "f68960c4a86a914aff7de1afe6dd7d9625121fb560a25d5ae513201d181fbbb1"
+      }
+    },
+    {
+      "name": "HeroBase_SetCost_Police",
+      "rule": "679d49dd",
+      "byteOffset": 3617,
+      "branches": [
+        {
+          "command": "chain HeroBase_SetCost_Fire",
+          "kind": "chain",
+          "targetName": "HeroBase_SetCost_Fire",
+          "target": "300d4cff",
+          "sourceLine": 119,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:8c487cb7",
+        "sha256": "f68960c4a86a914aff7de1afe6dd7d9625121fb560a25d5ae513201d181fbbb1"
+      }
+    },
+    {
+      "name": "HeroBase_SetCost_Fire",
+      "rule": "300d4cff",
+      "byteOffset": 3761,
+      "branches": [
+        {
+          "command": "chain HeroBase_SetCost_DrVu",
+          "kind": "chain",
+          "targetName": "HeroBase_SetCost_DrVu",
+          "target": "55170e2e",
+          "sourceLine": 125,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:8c487cb7",
+        "sha256": "f68960c4a86a914aff7de1afe6dd7d9625121fb560a25d5ae513201d181fbbb1"
+      }
+    },
+    {
+      "name": "HeroVillain_HeroLeave",
+      "rule": "19e10d32",
+      "byteOffset": 4049,
+      "branches": [
+        {
+          "command": "onSuccess HeroVillain_HeroLeave_TestGlobals",
+          "kind": "onSuccess",
+          "targetName": "HeroVillain_HeroLeave_TestGlobals",
+          "target": "b960eb37",
+          "sourceLine": 141,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:8c487cb7",
+        "sha256": "f68960c4a86a914aff7de1afe6dd7d9625121fb560a25d5ae513201d181fbbb1"
+      }
+    },
+    {
+      "name": "HeroVillain_HeroLeave_TestGlobals",
+      "rule": "b960eb37",
+      "byteOffset": 4193,
+      "branches": [
+        {
+          "command": "onSuccess HeroVillain_HeroLeave_TestImprisoned",
+          "kind": "onSuccess",
+          "targetName": "HeroVillain_HeroLeave_TestImprisoned",
+          "target": "40af39a5",
+          "sourceLine": 149,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        },
+        {
+          "command": "onFail HeroVillain_HeroLeave_TestResend",
+          "kind": "onFail",
+          "targetName": "HeroVillain_HeroLeave_TestResend",
+          "target": "2c3e0684",
+          "sourceLine": 150,
+          "fields": [
+            "onFailRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:8c487cb7",
+        "sha256": "f68960c4a86a914aff7de1afe6dd7d9625121fb560a25d5ae513201d181fbbb1"
+      }
+    },
+    {
+      "name": "HeroVillain_HeroLeave_TestResend",
+      "rule": "2c3e0684",
+      "byteOffset": 4481,
+      "branches": [
+        {
+          "command": "onFail HeroVillain_HeroLeave_TestResend_Car",
+          "kind": "onFail",
+          "targetName": "HeroVillain_HeroLeave_TestResend_Car",
+          "target": "971fc67f",
+          "sourceLine": 163,
+          "fields": [
+            "onFailRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:8c487cb7",
+        "sha256": "f68960c4a86a914aff7de1afe6dd7d9625121fb560a25d5ae513201d181fbbb1"
+      }
+    },
+    {
+      "name": "HeroVillain_HeroLeave_TestResend_Car",
+      "rule": "971fc67f",
+      "byteOffset": 4649,
+      "branches": [
+        {
+          "command": "onFail HeroVillain_HeroLeave_TriggerEscaped",
+          "kind": "onFail",
+          "targetName": "HeroVillain_HeroLeave_TriggerEscaped",
+          "target": "312b1212",
+          "sourceLine": 168,
+          "fields": [
+            "onFailRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:8c487cb7",
+        "sha256": "f68960c4a86a914aff7de1afe6dd7d9625121fb560a25d5ae513201d181fbbb1"
+      }
+    },
+    {
+      "name": "HeroVillain_VillainLeave",
+      "rule": "314faf97",
+      "byteOffset": 4961,
+      "branches": [
+        {
+          "command": "onSuccess HeroVillain_VillainLeave_TestGlobals",
+          "kind": "onSuccess",
+          "targetName": "HeroVillain_VillainLeave_TestGlobals",
+          "target": "9329c5f2",
+          "sourceLine": 182,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:8c487cb7",
+        "sha256": "f68960c4a86a914aff7de1afe6dd7d9625121fb560a25d5ae513201d181fbbb1"
+      }
+    },
+    {
+      "name": "HeroVillain_VillainLeave_TestGlobals",
+      "rule": "9329c5f2",
+      "byteOffset": 5105,
+      "branches": [
+        {
+          "command": "onFail HeroVillain_VillainLeave_TestResend",
+          "kind": "onFail",
+          "targetName": "HeroVillain_VillainLeave_TestResend",
+          "target": "658bcbaf",
+          "sourceLine": 190,
+          "fields": [
+            "onFailRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:8c487cb7",
+        "sha256": "f68960c4a86a914aff7de1afe6dd7d9625121fb560a25d5ae513201d181fbbb1"
+      }
+    },
+    {
+      "name": "HeroVillain_VillainLeave_TestResend",
+      "rule": "658bcbaf",
+      "byteOffset": 5249,
+      "branches": [
+        {
+          "command": "onFail HeroVillain_HeroLeave_TriggerEscaped",
+          "kind": "onFail",
+          "targetName": "HeroVillain_HeroLeave_TriggerEscaped",
+          "target": "312b1212",
+          "sourceLine": 196,
+          "fields": [
+            "onFailRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:8c487cb7",
+        "sha256": "f68960c4a86a914aff7de1afe6dd7d9625121fb560a25d5ae513201d181fbbb1"
+      }
+    },
+    {
+      "name": "VillainLab_Switch",
+      "rule": "baa59d92",
+      "byteOffset": 43025,
+      "branches": [
+        {
+          "command": "onSuccess VillainLab_Switch_On",
+          "kind": "onSuccess",
+          "targetName": "VillainLab_Switch_On",
+          "target": "131f95e2",
+          "sourceLine": 11,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        },
+        {
+          "command": "onFail VillainLab_Switch_Off",
+          "kind": "onFail",
+          "targetName": "VillainLab_Switch_Off",
+          "target": "04b8ff38",
+          "sourceLine": 12,
+          "fields": [
+            "onFailRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:a3369e07",
+        "sha256": "d480a72c181840ecfe19a141b7c8df4b8afa7f3590ade9e4655d8b2cfb1889a4"
+      }
+    },
+    {
+      "name": "DrVu_ArriveAtHighTech",
+      "rule": "3fb7cbed",
+      "byteOffset": 44345,
+      "branches": [
+        {
+          "command": "onSuccess DrVu_HighTechReward_Profit",
+          "kind": "onSuccess",
+          "targetName": "DrVu_HighTechReward_Profit",
+          "target": "6d3e169b",
+          "sourceLine": 18,
+          "fields": [
+            "onSuccessRule"
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:e4620285",
+        "sha256": "8ada066978e5fcae8b33a0262a6391c395716b55121939a387cdb89c1a7d2fe5"
+      }
+    },
+    {
+      "name": "DrVu_HighTechReward_Profit",
+      "rule": "6d3e169b",
+      "byteOffset": 44489,
+      "branches": [
+        {
+          "command": "chain DrVu_HighTechReward_Profit_VuMobileBonus",
+          "kind": "chain",
+          "targetName": "DrVu_HighTechReward_Profit_VuMobileBonus",
+          "target": "1231749c",
+          "sourceLine": 24,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:e4620285",
+        "sha256": "8ada066978e5fcae8b33a0262a6391c395716b55121939a387cdb89c1a7d2fe5"
+      }
+    },
+    {
+      "name": "DrVu_HighTechReward_Profit_VuMobileBonus",
+      "rule": "1231749c",
+      "byteOffset": 44633,
+      "branches": [
+        {
+          "command": "chain DrVu_HighTechTarget_Resend",
+          "kind": "chain",
+          "targetName": "DrVu_HighTechTarget_Resend",
+          "target": "38e45e96",
+          "sourceLine": 31,
+          "fields": [
+            "onSuccessRule",
+            "onFailRule"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:e4620285",
+        "sha256": "8ada066978e5fcae8b33a0262a6391c395716b55121939a387cdb89c1a7d2fe5"
+      }
+    }
+  ],
+  "rules": {
+    "24f13c03": {
+      "id": "24f13c03",
+      "byteOffset": 7289,
+      "raw": [
+        619789315,
+        0,
+        4294967295,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        2588,
+        3,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        4210791770,
+        4294967295,
+        0,
+        1,
+        4210791770,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [],
+        "map": [],
+        "global": [
+          {
+            "resource": 2358228096,
+            "input": 500,
+            "output": 500
+          },
+          {
+            "resource": 333525998,
+            "input": 0,
+            "output": -1
+          },
+          {
+            "resource": 2143457909,
+            "input": 0,
+            "output": 1
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "fafb955a",
+      "onFailRule": "fafb955a",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "fafb955a": {
+      "id": "fafb955a",
+      "byteOffset": 7433,
+      "raw": [
+        4210791770,
+        0,
+        4294967295,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        2624,
+        3,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1823887374,
+        4294967295,
+        0,
+        1,
+        1823887374,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [],
+        "map": [],
+        "global": [
+          {
+            "resource": 2358228096,
+            "input": 2500,
+            "output": 2500
+          },
+          {
+            "resource": 1386334527,
+            "input": 0,
+            "output": -1
+          },
+          {
+            "resource": 3249143226,
+            "input": 0,
+            "output": 1
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "6cb6500e",
+      "onFailRule": "6cb6500e",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "6cb6500e": {
+      "id": "6cb6500e",
+      "byteOffset": 7577,
+      "raw": [
+        1823887374,
+        33554432,
+        4294967295,
+        2660,
+        1,
+        2672,
+        1,
+        4294967295,
+        0,
+        2684,
+        1,
+        2696,
+        2,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 2851815543,
+            "input": 0,
+            "output": 999999
+          }
+        ],
+        "nearby": [
+          {
+            "resource": 2851815543,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 2851815543,
+            "input": 0,
+            "output": 999999
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "00000000",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 2,
+      "fromBinOperations": [
+        {
+          "sourceScopeIndex": 0,
+          "readRemainingCapacity": true,
+          "targetScopeIndex": 0,
+          "writeMode": 2,
+          "targetOperationIndex": 0,
+          "sourceResource": 2851815543,
+          "rawSourceFlags": 16,
+          "rawTargetFlags": 32
+        },
+        {
+          "sourceScopeIndex": 3,
+          "readRemainingCapacity": true,
+          "targetScopeIndex": 3,
+          "writeMode": 2,
+          "targetOperationIndex": 0,
+          "sourceResource": 2851815543,
+          "rawSourceFlags": 19,
+          "rawTargetFlags": 35
+        }
+      ],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "0a183f84": {
+      "id": "0a183f84",
+      "byteOffset": 38189,
+      "raw": [
+        169361284,
+        33554432,
+        4294967295,
+        4294967295,
+        0,
+        12288,
+        1,
+        4294967295,
+        0,
+        12300,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        1,
+        99530917,
+        4294967295,
+        0,
+        1,
+        2818767282,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [
+          {
+            "resource": 656078922,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 3190558387,
+            "input": 0,
+            "output": 50
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 0,
+      "maxApply": 0,
+      "onSuccessRule": "05eeb8a5",
+      "onFailRule": "a802f9b2",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    }
+  },
+  "limitations": [
+    "Only explicit single-target readable commands with count one are matched; macros and compound commands are not inferred.",
+    "Source/compiled revisions are compared per matched branch, not assumed globally identical.",
+    "The executor follows immediate resource/control continuations in an explicit context, not a root scheduler or handler dispatcher.",
+    "Unsupported rules, missing targets, non-single continuation counts and the work bound stop execution with a partial trace.",
+    "A chain may have completed earlier writes before stopping; no speculative rollback or bypass is introduced."
+  ]
+}
