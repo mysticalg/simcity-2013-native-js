@@ -3,12 +3,22 @@ import {INT32_MAX} from './bin-rules.js';
 // Resource property selectors follow local/nearby/map/global table order.
 // 7/8 use the engine reference; 9/10 are inferred from the complete installed
 // slot-alignment census. Input/output/both operand modes are kept separate.
-export function specializeResourceProperties(rule, floatProperties, {complete = false} = {}) {
+export function specializeResourceProperties(rule, floatProperties, {complete=false,keyProperties,completeKeys=false}={}) {
   if (!Array.isArray(rule.propertyOperations))
     throw Error('Missing decoded native property operations');
   const result = structuredClone(rule), remaining = [];
   for (const op of rule.propertyOperations) {
     if (op.opId === 0) { remaining.push(op); continue; }
+    if(op.opId===14){
+      if(op.data32||op.data8!==0||op.multiplier!==1||op.addend!==0||!Number.isInteger(op.data16)||op.data16<0)throw Error('Unsupported native global resource-key selector');
+      const target=result.scopes.global?.[op.data16];if(!target)throw Error('Missing native resource-key target');
+      if(!keyProperties)throw Error('Missing native key-property state');
+      const key=op.property.toString(16).padStart(8,'0');
+      if(!Object.hasOwn(keyProperties,key)){if(completeKeys)continue;throw Error('Incomplete native key-property state');}
+      const value=keyProperties[key];
+      if(!Array.isArray(value)||value.length!==3||!Number.isInteger(value[0])||value[0]<0||value[0]>0xffffffff||value[1]!==0||value[2]!==0)throw Error('Unsupported native resource key');
+      target.resource=value[0];continue;
+    }
     if (![7,8,9,10].includes(op.opId) || op.data32 || ![0,1,2].includes(op.data8) || !Number.isInteger(op.data16) || op.data16 < 0)
       throw Error('Unsupported native resource property operation');
     const scope = ['local','nearby','map','global'][op.opId-7];

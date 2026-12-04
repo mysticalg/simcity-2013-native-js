@@ -20,6 +20,8 @@
           "./src/budget.js": "./src/budget.js?v=__SIMCITY_BUILD__",
           "./src/unit-controls.js": "./src/unit-controls.js?v=__SIMCITY_BUILD__",
           "./src/unit-events.js": "./src/unit-events.js?v=__SIMCITY_BUILD__",
+          "./src/resource-init.js": "./src/resource-init.js?v=__SIMCITY_BUILD__",
+          "./src/utility-maintenance.js": "./src/utility-maintenance.js?v=__SIMCITY_BUILD__",
           "./src/resource-properties.js": "./src/resource-properties.js?v=__SIMCITY_BUILD__",
           "./src/unit-rules.js": "./src/unit-rules.js?v=__SIMCITY_BUILD__",
           "./src/global-rules.js": "./src/global-rules.js?v=__SIMCITY_BUILD__",
@@ -58,7 +60,7 @@
       <header>
         <img src="./assets/ui/logo.png" alt="SimCity" /><span class="city-name"
           >New city</span
-        ><small id="creator-name"></small><span class="build">Multiplayer development · 0.2.42</span>
+        ><small id="creator-name"></small><span class="build">Multiplayer development · 0.2.43</span>
         <div class="header-actions">
           <label><input id="autosave" type="checkbox" /> Autosave (5 min)</label
           ><button id="save">Save city</button
@@ -95,7 +97,7 @@
         <p class="small">Clear red-highlighted lots or road segments. No refund. Entrance protected.</p></div>
         <div id="density-info" hidden><p id="density-summary"></p><progress id="density-progress" max="100" value="0" aria-label="Density development progress"></progress></div>
         <button id="unit-toggle" hidden type="button" aria-pressed="false">Shut down</button>
-        <small class="unit-toggle-note">Stops utility supply. Maintenance charges currently stay unchanged.</small>
+        <small class="unit-toggle-note">Shut down to stop supply and the recovered utility maintenance charge.</small>
         <div id="road-options" hidden>
             <label for="road-action">Road action</label>
             <select id="road-action"><option value="build">Build</option><option value="upgrade">Upgrade</option><option value="downgrade">Downgrade</option></select>

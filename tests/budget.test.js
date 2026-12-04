@@ -36,7 +36,7 @@ test('maintenance recovery preserves inherited category keys and additional comm
     for(const property of Object.values(asset.properties))if(property.present)assert.ok(evidence.sources[property.source]);
   }
   assert.deepEqual(evidence.registrations['0c614160'].map(ref=>ref[0]),[0xaab0d089,0x30bdd166]);
-  assert.throws(()=>runUnitRule(evidence.rules['aab0d089'],{floatProperties:{'09ae19d7':40}}),/Unsupported native resource property/);
+  assert.throws(()=>runUnitRule(evidence.rules['aab0d089'],{floatProperties:{'09ae19d7':40}}),/Missing native key-property state/);
 });
 
 test('native adjustment copies original totals then cancels both sides without touching raw totals',()=>{

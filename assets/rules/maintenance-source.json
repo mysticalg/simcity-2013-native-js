@@ -2119,7 +2119,7 @@
   },
   "limitations": [
     "Static registrations and branch closure; not the native scheduler or a verified dispatch order.",
-    "Property opcodes 10 and 14, operand mode 0, and later branch actions are retained without assumed semantics.",
+    "Original property and branch records are retained; current bounded interpretations are documented separately.",
     "Player commands have additional providers beyond the switch pair. The live switch implementation remains a partial command.",
     "An absent inherited key is different from a zero resource identity; no category fallback is invented.",
     "No maintenance, jobs, treasury or public city state is changed by this recovery."

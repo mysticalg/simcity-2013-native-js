@@ -1,3 +1,4 @@
+import {utilityMaintenanceTotal} from "./utility-maintenance.js";
 import {advanceDensity,densityDevelopmentPlan,densityOf,DENSITY_WAIT,roadDensity} from "./density-development.js";
 import {constructionFrame,snapInFrame} from "./construction-grid.js";
 import {initializeUnitControls,validateUnitControls,toggleUnitControls,controlsAreOpen} from "./unit-controls.js";
@@ -57,7 +58,7 @@ export class City {
     this.economyRules = economyRules;
     this.unitControlRules = site.unitControls;
     this.catalog = catalog;
-    this.developmentPolicy=0;this.densityPlanCache=new WeakMap();this.roadAccessCache=new WeakMap();
+    this.maintenancePolicy=0;this.developmentPolicy=0;this.densityPlanCache=new WeakMap();this.roadAccessCache=new WeakMap();
     this.assemblyCache = new Map();
     this.terrain = site.terrain;
     this.roadTypes = site.roadTypes;
@@ -358,6 +359,7 @@ export class City {
     const charge=stageConstruction(this.economyRules,this.cash,this.constructionUnits(this.asset(lot)));
     if(!charge.ok)return {ok:false,message:charge.message};
     const unitControls=this.unitControlRules?.assets[lot.asset]?initializeUnitControls(this.unitControlRules,lot.asset):undefined;
+    if(this.maintenancePolicy===1&&unitControls)utilityMaintenanceTotal(this.unitControlRules,this.economyRules,lot.asset,unitControls);
     if(plan.clearedLots.length){const cleared=new Set(plan.clearedLots);this.lots=this.lots.filter(lot=>!cleared.has(lot));}
     if(plan.clearedRoads.length){const cleared=new Set(plan.clearedRoads);this.roads=this.roads.filter(road=>!cleared.has(road));}
     this.cash=charge.cash;
@@ -385,6 +387,7 @@ export class City {
     if(!this.canToggle(lot))return {ok:false,message:"Select an operating utility building."};
     const current=lot.unitControls??initializeUnitControls(this.unitControlRules,lot.asset);
     const result=toggleUnitControls(this.unitControlRules,lot.asset,current);
+    if(this.maintenancePolicy===1)utilityMaintenanceTotal(this.unitControlRules,this.economyRules,lot.asset,result.state);
     lot.unitControls=result.state;this.lastControlTrace=result.trace;this.revision++;this.recompute();
     return {ok:true,message:this.unitIsOpen(lot)?"Utility reopened.":"Utility shut down."};
   }
@@ -409,6 +412,11 @@ export class City {
     const previous=this.roadAccessCache.get(lot);
     if(previous&&previous.roadKey===this.connectionKey&&previous.x===lot.x&&previous.y===lot.y)return previous.near;
     const near=nearestOnRoad(lot,this.roads);this.roadAccessCache.set(lot,{roadKey:this.connectionKey,x:lot.x,y:lot.y,near});return near;
+  }
+  maintenanceCost(lot){
+    if(this.maintenancePolicy===1&&this.unitControlRules?.assets[lot.asset])return utilityMaintenanceTotal(this.unitControlRules,this.economyRules,lot.asset,lot.unitControls);
+    const asset=this.asset(lot),units=lot.category==='civic'?this.assembly(asset):[asset];
+    return units.reduce((sum,unit)=>sum+getProp(unit,'09ae19d7'),0)+(lot.category==='power'?getProp(this.assets('turbine')[0],'09ae19d7'):0);
   }
   connectedRoads() {
     const key = JSON.stringify(this.roads) + !!this.trafficRules;
@@ -457,9 +465,7 @@ export class City {
       const units=l.category==='civic'?this.assembly(a):[a];
       if (l.category !== "r")
         jobs += units.reduce((sum,unit)=>sum+getProp(unit,"0a7917c3",getProp(unit,"0a7917cb")/2),0);
-      expenses += units.reduce((sum,unit)=>sum+getProp(unit,"09ae19d7"),0);
-      if (l.category === "power")
-        expenses += getProp(this.assets("turbine")[0], "09ae19d7");
+      expenses+=this.maintenanceCost(l);
       if (l.connected) {
         powerNeed +=
           units.reduce((sum,unit)=>sum+getProp(unit,"0b88904e")/Math.max(1,getProp(unit,"0afb9882",72)),0) *
@@ -563,6 +569,7 @@ export class City {
     return JSON.stringify({
       format: 1,
       developmentPolicy:this.developmentPolicy,
+      maintenancePolicy:this.maintenancePolicy,
       minute: this.minute,
       speed: this.speed,
       cash: this.cash,
@@ -604,9 +611,11 @@ export class City {
       )
         throw Error("The save contains an unknown lot.");
     for(const lot of data.lots)if(lot.unitControls)validateUnitControls(this.unitControlRules,lot.asset,lot.unitControls);
+    if(data.maintenancePolicy===1)for(const lot of data.lots)if(lot.grown&&!lot.abandoned&&this.unitControlRules?.assets[lot.asset])utilityMaintenanceTotal(this.unitControlRules,this.economyRules,lot.asset,lot.unitControls);
     this.densityPlanCache=new WeakMap();this.roadAccessCache=new WeakMap();
     Object.assign(this, {
       developmentPolicy:data.developmentPolicy===1?1:0,
+      maintenancePolicy:data.maintenancePolicy===1?1:0,
       minute: data.minute,
       speed: [0, 1, 3, 10].includes(data.speed) ? data.speed : 1,
       cash: data.cash,

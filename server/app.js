@@ -311,6 +311,8 @@ export async function createRegionServer({
         command.id,
         (state) => {
           const city = makeCity(state, uid, regionId);
+          if(command.maintenance!==undefined&&command.maintenance!==0&&command.maintenance!==1)throw Error('invalid_command');
+          city.maintenancePolicy=command.maintenance===1?1:0;
           if(command.development!==undefined&&command.development!==1)throw Error("invalid_command");
           if(command.development===1)city.developmentPolicy=1;
           const actions =

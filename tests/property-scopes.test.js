@@ -62,7 +62,7 @@ test('original global-only cost-shaped condition uses a Unit Float without consu
   const global=new ResourceBins([[0x37964372,amount,declaration.capacity]]),result=runUnitRule(rule,{global,floatProperties:definition.floatProperties});
   assert.equal(result.ok,amount>=cost);assert.equal(global.get(0x37964372).amount,amount);
  }
- assert.throws(()=>specializeResourceProperties(source.examples['7843f0d8'],{}, {complete:true}),/Unsupported/,'key op14 is not replaced by a guessed zero');
+ assert.throws(()=>specializeResourceProperties(source.examples['7843f0d8'],{}, {complete:true}),/Missing native key-property state/,'key op14 is not replaced by a guessed zero');
 });
 
 test('intact three-rule turbine production chain retains original normalization and clears its transmit bin',()=>{

@@ -44,8 +44,8 @@ const word = (words) =>
 // This does not initialize bins or schedule a rule.
 export function specializeUnitRule(rule, context) {
   validateAgentScope(rule,context);
-  if (context.floatProperties !== undefined)
-    rule = specializeResourceProperties(rule, context.floatProperties, {complete:context.completeFloatProperties === true});
+  if (context.floatProperties !== undefined || context.keyProperties !== undefined)
+    rule = specializeResourceProperties(rule, context.floatProperties??{}, {complete:context.completeFloatProperties===true,keyProperties:context.keyProperties,completeKeys:context.completeKeyProperties===true});
   if (!rule.fromBinCount) return rule;
   const rows = rule.fromBinOperations;
   if (!Array.isArray(rows) || rows.length !== rule.fromBinCount)

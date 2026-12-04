@@ -57,12 +57,14 @@ def recover(root,out):
         assets[a['id']]=dict(units=[a['id']]+attached)
     if any(id not in units for value in assets.values() for id in value['units']):raise ValueError('Missing attached unit switch provider')
     runtime=dict(format=1,playerRule=player,rootRule=f'{root_rule:08x}',initializeRule=f'{initialize:08x}',flags=flags,declaration=declaration,rules=rules,assets=assets,units=units)
+    from recover_utility_maintenance import attach_maintenance
+    attach_maintenance(runtime,root,packs[0],engine)
     out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(runtime,separators=(',',':'))+'\n',encoding='utf-8',newline='\n')
     evidence=dict(**runtime,sources=sources,
         uiSource=dict(package=packs[1].path.name,tgi=':'.join(f'{v:08x}' for v in ui_key),sha256=hashlib.sha256(ui).hexdigest(),controlByteOffset=len(text[:start].encode('utf-8')),controlSha256=hashlib.sha256(control.encode('utf-8')).hexdigest()),
         ruleSource=dict(package=packs[0].path.name,tgi=':'.join(f'{v:08x}' for v in key),sha256=hashlib.sha256(raw).hexdigest()),
         limitations=['Partial switch state and explicitly invoked player-rule chains, not full unit initialization or scheduling.',
-            'Live city lifecycle, utility distribution and maintenance totals retain their provisional behavior; no closed-maintenance amount is invented.',
+            'The separate bounded original maintenance projection supplies current utility charges; complete lifecycle, global economy and utility distribution remain incomplete.',
             'Editable module snap, unlock, construction and inventory gates remain separate unresolved work.'])
     out.with_name('unit-controls-source.json').write_text(json.dumps(evidence,indent=2)+'\n',encoding='utf-8',newline='\n')
     print('Recovered utility player rule',hex(player),'for',len(assets),'base assets and',len(units),'unit types')

@@ -109,6 +109,7 @@ async function refreshCity() {
   city.developmentPolicy=1;
   city.terrain=layout.terrain;city.roadTypes=view.roadTypes;
   const recovery=regionClient.cache?.pending(region,site);
+  city.maintenancePolicy=recovery?(recovery.maintenancePolicy===1?1:0):1;
   if(recovery){
     if(recovery.revision!==snapshot.revision)throw Error('The cached city and pending revision differ. Your recovery data is retained.');
     draft=structuredClone(recovery.draft);offlinePending=recovery.offlinePending===true||snapshot.offline===true;
@@ -171,7 +172,7 @@ async function refreshCity() {
   }
   $("tax").value = city.tax;
   $("tax-value").textContent = `${city.tax}%`;
-  view.sync(city);
+  city.recompute();view.sync(city);
   $('save').textContent=draft.length?'Save city *':'Save city';
   updateConnectionStatus();updateHud();
 }
@@ -241,6 +242,7 @@ async function saveRegion() {
   retryBatch ??= {
     type: "batch",
     development:1,
+    maintenance:city.maintenancePolicy,
     actions: structuredClone(draft),
     id: crypto.randomUUID(),
   };
@@ -277,8 +279,9 @@ async function saveRegion() {
       }
       const committedSnapshot={uid:selectedSite,name:document.querySelector('.city-name').textContent.split(' · ')[0],creatorName:$("creator-name").textContent.replace(/^Built by /,''),mine:ownsCity,editable:true,protected:$("city-permission").dataset.protected==="true",claimed:true,revision:serverRevision,state:retryBatchState};
       retryBatch = null;retryBatchState=null;offlinePending=false;recoveryConflict=false;
-      regionClient.cache?.commit(selectedRegion,selectedSite,committedSnapshot,draft.length?{revision:serverRevision,draft,offlinePending:false}:null);updateConnectionStatus();
+      regionClient.cache?.commit(selectedRegion,selectedSite,committedSnapshot,draft.length?{revision:serverRevision,draft,offlinePending:false,maintenancePolicy:city.maintenancePolicy}:null);updateConnectionStatus();
       $("save").textContent = draft.length ? "Save city *" : "Save city";
+      if(!draft.length&&city.maintenancePolicy===0){city.maintenancePolicy=1;city.recompute();updateHud();}
       toast("City saved to the region.");
     } catch (error) {
       if(!regionClient.online)offlinePending=true;persistRecovery();updateConnectionStatus();
@@ -993,7 +996,7 @@ function rememberConnection(){
 function persistRecovery(){
   if(!regionClient?.cache?.identity||!selectedSite)return;
   try{
-    if(draft.length)regionClient.cache.write('draft',{revision:serverRevision,draft,offlinePending},selectedRegion,selectedSite);
+    if(draft.length)regionClient.cache.write('draft',{revision:serverRevision,draft,offlinePending,maintenancePolicy:city.maintenancePolicy},selectedRegion,selectedSite);
     else regionClient.cache.remove('draft',selectedRegion,selectedSite);
   }catch(error){$('connection-status').textContent='Browser recovery storage is full or unavailable. Keep this tab open and export pending work.';$('export-recovery').hidden=false;}
 }
@@ -1073,6 +1076,11 @@ function updateDensityInfo(){
 }
 function updateHud() {
   updateDensityInfo();
+  const utility=city?.lots.find(l=>l.id===inspectedLotId);
+  if(utility&&city.canToggle(utility)){
+    const note=document.querySelector('.unit-toggle-note'),text=city.maintenancePolicy===1?`Maintenance: §${city.maintenanceCost(utility).toLocaleString()} / hour. Shut down to stop supply and this maintenance charge.`:'Save older pending work first to enable the updated shutdown accounting.';
+    if(note.textContent!==text)note.textContent=text;
+  }
   const s = city.stats;
   $("cash").textContent = `§${Math.floor(city.cash).toLocaleString()}`;
   const net = s.income - s.expenses;
@@ -1300,7 +1308,7 @@ function frame(now) {
     );
     regionDefinitions = definitions;
     city = new City(catalog, economyRules, {clock,unitControls});
-    city.developmentPolicy=1;
+    city.developmentPolicy=1;city.maintenancePolicy=1;
     const groups=new Map();
     for(const asset of catalog.filter(asset=>asset.category==='civic')){
       let group=groups.get(asset.buildGroup);
