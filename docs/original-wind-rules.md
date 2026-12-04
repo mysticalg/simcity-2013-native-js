@@ -18,7 +18,7 @@ The periodic entry `7f4cd1af` leads to `f148ba4c` on either branch. It has raw f
 
 The event-registered `c06ee7f8` record has a local WindSpeed check `(input=4, output=4)` and a local `757068cf` output. Its opId 7 property instruction specializes that output from turbine Float `0d2febc0=40`. Tests run the intact record through the resource initializer and existing native UnitRule interpreter: three wind units fail, four pass, successful execution retains wind amount four and produces 40 into `757068cf`. Both branches return original continuation `e6972b5a`.
 
-This is one explicitly invoked leaf, not complete power production or delivery. Its continuation requires opId 10 specialization. The main generation path additionally contains agent gates, raw rule flags, a dynamic bin mode 4, nearby-unit contribution accounting, global state and scheduling. These remain guarded. The live game's existing provisional utility totals have not been replaced with this isolated leaf or relabelled as native simulation.
+The original three-rule sequence can now execute with explicit original global bins and inferred opId 10/global specialization. It records scaled production and clears the transmit bin. This is not automatic power production or delivery. [Property-scope evidence and complete sequence](original-property-scopes.md). The main generation path additionally contains agent gates, raw rule flags, a dynamic bin mode 4, nearby-unit contribution accounting, global state and scheduling. Several resource steps are now implemented; unverified gates and dispatch remain guarded. The live game's existing provisional utility totals have not been replaced with this isolated leaf or relabelled as native simulation.
 
 ## Verification and limits
 
@@ -28,6 +28,8 @@ Tests check native registration categories and links, declared capacities/amount
 
 The later [global declaration recovery](original-global-bins.md) supplies real capacities for the reset sequence. Tests now execute `f148ba4c` and `4456e083` against initialized source local bins and selected global observations with original capacities. Subsequent dispatch, flag/agent gates and automatic phase control remain incomplete.
 
-The dynamic mode-4 threshold in `61f012d8` can now be resolved from explicit source bins, alongside the original contribution replacement operands. Full connected-unit execution is still guarded. [Dynamic predicate source matches and limits](original-dynamic-predicates.md).
+The dynamic mode-4 threshold in `61f012d8` can now be resolved from explicit source bins, alongside the original contribution replacement operands. One explicit reciprocal source link can execute; multi-target dispatch and the remaining city integration are still incomplete. [Dynamic predicate source matches and limits](original-dynamic-predicates.md).
 
 The accounting record `61f012d8` now executes against the actual recovered single turbine→plant link, replacing its previous contribution without double-counting. This is an explicit accounting invocation, not an invented production continuation or automatic wind loop. Decrease/reset paths, remaining properties, agent tests, dispatch and animation remain unfinished. [Single-link execution and tests](original-connected-scope.md).
+
+Version 0.2.27 can run `c06ee7f8 → e6972b5a → e6972b5b` as an explicit original production sequence, including global property specialization, scaled local/global accounting and transmit cleanup. The reset can remove its previous recorded contribution. The selector inference, source counter values and still-mandatory scheduler/agent/animation boundaries are documented in [original property scopes](original-property-scopes.md).

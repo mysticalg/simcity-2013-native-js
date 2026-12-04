@@ -65,8 +65,10 @@ test('original turbine production leaf requires four wind units and uses its ori
   assert.equal(local.get(wind).amount, 4);
   assert.equal(local.get(power).amount, 40);
   assert.equal(result.nextRule, 'e6972b5a');
-  // Its continuation needs global specialization; the leaf is not a full generator.
-  assert.throws(() => runUnitRule(program.rules['e6972b5a'], context), /Unsupported native resource property/);
+  // Global specialization alone does not provide the original global bins.
+  const continuation=runUnitRule(program.rules['e6972b5a'],context);
+  assert.equal(continuation.ok,false);assert.equal(continuation.reason,'missing-scope');assert.equal(continuation.scope,'global');
+  assert.equal(local.get(power).amount,40);
 });
 
 test('native animation and neighbour-power gates reject execution before changing bins', () => {

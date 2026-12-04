@@ -23,7 +23,7 @@ test('known-complete missing Float state preserves the native base operand; inco
  assert.throws(()=>specializeResourceProperties(source,water.floatProperties),/fractional/);
 });
 test('resource specialization rejects unknown modes and slots before changing the source or bins',()=>{
- for(const change of [r=>r.propertyOperations[0].opId=9,r=>r.propertyOperations[0].data8=3,r=>r.propertyOperations[0].data16=99]){
+ for(const change of [r=>r.propertyOperations[0].opId=11,r=>r.propertyOperations[0].data8=3,r=>r.propertyOperations[0].data16=99]){
   const bad=structuredClone(rule);change(bad);assert.throws(()=>specializeResourceProperties(bad,{'0a7917c8':5}));
  }
  assert.equal(rule.scopes.local[0].output,0);

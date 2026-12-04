@@ -138,3 +138,5 @@ Whitewater Valley (`Confluence`, environment `beaf0510`) adds five original site
 The original Paris patrol transaction can now be created and loaded from its declared 15-bin prototype through an explicit native rule boundary. Connected-unit and reachability gates, dispatch and moving traffic remain incomplete. [Creation source and limits](docs/original-agent-creation.md).
 
 Original immediate rule continuations now share a bounded dispatcher used by the live budget adjustment and utility switches. It preserves both branch identities and stops at unsupported steps with a partial trace. [Source evidence and remaining limits](docs/original-unit-chains.md).
+
+The original three-rule turbine production sequence now executes with source global bins, scaled production accounting and transmit cleanup. Map/global property selectors are reconstructed from the full installed slot census; automatic utility scheduling and traffic remain unfinished. [Evidence and limits](docs/original-property-scopes.md).
