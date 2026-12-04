@@ -1,0 +1,925 @@
+{
+  "format": 1,
+  "workerAlert": {
+    "name": "AlertHelpWanted",
+    "id": "66682a6d",
+    "source": {
+      "package": "SimCity_Game.package",
+      "tgi": [
+        "67771f5c",
+        "8792243b",
+        "2a99c945"
+      ],
+      "sha256": "9dd0fbdca30c3d9f0a84a45b5a2e162a96e33c50bb02a9bfeb3069e785cb43c3"
+    }
+  },
+  "textPackage": "HeroesAndVillains-Scripts_257365692.package",
+  "compiledSource": {
+    "package": "HeroesAndVillains-Scripts_277156632.package",
+    "tgi": [
+      "08068aeb",
+      "40800201",
+      "8a65f150"
+    ],
+    "sha256": "1ade27c70f180eb29dc5361ae859794b49c6bc77c9b4d185a498431023e3302e"
+  },
+  "matches": [
+    {
+      "rule": "b3a3bb1e",
+      "name": "MSHeroesVilliansNoRegrets5_Start",
+      "eventName": "MSHeroesVilliansNoRegrets5Started",
+      "kind": "uiEvent",
+      "options": [],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "168f72b3"
+      ],
+      "aecSha256": "12a1f6d27f04c6776a0ab4269a393ba2f8ffb8643e78e5535154f54f90056c9a",
+      "sourceLine": 14,
+      "event": {
+        "type": 132,
+        "flags": 0,
+        "value": 1047601806,
+        "parameter": 4294967295,
+        "poolOffset": 16088
+      },
+      "bytesHex": "840000008e22713effffffff"
+    },
+    {
+      "rule": "1b871e44",
+      "name": "MSHeroesVilliansNoRegrets5_Destroy",
+      "eventName": "MSHeroesVilliansNoRegrets5Ended",
+      "kind": "uiEvent",
+      "options": [],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "168f72b3"
+      ],
+      "aecSha256": "12a1f6d27f04c6776a0ab4269a393ba2f8ffb8643e78e5535154f54f90056c9a",
+      "sourceLine": 19,
+      "event": {
+        "type": 132,
+        "flags": 0,
+        "value": 1246509205,
+        "parameter": 4294967295,
+        "poolOffset": 16136
+      },
+      "bytesHex": "8400000095384c4affffffff"
+    },
+    {
+      "rule": "a0e40253",
+      "name": "MSHeroesVilliansNoRegrets4_Start",
+      "eventName": "MSHeroesVilliansNoRegrets4Started",
+      "kind": "uiEvent",
+      "options": [],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "168f72b2"
+      ],
+      "aecSha256": "bc7191f088747d88a087846596360fb90a57673b5a64395ed074605cc11cd027",
+      "sourceLine": 14,
+      "event": {
+        "type": 132,
+        "flags": 0,
+        "value": 458135085,
+        "parameter": 4294967295,
+        "poolOffset": 15968
+      },
+      "bytesHex": "840000002d964e1bffffffff"
+    },
+    {
+      "rule": "ae6ee781",
+      "name": "MSHeroesVilliansNoRegrets4_Destroy",
+      "eventName": "MSHeroesVilliansNoRegrets4Ended",
+      "kind": "uiEvent",
+      "options": [],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "168f72b2"
+      ],
+      "aecSha256": "bc7191f088747d88a087846596360fb90a57673b5a64395ed074605cc11cd027",
+      "sourceLine": 19,
+      "event": {
+        "type": 132,
+        "flags": 0,
+        "value": 887364166,
+        "parameter": 4294967295,
+        "poolOffset": 16016
+      },
+      "bytesHex": "84000000461ae434ffffffff"
+    },
+    {
+      "rule": "ee821324",
+      "name": "MSHeroesVilliansNoRegrets3_Start",
+      "eventName": "MSHeroesVilliansNoRegrets3Started",
+      "kind": "uiEvent",
+      "options": [],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "168f72b5"
+      ],
+      "aecSha256": "92bee2475e9c750b1c38a7e8ee2770f73bf10b9d64e078a0ae152d64f4788f6e",
+      "sourceLine": 14,
+      "event": {
+        "type": 132,
+        "flags": 0,
+        "value": 240874308,
+        "parameter": 4294967295,
+        "poolOffset": 15848
+      },
+      "bytesHex": "8400000044735b0effffffff"
+    },
+    {
+      "rule": "2ee8e32e",
+      "name": "MSHeroesVilliansNoRegrets3_Destroy",
+      "eventName": "MSHeroesVilliansNoRegrets3Ended",
+      "kind": "uiEvent",
+      "options": [],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "168f72b5"
+      ],
+      "aecSha256": "92bee2475e9c750b1c38a7e8ee2770f73bf10b9d64e078a0ae152d64f4788f6e",
+      "sourceLine": 19,
+      "event": {
+        "type": 132,
+        "flags": 0,
+        "value": 151433919,
+        "parameter": 4294967295,
+        "poolOffset": 15896
+      },
+      "bytesHex": "84000000bfb20609ffffffff"
+    },
+    {
+      "rule": "3987b719",
+      "name": "MSHeroesVilliansNoRegrets2_Start",
+      "eventName": "MSHeroesVilliansNoRegrets2Started",
+      "kind": "uiEvent",
+      "options": [],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "168f72b4"
+      ],
+      "aecSha256": "1c7914ff73ef0c181214a8f5279e421dd108ccbd532d9e819be37dd71ba28b3e",
+      "sourceLine": 14,
+      "event": {
+        "type": 132,
+        "flags": 0,
+        "value": 1367926443,
+        "parameter": 4294967295,
+        "poolOffset": 15728
+      },
+      "bytesHex": "84000000abe68851ffffffff"
+    },
+    {
+      "rule": "3f047b0b",
+      "name": "MSHeroesVilliansNoRegrets2_Destroy",
+      "eventName": "MSHeroesVilliansNoRegrets2Ended",
+      "kind": "uiEvent",
+      "options": [],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "168f72b4"
+      ],
+      "aecSha256": "1c7914ff73ef0c181214a8f5279e421dd108ccbd532d9e819be37dd71ba28b3e",
+      "sourceLine": 19,
+      "event": {
+        "type": 132,
+        "flags": 0,
+        "value": 998826456,
+        "parameter": 4294967295,
+        "poolOffset": 15776
+      },
+      "bytesHex": "84000000d8e1883bffffffff"
+    },
+    {
+      "rule": "5cd6727a",
+      "name": "MSHeroesVilliansNoRegrets1_Start",
+      "eventName": "MSHeroesVilliansNoRegrets1Started",
+      "kind": "uiEvent",
+      "options": [],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "168f72b7"
+      ],
+      "aecSha256": "2d1702fa77de702c43f843d05b93eb427f7608c238c9492f88dd8151f34c01d3",
+      "sourceLine": 14,
+      "event": {
+        "type": 132,
+        "flags": 0,
+        "value": 3954810746,
+        "parameter": 4294967295,
+        "poolOffset": 15608
+      },
+      "bytesHex": "840000007a9fb9ebffffffff"
+    },
+    {
+      "rule": "c2e6a160",
+      "name": "MSHeroesVilliansNoRegrets1_Destroy",
+      "eventName": "MSHeroesVilliansNoRegrets1Ended",
+      "kind": "uiEvent",
+      "options": [],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "168f72b7"
+      ],
+      "aecSha256": "2d1702fa77de702c43f843d05b93eb427f7608c238c9492f88dd8151f34c01d3",
+      "sourceLine": 19,
+      "event": {
+        "type": 132,
+        "flags": 0,
+        "value": 2834274505,
+        "parameter": 4294967295,
+        "poolOffset": 15656
+      },
+      "bytesHex": "84000000c998efa8ffffffff"
+    },
+    {
+      "rule": "a021b770",
+      "name": "MSHeroesVilliansCrimePays5_Start",
+      "eventName": "MSHeroesVilliansCrimePays5Started",
+      "kind": "uiEvent",
+      "options": [],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "3c7a85e9"
+      ],
+      "aecSha256": "615814300a58771ad1a2272dc14ff6891fd84b56455c90d49e9f2d0031162168",
+      "sourceLine": 14,
+      "event": {
+        "type": 132,
+        "flags": 0,
+        "value": 2388878272,
+        "parameter": 4294967295,
+        "poolOffset": 15368
+      },
+      "bytesHex": "84000000c063638effffffff"
+    },
+    {
+      "rule": "7926974a",
+      "name": "MSHeroesVilliansCrimePays5_Destroy",
+      "eventName": "MSHeroesVilliansCrimePays5Ended",
+      "kind": "uiEvent",
+      "options": [],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "3c7a85e9"
+      ],
+      "aecSha256": "615814300a58771ad1a2272dc14ff6891fd84b56455c90d49e9f2d0031162168",
+      "sourceLine": 19,
+      "event": {
+        "type": 132,
+        "flags": 0,
+        "value": 1160660163,
+        "parameter": 4294967295,
+        "poolOffset": 15416
+      },
+      "bytesHex": "84000000c3442e45ffffffff"
+    },
+    {
+      "rule": "fd6935a5",
+      "name": "MSHeroesVilliansCrimePays4_Start",
+      "eventName": "MSHeroesVilliansCrimePays4Started",
+      "kind": "uiEvent",
+      "options": [],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "3c7a85e8"
+      ],
+      "aecSha256": "295fefe7c89e9ecc67ac4be09ea50f098334aa59aeb43f3abf9559946f740c85",
+      "sourceLine": 14,
+      "event": {
+        "type": 132,
+        "flags": 0,
+        "value": 939148567,
+        "parameter": 4294967295,
+        "poolOffset": 15248
+      },
+      "bytesHex": "840000001745fa37ffffffff"
+    },
+    {
+      "rule": "2462fa67",
+      "name": "MSHeroesVilliansCrimePays4_Destroy",
+      "eventName": "MSHeroesVilliansCrimePays4Ended",
+      "kind": "uiEvent",
+      "options": [],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "3c7a85e8"
+      ],
+      "aecSha256": "295fefe7c89e9ecc67ac4be09ea50f098334aa59aeb43f3abf9559946f740c85",
+      "sourceLine": 19,
+      "event": {
+        "type": 132,
+        "flags": 0,
+        "value": 2279054412,
+        "parameter": 4294967295,
+        "poolOffset": 15296
+      },
+      "bytesHex": "840000004c9cd787ffffffff"
+    },
+    {
+      "rule": "a6ca9efb",
+      "name": "MSHeroesVilliansCrimePays6_Start",
+      "eventName": "MSHeroesVilliansCrimePays6Started",
+      "kind": "uiEvent",
+      "options": [],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "3c7a85ea"
+      ],
+      "aecSha256": "ade02bf9ddf7de67c8d3547e66c7b435d4f164eed71eb7004ab2c353e8831695",
+      "sourceLine": 14,
+      "event": {
+        "type": 132,
+        "flags": 0,
+        "value": 1725192757,
+        "parameter": 4294967295,
+        "poolOffset": 15488
+      },
+      "bytesHex": "84000000355ad466ffffffff"
+    },
+    {
+      "rule": "2ec1a389",
+      "name": "MSHeroesVilliansCrimePays6_Destroy",
+      "eventName": "MSHeroesVilliansCrimePays6Ended",
+      "kind": "uiEvent",
+      "options": [],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "3c7a85ea"
+      ],
+      "aecSha256": "ade02bf9ddf7de67c8d3547e66c7b435d4f164eed71eb7004ab2c353e8831695",
+      "sourceLine": 19,
+      "event": {
+        "type": 132,
+        "flags": 0,
+        "value": 2484028766,
+        "parameter": 4294967295,
+        "poolOffset": 15536
+      },
+      "bytesHex": "840000005e450f94ffffffff"
+    },
+    {
+      "rule": "0f43b48c",
+      "name": "MSHeroesVilliansCrimePays1_Start",
+      "eventName": "MSHeroesVilliansCrimePays1Started",
+      "kind": "uiEvent",
+      "options": [],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "3c7a85ed"
+      ],
+      "aecSha256": "f104278acfc341bd820ddf8d1d0a3eb61fc8c2a5ced8566321fc5c87204b4434",
+      "sourceLine": 14,
+      "event": {
+        "type": 132,
+        "flags": 0,
+        "value": 1252382476,
+        "parameter": 4294967295,
+        "poolOffset": 14888
+      },
+      "bytesHex": "840000000cd7a54affffffff"
+    },
+    {
+      "rule": "6a3327b6",
+      "name": "MSHeroesVilliansCrimePays1_Destroy",
+      "eventName": "MSHeroesVilliansCrimePays1Ended",
+      "kind": "uiEvent",
+      "options": [],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "3c7a85ed"
+      ],
+      "aecSha256": "f104278acfc341bd820ddf8d1d0a3eb61fc8c2a5ced8566321fc5c87204b4434",
+      "sourceLine": 19,
+      "event": {
+        "type": 132,
+        "flags": 0,
+        "value": 1406318871,
+        "parameter": 4294967295,
+        "poolOffset": 14936
+      },
+      "bytesHex": "8400000017b9d253ffffffff"
+    },
+    {
+      "rule": "5336f4e2",
+      "name": "MSHeroesVilliansCrimePays3_Start",
+      "eventName": "MSHeroesVilliansCrimePays3Started",
+      "kind": "uiEvent",
+      "options": [],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "3c7a85ef"
+      ],
+      "aecSha256": "447f08e7940aab42de9cfff590e26c5a1cee21733c8bbc761acc3abfcb2dcce6",
+      "sourceLine": 14,
+      "event": {
+        "type": 132,
+        "flags": 0,
+        "value": 3352262722,
+        "parameter": 4294967295,
+        "poolOffset": 15128
+      },
+      "bytesHex": "840000004278cfc7ffffffff"
+    },
+    {
+      "rule": "03f42e48",
+      "name": "MSHeroesVilliansCrimePays3_Destroy",
+      "eventName": "MSHeroesVilliansCrimePays3Ended",
+      "kind": "uiEvent",
+      "options": [],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "3c7a85ef"
+      ],
+      "aecSha256": "447f08e7940aab42de9cfff590e26c5a1cee21733c8bbc761acc3abfcb2dcce6",
+      "sourceLine": 19,
+      "event": {
+        "type": 132,
+        "flags": 0,
+        "value": 280653953,
+        "parameter": 4294967295,
+        "poolOffset": 15176
+      },
+      "bytesHex": "840000008170ba10ffffffff"
+    },
+    {
+      "rule": "016ca547",
+      "name": "MSHeroesVilliansCrimePays2_Start",
+      "eventName": "MSHeroesVilliansCrimePays2Started",
+      "kind": "uiEvent",
+      "options": [],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "3c7a85ee"
+      ],
+      "aecSha256": "6481a61dffbd16e5ca22e46a5ff06191f33e4fe509402c9d331dda507da000a1",
+      "sourceLine": 14,
+      "event": {
+        "type": 132,
+        "flags": 0,
+        "value": 1802445425,
+        "parameter": 4294967295,
+        "poolOffset": 15008
+      },
+      "bytesHex": "8400000071226f6bffffffff"
+    },
+    {
+      "rule": "572419a5",
+      "name": "MSHeroesVilliansCrimePays2_Destroy",
+      "eventName": "MSHeroesVilliansCrimePays2Ended",
+      "kind": "uiEvent",
+      "options": [],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "3c7a85ee"
+      ],
+      "aecSha256": "6481a61dffbd16e5ca22e46a5ff06191f33e4fe509402c9d331dda507da000a1",
+      "sourceLine": 19,
+      "event": {
+        "type": 132,
+        "flags": 0,
+        "value": 1979784146,
+        "parameter": 4294967295,
+        "poolOffset": 15056
+      },
+      "bytesHex": "84000000d21b0176ffffffff"
+    },
+    {
+      "rule": "7ee36d2f",
+      "name": "VillainBase_ProcessEscape_Return",
+      "eventName": "DrVuEscaped",
+      "kind": "uiEvent",
+      "options": [],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "573ad901"
+      ],
+      "aecSha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7",
+      "sourceLine": 310,
+      "event": {
+        "type": 132,
+        "flags": 0,
+        "value": 2867731663,
+        "parameter": 4294967295,
+        "poolOffset": 12164
+      },
+      "bytesHex": "84000000cf1ceeaaffffffff"
+    },
+    {
+      "rule": "7f3acba8",
+      "name": "VillainBase_FightMaxisMan_Lose",
+      "eventName": "DrVuCaptured",
+      "kind": "uiEvent",
+      "options": [],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "573ad901"
+      ],
+      "aecSha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7",
+      "sourceLine": 451,
+      "event": {
+        "type": 132,
+        "flags": 0,
+        "value": 3698925310,
+        "parameter": 4294967295,
+        "poolOffset": 13040
+      },
+      "bytesHex": "84000000fe1e79dcffffffff"
+    },
+    {
+      "rule": "1a6a0e76",
+      "name": "RobotTarget_Rule_R",
+      "eventName": "robotDisasterThoughtsR",
+      "kind": "uiEvent",
+      "options": [],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "2389e3e2"
+      ],
+      "aecSha256": "637a2a7fc2bdfa7bce9f2f58cea9c9c046e6579fbe3fa932c155827f3fbcf727",
+      "sourceLine": 25,
+      "event": {
+        "type": 132,
+        "flags": 0,
+        "value": 2912361502,
+        "parameter": 4294967295,
+        "poolOffset": 14480
+      },
+      "bytesHex": "840000001e1c97adffffffff"
+    },
+    {
+      "rule": "1a6a0e76",
+      "name": "RobotTarget_Rule_R",
+      "eventName": "robotThoughts",
+      "kind": "uiEvent",
+      "options": [],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "2389e3e2"
+      ],
+      "aecSha256": "637a2a7fc2bdfa7bce9f2f58cea9c9c046e6579fbe3fa932c155827f3fbcf727",
+      "sourceLine": 26,
+      "event": {
+        "type": 132,
+        "flags": 0,
+        "value": 2877148849,
+        "parameter": 4294967295,
+        "poolOffset": 14492
+      },
+      "bytesHex": "84000000b1ce7dabffffffff"
+    },
+    {
+      "rule": "1a6a0e67",
+      "name": "RobotTarget_Rule_C",
+      "eventName": "robotDisasterThoughtsC",
+      "kind": "uiEvent",
+      "options": [],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "2389e3e2"
+      ],
+      "aecSha256": "637a2a7fc2bdfa7bce9f2f58cea9c9c046e6579fbe3fa932c155827f3fbcf727",
+      "sourceLine": 33,
+      "event": {
+        "type": 132,
+        "flags": 0,
+        "value": 2912361487,
+        "parameter": 4294967295,
+        "poolOffset": 14504
+      },
+      "bytesHex": "840000000f1c97adffffffff"
+    },
+    {
+      "rule": "1a6a0e67",
+      "name": "RobotTarget_Rule_C",
+      "eventName": "robotThoughts",
+      "kind": "uiEvent",
+      "options": [],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "2389e3e2"
+      ],
+      "aecSha256": "637a2a7fc2bdfa7bce9f2f58cea9c9c046e6579fbe3fa932c155827f3fbcf727",
+      "sourceLine": 34,
+      "event": {
+        "type": 132,
+        "flags": 0,
+        "value": 2877148849,
+        "parameter": 4294967295,
+        "poolOffset": 14516
+      },
+      "bytesHex": "84000000b1ce7dabffffffff"
+    },
+    {
+      "rule": "1a6a0e6d",
+      "name": "RobotTarget_Rule_I",
+      "eventName": "robotDisasterThoughtsI",
+      "kind": "uiEvent",
+      "options": [],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "2389e3e2"
+      ],
+      "aecSha256": "637a2a7fc2bdfa7bce9f2f58cea9c9c046e6579fbe3fa932c155827f3fbcf727",
+      "sourceLine": 41,
+      "event": {
+        "type": 132,
+        "flags": 0,
+        "value": 2912361477,
+        "parameter": 4294967295,
+        "poolOffset": 14528
+      },
+      "bytesHex": "84000000051c97adffffffff"
+    },
+    {
+      "rule": "1a6a0e6d",
+      "name": "RobotTarget_Rule_I",
+      "eventName": "robotThoughts",
+      "kind": "uiEvent",
+      "options": [],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "2389e3e2"
+      ],
+      "aecSha256": "637a2a7fc2bdfa7bce9f2f58cea9c9c046e6579fbe3fa932c155827f3fbcf727",
+      "sourceLine": 42,
+      "event": {
+        "type": 132,
+        "flags": 0,
+        "value": 2877148849,
+        "parameter": 4294967295,
+        "poolOffset": 14540
+      },
+      "bytesHex": "84000000b1ce7dabffffffff"
+    },
+    {
+      "rule": "6ba42bbe",
+      "name": "RobotDisaster_DisasterActive",
+      "eventName": "TKGiantRobot",
+      "kind": "uiEvent",
+      "options": [],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "2389e3e2"
+      ],
+      "aecSha256": "637a2a7fc2bdfa7bce9f2f58cea9c9c046e6579fbe3fa932c155827f3fbcf727",
+      "sourceLine": 57,
+      "event": {
+        "type": 132,
+        "flags": 0,
+        "value": 862871991,
+        "parameter": 4294967295,
+        "poolOffset": 14688
+      },
+      "bytesHex": "84000000b7616e33ffffffff"
+    },
+    {
+      "rule": "6ba42bbe",
+      "name": "RobotDisaster_DisasterActive",
+      "eventName": "DisasterActive",
+      "kind": "uiEvent",
+      "options": [],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "2389e3e2"
+      ],
+      "aecSha256": "637a2a7fc2bdfa7bce9f2f58cea9c9c046e6579fbe3fa932c155827f3fbcf727",
+      "sourceLine": 58,
+      "event": {
+        "type": 132,
+        "flags": 0,
+        "value": 475159146,
+        "parameter": 4294967295,
+        "poolOffset": 14700
+      },
+      "bytesHex": "840000006a5a521cffffffff"
+    },
+    {
+      "rule": "8decf497",
+      "name": "RobotDisaster_RobotLeaves",
+      "eventName": "TKGiantRobotEnded",
+      "kind": "uiEvent",
+      "options": [],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "2389e3e2"
+      ],
+      "aecSha256": "637a2a7fc2bdfa7bce9f2f58cea9c9c046e6579fbe3fa932c155827f3fbcf727",
+      "sourceLine": 67,
+      "event": {
+        "type": 132,
+        "flags": 0,
+        "value": 1678288329,
+        "parameter": 4294967295,
+        "poolOffset": 14736
+      },
+      "bytesHex": "84000000c9a50864ffffffff"
+    },
+    {
+      "rule": "cc328f36",
+      "name": "RobotDisaster_RobotKills",
+      "eventName": "robotThoughts",
+      "kind": "uiEvent",
+      "options": [],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "2389e3e2"
+      ],
+      "aecSha256": "637a2a7fc2bdfa7bce9f2f58cea9c9c046e6579fbe3fa932c155827f3fbcf727",
+      "sourceLine": 78,
+      "event": {
+        "type": 132,
+        "flags": 0,
+        "value": 2877148849,
+        "parameter": 4294967295,
+        "poolOffset": 14828
+      },
+      "bytesHex": "84000000b1ce7dabffffffff"
+    },
+    {
+      "rule": "4a9c2a49",
+      "name": "HeroEmergencyResponse_Crime_TestForCriminal",
+      "eventName": "AlertCrime_Arson",
+      "kind": "alert",
+      "options": [
+        "-clear"
+      ],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "766099d1"
+      ],
+      "aecSha256": "6383d18d66847721ce73c3e66fd4ecb96e4d6fa82ab5d6871d5c2c6f854a3648",
+      "sourceLine": 35,
+      "event": {
+        "type": 2,
+        "flags": 4,
+        "value": 3994694051,
+        "parameter": 4294967295,
+        "poolOffset": 5088
+      },
+      "bytesHex": "02000400a3311aeeffffffff"
+    },
+    {
+      "rule": "4a9c2a49",
+      "name": "HeroEmergencyResponse_Crime_TestForCriminal",
+      "eventName": "AlertCrime_Shoplifting",
+      "kind": "alert",
+      "options": [
+        "-clear"
+      ],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "766099d1"
+      ],
+      "aecSha256": "6383d18d66847721ce73c3e66fd4ecb96e4d6fa82ab5d6871d5c2c6f854a3648",
+      "sourceLine": 36,
+      "event": {
+        "type": 2,
+        "flags": 4,
+        "value": 1956694989,
+        "parameter": 4294967295,
+        "poolOffset": 5100
+      },
+      "bytesHex": "02000400cdcba074ffffffff"
+    },
+    {
+      "rule": "4a9c2a49",
+      "name": "HeroEmergencyResponse_Crime_TestForCriminal",
+      "eventName": "AlertCrime_Robbery",
+      "kind": "alert",
+      "options": [
+        "-clear"
+      ],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "766099d1"
+      ],
+      "aecSha256": "6383d18d66847721ce73c3e66fd4ecb96e4d6fa82ab5d6871d5c2c6f854a3648",
+      "sourceLine": 37,
+      "event": {
+        "type": 2,
+        "flags": 4,
+        "value": 3927386769,
+        "parameter": 4294967295,
+        "poolOffset": 5112
+      },
+      "bytesHex": "02000400912a17eaffffffff"
+    },
+    {
+      "rule": "4a9c2a49",
+      "name": "HeroEmergencyResponse_Crime_TestForCriminal",
+      "eventName": "AlertCrime_Mugging",
+      "kind": "alert",
+      "options": [
+        "-clear"
+      ],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "766099d1"
+      ],
+      "aecSha256": "6383d18d66847721ce73c3e66fd4ecb96e4d6fa82ab5d6871d5c2c6f854a3648",
+      "sourceLine": 38,
+      "event": {
+        "type": 2,
+        "flags": 4,
+        "value": 3740063204,
+        "parameter": 4294967295,
+        "poolOffset": 5124
+      },
+      "bytesHex": "02000400e4d5ecdeffffffff"
+    },
+    {
+      "rule": "4a9c2a49",
+      "name": "HeroEmergencyResponse_Crime_TestForCriminal",
+      "eventName": "AlertCrime_Murder",
+      "kind": "alert",
+      "options": [
+        "-clear"
+      ],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "766099d1"
+      ],
+      "aecSha256": "6383d18d66847721ce73c3e66fd4ecb96e4d6fa82ab5d6871d5c2c6f854a3648",
+      "sourceLine": 39,
+      "event": {
+        "type": 2,
+        "flags": 4,
+        "value": 3106762677,
+        "parameter": 4294967295,
+        "poolOffset": 5136
+      },
+      "bytesHex": "02000400b56f2db9ffffffff"
+    },
+    {
+      "rule": "df4ad7ae",
+      "name": "HeroEmergencyResponse_ActiveFire",
+      "eventName": "AlertFire",
+      "kind": "alert",
+      "options": [
+        "-clear"
+      ],
+      "aecTgi": [
+        "08068aec",
+        "40800201",
+        "766099d1"
+      ],
+      "aecSha256": "6383d18d66847721ce73c3e66fd4ecb96e4d6fa82ab5d6871d5c2c6f854a3648",
+      "sourceLine": 219,
+      "event": {
+        "type": 2,
+        "flags": 4,
+        "value": 2803546533,
+        "parameter": 4294967295,
+        "poolOffset": 7416
+      },
+      "bytesHex": "02000400a5b91aa7ffffffff"
+    }
+  ],
+  "limitations": [
+    "Text and compiled resources are different installed revisions; only exact named event matches are retained.",
+    "Plain uiEvent and alert -clear are identified. Other event types/flags/parameters remain unsupported by execution.",
+    "Matching event records does not prove the surrounding rules or complete DLC behavior are unchanged."
+  ]
+}

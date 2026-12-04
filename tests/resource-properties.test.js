@@ -13,7 +13,7 @@ test('original worker minimum property changes both operands into a threshold wi
  assert.equal(countBinRule(check,new ResourceBins([[0x1fd156b6,4,20]])).count,0);
  assert.equal(countBinRule(check,new ResourceBins([[0x1fd156b6,5,20]])).count,1);
  assert.equal(rule.scopes.local[0].input,0);
- assert.throws(()=>runUnitRule(rule,{floatProperties:{'0a7917c8':5},localFlags:540672n,local:new ResourceBins([[0x1fd156b6,5,20]])}),/Unsupported native unit/,'unresolved native payload is still required');
+ assert.throws(()=>runUnitRule(rule,{floatProperties:{'0a7917c8':5},localFlags:540672n,local:new ResourceBins([[0x1fd156b6,5,20]])}),/Missing native unit event receiver/,'the native alert event receiver is required');
 });
 test('known-complete missing Float state preserves the native base operand; incomplete state cannot pretend absence',()=>{
  const source=water.rules['59f74513'];

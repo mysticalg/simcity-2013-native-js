@@ -59,6 +59,17 @@
   "transports": [],
   "transportId": 0,
   "handlerId": 0,
+  "agentTests": [],
+  "successEvents": [
+    {
+      "type": 2,
+      "flags": 4,
+      "value": 1718102637,
+      "parameter": 4294967295,
+      "poolOffset": 95688
+    }
+  ],
+  "failureEvents": [],
   "propertyOperations": [
     {
       "byteOffset": 4374556,

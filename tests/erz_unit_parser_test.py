@@ -48,12 +48,45 @@ class AgentTests(unittest.TestCase):
         for offset,count in [(0xffffffff,1),(0,100001)]:
             reader=self.reader('751b1a2c');reader.units[0x751b1a2c]['raw'][31:33]=[offset,count]
             with self.assertRaises(ValueError):reader.unit_rule(0x751b1a2c)
+
         reader=self.reader('751b1a2c');reader.pool=reader.pool[:-1]
         with self.assertRaises(ValueError):reader.unit_rule(0x751b1a2c)
         for low,high in [(float('nan'),1),(0,float('inf')),(2,1)]:
             reader=self.reader('751b1a2c');at=reader.units[0x751b1a2c]['raw'][31]
             reader.pool=reader.pool[:at]+struct.pack('<Iff',0x1bb6f93b,low,high)
             with self.assertRaises(ValueError):reader.unit_rule(0x751b1a2c)
+
+class UnitEvents(unittest.TestCase):
+    def reader(self, data, success=True):
+        reader=Erz.__new__(Erz)
+        raw=[0]*36;raw[2]=raw[13]=raw[31]=0xffffffff
+        index=20 if success else 24;raw[index:index+2]=[0,len(data)//12]
+        reader.pool=data;reader.units={1:dict(offset=0,raw=raw,transports=[])}
+        reader.unit_prop_map={};reader.unit_prop_sets=[]
+        return reader
+
+    def test_named_original_alert_and_ui_event_bytes_decode_independently(self):
+        import json
+        evidence=json.loads((Path(__file__).resolve().parents[1]/'assets/rules/events.json').read_text(encoding='utf-8'))
+        self.assertEqual(len(evidence['matches']),40)
+        for sample in evidence['matches']:
+            raw=bytes.fromhex(sample['bytesHex'])
+            reader=self.reader(raw);event=reader.unit_rule(1)['successEvents'][0]
+            self.assertEqual(event['type'],sample['event']['type'])
+            self.assertEqual(event['flags'],sample['event']['flags'])
+            self.assertEqual(event['value'],sample['event']['value'])
+            self.assertEqual(event['parameter'],0xffffffff)
+            if sample['kind']=='alert':self.assertEqual((event['type'],event['flags']),(2,4))
+            else:self.assertEqual((event['type'],event['flags']),(0x84,0))
+            failure=self.reader(raw,False).unit_rule(1)
+            self.assertEqual(failure['failureEvents'],[event])
+            self.assertEqual(failure['successEvents'],[])
+
+    def test_truncated_and_oversized_event_tables_fail(self):
+        for index in [20,24]:
+            for offset,count in [(0,1),(0xffffffff,1),(0,100001)]:
+                reader=self.reader(b'');reader.units[1]['raw'][index:index+2]=[offset,count]
+                with self.assertRaises(ValueError):reader.unit_rule(1)
 
 class DynamicBins(unittest.TestCase):
     def test_installed_water_dynamic_row_decodes_and_checks_pool_bounds(self):

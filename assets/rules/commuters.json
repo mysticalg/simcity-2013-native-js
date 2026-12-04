@@ -118,6 +118,8 @@
       "transportId": 0,
       "handlerId": 0,
       "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -254,6 +256,8 @@
       "transportId": 0,
       "handlerId": 0,
       "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -348,6 +352,8 @@
       "transportId": 0,
       "handlerId": 0,
       "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -416,6 +422,8 @@
       "transportId": 0,
       "handlerId": 0,
       "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -484,6 +492,8 @@
       "transportId": 0,
       "handlerId": 0,
       "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -636,6 +646,16 @@
           "poolOffset": 131484
         }
       ],
+      "successEvents": [
+        {
+          "type": 132,
+          "flags": 1,
+          "value": 972152278,
+          "parameter": 4294967295,
+          "poolOffset": 131472
+        }
+      ],
+      "failureEvents": [],
       "propertyOperations": [
         {
           "byteOffset": 4375180,
@@ -799,6 +819,16 @@
           "poolOffset": 131340
         }
       ],
+      "successEvents": [
+        {
+          "type": 132,
+          "flags": 1,
+          "value": 972152278,
+          "parameter": 4294967295,
+          "poolOffset": 131328
+        }
+      ],
+      "failureEvents": [],
       "propertyOperations": [
         {
           "byteOffset": 4375156,
@@ -962,6 +992,16 @@
           "poolOffset": 131196
         }
       ],
+      "successEvents": [
+        {
+          "type": 132,
+          "flags": 1,
+          "value": 972152278,
+          "parameter": 4294967295,
+          "poolOffset": 131184
+        }
+      ],
+      "failureEvents": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -1030,6 +1070,8 @@
       "transportId": 0,
       "handlerId": 0,
       "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -1098,6 +1140,8 @@
       "transportId": 0,
       "handlerId": 0,
       "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -1166,6 +1210,8 @@
       "transportId": 0,
       "handlerId": 0,
       "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -1317,6 +1363,16 @@
           "poolOffset": 127504
         }
       ],
+      "successEvents": [
+        {
+          "type": 132,
+          "flags": 1,
+          "value": 1745734369,
+          "parameter": 4294967295,
+          "poolOffset": 127492
+        }
+      ],
+      "failureEvents": [],
       "propertyOperations": [
         {
           "byteOffset": 4374892,
@@ -1479,6 +1535,16 @@
           "poolOffset": 127396
         }
       ],
+      "successEvents": [
+        {
+          "type": 132,
+          "flags": 1,
+          "value": 1745734369,
+          "parameter": 4294967295,
+          "poolOffset": 127384
+        }
+      ],
+      "failureEvents": [],
       "propertyOperations": [
         {
           "byteOffset": 4374868,
@@ -1641,6 +1707,16 @@
           "poolOffset": 127288
         }
       ],
+      "successEvents": [
+        {
+          "type": 132,
+          "flags": 1,
+          "value": 1745734369,
+          "parameter": 4294967295,
+          "poolOffset": 127276
+        }
+      ],
+      "failureEvents": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -1746,6 +1822,8 @@
       "transportId": 0,
       "handlerId": 0,
       "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -1882,6 +1960,8 @@
       "transportId": 0,
       "handlerId": 0,
       "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -1976,6 +2056,8 @@
       "transportId": 0,
       "handlerId": 0,
       "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -2044,6 +2126,8 @@
       "transportId": 0,
       "handlerId": 0,
       "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -2112,6 +2196,8 @@
       "transportId": 0,
       "handlerId": 0,
       "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -2264,6 +2350,16 @@
           "poolOffset": 130868
         }
       ],
+      "successEvents": [
+        {
+          "type": 132,
+          "flags": 1,
+          "value": 972152278,
+          "parameter": 4294967295,
+          "poolOffset": 130856
+        }
+      ],
+      "failureEvents": [],
       "propertyOperations": [
         {
           "byteOffset": 4375132,
@@ -2427,6 +2523,16 @@
           "poolOffset": 130724
         }
       ],
+      "successEvents": [
+        {
+          "type": 132,
+          "flags": 1,
+          "value": 972152278,
+          "parameter": 4294967295,
+          "poolOffset": 130712
+        }
+      ],
+      "failureEvents": [],
       "propertyOperations": [
         {
           "byteOffset": 4375108,
@@ -2590,6 +2696,16 @@
           "poolOffset": 130580
         }
       ],
+      "successEvents": [
+        {
+          "type": 132,
+          "flags": 1,
+          "value": 972152278,
+          "parameter": 4294967295,
+          "poolOffset": 130568
+        }
+      ],
+      "failureEvents": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -2658,6 +2774,8 @@
       "transportId": 0,
       "handlerId": 0,
       "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -2726,6 +2844,8 @@
       "transportId": 0,
       "handlerId": 0,
       "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -2794,6 +2914,8 @@
       "transportId": 0,
       "handlerId": 0,
       "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -2945,6 +3067,16 @@
           "poolOffset": 127008
         }
       ],
+      "successEvents": [
+        {
+          "type": 132,
+          "flags": 1,
+          "value": 1745734369,
+          "parameter": 4294967295,
+          "poolOffset": 126996
+        }
+      ],
+      "failureEvents": [],
       "propertyOperations": [
         {
           "byteOffset": 4374844,
@@ -3107,6 +3239,16 @@
           "poolOffset": 126900
         }
       ],
+      "successEvents": [
+        {
+          "type": 132,
+          "flags": 1,
+          "value": 1745734369,
+          "parameter": 4294967295,
+          "poolOffset": 126888
+        }
+      ],
+      "failureEvents": [],
       "propertyOperations": [
         {
           "byteOffset": 4374820,
@@ -3269,6 +3411,16 @@
           "poolOffset": 126792
         }
       ],
+      "successEvents": [
+        {
+          "type": 132,
+          "flags": 1,
+          "value": 1745734369,
+          "parameter": 4294967295,
+          "poolOffset": 126780
+        }
+      ],
+      "failureEvents": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -3374,6 +3526,8 @@
       "transportId": 0,
       "handlerId": 0,
       "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -3510,6 +3664,8 @@
       "transportId": 0,
       "handlerId": 0,
       "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -3604,6 +3760,8 @@
       "transportId": 0,
       "handlerId": 0,
       "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -3672,6 +3830,8 @@
       "transportId": 0,
       "handlerId": 0,
       "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -3740,6 +3900,8 @@
       "transportId": 0,
       "handlerId": 0,
       "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -3892,6 +4054,16 @@
           "poolOffset": 130252
         }
       ],
+      "successEvents": [
+        {
+          "type": 132,
+          "flags": 1,
+          "value": 972152278,
+          "parameter": 4294967295,
+          "poolOffset": 130240
+        }
+      ],
+      "failureEvents": [],
       "propertyOperations": [
         {
           "byteOffset": 4375084,
@@ -4055,6 +4227,16 @@
           "poolOffset": 130108
         }
       ],
+      "successEvents": [
+        {
+          "type": 132,
+          "flags": 1,
+          "value": 972152278,
+          "parameter": 4294967295,
+          "poolOffset": 130096
+        }
+      ],
+      "failureEvents": [],
       "propertyOperations": [
         {
           "byteOffset": 4375060,
@@ -4218,6 +4400,16 @@
           "poolOffset": 129964
         }
       ],
+      "successEvents": [
+        {
+          "type": 132,
+          "flags": 1,
+          "value": 972152278,
+          "parameter": 4294967295,
+          "poolOffset": 129952
+        }
+      ],
+      "failureEvents": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -4286,6 +4478,8 @@
       "transportId": 0,
       "handlerId": 0,
       "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -4354,6 +4548,8 @@
       "transportId": 0,
       "handlerId": 0,
       "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -4422,6 +4618,8 @@
       "transportId": 0,
       "handlerId": 0,
       "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -4573,6 +4771,16 @@
           "poolOffset": 126512
         }
       ],
+      "successEvents": [
+        {
+          "type": 132,
+          "flags": 1,
+          "value": 1745734369,
+          "parameter": 4294967295,
+          "poolOffset": 126500
+        }
+      ],
+      "failureEvents": [],
       "propertyOperations": [
         {
           "byteOffset": 4374796,
@@ -4735,6 +4943,16 @@
           "poolOffset": 126404
         }
       ],
+      "successEvents": [
+        {
+          "type": 132,
+          "flags": 1,
+          "value": 1745734369,
+          "parameter": 4294967295,
+          "poolOffset": 126392
+        }
+      ],
+      "failureEvents": [],
       "propertyOperations": [
         {
           "byteOffset": 4374772,
@@ -4897,6 +5115,16 @@
           "poolOffset": 126296
         }
       ],
+      "successEvents": [
+        {
+          "type": 132,
+          "flags": 1,
+          "value": 1745734369,
+          "parameter": 4294967295,
+          "poolOffset": 126284
+        }
+      ],
+      "failureEvents": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -4985,6 +5213,8 @@
       "transportId": 0,
       "handlerId": 0,
       "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
       "propertyOperations": [
         {
           "byteOffset": 4370700,
@@ -5110,6 +5340,8 @@
       "transportId": 0,
       "handlerId": 0,
       "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
       "propertyOperations": [
         {
           "byteOffset": 4370724,
@@ -5235,6 +5467,8 @@
       "transportId": 0,
       "handlerId": 0,
       "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
       "propertyOperations": [
         {
           "byteOffset": 4370748,
@@ -5360,6 +5594,8 @@
       "transportId": 0,
       "handlerId": 0,
       "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
       "propertyOperations": [
         {
           "byteOffset": 4370772,

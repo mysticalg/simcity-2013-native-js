@@ -22,7 +22,10 @@ test('original arrival resource leaf consumes only the registered bin and return
  const result=runUnitRule(rule,context);assert.equal(result.ok,true);assert.equal(result.applied,1);assert.equal(context.local.get(resource).amount,1);assert.equal(context.local.get(123).amount,4);assert.equal(result.nextRule,rule.onSuccessRule);
  context.local.get(resource).amount=0;assert.equal(runUnitRule(rule,context).ok,false);assert.equal(context.local.get(resource).amount,0);
 });
-test('arrival entry with agent tests cannot be treated as successful delivery',()=>{
+test('arrival entry with unimplemented UI event flags cannot be treated as successful delivery',()=>{
+ assert.equal(arrivals.rules.c76a1165.agentTests.length,0);
+ assert.equal(arrivals.rules.c76a1165.successEvents[0].type,0x84);
+ assert.equal(arrivals.rules.c76a1165.successEvents[0].flags,1);
  const context={localFlags:0n,local:new ResourceBins([[1943516869,2,5]])};
  assert.throws(()=>runUnitRule(arrivals.rules.c76a1165,context),/Unsupported native unit/);
  assert.equal(context.local.get(1943516869).amount,2);assert.equal(context.localFlags,0n);

@@ -130,6 +130,16 @@ class Erz:
             if not math.isfinite(low) or not math.isfinite(high) or low>high:
                 raise ValueError('Invalid native agent-test range')
             agent_tests.append(dict(typeId=type_id,range=[low,high],rangeBits=bits,poolOffset=at))
+        def events(index):
+            offset,count=raw[index:index+2]
+            if count>100000 or (count and offset+count*12>len(self.pool)):
+                raise ValueError('Unit event table exceeds pool bounds')
+            rows=[]
+            for j in range(count):
+                at=offset+j*12
+                type_id,flags,value,parameter=struct.unpack_from('<HHII',self.pool,at)
+                rows.append(dict(type=type_id,flags=flags,value=value,parameter=parameter,poolOffset=at))
+            return rows
         return dict(id=f'{rule_id:08x}',byteOffset=record['offset'],raw=raw,scopes=scopes,schedule=schedule,
                     minApply=raw[15],maxApply=raw[16],onSuccessRule=f'{raw[19]:08x}',onFailRule=f'{raw[23]:08x}',
-                    transports=record['transports'],transportId=raw[34],handlerId=raw[35],agentTests=agent_tests,propertyOperations=self.unit_prop_sets[self.unit_prop_map[rule_id]] if rule_id in self.unit_prop_map else [],fromBinCount=raw[12],fromBinOperations=from_bins,localControl=local_control,controlTailWords=control_tail)
+                    transports=record['transports'],transportId=raw[34],handlerId=raw[35],agentTests=agent_tests,successEvents=events(20),failureEvents=events(24),propertyOperations=self.unit_prop_sets[self.unit_prop_map[rule_id]] if rule_id in self.unit_prop_map else [],fromBinCount=raw[12],fromBinOperations=from_bins,localControl=local_control,controlTailWords=control_tail)

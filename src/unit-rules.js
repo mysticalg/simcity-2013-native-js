@@ -1,11 +1,12 @@
 import { countBinRule, runBinRule, INT32_MAX } from "./bin-rules.js";
+import { validateUnitEvents, prepareUnitEvents, emitUnitEvents } from "./unit-events.js";
 import { specializeResourceProperties } from "./resource-properties.js";
 const scopes = ["local", "nearby", "map", "global"];
 const word = (words) =>
   BigInt(words?.[0] >>> 0) | (BigInt(words?.[1] >>> 0) << 32n);
 
-// Resolve only known direct input/output substitutions from supplied native bins.
-// This does not initialize bins, specialize properties or schedule a rule.
+// Resolve verified property operands, then runtime from-bin substitutions.
+// This does not initialize bins or schedule a rule.
 export function specializeUnitRule(rule, context) {
   if (context.floatProperties !== undefined)
     rule = specializeResourceProperties(rule, context.floatProperties, {complete:context.completeFloatProperties === true});
@@ -49,8 +50,6 @@ function supported(rule) {
     r[14] ||
     r[17] ||
     rule.fromBinCount ||
-    r[21] ||
-    r[25] ||
     r.slice(26, 31).some(Boolean) ||
     r[32] ||
     r[33] ||
@@ -63,6 +62,7 @@ function supported(rule) {
     throw Error(
       "Unsupported native unit action, dynamic quantity, property limit, event or agent test",
     );
+  validateUnitEvents(rule);
   if (rule.propertyOperations?.some(op => op.opId !== 0 || op.data32 || op.data16 || op.data8))
     throw Error("Unsupported native property specialization");
   if (
@@ -120,14 +120,18 @@ export function countUnitRule(rule, context) {
 export function runUnitRule(rule, context) {
   rule = specializeUnitRule(rule, context);
   const result = countUnitRule(rule, context);
-  if (!result.count)
+  const events = prepareUnitEvents(rule, !!result.count, result.count, context);
+  if (!result.count) {
+    emitUnitEvents(events, rule, false, 0, context);
     return {
       ...result,
       ok: false,
       applied: 0,
       nextRule: rule.onFailRule,
       nextCount: rule.raw[22],
+      events,
     };
+  }
   const changes = [];
   for (const scope of scopes) {
     const operations = rule.scopes[scope];
@@ -149,8 +153,10 @@ export function runUnitRule(rule, context) {
       ((context.localFlags ?? 0n) & ~mask) | (word(control.setValue) & mask),
     );
   }
+  emitUnitEvents(events, rule, true, result.count, context);
   return {
     ok: true,
+    events,
     applied: result.count,
     changes,
     nextRule: rule.onSuccessRule,
