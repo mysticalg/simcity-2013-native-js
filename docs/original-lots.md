@@ -1,5 +1,7 @@
 # Original building lot surfaces (0.2.5–0.2.6)
 
+Version 0.2.33 adds recovered default base coverage from the original normal atlas, replacing forced opaque bases. See [source and browser-compositing limits](original-lot-coverage.md).
+
 `tools/recover_lots.py` resolves each bundled Unit's effective non-sim visual property record and verifies that its model identity matches the catalog. It exports 11 lot definitions and ten deduplicated original PNG images (shared diffuse atlas plus masks), with original DBPF TGI/package/hash and decoded-image receipts. The 0.2.5 diffuse asset set is approximately 1.59 MB, cached by content hash and deferred until city entry with the existing model loader.
 
 Native inputs include lot size `0ccb7fc8`, overlay offset `0ccb7fc9`, texture period `0ccb7fd0`, atlas/mask references `0ccb7fd4/5`, four `0d02d586..589` colors, and `0d7af042..049` border colors/widths. Base tile selection follows the available native consumer reference: explicit `0ccb7fd6`, otherwise the rounded min-UV formula from `0ccb7fd2/3`. The wind plant retains size 112×112, overlay offset [4,46], period [10,10], base tile 4, atlas `a0da9e6c` and mask `5b940350`.

@@ -44,10 +44,15 @@ def recover(root,out):
  for prefix in [b'float4 overlayGetAlphaAndIndex',b'void addOverlay',b'void overlayGetHeight']:
   hstart=raw.index(prefix,base);hend=raw.index(b'}',raw.index(b'{',hstart))+1;body=raw[hstart:hend];parts.append(body.decode('ascii'))
   helpers.append(dict(name=prefix.decode('ascii').split()[-1],offset=hstart,bytes=len(body),sha256=hashlib.sha256(body).hexdigest()))
+ hstart=raw.index(b'float baseGetAlpha(');hend=raw.index(b'}',raw.index(b'{',hstart))+1;body=raw[hstart:hend]
+ if b'return pixelRGBA.a;' not in body:raise ValueError('Original default lot coverage helper changed')
+ parts.append(body.decode('ascii'));helpers.append(dict(name='baseGetAlpha',offset=hstart,bytes=len(body),sha256=hashlib.sha256(body).hexdigest()))
+ sample_start=raw.index(b'float2 baseUV = In.texcoord0.zw;');sample_end=raw.index(b'\x00',sample_start);sample=raw[sample_start:sample_end]
+ if b'baseGetAlpha(baseNormalMap, lotTexCoord, 4.0, 0.47f)' not in sample:raise ValueError('Original lot coverage sample binding changed')
  glsl='\n'.join(parts).replace('float4','vec4').replace('float3','vec3').replace('float2','vec2').replace('make_vec4','vec4').replace('saturate(','scLotSaturate(').replace('lerp(','mix(');glsl=re.sub(r'(\d)f\b',r'\1',glsl)
  glsl=re.sub(r'(?<![\w.])([01])(?![\w.])',r'\1.0',glsl)
  (out/'overlay-sdf.glsl').write_text('float scLotSaturate(float x){return clamp(x,0.0,1.0);}\n'+glsl+'\n',encoding='utf-8',newline='\n')
- result=dict(format=1,assets=assets,images=images,sources=sources,shader=dict(package=app.path.name,tgi=':'.join(f'{x:08x}' for x in key),sha256=hashlib.sha256(raw).hexdigest(),offset=at,bytes=len(helper),helperSha256=hashlib.sha256(helper).hexdigest(),helpers=helpers,file='lots/overlay-sdf.glsl',glslSha256=hashlib.sha256((out/'overlay-sdf.glsl').read_bytes()).hexdigest()),limitations=['Installed diffuse and lot normal/height subset; terrain masks, environment effects and complete coordinate conversion remain unfinished.'])
+ result=dict(format=1,assets=assets,images=images,sources=sources,shader=dict(package=app.path.name,tgi=':'.join(f'{x:08x}' for x in key),sha256=hashlib.sha256(raw).hexdigest(),offset=at,bytes=len(helper),helperSha256=hashlib.sha256(helper).hexdigest(),helpers=helpers,baseCoverageSample=dict(offset=sample_start,bytes=len(sample),sha256=hashlib.sha256(sample).hexdigest(),source='normal-atlas-alpha',blurWidth=4.0,maskCenter=.47),file='lots/overlay-sdf.glsl',glslSha256=hashlib.sha256((out/'overlay-sdf.glsl').read_bytes()).hexdigest()),limitations=['Default Alpha lot coverage, installed diffuse and normal/height subset; native SDF-base mode selection, lot-lawn ground-color pass, terrain masks, environment effects and complete coordinate conversion remain unfinished.'])
  (out/'catalog.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8',newline='\n');return result
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--game-root',type=Path,required=True);p.add_argument('--output',type=Path,default=Path(__file__).resolve().parents[1]/'assets/lots');a=p.parse_args();r=recover(a.game_root,a.output);print(json.dumps(dict(lots=len(r['assets']),images=len(r['images']))))

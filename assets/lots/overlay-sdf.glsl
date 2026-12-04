@@ -59,3 +59,7 @@ height = mix(height,heights.y,masks.y);
 height = mix(height,heights.z,masks.z);
 height = mix(height,heights.w,masks.w);
 }
+float baseGetAlpha(vec4 pixelRGBA, vec2 texCoord, float blurWidth, float maskCenter)
+{
+return pixelRGBA.a;
+}

@@ -1,4 +1,5 @@
 # SimCity (2013) â€” native browser reconstruction
+Version 0.2.33 restores original normal-atlas coverage for lot bases, blending partial coverage over the rendered terrain. Native lawn colouring and SDF-base mode selection remain unfinished. [Source and verification](docs/original-lot-coverage.md).
 Version 0.2.32 executes the original base-game fire-truck create/load pair through an explicit registered-handler handoff. Earlier station gates, actual routing/motion and fire service operation remain unfinished. [Source and limits](docs/original-service-dispatch.md).
 Version 0.2.31 recovers original bus/commuter destination groups and implements the explicit departure-capacity preflight. This is traffic-engine groundwork; moving vehicles and automatic trips remain unfinished. [Evidence and limits](docs/original-transport-plans.md).
 Version 0.2.30 fixes rotated lot selection/overlap and construction outlines, and allows demolition across the full visible road width. [Building-tool fixes](docs/building-tool-footprints.md).

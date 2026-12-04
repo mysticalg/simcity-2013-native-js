@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 
 export function lotMaterial(definition, atlas, mask, helper, normals) {
- const material=new THREE.MeshStandardMaterial({roughness:.94,normalMap:normals});
+ const material=new THREE.MeshStandardMaterial({roughness:.94,normalMap:normals,transparent:true,depthWrite:false});
  material.name='Original SimCity lot surface';
  material.userData.nativeLot=true;
  material.userData.nativeLotNormals=true;
@@ -30,18 +30,21 @@ uniform vec4 scLotR,scLotG,scLotB,scLotBR,scLotBG,scLotBB,scLotWidths;
 ${helper}`).replace('#include <color_fragment>',`#include <color_fragment>
 vec2 scCell=vec2(fract(scLotTile*.25),floor(scLotTile*.25)*.25);
 vec2 scLotDdx=dFdx(scLotUV*scLotRepeat*.25),scLotDdy=dFdy(scLotUV*scLotRepeat*.25);
-vec4 scLotColor=textureGrad(scLotAtlas,scCell+fract(scLotUV*scLotRepeat)*.25,scLotDdx,scLotDdy);
-scLotColor.a=1.0;
+vec2 scLotBaseCoord=scCell+fract(scLotUV*scLotRepeat)*.25;
+vec4 scLotColor=textureGrad(scLotAtlas,scLotBaseCoord,scLotDdx,scLotDdy);
+vec4 scLotBaseNormalTexel=textureGrad(scLotNormals,scLotBaseCoord,scLotDdx,scLotDdy);
+scLotColor.a=baseGetAlpha(scLotBaseNormalTexel,scLotBaseCoord,4.0,.47);
 float scOverlayMask=0.0;
 addOverlay(texture2D(scLotMask,scLotUV),scLotUV,1.0,.5,scLotColor,scOverlayMask,scLotR,scLotG,scLotB,scLotBR,scLotBG,scLotBB,scLotWidths);
 diffuseColor.rgb=scLotColor.rgb;
+diffuseColor.a*=scLotColor.a;
 `).replace('#include <normal_fragment_maps>',`
 vec4 scReliefMask=texture2D(scLotMask,scLotUV);
 float scNormalIndex=scLotTile;
 float scNormalAlpha=overlayGetAlphaAndIndex(scReliefMask,scLotUV,1.0,.5,scNormalIndex,scLotColorIndices,scLotBorderIndices,scLotWidths).x;
 vec2 scNormalCell=vec2(fract(scNormalIndex*.25),floor(scNormalIndex*.25)*.25);
 vec3 scOverlayNormal=texture2D(scLotNormals,scNormalCell+fract(scLotUV*scLotRepeat)*.25).xyz*2.0-.9985;
-vec3 scBaseNormal=textureGrad(scLotNormals,scCell+fract(scLotUV*scLotRepeat)*.25,scLotDdx,scLotDdy).xyz*2.0-.9985;
+vec3 scBaseNormal=scLotBaseNormalTexel.xyz*2.0-.9985;
 float scLeft=0.0,scRight=0.0,scUp=0.0,scDown=0.0;
 overlayGetHeight(texture2D(scLotMask,scLotUV-vec2(scLotMaskTexel.x*.25,0.0)),scLotUV,7.0,.5,scLeft,scLotHeights,scLotBorderHeights,scLotWidths);
 overlayGetHeight(texture2D(scLotMask,scLotUV+vec2(scLotMaskTexel.x*.25,0.0)),scLotUV,7.0,.5,scRight,scLotHeights,scLotBorderHeights,scLotWidths);
@@ -51,6 +54,6 @@ scOverlayNormal=normalize(scOverlayNormal+vec3(scLeft-scRight,scDown-scUp,0.0));
 normal=normalize(tbn*mix(scBaseNormal,scOverlayNormal,scNormalAlpha));
 `);
  };
- material.customProgramCacheKey=()=> 'simcity-original-lot-sdf-v2';
+ material.customProgramCacheKey=()=> 'simcity-original-lot-sdf-v3';
  return material;
 }

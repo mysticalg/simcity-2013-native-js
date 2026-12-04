@@ -3259,12 +3259,26 @@
         "offset": 899847,
         "bytes": 913,
         "sha256": "ec7390be629e935055d980e30be57810e0c41ce2940c9198a7b1121bfd7947eb"
+      },
+      {
+        "name": "baseGetAlpha",
+        "offset": 900848,
+        "bytes": 112,
+        "sha256": "1750bda0cd13d3ee690bb1493aa67a0bb40c165a9889a777105cb7e0e7343d76"
       }
     ],
+    "baseCoverageSample": {
+      "offset": 903113,
+      "bytes": 1226,
+      "sha256": "7c5d40f243367aad2ea03948ef1d9d7516f4dd5af181ff4c36a517d0de3fb13f",
+      "source": "normal-atlas-alpha",
+      "blurWidth": 4.0,
+      "maskCenter": 0.47
+    },
     "file": "lots/overlay-sdf.glsl",
-    "glslSha256": "72af459c55ceda0d9084f68193aded432ec4885dd9967efac9e3673c436a5eb9"
+    "glslSha256": "8b3bd1760eddb247239901c300bb8395cadfd781dac998f27e460ae0abcd022a"
   },
   "limitations": [
-    "Installed diffuse and lot normal/height subset; terrain masks, environment effects and complete coordinate conversion remain unfinished."
+    "Default Alpha lot coverage, installed diffuse and normal/height subset; native SDF-base mode selection, lot-lawn ground-color pass, terrain masks, environment effects and complete coordinate conversion remain unfinished."
   ]
 }
