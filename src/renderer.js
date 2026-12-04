@@ -1,3 +1,4 @@
+import { secondaryVisuals, unitPlacementMatrix } from "./unit-transforms.js";
 import { MAP_MODE_COUNT } from "./resource-maps.js";
 import { lotMaterial } from "./lot-material.js";
 import { roadSurfaces } from "./road-surfaces.js";
@@ -225,6 +226,11 @@ export class CityView {
     this.trafficRules = await (
       await fetch(assetUrl("./assets/roads/traffic-runtime.json"))
     ).json();
+    const secondaryResponse = await fetch(assetUrl("./assets/rules/secondary-runtime.json"));
+    if (!secondaryResponse.ok) throw Error("Original secondary visual table could not load");
+    const secondary = await secondaryResponse.json();
+    this.secondaryModels = new Map(this.catalog.map(asset =>
+      [asset.id, secondaryVisuals(asset,this.catalog,secondary)]));
     this.lotDefinitions = await (await fetch(assetUrl("./assets/lots/catalog.json"))).json();
     const helper = await (await fetch(assetUrl("./assets/"+this.lotDefinitions.shader.file))).text();
     this.lotMaterials = new Map();
@@ -624,38 +630,17 @@ export class CityView {
         );
         root.rotation.z = l.angle;
         const building = template.clone();
-        const placement = Array.isArray(a.placement)
-          ? a.placement[0]?.matrix
-          : a.placement?.matrix;
-        if (placement?.length === 12) {
-          const m = new THREE.Matrix4().set(
-            placement[0],
-            placement[3],
-            placement[6],
-            placement[9],
-            placement[1],
-            placement[4],
-            placement[7],
-            placement[10],
-            placement[2],
-            placement[5],
-            placement[8],
-            placement[11],
-            0,
-            0,
-            0,
-            1,
-          );
-          building.applyMatrix4(m);
-        }
+        building.applyMatrix4(unitPlacementMatrix(a));
         root.add(building);
-        if (l.category === "power") {
-          const turbine = this.catalog.find((a) => a.category === "turbine");
-          const t = this.models.get(turbine?.model)?.clone();
-          if (t) {
-            t.position.set(-22, 18, 0);
-            root.add(t);
-          }
+        for (const child of this.secondaryModels.get(a.id) ?? []) {
+          const definition = this.catalog.find(asset => asset.id === child.asset);
+          const model = this.models.get(definition.model)?.clone();
+          if (!model) throw Error("Missing original secondary unit model");
+          model.matrix.fromArray(child.matrix);
+          model.matrixAutoUpdate = false;
+          model.userData.secondaryUnit = child.asset;
+          model.userData.connectedToPrimary = child.connected;
+          root.add(model);
         }
         root.userData.lotId = l.id;
         this.lots.add(root);
