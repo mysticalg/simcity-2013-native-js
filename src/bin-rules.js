@@ -1,6 +1,16 @@
 // Native resource-bin arithmetic recovered from cEcoBinSet rule definitions.
 // This is a bounded subset, not the full GlassBox scheduler or unit interpreter.
 export const INT32_MAX = 0x7fffffff;
+export function substituteBinOperand(operation, mode, value) {
+  if (!operation || ![0,2,3,4].includes(mode) || !Number.isInteger(value) || value < 0 || value > INT32_MAX)
+    throw Error('Unsupported dynamic resource operand');
+  if (mode === 3 && value === INT32_MAX)
+    throw Error('Unsupported dynamic range boundary');
+  if (mode === 0) operation.input = value;
+  else if (mode === 2) operation.output = value;
+  else if (mode === 3) operation.output = -value-1; // Inclusive atMost -> exclusive upper bound.
+  else { operation.input = value; operation.output = value; } // Non-consuming atLeast check.
+}
 const unsigned = (n) => n >>> 0;
 const flagWord = (words = [0, 0]) =>
   BigInt(unsigned(words[0])) | (BigInt(unsigned(words[1])) << 32n);

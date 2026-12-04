@@ -1,4 +1,4 @@
-import { countBinRule, runBinRule, INT32_MAX } from "./bin-rules.js";
+import { countBinRule, runBinRule, INT32_MAX, substituteBinOperand } from "./bin-rules.js";
 import { validateUnitEvents, prepareUnitEvents, emitUnitEvents } from "./unit-events.js";
 import { specializeResourceProperties } from "./resource-properties.js";
 const scopes = ["local", "nearby", "map", "global"];
@@ -29,7 +29,7 @@ export function specializeUnitRule(rule, context) {
     if (row.rawSourceFlags !== (row.sourceScopeIndex | (row.readRemainingCapacity ? 16 : 0)) ||
         row.rawTargetFlags !== (row.targetScopeIndex | (row.writeMode << 4)) ||
         !scopes[row.sourceScopeIndex] || !scopes[row.targetScopeIndex] ||
-        ![0, 2].includes(row.writeMode))
+        ![0, 2, 3, 4].includes(row.writeMode))
       throw Error("Unsupported dynamic bin substitution");
     const bin = scopeBins(rule,context,scopes[row.sourceScopeIndex])?.get(row.sourceResource);
     const operation = copy.scopes[scopes[row.targetScopeIndex]]?.[row.targetOperationIndex];
@@ -37,7 +37,7 @@ export function specializeUnitRule(rule, context) {
     const value = row.readRemainingCapacity ? bin.capacity - bin.amount : bin.amount;
     if (!Number.isInteger(value) || value < 0 || value > INT32_MAX)
       throw Error("Invalid dynamic bin amount");
-    operation[row.writeMode === 0 ? "input" : "output"] = value;
+    substituteBinOperand(operation,row.writeMode,value);
   }
   copy.fromBinCount = 0;
   copy.raw[12] = 0;

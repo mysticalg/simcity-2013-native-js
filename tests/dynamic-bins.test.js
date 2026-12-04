@@ -19,7 +19,7 @@ test('dynamic input and remaining-capacity substitutions preserve the source pro
  assert.equal(specializeUnitRule(r,context()).scopes.local[0].input,60);
 });
 test('unknown dynamic modes, missing bins and invalid indices fail before any write',()=>{
- for(const change of [r=>r.fromBinOperations[0].writeMode=3,r=>r.fromBinOperations[0].sourceResource=123,r=>r.fromBinOperations[0].targetOperationIndex=10,r=>delete r.fromBinOperations]){
+ for(const change of [r=>{r.fromBinOperations[0].writeMode=5;r.fromBinOperations[0].rawTargetFlags=80},r=>r.fromBinOperations[0].sourceResource=123,r=>r.fromBinOperations[0].targetOperationIndex=10,r=>delete r.fromBinOperations]){
   const r=structuredClone(rule),c=context();change(r);assert.throws(()=>runUnitRule(r,c));assert.equal(c.local.get(2079986297).amount,0);
  }
 });

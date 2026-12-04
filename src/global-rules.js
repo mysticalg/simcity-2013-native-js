@@ -1,4 +1,4 @@
-import {INT32_MAX, runBinRule} from './bin-rules.js';
+import {INT32_MAX, runBinRule, substituteBinOperand} from './bin-rules.js';
 const uint=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff;
 
 // Explicit execution only. Global scheduling, probability and chain dispatch are
@@ -15,7 +15,7 @@ export function specializeGlobalRule(rule,bins){
   for(const row of rule.fromBinOperations){
     // Source 0 is this bin set; source 3 is the game's global set. They coincide
     // only at this global execution boundary. Nearby/map contexts are unsupported.
-    if(![0,3].includes(row.sourceScopeIndex)||row.targetScopeIndex!==0||![0,2].includes(row.writeMode)||
+    if(![0,3].includes(row.sourceScopeIndex)||row.targetScopeIndex!==0||![0,2,3,4].includes(row.writeMode)||
         row.rawSourceFlags!==(row.sourceScopeIndex|(row.readRemainingCapacity?16:0))||
         row.rawTargetFlags!==(row.writeMode<<4)||!Number.isInteger(row.targetOperationIndex)||row.targetOperationIndex<0)
       throw Error('Unsupported original global dynamic mode');
@@ -23,7 +23,7 @@ export function specializeGlobalRule(rule,bins){
     if(!bin||!target)throw Error('Missing original global dynamic source or target');
     const amount=row.readRemainingCapacity?bin.capacity-bin.amount:bin.amount;
     if(!Number.isInteger(amount)||amount<0||amount>INT32_MAX)throw Error('Unsupported original global dynamic amount');
-    target[row.writeMode===0?'input':'output']=amount;
+    substituteBinOperand(target,row.writeMode,amount);
   }
   copy.fromBinCount=0;copy.raw[6]=0;
   return copy;

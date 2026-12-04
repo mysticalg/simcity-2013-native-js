@@ -27,3 +27,5 @@ Tests check native registration categories and links, declared capacities/amount
 ## Global capacity recovery
 
 The later [global declaration recovery](original-global-bins.md) supplies real capacities for the reset sequence. Tests now execute `f148ba4c` and `4456e083` against initialized source local bins and selected global observations with original capacities. Subsequent dispatch, flag/agent gates and automatic phase control remain incomplete.
+
+The dynamic mode-4 threshold in `61f012d8` can now be resolved from explicit source bins, alongside the original contribution replacement operands. Full connected-unit execution is still guarded. [Dynamic predicate source matches and limits](original-dynamic-predicates.md).

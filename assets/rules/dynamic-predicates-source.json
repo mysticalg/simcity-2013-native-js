@@ -1,0 +1,2450 @@
+{
+  "format": 1,
+  "cases": [
+    {
+      "kind": "atMost",
+      "name": "VillainBase_ConvertToHenchmen_TestMax_CriminalArsonistLight",
+      "macro": "VillainBase_TestFullOfCriminals",
+      "argument": "CriminalArsonistLight",
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:573ad901",
+        "sha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7"
+      },
+      "compiledSource": {
+        "package": "HeroesAndVillains-Scripts_277156632.package",
+        "tgi": "08068aeb:40800201:8a65f150",
+        "sha256": "1ade27c70f180eb29dc5361ae859794b49c6bc77c9b4d185a498431023e3302e"
+      },
+      "commands": [
+        "applyCount 1",
+        "global Temp atMost DrVuHenchman_Max@local",
+        "onSuccess VillainBase_ClearTemp",
+        "onFail VillainBase_UseAbsenteeSpot_CriminalArsonistLight"
+      ],
+      "dynamicBytes": "003300008faffee9",
+      "rule": {
+        "id": "28693bea",
+        "byteOffset": 30125,
+        "raw": [
+          677985258,
+          0,
+          4294967295,
+          4294967295,
+          0,
+          4294967295,
+          0,
+          4294967295,
+          0,
+          9776,
+          1,
+          9788,
+          1,
+          4294967295,
+          0,
+          1,
+          1,
+          0,
+          1,
+          3443113137,
+          4294967295,
+          0,
+          1,
+          3476158975,
+          4294967295,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4294967295,
+          0,
+          0,
+          0,
+          0
+        ],
+        "scopes": {
+          "local": [],
+          "nearby": [],
+          "map": [],
+          "global": [
+            {
+              "resource": 3190558387,
+              "input": 0,
+              "output": -1000000
+            }
+          ]
+        },
+        "schedule": null,
+        "minApply": 1,
+        "maxApply": 1,
+        "onSuccessRule": "cd39bcb1",
+        "onFailRule": "cf31f9ff",
+        "transports": [],
+        "transportId": 0,
+        "handlerId": 0,
+        "agentTests": [],
+        "successEvents": [],
+        "failureEvents": [],
+        "propertyOperations": [],
+        "fromBinCount": 1,
+        "fromBinOperations": [
+          {
+            "sourceScopeIndex": 0,
+            "readRemainingCapacity": false,
+            "targetScopeIndex": 3,
+            "writeMode": 3,
+            "targetOperationIndex": 0,
+            "sourceResource": 3925782415,
+            "rawSourceFlags": 0,
+            "rawTargetFlags": 51
+          }
+        ],
+        "localControl": null,
+        "controlTailWords": []
+      }
+    },
+    {
+      "kind": "atMost",
+      "name": "VillainBase_ConvertToHenchmen_TestMax_CriminalArsonist",
+      "macro": "VillainBase_TestFullOfCriminals",
+      "argument": "CriminalArsonist",
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:573ad901",
+        "sha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7"
+      },
+      "compiledSource": {
+        "package": "HeroesAndVillains-Scripts_277156632.package",
+        "tgi": "08068aeb:40800201:8a65f150",
+        "sha256": "1ade27c70f180eb29dc5361ae859794b49c6bc77c9b4d185a498431023e3302e"
+      },
+      "commands": [
+        "applyCount 1",
+        "global Temp atMost DrVuHenchman_Max@local",
+        "onSuccess VillainBase_ClearTemp",
+        "onFail VillainBase_UseAbsenteeSpot_CriminalArsonist"
+      ],
+      "dynamicBytes": "003300008faffee9",
+      "rule": {
+        "id": "aa62385e",
+        "byteOffset": 30557,
+        "raw": [
+          2858563678,
+          0,
+          4294967295,
+          4294967295,
+          0,
+          4294967295,
+          0,
+          4294967295,
+          0,
+          9840,
+          1,
+          9852,
+          1,
+          4294967295,
+          0,
+          1,
+          1,
+          0,
+          1,
+          3443113137,
+          4294967295,
+          0,
+          1,
+          2603912017,
+          4294967295,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4294967295,
+          0,
+          0,
+          0,
+          0
+        ],
+        "scopes": {
+          "local": [],
+          "nearby": [],
+          "map": [],
+          "global": [
+            {
+              "resource": 3190558387,
+              "input": 0,
+              "output": -1000000
+            }
+          ]
+        },
+        "schedule": null,
+        "minApply": 1,
+        "maxApply": 1,
+        "onSuccessRule": "cd39bcb1",
+        "onFailRule": "9b348b51",
+        "transports": [],
+        "transportId": 0,
+        "handlerId": 0,
+        "agentTests": [],
+        "successEvents": [],
+        "failureEvents": [],
+        "propertyOperations": [],
+        "fromBinCount": 1,
+        "fromBinOperations": [
+          {
+            "sourceScopeIndex": 0,
+            "readRemainingCapacity": false,
+            "targetScopeIndex": 3,
+            "writeMode": 3,
+            "targetOperationIndex": 0,
+            "sourceResource": 3925782415,
+            "rawSourceFlags": 0,
+            "rawTargetFlags": 51
+          }
+        ],
+        "localControl": null,
+        "controlTailWords": []
+      }
+    },
+    {
+      "kind": "atMost",
+      "name": "VillainBase_ConvertToHenchmen_TestMax_CriminalShoplifter",
+      "macro": "VillainBase_TestFullOfCriminals",
+      "argument": "CriminalShoplifter",
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:573ad901",
+        "sha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7"
+      },
+      "compiledSource": {
+        "package": "HeroesAndVillains-Scripts_277156632.package",
+        "tgi": "08068aeb:40800201:8a65f150",
+        "sha256": "1ade27c70f180eb29dc5361ae859794b49c6bc77c9b4d185a498431023e3302e"
+      },
+      "commands": [
+        "applyCount 1",
+        "global Temp atMost DrVuHenchman_Max@local",
+        "onSuccess VillainBase_ClearTemp",
+        "onFail VillainBase_UseAbsenteeSpot_CriminalShoplifter"
+      ],
+      "dynamicBytes": "003300008faffee9",
+      "rule": {
+        "id": "42489f45",
+        "byteOffset": 30989,
+        "raw": [
+          1112055621,
+          0,
+          4294967295,
+          4294967295,
+          0,
+          4294967295,
+          0,
+          4294967295,
+          0,
+          9904,
+          1,
+          9916,
+          1,
+          4294967295,
+          0,
+          1,
+          1,
+          0,
+          1,
+          3443113137,
+          4294967295,
+          0,
+          1,
+          158089642,
+          4294967295,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4294967295,
+          0,
+          0,
+          0,
+          0
+        ],
+        "scopes": {
+          "local": [],
+          "nearby": [],
+          "map": [],
+          "global": [
+            {
+              "resource": 3190558387,
+              "input": 0,
+              "output": -1000000
+            }
+          ]
+        },
+        "schedule": null,
+        "minApply": 1,
+        "maxApply": 1,
+        "onSuccessRule": "cd39bcb1",
+        "onFailRule": "096c41aa",
+        "transports": [],
+        "transportId": 0,
+        "handlerId": 0,
+        "agentTests": [],
+        "successEvents": [],
+        "failureEvents": [],
+        "propertyOperations": [],
+        "fromBinCount": 1,
+        "fromBinOperations": [
+          {
+            "sourceScopeIndex": 0,
+            "readRemainingCapacity": false,
+            "targetScopeIndex": 3,
+            "writeMode": 3,
+            "targetOperationIndex": 0,
+            "sourceResource": 3925782415,
+            "rawSourceFlags": 0,
+            "rawTargetFlags": 51
+          }
+        ],
+        "localControl": null,
+        "controlTailWords": []
+      }
+    },
+    {
+      "kind": "atMost",
+      "name": "VillainBase_ConvertToHenchmen_TestMax_CriminalRobber",
+      "macro": "VillainBase_TestFullOfCriminals",
+      "argument": "CriminalRobber",
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:573ad901",
+        "sha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7"
+      },
+      "compiledSource": {
+        "package": "HeroesAndVillains-Scripts_277156632.package",
+        "tgi": "08068aeb:40800201:8a65f150",
+        "sha256": "1ade27c70f180eb29dc5361ae859794b49c6bc77c9b4d185a498431023e3302e"
+      },
+      "commands": [
+        "applyCount 1",
+        "global Temp atMost DrVuHenchman_Max@local",
+        "onSuccess VillainBase_ClearTemp",
+        "onFail VillainBase_UseAbsenteeSpot_CriminalRobber"
+      ],
+      "dynamicBytes": "003300008faffee9",
+      "rule": {
+        "id": "79712a87",
+        "byteOffset": 31421,
+        "raw": [
+          2037459591,
+          0,
+          4294967295,
+          4294967295,
+          0,
+          4294967295,
+          0,
+          4294967295,
+          0,
+          9968,
+          1,
+          9980,
+          1,
+          4294967295,
+          0,
+          1,
+          1,
+          0,
+          1,
+          3443113137,
+          4294967295,
+          0,
+          1,
+          3961221252,
+          4294967295,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4294967295,
+          0,
+          0,
+          0,
+          0
+        ],
+        "scopes": {
+          "local": [],
+          "nearby": [],
+          "map": [],
+          "global": [
+            {
+              "resource": 3190558387,
+              "input": 0,
+              "output": -1000000
+            }
+          ]
+        },
+        "schedule": null,
+        "minApply": 1,
+        "maxApply": 1,
+        "onSuccessRule": "cd39bcb1",
+        "onFailRule": "ec1b7084",
+        "transports": [],
+        "transportId": 0,
+        "handlerId": 0,
+        "agentTests": [],
+        "successEvents": [],
+        "failureEvents": [],
+        "propertyOperations": [],
+        "fromBinCount": 1,
+        "fromBinOperations": [
+          {
+            "sourceScopeIndex": 0,
+            "readRemainingCapacity": false,
+            "targetScopeIndex": 3,
+            "writeMode": 3,
+            "targetOperationIndex": 0,
+            "sourceResource": 3925782415,
+            "rawSourceFlags": 0,
+            "rawTargetFlags": 51
+          }
+        ],
+        "localControl": null,
+        "controlTailWords": []
+      }
+    },
+    {
+      "kind": "atMost",
+      "name": "VillainBase_ConvertToHenchmen_TestMax_CriminalMugger",
+      "macro": "VillainBase_TestFullOfCriminals",
+      "argument": "CriminalMugger",
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:573ad901",
+        "sha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7"
+      },
+      "compiledSource": {
+        "package": "HeroesAndVillains-Scripts_277156632.package",
+        "tgi": "08068aeb:40800201:8a65f150",
+        "sha256": "1ade27c70f180eb29dc5361ae859794b49c6bc77c9b4d185a498431023e3302e"
+      },
+      "commands": [
+        "applyCount 1",
+        "global Temp atMost DrVuHenchman_Max@local",
+        "onSuccess VillainBase_ClearTemp",
+        "onFail VillainBase_UseAbsenteeSpot_CriminalMugger"
+      ],
+      "dynamicBytes": "003300008faffee9",
+      "rule": {
+        "id": "50893aa2",
+        "byteOffset": 31853,
+        "raw": [
+          1351170722,
+          0,
+          4294967295,
+          4294967295,
+          0,
+          4294967295,
+          0,
+          4294967295,
+          0,
+          10032,
+          1,
+          10044,
+          1,
+          4294967295,
+          0,
+          1,
+          1,
+          0,
+          1,
+          3443113137,
+          4294967295,
+          0,
+          1,
+          1324467981,
+          4294967295,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4294967295,
+          0,
+          0,
+          0,
+          0
+        ],
+        "scopes": {
+          "local": [],
+          "nearby": [],
+          "map": [],
+          "global": [
+            {
+              "resource": 3190558387,
+              "input": 0,
+              "output": -1000000
+            }
+          ]
+        },
+        "schedule": null,
+        "minApply": 1,
+        "maxApply": 1,
+        "onSuccessRule": "cd39bcb1",
+        "onFailRule": "4ef1c70d",
+        "transports": [],
+        "transportId": 0,
+        "handlerId": 0,
+        "agentTests": [],
+        "successEvents": [],
+        "failureEvents": [],
+        "propertyOperations": [],
+        "fromBinCount": 1,
+        "fromBinOperations": [
+          {
+            "sourceScopeIndex": 0,
+            "readRemainingCapacity": false,
+            "targetScopeIndex": 3,
+            "writeMode": 3,
+            "targetOperationIndex": 0,
+            "sourceResource": 3925782415,
+            "rawSourceFlags": 0,
+            "rawTargetFlags": 51
+          }
+        ],
+        "localControl": null,
+        "controlTailWords": []
+      }
+    },
+    {
+      "kind": "atMost",
+      "name": "VillainBase_ConvertToHenchmen_TestMax_CriminalMurderer",
+      "macro": "VillainBase_TestFullOfCriminals",
+      "argument": "CriminalMurderer",
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:573ad901",
+        "sha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7"
+      },
+      "compiledSource": {
+        "package": "HeroesAndVillains-Scripts_277156632.package",
+        "tgi": "08068aeb:40800201:8a65f150",
+        "sha256": "1ade27c70f180eb29dc5361ae859794b49c6bc77c9b4d185a498431023e3302e"
+      },
+      "commands": [
+        "applyCount 1",
+        "global Temp atMost DrVuHenchman_Max@local",
+        "onSuccess VillainBase_ClearTemp",
+        "onFail VillainBase_UseAbsenteeSpot_CriminalMurderer"
+      ],
+      "dynamicBytes": "003300008faffee9",
+      "rule": {
+        "id": "c53e38ff",
+        "byteOffset": 32285,
+        "raw": [
+          3309189375,
+          0,
+          4294967295,
+          4294967295,
+          0,
+          4294967295,
+          0,
+          4294967295,
+          0,
+          10096,
+          1,
+          10108,
+          1,
+          4294967295,
+          0,
+          1,
+          1,
+          0,
+          1,
+          3443113137,
+          4294967295,
+          0,
+          1,
+          118520128,
+          4294967295,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4294967295,
+          0,
+          0,
+          0,
+          0
+        ],
+        "scopes": {
+          "local": [],
+          "nearby": [],
+          "map": [],
+          "global": [
+            {
+              "resource": 3190558387,
+              "input": 0,
+              "output": -1000000
+            }
+          ]
+        },
+        "schedule": null,
+        "minApply": 1,
+        "maxApply": 1,
+        "onSuccessRule": "cd39bcb1",
+        "onFailRule": "07107940",
+        "transports": [],
+        "transportId": 0,
+        "handlerId": 0,
+        "agentTests": [],
+        "successEvents": [],
+        "failureEvents": [],
+        "propertyOperations": [],
+        "fromBinCount": 1,
+        "fromBinOperations": [
+          {
+            "sourceScopeIndex": 0,
+            "readRemainingCapacity": false,
+            "targetScopeIndex": 3,
+            "writeMode": 3,
+            "targetOperationIndex": 0,
+            "sourceResource": 3925782415,
+            "rawSourceFlags": 0,
+            "rawTargetFlags": 51
+          }
+        ],
+        "localControl": null,
+        "controlTailWords": []
+      }
+    },
+    {
+      "kind": "atMost",
+      "name": "VillainBase_ConvertToHenchmen_TestMax_CriminalTaxEvader",
+      "macro": "VillainBase_TestFullOfCriminals",
+      "argument": "CriminalTaxEvader",
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:573ad901",
+        "sha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7"
+      },
+      "compiledSource": {
+        "package": "HeroesAndVillains-Scripts_277156632.package",
+        "tgi": "08068aeb:40800201:8a65f150",
+        "sha256": "1ade27c70f180eb29dc5361ae859794b49c6bc77c9b4d185a498431023e3302e"
+      },
+      "commands": [
+        "applyCount 1",
+        "global Temp atMost DrVuHenchman_Max@local",
+        "onSuccess VillainBase_ClearTemp",
+        "onFail VillainBase_UseAbsenteeSpot_CriminalTaxEvader"
+      ],
+      "dynamicBytes": "003300008faffee9",
+      "rule": {
+        "id": "edf937f9",
+        "byteOffset": 32717,
+        "raw": [
+          3992532985,
+          0,
+          4294967295,
+          4294967295,
+          0,
+          4294967295,
+          0,
+          4294967295,
+          0,
+          10160,
+          1,
+          10172,
+          1,
+          4294967295,
+          0,
+          1,
+          1,
+          0,
+          1,
+          3443113137,
+          4294967295,
+          0,
+          1,
+          2494918888,
+          4294967295,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4294967295,
+          0,
+          0,
+          0,
+          0
+        ],
+        "scopes": {
+          "local": [],
+          "nearby": [],
+          "map": [],
+          "global": [
+            {
+              "resource": 3190558387,
+              "input": 0,
+              "output": -1000000
+            }
+          ]
+        },
+        "schedule": null,
+        "minApply": 1,
+        "maxApply": 1,
+        "onSuccessRule": "cd39bcb1",
+        "onFailRule": "94b570e8",
+        "transports": [],
+        "transportId": 0,
+        "handlerId": 0,
+        "agentTests": [],
+        "successEvents": [],
+        "failureEvents": [],
+        "propertyOperations": [],
+        "fromBinCount": 1,
+        "fromBinOperations": [
+          {
+            "sourceScopeIndex": 0,
+            "readRemainingCapacity": false,
+            "targetScopeIndex": 3,
+            "writeMode": 3,
+            "targetOperationIndex": 0,
+            "sourceResource": 3925782415,
+            "rawSourceFlags": 0,
+            "rawTargetFlags": 51
+          }
+        ],
+        "localControl": null,
+        "controlTailWords": []
+      }
+    },
+    {
+      "kind": "atMost",
+      "name": "VillainBase_ConvertToHenchmen_TestMax_CriminalEmbezzler",
+      "macro": "VillainBase_TestFullOfCriminals",
+      "argument": "CriminalEmbezzler",
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:573ad901",
+        "sha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7"
+      },
+      "compiledSource": {
+        "package": "HeroesAndVillains-Scripts_277156632.package",
+        "tgi": "08068aeb:40800201:8a65f150",
+        "sha256": "1ade27c70f180eb29dc5361ae859794b49c6bc77c9b4d185a498431023e3302e"
+      },
+      "commands": [
+        "applyCount 1",
+        "global Temp atMost DrVuHenchman_Max@local",
+        "onSuccess VillainBase_ClearTemp",
+        "onFail VillainBase_UseAbsenteeSpot_CriminalEmbezzler"
+      ],
+      "dynamicBytes": "003300008faffee9",
+      "rule": {
+        "id": "1939d1af",
+        "byteOffset": 33149,
+        "raw": [
+          423219631,
+          0,
+          4294967295,
+          4294967295,
+          0,
+          4294967295,
+          0,
+          4294967295,
+          0,
+          10224,
+          1,
+          10236,
+          1,
+          4294967295,
+          0,
+          1,
+          1,
+          0,
+          1,
+          3443113137,
+          4294967295,
+          0,
+          1,
+          126190238,
+          4294967295,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4294967295,
+          0,
+          0,
+          0,
+          0
+        ],
+        "scopes": {
+          "local": [],
+          "nearby": [],
+          "map": [],
+          "global": [
+            {
+              "resource": 3190558387,
+              "input": 0,
+              "output": -1000000
+            }
+          ]
+        },
+        "schedule": null,
+        "minApply": 1,
+        "maxApply": 1,
+        "onSuccessRule": "cd39bcb1",
+        "onFailRule": "0785829e",
+        "transports": [],
+        "transportId": 0,
+        "handlerId": 0,
+        "agentTests": [],
+        "successEvents": [],
+        "failureEvents": [],
+        "propertyOperations": [],
+        "fromBinCount": 1,
+        "fromBinOperations": [
+          {
+            "sourceScopeIndex": 0,
+            "readRemainingCapacity": false,
+            "targetScopeIndex": 3,
+            "writeMode": 3,
+            "targetOperationIndex": 0,
+            "sourceResource": 3925782415,
+            "rawSourceFlags": 0,
+            "rawTargetFlags": 51
+          }
+        ],
+        "localControl": null,
+        "controlTailWords": []
+      }
+    },
+    {
+      "kind": "atLeast",
+      "name": "PoliceLotR1_SendOutFrenchPatrol",
+      "source": {
+        "package": "SimCityDLCParis-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:2fb4aff8",
+        "sha256": "291e65f6200e005c50d298497a15b9a5b46f92349f9a8b40f204eab5ba9f90f7"
+      },
+      "compiledSource": {
+        "package": "SimCityDLCParis-Scripts_276985846.package",
+        "tgi": "08068aeb:40800201:7b9d5ba4",
+        "sha256": "85513a1140f301feb5d9d004f89dfe8d0e09a3e1c8c0275293e844763dd0509e"
+      },
+      "commands": [
+        "connected NeighborTotalCells atLeast CriminalsIncarcerated@local"
+      ],
+      "dynamicBytes": "004100007cb24fbe",
+      "rule": {
+        "id": "ea76be7a",
+        "byteOffset": 2141,
+        "raw": [
+          3933650554,
+          2147483648,
+          632,
+          700,
+          1,
+          712,
+          3,
+          4294967295,
+          0,
+          748,
+          1,
+          760,
+          1,
+          4294967295,
+          0,
+          1,
+          1,
+          0,
+          1,
+          3385416086,
+          4294967295,
+          0,
+          0,
+          0,
+          4294967295,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          768,
+          2,
+          0,
+          0,
+          1420550028
+        ],
+        "scopes": {
+          "local": [
+            {
+              "resource": 291106007,
+              "input": 1,
+              "output": 1
+            }
+          ],
+          "nearby": [
+            {
+              "resource": 2554438882,
+              "input": 999999,
+              "output": 999999
+            },
+            {
+              "resource": 1253104808,
+              "input": 1,
+              "output": 1
+            },
+            {
+              "resource": 1632361585,
+              "input": 1,
+              "output": 1
+            }
+          ],
+          "map": [],
+          "global": [
+            {
+              "resource": 3675547118,
+              "input": 1,
+              "output": 1
+            }
+          ]
+        },
+        "schedule": {
+          "priority": 0,
+          "rate": 60,
+          "counterOffset": 0,
+          "windows": [
+            {
+              "period": 0,
+              "start": 0.0,
+              "end": 0.0
+            },
+            {
+              "period": 0,
+              "start": 0.0,
+              "end": 0.0
+            },
+            {
+              "period": 0,
+              "start": 0.0,
+              "end": 0.0
+            }
+          ],
+          "triggerTime": -1.0,
+          "triggerPeriod": 0,
+          "triggerCount": 0,
+          "triggerVariance": 0.0,
+          "chance": 1.0
+        },
+        "minApply": 1,
+        "maxApply": 1,
+        "onSuccessRule": "c9c95996",
+        "onFailRule": "00000000",
+        "transports": [],
+        "transportId": 0,
+        "handlerId": 1420550028,
+        "agentTests": [
+          {
+            "typeId": 2576408465,
+            "range": [
+              0.0,
+              3.4028232635611926e+38
+            ],
+            "rangeBits": [
+              0,
+              2139095038
+            ],
+            "poolOffset": 768
+          },
+          {
+            "typeId": 576777595,
+            "range": [
+              0.0,
+              3.4028232635611926e+38
+            ],
+            "rangeBits": [
+              0,
+              2139095038
+            ],
+            "poolOffset": 780
+          }
+        ],
+        "successEvents": [],
+        "failureEvents": [],
+        "propertyOperations": [
+          {
+            "byteOffset": 2937,
+            "property": 227270082,
+            "multiplier": 1.0,
+            "addend": 0.0,
+            "data32": 0,
+            "data16": 0,
+            "data8": 0,
+            "opId": 0
+          }
+        ],
+        "fromBinCount": 1,
+        "fromBinOperations": [
+          {
+            "sourceScopeIndex": 0,
+            "readRemainingCapacity": false,
+            "targetScopeIndex": 1,
+            "writeMode": 4,
+            "targetOperationIndex": 0,
+            "sourceResource": 3192894076,
+            "rawSourceFlags": 0,
+            "rawTargetFlags": 65
+          }
+        ],
+        "localControl": null,
+        "controlTailWords": []
+      }
+    }
+  ],
+  "mainSource": {
+    "package": "SimCity-Scripts_287520926.package",
+    "tgi": "08068aeb:40800200:622b9cd7",
+    "sha256": "a388e3c15080a4721e7d0047da180f6ee9f38292060c67892fa34b952564c381"
+  },
+  "mainModeCounts": {
+    "unit": {
+      "0": 6014,
+      "2": 4328,
+      "3": 64,
+      "4": 562,
+      "5": 367
+    },
+    "global": {
+      "0": 622,
+      "2": 219,
+      "3": 4,
+      "4": 12
+    }
+  },
+  "globalRules": {
+    "46adfe10": {
+      "id": "46adfe10",
+      "byteOffset": 4295245,
+      "operations": [
+        {
+          "resource": 134950725,
+          "input": 999999,
+          "output": 999999
+        }
+      ],
+      "raw": [
+        1185807888,
+        0,
+        4294967295,
+        366308,
+        1,
+        366320,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        1,
+        1886155836,
+        4294967295,
+        0
+      ],
+      "flags": 0,
+      "schedule": null,
+      "fromBinOperations": [
+        {
+          "sourceScopeIndex": 3,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 0,
+          "writeMode": 4,
+          "targetOperationIndex": 0,
+          "sourceResource": 1617346690,
+          "rawSourceFlags": 3,
+          "rawTargetFlags": 64
+        }
+      ],
+      "globalPropertySetsPresent": false,
+      "minApply": 1,
+      "maxApply": 1,
+      "applyResource": 0,
+      "fromBinCount": 1,
+      "testMask": [
+        0,
+        0
+      ],
+      "testValue": [
+        0,
+        0
+      ],
+      "setMask": [
+        0,
+        0
+      ],
+      "setValue": [
+        0,
+        0
+      ],
+      "onSuccessRule": "00000000",
+      "onFailRule": "706c743c"
+    },
+    "b5206cfd": {
+      "id": "b5206cfd",
+      "byteOffset": 4297013,
+      "operations": [
+        {
+          "resource": 1849993193,
+          "input": 999999,
+          "output": 999999
+        }
+      ],
+      "raw": [
+        3038801149,
+        0,
+        4294967295,
+        412708,
+        1,
+        412720,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        1,
+        261801792,
+        4294967295,
+        0
+      ],
+      "flags": 0,
+      "schedule": null,
+      "fromBinOperations": [
+        {
+          "sourceScopeIndex": 3,
+          "readRemainingCapacity": true,
+          "targetScopeIndex": 0,
+          "writeMode": 4,
+          "targetOperationIndex": 0,
+          "sourceResource": 1849993193,
+          "rawSourceFlags": 19,
+          "rawTargetFlags": 64
+        }
+      ],
+      "globalPropertySetsPresent": false,
+      "minApply": 0,
+      "maxApply": 1,
+      "applyResource": 0,
+      "fromBinCount": 1,
+      "testMask": [
+        0,
+        0
+      ],
+      "testValue": [
+        0,
+        0
+      ],
+      "setMask": [
+        0,
+        0
+      ],
+      "setValue": [
+        0,
+        0
+      ],
+      "onSuccessRule": "00000000",
+      "onFailRule": "0f9ac740"
+    },
+    "1b9787da": {
+      "id": "1b9787da",
+      "byteOffset": 4297325,
+      "operations": [
+        {
+          "resource": 3525863964,
+          "input": 999999,
+          "output": 999999
+        }
+      ],
+      "raw": [
+        462915546,
+        0,
+        4294967295,
+        412828,
+        1,
+        412840,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        1,
+        1999752907,
+        4294967295,
+        0
+      ],
+      "flags": 0,
+      "schedule": null,
+      "fromBinOperations": [
+        {
+          "sourceScopeIndex": 3,
+          "readRemainingCapacity": true,
+          "targetScopeIndex": 0,
+          "writeMode": 4,
+          "targetOperationIndex": 0,
+          "sourceResource": 3525863964,
+          "rawSourceFlags": 19,
+          "rawTargetFlags": 64
+        }
+      ],
+      "globalPropertySetsPresent": false,
+      "minApply": 0,
+      "maxApply": 1,
+      "applyResource": 0,
+      "fromBinCount": 1,
+      "testMask": [
+        0,
+        0
+      ],
+      "testValue": [
+        0,
+        0
+      ],
+      "setMask": [
+        0,
+        0
+      ],
+      "setValue": [
+        0,
+        0
+      ],
+      "onSuccessRule": "00000000",
+      "onFailRule": "7731cecb"
+    },
+    "fe1cae11": {
+      "id": "fe1cae11",
+      "byteOffset": 4297637,
+      "operations": [
+        {
+          "resource": 437185349,
+          "input": 999999,
+          "output": 999999
+        }
+      ],
+      "raw": [
+        4263292433,
+        0,
+        4294967295,
+        412948,
+        1,
+        412960,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        1,
+        2540193860,
+        4294967295,
+        0
+      ],
+      "flags": 0,
+      "schedule": null,
+      "fromBinOperations": [
+        {
+          "sourceScopeIndex": 3,
+          "readRemainingCapacity": true,
+          "targetScopeIndex": 0,
+          "writeMode": 4,
+          "targetOperationIndex": 0,
+          "sourceResource": 437185349,
+          "rawSourceFlags": 19,
+          "rawTargetFlags": 64
+        }
+      ],
+      "globalPropertySetsPresent": false,
+      "minApply": 0,
+      "maxApply": 1,
+      "applyResource": 0,
+      "fromBinCount": 1,
+      "testMask": [
+        0,
+        0
+      ],
+      "testValue": [
+        0,
+        0
+      ],
+      "setMask": [
+        0,
+        0
+      ],
+      "setValue": [
+        0,
+        0
+      ],
+      "onSuccessRule": "00000000",
+      "onFailRule": "97684844"
+    },
+    "89d45499": {
+      "id": "89d45499",
+      "byteOffset": 4297949,
+      "operations": [
+        {
+          "resource": 634561329,
+          "input": 999999,
+          "output": 999999
+        }
+      ],
+      "raw": [
+        2312393881,
+        0,
+        4294967295,
+        413068,
+        1,
+        413080,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        1,
+        4056625836,
+        4294967295,
+        0
+      ],
+      "flags": 0,
+      "schedule": null,
+      "fromBinOperations": [
+        {
+          "sourceScopeIndex": 3,
+          "readRemainingCapacity": true,
+          "targetScopeIndex": 0,
+          "writeMode": 4,
+          "targetOperationIndex": 0,
+          "sourceResource": 634561329,
+          "rawSourceFlags": 19,
+          "rawTargetFlags": 64
+        }
+      ],
+      "globalPropertySetsPresent": false,
+      "minApply": 0,
+      "maxApply": 1,
+      "applyResource": 0,
+      "fromBinCount": 1,
+      "testMask": [
+        0,
+        0
+      ],
+      "testValue": [
+        0,
+        0
+      ],
+      "setMask": [
+        0,
+        0
+      ],
+      "setValue": [
+        0,
+        0
+      ],
+      "onSuccessRule": "00000000",
+      "onFailRule": "f1cb32ac"
+    },
+    "3388fc04": {
+      "id": "3388fc04",
+      "byteOffset": 4298261,
+      "operations": [
+        {
+          "resource": 3162102998,
+          "input": 999999,
+          "output": 999999
+        }
+      ],
+      "raw": [
+        864615428,
+        0,
+        4294967295,
+        413188,
+        1,
+        413200,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        1,
+        1642490737,
+        4294967295,
+        0
+      ],
+      "flags": 0,
+      "schedule": null,
+      "fromBinOperations": [
+        {
+          "sourceScopeIndex": 3,
+          "readRemainingCapacity": true,
+          "targetScopeIndex": 0,
+          "writeMode": 4,
+          "targetOperationIndex": 0,
+          "sourceResource": 3162102998,
+          "rawSourceFlags": 19,
+          "rawTargetFlags": 64
+        }
+      ],
+      "globalPropertySetsPresent": false,
+      "minApply": 0,
+      "maxApply": 1,
+      "applyResource": 0,
+      "fromBinCount": 1,
+      "testMask": [
+        0,
+        0
+      ],
+      "testValue": [
+        0,
+        0
+      ],
+      "setMask": [
+        0,
+        0
+      ],
+      "setValue": [
+        0,
+        0
+      ],
+      "onSuccessRule": "00000000",
+      "onFailRule": "61e66b71"
+    },
+    "ad1d14ba": {
+      "id": "ad1d14ba",
+      "byteOffset": 4298469,
+      "operations": [
+        {
+          "resource": 1541996840,
+          "input": 999999,
+          "output": 999999
+        }
+      ],
+      "raw": [
+        2904364218,
+        0,
+        418340,
+        418408,
+        1,
+        418420,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3360363897,
+        4294967295,
+        0,
+        1,
+        1500007690,
+        4294967295,
+        0
+      ],
+      "flags": 0,
+      "schedule": {
+        "priority": 0,
+        "rate": 16,
+        "counterOffset": 0,
+        "windows": [
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          }
+        ],
+        "triggerTime": 0.0,
+        "triggerPeriod": 311764537,
+        "triggerCount": 0,
+        "triggerVariance": 0.0,
+        "chance": 1.0
+      },
+      "fromBinOperations": [
+        {
+          "sourceScopeIndex": 3,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 0,
+          "writeMode": 4,
+          "targetOperationIndex": 0,
+          "sourceResource": 3847703735,
+          "rawSourceFlags": 3,
+          "rawTargetFlags": 64
+        }
+      ],
+      "globalPropertySetsPresent": false,
+      "minApply": 1,
+      "maxApply": 1,
+      "applyResource": 0,
+      "fromBinCount": 1,
+      "testMask": [
+        0,
+        0
+      ],
+      "testValue": [
+        0,
+        0
+      ],
+      "setMask": [
+        0,
+        0
+      ],
+      "setValue": [
+        0,
+        0
+      ],
+      "onSuccessRule": "c84b1579",
+      "onFailRule": "59684d0a"
+    },
+    "97350b17": {
+      "id": "97350b17",
+      "byteOffset": 4299509,
+      "operations": [
+        {
+          "resource": 3675392238,
+          "input": 999999,
+          "output": 999999
+        }
+      ],
+      "raw": [
+        2536835863,
+        0,
+        437328,
+        437396,
+        1,
+        437408,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        1,
+        175280963,
+        4294967295,
+        0
+      ],
+      "flags": 0,
+      "schedule": {
+        "priority": 100,
+        "rate": 16,
+        "counterOffset": 0,
+        "windows": [
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          }
+        ],
+        "triggerTime": 0.03333333507180214,
+        "triggerPeriod": 3584069523,
+        "triggerCount": 0,
+        "triggerVariance": 0.0,
+        "chance": 1.0
+      },
+      "fromBinOperations": [
+        {
+          "sourceScopeIndex": 3,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 0,
+          "writeMode": 4,
+          "targetOperationIndex": 0,
+          "sourceResource": 2745816722,
+          "rawSourceFlags": 3,
+          "rawTargetFlags": 64
+        }
+      ],
+      "globalPropertySetsPresent": false,
+      "minApply": 1,
+      "maxApply": 1,
+      "applyResource": 0,
+      "fromBinCount": 1,
+      "testMask": [
+        0,
+        0
+      ],
+      "testValue": [
+        0,
+        0
+      ],
+      "setMask": [
+        0,
+        0
+      ],
+      "setValue": [
+        0,
+        0
+      ],
+      "onSuccessRule": "00000000",
+      "onFailRule": "0a729343"
+    },
+    "1e36c152": {
+      "id": "1e36c152",
+      "byteOffset": 4301485,
+      "operations": [
+        {
+          "resource": 3560249318,
+          "input": 999999,
+          "output": 999999
+        }
+      ],
+      "raw": [
+        506904914,
+        0,
+        4294967295,
+        451288,
+        1,
+        451300,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        1,
+        2760542704,
+        4294967295,
+        0
+      ],
+      "flags": 0,
+      "schedule": null,
+      "fromBinOperations": [
+        {
+          "sourceScopeIndex": 3,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 0,
+          "writeMode": 4,
+          "targetOperationIndex": 0,
+          "sourceResource": 457175530,
+          "rawSourceFlags": 3,
+          "rawTargetFlags": 64
+        }
+      ],
+      "globalPropertySetsPresent": false,
+      "minApply": 1,
+      "maxApply": 1,
+      "applyResource": 0,
+      "fromBinCount": 1,
+      "testMask": [
+        0,
+        0
+      ],
+      "testValue": [
+        0,
+        0
+      ],
+      "setMask": [
+        0,
+        0
+      ],
+      "setValue": [
+        0,
+        0
+      ],
+      "onSuccessRule": "00000000",
+      "onFailRule": "a48a89f0"
+    },
+    "20386978": {
+      "id": "20386978",
+      "byteOffset": 4302005,
+      "operations": [
+        {
+          "resource": 900913296,
+          "input": 999999,
+          "output": 999999
+        },
+        {
+          "resource": 2235301706,
+          "input": 999999,
+          "output": 999999
+        }
+      ],
+      "raw": [
+        540567928,
+        0,
+        457068,
+        457136,
+        2,
+        457160,
+        3,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2483696593,
+        4294967295,
+        0,
+        1,
+        2483696593,
+        4294967295,
+        0
+      ],
+      "flags": 0,
+      "schedule": {
+        "priority": 0,
+        "rate": 16,
+        "counterOffset": 0,
+        "windows": [
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          }
+        ],
+        "triggerTime": 0.24861110746860504,
+        "triggerPeriod": 311764537,
+        "triggerCount": 0,
+        "triggerVariance": 0.0,
+        "chance": 1.0
+      },
+      "fromBinOperations": [
+        {
+          "sourceScopeIndex": 3,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 0,
+          "writeMode": 4,
+          "targetOperationIndex": 0,
+          "sourceResource": 2235301706,
+          "rawSourceFlags": 3,
+          "rawTargetFlags": 64
+        },
+        {
+          "sourceScopeIndex": 3,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 0,
+          "writeMode": 0,
+          "targetOperationIndex": 1,
+          "sourceResource": 2235301706,
+          "rawSourceFlags": 3,
+          "rawTargetFlags": 0
+        },
+        {
+          "sourceScopeIndex": 3,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 0,
+          "writeMode": 2,
+          "targetOperationIndex": 1,
+          "sourceResource": 900913296,
+          "rawSourceFlags": 3,
+          "rawTargetFlags": 32
+        }
+      ],
+      "globalPropertySetsPresent": false,
+      "minApply": 1,
+      "maxApply": 1,
+      "applyResource": 0,
+      "fromBinCount": 3,
+      "testMask": [
+        0,
+        0
+      ],
+      "testValue": [
+        0,
+        0
+      ],
+      "setMask": [
+        0,
+        0
+      ],
+      "setValue": [
+        0,
+        0
+      ],
+      "onSuccessRule": "940a33d1",
+      "onFailRule": "940a33d1"
+    },
+    "b19d758a": {
+      "id": "b19d758a",
+      "byteOffset": 4316149,
+      "operations": [
+        {
+          "resource": 3750279930,
+          "input": 0,
+          "output": -1000000
+        }
+      ],
+      "raw": [
+        2979886474,
+        0,
+        4294967295,
+        497304,
+        1,
+        497316,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        1,
+        3625315263,
+        4294967295,
+        0
+      ],
+      "flags": 0,
+      "schedule": null,
+      "fromBinOperations": [
+        {
+          "sourceScopeIndex": 3,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 0,
+          "writeMode": 3,
+          "targetOperationIndex": 0,
+          "sourceResource": 912516801,
+          "rawSourceFlags": 3,
+          "rawTargetFlags": 48
+        }
+      ],
+      "globalPropertySetsPresent": false,
+      "minApply": 1,
+      "maxApply": 1,
+      "applyResource": 0,
+      "fromBinCount": 1,
+      "testMask": [
+        0,
+        0
+      ],
+      "testValue": [
+        0,
+        0
+      ],
+      "setMask": [
+        0,
+        0
+      ],
+      "setValue": [
+        0,
+        0
+      ],
+      "onSuccessRule": "00000000",
+      "onFailRule": "d815ebbf"
+    },
+    "37a6594d": {
+      "id": "37a6594d",
+      "byteOffset": 4316461,
+      "operations": [
+        {
+          "resource": 3750279929,
+          "input": 0,
+          "output": -1000000
+        }
+      ],
+      "raw": [
+        933648717,
+        0,
+        4294967295,
+        497800,
+        1,
+        497812,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        1,
+        3625315260,
+        4294967295,
+        0
+      ],
+      "flags": 0,
+      "schedule": null,
+      "fromBinOperations": [
+        {
+          "sourceScopeIndex": 3,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 0,
+          "writeMode": 3,
+          "targetOperationIndex": 0,
+          "sourceResource": 912516802,
+          "rawSourceFlags": 3,
+          "rawTargetFlags": 48
+        }
+      ],
+      "globalPropertySetsPresent": false,
+      "minApply": 1,
+      "maxApply": 1,
+      "applyResource": 0,
+      "fromBinCount": 1,
+      "testMask": [
+        0,
+        0
+      ],
+      "testValue": [
+        0,
+        0
+      ],
+      "setMask": [
+        0,
+        0
+      ],
+      "setValue": [
+        0,
+        0
+      ],
+      "onSuccessRule": "00000000",
+      "onFailRule": "d815ebbc"
+    },
+    "b2e9ccdc": {
+      "id": "b2e9ccdc",
+      "byteOffset": 4316773,
+      "operations": [
+        {
+          "resource": 3750279928,
+          "input": 0,
+          "output": -1000000
+        }
+      ],
+      "raw": [
+        3001666780,
+        0,
+        4294967295,
+        498296,
+        1,
+        498308,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        1,
+        3625315261,
+        4294967295,
+        0
+      ],
+      "flags": 0,
+      "schedule": null,
+      "fromBinOperations": [
+        {
+          "sourceScopeIndex": 3,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 0,
+          "writeMode": 3,
+          "targetOperationIndex": 0,
+          "sourceResource": 912516803,
+          "rawSourceFlags": 3,
+          "rawTargetFlags": 48
+        }
+      ],
+      "globalPropertySetsPresent": false,
+      "minApply": 1,
+      "maxApply": 1,
+      "applyResource": 0,
+      "fromBinCount": 1,
+      "testMask": [
+        0,
+        0
+      ],
+      "testValue": [
+        0,
+        0
+      ],
+      "setMask": [
+        0,
+        0
+      ],
+      "setValue": [
+        0,
+        0
+      ],
+      "onSuccessRule": "00000000",
+      "onFailRule": "d815ebbd"
+    },
+    "c010ea52": {
+      "id": "c010ea52",
+      "byteOffset": 4317917,
+      "operations": [
+        {
+          "resource": 578170770,
+          "input": 999999,
+          "output": 999999
+        }
+      ],
+      "raw": [
+        3222334034,
+        0,
+        631248,
+        631316,
+        1,
+        631328,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        1,
+        1926419844,
+        4294967295,
+        0
+      ],
+      "flags": 0,
+      "schedule": {
+        "priority": 0,
+        "rate": 16,
+        "counterOffset": 0,
+        "windows": [
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          }
+        ],
+        "triggerTime": -1.0,
+        "triggerPeriod": 0,
+        "triggerCount": 0,
+        "triggerVariance": 0.0,
+        "chance": 0.5
+      },
+      "fromBinOperations": [
+        {
+          "sourceScopeIndex": 3,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 0,
+          "writeMode": 4,
+          "targetOperationIndex": 0,
+          "sourceResource": 2043384054,
+          "rawSourceFlags": 3,
+          "rawTargetFlags": 64
+        }
+      ],
+      "globalPropertySetsPresent": false,
+      "minApply": 1,
+      "maxApply": 1,
+      "applyResource": 0,
+      "fromBinCount": 1,
+      "testMask": [
+        0,
+        0
+      ],
+      "testValue": [
+        0,
+        0
+      ],
+      "setMask": [
+        0,
+        0
+      ],
+      "setValue": [
+        0,
+        0
+      ],
+      "onSuccessRule": "00000000",
+      "onFailRule": "72d2d584"
+    },
+    "1361f251": {
+      "id": "1361f251",
+      "byteOffset": 4318541,
+      "operations": [
+        {
+          "resource": 578170770,
+          "input": 0,
+          "output": -1000000
+        }
+      ],
+      "raw": [
+        325186129,
+        0,
+        631472,
+        631540,
+        1,
+        631552,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        1,
+        1339647423,
+        4294967295,
+        0
+      ],
+      "flags": 0,
+      "schedule": {
+        "priority": 0,
+        "rate": 16,
+        "counterOffset": 0,
+        "windows": [
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          }
+        ],
+        "triggerTime": -1.0,
+        "triggerPeriod": 0,
+        "triggerCount": 0,
+        "triggerVariance": 0.0,
+        "chance": 0.5
+      },
+      "fromBinOperations": [
+        {
+          "sourceScopeIndex": 3,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 0,
+          "writeMode": 3,
+          "targetOperationIndex": 0,
+          "sourceResource": 1909163128,
+          "rawSourceFlags": 3,
+          "rawTargetFlags": 48
+        }
+      ],
+      "globalPropertySetsPresent": false,
+      "minApply": 1,
+      "maxApply": 1,
+      "applyResource": 0,
+      "fromBinCount": 1,
+      "testMask": [
+        0,
+        0
+      ],
+      "testValue": [
+        0,
+        0
+      ],
+      "setMask": [
+        0,
+        0
+      ],
+      "setValue": [
+        0,
+        0
+      ],
+      "onSuccessRule": "00000000",
+      "onFailRule": "4fd965bf"
+    },
+    "a3ea6647": {
+      "id": "a3ea6647",
+      "byteOffset": 4337573,
+      "operations": [
+        {
+          "resource": 280688644,
+          "input": 999999,
+          "output": 999999
+        }
+      ],
+      "raw": [
+        2750047815,
+        0,
+        4294967295,
+        1443376,
+        1,
+        1443388,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3536135385,
+        4294967295,
+        0,
+        1,
+        3671356562,
+        4294967295,
+        0
+      ],
+      "flags": 0,
+      "schedule": null,
+      "fromBinOperations": [
+        {
+          "sourceScopeIndex": 3,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 0,
+          "writeMode": 4,
+          "targetOperationIndex": 0,
+          "sourceResource": 2173171866,
+          "rawSourceFlags": 3,
+          "rawTargetFlags": 64
+        }
+      ],
+      "globalPropertySetsPresent": false,
+      "minApply": 1,
+      "maxApply": 1,
+      "applyResource": 0,
+      "fromBinCount": 1,
+      "testMask": [
+        0,
+        0
+      ],
+      "testValue": [
+        0,
+        0
+      ],
+      "setMask": [
+        0,
+        0
+      ],
+      "setValue": [
+        0,
+        0
+      ],
+      "onSuccessRule": "d2c524d9",
+      "onFailRule": "dad47492"
+    }
+  },
+  "globalExample": {
+    "bins": [
+      {
+        "resource": 578170770,
+        "amount": 90,
+        "capacity": 359
+      },
+      {
+        "resource": 1909163128,
+        "amount": 160,
+        "capacity": 359
+      },
+      {
+        "resource": 2043384054,
+        "amount": 30,
+        "capacity": 359
+      }
+    ],
+    "sources": [
+      {
+        "file": "assets/rules/global-bins.json",
+        "sha256": "514ef8bec5dcdab3d585b09da3c55ccf8f3c36847d7a274deab1f81f01bf8d6a"
+      },
+      {
+        "file": "assets/regions/cape-trinity/1027-globals.json",
+        "sha256": "5fe2f07e989cde174d231e6cfd2bbf4159f73c34565f569f9023d54441c7af44"
+      }
+    ]
+  },
+  "limitations": [
+    "Only one known single-parameter macro is expanded; no general ArgScript compiler is claimed.",
+    "Installed text and compiled revisions differ; the selected operand rows and macro branches are matched explicitly.",
+    "Mode 3 writes -(N+1) as an exclusive bound; mode 4 writes N to both operands. INT_MIN encoding remains guarded.",
+    "Patrol scheduling, connected-unit dispatch and its original agent tests are retained and remain unsupported by execution.",
+    "Global rules share the serialized substitution primitive; explicit execution does not reproduce their scheduler or city producers.",
+    "No automatic traffic, utility delivery, timer or city save is introduced."
+  ]
+}
