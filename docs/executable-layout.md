@@ -1,0 +1,5 @@
+# Installed executable layout observation
+
+Read-only inspection of `SimCity/SimCity.exe` (SHA-256 `4e5f136a7bf58a52c4b97ed9c9a615a118d4a696e13aa8caa6a0a51fd4516d35`) found image base 00400000 and entry RVA 1000. Its .text raw section has byte entropy rounding to 8.000 across 9,355,776 bytes; .data rounds to 7.999. The entry begins with an indirect jump through 00DDC03E. Old reference function addresses do not yield usable matching functions in these on-disk bytes. This supports treating the code section as packed/encrypted, rather than assuming matching addresses or meaningful ordinary plaintext disassembly. The exact protection mechanism was not established.
+
+No executable was modified or launched during this inspection. Current engine semantics remain based on directly readable installed compiled/property data and the available engine reference, with runtime-equivalence limits stated separately. This observation does not establish complete installation, missing dependencies, or a live code trace.

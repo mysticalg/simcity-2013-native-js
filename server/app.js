@@ -33,11 +33,12 @@ export async function createRegionServer({
     ? release.trim()
     : "local";
   const assetHashes = await jsonFile("assets/cache-manifest.json");
-  const [catalog, rules, definitions] = await Promise.all(
+  const [catalog, rules, definitions, clock] = await Promise.all(
     [
       "assets/catalog.json",
       "assets/rules/economy.json",
       "assets/regions/catalog.json",
+      "assets/rules/clock.json",
     ].map(jsonFile),
   );
   const roadTypes = await jsonFile("assets/roads/catalog.json");
@@ -66,6 +67,7 @@ export async function createRegionServer({
               site.terrain,
               region,
             ),
+            initialTicks: site.initialTicks,
             roads: bootstrapRoads(paths.curves),
           });
         }),
@@ -86,6 +88,7 @@ export async function createRegionServer({
     if (!layout) throw Error("Unknown original city layout");
     const city = new City(catalog, rules, {
       ...layout,
+      clock,
       roadTypes,
       trafficRules,
     });

@@ -78,6 +78,8 @@ async function refreshCity() {
   else
     city.restore(
       new City(city.catalog, city.economyRules, {
+        clock: city.clock,
+        initialTicks: layout.site.initialTicks,
         terrain: layout.terrain,
         roads: layout.roads,
         roadTypes: view.roadTypes,
@@ -870,7 +872,7 @@ function frame(now) {
       ((keys.has("KeyD") ? 1 : 0) - (keys.has("KeyA") ? 1 : 0)) * dt * 240,
       ((keys.has("KeyW") ? 1 : 0) - (keys.has("KeyS") ? 1 : 0)) * dt * 240,
     );
-    accumulator += dt * city.speed;
+    accumulator += dt * city.speed * city.clock.tickRate;
     let ticks = 0;
     while (accumulator >= 1 && ticks < 20) {
       const before = city.lots.filter((l) => l.grown).length;
@@ -933,8 +935,8 @@ function frame(now) {
 }
 (async () => {
   try {
-    const [catalog, economyRules, definitions] = await Promise.all(
-      ["catalog.json", "rules/economy.json", "regions/catalog.json"].map(
+    const [catalog, economyRules, definitions, clock] = await Promise.all(
+      ["catalog.json", "rules/economy.json", "regions/catalog.json", "rules/clock.json"].map(
         async (path) => {
           const response = await fetch(assetUrl(`./assets/${path}`));
           if (!response.ok)
@@ -946,7 +948,7 @@ function frame(now) {
       ),
     );
     regionDefinitions = definitions;
-    city = new City(catalog, economyRules);
+    city = new City(catalog, economyRules, {clock});
     view = new CityView(canvas, catalog);
     if (!shared) await (modelsReady = view.load());
     view.sync(city);

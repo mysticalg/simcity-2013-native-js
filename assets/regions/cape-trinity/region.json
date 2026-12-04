@@ -10,6 +10,7 @@
     {
       "uid": 1026,
       "name": "Trinity Point",
+      "initialTicks": 0,
       "origin": [
         1600,
         -1856
@@ -205,6 +206,7 @@
     {
       "uid": 1027,
       "name": "Clearwater",
+      "initialTicks": 0,
       "origin": [
         2080,
         2736
@@ -400,6 +402,7 @@
     {
       "uid": 1028,
       "name": "Norwich Hills",
+      "initialTicks": 0,
       "origin": [
         -2112,
         2768

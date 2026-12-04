@@ -10,6 +10,7 @@
     {
       "uid": 1026,
       "name": "Corsair Coast",
+      "initialTicks": 0,
       "origin": [
         1024,
         0
@@ -205,6 +206,7 @@
     {
       "uid": 1027,
       "name": "Plunder Point",
+      "initialTicks": 0,
       "origin": [
         0,
         -6144

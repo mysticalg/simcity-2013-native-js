@@ -92,7 +92,7 @@ def recover(root, output, config=None):
         filename=write(f'{uid}-height.u16',field((0x03e421f0,city_environment,0x8238c400)))
         eco=b''.join(eco_pixel(origin[0]-1024+x*16,origin[1]-1024+y*16) for y in range(128) for x in range(128))
         ecology=write(f'{uid}-ecology.rgba',eco,dict(package='SimCity_RegionTerrain0.package',regionGroup=f'{environment:08x}',channels=['soil','forest','groundwater','opaque'],origin=[origin[0]-1024,origin[1]-1024],spacing=16))
-        manifest['sites'].append(dict(uid=uid,name=name,origin=origin,environment=f'{city_environment:08x}',terrain=dict(file=filename,size=256,spacing=8,origin=[-1024,-1024]),ecology=dict(file=ecology,size=128,spacing=16,origin=[-1024,-1024]),maps=maps,paths=prefix+'-paths.json'))
+        manifest['sites'].append(dict(uid=uid,name=name,initialTicks=state['ticks'],origin=origin,environment=f'{city_environment:08x}',terrain=dict(file=filename,size=256,spacing=8,origin=[-1024,-1024]),ecology=dict(file=ecology,size=128,spacing=16,origin=[-1024,-1024]),maps=maps,paths=prefix+'-paths.json'))
     if config.get('sourceSelection'):manifest['sourceSelection']=config['sourceSelection']
     (output/'region.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')
     return manifest

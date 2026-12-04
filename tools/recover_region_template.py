@@ -42,7 +42,7 @@ def extract(root,template,output):
     xs=[v[1][0] for v in sites.values()];ys=[v[1][1] for v in sites.values()];span=max(8192,math.ceil((max(max(xs)-min(xs),max(ys)-min(ys))+6144)/4096)*4096)
     origin=[math.floor(((min(axis)+max(axis))/2-span/2)/8)*8 for axis in [xs,ys]]
     receipt=lambda p,k,b:dict(package=p,tgi=[f'{n:08x}' for n in k],sha256=hashlib.sha256(b).hexdigest())
-    config=dict(id=re.sub('[^a-z0-9]+','-',name.lower()).strip('-'),name=name,template=template,sites=sites,environment=states[0]['environment'],bindingKey=key,origin=origin,span=span,sharedMaterials=True,sourceSelection=dict(binding=receipt(ep.path.name,key,raw),metadata=receipt(ep.path.name,mk,metadata_raw),registry=receipt(game.path.name,sk,script_raw),locale=receipt(locale.path.name,lk,locale_raw)))
+    config=dict(id=re.sub('[^a-z0-9]+','-',name.lower()).strip('-'),name=name,template=template,sites=sites,environment=states[0]['environment'],bindingKey=key,origin=origin,span=span,sharedMaterials=template!="CapeTrinity",sourceSelection=dict(binding=receipt(ep.path.name,key,raw),metadata=receipt(ep.path.name,mk,metadata_raw),registry=receipt(game.path.name,sk,script_raw),locale=receipt(locale.path.name,lk,locale_raw)))
     return recover(root,output,config)
 
 if __name__=='__main__':

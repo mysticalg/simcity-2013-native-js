@@ -1,3 +1,4 @@
+import { initialCityMinute } from "./sim-clock.js";
 import { buildRoadNetwork } from "./road-network.js";
 import { roadWidth, STREET_ENTRY, BUILDABLE_ROADS } from "./road-surfaces.js";
 import { settleAdjustedBudget } from "./bin-rules.js";
@@ -37,7 +38,8 @@ export class City {
     this.terrain = site.terrain;
     this.roadTypes = site.roadTypes;
     this.trafficRules = site.trafficRules;
-    this.minute = 480;
+    this.clock = site.clock;
+    this.minute = site.clock ? initialCityMinute(site.clock, site.initialTicks ?? 0) : 480;
     this.cash = 50000;
     this.tax = 9;
     this.speed = 1;

@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "source": {
+    "package": "SimCity-Scripts_287520926.package",
+    "tgi": "00b1b104:40800200:622b9cd7",
+    "sha256": "8641418a16559509f9e57fd99c5851278b91e11128e7c2545cd39f646e3b9da6"
+  },
+  "tickRate": 2.0,
+  "dayPeriod": "12952639",
+  "periods": [
+    {
+      "id": "12952639",
+      "seconds": 720.0,
+      "ticks": 1440.0,
+      "phase": 0.2916666567325592
+    },
+    {
+      "id": "54ba27cd",
+      "seconds": 720.0,
+      "ticks": 1440.0,
+      "phase": 0.2916666567325592
+    },
+    {
+      "id": "9b8bc62e",
+      "seconds": 8640.0,
+      "ticks": 17280.0,
+      "phase": 0.02430555410683155
+    },
+    {
+      "id": "d5a08f93",
+      "seconds": 30.0,
+      "ticks": 60.0,
+      "phase": 0.0
+    }
+  ],
+  "limitations": [
+    "Configured base tick rate, not measured wall-clock performance.",
+    "Speed multipliers and scheduler phase are separate from the period table."
+  ]
+}

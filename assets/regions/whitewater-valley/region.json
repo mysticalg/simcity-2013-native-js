@@ -10,6 +10,7 @@
     {
       "uid": 1026,
       "name": "Brakeman's Folly",
+      "initialTicks": 0,
       "origin": [
         -1536,
         2560
@@ -205,6 +206,7 @@
     {
       "uid": 1027,
       "name": "Whitewater Crossing",
+      "initialTicks": 0,
       "origin": [
         1024,
         760
@@ -400,6 +402,7 @@
     {
       "uid": 1028,
       "name": "Twain",
+      "initialTicks": 0,
       "origin": [
         2550,
         -1856
@@ -595,6 +598,7 @@
     {
       "uid": 1029,
       "name": "Elm Grove",
+      "initialTicks": 0,
       "origin": [
         0,
         -2584
@@ -790,6 +794,7 @@
     {
       "uid": 1030,
       "name": "Riverbend",
+      "initialTicks": 0,
       "origin": [
         -2560,
         -1656
