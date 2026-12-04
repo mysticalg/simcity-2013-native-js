@@ -1,10 +1,10 @@
 import {Vector3,CubicBezierCurve3,CurvePath} from "three";
 export const FREEWAY_ENTRY=0x017a430a;
 const near=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]))<.25;
-export function highwayChains(records){
+export function pathChains(records,entry){
   const groups=new Map();
   for(const record of records){
-    if(record.entryId!==FREEWAY_ENTRY)continue;
+    if(record.entryId!==entry)continue;
     if(!Array.isArray(record.controls)||record.controls.length!==4||record.controls.some(p=>p.length!==3||!p.every(Number.isFinite)))throw Error("Invalid original freeway curve");
     const group=groups.get(record.path)||[];group.push(record);groups.set(record.path,group);
   }
@@ -20,8 +20,10 @@ export function highwayChains(records){
   }
   return result;
 }
+export const highwayChains=records=>pathChains(records,FREEWAY_ENTRY);
 const intersects=(points,extent=1600)=>![0,1].some(axis=>Math.max(...points.map(p=>p[axis])) < -extent || Math.min(...points.map(p=>p[axis])) > extent);
-export const hasRegionalHighway=(records,origin)=>records.some(r=>r.entryId===FREEWAY_ENTRY&&intersects(r.controls.map(p=>[p[0]-origin[0],p[1]-origin[1]])));
+export const hasRegionalPath=(records,origin,entry)=>records.some(r=>r.entryId===entry&&intersects(r.controls.map(p=>[p[0]-origin[0],p[1]-origin[1]])));
+export const hasRegionalHighway=(records,origin)=>hasRegionalPath(records,origin,FREEWAY_ENTRY);
 function clip(poly,axis,bound,sign){
   const out=[];
   for(let i=0;i<poly.length;i++){
@@ -54,10 +56,42 @@ export function clipHighwayTriangle(triangle){
   }
   return result;
 }
+// Component-local affine transforms compose child first, then its ancestors.
+// Preserve nonuniform parent scales: flattening scales before rotation changes
+// the original track edge heights. UV period remains worldSize.y.
+export function ribbonEdges(ribbon){
+  const period=Math.abs(ribbon.worldSize[1]);
+  if(!Number.isFinite(period)||!period||!Number.isFinite(ribbon.worldSize[0]))throw Error("Invalid original ribbon dimensions");
+  if(!ribbon.transforms){
+    const width=ribbon.worldSize[0]*ribbon.scale[0],pitch=ribbon.rotation[1]*Math.PI/180,yaw=ribbon.rotation[2]*Math.PI/180;
+    if(ribbon.rotation[0]||ribbon.offset[1])throw Error("Unsupported ordinary freeway ribbon transform");
+    const across=width*Math.cos(pitch)*Math.cos(yaw),along=width*Math.cos(pitch)*Math.sin(yaw),up=-width*Math.sin(pitch);
+    return {period,reflected:width<0,edges:[-.5,.5].map(edge=>[ribbon.offset[0]+edge*across,edge*along,ribbon.offset[2]+edge*up])};
+  }
+  if(!Array.isArray(ribbon.transforms)||!ribbon.transforms.length||ribbon.transforms.length>8)throw Error("Invalid original compound ribbon transform");
+  let determinant=1;
+  for(const t of ribbon.transforms){
+    if(['offset','scale','rotation'].some(k=>!Array.isArray(t[k])||t[k].length!==3||!t[k].every(Number.isFinite))||t.scale.some(v=>v===0))throw Error("Invalid original compound ribbon transform");
+    determinant*=t.scale.reduce((a,b)=>a*b,1);
+  }
+  const edges=[-.5,.5].map(side=>{
+    let [x,y,z]=[ribbon.worldSize[0]*side,0,0];
+    for(const t of [...ribbon.transforms].reverse()){
+      x*=t.scale[0];y*=t.scale[1];z*=t.scale[2];
+      const [rx,ry,rz]=t.rotation.map(v=>v*Math.PI/180);
+      [y,z]=[y*Math.cos(rx)-z*Math.sin(rx),y*Math.sin(rx)+z*Math.cos(rx)];
+      [x,z]=[x*Math.cos(ry)+z*Math.sin(ry),-x*Math.sin(ry)+z*Math.cos(ry)];
+      [x,y]=[x*Math.cos(rz)-y*Math.sin(rz),x*Math.sin(rz)+y*Math.cos(rz)];
+      x+=t.offset[0];y+=t.offset[1];z+=t.offset[2];
+    }
+    return [x,y,z];
+  });
+  return {period,reflected:determinant*ribbon.worldSize[0]<0,edges};
+}
 // Source widths, offsets, rotations, mesh vertices and authored 3D splines.
 // Eight-metre tessellation, clip band and lighting normals are browser adaptations.
-export function highwayGeometry(records,origin,seaZ,definition){
-  if(definition?.format!==1||definition.entry!==FREEWAY_ENTRY||!Number.isFinite(seaZ))throw Error("Missing original freeway definition");
+export function regionalPathGeometry(records,origin,seaZ,definition){
+  if(definition?.format!==1||!Number.isInteger(definition.entry)||definition.entry<=0||!Number.isFinite(seaZ))throw Error("Missing original freeway definition");
   const batches=new Map();
   const add=(texture,tag,triangle)=>{
     const clipped=clipHighwayTriangle(triangle);if(!clipped.length)return;
@@ -68,7 +102,7 @@ export function highwayGeometry(records,origin,seaZ,definition){
       batch.indices.push(index);
     }
   };
-  for(const chain of highwayChains(records)){
+  for(const chain of pathChains(records,definition.entry)){
     if(!chain.some(r=>intersects(r.controls.map(p=>[p[0]-origin[0],p[1]-origin[1]]))))continue;
     const path=new CurvePath();
     for(const r of chain)path.add(new CubicBezierCurve3(...r.controls.map(p=>new Vector3(p[0]-origin[0],p[1]-origin[1],p[2]-seaZ))));
@@ -78,15 +112,12 @@ export function highwayGeometry(records,origin,seaZ,definition){
       const t=d/length,p=path.getPointAt(t),v=path.getTangentAt(t),norm=Math.hypot(v.x,v.y)||1,f={p,nx:v.y/norm,ny:-v.x/norm};frames.set(key,f);return f;};
     const outside=(a,b)=>!intersects([[a.p.x,a.p.y],[b.p.x,b.p.y]])||[a,b].every(f=>Math.abs(f.p.x)<960&&Math.abs(f.p.y)<960);
     for(const ribbon of definition.ribbons){
-      const width=ribbon.worldSize[0]*ribbon.scale[0],pitch=ribbon.rotation[1]*Math.PI/180,yaw=ribbon.rotation[2]*Math.PI/180;
-      if(ribbon.rotation[0]||ribbon.offset[1])throw Error("Unsupported ordinary freeway ribbon transform");
-      const across=width*Math.cos(pitch)*Math.cos(yaw),along=width*Math.cos(pitch)*Math.sin(yaw),up=-width*Math.sin(pitch),period=Math.abs(ribbon.worldSize[1]);
-      if(!period)throw Error("Invalid ordinary freeway UV period");
-      const at=(d,side)=>{const f=frame(d),edge=side-.5,lateral=ribbon.offset[0]+edge*across,forward=edge*along;
-        return [f.p.x+f.nx*lateral-f.ny*forward,f.p.y+f.ny*lateral+f.nx*forward,f.p.z+ribbon.offset[2]+edge*up+.12,
+      const {period,reflected,edges}=ribbonEdges(ribbon);
+      const at=(d,side)=>{const f=frame(d),[lateral,forward,z]=edges[side];
+        return [f.p.x+f.nx*lateral-f.ny*forward,f.p.y+f.ny*lateral+f.nx*forward,f.p.z+z+.12,
           side?ribbon.uvEnd[0]:ribbon.uvStart[0],ribbon.uvStart[1]-d/period];};
       for(let d=0;d<length;d+=8){const end=Math.min(length,d+8);if(outside(frame(d),frame(end)))continue;
-        const p=[at(d,0),at(d,1),at(end,0),at(end,1)],triangles=width<0?[[0,2,1],[2,3,1]]:[[0,1,2],[2,1,3]];
+        const p=[at(d,0),at(d,1),at(end,0),at(end,1)],triangles=reflected?[[0,2,1],[2,3,1]]:[[0,1,2],[2,1,3]];
         for(const tri of triangles)add(ribbon.texture,'r'+ribbon.row,tri.map(i=>p[i]));
       }
     }
@@ -106,4 +137,9 @@ export function highwayGeometry(records,origin,seaZ,definition){
   }
   for(const batch of batches.values())delete batch.vertices;
   return batches;
+}
+
+export function highwayGeometry(records,origin,seaZ,definition){
+  if(definition?.entry!==FREEWAY_ENTRY)throw Error("Missing original freeway definition");
+  return regionalPathGeometry(records,origin,seaZ,definition);
 }

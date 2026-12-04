@@ -94,7 +94,7 @@ async function refreshCity() {
   city.terrain = layout.terrain;
   city.roadTypes = view.roadTypes;
   if (terrainSite !== terrainKey) {
-    const [material] = await Promise.all([terrainMaterial(layout, view.renderer), view.interchanges.prepare(layout.units), view.highways.prepare(regionView.curves,layout.site.origin)]);
+    const [material] = await Promise.all([terrainMaterial(layout, view.renderer), view.interchanges.prepare(layout.units), view.highways.prepare(regionView.curves,layout.site.origin), view.railways.prepare(regionView.curves,layout.site.origin)]);
     const surroundings = new SurroundingsField(layout.surroundings,layout.site.surroundings,layout.terrain);
     if(regionView.folder!==template||!regionView.ready){material.dispose();return;}
     const surroundingsMaterial = await terrainMaterial({terrain:surroundings,ecology:regionView.ecology,manifest:layout.manifest,
@@ -113,6 +113,7 @@ async function refreshCity() {
     view.interchanges.set(layout.units, layout.manifest.seaZ);
     view.setSurroundings(surroundings,surroundingsMaterial);
     view.highways.set(regionView.curves,layout.site.origin,layout.manifest.seaZ,terrainKey);
+    view.railways.set(regionView.curves,layout.site.origin,layout.manifest.seaZ,terrainKey);
     terrainSite = terrainKey;
     setMapOverlay(view.overlayMode ?? 0);
   }

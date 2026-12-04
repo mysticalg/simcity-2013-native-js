@@ -1,16 +1,17 @@
 import * as THREE from "three";
 import {assetUrl} from "./assets.js";
-import {hasRegionalHighway,highwayGeometry} from "./highway-geometry.js";
-export class RegionalHighways {
-  constructor(scene,roadMaterials){this.group=new THREE.Group();this.group.name="original-regional-freeways";scene.add(this.group);this.roadMaterials=roadMaterials;this.materials=new Map();this.cache=new Map();this.cacheHits=0;this.cacheMisses=0;}
+import {FREEWAY_ENTRY,hasRegionalPath,regionalPathGeometry} from "./highway-geometry.js";
+export class RegionalPaths {
+  constructor(scene,roadMaterials,{entry=FREEWAY_ENTRY,resource="highways",name="original-regional-freeways"}={}){this.entry=entry;this.resource=resource;this.group=new THREE.Group();this.group.name=name;scene.add(this.group);this.roadMaterials=roadMaterials;this.materials=new Map();this.cache=new Map();this.cacheHits=0;this.cacheMisses=0;}
   async prepare(records,origin){
-    if(!hasRegionalHighway(records,origin))return;
+    if(!hasRegionalPath(records,origin,this.entry))return;
     if(!this.loading)this.loading=this.load().catch(error=>{this.loading=null;throw error});
     await this.loading;
   }
   async load(){
-    const response=await fetch(assetUrl("./assets/roads/highways/runtime.json"));if(!response.ok)throw Error("Missing original regional freeway appearance");
+    const response=await fetch(assetUrl("./assets/roads/"+this.resource+"/runtime.json"));if(!response.ok)throw Error("Missing original regional path appearance");
     const definition=await response.json();
+    if(definition.format!==1||definition.entry!==this.entry)throw Error("Invalid original regional path appearance");
     for(const [id,descriptor] of Object.entries(definition.textures)){
       const existing=this.roadMaterials().get(id)?.map;
       const texture=existing?existing.clone():await new THREE.TextureLoader().loadAsync(assetUrl("./assets/roads/"+descriptor.file));
@@ -20,12 +21,12 @@ export class RegionalHighways {
     this.definition=definition;
   }
   set(records,origin,seaZ,layoutKey){
-    const relevant=hasRegionalHighway(records,origin);
-    if(relevant&&!this.definition)throw Error("Original freeway appearance has not loaded");
-    if(typeof layoutKey!=="string"||!layoutKey)throw Error("Missing original highway layout identity");
+    const relevant=hasRegionalPath(records,origin,this.entry);
+    if(relevant&&!this.definition)throw Error("Original regional path appearance has not loaded");
+    if(typeof layoutKey!=="string"||!layoutKey)throw Error("Missing original regional path layout identity");
     let batches=this.cache.get(layoutKey);
     if(batches){this.cacheHits++;}else{
-      this.cacheMisses++;batches=relevant?highwayGeometry(records,origin,seaZ,this.definition):new Map();
+      this.cacheMisses++;batches=relevant?regionalPathGeometry(records,origin,seaZ,this.definition):new Map();
       for(const batch of batches.values()){
         batch.positions=new Float32Array(batch.positions);batch.uv=new Float32Array(batch.uv);
         batch.indices=batch.positions.length/3<=65535?new Uint16Array(batch.indices):new Uint32Array(batch.indices);
@@ -43,3 +44,5 @@ export class RegionalHighways {
     }
   }
 }
+
+export { RegionalPaths as RegionalHighways };
