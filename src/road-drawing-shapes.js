@@ -3,6 +3,19 @@
 // This is an internal geometry component, not a replacement road-input tool.
 const f=Math.fround,add=(a,b)=>f(a+b),sub=(a,b)=>f(a-b),mul=(a,b)=>f(a*b);
 const finite=n=>Number.isFinite(n)&&Number.isFinite(f(n));
+// Endpoint gate in 007c9cb0 before the junction ring is traversed. Both the
+// curve parameter and planar distance must pass; Z does not affect this gate.
+export function nativeRoadAlignmentEndpoint(start,parameter,segment,nodes,{minimumParameter,maximumParameter,maximumDistanceSquared}={}){
+  if(!Array.isArray(start)||start.length!==3||!start.every(finite)||!finite(parameter)||!Array.isArray(nodes)||![minimumParameter,maximumParameter,maximumDistanceSquared].every(finite)||minimumParameter>maximumParameter||maximumDistanceSquared<0)throw Error('Invalid original alignment endpoint query');
+  const near=index=>{
+    const p=nodes[index];if(!Number.isInteger(index)||index<0||!Array.isArray(p)||p.length!==3||!p.every(finite))throw Error('Missing original alignment endpoint position');
+    const x=sub(f(p[0]),f(start[0])),y=sub(f(p[1]),f(start[1]));return add(mul(x,x),mul(y,y))<f(maximumDistanceSquared);
+  };
+  parameter=f(parameter);
+  if(parameter<f(minimumParameter)&&near(segment?.startNode))return segment.startNode;
+  if(parameter>f(maximumParameter)&&near(segment?.endNode))return segment.endNode;
+  return -1;
+}
 // Node-hit branch of 007c9cb0. Spatial selection of the node/segment remains
 // external; this composes the recovered ring and direction-selection rules.
 export function nativeRoadNodeDrawingBasis(state,nodeIndex,start,end,{defaultBasis,normalizationEpsilon,secondaryThreshold}={}){

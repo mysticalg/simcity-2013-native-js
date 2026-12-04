@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {nativeRectangleRoadLines,resolveNativeRoadDrawingBasis,nativeRoadConnectionRing,scoreNativeRoadAlignment,nativeRoadNodeDrawingBasis} from '../src/road-drawing-shapes.js';
+import {nativeRectangleRoadLines,resolveNativeRoadDrawingBasis,nativeRoadConnectionRing,scoreNativeRoadAlignment,nativeRoadNodeDrawingBasis,nativeRoadAlignmentEndpoint} from '../src/road-drawing-shapes.js';
 const fixture=JSON.parse(readFileSync(new URL('./fixtures/native-road-rectangle.json',import.meta.url),'utf8'));
 
 test('native node adjacency retains endpoint bits and source ordering for closed and terminated rings',()=>{
@@ -76,4 +76,11 @@ test('node alignment composes original endpoint tangents and path identities wit
  assert.deepEqual(nativeRoadNodeDrawingBasis(state,0,[0,0,0],[10,0,0],options),{basis:[4,0,0],pathA:0x13e5fc33,pathB:0x22a85851});
  assert.deepEqual(nativeRoadNodeDrawingBasis(state,0,[0,0,0],[-10,0,0],options),{basis:[3,0,0],pathA:0x22a85851,pathB:0x13e5fc33});
  state.nodeHeads[0]=-1;assert.deepEqual(nativeRoadNodeDrawingBasis(state,0,[0,0,0],[10,0,0],options),{basis:[1,0,0],pathA:-1,pathB:-1});
+});
+
+test('native endpoint alignment requires strict parameter and planar-distance gates',()=>{
+ const segment={startNode:0,endNode:1},nodes=[[0,0,0],[100,0,0]],options={minimumParameter:.1,maximumParameter:.9,maximumDistanceSquared:1};
+ assert.equal(nativeRoadAlignmentEndpoint([.5,0,90],.05,segment,nodes,options),0);
+ assert.equal(nativeRoadAlignmentEndpoint([99.5,0,-90],.95,segment,nodes,options),1);
+ for(const [point,t] of [[[1,0,0],.05],[[0,0,0],.1],[[100,0,0],.9],[[50,0,0],.5]])assert.equal(nativeRoadAlignmentEndpoint(point,t,segment,nodes,options),-1);
 });
