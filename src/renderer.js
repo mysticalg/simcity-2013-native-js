@@ -91,6 +91,7 @@ export class CityView {
     this.roads = new THREE.Group();
     this.lots = new THREE.Group();
     this.scene.add(this.roads, this.lots);
+    this.assetsReady = false;
     this.models = new Map();
     this.textureCache = new Map();
     this.ray = new THREE.Raycaster();
@@ -310,6 +311,10 @@ export class CityView {
         },
       ),
     );
+    this.assetsReady = true;
+    this.lastRevision = -1;
+    this.lotKey = null;
+    this.dirty = true;
   }
   async texture(desc) {
     if (!desc?.file) return null;
@@ -599,6 +604,7 @@ export class CityView {
       this.lotKey = lotKey;
       this.clear(this.lots);
       for (const l of city.lots) {
+        if (l.grown && !this.assetsReady) continue;
         const a = city.asset(l);
         this.lots.add(
           l.grown ? this.lotSurface(l) : this.rectangle(l, colors[l.category], 0.6),
