@@ -1,0 +1,104 @@
+{
+  "id": "11514ba4",
+  "byteOffset": 223877,
+  "raw": [
+    290540452,
+    0,
+    4294967295,
+    95612,
+    1,
+    4294967295,
+    0,
+    4294967295,
+    0,
+    4294967295,
+    0,
+    4294967295,
+    0,
+    95624,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1618155729,
+    95688,
+    1,
+    1,
+    1542492630,
+    4294967295,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4294967295,
+    0,
+    0,
+    0,
+    0
+  ],
+  "scopes": {
+    "local": [
+      {
+        "resource": 533812918,
+        "input": 0,
+        "output": 0
+      }
+    ],
+    "nearby": [],
+    "map": [],
+    "global": []
+  },
+  "schedule": null,
+  "minApply": 1,
+  "maxApply": 1,
+  "onSuccessRule": "607318d1",
+  "onFailRule": "5bf091d6",
+  "transports": [],
+  "transportId": 0,
+  "handlerId": 0,
+  "propertyOperations": [
+    {
+      "byteOffset": 4374556,
+      "property": 175708104,
+      "multiplier": 1.0,
+      "addend": 0.0,
+      "data32": 0,
+      "data16": 0,
+      "data8": 2,
+      "opId": 7
+    }
+  ],
+  "fromBinCount": 0,
+  "fromBinOperations": [],
+  "localControl": {
+    "testMask": [
+      540675,
+      0
+    ],
+    "testValue": [
+      540672,
+      0
+    ],
+    "setMask": [
+      0,
+      0
+    ],
+    "setValue": [
+      0,
+      0
+    ]
+  },
+  "controlTailWords": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ]
+}

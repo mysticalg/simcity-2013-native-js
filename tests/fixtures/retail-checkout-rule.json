@@ -1,0 +1,119 @@
+{
+  "id": "2d0ab109",
+  "byteOffset": 348749,
+  "raw": [
+    755675401,
+    33554432,
+    4294967295,
+    4294967295,
+    0,
+    156568,
+    2,
+    4294967295,
+    0,
+    156592,
+    1,
+    4294967295,
+    0,
+    4294967295,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1782880963,
+    4294967295,
+    0,
+    1,
+    2620715962,
+    4294967295,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4294967295,
+    0,
+    0,
+    0,
+    0
+  ],
+  "scopes": {
+    "local": [],
+    "nearby": [
+      {
+        "resource": 1421190854,
+        "input": 1,
+        "output": 0
+      },
+      {
+        "resource": 3096611079,
+        "input": 0,
+        "output": 1
+      }
+    ],
+    "map": [],
+    "global": [
+      {
+        "resource": 3849002820,
+        "input": 0,
+        "output": 1
+      }
+    ]
+  },
+  "schedule": null,
+  "minApply": 1,
+  "maxApply": 1,
+  "onSuccessRule": "6a449ac3",
+  "onFailRule": "9c34f3ba",
+  "transports": [],
+  "transportId": 0,
+  "handlerId": 0,
+  "propertyOperations": [
+    {
+      "byteOffset": 4377260,
+      "property": 243614283,
+      "multiplier": 1.0,
+      "addend": 0.0,
+      "data32": 0,
+      "data16": 0,
+      "data8": 0,
+      "opId": 8
+    },
+    {
+      "byteOffset": 4377280,
+      "property": 243614283,
+      "multiplier": 1.0,
+      "addend": 0.0,
+      "data32": 0,
+      "data16": 0,
+      "data8": 1,
+      "opId": 10
+    },
+    {
+      "byteOffset": 4377300,
+      "property": 243614279,
+      "multiplier": 1.0,
+      "addend": 0.0,
+      "data32": 0,
+      "data16": 1,
+      "data8": 1,
+      "opId": 8
+    },
+    {
+      "byteOffset": 4377320,
+      "property": 247330863,
+      "multiplier": 1.0,
+      "addend": 0.0,
+      "data32": 0,
+      "data16": 1,
+      "data8": 0,
+      "opId": 12
+    }
+  ],
+  "fromBinCount": 0,
+  "fromBinOperations": [],
+  "localControl": null,
+  "controlTailWords": []
+}

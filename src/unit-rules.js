@@ -1,4 +1,5 @@
 import { countBinRule, runBinRule, INT32_MAX } from "./bin-rules.js";
+import { specializeResourceProperties } from "./resource-properties.js";
 const scopes = ["local", "nearby", "map", "global"];
 const word = (words) =>
   BigInt(words?.[0] >>> 0) | (BigInt(words?.[1] >>> 0) << 32n);
@@ -6,6 +7,8 @@ const word = (words) =>
 // Resolve only known direct input/output substitutions from supplied native bins.
 // This does not initialize bins, specialize properties or schedule a rule.
 export function specializeUnitRule(rule, context) {
+  if (context.floatProperties !== undefined)
+    rule = specializeResourceProperties(rule, context.floatProperties, {complete:context.completeFloatProperties === true});
   if (!rule.fromBinCount) return rule;
   const rows = rule.fromBinOperations;
   if (!Array.isArray(rows) || rows.length !== rule.fromBinCount)
