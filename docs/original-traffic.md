@@ -23,3 +23,11 @@ The graph is cached by road layout and rebuilt on construction or demolition, no
 
 
 Transport path filters and the smaller live data file are now implemented; see [destination and filter recovery](original-destinations.md). Full original traffic behavior remains unfinished.
+
+## Original generic car appearance and material recovery
+
+`tools/recover_car_assets.py` follows `00b1b104:40e1c600:66b91bdf` through property `0d8c29c3` to appearance `00b1b104:40e02d00:dc01b946`, preserving its `0d897169` mesh-table order. Four meshes and all referenced material textures are recovered into `assets/traffic`, with source and conversion hashes. Table position does not establish variant or LOD selection.
+
+The original shader record `0469a3f7:40212002:00000002` in `SimCity_App.package` supplies paint-palette sampling in texture slot 5, alpha-controlled diffuse blending from slot 0, and green/alpha normal decoding from slot 1. `src/vehicle-shading.js` keeps those inputs distinct from building materials and requires an explicit instance paint coordinate. The GLSL helpers are recovered separately from native lighting, reflections and interior passes. Six offscreen WebGL checks compared the diffuse and encoded normal output to the scalar helpers, within one 8-bit channel value; this is not a complete native-renderer comparison.
+
+These assets/helpers are not requested during ordinary city startup and no traffic consumer is registered. Original trip scheduling, pose updates, movement, lane choice, arrivals and pedestrians remain unfinished. No decorative movement or service delivery is claimed.

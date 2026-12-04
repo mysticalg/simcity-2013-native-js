@@ -1,0 +1,120 @@
+{
+  "format": 1,
+  "visual": "00b1b104:40e1c600:66b91bdf",
+  "appearance": "00b1b104:40e02d00:dc01b946",
+  "appearanceProperty": "0d8c29c3",
+  "modelsProperty": "0d897169",
+  "models": [
+    {
+      "reference": [
+        "2f4e681b",
+        "00000000",
+        "315f77e8"
+      ],
+      "file": "models/315f77e8.json",
+      "sourceSha256": "96d0c06ff9478b4042cc9cb5d4ed0086eba3edc4078197acd1d90716fe3bbf03",
+      "convertedSha256": "77db73fa953655418a15208321a8056dbd0b7f4344b8d48005d33da447ea4000",
+      "vertices": 450
+    },
+    {
+      "reference": [
+        "2f4e681b",
+        "00000000",
+        "dfe2ff49"
+      ],
+      "file": "models/dfe2ff49.json",
+      "sourceSha256": "920c36d38ee25331f8ff2be2073ac1cff73cfeea3a42125cf9a3fca3acd55d90",
+      "convertedSha256": "439687b8ddff5a73f219b81121bbe7355bbfe09026e4ac370e5f07ccdf6dbb28",
+      "vertices": 339
+    },
+    {
+      "reference": [
+        "2f4e681b",
+        "00000000",
+        "dfe2ff4a"
+      ],
+      "file": "models/dfe2ff4a.json",
+      "sourceSha256": "86d644c40600ba3793960f0847146e43b2ab09c01862561cfc36e8df48cca01c",
+      "convertedSha256": "bcc3bb2537fbd5f415006afbce1dd9a26b7ef48d6d338b4d0011a624ffeaca6c",
+      "vertices": 190
+    },
+    {
+      "reference": [
+        "2f4e681b",
+        "00000000",
+        "dfe2ff4b"
+      ],
+      "file": "models/dfe2ff4b.json",
+      "sourceSha256": "134bfd22691430484d073e1320e6e68ebb3bc5e02767c23ce671275ab8bdeb4e",
+      "convertedSha256": "6ccac16140f78407522c018fa867983d8b2e24d78fa8c791b08946e07394c02d",
+      "vertices": 46
+    }
+  ],
+  "sources": {
+    "00b1b104:48e1c600:305dc2ac": {
+      "package": "SimCity_Game.package",
+      "sha256": "c1725c9b8cd25487cc744134b5ae0eced372e3c99269d3ccb950d5db9ae7c6ce"
+    },
+    "00b1b104:48e1c600:03ad5796": {
+      "package": "SimCity_Game.package",
+      "sha256": "9488b41d07fbcdc87215f246a071521654427b90216c0649104f377ed05285b7"
+    },
+    "00b1b104:40e1c600:66b91bdf": {
+      "package": "SimCity_Game.package",
+      "sha256": "31c1e4c095c695c09d7baaf119f6086e4efdab02ed0dab206425281669e8d907"
+    },
+    "00b1b104:40e02d00:dc01b946": {
+      "package": "SimCity_Game.package",
+      "sha256": "8cdbd2c55581eb356e0df0c5425de0a903f0acec9da670311706161cd3cf4ebe"
+    },
+    "2f4e681b:00000000:bbfa178f": {
+      "package": "SimCity_Graphics.package",
+      "sha256": "130d3960fc8f82c50ee5011d8f25548be95d0a2253820ed6ae78fbd147f58b46"
+    },
+    "2f4e681b:00000000:e26dedc1": {
+      "package": "SimCity_Graphics.package",
+      "sha256": "801683357189aedc4e79074c993af7d08ed5a211b583b1cb6064741014a8b903"
+    },
+    "2f4e681b:00000000:9a8017c0": {
+      "package": "SimCity_Graphics.package",
+      "sha256": "ad4f806d3d48cac9bb02aaee81645b9791f7f46cbe2a01764a304893efebf132"
+    },
+    "2f4e681b:00000000:cefba87c": {
+      "package": "SimCity_Graphics.package",
+      "sha256": "495d3f823f330eb05aefae1b0de619ad256a4207d855c2df93bc12df3834b59f"
+    },
+    "2f4e681b:00000000:125f96c7": {
+      "package": "SimCity_Graphics.package",
+      "sha256": "89e4fa84f89ad7ff6e20f60912817af59d70a30b20802f6194d3ea46327da17c"
+    },
+    "2f4e681b:00000000:36830e74": {
+      "package": "SimCity_Graphics.package",
+      "sha256": "5472b9d34c13b15fa728d9c27f0eeb9dd2b8c9627d3800b56f8bfc354b8d7e51"
+    }
+  },
+  "shader": {
+    "package": "SimCity_App.package",
+    "tgi": "0469a3f7:40212002:00000002",
+    "sha256": "7300404bc278f37468cee8a3a88c207d090812401ad44cde0a2e1a781503f38d",
+    "clips": {
+      "diffuse": {
+        "offset": 862411,
+        "bytes": 226,
+        "sha256": "ef587cd21cfc44fad24ceef81ea7d7ab3a59ca63522a6176f48e9efac2abcf68",
+        "text": "float3 paintColor   = tex2D( paintPaletteSampler, float2( miscParams.x, 0.0f ) ).rgb;\nfloat4 diffuseTex   = tex2D( diffuseSampler, uv0 );\nfloat4 diffuseColor = float4( lerp( paintColor, diffuseTex.rgb, diffuseTex.a ), 1.0f );\n"
+      },
+      "normal": {
+        "offset": 862731,
+        "bytes": 176,
+        "sha256": "b8c6100df37a54daa73612bfe09f1666ba9a4a5cbb376c3726dc192c1a75d8d4",
+        "text": "float4 normalMap = tex2D( normalSampler, uv0 );\nfloat3 normal;\nnormal.xy  = normalMap.ga * 2.0f - 0.9985f;\nnormal.z   = sqrt( saturate( 1.0f - dot( normal.xy, normal.xy ) ) );\n"
+      }
+    },
+    "runtimeFile": "vehicle-material.glsl",
+    "runtimeSha256": "2d432efc8fbd5ccdb012fee9f83f28a333d473d7a228646a72e79954d9c1ac88"
+  },
+  "limitations": [
+    "Original mesh-table order is retained; LOD/variant selection is not inferred.",
+    "Paint coordinate must come from instance state. No default paint, departure, movement, lighting or pedestrian behavior is fabricated."
+  ]
+}
