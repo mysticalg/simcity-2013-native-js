@@ -22,6 +22,8 @@ def recover(root,out):
   raw=owner.get(key);value=props(raw)
   records[name]={'package':owner.path.name,'sha256':hashlib.sha256(raw).hexdigest(),'properties':value}
   return value
+ master=read(0x40800200,0x622b9cd7)
+ declared_unit_groups={ref[2] for ref in master['07e0ac00']}
  tools={}
  for category,identity in TOOLS.items():
   tool=read(0x09878a01,identity)
@@ -57,13 +59,13 @@ def recover(root,out):
    unresolved.append({'group':f'{group:08x}','unit':f'{identity:08x}','error':str(error)});continue
   zone=value.get('092f9cb4')
   if not zone or zone[0] not in wanted:continue
-  matches[zone[0]].append({'tgi':f'00b1b104:{group:08x}:{identity:08x}','visualReference':value.get('08e17ed7'),'ancestry':[':'.join(f'{v:08x}' for v in key) for key in ancestry]})
+  matches[zone[0]].append({'tgi':f'00b1b104:{group:08x}:{identity:08x}','visualReference':value.get('08e17ed7'),'groupDeclaredByMaster':group in declared_unit_groups,'ancestry':[':'.join(f'{v:08x}' for v in key) for key in ancestry]})
  used={key for units in matches.values() for unit in units for key in unit['ancestry']}
  for row in linked.values():
   row['unitZoneID']=row['header'][-8:];row['unitMatches']=matches[int(row['unitZoneID'],16)]
  if any(not row['unitMatches'] for row in linked.values()):raise ValueError('Unresolved native zone-to-unit target')
  selected_sources={':'.join(f'{v:08x}' for v in key):value for key,value in unit_sources.items() if ':'.join(f'{v:08x}' for v in key) in used}
- result={'format':1,'tools':tools,'sources':records,'zoneSource':{'package':latest.name,'tgi':':'.join(f'{v:08x}' for v in library),'sha256':hashlib.sha256(raw).hexdigest(),'totalZoneRules':engine.zone_count},'zoneRecords':linked,'unitSources':selected_sources,'unresolvedUnitAncestry':unresolved,'limitations':['Tool records establish references, colors and stored field values, not the native geometry execution.','0dbb7cb2/3 semantics are not assumed to equal model lot dimensions.','The rectangle/parcel adapter is not original zoning. Native zone geometry, growth selection and unzoning remain unfinished.','Zone records retain raw headers and arrays. Their full execution semantics are not inferred from field values.']}
+ result={'format':1,'tools':tools,'sources':records,'zoneSource':{'package':latest.name,'tgi':':'.join(f'{v:08x}' for v in library),'sha256':hashlib.sha256(raw).hexdigest(),'totalZoneRules':engine.zone_count},'zoneRecords':linked,'unitSources':selected_sources,'masterUnitGroupReferences':master['07e0ac00'],'unresolvedUnitAncestry':unresolved,'limitations':['Tool records establish references, colors and stored field values, not the native geometry execution.','0dbb7cb2/3 semantics are not assumed to equal model lot dimensions.','The rectangle/parcel adapter is not original zoning. Native zone geometry, growth selection and unzoning remain unfinished.','A template association is not proof of runtime registration or spawn eligibility. Master group references are recorded separately.','Zone records retain raw headers and arrays. Their full execution semantics are not inferred from field values.']}
  out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8',newline='\n');return result
 
 if __name__=='__main__':

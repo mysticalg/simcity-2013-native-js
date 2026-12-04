@@ -775,8 +775,13 @@ canvas.addEventListener("pointercancel", () => {
 canvas.addEventListener("contextmenu", (e) => e.preventDefault());
 window.addEventListener("keydown", (e) => {
   if($("reset-dialog").open)return;
-  if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)||
+  if (e.target.isContentEditable||["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)||
       (e.target.tagName==='BUTTON'&&['Space','Enter'].includes(e.code))) return;
+  if(started&&!$("help-dialog").open&&e.ctrlKey&&!e.metaKey&&!e.altKey&&['KeyR','KeyC','KeyI'].includes(e.code)){
+    e.preventDefault();
+    if(!e.repeat&&(!shared||mine))setTool({KeyR:'r',KeyC:'c',KeyI:'i'}[e.code]);
+    return;
+  }
   if (e.code === "Space") {
     e.preventDefault();
     if (e.repeat) return;

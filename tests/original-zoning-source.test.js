@@ -13,3 +13,13 @@ test('all 70 registered zone rules resolve into the installed binary; the indepe
  for(const[id,row]of Object.entries(source.zoneRecords)){assert.equal(row.header.slice(0,8),id);assert.equal(row.header.length,42);assert.equal(row.arrays.length,3);assert.ok(row.offset>=4339037&&row.offset<4354252);for(const[index,rows]of row.arrays.entries())for(const raw of rows)assert.equal(raw.length,index===2?16:24);}
  const sample=source.zoneRecords['373da44c'];assert.equal(sample.offset,4343429);assert.equal(sample.header,'373da44c0000000000002024103f8000005266aa7b');assert.deepEqual(sample.arrays.map(a=>a.length),[5,1,6]);assert.equal(sample.arrays[0][2],'1d716f2e000000023f800000');assert.equal(sample.arrays[1][0],'9796ce25000000043f800000');
 });
+
+test('template inheritance links remain distinct from units in the master-declared group',()=>{
+ assert.deepEqual(source.masterUnitGroupReferences,[[0xffffffff,0,0x40e0c000]]);
+ let direct=0;
+ for(const row of Object.values(source.zoneRecords)){
+  if(row.unitMatches.some(unit=>unit.groupDeclaredByMaster))direct++;
+  for(const unit of row.unitMatches){const group=parseInt(unit.tgi.split(':')[1],16);assert.equal(unit.groupDeclaredByMaster,group===0x40e0c000);for(const key of unit.ancestry)assert.ok(source.unitSources[key]);}
+ }
+ assert.equal(direct,55);assert.ok(source.zoneRecords['373da44c'].unitMatches.some(unit=>unit.tgi==='00b1b104:40e0c000:6b809ef1'&&unit.groupDeclaredByMaster));
+});
