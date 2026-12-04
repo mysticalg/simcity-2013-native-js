@@ -12,6 +12,8 @@ Recovered property operations also modify resource operands. The verified local/
 
 City utility production and delivery still use the existing provisional model. Connecting this original sequence requires remaining property operations, initializer events, active flags, scheduler phase and native delivery/map behavior. Normal play does not request this development graph.
 
+The small turbine's separate 22-record wind bundle is now recovered with its original connection/agent gate and contribution accounting retained. One original production leaf executes against initialized native bins; this does not replace the live provisional utility loop. [Wind rule evidence and boundaries](original-wind-rules.md).
+
 ## Resource operand specialization
 
 `src/resource-properties.js` implements the available engine-reference semantics for opId 7 (local) and 8 (nearby), with data16 selecting an operation and data8 selecting output-only (1) or both input/output (2). Only zero data32 and finite expressions producing nonnegative integral amounts are supported. The original compiled object is preserved. Runtime from-bin substitutions run after these property substitutions. Other modes, selectors, fractional conversions and invalid targets remain explicit failures.
