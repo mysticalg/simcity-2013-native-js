@@ -5,6 +5,9 @@ import {nativeDistanceCurveSample} from './curve-distance.js';
 // This is an internal geometry component, not a replacement road-input tool.
 const f=Math.fround,add=(a,b)=>f(a+b),sub=(a,b)=>f(a-b),mul=(a,b)=>f(a*b);
 const finite=n=>Number.isFinite(n)&&Number.isFinite(f(n));
+// Read-only executable constants used by 007c9cb0. The default orientation,
+// style widths and search options come from their separate runtime providers.
+export const NATIVE_ROAD_ALIGNMENT_CONSTANTS=Object.freeze({minimumParameter:f(.1),maximumParameter:f(.9),maximumDistanceSquared:1,normalizationEpsilon:f(1e-8),secondaryThreshold:f(.1)});
 // Candidate preparation from 006291f0 and its gather/cull/subdivide helpers.
 // Spatial pool enumeration and accelerated lookup remain separate.
 export function nativePrepareRoadSearch(controls,point,segmentIndices,tolerance,radius){
@@ -36,6 +39,19 @@ export function nativePrepareRoadSearch(controls,point,segmentIndices,tolerance,
 export function nativeRoadCurveSearch(controls,point,segmentIndices,tolerance,radius){
   const prepared=nativePrepareRoadSearch(controls,point,segmentIndices,tolerance,radius);
   return nativePreparedRoadSearch(prepared.records,point,radius);
+}
+// Composition of the verified brute curve search, 00825300 width gate and
+// 007c9cb0 alignment branches. Native runtime constants/styles are explicit.
+// This does not implement the accelerated spatial-query branch of 00610040.
+export function queryNativeRoadDrawingBasis(state,start,end,options){
+  if(typeof options?.roadWidthForSegment!=='function')throw Error('Missing original road style width resolver');
+  const indices=nativeRoadSearchCandidates(state,options.classificationMask);
+  const curves=indices.map(index=>nativeTransportSegmentCurve(state,index));
+  const hit=nativeRoadCurveSearch(curves,start,indices,options.searchTolerance,options.searchRadius);
+  if(!hit)return null;
+  const curve=curves[indices.indexOf(hit.segmentIndex)],point=nativeDrawingCurvePoint(curve,hit.parameter);
+  if(!nativeDrawingRoadWidthGate(start,point,options.roadWidthForSegment(hit.segmentIndex)))return null;
+  return nativeRoadDrawingHitBasis(state,hit,start,end,options);
 }
 // 00626890: distance to the control-point box is the lower bound;
 // the farthest control point supplies the original conservative upper bound.

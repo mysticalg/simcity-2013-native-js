@@ -1,0 +1,16 @@
+import{test}from'node:test';import assert from'node:assert/strict';import{queryNativeRoadDrawingBasis,resolveNativeRoadDrawingBasis}from'../src/road-drawing-shapes.js';
+const options={classificationMask:Array(8).fill(0),searchTolerance:.01,searchRadius:3.4028234663852886e38,roadWidthForSegment:()=>12,minimumParameter:.01,maximumParameter:.99,maximumDistanceSquared:4,defaultBasis:[1,0,0],normalizationEpsilon:1e-8,secondaryThreshold:-.5};
+const state=()=>({nodes:[[0,0,0],[100,0,0],[0,80,0],[100,80,0]],tangents:[[100,300,0],[100,-300,0],[100,0,0]],nodeHeads:[0,1,2,3],generations:[0,0],segments:new Map([[0,{startNode:0,endNode:1,startTangent:0,endTangent:1,pathIndex:0,nextConnections:[-1,-1]}],[1,{startNode:2,endNode:3,startTangent:2,endTangent:2,pathIndex:1,nextConnections:[-1,-1]}]]),paths:new Map([[0,{identity:1}],[1,{identity:2}]])});
+test('world drawing query chooses the curved road at its true cubic rather than its distant chord',()=>{const basis=queryNativeRoadDrawingBasis(state(),[50,75,0],[150,75,0],options);assert.equal(basis.pathA,1);assert.equal(basis.pathB,-1);assert.ok(Math.abs(basis.basis[0]-100)<.001);assert.ok(Math.abs(basis.basis[1])<.001);});
+test('world drawing query retains stored junction tangent at an eligible endpoint',()=>{assert.deepEqual(queryNativeRoadDrawingBasis(state(),[0,0,0],[100,0,0],options),{basis:[100,300,0],pathA:1,pathB:-1});});
+test('nearest-road width rejection does not retry a farther wider road',()=>{const s=state();s.tangents=[[100,0,0]];for(const row of s.segments.values())row.startTangent=row.endTangent=0;s.nodes[2][1]=s.nodes[3][1]=10;assert.equal(queryNativeRoadDrawingBasis(s,[50,3,0],[100,3,0],{...options,roadWidthForSegment:id=>id===0?2:100}),null);});
+test('classification and generation filtering feed actual eligible geometry; preview identities remain cleared',()=>{const s=state(),mask=Array(8).fill(0);mask[0]=1<<2;assert.equal(queryNativeRoadDrawingBasis(s,[50,75,0],[100,75,0],{...options,classificationMask:mask}).pathA,2);s.generations[1]=1;assert.equal(queryNativeRoadDrawingBasis(s,[50,75,0],[100,75,0],{...options,classificationMask:mask}),null);assert.deepEqual(resolveNativeRoadDrawingBasis({defaultBasis:[1,0,0],queryCommitted:()=>null,queryPreview:()=>queryNativeRoadDrawingBasis(state(),[50,75,0],[150,75,0],options)}),{basis:queryNativeRoadDrawingBasis(state(),[50,75,0],[150,75,0],options).basis,pathA:-1,pathB:-1});});
+import {NATIVE_ROAD_ALIGNMENT_CONSTANTS} from '../src/road-drawing-shapes.js';
+import {readFileSync} from 'node:fs';
+test('drawing alignment constants match the installed executable receipt',()=>{
+ const source=JSON.parse(readFileSync(new URL('../assets/rules/road-alignment-source.json',import.meta.url)));
+ assert.equal(source.executableSha256,'4e5f136a7bf58a52c4b97ed9c9a615a118d4a696e13aa8caa6a0a51fd4516d35');
+ assert.deepEqual(NATIVE_ROAD_ALIGNMENT_CONSTANTS,Object.fromEntries(Object.entries(source.constants).map(([key,row])=>[key,row.value])));
+ assert.equal(Object.isFrozen(NATIVE_ROAD_ALIGNMENT_CONSTANTS),true);
+ assert.deepEqual(queryNativeRoadDrawingBasis(state(),[0,0,0],[100,0,0],{...options,...NATIVE_ROAD_ALIGNMENT_CONSTANTS}),{basis:[100,300,0],pathA:1,pathB:-1});
+});

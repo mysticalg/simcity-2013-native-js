@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "executableSha256": "4e5f136a7bf58a52c4b97ed9c9a615a118d4a696e13aa8caa6a0a51fd4516d35",
+  "routine": "007c9cb0",
+  "constants": {
+    "minimumParameter": {
+      "address": "00d851a8",
+      "fileOffset": 9975720,
+      "value": 0.10000000149011612
+    },
+    "maximumParameter": {
+      "address": "00d2dd64",
+      "fileOffset": 9618276,
+      "value": 0.8999999761581421
+    },
+    "maximumDistanceSquared": {
+      "address": "00d84cdc",
+      "fileOffset": 9974492,
+      "value": 1.0
+    },
+    "normalizationEpsilon": {
+      "address": "00cf8cd0",
+      "fileOffset": 9401040,
+      "value": 9.99999993922529e-09
+    },
+    "secondaryThreshold": {
+      "address": "00d851a8",
+      "fileOffset": 9975720,
+      "value": 0.10000000149011612
+    }
+  },
+  "limitations": [
+    "Default orientation, road-style width resolution, query mask and accelerated lookup are runtime inputs, not inferred constants."
+  ]
+}

@@ -38,3 +38,11 @@ The input dispatcher and original UI establish the next path through the native 
 The reference runs use preallocated vector buffers and a memory-copy import only; no geometry function is replaced. Native allocation and destructor behavior are outside this comparison. JavaScript additionally throws if resource use exceeds 64 subdivision rounds or 100,000 input records in a subdivision round, rather than returning an approximate answer. These limits are browser guards, not recovered native constants.
 
 This completes the tested geometry preparation/refinement path for supplied eligible curves. Source curve-pool enumeration/filter composition, accelerated spatial queries, road-input state, grading, whole-shape previews and construction commits are still required for playable road-shape controls. This is internal implementation work, with no new live tool claimed.
+
+## Drawing-basis query composition
+
+`queryNativeRoadDrawingBasis` composes generation/classification filtering, original segment-to-cubic reconstruction, the verified brute curve search, factored curve evaluation, planar road-width rejection and endpoint/interior basis selection. Style-width resolution, query mask, tolerance/radius and default orientation are explicit inputs. It does not retry a wider second road after the original nearest candidate fails its width gate. Preview identity clearing continues through `resolveNativeRoadDrawingBasis`.
+
+Five composition checks cover a genuinely curved nearest road versus its chord, junction tangents, nearest-candidate width rejection, inactive/masked segments, preview identity clearing and executable constant bindings. These are composition tests; no new complete-original-world-query trace is claimed.
+
+`tools/recover_road_alignment.py` verifies the original executable hash before reading its constants: endpoint parameters 0.1/0.9, strict planar distance-squared threshold 1, normalization epsilon approximately 1e-8 and secondary junction score threshold 0.1. `assets/rules/road-alignment-source.json` retains file offsets and source addresses. The runtime default orientation and current style resolver are deliberately not guessed. Browser integration still needs to provide faithful transport pools and drawing state, plus preview/validation/commit for each shape.
