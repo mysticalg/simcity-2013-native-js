@@ -62,3 +62,11 @@ This preserves original source geometry for the drawing-query bridge; it is not 
 All 160 complete original executions match, using preallocated vector storage and the original append constructor, with no geometry/append hooks. Additional checks cover the strict 0.2-coordinate boundary, source-position/height changes with identical projected XY, flag changes, first-anchor retention and invalid inputs. Curvy, straight and arc modes require their own remaining helpers and are explicitly rejected by this API.
 
 The running original process was present during this investigation, but Windows denied PROCESS_VM_READ access. Captured instructions and readable constants remain usable. Default-basis values at e0750c/e07510/e07514 and angle period e074fc live in protected on-disk data; raw bytes are not accepted as valid runtime constants. Tool integration must obtain those actual inputs rather than silently invent values.
+
+## Circle/ellipse arc requests
+
+After correcting `007c3720` and `007dc960` helper calling conventions in the private decompiler, `nativeCircleArcRequests` translates the arithmetic, point-projection order, four arc requests, validation changes and final direction from `007de060`. All 128 original executions match exactly with supplied alignment, identity XY/height projection and an arc-request consumer boundary. The fixtures include small extents, oblique/scaled bases, both direction signs, constrained circles, minimum dimensions, aspect checks and initially invalid states.
+
+The native caller uses raw basis tangents for one opposing pair of arc requests, and normalized perpendicular tangents for the other pair. Both magnitudes and signed zero are retained. It projects four control locations using the first anchor's fallback height; the final endpoint's height is not substituted. Optional terrain behaviour is never guessed: the projection provider is mandatory.
+
+This module generates original inputs to the shared native arc helper, not finished arc tessellation. Alignment, terrain projection and arc consumption are supplied boundaries in the native comparison; no claim of full circle road construction, grading or save integration follows from these matches. The live drawing-state constants remain unresolved because the earlier capture contains text/code only and current process memory access is denied.
