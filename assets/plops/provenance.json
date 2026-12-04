@@ -498,7 +498,7 @@
         "tgi": "2f4e681b:00000000:853e01ea",
         "sha256": "9a0d2322e4b85219c058a45b038c0fe8259ea9a3537a58878be685683ad5fa6f"
       },
-      "convertedSha256": "bbad465829c9e63fea664ac4ec05bbed488eee571d975876006450b12f40d0e2",
+      "convertedSha256": "a3a1b4fb004ffb0e6a5621c76bcb8f179b4bd43acf2733fc40a6da4e161d1b44",
       "triangles": 1147
     },
     {
@@ -519,7 +519,7 @@
         "tgi": "2f4e681b:00000000:30236d71",
         "sha256": "79c247e0e3d7f2a69cc243f39845104d2ffc130b73fe7f59e21c99eb235af29d"
       },
-      "convertedSha256": "0bd8938d402db7dedd2e9f307eaaa61d3cae5fec74e4ba610874624d48d6ae3f",
+      "convertedSha256": "15adf159ef99f760dd0f59592db3b046dd873baf6692ff4e437aa0e7e5ba2e9c",
       "triangles": 613
     },
     {
@@ -540,7 +540,7 @@
         "tgi": "2f4e681b:00000000:4de9912b",
         "sha256": "224205607b9177face0e7b746130cd369f9ab07ef9776cd35af3da0babc8cf1e"
       },
-      "convertedSha256": "e8795a4f4c7575a885489f7600d7dc3a312ae4de3269866a4150bb585980345b",
+      "convertedSha256": "7d806812b8aa803588b53e4420b29c3ff3a74c73b748d0782eb6f18b814b128b",
       "triangles": 661
     },
     {
@@ -561,7 +561,7 @@
         "tgi": "2f4e681b:00000000:18d36a29",
         "sha256": "e6070956c2fe8037d2be94ac77c9f185f7ecc1a9048fe00e75623750c543aa59"
       },
-      "convertedSha256": "b06597c741c1cafcfeaf679761e2736c3a74bb98edba0b5a2e5d2adedfacd78a",
+      "convertedSha256": "f5b8e4b9dcd5730eef1ab93b3068a142de624f0465ee27913ef3c09afb39b2ce",
       "triangles": 1587
     },
     {
@@ -582,7 +582,7 @@
         "tgi": "2f4e681b:00000000:346556a6",
         "sha256": "0c7b26502bab6290dde446acd5b373f5af4b9779d01ed29c5443619a9e67c042"
       },
-      "convertedSha256": "79180c6ef4c398417e5a8b4ad293075789450f968595524cd988876232b77ff5",
+      "convertedSha256": "c27ea357cd9800c2dbbfb985cc55136902de29ccea4e0b214dee826132ce3fcf",
       "triangles": 150
     },
     {
@@ -594,7 +594,7 @@
         "tgi": "2f4e681b:00000000:c264a268",
         "sha256": "ed8fe05999fd7fa0c203dcb5fb25615e148b6731ffb9a9a4c8e3dc1d9da683b5"
       },
-      "convertedSha256": "58a1bfcae9ef55dcffcc6b794b146121345e2c4b60a32e7cf3c6a2bf79755ef3",
+      "convertedSha256": "003baeb85bbf3bea1ad1a91343d8d20f8d07ba59e6f2e6b6bbaefb94742e0eb7",
       "triangles": 1502
     },
     {
@@ -615,7 +615,7 @@
         "tgi": "2f4e681b:00000000:06dca4b9",
         "sha256": "391d3ba995d50384f1cb38a6bd82e25bc01c203306254ba38b6101f26d995cd0"
       },
-      "convertedSha256": "de2008784596179216c6c0185748733d0d5c68e9f4129199de5983b0dad0993d",
+      "convertedSha256": "f0132105be614a72064b216adfe50801809772596da0d39557a96cb6a0510cfa",
       "triangles": 174
     },
     {
@@ -627,7 +627,7 @@
         "tgi": "2f4e681b:00000000:0403377d",
         "sha256": "bf37521638f9a2e5e89b141a13eb818cf700771d9ed614ded5ad3f870993fc54"
       },
-      "convertedSha256": "fcc611feb9a6d681a98c76d15f1101346f455df2dd61445d09b510fa31960146",
+      "convertedSha256": "62e88fa24d46604d4945a18f26361f5fb243c5edd136dd38aaca125b52345d46",
       "triangles": 2426
     },
     {
@@ -648,7 +648,7 @@
         "tgi": "2f4e681b:00000000:beaa1c33",
         "sha256": "127ba381e12b8236c09d6fac2a6d2edd1a90781d77bb7956060d673cb6758e6e"
       },
-      "convertedSha256": "f5beedffadac1f02222ea2414d8aa8b10c1c211ed869eded0b7d5fc98beb2b2a",
+      "convertedSha256": "d2a30a3b7f57ebe6f8ee77b7657f344638d0b93fe9fb9acc65a6b95e083f4921",
       "triangles": 393
     },
     {
@@ -669,7 +669,7 @@
         "tgi": "2f4e681b:00000000:beaa1c30",
         "sha256": "4b3b8ab1ec6a1701acabc059915f081bd2f7cf35a58164d63b82a0542cc6450c"
       },
-      "convertedSha256": "027fa1a15b40f01b8668c468b570ececb0bff251ca828cf76ba1ba6c02715566",
+      "convertedSha256": "c0aa13048dd623c150a2f30d620ed394d71698b0d41843b3a10cead673cd7741",
       "triangles": 288
     },
     {
@@ -690,7 +690,7 @@
         "tgi": "2f4e681b:00000000:ac6d23f5",
         "sha256": "e3115ac5f97168a124a96eab953ba4c05408f935141aaa1a18accda6e3ef45e8"
       },
-      "convertedSha256": "593cfe69489c976ba5ef0312e1d41cf09c66336d59ab011b76fbb217ffc1dcef",
+      "convertedSha256": "fed2bbe87cffd4d753f071185dd06957cd2a2d0a65ab2ec10316c4e8743caab8",
       "triangles": 74
     },
     {
@@ -711,7 +711,7 @@
         "tgi": "2f4e681b:00000000:7137a3c8",
         "sha256": "a43422d4e92ed5af42446eb00a32d5ace3ffcfe906e721006e97cd702d9e274d"
       },
-      "convertedSha256": "6f395c6228d009851a50ca2b363014f2f263a8181d37e6ddb67797085f636e9d",
+      "convertedSha256": "72f64bb4de68cb7c81f08800c5f30a8d8acc86252110740678be06fa383b5639",
       "triangles": 452
     },
     {
@@ -732,7 +732,7 @@
         "tgi": "2f4e681b:00000000:69f4e9f1",
         "sha256": "63009b0a94a02a549a8ecc321992b65f44e7ed91e4d6d02331ff657802461522"
       },
-      "convertedSha256": "b886e7584b77eee217cc31ca2f10b4a5c38a679e23ba4671eb01f595c2e6fbec",
+      "convertedSha256": "1ffa26037e08a6a11187d22b5cc3e9e1cd3a30cc9d9d261d9cb5a77e71c7d722",
       "triangles": 566
     },
     {
@@ -753,7 +753,7 @@
         "tgi": "2f4e681b:00000000:6514772e",
         "sha256": "c56dc6389832eac6cdcac1be29a618c017c0e4a35ed499a137e82eda5f12f2a0"
       },
-      "convertedSha256": "f6063caa157cabc42b4500d05eee1a243cda90193485b602a1f7b4ec04557d6e",
+      "convertedSha256": "5c86b595d4fca669031769a54d6d8a53db90e47b3f5fac312347c16fda6a2e4a",
       "triangles": 546
     },
     {
@@ -774,7 +774,7 @@
         "tgi": "2f4e681b:00000000:412b4b21",
         "sha256": "da70f15a958f8eea97fcbdfa97bebb496c0ac06b8036a7e6b7c8f47708387f6a"
       },
-      "convertedSha256": "c7958107956a769567443e7e593c7b810d858f0fd38cdcbc427b271ae9123abb",
+      "convertedSha256": "edeb49d64ba72a27702d0da22cefe94c235170b2e9d5c32c01668e7b3631af98",
       "triangles": 814
     },
     {
@@ -795,7 +795,7 @@
         "tgi": "2f4e681b:00000000:fd446873",
         "sha256": "34d42ad6640d2f7b764a7fe79b916e7f848433f9ed3004ce6bb6ff37464df4ae"
       },
-      "convertedSha256": "a51a44c319e5c2257b9e841ec0e2aefa09c4b5feec9775317c79e0e5714fb5c7",
+      "convertedSha256": "6428580d6ed71080b1491934714e4f028a0217a51f9db43a215d428cd830b366",
       "triangles": 968
     },
     {

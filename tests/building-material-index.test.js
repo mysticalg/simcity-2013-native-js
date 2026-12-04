@@ -1,0 +1,2 @@
+import{test}from'node:test';import assert from'node:assert/strict';import{readFileSync}from'node:fs';
+test('original house selects all 26 authored materials through the red vertex channel',()=>{const meshes=JSON.parse(readFileSync('assets/models/f2c144d4.json','utf8'));const m=meshes[0];assert.equal(m.textures['0'].width,26);assert.equal(new Set(m.columns).size,26);for(let i=0;i<m.columns.length;i++){assert.equal(m.columns[i],Math.round(m.color[i*3]*255));assert.ok(m.columns[i]>=0&&m.columns[i]<26);}});
