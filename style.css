@@ -641,3 +641,6 @@ body[data-multiplayer] .dialog h1 {
 #tool-panel { z-index: 2; max-height: calc(100vh - 380px); overflow-y: auto; }
 label[for="map-overlay"] { display: block; margin-top: 14px; margin-bottom: 5px; font-size: 12px; }
 #map-overlay, #road-type { width: 100%; padding: 6px; border: 1px solid #a8c8d9; border-radius: 3px; background: #fff; color: #245568; }
+
+#unit-toggle[hidden] + .unit-toggle-note { display: none; }
+.unit-toggle-note { display: block; margin: 6px 0 12px; line-height: 1.4; }

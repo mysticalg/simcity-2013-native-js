@@ -10,6 +10,8 @@ An editable JavaScript/WebGL reconstruction using assets and unit configuration 
 
 Nine Cape Trinity instances, one original Sunrunner Bay instance and one original Whitewater Valley instance provide **34 city sites across 11 public regions** using shared cached assets. These use three distinct original templates. Preview any site without claiming it. Regional summaries refresh every **five minutes** and on entering region view. City clocks and pause/speed controls are independent; edits and simulation stay local until **Save city**, or **Autosave (5 min)** when enabled. Autosave is off by default. There are no per-click or per-plop region writes. [Performance details and remaining fidelity limits](docs/economy-mode.md).
 
+Wind plants and water towers now have Shut down / Reopen controls using the original player-rule program, with original switch effects. Keyboard O and controller X work in Inspect; maintenance totals remain provisional and currently stay unchanged. [Utility control details](docs/original-unit-controls.md).
+
 ## Playable now
 
 The SQL-backed hosted server supports public Cape Trinity, Sunrunner Bay and Whitewater Valley guest claims, read-only site previews and city visits and shared server-executed construction. Its cities use original heightfields, avenue curves, ecology fields and recovered ground textures. Fresh isolated browser sessions verified the hosted claim/edit/visit workflow and shared updates. The Pages entry forwards to the shared game. See [server setup and limits](server/README.md) and [terrain recovery](docs/terrain.md).

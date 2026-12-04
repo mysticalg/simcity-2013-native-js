@@ -76,6 +76,8 @@ async function refreshCity() {
   )
     return;
   accumulator = 0;
+  inspectedLotId=null;
+  $("unit-toggle").hidden=true;
   serverRevision = snapshot.revision;
   mine = snapshot.mine && !previewMode;
   city.trafficRules = view.trafficRules;
@@ -89,6 +91,7 @@ async function refreshCity() {
         roads: layout.roads,
         roadTypes: view.roadTypes,
         trafficRules: view.trafficRules,
+        unitControls: city.unitControlRules,
       }).serialize(),
     );
   city.terrain = layout.terrain;
@@ -168,6 +171,9 @@ function sharedCommand(command) {
     case "plop":
       result = city.plop(command.point, command.category, command.rotation);
       break;
+    case "toggle":
+      result=city.toggleUnit(command.lotId);
+      break;
     case "bulldoze":
       result = city.bulldoze(command.point);
       break;
@@ -189,7 +195,8 @@ function sharedCommand(command) {
   }
   if (result?.ok) recordDraft(command);
   if (result?.message) toast(result.message);
-  sound(result?.ok ? "select" : "alert");
+  if(command.type==="toggle"&&result?.ok)void utilitySound(city.unitIsOpen(city.lots.find(l=>l.id===command.lotId)));
+  else sound(result?.ok ? "select" : "alert");
   view.sync(city);
   updateHud();
 }
@@ -355,6 +362,7 @@ let city,
   tool = "inspect",
   rotation = 0,
   roadEntry = STREET_ENTRY,
+  inspectedLotId = null,
   started = false,
   drag = null,
   mouse = { x: innerWidth * 0.55, y: innerHeight * 0.5 },
@@ -388,6 +396,17 @@ async function unlockAudio() {
   await audio.loading;
   audio.loading = null;
 }
+async function preloadUtilitySounds(){
+  if(!audio.enabled||!audio.context||(audio.buffers["switch-on"]&&audio.buffers["switch-off"]))return;
+  audio.utilityLoading ??= Promise.all(["switch-on","switch-off"].map(async name=>{
+    if(audio.buffers[name])return;
+    try{const response=await fetch(assetUrl(`./assets/audio/${name}.ogg`));if(!response.ok)throw Error("Missing original switch sound");audio.buffers[name]=await audio.context.decodeAudioData(await response.arrayBuffer());}
+    catch(error){console.warn("Original switch sound unavailable",name,error);}
+  }));
+  await audio.utilityLoading;
+  audio.utilityLoading=null;
+}
+async function utilitySound(open){if(!audio.enabled||!audio.context)return;await preloadUtilitySounds();sound(open?"switch-on":"switch-off");}
 function sound(name) {
   if (!audio.enabled || !audio.context || !audio.buffers[name]) return;
   const source = audio.context.createBufferSource(),
@@ -404,6 +423,8 @@ function toast(message) {
 }
 function setTool(next) {
   tool = next;
+  inspectedLotId = null;
+  $("unit-toggle").hidden = true;
   drag = null;
   padRoad = null;
   lastPaint = "";
@@ -457,6 +478,8 @@ function cycleMapOverlay(direction = 1) {
 }
 $("map-overlay").onchange = () => setMapOverlay(Number($("map-overlay").value));
 function inspect(point) {
+  inspectedLotId=null;
+  $("unit-toggle").hidden=true;
   const l = city.lots.find(
     (l) =>
       Math.abs(l.x - point.x) < l.w / 2 && Math.abs(l.y - point.y) < l.h / 2,
@@ -476,7 +499,13 @@ function inspect(point) {
     }
     return;
   }
+  inspectedLotId=l.id;
   const a = city.asset(l);
+  $("unit-toggle").hidden=!city.canToggle(l);
+  $("unit-toggle").disabled=shared&&!mine;
+  if(city.canToggle(l)&&(!shared||mine))void preloadUtilitySounds();
+  $("unit-toggle").textContent=city.unitIsOpen(l)?"Shut down · O / controller X":"Reopen · O / controller X";
+  $("unit-toggle").setAttribute("aria-pressed",String(!city.unitIsOpen(l)));
   $("tool-title").textContent = {
     r: "Residential building",
     c: "Commercial building",
@@ -486,12 +515,19 @@ function inspect(point) {
   }[l.category];
   $("tool-description").textContent = !l.grown
     ? "Zoned land. Waiting for development."
-    : `${l.connected ? "Road connected" : "No regional road connection"} · ${l.powered ? "Power supplied" : "No power"} · ${l.watered ? "Water supplied" : "No water"}`;
+    : `${city.canToggle(l)&&!city.unitIsOpen(l)?"Shut down · ":""}${l.connected ? "Road connected" : "No regional road connection"} · ${l.powered ? "Power supplied" : "No power"} · ${l.watered ? "Water supplied" : "No water"}`;
   $("tool-hint").textContent =
     l.category === "r"
       ? `${Math.floor((a.props["0a7917cb"] || 0) * l.occupancy)} / ${a.props["0a7917cb"] || 0} residents · Worker capacity ${residentialRoles(a).workers}`
       : `${Math.floor(a.props["0a7917c3"] || 0)} jobs · ${a.name.replaceAll("_", " ")}`;
 }
+$("unit-toggle").onclick=()=>{
+  const lot=city.lots.find(l=>l.id===inspectedLotId);
+  if(!lot||!city.canToggle(lot)||(shared&&!mine))return;
+  if(shared)sharedCommand({type:"toggle",lotId:lot.id});
+  else{const result=city.toggleUnit(lot.id);toast(result.message);if(result.ok)void utilitySound(city.unitIsOpen(lot));else sound("alert");view.sync(city);updateHud();}
+  inspect(lot);
+};
 function act(point) {
   if (!point || !started) return;
   let result;
@@ -582,13 +618,14 @@ canvas.addEventListener("pointercancel", () => {
 });
 canvas.addEventListener("contextmenu", (e) => e.preventDefault());
 window.addEventListener("keydown", (e) => {
-  if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+  if (["INPUT", "TEXTAREA", "SELECT", "BUTTON"].includes(e.target.tagName)) return;
   if (e.code === "Space") {
     e.preventDefault();
     if (e.repeat) return;
     if (started) setSpeed(city.speed ? 0 : 1);
     return;
   }
+  if(e.code==="KeyO"&&!e.repeat&&!$("help-dialog").open&&started&&tool==="inspect"&&!$("unit-toggle").hidden&&!$("unit-toggle").disabled){$("unit-toggle").click();return;}
   keys.add(e.code);
   const k = Number(e.key);
   if (e.key.length === 1 && k >= 0 && k <= 7) setTool(tools[k]);
@@ -869,10 +906,10 @@ function gamepad(dt) {
     padRoad = null;
     setTool("inspect");
   }
-  if (input.pressed[2]) { if (tool === "road") cycleRoadChoice(); else rotation += Math.PI / 2; }
+  if (input.pressed[2]) { if (tool === "road") cycleRoadChoice(); else if(tool==="inspect"&&!$("unit-toggle").hidden&&!$("unit-toggle").disabled)$("unit-toggle").click(); else rotation += Math.PI / 2; }
   if (input.pressed[0]) {
     lastPaint = "";
-    const point = tool !== "inspect" ? view.worldAt(mouse.x, mouse.y) : null;
+    const point = view.worldAt(mouse.x, mouse.y);
     if (point) {
       if (tool === "road") {
         if (padRoad) finishRoad(point);
@@ -962,8 +999,8 @@ function frame(now) {
 }
 (async () => {
   try {
-    const [catalog, economyRules, definitions, clock] = await Promise.all(
-      ["catalog.json", "rules/economy.json", "regions/catalog.json", "rules/clock.json"].map(
+    const [catalog, economyRules, definitions, clock, unitControls] = await Promise.all(
+      ["catalog.json", "rules/economy.json", "regions/catalog.json", "rules/clock.json", "rules/unit-controls.json"].map(
         async (path) => {
           const response = await fetch(assetUrl(`./assets/${path}`));
           if (!response.ok)
@@ -975,7 +1012,7 @@ function frame(now) {
       ),
     );
     regionDefinitions = definitions;
-    city = new City(catalog, economyRules, {clock});
+    city = new City(catalog, economyRules, {clock,unitControls});
     view = new CityView(canvas, catalog);
     if (!shared) await (modelsReady = view.load());
     view.sync(city);

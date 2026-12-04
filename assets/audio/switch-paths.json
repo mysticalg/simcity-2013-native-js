@@ -1,0 +1,83 @@
+{
+  "format": 1,
+  "uiSource": {
+    "package": "SimCity_Game.package",
+    "tgi": [
+      1735860060,
+      1078346240,
+      2093765772
+    ],
+    "sha256": "64663354fabd086c7dd8e02cc2f9ad317f0a1de5332ec0fddd173bf283771f37"
+  },
+  "clips": {
+    "switch-on": {
+      "uiConstant": "kInstanceOnSwitch",
+      "path": {
+        "event": 2287207141,
+        "action": 406657676,
+        "sound": 595798844,
+        "media": 579387711,
+        "otherActions": [
+          {
+            "id": 463601317,
+            "scope": 4,
+            "command": 18
+          },
+          {
+            "id": 530409913,
+            "scope": 2,
+            "command": 29
+          }
+        ]
+      },
+      "mediaBank": [
+        172854537,
+        1078525952,
+        3990626652
+      ],
+      "sourceBytes": 17908,
+      "mediaSha256": "a36ecc0d9ee779c48b026ac46e2ae03a91f8cc39d32494937d4c5bea3bedf373",
+      "frames": 37035,
+      "sampleRate": 32000,
+      "channels": 2,
+      "peak": 27306,
+      "file": "switch-on.ogg",
+      "bytes": 19771,
+      "sha256": "01327fe2c5697ebe5f7fad6b88327e0dd1f6ea53bb01015a644532c1d384345d"
+    },
+    "switch-off": {
+      "uiConstant": "kInstanceOffSwitch",
+      "path": {
+        "event": 2302712689,
+        "action": 743723316,
+        "sound": 835461660,
+        "media": 890976140,
+        "otherActions": [
+          {
+            "id": 93741033,
+            "scope": 4,
+            "command": 18
+          }
+        ]
+      },
+      "mediaBank": [
+        172854537,
+        1078525952,
+        3990626652
+      ],
+      "sourceBytes": 19378,
+      "mediaSha256": "3e35b72d16011d337f0965454d3f1e69b501444496f1cb31555df438ff774e5f",
+      "frames": 40277,
+      "sampleRate": 32000,
+      "channels": 2,
+      "peak": 28855,
+      "file": "switch-off.ogg",
+      "bytes": 21155,
+      "sha256": "c1d9f2de4ade49dbad1e8013898689f7d0758d628f994851068c4973c56fcc35"
+    }
+  },
+  "limitations": [
+    "Original embedded clips decoded with vgmstream and re-encoded to Vorbis, not lossless WEM playback.",
+    "Other Wwise event actions are retained as evidence, not a complete Wwise state/stop-action implementation."
+  ]
+}

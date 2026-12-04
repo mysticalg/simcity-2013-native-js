@@ -33,12 +33,13 @@ export async function createRegionServer({
     ? release.trim()
     : "local";
   const assetHashes = await jsonFile("assets/cache-manifest.json");
-  const [catalog, rules, definitions, clock] = await Promise.all(
+  const [catalog, rules, definitions, clock, unitControls] = await Promise.all(
     [
       "assets/catalog.json",
       "assets/rules/economy.json",
       "assets/regions/catalog.json",
       "assets/rules/clock.json",
+      "assets/rules/unit-controls.json",
     ].map(jsonFile),
   );
   const roadTypes = await jsonFile("assets/roads/catalog.json");
@@ -91,6 +92,7 @@ export async function createRegionServer({
       clock,
       roadTypes,
       trafficRules,
+      unitControls,
     });
     if (state) city.restore(state);
     return city;
@@ -309,6 +311,10 @@ export async function createRegionServer({
                   command.category,
                   command.rotation,
                 );
+                break;
+              case "toggle":
+                if(!Number.isInteger(command.lotId)||command.lotId<1)throw Error("invalid_command");
+                result=city.toggleUnit(command.lotId);
                 break;
               case "bulldoze":
                 if (!point(command.point)) throw Error("invalid_command");

@@ -1,3 +1,4 @@
+import {initializeUnitControls,validateUnitControls,toggleUnitControls,controlsAreOpen} from "./unit-controls.js";
 import { initialCityMinute } from "./sim-clock.js";
 import { buildRoadNetwork } from "./road-network.js";
 import { roadWidth, STREET_ENTRY, BUILDABLE_ROADS } from "./road-surfaces.js";
@@ -34,6 +35,7 @@ export class City {
     if (!economyRules?.debit || !economyRules?.credit)
       throw Error("Original budget rules are required.");
     this.economyRules = economyRules;
+    this.unitControlRules = site.unitControls;
     this.catalog = catalog;
     this.terrain = site.terrain;
     this.roadTypes = site.roadTypes;
@@ -268,12 +270,14 @@ export class City {
     if (category === "water") cost = getProp(this.asset(lot), "0a8a41da");
     if (cost > this.cash)
       return { ok: false, message: "Not enough simoleons." };
+    const unitControls=this.unitControlRules?.assets[lot.asset]?initializeUnitControls(this.unitControlRules,lot.asset):undefined;
     this.cash -= cost;
     lot.id = this.nextId++;
     if (category === "power" || category === "water") {
       lot.grown = true;
       lot.occupancy = 1;
     }
+    if(unitControls)lot.unitControls=unitControls;
     this.lots.push(lot);
     this.revision++;
     this.recompute();
@@ -283,6 +287,16 @@ export class City {
         ? `${category === "power" ? "Wind plant" : "Water tower"} built · §${cost.toLocaleString()}`
         : "Zone marked. Buildings grow beside connected roads.",
     };
+  }
+  canToggle(lot){return !!lot&&!!this.unitControlRules?.assets[lot.asset]&&lot.grown&&!lot.abandoned;}
+  unitIsOpen(lot){return !lot.unitControls||controlsAreOpen(lot.unitControls);}
+  toggleUnit(id){
+    const lot=this.lots.find(l=>l.id===id);
+    if(!this.canToggle(lot))return {ok:false,message:"Select an operating utility building."};
+    const current=lot.unitControls??initializeUnitControls(this.unitControlRules,lot.asset);
+    const result=toggleUnitControls(this.unitControlRules,lot.asset,current);
+    lot.unitControls=result.state;this.lastControlTrace=result.trace;this.revision++;this.recompute();
+    return {ok:true,message:this.unitIsOpen(lot)?"Utility reopened.":"Utility shut down."};
   }
   bulldoze(point) {
     let idx = this.lots.findIndex(
@@ -361,11 +375,11 @@ export class City {
         waterNeed +=
           (getProp(a, "0c09da65") / Math.max(1, getProp(a, "0c09da6a", 72))) *
           l.occupancy;
-        if (l.category === "power")
+        if (l.category === "power" && this.unitIsOpen(l))
           power +=
             getProp(this.assets("turbine")[0], "0bc4ff33", 208) /
             Math.max(1, getProp(this.assets("turbine")[0], "0afb9883", 2));
-        if (l.category === "water")
+        if (l.category === "water" && this.unitIsOpen(l))
           water +=
             getProp(a, "0cd9c693", 80) / Math.max(1, getProp(a, "0c09da83", 2));
         if (["r", "c", "i"].includes(l.category))
@@ -485,6 +499,7 @@ export class City {
         ![l.x, l.y, l.w, l.h].every(Number.isFinite)
       )
         throw Error("The save contains an unknown lot.");
+    for(const lot of data.lots)if(lot.unitControls)validateUnitControls(this.unitControlRules,lot.asset,lot.unitControls);
     Object.assign(this, {
       minute: data.minute,
       speed: [0, 1, 3, 10].includes(data.speed) ? data.speed : 1,

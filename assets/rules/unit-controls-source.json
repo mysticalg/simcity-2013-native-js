@@ -1,0 +1,378 @@
+{
+  "format": 1,
+  "playerRule": 207700320,
+  "rootRule": "9400af3f",
+  "initializeRule": "63e5ea68",
+  "flags": {
+    "OpenForBusiness": 19,
+    "Rubble": 15,
+    "Normal": 14,
+    "Vacant": 22
+  },
+  "declaration": {
+    "resource": 1156960108,
+    "capacity": 1,
+    "amount": 0
+  },
+  "rules": {
+    "9400af3f": {
+      "id": "9400af3f",
+      "byteOffset": 152417,
+      "raw": [
+        2483072831,
+        0,
+        70832,
+        70900,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        70912,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        1,
+        1676012136,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 1156960108,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": []
+      },
+      "schedule": {
+        "priority": 1,
+        "rate": 16,
+        "counterOffset": 0,
+        "windows": [
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          }
+        ],
+        "triggerTime": -1.0,
+        "triggerPeriod": 0,
+        "triggerCount": 0,
+        "triggerVariance": 0.0,
+        "chance": 1.0
+      },
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "00000000",
+      "onFailRule": "63e5ea68",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": {
+        "testMask": [
+          524288,
+          0
+        ],
+        "testValue": [
+          524288,
+          0
+        ],
+        "setMask": [
+          524288,
+          0
+        ],
+        "setValue": [
+          0,
+          0
+        ]
+      },
+      "controlTailWords": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "63e5ea68": {
+      "id": "63e5ea68",
+      "byteOffset": 152561,
+      "raw": [
+        1676012136,
+        0,
+        4294967295,
+        70976,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        70992,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 1156960108,
+            "input": 0,
+            "output": 1
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "00000000",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": {
+        "testMask": [
+          32768,
+          0
+        ],
+        "testValue": [
+          0,
+          0
+        ],
+        "setMask": [
+          524288,
+          0
+        ],
+        "setValue": [
+          524288,
+          0
+        ]
+      },
+      "controlTailWords": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "assets": {
+    "b5923139-a8a8d19e": {
+      "units": [
+        "b5923139-a8a8d19e",
+        "d552c1f3-5dc95780"
+      ]
+    },
+    "bbf240b9-bbf240b9": {
+      "units": [
+        "bbf240b9-bbf240b9"
+      ]
+    }
+  },
+  "units": {
+    "b5923139-a8a8d19e": {
+      "unit": 3046256953,
+      "isModule": false,
+      "showToggle": true
+    },
+    "d552c1f3-5dc95780": {
+      "unit": 3578970611,
+      "isModule": true,
+      "showToggle": true
+    },
+    "bbf240b9-bbf240b9": {
+      "unit": 3153215673,
+      "isModule": false,
+      "showToggle": true
+    }
+  },
+  "sources": {
+    "00b1b104:40e0c700:44f5cf6c": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "d3579b1155ee5df7a5e2f0185a04dfe73d8b9fece779682f4086b6a17226b0cd"
+    },
+    "00b1b104:48e0c000:593b61d2": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    "00b1b104:48e0c000:9ec474ff": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "330335291c340d0cf5ec6d38c308f8d4dfb84a0979a942defeeccc043087fbf2"
+    },
+    "00b1b104:48e0c000:f98bcb35": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "8e848beae304d636489cc661765f19a7238da6e59d93164b5f44f3bde89a17b6"
+    },
+    "00b1b104:48e0c000:2a25cf66": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "56da5daf4744f3ba608f0e3997c65320c38ffb48b562d0550f7ef00b17cef23d"
+    },
+    "00b1b104:48e0c000:6d766518": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "fa20a0a38a00b699256721d2621e8a89050ba3f7ff256af9ed7afb112e5da419"
+    },
+    "00b1b104:40e0c000:b5923139": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "bed9fc718b7a843f8c92f63b6b2c896f5ff022c29010c0c760a94ddbe89b832b"
+    },
+    "00b1b104:40e1c000:593b61d2": {
+      "package": "SimCity_Game.package",
+      "sha256": "0e633cb77638b8a88e74445139b86251f51ac380ff8dbc4af06befd4e33fe629"
+    },
+    "00b1b104:40e1c000:9ec474ff": {
+      "package": "SimCity_Game.package",
+      "sha256": "0d902c30ee77b8041e7129ff8cef682f325dfee8775e38ae1f4252aeb3755150"
+    },
+    "00b1b104:40e1c000:f98bcb35": {
+      "package": "SimCity_Game.package",
+      "sha256": "a723074a16feef05e2a8ee3583fbe7101db0c3c2fade8f8f82f4f3a8c055f2e4"
+    },
+    "00b1b104:40e1c000:2a25cf66": {
+      "package": "SimCity_Game.package",
+      "sha256": "4652f5e6149206d2a39edbe966e8ac12a9b20e7b60eda78e3a131326356ae94b"
+    },
+    "00b1b104:40e1c000:6d766518": {
+      "package": "SimCity_Game.package",
+      "sha256": "a55228257812dadd78dae85c1728c939155afcc3db614a34c9dc90c289f3fb28"
+    },
+    "00b1b104:40e1c000:b5923139": {
+      "package": "SimCity_Game.package",
+      "sha256": "eb2b9e24106beb0ae04e3bf1b4816d9080b846faa12f2abb803f5522032f2776"
+    },
+    "00b1b104:40e1c000:c34674d9": {
+      "package": "SimCity_Game.package",
+      "sha256": "754130b4b97f7434c789826d372f07eef48b24c275490d2184529938ef82f806"
+    },
+    "00b1b104:40e1c000:0e82c8d7": {
+      "package": "SimCity_Game.package",
+      "sha256": "aedc067a59abbe1cfa244a5772f4a75dfe08fbf819953f009a7f3be56c1f533c"
+    },
+    "00b1b104:40e1c000:d552c1f3": {
+      "package": "SimCity_Game.package",
+      "sha256": "efe67e0163b652e5cc2f101ed6c5abf464097dbc8f03bbbdde4c78ff2a438bea"
+    },
+    "00b1b104:48e0c000:c34674d9": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "259ee3daf4db8313e22af4593562ba56a23a993c41da104c81bd72e2c0edc8aa"
+    },
+    "00b1b104:48e0c000:0e82c8d7": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "18fc3eb9a43417ef96c30a7c02af808a5b1b3538c05cea7abf17316231ce2208"
+    },
+    "00b1b104:40e0c000:d552c1f3": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "1f5908a141c36b9fb492cf2721aadb75bff72a3d9c9c2d359a1b8e1caaa04500"
+    },
+    "00b1b104:48e0c000:8ce11ad2": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "5ebecb4923292f0e937e1bf94ab63d7209728b89e487c18f88be0d4194b1f09a"
+    },
+    "00b1b104:40e0c000:bbf240b9": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "09066877ac8ee8ca3737804a2e6328a1b5a6aed6f67232a92e94cbc92cc19dd7"
+    },
+    "00b1b104:40e1c000:8ce11ad2": {
+      "package": "SimCity_Game.package",
+      "sha256": "2b2552c8225cf18fd4c3d9f8c75250831c5582d67465f8ffffa67e04ac039035"
+    },
+    "00b1b104:40e1c000:bbf240b9": {
+      "package": "SimCity_Game.package",
+      "sha256": "c7819976c5e2765fdfa5daf338259c98d8fa884b87f1c7a8aa54ebe7d6b1cde2"
+    }
+  },
+  "uiSource": {
+    "package": "SimCity_Game.package",
+    "tgi": "67771f5c:40464200:7ccc548c",
+    "sha256": "64663354fabd086c7dd8e02cc2f9ad317f0a1de5332ec0fddd173bf283771f37",
+    "controlByteOffset": 884061,
+    "controlSha256": "eb587166d9da67bdece4e5b882deaf5d93bd61efd5cac40374d1eb2aecc23f66"
+  },
+  "ruleSource": {
+    "package": "SimCity-Scripts_287520926.package",
+    "tgi": "08068aeb:40800200:622b9cd7",
+    "sha256": "a388e3c15080a4721e7d0047da180f6ee9f38292060c67892fa34b952564c381"
+  },
+  "limitations": [
+    "Partial switch state and explicitly invoked player-rule chains, not full unit initialization or scheduling.",
+    "Live city lifecycle, utility distribution and maintenance totals retain their provisional behavior; no closed-maintenance amount is invented.",
+    "Editable module snap, unlock, construction and inventory gates remain separate unresolved work."
+  ]
+}

@@ -16,6 +16,9 @@
           "./vendor/three.core.js": "./vendor/three.core.js?v=__SIMCITY_BUILD__",
           "./vendor/OrbitControls.js": "./vendor/OrbitControls.js?v=__SIMCITY_BUILD__",
           "./src/bin-rules.js": "./src/bin-rules.js?v=__SIMCITY_BUILD__",
+          "./src/unit-controls.js": "./src/unit-controls.js?v=__SIMCITY_BUILD__",
+          "./src/unit-events.js": "./src/unit-events.js?v=__SIMCITY_BUILD__",
+          "./src/resource-properties.js": "./src/resource-properties.js?v=__SIMCITY_BUILD__",
           "./src/unit-rules.js": "./src/unit-rules.js?v=__SIMCITY_BUILD__",
           "./src/sink-admission.js": "./src/sink-admission.js?v=__SIMCITY_BUILD__",
           "./src/input.js": "./src/input.js?v=__SIMCITY_BUILD__",
@@ -48,7 +51,7 @@
       <header>
         <img src="./assets/ui/logo.png" alt="SimCity" /><span class="city-name"
           >New city</span
-        ><span class="build">Multiplayer development · 0.2.18</span>
+        ><span class="build">Multiplayer development · 0.2.19</span>
         <div class="header-actions">
           <label><input id="autosave" type="checkbox" /> Autosave (5 min)</label
           ><button id="save">Save city</button
@@ -80,6 +83,8 @@
           beside it.
         </p>
         <div class="hint" id="tool-hint">Drag roads · Click or paint zones</div>
+        <button id="unit-toggle" hidden type="button" aria-pressed="false">Shut down</button>
+        <small class="unit-toggle-note">Stops utility supply. Maintenance charges currently stay unchanged.</small>
         <div id="road-options" hidden>
           <label for="road-type">Road type</label>
           <select id="road-type" aria-label="Road type"></select>
@@ -224,13 +229,15 @@
           </dd>
           <dt>Keyboard</dt>
           <dd>
-            0–7: tools. WASD: pan. Q / E: rotate service. Space: region clock
-            status. Escape: inspect.
+            0–7: tools. WASD: pan. Q / E: road type or service rotation. Space:
+            pause your city. M: map view. Escape: inspect. O: switch the selected utility.
           </dd>
           <dt>Control pad</dt>
           <dd>
-            M: map view. Left/right D-pad: map view. Left stick: cursor. Right stick: pan. A: place / start road, A
-            again: end road. B: cancel. LB / RB: tools. D-pad up / down: zoom.
+            Left/right D-pad: map view. Left stick: cursor. Right stick: pan.
+            A: inspect / place / start road, A again: end road. B: cancel.
+            X: road type / rotation; while inspecting a utility, switch it on/off.
+            LB / RB: tools. D-pad up / down: zoom.
             On the region screen, X previews a site without claiming it. Start:
             pause your city. Back: Help. Y: save city. In Help, A / B closes, up
             / down scrolls and left / right adjusts effects volume.
@@ -239,8 +246,9 @@
         <h3>Region play</h3>
         <p>
           Each city has its own pause and speed controls. Regional summaries
-          refresh every five minutes and when you open the region. Build actions
-          save immediately. Hidden tabs stop subscribing to city updates. Cities
+          refresh every five minutes and when you open the region. City edits publish
+          only with Save city or optional five-minute autosave, which starts off.
+          Hidden tabs stop subscribing to city updates. Cities
           not being viewed stay parked.
         </p>
         <h3>Development build</h3>
