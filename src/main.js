@@ -176,6 +176,9 @@ function sharedCommand(command) {
     case "road":
       result = city.road(command.a, command.b, command.sourceEntry,command.autoDemolish===true);
       break;
+    case "road-change":
+      result=city.changeRoad(command.roadId,command.direction);
+      break;
     case "plop":
       result = city.plop(command.point, command.category, command.rotation, command.asset,command.autoDemolish===true,command.alignRoad===true);
       break;
@@ -400,6 +403,9 @@ let city,
   tool = "inspect",
   rotation = 0,
   roadEntry = STREET_ENTRY,
+  roadAction = 'build',
+  roadPreviewKey = '',
+  roadPreviewPlan = null,
   inspectedLotId = null,
   started = false,
   drag = null,
@@ -487,16 +493,40 @@ function setTool(next) {
 function updateRoadChoice() {
   const choice = BUILDABLE_ROADS.find(r => r.entry === roadEntry);
   $("road-type").value = String(roadEntry);
+  $("road-action").value=roadAction;
+  $("road-build-options").hidden=roadAction!=='build';
+  if(tool==='road')$("auto-demolish-options").hidden=roadAction!=='build'||(shared&&!mine);
   if (tool === "road" && city) {
+    if(roadAction!=='build'){
+      $("tool-title").textContent=roadAction==='upgrade'?'Upgrade road':'Downgrade road';
+      $("tool-description").textContent='Point at a city road to preview its original next type, then click to change it. The road and nearby lots stay in place.';
+      $("tool-hint").textContent='Point at a city road · provisional cost-difference pricing';
+      return;
+    }
     $("tool-title").textContent = choice.name;
     $("tool-description").textContent = descriptions.road[1] + (roadEntry===0x6fb8287e?' Original tram tracks are included; streetcar operation is still in development.':'');
     $("tool-hint").textContent = `§${city.trafficRules.paths[roadEntry.toString(16)].unitCost} / metre · ${city.roadWidth({sourceEntry: roadEntry})} m wide`;
   }
 }
 function cycleRoadChoice(direction = 1) {
+  if(roadAction!=='build'){cycleRoadAction(direction);return;}
   const index = BUILDABLE_ROADS.findIndex(r => r.entry === roadEntry);
   roadEntry = BUILDABLE_ROADS[(index + direction + BUILDABLE_ROADS.length) % BUILDABLE_ROADS.length].entry;
   updateRoadChoice();
+}
+function setRoadAction(next){
+  if(!['build','upgrade','downgrade'].includes(next))return;
+  roadAction=next;drag=null;padRoad=null;roadPreviewKey='';view?.showGhost(null);updateRoadChoice();
+}
+function cycleRoadAction(direction=1){const modes=['build','upgrade','downgrade'];setRoadAction(modes[(modes.indexOf(roadAction)+direction+modes.length)%modes.length]);}
+$("road-action").onchange=()=>{setRoadAction($("road-action").value);if(started)sound('select');};
+function changeRoadAt(point){
+  if(shared&&!mine){toast('Claim this city before changing roads.');return;}
+  const near=city.roadAt(point,2);
+  if(!near){toast('Point at a city road.');return;}
+  if(shared)sharedCommand({type:'road-change',roadId:near.road.id,direction:roadAction});
+  else{const result=city.changeRoad(near.road.id,roadAction);toast(result.message);sound(result.ok?'select':'alert');view.sync(city);updateHud();}
+  roadPreviewKey='';
 }
 for (const choice of BUILDABLE_ROADS) {
   const option = document.createElement("option");
@@ -678,7 +708,7 @@ canvas.addEventListener("pointerdown", (e) => {
   const point = view.worldAt(e.clientX, e.clientY);
   if (!point) return;
   lastPaint = "";
-  if (tool === "road") beginRoad(point);
+  if (tool === "road") {if(roadAction==='build')beginRoad(point);else changeRoadAt(point);}
   else {
     drag = ['r','c','i','bulldoze'].includes(tool)?{painting:true}:null;
     act(point);
@@ -720,7 +750,10 @@ window.addEventListener("keydown", (e) => {
   if (e.code === "KeyM") cycleMapOverlay();
   if (e.code === "KeyQ") { if (tool === "road") cycleRoadChoice(); else if(tool==='civic')cycleCivicChoice(-1); else rotation += Math.PI / 2; }
   if (e.code === "KeyE") { if (tool === "road") cycleRoadChoice(-1); else if(tool==='civic')cycleCivicChoice(); else rotation -= Math.PI / 2; }
-  if (e.code === "KeyR"&&tool==='civic'&&!e.repeat)rotation+=Math.PI/2;
+  if (e.code === "KeyR"&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+    if(tool==='civic')rotation+=Math.PI/2;
+    else{const next=e.shiftKey?'downgrade':tool==='road'&&roadAction!=='build'?'build':'upgrade';setTool('road');setRoadAction(next);}
+  }
 });
 window.addEventListener("keyup", (e) => keys.delete(e.code));
 window.addEventListener("blur", () => {
@@ -957,8 +990,6 @@ function gamepad(dt) {
     if (input.pressed[2] && !$("preview").disabled) $("preview").click();
     return;
   }
-  if(input.pressed[11]&&mine&&['road','r','c','i','power','water','civic'].includes(tool))$('auto-demolish').click();
-  if(input.pressed[10]&&mine){$("reset-city").click();return;}
   const [lx, ly, rx, ry] = input.axes;
   mouse.x = Math.max(12, Math.min(innerWidth - 12, mouse.x + lx * dt * 580));
   mouse.y = Math.max(70, Math.min(innerHeight - 140, mouse.y + ly * dt * 580));
@@ -980,6 +1011,8 @@ function gamepad(dt) {
     }
     return;
   }
+  if(input.pressed[11]&&mine&&['road','r','c','i','power','water','civic'].includes(tool))$('auto-demolish').click();
+  if(input.pressed[10]&&mine){$("reset-city").click();return;}
   if (input.pressed[8]) {
     $("help").click();
     return;
@@ -1006,12 +1039,14 @@ function gamepad(dt) {
   }
   if (input.pressed[2]) { if (tool === "road") cycleRoadChoice(); else if(tool==='civic')cycleCivicChoice(); else if(tool==="inspect"&&!$("unit-toggle").hidden&&!$("unit-toggle").disabled)$("unit-toggle").click(); else rotation += Math.PI / 2; }
   if(tool==='civic'&&(input.pressed[6]||input.pressed[7]))rotation+=(input.pressed[7]?1:-1)*Math.PI/2;
+  if(tool==='road'&&(input.pressed[6]||input.pressed[7]))cycleRoadAction(input.pressed[7]?1:-1);
   if (input.pressed[0]) {
     lastPaint = "";
     const point = view.worldAt(mouse.x, mouse.y);
     if (point) {
       if (tool === "road") {
-        if (padRoad) finishRoad(point);
+        if(roadAction!=='build')changeRoadAt(point);
+        else if (padRoad) finishRoad(point);
         else {
           beginRoad(point);
           padRoad = true;
@@ -1046,12 +1081,19 @@ function frame(now) {
       ticks++;
     }
     const point = tool !== "inspect" && (mouseOverCanvas||hadPad) ? view.worldAt(mouse.x, mouse.y) : null;
-    view.showConstructionGrid(point&&gridEnabled&&["road","r","c","i","power","water","civic"].includes(tool)?constructionFrame(tool==='road'?null:nearestOnRoad(point,city.roads)):null,point);
+    view.showConstructionGrid(point&&gridEnabled&&(tool!=="road"||roadAction==='build')&&["road","r","c","i","power","water","civic"].includes(tool)?constructionFrame(tool==='road'?null:nearestOnRoad(point,city.roads)):null,point);
     if (point) {
-      if (tool === "road" && drag && !drag.painting) {
+      if(tool==='road'&&roadAction!=='build'){
+        const key=`${point.x.toFixed(2)},${point.y.toFixed(2)},${city.revision},${city.cash},${roadAction}`;
+        if(roadPreviewKey!==key){const near=city.roadAt(point,2);roadPreviewPlan=near?city.roadChangePlan(near.road.id,roadAction):{ok:false,message:'Point at a city road.'};roadPreviewKey=key;}
+        const plan=roadPreviewPlan;
+        view.showGhost(null,plan.ok,plan.road?{a:plan.road.a,b:plan.road.b,width:city.roadWidth(plan.road)}:null);
+        if($("tool-hint").textContent!==plan.message)$("tool-hint").textContent=plan.message;
+      } else if (tool === "road" && drag && !drag.painting) {
         const plan=constructionPlan(point),endpoints=city.roadEndpoints(drag,point);
         view.showGhost(null,plan.ok,endpoints?{...endpoints,width:city.roadWidth({sourceEntry:roadEntry})}:null,plan.ok?plan:null);
         if($('tool-hint').textContent!==plan.message)$('tool-hint').textContent=plan.message;
+
       } else if (["r", "c", "i", "power", "water", "civic"].includes(tool)) {
         const plan=constructionPlan(point),lot=plan.lot;
         view.showGhost(tool==='civic'&&!civicReady?null:lot,plan.ok,null,plan.ok?plan:null);

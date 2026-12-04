@@ -55,7 +55,7 @@
       <header>
         <img src="./assets/ui/logo.png" alt="SimCity" /><span class="city-name"
           >New city</span
-        ><span class="build">Multiplayer development · 0.2.35</span>
+        ><span class="build">Multiplayer development · 0.2.36</span>
         <div class="header-actions">
           <label><input id="autosave" type="checkbox" /> Autosave (5 min)</label
           ><button id="save">Save city</button
@@ -93,9 +93,13 @@
         <button id="unit-toggle" hidden type="button" aria-pressed="false">Shut down</button>
         <small class="unit-toggle-note">Stops utility supply. Maintenance charges currently stay unchanged.</small>
         <div id="road-options" hidden>
+            <label for="road-action">Road action</label>
+            <select id="road-action"><option value="build">Build</option><option value="upgrade">Upgrade</option><option value="downgrade">Downgrade</option></select>
+            <div id="road-build-options">
           <label for="road-type">Road type</label>
           <select id="road-type" aria-label="Road type"></select>
-          <p class="small">Q / E or controller X: change road type.</p>
+            </div>
+            <p class="small">Q / E or controller X: cycle. R: build/upgrade · Shift+R: downgrade. Controller triggers: road action.</p>
         </div>
         <div id="building-options" hidden>
           <label for="building-type">Choose a building or park</label>
@@ -248,7 +252,7 @@
           <dt>Mouse</dt>
           <dd>
             Left click / drag: build. Right drag: pan. Middle drag: orbit.
-            Wheel: zoom. G: construction grid. Buildings align to nearby roads; R rotates civic buildings in quarter turns.
+            Wheel: zoom. G: construction grid. Buildings align to nearby roads; R rotates civic buildings in quarter turns. In Roads, R switches build/upgrade; Shift+R selects downgrade.
           </dd>
           <dt>Keyboard</dt>
           <dd>
@@ -260,7 +264,7 @@
             Left/right D-pad: map view. Left stick: cursor. Right stick: pan.
             A: inspect / place / start road, A again: end road. B: cancel.
             X: road type / rotation; while inspecting a utility, switch it on/off.
-            LB / RB: tools. D-pad up / down: zoom. L3: reset your city (confirmation). R3: toggle auto-demolish while constructing.
+            LB / RB: tools. In Roads, triggers select build/upgrade/downgrade. D-pad up / down: zoom. L3: reset your city (confirmation). R3: toggle auto-demolish while constructing.
             On the region screen, X previews a site without claiming it; Y opens reset for your selected city. Start:
             pause your city. Back: Help. Y: save city. In Help, A / B closes, up
             / down scrolls and left / right adjusts effects volume.

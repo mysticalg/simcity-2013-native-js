@@ -1,5 +1,7 @@
 # Recovered road surfaces
 
+Version 0.2.36 adds [road upgrade and downgrade tools](road-upgrades.md) using source type links. Native charge calculation and junction models remain unfinished.
+
 Version 0.2.29 adds a sixth construction choice with original tram rails: [High Density Streetcar Avenue](streetcar-avenue.md). Dirt Road remains excluded pending its model-based surface implementation. The historical sections below describe the earlier recovery milestones.
 
 `tools/recover_roads.py` reads the installed Game, Graphics and App DBPF packages without modifying them. The bundled `assets/roads/catalog.json` records property-resource TGI identities and SHA-256 receipts, inherited appearance components, offsets, rotations, scales, ribbon dimensions, atlas UV intervals and decoded original diffuse images. OpenSCP's MIT-licensed format implementation was used as a reference; its attribution remains in `third_party/OpenSCP`.

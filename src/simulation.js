@@ -211,7 +211,35 @@ export class City {
     this.recompute();
     return { ok: true, message: `Road built · §${cost.toLocaleString()}${this.clearanceMessage(plan.clearedLots,[])}` };
   }
+  roadChangePlan(id,direction='upgrade'){
+    if(!['upgrade','downgrade'].includes(direction))return {ok:false,message:'Choose upgrade or downgrade.'};
+    const road=this.roads.find(r=>r.id===id);
+    if(!road)return {ok:false,message:'Point at a city road.'};
+    const blocked=message=>({ok:false,road,message});
+    if(road.gateway)return blocked('The regional entrance cannot be changed.');
+    const current=road.sourceEntry??STREET_ENTRY,profile=this.trafficRules?.paths[current.toString(16).padStart(8,'0')],target=profile?.[direction];
+    if(!target||target===current)return blocked(`This road has no further ${direction}.`);
+    const next=this.trafficRules?.paths[target.toString(16).padStart(8,'0')];
+    if(!BUILDABLE_ROADS.some(r=>r.entry===target)||!next)return blocked('The original target road is not implemented yet.');
+    const width=this.roadWidth(road);
+    if(width!==this.roadWidth({sourceEntry:target}))return blocked('A different road width requires rebuilding.');
+    if(!Number.isFinite(profile.unitCost)||!Number.isFinite(next.unitCost)||profile.unitCost<0||next.unitCost<0)return blocked('Original road prices are unavailable.');
+    if(![road.a?.x,road.a?.y,road.b?.x,road.b?.y].every(Number.isFinite))return blocked('This road geometry is unavailable.');
+    // Browser pricing adaptation: native unit costs, straight length and a
+    // nonnegative difference. Exact native upgrade cost/rounding is unresolved.
+    const cost=Math.ceil(Math.hypot(road.b.x-road.a.x,road.b.y-road.a.y)*Math.max(0,next.unitCost-profile.unitCost)),
+      name=BUILDABLE_ROADS.find(r=>r.entry===target).name;
+    if(!Number.isSafeInteger(cost))return blocked('This road cost is unavailable.');
+    if(cost>0&&this.cash<cost)return {ok:false,road,target,cost,name,message:`Not enough simoleons · §${cost.toLocaleString()} required.`};
+    return {ok:true,road,target,cost,name,message:`${name} · §${cost.toLocaleString()} · provisional pricing`};
+  }
+  changeRoad(id,direction='upgrade'){
+    const plan=this.roadChangePlan(id,direction);if(!plan.ok)return {ok:false,message:plan.message};
+    this.cash-=plan.cost;plan.road.sourceEntry=plan.target;this.revision++;this.recompute();
+    return {ok:true,message:`Road ${direction==='upgrade'?'upgraded':'downgraded'} · ${plan.name} · §${plan.cost.toLocaleString()}`};
+  }
   parcel(point, category, rotation = 0, assetId,alignRoad=false) {
+
     const candidates = this.assets(category);
     if (!candidates.length) return null;
     const low = candidates.filter((a) => !a.name.includes("D2"));

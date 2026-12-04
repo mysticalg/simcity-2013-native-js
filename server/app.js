@@ -304,6 +304,10 @@ export async function createRegionServer({
                   throw Error("invalid_command");
                 result = city.road(command.a, command.b, command.sourceEntry,command.autoDemolish===true);
                 break;
+              case "road-change":
+                if(!Number.isSafeInteger(command.roadId)||command.roadId<0||!['upgrade','downgrade'].includes(command.direction))throw Error('invalid_command');
+                result=city.changeRoad(command.roadId,command.direction);
+                break;
               case "plop":
                 if (
                   !point(command.point) ||
