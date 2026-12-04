@@ -60,3 +60,12 @@ test('junction alignment scores normalize source tangents and reverse incoming e
  assert.equal(scoreNativeRoadAlignment([{connection:0,tangent:[0,0,3]}],[0,0,5],1e-8).maximum,5);
  assert.throws(()=>scoreNativeRoadAlignment(rows,[Infinity,0,0],1e-8),/Invalid/);
 });
+
+test('junction scoring winners and extrema match 120 original instruction executions',()=>{
+ const reference=JSON.parse(readFileSync(new URL('./fixtures/native-road-alignment-scoring.json',import.meta.url),'utf8'));
+ assert.equal(reference.cases.length,120);
+ for(const [i,row] of reference.cases.entries()){
+  const {scores,...actual}=scoreNativeRoadAlignment(row.candidates,row.delta,row.epsilon);
+  assert.deepEqual(actual,row.expected,'native scoring '+i);
+ }
+});
