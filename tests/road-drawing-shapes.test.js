@@ -107,3 +107,8 @@ test('drawing query evaluates factored cubic weights in three dimensions without
  assert.deepEqual(nativeDrawingCurvePoint(controls,0),controls[0]);assert.deepEqual(nativeDrawingCurvePoint(controls,1),controls[3]);assert.deepEqual(nativeDrawingCurvePoint(controls,.5),[4,6,6]);assert.deepEqual(controls,before);
  assert.throws(()=>nativeDrawingCurvePoint(controls,NaN),/Invalid/);
 });
+
+test('factored road-query curve evaluation matches 144 original executions',()=>{
+ const reference=JSON.parse(readFileSync(new URL('./fixtures/native-drawing-curve-points.json',import.meta.url),'utf8'));assert.equal(reference.cases.length,144);
+ for(const [i,row]of reference.cases.entries())assert.deepEqual(nativeDrawingCurvePoint(row.controls,row.parameter),row.expected,'original drawing point '+i);
+});
