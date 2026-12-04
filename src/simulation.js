@@ -1,3 +1,4 @@
+import {areaZonePlan} from './area-zoning.js';
 import {knownSinkFlags} from "./sink-admission.js";
 import {utilityMaintenanceTotal} from "./utility-maintenance.js";
 import {advanceDensity,densityDevelopmentPlan,densityOf,DENSITY_WAIT,roadDensity} from "./density-development.js";
@@ -308,6 +309,11 @@ export class City {
       powered: false,
       watered: false,
     };
+  }
+  zoneArea(a,b,category){
+    const plan=areaZonePlan(this,a,b,category);if(!plan.ok)return {ok:false,message:plan.message};
+    for(const lot of plan.lots){lot.id=this.nextId++;this.lots.push(lot);}
+    this.revision++;this.recompute();return {ok:true,message:plan.message,count:plan.lots.length};
   }
   canPlace(lot,{clearedLots=[],clearedRoads=[]}={}) {
     const clearedLotSet=new Set(clearedLots),clearedRoadSet=new Set(clearedRoads);

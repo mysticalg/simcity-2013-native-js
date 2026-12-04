@@ -35,6 +35,7 @@ export function replayCityCommand(city,command){
     case 'ticks':if(!Number.isSafeInteger(command.value)||command.value<1)throw Error('Invalid cached simulation time');city.tick(command.value);break;
     case 'road':result=city.road(command.a,command.b,command.sourceEntry,command.autoDemolish===true);break;
     case 'road-change':result=city.changeRoad(command.roadId,command.direction);break;
+    case 'zone-area':result=city.zoneArea(command.a,command.b,command.category);break;
     case 'plop':result=city.plop(command.point,command.category,command.rotation,command.asset,command.autoDemolish===true,command.alignRoad===true);break;
     case 'toggle':result=city.toggleUnit(command.lotId);break;
     case 'bulldoze':result=city.bulldoze(command.point);break;

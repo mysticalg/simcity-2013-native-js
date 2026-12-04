@@ -347,6 +347,10 @@ export async function createRegionServer({
                 if(!Number.isSafeInteger(command.roadId)||command.roadId<0||!['upgrade','downgrade'].includes(command.direction))throw Error('invalid_command');
                 result=city.changeRoad(command.roadId,command.direction);
                 break;
+              case "zone-area":
+                if(!point(command.a)||!point(command.b)||!["r","c","i"].includes(command.category))throw Error("invalid_command");
+                result=city.zoneArea(command.a,command.b,command.category);
+                break;
               case "plop":
                 if (
                   !point(command.point) ||

@@ -749,6 +749,14 @@ export class CityView {
     if(this.constructionGridKey!==key){this.constructionGridKey=key;this.constructionGrid.geometry.attributes.position.array.set(constructionGrid(frame,centre,(x,y)=>this.terrain?.height(x,y)||0));this.constructionGrid.geometry.attributes.position.needsUpdate=true;this.dirty=true;}
     if(!this.constructionGrid.visible){this.constructionGrid.visible=true;this.dirty=true;}
   }
+  showAreaZone(plan,category){
+    const key='area:'+JSON.stringify([plan.bounds,plan.lots.map(l=>[l.x,l.y,l.w,l.h,l.angle]),category]);if(this.ghostKey===key)return;
+    this.ghostKey=key;this.clear(this.ghost);this.placementPreview.group.visible=false;
+    const positions=[];
+    for(const lot of plan.lots){const size=this.catalog.find(a=>a.id===lot.asset).size,c=Math.cos(lot.angle),s=Math.sin(lot.angle),corners=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>{const x=lot.x+c*size[0]/2*a-s*size[1]/2*b,y=lot.y+s*size[0]/2*a+c*size[1]/2*b;return [x,y,(this.terrain?.height(x,y)||0)+.6];});for(const i of [0,1,2,0,2,3])positions.push(...corners[i]);}
+    if(positions.length){const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));const mesh=new THREE.Mesh(geometry,new THREE.MeshBasicMaterial({color:colors[category],transparent:true,opacity:.5,depthWrite:false,side:THREE.DoubleSide}));mesh.userData.ephemeral=true;mesh.name='area-zone-frontage';this.ghost.add(mesh);}
+    if(plan.bounds){const b=plan.bounds,points=[[b.minX,b.minY],[b.maxX,b.minY],[b.maxX,b.maxY],[b.minX,b.maxY]].map(([x,y])=>new THREE.Vector3(x,y,(this.terrain?.height(x,y)||0)+1));const line=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineBasicMaterial({color:plan.ok?colors[category]:0xff6655,depthTest:false}));line.userData.ephemeral=true;line.name='area-zone-selection';this.ghost.add(line);}
+  }
   showGhost(lot, valid = true, road = null,clearance=null) {
     const key = JSON.stringify([lot?.x, lot?.y, lot?.w, lot?.h, lot?.asset, lot?.angle,
       this.assetsReady, !!this.windRotors.template, valid, road,clearance?.clearedLots?.map(l=>[l.id,l.x,l.y,l.w,l.h,l.angle]),clearance?.clearedRoads?.map(r=>[r.id,r.a,r.b])]);

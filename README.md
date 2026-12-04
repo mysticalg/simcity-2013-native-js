@@ -1,5 +1,7 @@
 # SimCity (2013) â€” native browser reconstruction
 
+Version 0.2.45 adds **Drag area** zoning alongside the paint brush, with a colored frontage preview and controller corner placement. Existing property is preserved. Serviced area-zoned frontage grows through medium density into original high-rise models; growth guidance appears beside the zoning controls. Traffic and walking Sims remain unfinished. [Controls, growth and limits](docs/area-zoning.md).
+
 Version 0.2.44 stops counting the wind plant’s job slots while it is shut down. All six recovered worker entrances require its original OpenForBusiness flag. The HUD and inspector retain total capacity beside estimated open slots; actual employment and commuting remain unfinished. [Evidence and limits](docs/workforce-gates.md).
 Version 0.2.43 stops wind/tower maintenance when shut down, using recovered expense programs and resource keys. Inspect shows the current charge. Older pending work retains its original costing until saved. Full utility generation, delivery and workforce behavior remain incomplete. [Source, compatibility and limits](docs/utility-maintenance.md).
 Version 0.2.42 runs the original registered construction affordability checks and creation-bound turbine/module debits during live placement. Prices are unchanged, and charges are staged before demolition or placement. Full utility production and maintenance remain incomplete. [Source, interpretation and limits](docs/original-construction-rules.md).
