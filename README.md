@@ -1,4 +1,5 @@
 # SimCity (2013) â€” native browser reconstruction
+Version 0.2.29 adds the original High Density Streetcar Avenue, including its authored rail ribbons, construction cost and separate tram lane declaration. Streetcar vehicles and service operation remain unfinished. [Recovery and limits](docs/streetcar-avenue.md).
 
 [Play multiplayer development](https://www.id-recordings.com/simcity/) Â· [Pages entry](https://mysticalg.github.io/simcity-2013-native-js/) Â· [Source](https://github.com/mysticalg/simcity-2013-native-js)
 

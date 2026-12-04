@@ -33,7 +33,7 @@ def recover(root,out):
             image_cache[instance]=descriptor
         return image_cache[instance]
     catalog={'paths':{},'textures':{},'sources':sources,'limitations':['Model sweeps, junctions, retaining-wall geometry, normal maps and original road shaders remain incomplete.','Road pricing and placement/terrain grading are not recovered by these appearances.']}
-    ids=[0x82e62ca6,0x173e62c1,0x6f3f4505,0x61dc7636,0x13e5fc33,0x22a85851,0xf8900236,0xe5ce83a6,0xf6f599e2]
+    ids=[0x82e62ca6,0x173e62c1,0x6f3f4505,0x61dc7636,0x13e5fc33,0x22a85851,0xf8900236,0xe5ce83a6,0xf6f599e2,0x0984f4ed,0x6fb8287e]
     for instance in ids:
         path=flat(0x40e1c400,instance)
         if not path or '09532375' not in path:raise ValueError('Missing original road path')
@@ -58,14 +58,16 @@ def recover(root,out):
                     unsupported.append({'component':component,'reason':'model sweep or non-ribbon'});continue
                 texture=c['0e534076'][0];descriptor=image(texture);catalog['textures'][f'{texture:08x}']=descriptor
                 ribbon=dict(component=f'{component[0]:08x}',offset=offset,scale=scale,rotation=rotation,worldSize=c['0d942bd1'],uvStart=c.get('0d942bcf',[0.,0.]),uvEnd=c.get('0d942bd0',[1.,1.]),texture=f'{texture:08x}')
-                if any(abs(v)>1e-5 for v in rotation):
+                # The tram rail ribbons bank one degree about their along axis.
+                # Keep tall retaining-wall ribbons and other rotations guarded.
+                if abs(rotation[0])>1e-5 or abs(rotation[2])>1e-5 or abs(rotation[1])>1.01:
                     unsupported.append({'component':component,'reason':'rotated/upright ribbon','ribbon':ribbon});continue
                 ribbons.append(ribbon)
         half=max((abs(r['offset'][0])+abs(r['worldSize'][0]*r['scale'][0])/2 for r in ribbons),default=0)
         catalog['paths'][f'{instance:08x}']=dict(name=names.get(instance,f'{instance:08x}'),appearance=key,ribbons=ribbons,surfaceWidth=half*2,unsupported=unsupported)
     for instance,descriptor in catalog['textures'].items():
         descriptor['sha256']=hashlib.sha256((out/descriptor['file']).read_bytes()).hexdigest()
-    buildable={0x13e5fc33,0x22a85851,0xf8900236,0xe5ce83a6,0x82e62ca6};menus=[]
+    buildable={0x13e5fc33,0x22a85851,0xf8900236,0xe5ce83a6,0x82e62ca6,0x0984f4ed,0x6fb8287e};menus=[]
     for package in packs:
         for menu_key in package.index:
             if menu_key[:2]!=(0xb1b104,0x09878a01):continue

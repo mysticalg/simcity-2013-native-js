@@ -3,6 +3,34 @@
   "pathReferenceProperty": "d13bb4a6",
   "menus": [
     {
+      "pathEntry": "0984f4ed",
+      "title": [
+        [
+          1821810158,
+          245328752
+        ]
+      ],
+      "source": {
+        "package": "SimCity_Game.package",
+        "tgi": "00b1b104:09878a01:7dd8a627",
+        "sha256": "4841b73c2a2d686eec4c6b929ddba0aaa3b7c75ae025fcbfc001b7c8a4970686"
+      }
+    },
+    {
+      "pathEntry": "6fb8287e",
+      "title": [
+        [
+          1821810158,
+          230221553
+        ]
+      ],
+      "source": {
+        "package": "SimCity_Game.package",
+        "tgi": "00b1b104:09878a01:1055f94b",
+        "sha256": "4b1da9de46828e397d2716624e66bb40a70616b8060b62339e785806980fa517"
+      }
+    },
+    {
       "pathEntry": "f8900236",
       "title": [
         [
@@ -70,6 +98,20 @@
         "package": "SimCity_Game.package",
         "tgi": "00b1b104:09878a01:676804d7",
         "sha256": "80245de76311081c0cecead2fd6850c5fb46a627d068aded0f5b46b571cae2ea"
+      }
+    },
+    {
+      "pathEntry": "0984f4ed",
+      "title": [
+        [
+          1821810158,
+          245328752
+        ]
+      ],
+      "source": {
+        "package": "SimCity_Game.package",
+        "tgi": "00b1b104:09878a01:25a24807",
+        "sha256": "d84c9448edaf45fae29b7ef1f6f9fe4321c0e17356ef38ff8cecc3acf0d86bbf"
       }
     }
   ]

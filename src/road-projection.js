@@ -59,9 +59,9 @@ export class RoadProjection {
         const projected=half.map(p=>{
           const fx=(p[0]-x)/s,fy=(p[1]-y)/s;
           const z=(lower?h[0]+(h[1]-h[0])*fx+(h[2]-h[0])*fy:
-            h[3]+(h[2]-h[3])*(1-fx)+(h[1]-h[3])*(1-fy))+bias;
+            h[3]+(h[2]-h[3])*(1-fx)+(h[1]-h[3])*(1-fy))+(p[5]??bias);
           if(Math.abs(z-p[2])>this.tolerance)changed=true;
-          return [p[0],p[1],z,p[3],p[4]];
+          return [p[0],p[1],z,p[3],p[4],p[5]??bias];
         });
         pieces.push(projected);
       }
@@ -69,7 +69,8 @@ export class RoadProjection {
     return changed?pieces:null;
   }
   project(batch){
-    const vertex=index=>[...batch.positions.slice(index*3,index*3+3),...batch.uv.slice(index*2,index*2+2)];
+    const vertices=new Map();
+    const vertex=index=>{if(vertices.has(index))return vertices.get(index);const p=batch.positions.slice(index*3,index*3+3),v=[...p,...batch.uv.slice(index*2,index*2+2),p[2]-this.height(p[0],p[1])];vertices.set(index,v);return v;};
     const split=new Map();
     for(let at=0;at<batch.indices.length;at+=3){
       const triangle=batch.indices.slice(at,at+3).map(vertex);

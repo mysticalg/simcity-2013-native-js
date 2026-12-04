@@ -6,6 +6,7 @@ export const BUILDABLE_ROADS = [
   { entry: 0xf8900236, name: "High Density Street" },
   { entry: 0xe5ce83a6, name: "Medium Density Avenue" },
   { entry: 0x82e62ca6, name: "High Density Avenue" },
+  { entry: 0x6fb8287e, name: "High Density Streetcar Avenue" },
 ];
 export const roadProfile = (catalog, road) =>
   catalog?.paths[
@@ -63,17 +64,19 @@ export function roadSurfaces(roads, catalog, height = () => 0, projection = null
           (batch = { positions: [], uv: [], indices: [] }),
         );
       const width = ribbon.worldSize[0] * ribbon.scale[0],
-        period = Math.abs(ribbon.worldSize[1]);
+        period = Math.abs(ribbon.worldSize[1]),
+        bank = (ribbon.rotation?.[1] ?? 0) * Math.PI / 180;
       const steps = Math.max(1, Math.ceil(length / 8)),
         across = Math.max(1, Math.ceil(Math.abs(width) / 8));
       const base = batch.positions.length / 3;
       for (let i = 0; i <= steps; i++)
         for (let j = 0; j <= across; j++) {
           const along = (length * i) / steps + ribbon.offset[1],
-            lateral = ribbon.offset[0] + width * (j / across - 0.5);
+            crossSection = width * (j / across - 0.5),
+            lateral = ribbon.offset[0] + Math.cos(bank) * crossSection;
           const x = road.a.x + tx * along + ty * lateral,
             y = road.a.y + ty * along - tx * lateral;
-          batch.positions.push(x, y, height(x, y) + ribbon.offset[2] + 0.16);
+          batch.positions.push(x, y, height(x, y) + ribbon.offset[2] - Math.sin(bank) * crossSection + 0.16);
           batch.uv.push(
             ribbon.uvStart[0] +
               ((ribbon.uvEnd[0] - ribbon.uvStart[0]) * j) / across,

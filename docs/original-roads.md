@@ -1,5 +1,7 @@
 # Recovered road surfaces
 
+Version 0.2.29 adds a sixth construction choice with original tram rails: [High Density Streetcar Avenue](streetcar-avenue.md). Dirt Road remains excluded pending its model-based surface implementation. The historical sections below describe the earlier recovery milestones.
+
 `tools/recover_roads.py` reads the installed Game, Graphics and App DBPF packages without modifying them. The bundled `assets/roads/catalog.json` records property-resource TGI identities and SHA-256 receipts, inherited appearance components, offsets, rotations, scales, ribbon dimensions, atlas UV intervals and decoded original diffuse images. OpenSCP's MIT-licensed format implementation was used as a reference; its attribution remains in `third_party/OpenSCP`.
 
 The four avenue entries used by the three Cape Trinity city bootstraps have five supported horizontal ribbons and a 48-metre surface span. Low-density streets have three supported ribbons spanning 24 metres. Native original lane/median and pavement atlases are shared by two material batches. Repeat length uses the component's world-size Y field, independently of scale Y. Longitudinal UV phase continues across consecutive bootstrap segments of the same entry.

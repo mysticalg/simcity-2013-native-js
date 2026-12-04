@@ -451,6 +451,7 @@ function updateRoadChoice() {
   $("road-type").value = String(roadEntry);
   if (tool === "road" && city) {
     $("tool-title").textContent = choice.name;
+    $("tool-description").textContent = descriptions.road[1] + (roadEntry===0x6fb8287e?' Original tram tracks are included; streetcar operation is still in development.':'');
     $("tool-hint").textContent = `§${city.trafficRules.paths[roadEntry.toString(16)].unitCost} / metre · ${city.roadWidth({sourceEntry: roadEntry})} m wide`;
   }
 }
