@@ -2776,7 +2776,7 @@
       "controlTailWords": []
     }
   },
-  "guardedMainOperandCensus": {
+  "mainOperandCensus": {
     "package": "SimCity-Scripts_287520926.package",
     "tgi": "08068aeb:40800200:622b9cd7",
     "sha256": "a388e3c15080a4721e7d0047da180f6ee9f38292060c67892fa34b952564c381",

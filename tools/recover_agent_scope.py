@@ -75,7 +75,7 @@ def recover(root, output):
     result = dict(format=1, flag=0x02000000, textPackage=source.path.name,
         compiledSource=dict(package=compiled.path.name, tgi=':'.join(f'{n:08x}' for n in key),
                             sha256=hashlib.sha256(raw).hexdigest()), matches=matches, rules=fixtures,
-        guardedMainOperandCensus=census,
+        mainOperandCensus=census,
         limitations=[
             'Only exact literal agent operand tables and the isolated scope flag are matched across installed revisions.',
             'This does not prove all other fields or surrounding DLC behavior are unchanged.',

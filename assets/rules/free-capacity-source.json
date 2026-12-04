@@ -1,0 +1,133 @@
+{
+  "format": 1,
+  "name": "PoliceLot_SyncFrenchPatrolCarOnCreate",
+  "textSource": {
+    "package": "SimCityDLCParis-Scripts_257365692.package",
+    "tgi": "08068aec:40800201:2fb4aff8",
+    "sha256": "291e65f6200e005c50d298497a15b9a5b46f92349f9a8b40f204eab5ba9f90f7",
+    "sourceLine": 15,
+    "commands": [
+      "priority 100",
+      "maxApplyCount",
+      "local Police free 1",
+      "local FrenchPatrolCar in 1"
+    ]
+  },
+  "compiledSource": {
+    "package": "SimCityDLCParis-Scripts_276985846.package",
+    "tgi": "08068aeb:40800201:7b9d5ba4",
+    "sha256": "85513a1140f301feb5d9d004f89dfe8d0e09a3e1c8c0275293e844763dd0509e"
+  },
+  "rule": {
+    "id": "44e229a5",
+    "byteOffset": 1709,
+    "raw": [
+      1155672485,
+      0,
+      516,
+      584,
+      2,
+      4294967295,
+      0,
+      4294967295,
+      0,
+      4294967295,
+      0,
+      4294967295,
+      0,
+      4294967295,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4294967295,
+      0,
+      0,
+      0,
+      4294967295,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4294967295,
+      0,
+      0,
+      0,
+      0
+    ],
+    "scopes": {
+      "local": [
+        {
+          "resource": 291106007,
+          "input": -1,
+          "output": 0
+        },
+        {
+          "resource": 3061522267,
+          "input": 1,
+          "output": 0
+        }
+      ],
+      "nearby": [],
+      "map": [],
+      "global": []
+    },
+    "schedule": {
+      "priority": 100,
+      "rate": 16,
+      "counterOffset": 0,
+      "windows": [
+        {
+          "period": 0,
+          "start": 0.0,
+          "end": 0.0
+        },
+        {
+          "period": 0,
+          "start": 0.0,
+          "end": 0.0
+        },
+        {
+          "period": 0,
+          "start": 0.0,
+          "end": 0.0
+        }
+      ],
+      "triggerTime": -1.0,
+      "triggerPeriod": 0,
+      "triggerCount": 0,
+      "triggerVariance": 0.0,
+      "chance": 1.0
+    },
+    "minApply": 0,
+    "maxApply": 0,
+    "onSuccessRule": "00000000",
+    "onFailRule": "00000000",
+    "transports": [],
+    "transportId": 0,
+    "handlerId": 0,
+    "agentTests": [],
+    "successEvents": [],
+    "failureEvents": [],
+    "propertyOperations": [],
+    "fromBinCount": 0,
+    "fromBinOperations": [],
+    "localControl": null,
+    "controlTailWords": []
+  },
+  "fixture": {
+    "recordSha256": "28d51a5fa2f46db1f7dad836e951653fd2bff76811a0808ad5601634177cd73a",
+    "operandsSha256": "3f87b90a1e6b950a450d91c36627cc8be0a7137a91b6c1c3f0f3a73a1619914a"
+  },
+  "limitations": [
+    "Readable and compiled resources are different installed revisions; the complete two-operand table is matched exactly.",
+    "The literal command identifies free-capacity encoding. Non-mutating updates follow its predicate interpretation and the available signed-clamp engine reference.",
+    "General free-N arithmetic extends that encoding to the -2/-6 operands observed in the main library; no current-executable runtime trace is claimed.",
+    "Mixed negative-input/nonzero-output variants and INT_MIN remain unsupported.",
+    "No automatic police, worker, vehicle or scheduler behavior is established by this explicit rule fixture."
+  ]
+}

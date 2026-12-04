@@ -43,10 +43,11 @@ function validateRule(rule) {
   for (const op of rule.operations) {
     if (
       ![op.resource, op.input, op.output].every(Number.isInteger) ||
-      op.input < 0 ||
+      op.input < -INT32_MAX ||
       op.input > INT32_MAX ||
       op.output < -INT32_MAX ||
-      op.output > INT32_MAX
+      op.output > INT32_MAX ||
+      (op.input < 0 && op.output !== 0)
     )
       throw Error("Unsupported resource operation");
   }
@@ -64,6 +65,11 @@ export function countBinRule(rule, bins, flags = 0n) {
       // Negative output encodes an exclusive upper bound, not a negative production.
       if (bin.amount < op.input || bin.amount >= -op.output)
         return { count: 0, reason: "range", resource: op.resource };
+      continue;
+    }
+    if (op.input < 0) {
+      // Original ArgScript `free N`: require unused capacity, without producing N.
+      count = Math.min(count,Math.max(0,Math.floor((bin.capacity-bin.amount)/-op.input)));
       continue;
     }
     if (op.input > 0)
@@ -91,7 +97,7 @@ export function runBinRule(rule, bins, flags = 0n) {
     if (op.output < 0) continue;
     const bin = bins.get(op.resource),
       before = bin.amount;
-    bin.amount = (before + Math.imul(count, op.output - op.input)) | 0;
+    bin.amount = (before + Math.imul(count, op.output - Math.max(0,op.input))) | 0;
     changes.push({ resource: op.resource, before, after: bin.amount });
     // The recovered native update checks bounds after writing; it does not roll back earlier writes.
     if (bin.amount < 0 || bin.amount > bin.capacity)

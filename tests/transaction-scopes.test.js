@@ -23,7 +23,7 @@ test('27 independently named installed agent operand tables match the isolated c
   }
   assert.ok(source.matches.some(m=>m.name==='HeroBase_MaxisManReturn'));
   assert.ok(source.matches.some(m=>m.commands.some(c=>c.mode==='out')));
-  const census=source.guardedMainOperandCensus;
+  const census=source.mainOperandCensus;
   assert.equal(census.sha256,json('assets/rules/arrivals.json').source.sha256);
   assert.equal(census.negativeInputRules,809);assert.equal(census.negativeInputOperations,843);
   assert.deepEqual(census.values,{'-1':835,'-2':7,'-6':1});
