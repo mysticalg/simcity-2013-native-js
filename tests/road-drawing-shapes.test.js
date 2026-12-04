@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {nativeRectangleRoadLines,resolveNativeRoadDrawingBasis,nativeRoadConnectionRing,scoreNativeRoadAlignment,nativeRoadNodeDrawingBasis,nativeRoadAlignmentEndpoint,nativeRoadDrawingHitBasis,nativeDrawingRoadWidthGate,nativeDrawingCurvePoint,nativeRoadSearchCandidates} from '../src/road-drawing-shapes.js';
+import {nativeRectangleRoadLines,resolveNativeRoadDrawingBasis,nativeRoadConnectionRing,scoreNativeRoadAlignment,nativeRoadNodeDrawingBasis,nativeRoadAlignmentEndpoint,nativeRoadDrawingHitBasis,nativeDrawingRoadWidthGate,nativeDrawingCurvePoint,nativeRoadSearchCandidates,selectNativeRefinedRoadHit} from '../src/road-drawing-shapes.js';
 const fixture=JSON.parse(readFileSync(new URL('./fixtures/native-road-rectangle.json',import.meta.url),'utf8'));
 
 test('native node adjacency retains endpoint bits and source ordering for closed and terminated rings',()=>{
@@ -127,4 +127,13 @@ test('road classification filtering matches 80 original instruction runs',()=>{
   const state={generations:row.generations,segments:new Map(row.identities.map((_,index)=>[index,{pathIndex:index}])),paths:new Map(row.identities.map((identity,index)=>[index,{identity}]))};
   assert.deepEqual(nativeRoadSearchCandidates(state,row.mask),row.expected,'original road filter '+i);
  }
+});
+
+test('refined road hits preserve first ties, strict radius and source parameter intervals',()=>{
+ const a={segmentIndex:9,parameter:.5,distanceSquared:4,range:[.25,.5]},b={segmentIndex:2,parameter:.75,distanceSquared:4,range:[0,1]};
+ assert.equal(selectNativeRefinedRoadHit([a,b],2),null);
+ assert.deepEqual(selectNativeRefinedRoadHit([a,b],3),{segmentIndex:9,parameter:.375,distanceSquared:4});
+ assert.equal(selectNativeRefinedRoadHit([b,a],3).segmentIndex,2);
+ assert.deepEqual(selectNativeRefinedRoadHit([a,{...b,distanceSquared:1}],3),{segmentIndex:2,parameter:.75,distanceSquared:1});
+ assert.equal(selectNativeRefinedRoadHit([],3),null);
 });

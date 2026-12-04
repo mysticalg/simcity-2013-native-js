@@ -5,6 +5,18 @@ import {nativeDistanceCurveSample} from './curve-distance.js';
 // This is an internal geometry component, not a replacement road-input tool.
 const f=Math.fround,add=(a,b)=>f(a+b),sub=(a,b)=>f(a-b),mul=(a,b)=>f(a*b);
 const finite=n=>Number.isFinite(n)&&Number.isFinite(f(n));
+// Final winner selection and local-to-source parameter mapping in 00626b30.
+// Candidate refinement/subdivision must supply these distances and ranges.
+export function selectNativeRefinedRoadHit(candidates,radius){
+  if(!Array.isArray(candidates)||!finite(radius)||radius<0)throw Error('Invalid original nearest-road radius');
+  radius=f(radius);let distance=radius>=3.4028234663852886e38?3.4028234663852886e38:mul(radius,radius),winner=null;
+  for(const row of candidates){
+    if(!Number.isInteger(row.segmentIndex)||row.segmentIndex<0||row.segmentIndex>0x7fffffff||!finite(row.parameter)||!finite(row.distanceSquared)||row.distanceSquared<0||!Array.isArray(row.range)||row.range.length!==2||!row.range.every(finite))throw Error('Invalid original refined road candidate');
+    const value=f(row.distanceSquared);
+    if(value<distance){distance=value;winner={segmentIndex:row.segmentIndex,parameter:add(mul(sub(f(row.range[1]),f(row.range[0])),f(row.parameter)),f(row.range[0])),distanceSquared:value};}
+  }
+  return winner;
+}
 // Candidate filtering in 0060d790. An empty 256-bit mask means unrestricted;
 // a populated mask excludes classifications outside its unsigned 0..255 range.
 export function nativeRoadSearchCandidates({generations,segments,paths},mask){
