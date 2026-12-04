@@ -3,7 +3,7 @@ import argparse,hashlib,json,random,struct,math
 from pathlib import Path
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE
 from unicorn.x86_const import UC_X86_REG_EAX,UC_X86_REG_ECX,UC_X86_REG_ESP,UC_X86_REG_EIP
-p=argparse.ArgumentParser(description=__doc__);p.add_argument('--receipt',type=Path,required=True);p.add_argument('--dump',type=Path);p.add_argument('--out',type=Path,default=Path(__file__).resolve().parents[1]/'tests/fixtures/native-zoning-allocation.json');args=p.parse_args()
+p=argparse.ArgumentParser(description=__doc__);p.add_argument('--receipt',type=Path,required=True);p.add_argument('--dump',type=Path);p.add_argument('--out',type=Path,default=Path(__file__).resolve().parents[1]/'tests/fixtures/native-zoning-allocation.json');p.add_argument('--collected-out',type=Path,default=Path(__file__).resolve().parents[1]/'tests/fixtures/native-collected-allocation.json');args=p.parse_args()
 receipt=json.loads(args.receipt.read_text(encoding='utf-8'));dump=args.dump or Path(receipt['dump'])
 if not dump.exists() and not args.dump:dump=args.receipt.parent/dump.name
 code=dump.read_bytes();raw=Path(receipt['module']).read_bytes()
@@ -128,3 +128,17 @@ for side in [-1,1]:
         add([strip()],side,processor_slot=0);row=rows[-1];row['driver']={'curves':curves,'stride':8,'start':{'piece':0,'parameter':0},'end':{'piece':len(curves)-1,'parameter':1}};row['allocations'][0]['metadata'].update(distance=0,startFraction=0);row['expected']=run(row)
 header={'format':1,'sourceSha256':source_sha,'codeSha256':code_sha,'routine':'006f1f70','scope':'Original frontage allocator, constructors, intersection/clamping, metrics, pool/refcount and binding instructions; six cases also execute original 006f40d0 driver and cursor. Supplied bounded malloc/memcpy, bounds/terrain/transport interfaces and recorded spatial-index callback. Snapshot fields exclude unspecified/uninitialized storage; not a live city trace or full spatial-index simulation.'}
 text=json.dumps(header,indent=2)[:-2]+',\n  "cases": [\n'+',\n'.join('    '+json.dumps(row,separators=(',',':'),allow_nan=False) for row in rows)+'\n  ]\n}\n';args.out.parent.mkdir(parents=True,exist_ok=True);args.out.write_text(text,encoding='utf-8',newline='\n');print(json.dumps({'nativeAllocationCases':len(rows),'fixture':str(args.out)}))
+range_fixture=Path(__file__).resolve().parents[1]/'tests/fixtures/native-road-ranges.json'
+if range_fixture.exists():
+    ranges=json.loads(range_fixture.read_text(encoding='utf-8'))
+    if ranges['sourceSha256']!=source_sha or ranges['codeSha256']!=code_sha:raise ValueError('Range fixture source mismatch')
+    collected=[]
+    for side in [-1,1]:
+        for count in [1,2,3]:
+            source=next(r for r in ranges['combined'] if r['options']['side']==side and len(r['transport']['segments'])==count and r['requestedStart']['parameter']==.2 and r['requestedEnd']['parameter']==.8)
+            geometry={'field0':8,'field4':128,'field8':1024,'color':0xff00ff00,'field10':0xffffffff,'processorIndex':0,'blockedByte':0}
+            allocations=[{'geometry':{**geometry,'points':r['points']},'dimensions':[128,16384],'metadata':{'pathId':ident(0),'side':side,'distance':r['distance'],'total':source['expectedEdge']['rangeTotal'],'startFraction':r['startFraction']}} for r in source['expected']['records']]
+            row={'options':{'bounds':[-2048,-2048,-1000,2048,2048,1000],'terrainZ':7,'pathType':31,'pathTypeMask':[0x80000000]+[0]*7},'initial':{key:{'values':[],'free':[]} for key in ['corners','parcels','frontages']},'allocations':allocations,'collectedSource':{key:source[key] for key in ['transport','pathIndex','options','requestedStart','requestedEnd']}}
+            row['expected']=run(row);e=source['expected'];row['expected']['rangeState']={key:e[key] for key in ['distance','startFraction','cursorDistance','marker']};row['expected']['rangeState']['range']={key:e[key] for key in ['start','end','sections']};collected.append(row)
+    header={'format':1,'sourceSha256':source_sha,'codeSha256':code_sha,'routines':['006f1f70','0085d7f0','006dc680'],'scope':'Original allocator replay of geometry and range metadata produced by the native collector/caller-range/driver fixture. Six road chains, both sides, including all scheduled sections. Original pool, corner/parcel refs, binding and processor updates execute with supplied bounded malloc/memcpy, world/terrain/transport and spatial insertion interfaces. This is staged native-origin geometry replay, not one uninterrupted original collector-to-allocator call or live engine integration.'}
+    text=json.dumps(header,indent=2)[:-2]+',\n  "cases": [\n'+',\n'.join('    '+json.dumps(row,separators=(',',':'),allow_nan=False) for row in collected)+'\n  ]\n}\n';args.collected_out.parent.mkdir(parents=True,exist_ok=True);args.collected_out.write_text(text,encoding='utf-8',newline='\n');print(json.dumps({'nativeCollectedAllocationCases':len(collected),'frontages':sum(len(r['expected']['ids']) for r in collected),'fixture':str(args.collected_out)}))

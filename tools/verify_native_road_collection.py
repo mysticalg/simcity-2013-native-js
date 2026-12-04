@@ -2,8 +2,8 @@
 import argparse,hashlib,json,random,struct,math
 from pathlib import Path
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE
-from unicorn.x86_const import UC_X86_REG_EAX,UC_X86_REG_ECX,UC_X86_REG_ESP,UC_X86_REG_EIP
-p=argparse.ArgumentParser(description=__doc__);p.add_argument('--receipt',type=Path,required=True);p.add_argument('--dump',type=Path);p.add_argument('--out',type=Path,default=Path(__file__).resolve().parents[1]/'tests/fixtures/native-road-collection.json');args=p.parse_args()
+from unicorn.x86_const import UC_X86_REG_EAX,UC_X86_REG_EBX,UC_X86_REG_ECX,UC_X86_REG_ESP,UC_X86_REG_EIP
+p=argparse.ArgumentParser(description=__doc__);p.add_argument('--receipt',type=Path,required=True);p.add_argument('--dump',type=Path);p.add_argument('--out',type=Path,default=Path(__file__).resolve().parents[1]/'tests/fixtures/native-road-collection.json');p.add_argument('--ranges-out',type=Path,default=Path(__file__).resolve().parents[1]/'tests/fixtures/native-road-ranges.json');args=p.parse_args()
 receipt=json.loads(args.receipt.read_text(encoding='utf-8'));dump=args.dump or Path(receipt['dump'])
 if not dump.exists() and not args.dump:dump=args.receipt.parent/dump.name
 code=dump.read_bytes();raw=Path(receipt['module']).read_bytes()
@@ -20,10 +20,12 @@ def w32(at,n):u.mem_write(at,struct.pack('<I',n&0xffffffff))
 def r32(at):return struct.unpack('<I',u.mem_read(at,4))[0]
 def floats(at,values):u.mem_write(at,struct.pack('<'+'f'*len(values),*values))
 def rf(at):return struct.unpack('<f',u.mem_read(at,4))[0]
+def marker(at):return {'piece':struct.unpack('<i',u.mem_read(at,4))[0],'parameter':rf(at+4)}
+def write_marker(at,m):w32(at,m['piece']);floats(at+4,[m['parameter']])
 def cubic(at):return [[rf(at+axis*16+i*4) for axis in range(3)] for i in range(4)]
 def ret(value=0,pop=0):
  sp=u.reg_read(UC_X86_REG_ESP);u.reg_write(UC_X86_REG_EAX,value);u.reg_write(UC_X86_REG_EIP,r32(sp));u.reg_write(UC_X86_REG_ESP,sp+4+pop)
-segments={};visited=[];queries=[];records=[]
+segments={};visited=[];queries=[];records=[];walk_intervals=[]
 def hook(uc,at,size,data):
  sp=uc.reg_read(UC_X86_REG_ESP);this=uc.reg_read(UC_X86_REG_ECX)
  if at==0x60d400:
@@ -35,11 +37,12 @@ def hook(uc,at,size,data):
  elif at==0x60a370:visited.append(r32(sp+4)) # Observe; execute original cubic getter.
  elif at==0x51f0f0:u.reg_write(UC_X86_REG_EIP,STOP+0x100)
  elif at==STOP+0x200:ret(BOX)
+ elif at==0x6f40d0:walk_intervals.append({'start':marker(r32(sp+24)),'end':marker(r32(sp+28)),'firstRecord':len(records)})
  elif at==0x6f1f70:
   output,geometry,dimensions,metadata,previous=[r32(sp+4+4*i) for i in range(5)]
   records.append({'points':[[rf(geometry+off+4*axis) for axis in range(3)] for off in [0x18,0x24,0x30,0x3c]],'distance':rf(metadata+0x14),'startFraction':rf(metadata+0x1c)})
   w32(output,len(records)-1);w32(output+4,0);ret(output,20)
-for at in [0x60d400,0x4535f0,0x60a0e0,0x60a370,0x51f0f0,STOP+0x200,0x6f1f70]:u.hook_add(UC_HOOK_CODE,hook,begin=at,end=at)
+for at in [0x60d400,0x4535f0,0x60a0e0,0x60a370,0x51f0f0,STOP+0x200,0x6f1f70,0x6f40d0]:u.hook_add(UC_HOOK_CODE,hook,begin=at,end=at)
 def call(at,this,*values):
  sp=0x1000f000;w32(sp,STOP)
  for i,v in enumerate(values):w32(sp+4+4*i,v)
@@ -105,3 +108,38 @@ for _ in range(32):
  r['options'].update(width=rng.choice([12,24,48]),side=rng.choice([-1,1]));add(r)
 header={'format':1,'sourceSha256':source_sha,'codeSha256':code_sha,'routines':['0060a370','0060d640','008691b0','006251e0','00625e90','008b9510','008b8720','006f40d0'],'scope':'Original segment cubic construction, road-part chain traversal, offset collection, per-curve lengths and cumulative distance-table initialization, then the original frontage walker using that same cursor. Typed node/tangent/segment/path records and original (1,1,1) connection-query results supplied; vector storage, Z-up/bounds and persistent frontage allocation supplied. Joint-angle helper supplied zero; only distance output is compared, not its separate curvature/junction metrics. Includes native early-exit unwritten-vector defect and degenerate-offset guard cases. Offline only, no city process access or live browser integration.'}
 text=json.dumps(header,indent=2)[:-2]+',\n  "cases": [\n'+',\n'.join('    '+json.dumps(row,separators=(',',':'),allow_nan=False) for row in cases)+'\n  ]\n}\n';args.out.parent.mkdir(parents=True,exist_ok=True);args.out.write_text(text,encoding='utf-8',newline='\n');print(json.dumps({'nativeRoadCollectionCases':len(cases),'nativeGuardCases':sum('knownNativeDefect' in r['expected'] for r in cases),'fixture':str(args.out)}))
+
+def range_block(full_start,full_end,start,end,prepare=False):
+ frame=0x10008000;u.mem_write(frame,bytes(0x400));write_marker(frame+0x14,start);write_marker(frame+0x1c,end);write_marker(frame+0x24,full_start);write_marker(frame+0x2c,full_end)
+ records.clear();walk_intervals.clear()
+ if prepare:
+  u.mem_write(frame+0x70,bytes(u.mem_read(CURSOR,0x80)));u.mem_write(frame+0x48,bytes(u.mem_read(META,0x20)));floats(frame+0x130,[8,128,1024]);floats(frame+0x3c,[128,128*128]);w32(TRANSPORT+0xc,WORLD)
+  w32(WORLD,VTBL);w32(VTBL+0xac,STOP+0x200);floats(BOX,[-2048,-2048,-1000,2048,2048,1000]);floats(0xff2a5c,[0,0,1]);w32(0xdff590,-1);w32(0xdff594,-1)
+ u.reg_write(UC_X86_REG_EBX,TRANSPORT);u.reg_write(UC_X86_REG_ESP,frame)
+ end_pc=0x6f5127 if prepare else 0x6f5021;u.emu_start(0x6f4ed7,end_pc,count=4000000)
+ if u.reg_read(UC_X86_REG_EIP)!=end_pc:
+  if prepare and 0x868000<=u.reg_read(UC_X86_REG_EIP)<0x86b000:return {'knownNativeDefect':'Native walker does not converge at a supplied noncanonical seam marker.','stoppedPc':f'{u.reg_read(UC_X86_REG_EIP):08x}','start':marker(frame+0x14),'end':marker(frame+0x1c)}
+  raise ValueError('Native range block did not return')
+ result={'start':marker(frame+0x14),'end':marker(frame+0x1c)}
+ if prepare:
+  result['sections']=[{key:v for key,v in interval.items() if key!='firstRecord'} for interval in walk_intervals]
+  result['records']=records[:];result['sectionRecords']=[records[span['firstRecord']:walk_intervals[i+1]['firstRecord'] if i+1<len(walk_intervals) else len(records)] for i,span in enumerate(walk_intervals)];result['distance']=rf(frame+0x48+0x14);result['startFraction']=rf(frame+0x48+0x1c);result['cursorDistance']=rf(frame+0x70+0x30)
+  call(0x8689a0,frame+0x70,START);result['marker']=marker(START)
+ return result
+range_cases=[]
+def add_range(full_start,full_end,start,end):range_cases.append({'fullStart':full_start,'fullEnd':full_end,'requestedStart':start,'requestedEnd':end,'expected':range_block(full_start,full_end,start,end)})
+start={'piece':0,'parameter':0};end={'piece':2,'parameter':1}
+markers=[{'piece':i,'parameter':t} for i,t in [(-1,.5),(0,-.1),(0,0),(0,1/65536),(0,2/65536),(0,.2),(0,1.1),(1,-.2),(1,.5),(1,1.2),(2,.8),(2,1),(2,1.1),(3,.5)]]
+for a in markers:
+ for b in markers:add_range(start,end,a,b)
+for _ in range(80):
+ last=rng.randrange(1,5);add_range(start,{'piece':last,'parameter':1},{'piece':rng.randrange(-1,last+2),'parameter':rng.uniform(-.5,1.5)},{'piece':rng.randrange(-1,last+2),'parameter':rng.uniform(-.5,1.5)})
+combined=[]
+for side in [1,-1]:
+ for count in [1,2,3]:
+  for a,b in ([ (.2,.8),(.8,.2),(-.1,1.1),(0,1),(0,0),(1,1),(.500001,.5)] if side==1 else [(.2,.8)]):
+   row=base(count);row['options']['side']=side;row['requestedStart']={'piece':0,'parameter':a};row['requestedEnd']={'piece':count-1,'parameter':b};row['expectedEdge']=run(row)['edge'];setup(row);call(0x8691b0,CURSOR,TRANSPORT,META);row['expected']=range_block({'piece':0,'parameter':0},{'piece':count-1,'parameter':1},row['requestedStart'],row['requestedEnd'],True);combined.append(row)
+for prior in [r for r in cases if r['expected'].get('frontage') and len(r['transport']['segments'])>1][-8:]:
+ row=json.loads(json.dumps({k:v for k,v in prior.items() if k!='expected'}));count=len(row['transport']['segments']);row['requestedStart']={'piece':0,'parameter':.23};row['requestedEnd']={'piece':count-1,'parameter':.77};row['expectedEdge']=prior['expected']['edge'];setup(row);call(0x8691b0,CURSOR,TRANSPORT,META);row['expected']=range_block({'piece':0,'parameter':0},{'piece':count-1,'parameter':1},row['requestedStart'],row['requestedEnd'],True);combined.append(row)
+range_header={'format':1,'sourceSha256':source_sha,'codeSha256':code_sha,'routines':['006f4ed7..006f5127','00868840','00868880','0048d9b0','006f40d0'],'scope':'Original caller range normalization and section scheduling, with combined collector/classification/driver cases. Junction-derived requested markers supplied instead of 00868f40. Original marker comparisons, clamp, walker construction and all scheduled driver calls execute; connection-query, bounded storage, Z-up/bounds and allocation callbacks supplied as for collection fixture. No live input, junction producer or persistent lifecycle.'}
+text=json.dumps(range_header,indent=2)[:-2]+',\n  "cases": [\n'+',\n'.join('    '+json.dumps(row,separators=(',',':'),allow_nan=False) for row in range_cases)+'\n  ],\n  "combined": [\n'+',\n'.join('    '+json.dumps(row,separators=(',',':'),allow_nan=False) for row in combined)+'\n  ]\n}\n';args.ranges_out.parent.mkdir(parents=True,exist_ok=True);args.ranges_out.write_text(text,encoding='utf-8',newline='\n');print(json.dumps({'nativeRangeCases':len(range_cases),'combinedRangeCases':len(combined),'fixture':str(args.ranges_out)}))

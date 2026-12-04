@@ -2,6 +2,7 @@ import {NativeZoningGenerationPool,NativeZoningCornerReferences} from './zoning-
 import {nativeZoningSegmentIntersection} from './zoning-intersection.js';
 import {bindNativeZoningFrontage,nativeZoningFrontageRange} from './zoning-frontage-binding.js';
 import {nativeZoningFrontage} from './zoning-frontage-geometry.js';
+import {nativeZoningRoadRangeFrontage} from './zoning-road-collection.js';
 
 // Installed 006f1f70 with 0085d7f0 geometry metrics. The engine supplies its
 // terrain and parcel-index interface. This implements the road-bound allocation
@@ -68,14 +69,24 @@ export function allocateNativeZoningFrontage(store,{geometry,dimensions,metadata
   for(const index of cornerIndices)store.cornerPool.release(index);
   return record;
 }
-export function allocateNativeZoningFrontageChain(store,curves,{geometry,dimensions,metadata,stride=8,start,end,previousId=null}){
+export function allocateNativeZoningFrontageChain(store,curves,{geometry,dimensions,metadata,stride=8,start,end,previousId=null,arcDistances=null}){
   if(!metadata)throw Error('Invalid road-bound native frontage metadata');
   nativeZoningFrontageRange(metadata);
-  const walk=nativeZoningFrontage(curves,{bounds:store.bounds,stride,depth:geometry.field4,side:metadata.side,distance:metadata.distance,startFraction:metadata.startFraction,rangeTotal:metadata.total,start,end});
+  const walk=nativeZoningFrontage(curves,{bounds:store.bounds,stride,depth:geometry.field4,side:metadata.side,distance:metadata.distance,startFraction:metadata.startFraction,rangeTotal:metadata.total,start,end,arcDistances});
   const ids=[];
   for(const segment of walk.records){
     const record=allocateNativeZoningFrontage(store,{geometry:{...geometry,points:segment.points},dimensions,metadata:{...metadata,distance:segment.distance,startFraction:segment.startFraction},previousId});
     previousId=record.id;ids.push(record.id);
   }
   return {ids,distance:walk.distance,startFraction:walk.startFraction,cursorDistance:walk.cursorDistance,marker:walk.marker};
+}
+export function allocateNativeZoningRoadRange(store,transport,pathIndex,{geometry,dimensions,metadata,width,requestedStart,requestedEnd,previousId=null}={}){
+  if(!geometry||!metadata||!handle(metadata.pathId)||metadata.pathId===null||parseInt(metadata.pathId.slice(8),16)!==pathIndex)throw Error('Invalid native collected frontage path metadata');
+  const result=nativeZoningRoadRangeFrontage(transport,pathIndex,{width,side:metadata.side,requestedStart,requestedEnd,bounds:store.bounds,stride:geometry.field0,depth:geometry.field4});
+  const ids=[];
+  for(const segment of result.records){
+    const record=allocateNativeZoningFrontage(store,{geometry:{...geometry,points:segment.points},dimensions,metadata:{...metadata,total:result.edge.rangeTotal,distance:segment.distance,startFraction:segment.startFraction},previousId});
+    previousId=record.id;ids.push(previousId);
+  }
+  return {ids,distance:result.distance,startFraction:result.startFraction,cursorDistance:result.cursorDistance,marker:result.marker,range:result.range};
 }
