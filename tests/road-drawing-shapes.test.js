@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {nativeRectangleRoadLines,resolveNativeRoadDrawingBasis,nativeRoadConnectionRing,scoreNativeRoadAlignment,nativeRoadNodeDrawingBasis,nativeRoadAlignmentEndpoint} from '../src/road-drawing-shapes.js';
+import {nativeRectangleRoadLines,resolveNativeRoadDrawingBasis,nativeRoadConnectionRing,scoreNativeRoadAlignment,nativeRoadNodeDrawingBasis,nativeRoadAlignmentEndpoint,nativeRoadDrawingHitBasis} from '../src/road-drawing-shapes.js';
 const fixture=JSON.parse(readFileSync(new URL('./fixtures/native-road-rectangle.json',import.meta.url),'utf8'));
 
 test('native node adjacency retains endpoint bits and source ordering for closed and terminated rings',()=>{
@@ -83,4 +83,13 @@ test('native endpoint alignment requires strict parameter and planar-distance ga
  assert.equal(nativeRoadAlignmentEndpoint([.5,0,90],.05,segment,nodes,options),0);
  assert.equal(nativeRoadAlignmentEndpoint([99.5,0,-90],.95,segment,nodes,options),1);
  for(const [point,t] of [[[1,0,0],.05],[[0,0,0],.1],[[100,0,0],.9],[[50,0,0],.5]])assert.equal(nativeRoadAlignmentEndpoint(point,t,segment,nodes,options),-1);
+});
+
+test('road-interior alignment uses the native cubic tangent rather than its endpoint chord',()=>{
+ const state={nodes:[[0,0,0],[100,0,10]],tangents:[[100,100,0],[100,-100,20]],segments:new Map([[0,{startNode:0,endNode:1,startTangent:0,endTangent:1,pathIndex:0,nextConnections:[-1,-1]}]]),paths:new Map([[0,{identity:0xf8900236}]]),nodeHeads:[0,1]};
+ const options={minimumParameter:.1,maximumParameter:.9,maximumDistanceSquared:1,normalizationEpsilon:1e-8,secondaryThreshold:.1,defaultBasis:[1,0,0]};
+ const result=nativeRoadDrawingHitBasis(state,{segmentIndex:0,parameter:.25},[25,19,0],[80,40,0],options);
+ assert.equal(result.pathA,0xf8900236);assert.equal(result.pathB,-1);assert.ok(result.basis[1]>40);assert.ok(result.basis[2]>0);
+ assert.deepEqual(nativeRoadDrawingHitBasis(state,{segmentIndex:0,parameter:0},[0,0,0],[80,40,0],options),{basis:[100,100,0],pathA:0xf8900236,pathB:-1});
+ assert.equal(nativeRoadDrawingHitBasis(state,null,[0,0,0],[80,40,0],options),null);
 });

@@ -1,8 +1,22 @@
+import {nativeTransportSegmentCurve} from './zoning-road-collection.js';
+import {nativeDistanceCurveSample} from './curve-distance.js';
 // Rectangle candidate lines from 007ddcc0. The native nearby-road basis query
 // (007ccc00), per-line grading/validation (007dc3f0) and commit are external.
 // This is an internal geometry component, not a replacement road-input tool.
 const f=Math.fround,add=(a,b)=>f(a+b),sub=(a,b)=>f(a-b),mul=(a,b)=>f(a*b);
 const finite=n=>Number.isFinite(n)&&Number.isFinite(f(n));
+// 007c9cb0 after the spatial query: junction direction at an eligible endpoint,
+// otherwise the original segment cubic's derivative at the supplied hit.
+export function nativeRoadDrawingHitBasis(state,hit,start,end,options){
+  if(hit==null)return null;
+  if(!Number.isInteger(hit.segmentIndex)||hit.segmentIndex<0||!finite(hit.parameter)||!(state?.segments instanceof Map))throw Error('Invalid original drawing road hit');
+  const segment=state.segments.get(hit.segmentIndex);if(!segment)throw Error('Missing original drawing road segment');
+  const node=nativeRoadAlignmentEndpoint(start,hit.parameter,segment,state.nodes,options);
+  if(node>=0)return nativeRoadNodeDrawingBasis(state,node,start,end,options);
+  const identity=state.paths.get(segment.pathIndex)?.identity;
+  if(!Number.isInteger(identity)||identity<0||identity>0xffffffff)throw Error('Missing original drawing road identity');
+  return {basis:nativeDistanceCurveSample(nativeTransportSegmentCurve(state,hit.segmentIndex),hit.parameter).derivative,pathA:identity,pathB:-1};
+}
 // Endpoint gate in 007c9cb0 before the junction ring is traversed. Both the
 // curve parameter and planar distance must pass; Z does not affect this gate.
 export function nativeRoadAlignmentEndpoint(start,parameter,segment,nodes,{minimumParameter,maximumParameter,maximumDistanceSquared}={}){
