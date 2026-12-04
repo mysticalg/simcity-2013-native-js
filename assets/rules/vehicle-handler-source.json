@@ -1,0 +1,483 @@
+{
+  "format": 1,
+  "sourceExecutableSha256": "4e5f136a7bf58a52c4b97ed9c9a615a118d4a696e13aa8caa6a0a51fd4516d35",
+  "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+  "registration": {
+    "instruction": "00635379",
+    "handler": "54abdf8c",
+    "label": "Vehicle",
+    "labelAddress": "00d21fa4",
+    "factory": "00734b00",
+    "constructor": "00733190",
+    "allocationBytes": 704
+  },
+  "virtualTable": {
+    "address": "00d26b84",
+    "methods": [
+      {
+        "slot": 0,
+        "offset": 0,
+        "function": "0065f140"
+      },
+      {
+        "slot": 1,
+        "offset": 4,
+        "function": "0040e910"
+      },
+      {
+        "slot": 2,
+        "offset": 8,
+        "function": "0089d870"
+      },
+      {
+        "slot": 3,
+        "offset": 12,
+        "function": "00733460"
+      },
+      {
+        "slot": 4,
+        "offset": 16,
+        "function": "0072d290"
+      },
+      {
+        "slot": 5,
+        "offset": 20,
+        "function": "007203a0"
+      },
+      {
+        "slot": 6,
+        "offset": 24,
+        "function": "0058ec50"
+      },
+      {
+        "slot": 7,
+        "offset": 28,
+        "function": "00b58a20"
+      },
+      {
+        "slot": 8,
+        "offset": 32,
+        "function": "0083e5a0"
+      },
+      {
+        "slot": 9,
+        "offset": 36,
+        "function": "0083b7d0"
+      },
+      {
+        "slot": 10,
+        "offset": 40,
+        "function": "0083ffd0"
+      },
+      {
+        "slot": 11,
+        "offset": 44,
+        "function": "0071da50"
+      },
+      {
+        "slot": 12,
+        "offset": 48,
+        "function": "00840050"
+      },
+      {
+        "slot": 13,
+        "offset": 52,
+        "function": "0083e020"
+      },
+      {
+        "slot": 14,
+        "offset": 56,
+        "function": "0083c0c0"
+      },
+      {
+        "slot": 15,
+        "offset": 60,
+        "function": "0083c100"
+      },
+      {
+        "slot": 16,
+        "offset": 64,
+        "function": "0083c1b0"
+      },
+      {
+        "slot": 17,
+        "offset": 68,
+        "function": "00a553e0"
+      },
+      {
+        "slot": 18,
+        "offset": 72,
+        "function": "0083c260"
+      },
+      {
+        "slot": 19,
+        "offset": 76,
+        "function": "0089d9e0"
+      },
+      {
+        "slot": 20,
+        "offset": 80,
+        "function": "0089da20"
+      },
+      {
+        "slot": 21,
+        "offset": 84,
+        "function": "008abc20"
+      },
+      {
+        "slot": 22,
+        "offset": 88,
+        "function": "0083d580"
+      },
+      {
+        "slot": 23,
+        "offset": 92,
+        "function": "0083f630"
+      },
+      {
+        "slot": 24,
+        "offset": 96,
+        "function": "0083ed40"
+      },
+      {
+        "slot": 25,
+        "offset": 100,
+        "function": "00723560"
+      },
+      {
+        "slot": 26,
+        "offset": 104,
+        "function": "00723560"
+      },
+      {
+        "slot": 27,
+        "offset": 108,
+        "function": "00732400"
+      },
+      {
+        "slot": 28,
+        "offset": 112,
+        "function": "0089d8b0"
+      },
+      {
+        "slot": 29,
+        "offset": 116,
+        "function": "0083c940"
+      },
+      {
+        "slot": 30,
+        "offset": 120,
+        "function": "00732a00"
+      },
+      {
+        "slot": 31,
+        "offset": 124,
+        "function": "00732f40"
+      },
+      {
+        "slot": 32,
+        "offset": 128,
+        "function": "00729160"
+      },
+      {
+        "slot": 33,
+        "offset": 132,
+        "function": "0071fb00"
+      },
+      {
+        "slot": 34,
+        "offset": 136,
+        "function": "00727530"
+      },
+      {
+        "slot": 35,
+        "offset": 140,
+        "function": "007269c0"
+      },
+      {
+        "slot": 36,
+        "offset": 144,
+        "function": "0071dff0"
+      },
+      {
+        "slot": 37,
+        "offset": 148,
+        "function": "007368e0"
+      },
+      {
+        "slot": 38,
+        "offset": 152,
+        "function": "0083eda0"
+      },
+      {
+        "slot": 39,
+        "offset": 156,
+        "function": "00727700"
+      },
+      {
+        "slot": 40,
+        "offset": 160,
+        "function": "0083fd60"
+      },
+      {
+        "slot": 41,
+        "offset": 164,
+        "function": "0071ec00"
+      },
+      {
+        "slot": 42,
+        "offset": 168,
+        "function": "007240a0"
+      },
+      {
+        "slot": 43,
+        "offset": 172,
+        "function": "00840a20"
+      },
+      {
+        "slot": 44,
+        "offset": 176,
+        "function": "0072a870"
+      },
+      {
+        "slot": 45,
+        "offset": 180,
+        "function": "0083b9c0"
+      },
+      {
+        "slot": 46,
+        "offset": 184,
+        "function": "00721f40"
+      },
+      {
+        "slot": 47,
+        "offset": 188,
+        "function": "00722010"
+      },
+      {
+        "slot": 48,
+        "offset": 192,
+        "function": "00728d70"
+      },
+      {
+        "slot": 49,
+        "offset": 196,
+        "function": "0071ea60"
+      },
+      {
+        "slot": 50,
+        "offset": 200,
+        "function": "0071ec50"
+      },
+      {
+        "slot": 51,
+        "offset": 204,
+        "function": "0071edb0"
+      },
+      {
+        "slot": 52,
+        "offset": 208,
+        "function": "007336f0"
+      },
+      {
+        "slot": 53,
+        "offset": 212,
+        "function": "0071dae0"
+      },
+      {
+        "slot": 54,
+        "offset": 216,
+        "function": "00723e00"
+      },
+      {
+        "slot": 55,
+        "offset": 220,
+        "function": "00723640"
+      },
+      {
+        "slot": 56,
+        "offset": 224,
+        "function": "0072e200"
+      },
+      {
+        "slot": 57,
+        "offset": 228,
+        "function": "0072e270"
+      },
+      {
+        "slot": 58,
+        "offset": 232,
+        "function": "0072a7b0"
+      },
+      {
+        "slot": 59,
+        "offset": 236,
+        "function": "0072a570"
+      },
+      {
+        "slot": 60,
+        "offset": 240,
+        "function": "0072a1f0"
+      },
+      {
+        "slot": 61,
+        "offset": 244,
+        "function": "00733760"
+      },
+      {
+        "slot": 62,
+        "offset": 248,
+        "function": "007220d0"
+      },
+      {
+        "slot": 63,
+        "offset": 252,
+        "function": "007210b0"
+      },
+      {
+        "slot": 64,
+        "offset": 256,
+        "function": "00729a30"
+      },
+      {
+        "slot": 65,
+        "offset": 260,
+        "function": "0083e680"
+      },
+      {
+        "slot": 66,
+        "offset": 264,
+        "function": "0083c4d0"
+      },
+      {
+        "slot": 67,
+        "offset": 268,
+        "function": "0083c570"
+      },
+      {
+        "slot": 68,
+        "offset": 272,
+        "function": "00723fb0"
+      },
+      {
+        "slot": 69,
+        "offset": 276,
+        "function": "0083c710"
+      },
+      {
+        "slot": 70,
+        "offset": 280,
+        "function": "0071e9b0"
+      },
+      {
+        "slot": 71,
+        "offset": 284,
+        "function": "00729d50"
+      },
+      {
+        "slot": 72,
+        "offset": 288,
+        "function": "0058ec50"
+      },
+      {
+        "slot": 73,
+        "offset": 292,
+        "function": "00721bc0"
+      },
+      {
+        "slot": 74,
+        "offset": 296,
+        "function": "00726b50"
+      },
+      {
+        "slot": 75,
+        "offset": 300,
+        "function": "0083ca80"
+      },
+      {
+        "slot": 76,
+        "offset": 304,
+        "function": "0083b770"
+      },
+      {
+        "slot": 77,
+        "offset": 308,
+        "function": "0083b780"
+      },
+      {
+        "slot": 78,
+        "offset": 312,
+        "function": "00721860"
+      },
+      {
+        "slot": 79,
+        "offset": 316,
+        "function": "00730b00"
+      },
+      {
+        "slot": 80,
+        "offset": 320,
+        "function": "0071dac0"
+      },
+      {
+        "slot": 81,
+        "offset": 324,
+        "function": "0071e530"
+      },
+      {
+        "slot": 82,
+        "offset": 328,
+        "function": "0071e600"
+      },
+      {
+        "slot": 83,
+        "offset": 332,
+        "function": "007242d0"
+      },
+      {
+        "slot": 84,
+        "offset": 336,
+        "function": "0083ff90"
+      },
+      {
+        "slot": 85,
+        "offset": 340,
+        "function": "0071ea00"
+      },
+      {
+        "slot": 86,
+        "offset": 344,
+        "function": "00728640"
+      },
+      {
+        "slot": 87,
+        "offset": 348,
+        "function": "00729ed0"
+      },
+      {
+        "slot": 88,
+        "offset": 352,
+        "function": "007278d0"
+      },
+      {
+        "slot": 89,
+        "offset": 356,
+        "function": "007261f0"
+      }
+    ]
+  },
+  "displayPosition": {
+    "methodOffset": 116,
+    "function": "0083c940",
+    "agentStride": 92,
+    "agentPositionOffset": 60,
+    "agentDirectionOffset": 72,
+    "shapeRecordStride": 60,
+    "shapeRangeOffset": 24,
+    "droneHandler": "cad37bd0"
+  },
+  "limitations": [
+    "Static binding evidence plus isolated original position-output execution; movement scheduling, field producer semantics, route attachment and live agent state are not established by the method table.",
+    "Other method roles are unresolved and are not labelled as update, acceleration or lane-change functions without further evidence."
+  ]
+}
