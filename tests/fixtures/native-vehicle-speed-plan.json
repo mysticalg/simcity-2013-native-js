@@ -1,0 +1,5131 @@
+{
+  "routine": "00735300",
+  "instructionRange": [
+    "00735a85",
+    "00735cd9"
+  ],
+  "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+  "scope": "Original pre- and post-lookahead speed planning with synthetic native records. Lookahead is an explicit supplied provider; final movement integration and route processing are excluded.",
+  "cases": [
+    {
+      "input": {
+        "flags": 0,
+        "currentSpeed": 0.0,
+        "rate": 25.36361312866211,
+        "stopDistance": 118.06128692626953,
+        "thresholdDistance": 73.27395629882812,
+        "desiredSpeed": 140.78170776367188,
+        "delta": 0.0887855738401413,
+        "lookaheadSpeed": 181.5571746826172,
+        "lookaheadDistance": 198.93283081054688,
+        "storedLimitSpeed": 18.245197296142578,
+        "storedLimitDistance": 196.74671936035156
+      },
+      "expected": {
+        "flags": 0,
+        "targetSpeed": 18.245197296142578,
+        "speedChange": 0.07511074095964432
+      }
+    },
+    {
+      "input": {
+        "flags": 1,
+        "currentSpeed": 31.5176944732666,
+        "rate": 11.852336883544922,
+        "stopDistance": 121.03449249267578,
+        "thresholdDistance": 148.75164794921875,
+        "desiredSpeed": 154.19874572753906,
+        "delta": 0.023649290204048157,
+        "lookaheadSpeed": 90.42005920410156,
+        "lookaheadDistance": 185.2354278564453,
+        "storedLimitSpeed": 24.639448165893555,
+        "storedLimitDistance": 106.93657684326172
+      },
+      "expected": {
+        "flags": 1,
+        "targetSpeed": 0.0,
+        "speedChange": 0.09704827517271042
+      }
+    },
+    {
+      "input": {
+        "flags": 1024,
+        "currentSpeed": 24.18724250793457,
+        "rate": 21.60114288330078,
+        "stopDistance": 29.065004348754883,
+        "thresholdDistance": 102.47753143310547,
+        "desiredSpeed": 137.29269409179688,
+        "delta": 0.09413939714431763,
+        "lookaheadSpeed": 171.8546142578125,
+        "lookaheadDistance": 196.34188842773438,
+        "storedLimitSpeed": 119.23536682128906,
+        "storedLimitDistance": 31.712650299072266
+      },
+      "expected": {
+        "flags": 1024,
+        "targetSpeed": 119.23536682128906,
+        "speedChange": 2.0335185527801514
+      }
+    },
+    {
+      "input": {
+        "flags": 1025,
+        "currentSpeed": 13.305991172790527,
+        "rate": 2.5591959953308105,
+        "stopDistance": 31.2926082611084,
+        "thresholdDistance": 122.07268524169922,
+        "desiredSpeed": 105.74840545654297,
+        "delta": 0.027447327971458435,
+        "lookaheadSpeed": 95.0442123413086,
+        "lookaheadDistance": 79.24279022216797,
+        "storedLimitSpeed": 73.76192474365234,
+        "storedLimitDistance": 2.3914265632629395
+      },
+      "expected": {
+        "flags": 1025,
+        "targetSpeed": 0.0,
+        "speedChange": 0.07024309039115906
+      }
+    },
+    {
+      "input": {
+        "flags": 32768,
+        "currentSpeed": 84.61509704589844,
+        "rate": 9.316070556640625,
+        "stopDistance": 109.02330017089844,
+        "thresholdDistance": 133.1541748046875,
+        "desiredSpeed": 12.048941612243652,
+        "delta": 0.0371074378490448,
+        "lookaheadSpeed": 78.101806640625,
+        "lookaheadDistance": 38.85675811767578,
+        "storedLimitSpeed": 75.88719940185547,
+        "storedLimitDistance": -14.19465446472168
+      },
+      "expected": {
+        "flags": 1,
+        "targetSpeed": 0.0,
+        "speedChange": 0.34569549560546875
+      }
+    },
+    {
+      "input": {
+        "flags": 32769,
+        "currentSpeed": 55.89352798461914,
+        "rate": 14.2432279586792,
+        "stopDistance": -4.97443962097168,
+        "thresholdDistance": 142.99851989746094,
+        "desiredSpeed": 121.14096069335938,
+        "delta": 0.0027686210814863443,
+        "lookaheadSpeed": 78.7337646484375,
+        "lookaheadDistance": 142.2689208984375,
+        "storedLimitSpeed": 150.65650939941406,
+        "storedLimitDistance": 168.05152893066406
+      },
+      "expected": {
+        "flags": 1,
+        "targetSpeed": 0.0,
+        "speedChange": 0.039434101432561874
+      }
+    },
+    {
+      "input": {
+        "flags": 33792,
+        "currentSpeed": 10.285614013671875,
+        "rate": 14.195054054260254,
+        "stopDistance": 104.29071044921875,
+        "thresholdDistance": 25.63323211669922,
+        "desiredSpeed": 104.56641387939453,
+        "delta": 0.046262189745903015,
+        "lookaheadSpeed": 7.283412933349609,
+        "lookaheadDistance": 75.01701354980469,
+        "storedLimitSpeed": 193.21200561523438,
+        "storedLimitDistance": 150.73284912109375
+      },
+      "expected": {
+        "flags": 33792,
+        "targetSpeed": 7.283412933349609,
+        "speedChange": 0.016263868659734726
+      }
+    },
+    {
+      "input": {
+        "flags": 33793,
+        "currentSpeed": 36.99335479736328,
+        "rate": 17.0631046295166,
+        "stopDistance": 34.932037353515625,
+        "thresholdDistance": 23.5684871673584,
+        "desiredSpeed": 119.23600769042969,
+        "delta": 0.07324244827032089,
+        "lookaheadSpeed": 109.83282470703125,
+        "lookaheadDistance": 114.93730163574219,
+        "storedLimitSpeed": 88.6479721069336,
+        "storedLimitDistance": 22.297452926635742
+      },
+      "expected": {
+        "flags": 1025,
+        "targetSpeed": 0.0,
+        "speedChange": 1.2497435808181763
+      }
+    },
+    {
+      "input": {
+        "flags": 65536,
+        "currentSpeed": 81.58140563964844,
+        "rate": 4.935859203338623,
+        "stopDistance": 136.4405975341797,
+        "thresholdDistance": 144.61557006835938,
+        "desiredSpeed": 185.0919952392578,
+        "delta": 0.05258877947926521,
+        "lookaheadSpeed": 122.16094207763672,
+        "lookaheadDistance": 126.72117614746094,
+        "storedLimitSpeed": 57.14077377319336,
+        "storedLimitDistance": 38.201499938964844
+      },
+      "expected": {
+        "flags": 1,
+        "targetSpeed": 0.0,
+        "speedChange": 0.25957080721855164
+      }
+    },
+    {
+      "input": {
+        "flags": 65537,
+        "currentSpeed": 82.3405990600586,
+        "rate": 12.80797290802002,
+        "stopDistance": 136.95294189453125,
+        "thresholdDistance": 101.91185760498047,
+        "desiredSpeed": 184.4652862548828,
+        "delta": 0.010935303755104542,
+        "lookaheadSpeed": 132.9900360107422,
+        "lookaheadDistance": 3.0414135456085205,
+        "storedLimitSpeed": 77.35501098632812,
+        "storedLimitDistance": 105.32676696777344
+      },
+      "expected": {
+        "flags": 1,
+        "targetSpeed": 0.0,
+        "speedChange": 0.14005906879901886
+      }
+    },
+    {
+      "input": {
+        "flags": 66560,
+        "currentSpeed": 17.147382736206055,
+        "rate": 15.493871688842773,
+        "stopDistance": 110.52912139892578,
+        "thresholdDistance": 50.314842224121094,
+        "desiredSpeed": 105.16636657714844,
+        "delta": 0.015754394233226776,
+        "lookaheadSpeed": 158.0890655517578,
+        "lookaheadDistance": 137.6893310546875,
+        "storedLimitSpeed": 198.43685913085938,
+        "storedLimitDistance": 52.62826156616211
+      },
+      "expected": {
+        "flags": 66560,
+        "targetSpeed": 105.16636657714844,
+        "speedChange": 0.2440965622663498
+      }
+    },
+    {
+      "input": {
+        "flags": 66561,
+        "currentSpeed": 0.0,
+        "rate": 18.33427619934082,
+        "stopDistance": -9.598095893859863,
+        "thresholdDistance": 80.98916625976562,
+        "desiredSpeed": 9.99384880065918,
+        "delta": 0.06174327805638313,
+        "lookaheadSpeed": 13.104863166809082,
+        "lookaheadDistance": 157.91140747070312,
+        "storedLimitSpeed": 181.80274963378906,
+        "storedLimitDistance": 61.87942886352539
+      },
+      "expected": {
+        "flags": 1025,
+        "targetSpeed": 0.0,
+        "speedChange": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 98304,
+        "currentSpeed": 99.2496337890625,
+        "rate": 7.673295497894287,
+        "stopDistance": 106.09331512451172,
+        "thresholdDistance": 104.9051513671875,
+        "desiredSpeed": 159.12423706054688,
+        "delta": 0.018774645403027534,
+        "lookaheadSpeed": 147.91139221191406,
+        "lookaheadDistance": 107.19022369384766,
+        "storedLimitSpeed": 151.0903778076172,
+        "storedLimitDistance": -14.536760330200195
+      },
+      "expected": {
+        "flags": 1,
+        "targetSpeed": 0.0,
+        "speedChange": 0.14406339824199677
+      }
+    },
+    {
+      "input": {
+        "flags": 98305,
+        "currentSpeed": 81.98603820800781,
+        "rate": 19.945281982421875,
+        "stopDistance": 58.08633041381836,
+        "thresholdDistance": 53.644813537597656,
+        "desiredSpeed": 14.386638641357422,
+        "delta": 0.02179730497300625,
+        "lookaheadSpeed": 82.45256805419922,
+        "lookaheadDistance": 43.08524703979492,
+        "storedLimitSpeed": 164.65036010742188,
+        "storedLimitDistance": -9.01203727722168
+      },
+      "expected": {
+        "flags": 1,
+        "targetSpeed": 0.0,
+        "speedChange": 0.4347533881664276
+      }
+    },
+    {
+      "input": {
+        "flags": 99328,
+        "currentSpeed": 86.5829086303711,
+        "rate": 22.816373825073242,
+        "stopDistance": 138.53028869628906,
+        "thresholdDistance": 122.8593521118164,
+        "desiredSpeed": 22.645002365112305,
+        "delta": 0.0006553974817506969,
+        "lookaheadSpeed": 58.63011932373047,
+        "lookaheadDistance": 39.751827239990234,
+        "storedLimitSpeed": 158.61233520507812,
+        "storedLimitDistance": 92.3397445678711
+      },
+      "expected": {
+        "flags": 99328,
+        "targetSpeed": 22.645002365112305,
+        "speedChange": 0.014953793957829475
+      }
+    },
+    {
+      "input": {
+        "flags": 99329,
+        "currentSpeed": 11.504081726074219,
+        "rate": 29.14668083190918,
+        "stopDistance": 77.56893920898438,
+        "thresholdDistance": 108.12574005126953,
+        "desiredSpeed": 161.00949096679688,
+        "delta": 0.013941495679318905,
+        "lookaheadSpeed": 115.29944610595703,
+        "lookaheadDistance": 98.86018371582031,
+        "storedLimitSpeed": 84.86741638183594,
+        "storedLimitDistance": -8.223587036132812
+      },
+      "expected": {
+        "flags": 1025,
+        "targetSpeed": 0.0,
+        "speedChange": 0.406348317861557
+      }
+    },
+    {
+      "input": {
+        "flags": 1048576,
+        "currentSpeed": 10.276532173156738,
+        "rate": 27.04717445373535,
+        "stopDistance": 38.365684509277344,
+        "thresholdDistance": 0.1768663376569748,
+        "desiredSpeed": 57.74861145019531,
+        "delta": 0.022356592118740082,
+        "lookaheadSpeed": 87.4637451171875,
+        "lookaheadDistance": 31.98138999938965,
+        "storedLimitSpeed": 126.60116577148438,
+        "storedLimitDistance": 45.01811218261719
+      },
+      "expected": {
+        "flags": 1048576,
+        "targetSpeed": 57.74861145019531,
+        "speedChange": 0.6046826243400574
+      }
+    },
+    {
+      "input": {
+        "flags": 1048577,
+        "currentSpeed": 44.53878402709961,
+        "rate": 29.59856414794922,
+        "stopDistance": 29.16042709350586,
+        "thresholdDistance": 6.803652286529541,
+        "desiredSpeed": 168.4217071533203,
+        "delta": 0.042532578110694885,
+        "lookaheadSpeed": 43.46512222290039,
+        "lookaheadDistance": 93.19129943847656,
+        "storedLimitSpeed": 119.60035705566406,
+        "storedLimitDistance": 99.26290893554688
+      },
+      "expected": {
+        "flags": 1048576,
+        "targetSpeed": 43.46512222290039,
+        "speedChange": 0.021561842411756516
+      }
+    },
+    {
+      "input": {
+        "flags": 1049600,
+        "currentSpeed": 36.749786376953125,
+        "rate": 18.58726692199707,
+        "stopDistance": 0.2420099675655365,
+        "thresholdDistance": 141.6969757080078,
+        "desiredSpeed": 36.084571838378906,
+        "delta": 0.04276686906814575,
+        "lookaheadSpeed": 95.89525604248047,
+        "lookaheadDistance": 173.80641174316406,
+        "storedLimitSpeed": 48.85264205932617,
+        "storedLimitDistance": -14.062885284423828
+      },
+      "expected": {
+        "flags": 1049600,
+        "targetSpeed": 36.084571838378906,
+        "speedChange": 0.7949191927909851
+      }
+    },
+    {
+      "input": {
+        "flags": 1049601,
+        "currentSpeed": 78.19807434082031,
+        "rate": 3.9583187103271484,
+        "stopDistance": 42.358795166015625,
+        "thresholdDistance": 105.47847747802734,
+        "desiredSpeed": 56.71919250488281,
+        "delta": 0.01674354448914528,
+        "lookaheadSpeed": 176.99131774902344,
+        "lookaheadDistance": 29.945579528808594,
+        "storedLimitSpeed": 51.87971878051758,
+        "storedLimitDistance": -8.499977111816406
+      },
+      "expected": {
+        "flags": 1049601,
+        "targetSpeed": 0.0,
+        "speedChange": 0.06627628207206726
+      }
+    },
+    {
+      "input": {
+        "flags": 1081344,
+        "currentSpeed": 75.8349609375,
+        "rate": 2.7175049781799316,
+        "stopDistance": -15.936948776245117,
+        "thresholdDistance": 26.706594467163086,
+        "desiredSpeed": 187.3745880126953,
+        "delta": 0.006125112995505333,
+        "lookaheadSpeed": 89.0577621459961,
+        "lookaheadDistance": 71.75422668457031,
+        "storedLimitSpeed": 124.08177185058594,
+        "storedLimitDistance": 25.206411361694336
+      },
+      "expected": {
+        "flags": 1048577,
+        "targetSpeed": 0.0,
+        "speedChange": 0.016645025461912155
+      }
+    },
+    {
+      "input": {
+        "flags": 1081345,
+        "currentSpeed": 21.954660415649414,
+        "rate": 0.4374537467956543,
+        "stopDistance": 15.074196815490723,
+        "thresholdDistance": 61.04949188232422,
+        "desiredSpeed": 76.9629898071289,
+        "delta": 0.035572540014982224,
+        "lookaheadSpeed": 134.46487426757812,
+        "lookaheadDistance": 58.85129165649414,
+        "storedLimitSpeed": 112.52013397216797,
+        "storedLimitDistance": 193.21075439453125
+      },
+      "expected": {
+        "flags": 1048577,
+        "targetSpeed": 0.0,
+        "speedChange": 0.015561341308057308
+      }
+    },
+    {
+      "input": {
+        "flags": 1082368,
+        "currentSpeed": 0.0,
+        "rate": 21.112411499023438,
+        "stopDistance": 113.47451782226562,
+        "thresholdDistance": 78.94745635986328,
+        "desiredSpeed": 172.65200805664062,
+        "delta": 0.09610844403505325,
+        "lookaheadSpeed": 13.296518325805664,
+        "lookaheadDistance": 118.88819122314453,
+        "storedLimitSpeed": 33.1563835144043,
+        "storedLimitDistance": 131.302490234375
+      },
+      "expected": {
+        "flags": 1082368,
+        "targetSpeed": 13.296518325805664,
+        "speedChange": 0.07146093249320984
+      }
+    },
+    {
+      "input": {
+        "flags": 1082369,
+        "currentSpeed": 55.52488708496094,
+        "rate": 28.217187881469727,
+        "stopDistance": 114.1799545288086,
+        "thresholdDistance": 145.1522979736328,
+        "desiredSpeed": 172.94107055664062,
+        "delta": 0.09526664763689041,
+        "lookaheadSpeed": 153.98175048828125,
+        "lookaheadDistance": 15.361294746398926,
+        "storedLimitSpeed": 80.26609802246094,
+        "storedLimitDistance": 137.96922302246094
+      },
+      "expected": {
+        "flags": 1049601,
+        "targetSpeed": 0.0,
+        "speedChange": 2.688156843185425
+      }
+    },
+    {
+      "input": {
+        "flags": 1114112,
+        "currentSpeed": 37.814483642578125,
+        "rate": 8.687952995300293,
+        "stopDistance": 13.114301681518555,
+        "thresholdDistance": 51.00506591796875,
+        "desiredSpeed": 170.1400146484375,
+        "delta": 0.02849510684609413,
+        "lookaheadSpeed": 103.75634002685547,
+        "lookaheadDistance": 11.274547576904297,
+        "storedLimitSpeed": 147.51084899902344,
+        "storedLimitDistance": 98.29488372802734
+      },
+      "expected": {
+        "flags": 1048577,
+        "targetSpeed": 0.0,
+        "speedChange": 0.2475641518831253
+      }
+    },
+    {
+      "input": {
+        "flags": 1114113,
+        "currentSpeed": 3.8151278495788574,
+        "rate": 9.19450855255127,
+        "stopDistance": 35.3781623840332,
+        "thresholdDistance": 26.792945861816406,
+        "desiredSpeed": 124.42922973632812,
+        "delta": 0.09494934976100922,
+        "lookaheadSpeed": 25.71977996826172,
+        "lookaheadDistance": 13.371864318847656,
+        "storedLimitSpeed": 117.05643463134766,
+        "storedLimitDistance": -13.703044891357422
+      },
+      "expected": {
+        "flags": 1048577,
+        "targetSpeed": 0.0,
+        "speedChange": 0.8730126023292542
+      }
+    },
+    {
+      "input": {
+        "flags": 1115136,
+        "currentSpeed": 96.12296295166016,
+        "rate": 12.997018814086914,
+        "stopDistance": 0.3603878617286682,
+        "thresholdDistance": 94.20606231689453,
+        "desiredSpeed": 181.92819213867188,
+        "delta": 0.03609481081366539,
+        "lookaheadSpeed": 15.900341987609863,
+        "lookaheadDistance": -12.036083221435547,
+        "storedLimitSpeed": 40.74246597290039,
+        "storedLimitDistance": 95.02682495117188
+      },
+      "expected": {
+        "flags": 1115136,
+        "targetSpeed": 15.900341987609863,
+        "speedChange": 0.4691249430179596
+      }
+    },
+    {
+      "input": {
+        "flags": 1115137,
+        "currentSpeed": 41.29806900024414,
+        "rate": 28.963077545166016,
+        "stopDistance": 118.68736267089844,
+        "thresholdDistance": 39.2079963684082,
+        "desiredSpeed": 10.324418067932129,
+        "delta": 0.07273716479539871,
+        "lookaheadSpeed": 157.9683837890625,
+        "lookaheadDistance": 170.28750610351562,
+        "storedLimitSpeed": 33.55111312866211,
+        "storedLimitDistance": 160.00071716308594
+      },
+      "expected": {
+        "flags": 1049601,
+        "targetSpeed": 0.0,
+        "speedChange": 2.10669207572937
+      }
+    },
+    {
+      "input": {
+        "flags": 1146880,
+        "currentSpeed": 62.28548049926758,
+        "rate": 11.01127815246582,
+        "stopDistance": 32.622283935546875,
+        "thresholdDistance": 15.328291893005371,
+        "desiredSpeed": 96.71857452392578,
+        "delta": 0.00406152056530118,
+        "lookaheadSpeed": 125.95130920410156,
+        "lookaheadDistance": -17.17410659790039,
+        "storedLimitSpeed": 68.63985443115234,
+        "storedLimitDistance": 18.23698616027832
+      },
+      "expected": {
+        "flags": 1048577,
+        "targetSpeed": 0.0,
+        "speedChange": 0.044722530990839005
+      }
+    },
+    {
+      "input": {
+        "flags": 1146881,
+        "currentSpeed": 1.8200212717056274,
+        "rate": 26.408496856689453,
+        "stopDistance": 107.80394744873047,
+        "thresholdDistance": 5.389793872833252,
+        "desiredSpeed": 8.792916297912598,
+        "delta": 0.030130045488476753,
+        "lookaheadSpeed": 75.53390502929688,
+        "lookaheadDistance": 126.5876693725586,
+        "storedLimitSpeed": 25.625865936279297,
+        "storedLimitDistance": 115.03463745117188
+      },
+      "expected": {
+        "flags": 1048577,
+        "targetSpeed": 0.0,
+        "speedChange": 0.7956892251968384
+      }
+    },
+    {
+      "input": {
+        "flags": 1147904,
+        "currentSpeed": 84.82059478759766,
+        "rate": 19.448755264282227,
+        "stopDistance": 104.8750991821289,
+        "thresholdDistance": 82.45059967041016,
+        "desiredSpeed": 191.0232391357422,
+        "delta": 0.05614890530705452,
+        "lookaheadSpeed": 94.9404067993164,
+        "lookaheadDistance": 123.14647674560547,
+        "storedLimitSpeed": 117.13994598388672,
+        "storedLimitDistance": 183.72010803222656
+      },
+      "expected": {
+        "flags": 1147904,
+        "targetSpeed": 94.9404067993164,
+        "speedChange": 0.41472211480140686
+      }
+    },
+    {
+      "input": {
+        "flags": 1147905,
+        "currentSpeed": 15.442164421081543,
+        "rate": 10.242020606994629,
+        "stopDistance": 78.43082427978516,
+        "thresholdDistance": 31.400087356567383,
+        "desiredSpeed": 121.42900085449219,
+        "delta": 0.08672080188989639,
+        "lookaheadSpeed": 127.85595703125,
+        "lookaheadDistance": 155.38568115234375,
+        "storedLimitSpeed": 136.59446716308594,
+        "storedLimitDistance": 171.0748748779297
+      },
+      "expected": {
+        "flags": 1049601,
+        "targetSpeed": 0.0,
+        "speedChange": 0.8881962299346924
+      }
+    },
+    {
+      "input": {
+        "flags": 951957138,
+        "currentSpeed": 61.428646087646484,
+        "rate": 29.983217239379883,
+        "stopDistance": 138.8988800048828,
+        "thresholdDistance": 79.38261413574219,
+        "desiredSpeed": 132.12892150878906,
+        "delta": 0.022044096142053604,
+        "lookaheadSpeed": 29.092191696166992,
+        "lookaheadDistance": 134.5202178955078,
+        "storedLimitSpeed": 189.76585388183594,
+        "storedLimitDistance": 188.6986541748047
+      },
+      "expected": {
+        "flags": 951957138,
+        "targetSpeed": 29.092191696166992,
+        "speedChange": 0.23983673751354218
+      }
+    },
+    {
+      "input": {
+        "flags": 4063448173,
+        "currentSpeed": 0.0,
+        "rate": 11.071575164794922,
+        "stopDistance": 9.813569068908691,
+        "thresholdDistance": 31.681438446044922,
+        "desiredSpeed": 21.347023010253906,
+        "delta": 0.09705914556980133,
+        "lookaheadSpeed": 60.96703338623047,
+        "lookaheadDistance": 82.0397720336914,
+        "storedLimitSpeed": 46.13093948364258,
+        "storedLimitDistance": 13.148255348205566
+      },
+      "expected": {
+        "flags": 4063382637,
+        "targetSpeed": 0.0,
+        "speedChange": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 951270723,
+        "currentSpeed": 83.88935089111328,
+        "rate": 22.726516723632812,
+        "stopDistance": 45.07406997680664,
+        "thresholdDistance": 40.53858947753906,
+        "desiredSpeed": 24.282032012939453,
+        "delta": 0.08863959461450577,
+        "lookaheadSpeed": 123.43734741210938,
+        "lookaheadDistance": -19.056180953979492,
+        "storedLimitSpeed": 199.30299377441406,
+        "storedLimitDistance": 129.9520721435547
+      },
+      "expected": {
+        "flags": 951205187,
+        "targetSpeed": 0.0,
+        "speedChange": 2.0144691467285156
+      }
+    },
+    {
+      "input": {
+        "flags": 1517368296,
+        "currentSpeed": 4.145716190338135,
+        "rate": 11.147028923034668,
+        "stopDistance": 133.34031677246094,
+        "thresholdDistance": 46.74223327636719,
+        "desiredSpeed": 4.054769992828369,
+        "delta": 0.04922528192400932,
+        "lookaheadSpeed": 184.30670166015625,
+        "lookaheadDistance": 149.9977264404297,
+        "storedLimitSpeed": 130.62896728515625,
+        "storedLimitDistance": 28.184667587280273
+      },
+      "expected": {
+        "flags": 1517302761,
+        "targetSpeed": 0.0,
+        "speedChange": 0.5487156510353088
+      }
+    },
+    {
+      "input": {
+        "flags": 1952901184,
+        "currentSpeed": 58.085411071777344,
+        "rate": 12.980578422546387,
+        "stopDistance": 36.66434860229492,
+        "thresholdDistance": 113.94842529296875,
+        "desiredSpeed": 16.705875396728516,
+        "delta": 0.03142474964261055,
+        "lookaheadSpeed": 144.19735717773438,
+        "lookaheadDistance": 160.34002685546875,
+        "storedLimitSpeed": 172.50546264648438,
+        "storedLimitDistance": 120.7120132446289
+      },
+      "expected": {
+        "flags": 1952868417,
+        "targetSpeed": 0.0,
+        "speedChange": 0.40791141986846924
+      }
+    },
+    {
+      "input": {
+        "flags": 529151445,
+        "currentSpeed": 34.146968841552734,
+        "rate": 19.97370147705078,
+        "stopDistance": 145.6730194091797,
+        "thresholdDistance": 5.5213446617126465,
+        "desiredSpeed": 75.86700439453125,
+        "delta": 0.0004619842511601746,
+        "lookaheadSpeed": 63.260684967041016,
+        "lookaheadDistance": 110.41834259033203,
+        "storedLimitSpeed": 81.63986206054688,
+        "storedLimitDistance": -1.8520536422729492
+      },
+      "expected": {
+        "flags": 529151444,
+        "targetSpeed": 63.260684967041016,
+        "speedChange": 0.0059326221235096455
+      }
+    },
+    {
+      "input": {
+        "flags": 1390945211,
+        "currentSpeed": 82.02144622802734,
+        "rate": 14.158759117126465,
+        "stopDistance": -6.195382118225098,
+        "thresholdDistance": 51.95293426513672,
+        "desiredSpeed": 58.23113250732422,
+        "delta": 0.010953194461762905,
+        "lookaheadSpeed": 121.87423706054688,
+        "lookaheadDistance": -2.6735377311706543,
+        "storedLimitSpeed": 180.20315551757812,
+        "storedLimitDistance": 131.09580993652344
+      },
+      "expected": {
+        "flags": 1390945211,
+        "targetSpeed": 0.0,
+        "speedChange": 0.15508364140987396
+      }
+    },
+    {
+      "input": {
+        "flags": 2588037382,
+        "currentSpeed": 70.4214859008789,
+        "rate": 26.902729034423828,
+        "stopDistance": 77.81238555908203,
+        "thresholdDistance": 90.32831573486328,
+        "desiredSpeed": 158.1316375732422,
+        "delta": 0.08981863409280777,
+        "lookaheadSpeed": 124.20703125,
+        "lookaheadDistance": 134.76553344726562,
+        "storedLimitSpeed": 143.7777557373047,
+        "storedLimitDistance": 172.22340393066406
+      },
+      "expected": {
+        "flags": 2588037382,
+        "targetSpeed": 124.20703125,
+        "speedChange": 2.4163663387298584
+      }
+    },
+    {
+      "input": {
+        "flags": 3870665392,
+        "currentSpeed": 38.22920227050781,
+        "rate": 24.354921340942383,
+        "stopDistance": 79.85746765136719,
+        "thresholdDistance": 84.11853790283203,
+        "desiredSpeed": 116.77775573730469,
+        "delta": 0.015383997932076454,
+        "lookaheadSpeed": 59.170928955078125,
+        "lookaheadDistance": 45.0550537109375,
+        "storedLimitSpeed": 25.777742385864258,
+        "storedLimitDistance": 4.708764553070068
+      },
+      "expected": {
+        "flags": 3870567089,
+        "targetSpeed": 0.0,
+        "speedChange": 0.37467604875564575
+      }
+    },
+    {
+      "input": {
+        "flags": 2608576199,
+        "currentSpeed": 43.46969985961914,
+        "rate": 12.410743713378906,
+        "stopDistance": 41.369285583496094,
+        "thresholdDistance": 116.51812744140625,
+        "desiredSpeed": 35.83380889892578,
+        "delta": 0.07546504586935043,
+        "lookaheadSpeed": 73.76402282714844,
+        "lookaheadDistance": 17.48021697998047,
+        "storedLimitSpeed": 136.11314392089844,
+        "storedLimitDistance": 61.89388656616211
+      },
+      "expected": {
+        "flags": 2608477895,
+        "targetSpeed": 0.0,
+        "speedChange": 0.936577320098877
+      }
+    },
+    {
+      "input": {
+        "flags": 2025145924,
+        "currentSpeed": 96.85164642333984,
+        "rate": 3.8415639400482178,
+        "stopDistance": 42.35940170288086,
+        "thresholdDistance": 125.95197296142578,
+        "desiredSpeed": 131.7446746826172,
+        "delta": 0.09590605646371841,
+        "lookaheadSpeed": 11.307379722595215,
+        "lookaheadDistance": 122.83715057373047,
+        "storedLimitSpeed": 191.99147033691406,
+        "storedLimitDistance": 140.01930236816406
+      },
+      "expected": {
+        "flags": 2025145924,
+        "targetSpeed": 11.307379722595215,
+        "speedChange": 0.3684292435646057
+      }
+    },
+    {
+      "input": {
+        "flags": 1461382330,
+        "currentSpeed": 55.47357940673828,
+        "rate": 29.183414459228516,
+        "stopDistance": 95.49589538574219,
+        "thresholdDistance": 57.45643997192383,
+        "desiredSpeed": 44.33218765258789,
+        "delta": 0.049232788383960724,
+        "lookaheadSpeed": 175.61415100097656,
+        "lookaheadDistance": -11.09060287475586,
+        "storedLimitSpeed": 128.14268493652344,
+        "storedLimitDistance": 89.61665344238281
+      },
+      "expected": {
+        "flags": 1461382330,
+        "targetSpeed": 44.33218765258789,
+        "speedChange": 1.4367808103561401
+      }
+    },
+    {
+      "input": {
+        "flags": 730266432,
+        "currentSpeed": 0.0,
+        "rate": 0.2322630137205124,
+        "stopDistance": 94.93152618408203,
+        "thresholdDistance": 139.35183715820312,
+        "desiredSpeed": 62.2625732421875,
+        "delta": 0.054689209908246994,
+        "lookaheadSpeed": 175.24708557128906,
+        "lookaheadDistance": 99.89134979248047,
+        "storedLimitSpeed": 139.38095092773438,
+        "storedLimitDistance": 163.7370147705078
+      },
+      "expected": {
+        "flags": 730233665,
+        "targetSpeed": 0.0,
+        "speedChange": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 813242013,
+        "currentSpeed": 73.73302459716797,
+        "rate": 24.422685623168945,
+        "stopDistance": 134.0177459716797,
+        "thresholdDistance": 111.21183013916016,
+        "desiredSpeed": 147.45738220214844,
+        "delta": 0.006085313390940428,
+        "lookaheadSpeed": 28.40057945251465,
+        "lookaheadDistance": -5.5416975021362305,
+        "storedLimitSpeed": 185.85658264160156,
+        "storedLimitDistance": 87.63220977783203
+      },
+      "expected": {
+        "flags": 813176477,
+        "targetSpeed": 0.0,
+        "speedChange": 0.14861969649791718
+      }
+    },
+    {
+      "input": {
+        "flags": 1216091640,
+        "currentSpeed": 55.692161560058594,
+        "rate": 6.102463245391846,
+        "stopDistance": 35.355255126953125,
+        "thresholdDistance": 121.77186584472656,
+        "desiredSpeed": 139.46311950683594,
+        "delta": 0.024864498525857925,
+        "lookaheadSpeed": 59.17473602294922,
+        "lookaheadDistance": 95.3125,
+        "storedLimitSpeed": 199.8216094970703,
+        "storedLimitDistance": 75.59297943115234
+      },
+      "expected": {
+        "flags": 1216091640,
+        "targetSpeed": 59.17473602294922,
+        "speedChange": 0.052178919315338135
+      }
+    },
+    {
+      "input": {
+        "flags": 1184789923,
+        "currentSpeed": 70.0638198852539,
+        "rate": 1.0913372039794922,
+        "stopDistance": 21.728788375854492,
+        "thresholdDistance": 34.64836120605469,
+        "desiredSpeed": 73.78052520751953,
+        "delta": 0.0992354080080986,
+        "lookaheadSpeed": 130.24977111816406,
+        "lookaheadDistance": 78.83965301513672,
+        "storedLimitSpeed": 21.749744415283203,
+        "storedLimitDistance": 43.850650787353516
+      },
+      "expected": {
+        "flags": 1184789923,
+        "targetSpeed": 0.0,
+        "speedChange": 0.10829929262399673
+      }
+    },
+    {
+      "input": {
+        "flags": 2680008079,
+        "currentSpeed": 97.84514617919922,
+        "rate": 27.713178634643555,
+        "stopDistance": 27.547243118286133,
+        "thresholdDistance": 33.55558776855469,
+        "desiredSpeed": 44.29191589355469,
+        "delta": 0.038005366921424866,
+        "lookaheadSpeed": 0.09563624113798141,
+        "lookaheadDistance": 18.44804573059082,
+        "storedLimitSpeed": 69.1283950805664,
+        "storedLimitDistance": 155.28509521484375
+      },
+      "expected": {
+        "flags": 2679909775,
+        "targetSpeed": 0.0,
+        "speedChange": 1.053249478340149
+      }
+    },
+    {
+      "input": {
+        "flags": 2866371746,
+        "currentSpeed": 49.029937744140625,
+        "rate": 22.1553955078125,
+        "stopDistance": 19.556354522705078,
+        "thresholdDistance": 18.826135635375977,
+        "desiredSpeed": 192.8651580810547,
+        "delta": 0.035038672387599945,
+        "lookaheadSpeed": 128.0516815185547,
+        "lookaheadDistance": 146.5996551513672,
+        "storedLimitSpeed": 121.36460876464844,
+        "storedLimitDistance": 155.7395477294922
+      },
+      "expected": {
+        "flags": 2866371746,
+        "targetSpeed": 121.36460876464844,
+        "speedChange": 0.7762956619262695
+      }
+    },
+    {
+      "input": {
+        "flags": 3169399017,
+        "currentSpeed": 59.53054428100586,
+        "rate": 20.42595672607422,
+        "stopDistance": 143.2698974609375,
+        "thresholdDistance": 31.669891357421875,
+        "desiredSpeed": 95.17945098876953,
+        "delta": 0.030995771288871765,
+        "lookaheadSpeed": 38.083614349365234,
+        "lookaheadDistance": -19.70471954345703,
+        "storedLimitSpeed": 5.4961395263671875,
+        "storedLimitDistance": 94.51720428466797
+      },
+      "expected": {
+        "flags": 3169333481,
+        "targetSpeed": 0.0,
+        "speedChange": 0.6331182718276978
+      }
+    },
+    {
+      "input": {
+        "flags": 691511548,
+        "currentSpeed": 88.96814727783203,
+        "rate": 22.290681838989258,
+        "stopDistance": 72.29825592041016,
+        "thresholdDistance": 147.55545043945312,
+        "desiredSpeed": 154.42005920410156,
+        "delta": 0.07272279262542725,
+        "lookaheadSpeed": 46.97975540161133,
+        "lookaheadDistance": 81.89239501953125,
+        "storedLimitSpeed": 5.798421859741211,
+        "storedLimitDistance": -11.08565616607666
+      },
+      "expected": {
+        "flags": 691413245,
+        "targetSpeed": 0.0,
+        "speedChange": 1.6210405826568604
+      }
+    },
+    {
+      "input": {
+        "flags": 631901532,
+        "currentSpeed": 95.72728729248047,
+        "rate": 1.4838067293167114,
+        "stopDistance": 130.72015380859375,
+        "thresholdDistance": 135.01490783691406,
+        "desiredSpeed": 104.15448760986328,
+        "delta": 0.04051551967859268,
+        "lookaheadSpeed": 162.7462921142578,
+        "lookaheadDistance": 65.84784698486328,
+        "storedLimitSpeed": 32.42592239379883,
+        "storedLimitDistance": 173.70718383789062
+      },
+      "expected": {
+        "flags": 631901532,
+        "targetSpeed": 32.42592239379883,
+        "speedChange": 0.0601172000169754
+      }
+    },
+    {
+      "input": {
+        "flags": 1923768340,
+        "currentSpeed": 79.72061157226562,
+        "rate": 24.352706909179688,
+        "stopDistance": 78.51553344726562,
+        "thresholdDistance": 24.55419921875,
+        "desiredSpeed": 92.98512268066406,
+        "delta": 0.07919961214065552,
+        "lookaheadSpeed": 150.59747314453125,
+        "lookaheadDistance": 68.74803924560547,
+        "storedLimitSpeed": 91.62583923339844,
+        "storedLimitDistance": 29.86534309387207
+      },
+      "expected": {
+        "flags": 1923768340,
+        "targetSpeed": 91.62583923339844,
+        "speedChange": 1.9287248849868774
+      }
+    },
+    {
+      "input": {
+        "flags": 2684901260,
+        "currentSpeed": 40.18562698364258,
+        "rate": 0.7674225568771362,
+        "stopDistance": 27.502281188964844,
+        "thresholdDistance": 74.24500274658203,
+        "desiredSpeed": 6.289326190948486,
+        "delta": 0.0799272432923317,
+        "lookaheadSpeed": 35.419517517089844,
+        "lookaheadDistance": 103.99495697021484,
+        "storedLimitSpeed": 103.1921615600586,
+        "storedLimitDistance": 11.967361450195312
+      },
+      "expected": {
+        "flags": 2684901260,
+        "targetSpeed": 6.289326190948486,
+        "speedChange": 0.061337970197200775
+      }
+    },
+    {
+      "input": {
+        "flags": 1480621223,
+        "currentSpeed": 0.0,
+        "rate": 15.43064022064209,
+        "stopDistance": 56.34900665283203,
+        "thresholdDistance": 60.56623840332031,
+        "desiredSpeed": 37.268856048583984,
+        "delta": 0.03376196697354317,
+        "lookaheadSpeed": 127.48873138427734,
+        "lookaheadDistance": -2.394106149673462,
+        "storedLimitSpeed": 16.756078720092773,
+        "storedLimitDistance": -7.242558002471924
+      },
+      "expected": {
+        "flags": 1480621223,
+        "targetSpeed": 0.0,
+        "speedChange": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3841409109,
+        "currentSpeed": 42.84405517578125,
+        "rate": 29.667339324951172,
+        "stopDistance": 59.739601135253906,
+        "thresholdDistance": 72.68751525878906,
+        "desiredSpeed": 64.2041015625,
+        "delta": 0.05020112916827202,
+        "lookaheadSpeed": 20.117935180664062,
+        "lookaheadDistance": -11.70269775390625,
+        "storedLimitSpeed": 71.6582260131836,
+        "storedLimitDistance": 103.51774597167969
+      },
+      "expected": {
+        "flags": 3841343573,
+        "targetSpeed": 0.0,
+        "speedChange": 1.489333987236023
+      }
+    },
+    {
+      "input": {
+        "flags": 3926892161,
+        "currentSpeed": 24.521183013916016,
+        "rate": 18.78251075744629,
+        "stopDistance": 16.13533592224121,
+        "thresholdDistance": 102.68953704833984,
+        "desiredSpeed": 35.38727951049805,
+        "delta": 0.01125512458384037,
+        "lookaheadSpeed": 90.02092742919922,
+        "lookaheadDistance": 100.11529541015625,
+        "storedLimitSpeed": 115.12129974365234,
+        "storedLimitDistance": 27.034210205078125
+      },
+      "expected": {
+        "flags": 3926793857,
+        "targetSpeed": 0.0,
+        "speedChange": 0.21139949560165405
+      }
+    },
+    {
+      "input": {
+        "flags": 2380339972,
+        "currentSpeed": 7.227669715881348,
+        "rate": 2.3645687103271484,
+        "stopDistance": -9.864343643188477,
+        "thresholdDistance": 97.85830688476562,
+        "desiredSpeed": 164.33468627929688,
+        "delta": 0.03499651327729225,
+        "lookaheadSpeed": 146.05889892578125,
+        "lookaheadDistance": 20.75474739074707,
+        "storedLimitSpeed": 126.81912231445312,
+        "storedLimitDistance": 118.16777038574219
+      },
+      "expected": {
+        "flags": 2380274437,
+        "targetSpeed": 0.0,
+        "speedChange": 0.08275166153907776
+      }
+    },
+    {
+      "input": {
+        "flags": 1154610119,
+        "currentSpeed": 51.79347229003906,
+        "rate": 15.607183456420898,
+        "stopDistance": 72.43951416015625,
+        "thresholdDistance": 60.3461799621582,
+        "desiredSpeed": 123.14107513427734,
+        "delta": 0.07863937318325043,
+        "lookaheadSpeed": 188.32972717285156,
+        "lookaheadDistance": 7.62150239944458,
+        "storedLimitSpeed": 146.33091735839844,
+        "storedLimitDistance": 122.29558563232422
+      },
+      "expected": {
+        "flags": 1154511815,
+        "targetSpeed": 0.0,
+        "speedChange": 1.2273391485214233
+      }
+    },
+    {
+      "input": {
+        "flags": 889340344,
+        "currentSpeed": 52.78734588623047,
+        "rate": 20.330707550048828,
+        "stopDistance": 140.45677185058594,
+        "thresholdDistance": 68.49837493896484,
+        "desiredSpeed": 105.63289642333984,
+        "delta": 0.05323846638202667,
+        "lookaheadSpeed": 170.9503631591797,
+        "lookaheadDistance": 164.17942810058594,
+        "storedLimitSpeed": 31.02792739868164,
+        "storedLimitDistance": 104.19287109375
+      },
+      "expected": {
+        "flags": 889340344,
+        "targetSpeed": 31.02792739868164,
+        "speedChange": 0.46593785285949707
+      }
+    },
+    {
+      "input": {
+        "flags": 1851824491,
+        "currentSpeed": 59.595184326171875,
+        "rate": 10.166946411132812,
+        "stopDistance": 27.613727569580078,
+        "thresholdDistance": 21.373811721801758,
+        "desiredSpeed": 90.1281967163086,
+        "delta": 0.021018555387854576,
+        "lookaheadSpeed": 17.146677017211914,
+        "lookaheadDistance": -12.752537727355957,
+        "storedLimitSpeed": 128.76063537597656,
+        "storedLimitDistance": 32.275577545166016
+      },
+      "expected": {
+        "flags": 1851791723,
+        "targetSpeed": 0.0,
+        "speedChange": 0.2136945277452469
+      }
+    },
+    {
+      "input": {
+        "flags": 2834632039,
+        "currentSpeed": 23.000577926635742,
+        "rate": 27.073148727416992,
+        "stopDistance": 58.77773666381836,
+        "thresholdDistance": 56.1352653503418,
+        "desiredSpeed": 86.81002807617188,
+        "delta": 0.04865002632141113,
+        "lookaheadSpeed": 156.683837890625,
+        "lookaheadDistance": 101.87348175048828,
+        "storedLimitSpeed": 41.80222702026367,
+        "storedLimitDistance": -18.57931137084961
+      },
+      "expected": {
+        "flags": 2834566503,
+        "targetSpeed": 0.0,
+        "speedChange": 1.3171093463897705
+      }
+    },
+    {
+      "input": {
+        "flags": 355725887,
+        "currentSpeed": 70.14453887939453,
+        "rate": 20.450864791870117,
+        "stopDistance": 127.75027465820312,
+        "thresholdDistance": 0.43161723017692566,
+        "desiredSpeed": 194.591796875,
+        "delta": 0.011884652078151703,
+        "lookaheadSpeed": 171.3739471435547,
+        "lookaheadDistance": -8.680715560913086,
+        "storedLimitSpeed": 166.7879638671875,
+        "storedLimitDistance": 180.28616333007812
+      },
+      "expected": {
+        "flags": 355627583,
+        "targetSpeed": 0.0,
+        "speedChange": 0.2430514097213745
+      }
+    },
+    {
+      "input": {
+        "flags": 1197459321,
+        "currentSpeed": 91.4070816040039,
+        "rate": 2.6678695678710938,
+        "stopDistance": 7.663576602935791,
+        "thresholdDistance": 37.9420280456543,
+        "desiredSpeed": 159.7972412109375,
+        "delta": 0.042984358966350555,
+        "lookaheadSpeed": 120.79737854003906,
+        "lookaheadDistance": 67.23998260498047,
+        "storedLimitSpeed": 40.398494720458984,
+        "storedLimitDistance": 103.89883422851562
+      },
+      "expected": {
+        "flags": 1197361017,
+        "targetSpeed": 0.0,
+        "speedChange": 0.11467666178941727
+      }
+    },
+    {
+      "input": {
+        "flags": 2022647909,
+        "currentSpeed": 68.52233123779297,
+        "rate": 13.768325805664062,
+        "stopDistance": 137.1122589111328,
+        "thresholdDistance": 92.51873779296875,
+        "desiredSpeed": 169.5432891845703,
+        "delta": 0.02882353775203228,
+        "lookaheadSpeed": 102.17598724365234,
+        "lookaheadDistance": 174.93724060058594,
+        "storedLimitSpeed": 105.16248321533203,
+        "storedLimitDistance": 152.1592254638672
+      },
+      "expected": {
+        "flags": 2022582373,
+        "targetSpeed": 0.0,
+        "speedChange": 0.39685186743736267
+      }
+    },
+    {
+      "input": {
+        "flags": 629047814,
+        "currentSpeed": 0.0,
+        "rate": 8.60590648651123,
+        "stopDistance": -12.030643463134766,
+        "thresholdDistance": 87.42606353759766,
+        "desiredSpeed": 155.59591674804688,
+        "delta": 0.06017974019050598,
+        "lookaheadSpeed": 160.6482696533203,
+        "lookaheadDistance": 96.64158630371094,
+        "storedLimitSpeed": 78.97004699707031,
+        "storedLimitDistance": 165.12498474121094
+      },
+      "expected": {
+        "flags": 629015047,
+        "targetSpeed": 0.0,
+        "speedChange": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2416641050,
+        "currentSpeed": 87.10868835449219,
+        "rate": 19.286161422729492,
+        "stopDistance": 67.39234924316406,
+        "thresholdDistance": 139.71104431152344,
+        "desiredSpeed": 109.16209411621094,
+        "delta": 0.07271544635295868,
+        "lookaheadSpeed": 117.06880187988281,
+        "lookaheadDistance": 95.21752166748047,
+        "storedLimitSpeed": 59.21875762939453,
+        "storedLimitDistance": 51.31106948852539
+      },
+      "expected": {
+        "flags": 2416641050,
+        "targetSpeed": 59.21875762939453,
+        "speedChange": 1.4024018049240112
+      }
+    },
+    {
+      "input": {
+        "flags": 1861347175,
+        "currentSpeed": 36.42220687866211,
+        "rate": 21.11760902404785,
+        "stopDistance": -12.357388496398926,
+        "thresholdDistance": 1.0318068265914917,
+        "desiredSpeed": 55.48797607421875,
+        "delta": 0.03513915836811066,
+        "lookaheadSpeed": 70.00662231445312,
+        "lookaheadDistance": 80.59015655517578,
+        "storedLimitSpeed": 189.01722717285156,
+        "storedLimitDistance": 107.57246398925781
+      },
+      "expected": {
+        "flags": 1861248871,
+        "targetSpeed": 0.0,
+        "speedChange": 0.7420549988746643
+      }
+    },
+    {
+      "input": {
+        "flags": 3534582405,
+        "currentSpeed": 22.914485931396484,
+        "rate": 13.364910125732422,
+        "stopDistance": 143.74505615234375,
+        "thresholdDistance": 92.42037963867188,
+        "desiredSpeed": 99.54348754882812,
+        "delta": 0.046226006001234055,
+        "lookaheadSpeed": 173.62030029296875,
+        "lookaheadDistance": 28.767507553100586,
+        "storedLimitSpeed": 33.07926940917969,
+        "storedLimitDistance": 113.87892150878906
+      },
+      "expected": {
+        "flags": 3534516869,
+        "targetSpeed": 0.0,
+        "speedChange": 0.6178064346313477
+      }
+    },
+    {
+      "input": {
+        "flags": 2157450511,
+        "currentSpeed": 46.53215026855469,
+        "rate": 14.255265235900879,
+        "stopDistance": 33.11700439453125,
+        "thresholdDistance": 73.93998718261719,
+        "desiredSpeed": 5.301521301269531,
+        "delta": 0.02908695861697197,
+        "lookaheadSpeed": 155.24530029296875,
+        "lookaheadDistance": -2.1736111640930176,
+        "storedLimitSpeed": 132.2124481201172,
+        "storedLimitDistance": 60.193992614746094
+      },
+      "expected": {
+        "flags": 2157450511,
+        "targetSpeed": 0.0,
+        "speedChange": 0.4146423041820526
+      }
+    },
+    {
+      "input": {
+        "flags": 3922499176,
+        "currentSpeed": 9.134812355041504,
+        "rate": 1.1794856786727905,
+        "stopDistance": 127.5953598022461,
+        "thresholdDistance": 140.5188446044922,
+        "desiredSpeed": 44.91891098022461,
+        "delta": 0.02296825684607029,
+        "lookaheadSpeed": 133.2340087890625,
+        "lookaheadDistance": 59.01056671142578,
+        "storedLimitSpeed": 55.66938781738281,
+        "storedLimitDistance": 99.42838287353516
+      },
+      "expected": {
+        "flags": 3922499176,
+        "targetSpeed": 44.91891098022461,
+        "speedChange": 0.027090730145573616
+      }
+    },
+    {
+      "input": {
+        "flags": 1240895995,
+        "currentSpeed": 57.57963562011719,
+        "rate": 12.56870174407959,
+        "stopDistance": 8.93935775756836,
+        "thresholdDistance": 45.59133529663086,
+        "desiredSpeed": 176.97576904296875,
+        "delta": 0.01531796995550394,
+        "lookaheadSpeed": 198.3927459716797,
+        "lookaheadDistance": 142.58604431152344,
+        "storedLimitSpeed": 59.61912155151367,
+        "storedLimitDistance": 31.594736099243164
+      },
+      "expected": {
+        "flags": 1240863227,
+        "targetSpeed": 0.0,
+        "speedChange": 0.19252699613571167
+      }
+    },
+    {
+      "input": {
+        "flags": 2469441295,
+        "currentSpeed": 65.37773132324219,
+        "rate": 17.731271743774414,
+        "stopDistance": 77.3878173828125,
+        "thresholdDistance": 0.6791393160820007,
+        "desiredSpeed": 153.5560302734375,
+        "delta": 0.03541667386889458,
+        "lookaheadSpeed": 28.269643783569336,
+        "lookaheadDistance": 164.45989990234375,
+        "storedLimitSpeed": 130.3018798828125,
+        "storedLimitDistance": 101.6636734008789
+      },
+      "expected": {
+        "flags": 2469408527,
+        "targetSpeed": 0.0,
+        "speedChange": 0.6279826760292053
+      }
+    },
+    {
+      "input": {
+        "flags": 3976700116,
+        "currentSpeed": 65.8162841796875,
+        "rate": 3.2339982986450195,
+        "stopDistance": 122.35518646240234,
+        "thresholdDistance": 126.16435241699219,
+        "desiredSpeed": 182.24729919433594,
+        "delta": 0.09546399116516113,
+        "lookaheadSpeed": 100.06149291992188,
+        "lookaheadDistance": 6.502349853515625,
+        "storedLimitSpeed": 124.89324188232422,
+        "storedLimitDistance": 187.77061462402344
+      },
+      "expected": {
+        "flags": 3976601813,
+        "targetSpeed": 0.0,
+        "speedChange": 0.3087303936481476
+      }
+    },
+    {
+      "input": {
+        "flags": 3425565974,
+        "currentSpeed": 37.45725631713867,
+        "rate": 15.5299711227417,
+        "stopDistance": 44.445186614990234,
+        "thresholdDistance": 77.58635711669922,
+        "desiredSpeed": 25.319480895996094,
+        "delta": 0.04929231107234955,
+        "lookaheadSpeed": 129.78221130371094,
+        "lookaheadDistance": 117.20073699951172,
+        "storedLimitSpeed": 10.785355567932129,
+        "storedLimitDistance": 122.35961151123047
+      },
+      "expected": {
+        "flags": 3425565974,
+        "targetSpeed": 10.785355567932129,
+        "speedChange": 0.25917667150497437
+      }
+    },
+    {
+      "input": {
+        "flags": 1802606590,
+        "currentSpeed": 64.40857696533203,
+        "rate": 25.154687881469727,
+        "stopDistance": 57.9142951965332,
+        "thresholdDistance": 48.627811431884766,
+        "desiredSpeed": 44.04555130004883,
+        "delta": 0.08613891899585724,
+        "lookaheadSpeed": 53.83170700073242,
+        "lookaheadDistance": 28.016788482666016,
+        "storedLimitSpeed": 136.40890502929688,
+        "storedLimitDistance": 94.47431945800781
+      },
+      "expected": {
+        "flags": 1802606590,
+        "targetSpeed": 44.04555130004883,
+        "speedChange": 2.166797637939453
+      }
+    },
+    {
+      "input": {
+        "flags": 2150732063,
+        "currentSpeed": 0.0,
+        "rate": 4.69273567199707,
+        "stopDistance": 22.05963706970215,
+        "thresholdDistance": 34.53861618041992,
+        "desiredSpeed": 191.76666259765625,
+        "delta": 0.08020958304405212,
+        "lookaheadSpeed": 182.163818359375,
+        "lookaheadDistance": 164.03419494628906,
+        "storedLimitSpeed": 137.4430389404297,
+        "storedLimitDistance": 101.33247375488281
+      },
+      "expected": {
+        "flags": 2150633759,
+        "targetSpeed": 0.0,
+        "speedChange": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3519505621,
+        "currentSpeed": 31.036977767944336,
+        "rate": 23.760025024414062,
+        "stopDistance": 139.0741729736328,
+        "thresholdDistance": 149.5756072998047,
+        "desiredSpeed": 116.84318542480469,
+        "delta": 0.06992364674806595,
+        "lookaheadSpeed": 198.8380584716797,
+        "lookaheadDistance": 36.70323944091797,
+        "storedLimitSpeed": 115.49195861816406,
+        "storedLimitDistance": 132.11624145507812
+      },
+      "expected": {
+        "flags": 3519440085,
+        "targetSpeed": 0.0,
+        "speedChange": 1.66138756275177
+      }
+    },
+    {
+      "input": {
+        "flags": 325776571,
+        "currentSpeed": 51.34360122680664,
+        "rate": 8.999719619750977,
+        "stopDistance": 97.21238708496094,
+        "thresholdDistance": 19.492284774780273,
+        "desiredSpeed": 47.35588073730469,
+        "delta": 0.034554414451122284,
+        "lookaheadSpeed": 194.41053771972656,
+        "lookaheadDistance": 82.8871078491211,
+        "storedLimitSpeed": 38.16920852661133,
+        "storedLimitDistance": 25.004369735717773
+      },
+      "expected": {
+        "flags": 325743803,
+        "targetSpeed": 0.0,
+        "speedChange": 0.31098005175590515
+      }
+    },
+    {
+      "input": {
+        "flags": 938767754,
+        "currentSpeed": 51.11148452758789,
+        "rate": 5.416409492492676,
+        "stopDistance": 84.32783508300781,
+        "thresholdDistance": 31.836763381958008,
+        "desiredSpeed": 151.1925048828125,
+        "delta": 0.02985982596874237,
+        "lookaheadSpeed": 150.33108520507812,
+        "lookaheadDistance": 93.26461029052734,
+        "storedLimitSpeed": 103.4398422241211,
+        "storedLimitDistance": 195.77496337890625
+      },
+      "expected": {
+        "flags": 938767754,
+        "targetSpeed": 103.4398422241211,
+        "speedChange": 0.16173304617404938
+      }
+    },
+    {
+      "input": {
+        "flags": 2237447722,
+        "currentSpeed": 61.275997161865234,
+        "rate": 20.622859954833984,
+        "stopDistance": 99.76773071289062,
+        "thresholdDistance": 60.56892013549805,
+        "desiredSpeed": 21.873445510864258,
+        "delta": 0.060615185648202896,
+        "lookaheadSpeed": 85.78829956054688,
+        "lookaheadDistance": 96.10706329345703,
+        "storedLimitSpeed": 23.87067413330078,
+        "storedLimitDistance": 100.02984619140625
+      },
+      "expected": {
+        "flags": 2237447722,
+        "targetSpeed": 21.873445510864258,
+        "speedChange": 1.2500585317611694
+      }
+    },
+    {
+      "input": {
+        "flags": 3131697159,
+        "currentSpeed": 78.93909454345703,
+        "rate": 5.179765701293945,
+        "stopDistance": -6.837380886077881,
+        "thresholdDistance": 142.3415069580078,
+        "desiredSpeed": 10.926520347595215,
+        "delta": 0.02488807588815689,
+        "lookaheadSpeed": 137.91162109375,
+        "lookaheadDistance": 66.22004699707031,
+        "storedLimitSpeed": 15.693586349487305,
+        "storedLimitDistance": 113.39523315429688
+      },
+      "expected": {
+        "flags": 3131598855,
+        "targetSpeed": 0.0,
+        "speedChange": 0.12891440093517303
+      }
+    },
+    {
+      "input": {
+        "flags": 2286959800,
+        "currentSpeed": 14.386914253234863,
+        "rate": 29.689722061157227,
+        "stopDistance": 92.06848907470703,
+        "thresholdDistance": 114.826904296875,
+        "desiredSpeed": 157.4310760498047,
+        "delta": 0.05026576295495033,
+        "lookaheadSpeed": 6.188979148864746,
+        "lookaheadDistance": 84.42617797851562,
+        "storedLimitSpeed": 123.17825317382812,
+        "storedLimitDistance": 30.950668334960938
+      },
+      "expected": {
+        "flags": 2286959800,
+        "targetSpeed": 6.188979148864746,
+        "speedChange": 0.05021440610289574
+      }
+    },
+    {
+      "input": {
+        "flags": 1756205671,
+        "currentSpeed": 41.91435241699219,
+        "rate": 5.440069675445557,
+        "stopDistance": 143.7297821044922,
+        "thresholdDistance": 41.43888473510742,
+        "desiredSpeed": 97.87202453613281,
+        "delta": 0.015783945098519325,
+        "lookaheadSpeed": 3.9750471115112305,
+        "lookaheadDistance": 147.60816955566406,
+        "storedLimitSpeed": 1.2897794246673584,
+        "storedLimitDistance": 137.00733947753906
+      },
+      "expected": {
+        "flags": 1756107367,
+        "targetSpeed": 0.0,
+        "speedChange": 0.08586575835943222
+      }
+    },
+    {
+      "input": {
+        "flags": 3507600365,
+        "currentSpeed": 73.46987915039062,
+        "rate": 17.593978881835938,
+        "stopDistance": 104.41552734375,
+        "thresholdDistance": 95.98345947265625,
+        "desiredSpeed": 42.13955307006836,
+        "delta": 0.030501853674650192,
+        "lookaheadSpeed": 172.3649139404297,
+        "lookaheadDistance": 74.5513687133789,
+        "storedLimitSpeed": 50.42105484008789,
+        "storedLimitDistance": 155.19876098632812
+      },
+      "expected": {
+        "flags": 3507502061,
+        "targetSpeed": 0.0,
+        "speedChange": 0.5366489887237549
+      }
+    },
+    {
+      "input": {
+        "flags": 150587977,
+        "currentSpeed": 91.47502899169922,
+        "rate": 20.230295181274414,
+        "stopDistance": 65.42816925048828,
+        "thresholdDistance": 49.07221984863281,
+        "desiredSpeed": 87.29588317871094,
+        "delta": 0.03877510875463486,
+        "lookaheadSpeed": 59.549922943115234,
+        "lookaheadDistance": 56.65274429321289,
+        "storedLimitSpeed": 79.23413848876953,
+        "storedLimitDistance": 165.9012908935547
+      },
+      "expected": {
+        "flags": 150489673,
+        "targetSpeed": 0.0,
+        "speedChange": 0.7844318747520447
+      }
+    },
+    {
+      "input": {
+        "flags": 2826027609,
+        "currentSpeed": 1.3839045763015747,
+        "rate": 12.186110496520996,
+        "stopDistance": 103.53114318847656,
+        "thresholdDistance": 17.768341064453125,
+        "desiredSpeed": 0.4958569407463074,
+        "delta": 0.09172126650810242,
+        "lookaheadSpeed": 12.81298542022705,
+        "lookaheadDistance": 174.7854461669922,
+        "storedLimitSpeed": 120.72906494140625,
+        "storedLimitDistance": 15.457986831665039
+      },
+      "expected": {
+        "flags": 2825929305,
+        "targetSpeed": 0.0,
+        "speedChange": 1.1177254915237427
+      }
+    },
+    {
+      "input": {
+        "flags": 354818086,
+        "currentSpeed": 0.0,
+        "rate": 25.121091842651367,
+        "stopDistance": 58.61307144165039,
+        "thresholdDistance": 59.70254898071289,
+        "desiredSpeed": 53.176090240478516,
+        "delta": 0.060426730662584305,
+        "lookaheadSpeed": 98.35760498046875,
+        "lookaheadDistance": 127.06047058105469,
+        "storedLimitSpeed": 11.37288761138916,
+        "storedLimitDistance": 115.49028778076172
+      },
+      "expected": {
+        "flags": 354818086,
+        "targetSpeed": 11.37288761138916,
+        "speedChange": 0.03383725881576538
+      }
+    },
+    {
+      "input": {
+        "flags": 3228289185,
+        "currentSpeed": 71.11397552490234,
+        "rate": 3.4251317977905273,
+        "stopDistance": 83.23395538330078,
+        "thresholdDistance": 88.23135375976562,
+        "desiredSpeed": 124.71121215820312,
+        "delta": 0.04669053852558136,
+        "lookaheadSpeed": 81.89106750488281,
+        "lookaheadDistance": 183.44630432128906,
+        "storedLimitSpeed": 130.37709045410156,
+        "storedLimitDistance": 51.224151611328125
+      },
+      "expected": {
+        "flags": 3228190881,
+        "targetSpeed": 0.0,
+        "speedChange": 0.15992124378681183
+      }
+    },
+    {
+      "input": {
+        "flags": 3330650704,
+        "currentSpeed": 71.35992431640625,
+        "rate": 14.297457695007324,
+        "stopDistance": 64.40149688720703,
+        "thresholdDistance": 34.43363952636719,
+        "desiredSpeed": 84.26658630371094,
+        "delta": 0.003135629463940859,
+        "lookaheadSpeed": 51.27669906616211,
+        "lookaheadDistance": 161.2088165283203,
+        "storedLimitSpeed": 151.2236328125,
+        "storedLimitDistance": 111.77902221679688
+      },
+      "expected": {
+        "flags": 3330552401,
+        "targetSpeed": 0.0,
+        "speedChange": 0.0448315292596817
+      }
+    },
+    {
+      "input": {
+        "flags": 2902507075,
+        "currentSpeed": 23.556594848632812,
+        "rate": 12.593908309936523,
+        "stopDistance": 108.33953857421875,
+        "thresholdDistance": 81.25392150878906,
+        "desiredSpeed": 194.39219665527344,
+        "delta": 0.018985753878951073,
+        "lookaheadSpeed": 0.7851985096931458,
+        "lookaheadDistance": 61.40138626098633,
+        "storedLimitSpeed": 199.51806640625,
+        "storedLimitDistance": 165.1809539794922
+      },
+      "expected": {
+        "flags": 2902474307,
+        "targetSpeed": 0.0,
+        "speedChange": 0.23910483717918396
+      }
+    },
+    {
+      "input": {
+        "flags": 61712471,
+        "currentSpeed": 35.84932327270508,
+        "rate": 25.81267738342285,
+        "stopDistance": 32.51491928100586,
+        "thresholdDistance": 13.667675971984863,
+        "desiredSpeed": 64.4531478881836,
+        "delta": 0.09730242937803268,
+        "lookaheadSpeed": 195.22727966308594,
+        "lookaheadDistance": 74.57610321044922,
+        "storedLimitSpeed": 128.0388946533203,
+        "storedLimitDistance": 79.65442657470703
+      },
+      "expected": {
+        "flags": 61614167,
+        "targetSpeed": 0.0,
+        "speedChange": 2.511636257171631
+      }
+    },
+    {
+      "input": {
+        "flags": 3157564661,
+        "currentSpeed": 11.16958999633789,
+        "rate": 11.301532745361328,
+        "stopDistance": -4.196744441986084,
+        "thresholdDistance": 40.53739929199219,
+        "desiredSpeed": 45.65129089355469,
+        "delta": 0.06827716529369354,
+        "lookaheadSpeed": 19.670486450195312,
+        "lookaheadDistance": 13.716938972473145,
+        "storedLimitSpeed": 0.5747402310371399,
+        "storedLimitDistance": -1.7258479595184326
+      },
+      "expected": {
+        "flags": 3157531893,
+        "targetSpeed": 0.0,
+        "speedChange": 0.7716366052627563
+      }
+    },
+    {
+      "input": {
+        "flags": 1364922306,
+        "currentSpeed": 45.79596710205078,
+        "rate": 19.99637222290039,
+        "stopDistance": 30.43290901184082,
+        "thresholdDistance": 15.65755844116211,
+        "desiredSpeed": 134.22921752929688,
+        "delta": 0.047158483415842056,
+        "lookaheadSpeed": 63.87043762207031,
+        "lookaheadDistance": 38.90279769897461,
+        "storedLimitSpeed": 79.37114715576172,
+        "storedLimitDistance": 107.4376449584961
+      },
+      "expected": {
+        "flags": 1364922306,
+        "targetSpeed": 63.87043762207031,
+        "speedChange": 0.9429985880851746
+      }
+    },
+    {
+      "input": {
+        "flags": 1210293433,
+        "currentSpeed": 39.244903564453125,
+        "rate": 18.986740112304688,
+        "stopDistance": 36.19731903076172,
+        "thresholdDistance": 93.42635345458984,
+        "desiredSpeed": 33.518489837646484,
+        "delta": 0.08341985940933228,
+        "lookaheadSpeed": 21.012561798095703,
+        "lookaheadDistance": -5.314922332763672,
+        "storedLimitSpeed": 123.42227172851562,
+        "storedLimitDistance": 159.34500122070312
+      },
+      "expected": {
+        "flags": 1210195129,
+        "targetSpeed": 0.0,
+        "speedChange": 1.5838712453842163
+      }
+    },
+    {
+      "input": {
+        "flags": 2737759120,
+        "currentSpeed": 31.431915283203125,
+        "rate": 21.501949310302734,
+        "stopDistance": 58.33380889892578,
+        "thresholdDistance": 111.60150909423828,
+        "desiredSpeed": 28.847126007080078,
+        "delta": 0.056232988834381104,
+        "lookaheadSpeed": 172.3533172607422,
+        "lookaheadDistance": 14.523191452026367,
+        "storedLimitSpeed": 104.460693359375,
+        "storedLimitDistance": -19.1397647857666
+      },
+      "expected": {
+        "flags": 2737726353,
+        "targetSpeed": 0.0,
+        "speedChange": 1.2091188430786133
+      }
+    },
+    {
+      "input": {
+        "flags": 2620362030,
+        "currentSpeed": 50.779258728027344,
+        "rate": 21.388954162597656,
+        "stopDistance": 34.414188385009766,
+        "thresholdDistance": 102.30767822265625,
+        "desiredSpeed": 29.56847381591797,
+        "delta": 0.012128000147640705,
+        "lookaheadSpeed": 193.11361694335938,
+        "lookaheadDistance": 108.04991149902344,
+        "storedLimitSpeed": 110.52922058105469,
+        "storedLimitDistance": 55.94613265991211
+      },
+      "expected": {
+        "flags": 2620362030,
+        "targetSpeed": 29.56847381591797,
+        "speedChange": 0.2594052255153656
+      }
+    },
+    {
+      "input": {
+        "flags": 617086833,
+        "currentSpeed": 39.54561233520508,
+        "rate": 17.965665817260742,
+        "stopDistance": 118.76151275634766,
+        "thresholdDistance": 2.968456268310547,
+        "desiredSpeed": 23.208524703979492,
+        "delta": 0.03281174227595329,
+        "lookaheadSpeed": 55.04428482055664,
+        "lookaheadDistance": 48.865718841552734,
+        "storedLimitSpeed": 185.1631317138672,
+        "storedLimitDistance": 138.93185424804688
+      },
+      "expected": {
+        "flags": 616988529,
+        "targetSpeed": 0.0,
+        "speedChange": 0.5894848108291626
+      }
+    },
+    {
+      "input": {
+        "flags": 883287983,
+        "currentSpeed": 0.0,
+        "rate": 10.320720672607422,
+        "stopDistance": 74.40727996826172,
+        "thresholdDistance": 52.9390983581543,
+        "desiredSpeed": 158.6612091064453,
+        "delta": 0.05221041664481163,
+        "lookaheadSpeed": 102.1563491821289,
+        "lookaheadDistance": 62.96719741821289,
+        "storedLimitSpeed": 39.39809036254883,
+        "storedLimitDistance": 195.28216552734375
+      },
+      "expected": {
+        "flags": 883189679,
+        "targetSpeed": 0.0,
+        "speedChange": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1537474394,
+        "currentSpeed": 20.732847213745117,
+        "rate": 26.976470947265625,
+        "stopDistance": 86.36502838134766,
+        "thresholdDistance": 54.34552764892578,
+        "desiredSpeed": 104.82058715820312,
+        "delta": 0.011632894165813923,
+        "lookaheadSpeed": 133.24017333984375,
+        "lookaheadDistance": 154.70028686523438,
+        "storedLimitSpeed": 131.31756591796875,
+        "storedLimitDistance": 89.65882110595703
+      },
+      "expected": {
+        "flags": 1537474394,
+        "targetSpeed": 104.82058715820312,
+        "speedChange": 0.3138144314289093
+      }
+    },
+    {
+      "input": {
+        "flags": 669751307,
+        "currentSpeed": 70.64195251464844,
+        "rate": 9.436376571655273,
+        "stopDistance": 23.42531967163086,
+        "thresholdDistance": 149.06602478027344,
+        "desiredSpeed": 150.30917358398438,
+        "delta": 0.04283297434449196,
+        "lookaheadSpeed": 100.9071044921875,
+        "lookaheadDistance": 53.84011459350586,
+        "storedLimitSpeed": 92.967041015625,
+        "storedLimitDistance": 16.36319923400879
+      },
+      "expected": {
+        "flags": 669653003,
+        "targetSpeed": 0.0,
+        "speedChange": 0.4041880667209625
+      }
+    },
+    {
+      "input": {
+        "flags": 2660966408,
+        "currentSpeed": 5.141602993011475,
+        "rate": 3.0203781127929688,
+        "stopDistance": 31.449064254760742,
+        "thresholdDistance": 107.13011169433594,
+        "desiredSpeed": 153.5898895263672,
+        "delta": 0.07943188399076462,
+        "lookaheadSpeed": 170.91383361816406,
+        "lookaheadDistance": 76.56938171386719,
+        "storedLimitSpeed": 101.56526947021484,
+        "storedLimitDistance": 74.23699188232422
+      },
+      "expected": {
+        "flags": 2660900873,
+        "targetSpeed": 0.0,
+        "speedChange": 0.23991432785987854
+      }
+    },
+    {
+      "input": {
+        "flags": 806317644,
+        "currentSpeed": 43.4417839050293,
+        "rate": 5.346099853515625,
+        "stopDistance": 114.50324249267578,
+        "thresholdDistance": 59.999183654785156,
+        "desiredSpeed": 124.2949447631836,
+        "delta": 0.06620656698942184,
+        "lookaheadSpeed": 116.08007049560547,
+        "lookaheadDistance": 9.033392906188965,
+        "storedLimitSpeed": 95.98810577392578,
+        "storedLimitDistance": 54.08326721191406
+      },
+      "expected": {
+        "flags": 806317644,
+        "targetSpeed": 95.98810577392578,
+        "speedChange": 0.3539469242095947
+      }
+    },
+    {
+      "input": {
+        "flags": 2337858208,
+        "currentSpeed": 25.852130889892578,
+        "rate": 19.95775032043457,
+        "stopDistance": 86.91932678222656,
+        "thresholdDistance": 71.08207702636719,
+        "desiredSpeed": 99.74359893798828,
+        "delta": 0.06064871326088905,
+        "lookaheadSpeed": 75.80303955078125,
+        "lookaheadDistance": 156.16363525390625,
+        "storedLimitSpeed": 105.06965637207031,
+        "storedLimitDistance": 180.7078094482422
+      },
+      "expected": {
+        "flags": 2337825441,
+        "targetSpeed": 0.0,
+        "speedChange": 1.2104119062423706
+      }
+    },
+    {
+      "input": {
+        "flags": 3683257482,
+        "currentSpeed": 98.90476989746094,
+        "rate": 29.78812599182129,
+        "stopDistance": 93.10454559326172,
+        "thresholdDistance": 142.75393676757812,
+        "desiredSpeed": 103.51393127441406,
+        "delta": 0.036431461572647095,
+        "lookaheadSpeed": 148.3360595703125,
+        "lookaheadDistance": 86.73147583007812,
+        "storedLimitSpeed": 10.28919506072998,
+        "storedLimitDistance": 53.98455810546875
+      },
+      "expected": {
+        "flags": 3683257482,
+        "targetSpeed": 10.28919506072998,
+        "speedChange": 1.085224986076355
+      }
+    },
+    {
+      "input": {
+        "flags": 1952019580,
+        "currentSpeed": 60.00251388549805,
+        "rate": 0.8905015587806702,
+        "stopDistance": 29.853809356689453,
+        "thresholdDistance": 60.46012878417969,
+        "desiredSpeed": 21.689197540283203,
+        "delta": 0.00044158974196761847,
+        "lookaheadSpeed": 102.69685363769531,
+        "lookaheadDistance": 102.76406860351562,
+        "storedLimitSpeed": 106.36331939697266,
+        "storedLimitDistance": 118.55599212646484
+      },
+      "expected": {
+        "flags": 1952019580,
+        "targetSpeed": 21.689197540283203,
+        "speedChange": 0.0003932363470084965
+      }
+    },
+    {
+      "input": {
+        "flags": 188647305,
+        "currentSpeed": 17.4544620513916,
+        "rate": 21.656953811645508,
+        "stopDistance": -1.1208511590957642,
+        "thresholdDistance": 86.64529418945312,
+        "desiredSpeed": 57.40658950805664,
+        "delta": 0.057877831161022186,
+        "lookaheadSpeed": 181.52073669433594,
+        "lookaheadDistance": 141.856201171875,
+        "storedLimitSpeed": 92.42469024658203,
+        "storedLimitDistance": 167.1888427734375
+      },
+      "expected": {
+        "flags": 188614537,
+        "targetSpeed": 0.0,
+        "speedChange": 1.2534575462341309
+      }
+    },
+    {
+      "input": {
+        "flags": 2665782266,
+        "currentSpeed": 82.53504180908203,
+        "rate": 5.820955753326416,
+        "stopDistance": -13.415968894958496,
+        "thresholdDistance": 142.36688232421875,
+        "desiredSpeed": 55.20437240600586,
+        "delta": 0.061531469225883484,
+        "lookaheadSpeed": 9.825352668762207,
+        "lookaheadDistance": 30.054405212402344,
+        "storedLimitSpeed": 105.35690307617188,
+        "storedLimitDistance": 41.53352737426758
+      },
+      "expected": {
+        "flags": 2665749499,
+        "targetSpeed": 0.0,
+        "speedChange": 0.3581719696521759
+      }
+    },
+    {
+      "input": {
+        "flags": 3842603098,
+        "currentSpeed": 24.454198837280273,
+        "rate": 5.497450828552246,
+        "stopDistance": 94.47113037109375,
+        "thresholdDistance": 100.13754272460938,
+        "desiredSpeed": 31.282669067382812,
+        "delta": 0.01599397324025631,
+        "lookaheadSpeed": 35.200828552246094,
+        "lookaheadDistance": 183.57437133789062,
+        "storedLimitSpeed": 199.23448181152344,
+        "storedLimitDistance": 178.78868103027344
+      },
+      "expected": {
+        "flags": 3842537563,
+        "targetSpeed": 0.0,
+        "speedChange": 0.08792608231306076
+      }
+    },
+    {
+      "input": {
+        "flags": 2455960092,
+        "currentSpeed": 0.0,
+        "rate": 9.100689888000488,
+        "stopDistance": 50.469261169433594,
+        "thresholdDistance": 24.268327713012695,
+        "desiredSpeed": 7.3273773193359375,
+        "delta": 0.022920258343219757,
+        "lookaheadSpeed": 163.9571533203125,
+        "lookaheadDistance": 78.15089416503906,
+        "storedLimitSpeed": 189.06683349609375,
+        "storedLimitDistance": 114.08690643310547
+      },
+      "expected": {
+        "flags": 2455927325,
+        "targetSpeed": 0.0,
+        "speedChange": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3327801726,
+        "currentSpeed": 75.13682556152344,
+        "rate": 10.41541576385498,
+        "stopDistance": 56.796653747558594,
+        "thresholdDistance": 149.828125,
+        "desiredSpeed": 50.75572967529297,
+        "delta": 0.04748412221670151,
+        "lookaheadSpeed": 188.05935668945312,
+        "lookaheadDistance": 182.04177856445312,
+        "storedLimitSpeed": 149.5607147216797,
+        "storedLimitDistance": 91.28343963623047
+      },
+      "expected": {
+        "flags": 3327801726,
+        "targetSpeed": 50.75572967529297,
+        "speedChange": 0.4945668876171112
+      }
+    },
+    {
+      "input": {
+        "flags": 1494119839,
+        "currentSpeed": 68.2460708618164,
+        "rate": 16.241926193237305,
+        "stopDistance": -7.990993022918701,
+        "thresholdDistance": 100.50968933105469,
+        "desiredSpeed": 68.04143524169922,
+        "delta": 0.02813403494656086,
+        "lookaheadSpeed": 94.9151611328125,
+        "lookaheadDistance": -12.23129653930664,
+        "storedLimitSpeed": 17.326927185058594,
+        "storedLimitDistance": 43.57313919067383
+      },
+      "expected": {
+        "flags": 1494119839,
+        "targetSpeed": 0.0,
+        "speedChange": 0.45695093274116516
+      }
+    },
+    {
+      "input": {
+        "flags": 3193835256,
+        "currentSpeed": 85.73951721191406,
+        "rate": 25.75213623046875,
+        "stopDistance": 59.42864227294922,
+        "thresholdDistance": 5.317564487457275,
+        "desiredSpeed": 119.00711059570312,
+        "delta": 0.0896204337477684,
+        "lookaheadSpeed": 82.96624755859375,
+        "lookaheadDistance": 10.510817527770996,
+        "storedLimitSpeed": 40.0029182434082,
+        "storedLimitDistance": 24.331214904785156
+      },
+      "expected": {
+        "flags": 3193835256,
+        "targetSpeed": 40.0029182434082,
+        "speedChange": 2.307917594909668
+      }
+    },
+    {
+      "input": {
+        "flags": 1979339316,
+        "currentSpeed": 48.072086334228516,
+        "rate": 25.840085983276367,
+        "stopDistance": 49.40441131591797,
+        "thresholdDistance": 114.78125,
+        "desiredSpeed": 115.48028564453125,
+        "delta": 0.014316239394247532,
+        "lookaheadSpeed": 17.79338264465332,
+        "lookaheadDistance": 3.434382438659668,
+        "storedLimitSpeed": 156.046142578125,
+        "storedLimitDistance": 24.39264488220215
+      },
+      "expected": {
+        "flags": 1979339316,
+        "targetSpeed": 17.79338264465332,
+        "speedChange": 0.3699328601360321
+      }
+    },
+    {
+      "input": {
+        "flags": 2099652556,
+        "currentSpeed": 81.07168579101562,
+        "rate": 21.074691772460938,
+        "stopDistance": 4.073165416717529,
+        "thresholdDistance": 117.9948959350586,
+        "desiredSpeed": 163.52195739746094,
+        "delta": 0.050770778208971024,
+        "lookaheadSpeed": 17.382755279541016,
+        "lookaheadDistance": 29.900493621826172,
+        "storedLimitSpeed": 105.19683074951172,
+        "storedLimitDistance": 121.02210998535156
+      },
+      "expected": {
+        "flags": 2099652556,
+        "targetSpeed": 17.382755279541016,
+        "speedChange": 1.0699784755706787
+      }
+    },
+    {
+      "input": {
+        "flags": 361482231,
+        "currentSpeed": 91.86685943603516,
+        "rate": 13.792211532592773,
+        "stopDistance": 6.774725437164307,
+        "thresholdDistance": 79.25839233398438,
+        "desiredSpeed": 169.99722290039062,
+        "delta": 0.006043619941920042,
+        "lookaheadSpeed": 199.8401336669922,
+        "lookaheadDistance": 153.43408203125,
+        "storedLimitSpeed": 194.00497436523438,
+        "storedLimitDistance": 69.26985168457031
+      },
+      "expected": {
+        "flags": 361383927,
+        "targetSpeed": 0.0,
+        "speedChange": 0.0833548828959465
+      }
+    },
+    {
+      "input": {
+        "flags": 274837094,
+        "currentSpeed": 47.82596969604492,
+        "rate": 20.586618423461914,
+        "stopDistance": 119.88584899902344,
+        "thresholdDistance": 129.556884765625,
+        "desiredSpeed": 175.7843475341797,
+        "delta": 0.019767802208662033,
+        "lookaheadSpeed": 111.28523254394531,
+        "lookaheadDistance": 54.48786926269531,
+        "storedLimitSpeed": 2.4523236751556396,
+        "storedLimitDistance": 181.6647491455078
+      },
+      "expected": {
+        "flags": 274837094,
+        "targetSpeed": 2.4523236751556396,
+        "speedChange": 0.12412005662918091
+      }
+    },
+    {
+      "input": {
+        "flags": 2021036274,
+        "currentSpeed": 69.21971130371094,
+        "rate": 18.301321029663086,
+        "stopDistance": 44.766597747802734,
+        "thresholdDistance": 107.95056915283203,
+        "desiredSpeed": 2.006267786026001,
+        "delta": 0.006648974493145943,
+        "lookaheadSpeed": 196.827392578125,
+        "lookaheadDistance": 7.293489933013916,
+        "storedLimitSpeed": 59.20439529418945,
+        "storedLimitDistance": 99.88291931152344
+      },
+      "expected": {
+        "flags": 2021003507,
+        "targetSpeed": 0.0,
+        "speedChange": 0.12168501317501068
+      }
+    },
+    {
+      "input": {
+        "flags": 304324765,
+        "currentSpeed": 93.47825622558594,
+        "rate": 14.654252052307129,
+        "stopDistance": 114.5049057006836,
+        "thresholdDistance": 123.17868041992188,
+        "desiredSpeed": 131.3639678955078,
+        "delta": 0.022905098274350166,
+        "lookaheadSpeed": 69.7484130859375,
+        "lookaheadDistance": 8.028094291687012,
+        "storedLimitSpeed": 95.92491912841797,
+        "storedLimitDistance": 68.0688705444336
+      },
+      "expected": {
+        "flags": 304226461,
+        "targetSpeed": 0.0,
+        "speedChange": 0.3356570899486542
+      }
+    },
+    {
+      "input": {
+        "flags": 1774603583,
+        "currentSpeed": 78.41216278076172,
+        "rate": 20.286609649658203,
+        "stopDistance": -14.93362045288086,
+        "thresholdDistance": 104.26175689697266,
+        "desiredSpeed": 144.3491973876953,
+        "delta": 0.09842953085899353,
+        "lookaheadSpeed": 49.96150588989258,
+        "lookaheadDistance": 82.29348754882812,
+        "storedLimitSpeed": 54.168212890625,
+        "storedLimitDistance": 49.177425384521484
+      },
+      "expected": {
+        "flags": 1774603583,
+        "targetSpeed": 0.0,
+        "speedChange": 1.996801495552063
+      }
+    },
+    {
+      "input": {
+        "flags": 1358546044,
+        "currentSpeed": 0.0,
+        "rate": 25.01019287109375,
+        "stopDistance": 105.92626190185547,
+        "thresholdDistance": 104.6427230834961,
+        "desiredSpeed": 124.43920135498047,
+        "delta": 0.08499208837747574,
+        "lookaheadSpeed": 15.337632179260254,
+        "lookaheadDistance": 21.830446243286133,
+        "storedLimitSpeed": 133.44757080078125,
+        "storedLimitDistance": 47.24955368041992
+      },
+      "expected": {
+        "flags": 1358546044,
+        "targetSpeed": 15.337632179260254,
+        "speedChange": 0.457933634519577
+      }
+    },
+    {
+      "input": {
+        "flags": 3949315436,
+        "currentSpeed": 94.56687927246094,
+        "rate": 9.400169372558594,
+        "stopDistance": 53.373748779296875,
+        "thresholdDistance": 19.120363235473633,
+        "desiredSpeed": 58.38813400268555,
+        "delta": 0.07683472335338593,
+        "lookaheadSpeed": 90.15132141113281,
+        "lookaheadDistance": -7.199345588684082,
+        "storedLimitSpeed": 187.1907196044922,
+        "storedLimitDistance": 142.8461456298828
+      },
+      "expected": {
+        "flags": 3949315436,
+        "targetSpeed": 58.38813400268555,
+        "speedChange": 0.7222594022750854
+      }
+    },
+    {
+      "input": {
+        "flags": 2755729181,
+        "currentSpeed": 24.220308303833008,
+        "rate": 10.253422737121582,
+        "stopDistance": 146.33245849609375,
+        "thresholdDistance": 49.741050720214844,
+        "desiredSpeed": 4.502059459686279,
+        "delta": 0.056030742824077606,
+        "lookaheadSpeed": 178.8961944580078,
+        "lookaheadDistance": 196.42210388183594,
+        "storedLimitSpeed": 132.84127807617188,
+        "storedLimitDistance": 21.73971176147461
+      },
+      "expected": {
+        "flags": 2755663645,
+        "targetSpeed": 0.0,
+        "speedChange": 0.5745068788528442
+      }
+    },
+    {
+      "input": {
+        "flags": 1943936563,
+        "currentSpeed": 77.20494842529297,
+        "rate": 19.44180679321289,
+        "stopDistance": 98.75840759277344,
+        "thresholdDistance": 49.97696304321289,
+        "desiredSpeed": 161.6961212158203,
+        "delta": 0.07752634584903717,
+        "lookaheadSpeed": 78.98783874511719,
+        "lookaheadDistance": 143.69093322753906,
+        "storedLimitSpeed": 185.72776794433594,
+        "storedLimitDistance": 165.3157501220703
+      },
+      "expected": {
+        "flags": 1943936562,
+        "targetSpeed": 78.98783874511719,
+        "speedChange": 0.07512345910072327
+      }
+    },
+    {
+      "input": {
+        "flags": 3176518639,
+        "currentSpeed": 31.05076789855957,
+        "rate": 22.211170196533203,
+        "stopDistance": 114.77651977539062,
+        "thresholdDistance": 2.720679521560669,
+        "desiredSpeed": 71.81503295898438,
+        "delta": 0.014763787388801575,
+        "lookaheadSpeed": 136.04144287109375,
+        "lookaheadDistance": 101.50489807128906,
+        "storedLimitSpeed": 62.36558532714844,
+        "storedLimitDistance": 176.41500854492188
+      },
+      "expected": {
+        "flags": 3176420335,
+        "targetSpeed": 0.0,
+        "speedChange": 0.3279210031032562
+      }
+    },
+    {
+      "input": {
+        "flags": 3145369255,
+        "currentSpeed": 67.17616271972656,
+        "rate": 1.6645232439041138,
+        "stopDistance": 91.37420654296875,
+        "thresholdDistance": 52.10695266723633,
+        "desiredSpeed": 160.99485778808594,
+        "delta": 0.024345973506569862,
+        "lookaheadSpeed": 25.138635635375977,
+        "lookaheadDistance": 148.30844116210938,
+        "storedLimitSpeed": 145.64170837402344,
+        "storedLimitDistance": 40.65712356567383
+      },
+      "expected": {
+        "flags": 3145336487,
+        "targetSpeed": 0.0,
+        "speedChange": 0.0405244380235672
+      }
+    },
+    {
+      "input": {
+        "flags": 883237177,
+        "currentSpeed": 58.808448791503906,
+        "rate": 2.8588268756866455,
+        "stopDistance": 2.788994550704956,
+        "thresholdDistance": 134.1115264892578,
+        "desiredSpeed": 197.5213165283203,
+        "delta": 0.043696269392967224,
+        "lookaheadSpeed": 159.30125427246094,
+        "lookaheadDistance": 20.717044830322266,
+        "storedLimitSpeed": 42.78199005126953,
+        "storedLimitDistance": 28.979650497436523
+      },
+      "expected": {
+        "flags": 883171641,
+        "targetSpeed": 0.0,
+        "speedChange": 0.1249200701713562
+      }
+    },
+    {
+      "input": {
+        "flags": 3659827256,
+        "currentSpeed": 92.47177124023438,
+        "rate": 12.201379776000977,
+        "stopDistance": 64.44312286376953,
+        "thresholdDistance": 118.86052703857422,
+        "desiredSpeed": 172.5848388671875,
+        "delta": 0.035748474299907684,
+        "lookaheadSpeed": 111.70088195800781,
+        "lookaheadDistance": 62.41288757324219,
+        "storedLimitSpeed": 192.11956787109375,
+        "storedLimitDistance": 199.52586364746094
+      },
+      "expected": {
+        "flags": 3659794489,
+        "targetSpeed": 0.0,
+        "speedChange": 0.4361807107925415
+      }
+    },
+    {
+      "input": {
+        "flags": 1562693024,
+        "currentSpeed": 16.744131088256836,
+        "rate": 13.957572937011719,
+        "stopDistance": 139.2298583984375,
+        "thresholdDistance": 114.07916259765625,
+        "desiredSpeed": 193.94261169433594,
+        "delta": 0.02207125909626484,
+        "lookaheadSpeed": 175.73948669433594,
+        "lookaheadDistance": -17.954214096069336,
+        "storedLimitSpeed": 152.44082641601562,
+        "storedLimitDistance": 52.686614990234375
+      },
+      "expected": {
+        "flags": 1562693024,
+        "targetSpeed": 152.44082641601562,
+        "speedChange": 0.3080612123012543
+      }
+    },
+    {
+      "input": {
+        "flags": 4251663348,
+        "currentSpeed": 2.032576084136963,
+        "rate": 8.01716136932373,
+        "stopDistance": 18.759037017822266,
+        "thresholdDistance": 119.16816711425781,
+        "desiredSpeed": 82.27838897705078,
+        "delta": 0.05069958046078682,
+        "lookaheadSpeed": 170.65672302246094,
+        "lookaheadDistance": 0.048653919249773026,
+        "storedLimitSpeed": 85.58423614501953,
+        "storedLimitDistance": 155.42311096191406
+      },
+      "expected": {
+        "flags": 4251597813,
+        "targetSpeed": 0.0,
+        "speedChange": 0.4064667224884033
+      }
+    },
+    {
+      "input": {
+        "flags": 689716236,
+        "currentSpeed": 18.188119888305664,
+        "rate": 23.635894775390625,
+        "stopDistance": 109.3348617553711,
+        "thresholdDistance": 117.2851333618164,
+        "desiredSpeed": 124.48542785644531,
+        "delta": 0.07728157192468643,
+        "lookaheadSpeed": 169.8533477783203,
+        "lookaheadDistance": 82.68286895751953,
+        "storedLimitSpeed": 131.78712463378906,
+        "storedLimitDistance": 33.89139938354492
+      },
+      "expected": {
+        "flags": 689716236,
+        "targetSpeed": 100.0,
+        "speedChange": 1.8266191482543945
+      }
+    },
+    {
+      "input": {
+        "flags": 3464713443,
+        "currentSpeed": 0.0,
+        "rate": 21.30021858215332,
+        "stopDistance": 101.31641387939453,
+        "thresholdDistance": 9.45016098022461,
+        "desiredSpeed": 79.5086898803711,
+        "delta": 0.06772138178348541,
+        "lookaheadSpeed": 147.3785858154297,
+        "lookaheadDistance": -1.5534149408340454,
+        "storedLimitSpeed": 89.37681579589844,
+        "storedLimitDistance": 144.2251434326172
+      },
+      "expected": {
+        "flags": 3464647907,
+        "targetSpeed": 0.0,
+        "speedChange": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1958073532,
+        "currentSpeed": 7.278666019439697,
+        "rate": 13.217809677124023,
+        "stopDistance": -12.671791076660156,
+        "thresholdDistance": 145.3452911376953,
+        "desiredSpeed": 7.336590766906738,
+        "delta": 0.09540500491857529,
+        "lookaheadSpeed": 15.670862197875977,
+        "lookaheadDistance": 79.72999572753906,
+        "storedLimitSpeed": 54.19416809082031,
+        "storedLimitDistance": 94.72444152832031
+      },
+      "expected": {
+        "flags": 1958073532,
+        "targetSpeed": 7.336590766906738,
+        "speedChange": 1.261045217514038
+      }
+    },
+    {
+      "input": {
+        "flags": 1327745309,
+        "currentSpeed": 28.22895622253418,
+        "rate": 24.32187271118164,
+        "stopDistance": 114.56778717041016,
+        "thresholdDistance": 144.96168518066406,
+        "desiredSpeed": 4.6748127937316895,
+        "delta": 0.044513195753097534,
+        "lookaheadSpeed": 157.7687225341797,
+        "lookaheadDistance": 30.974592208862305,
+        "storedLimitSpeed": 133.62771606445312,
+        "storedLimitDistance": 121.22962188720703
+      },
+      "expected": {
+        "flags": 1327647005,
+        "targetSpeed": 0.0,
+        "speedChange": 1.0826442241668701
+      }
+    },
+    {
+      "input": {
+        "flags": 1683550479,
+        "currentSpeed": 32.21399688720703,
+        "rate": 25.91563606262207,
+        "stopDistance": 26.072568893432617,
+        "thresholdDistance": 24.326114654541016,
+        "desiredSpeed": 157.537353515625,
+        "delta": 0.022999562323093414,
+        "lookaheadSpeed": 32.746360778808594,
+        "lookaheadDistance": -4.4588541984558105,
+        "storedLimitSpeed": 131.4434051513672,
+        "storedLimitDistance": 21.41206169128418
+      },
+      "expected": {
+        "flags": 1683517711,
+        "targetSpeed": 0.0,
+        "speedChange": 0.5960482954978943
+      }
+    },
+    {
+      "input": {
+        "flags": 872674953,
+        "currentSpeed": 35.21471405029297,
+        "rate": 5.451669216156006,
+        "stopDistance": 77.43215942382812,
+        "thresholdDistance": 55.744476318359375,
+        "desiredSpeed": 67.32361602783203,
+        "delta": 0.0021954206749796867,
+        "lookaheadSpeed": 176.01036071777344,
+        "lookaheadDistance": 199.57481384277344,
+        "storedLimitSpeed": 130.3320770263672,
+        "storedLimitDistance": 170.70777893066406
+      },
+      "expected": {
+        "flags": 872576649,
+        "targetSpeed": 0.0,
+        "speedChange": 0.011968707665801048
+      }
+    },
+    {
+      "input": {
+        "flags": 443366472,
+        "currentSpeed": 29.30414390563965,
+        "rate": 2.957223892211914,
+        "stopDistance": 81.881591796875,
+        "thresholdDistance": 36.795867919921875,
+        "desiredSpeed": 107.51129913330078,
+        "delta": 0.02254352532327175,
+        "lookaheadSpeed": 140.78431701660156,
+        "lookaheadDistance": 189.44534301757812,
+        "storedLimitSpeed": 8.840956687927246,
+        "storedLimitDistance": 156.52781677246094
+      },
+      "expected": {
+        "flags": 443366472,
+        "targetSpeed": 8.840956687927246,
+        "speedChange": 0.05620983988046646
+      }
+    },
+    {
+      "input": {
+        "flags": 2473204851,
+        "currentSpeed": 61.59233093261719,
+        "rate": 16.58509063720703,
+        "stopDistance": 30.298858642578125,
+        "thresholdDistance": 75.70274353027344,
+        "desiredSpeed": 111.49161529541016,
+        "delta": 0.09463181346654892,
+        "lookaheadSpeed": 85.63899230957031,
+        "lookaheadDistance": 46.309967041015625,
+        "storedLimitSpeed": 182.0287322998047,
+        "storedLimitDistance": 130.7599639892578
+      },
+      "expected": {
+        "flags": 2473204851,
+        "targetSpeed": 0.0,
+        "speedChange": 1.5694772005081177
+      }
+    },
+    {
+      "input": {
+        "flags": 2603030025,
+        "currentSpeed": 26.20349884033203,
+        "rate": 19.835512161254883,
+        "stopDistance": -4.824367046356201,
+        "thresholdDistance": 82.93424224853516,
+        "desiredSpeed": 142.35968017578125,
+        "delta": 0.06069786101579666,
+        "lookaheadSpeed": 150.8596649169922,
+        "lookaheadDistance": 153.7608184814453,
+        "storedLimitSpeed": 63.81846618652344,
+        "storedLimitDistance": 110.01801300048828
+      },
+      "expected": {
+        "flags": 2602964489,
+        "targetSpeed": 0.0,
+        "speedChange": 1.2039731740951538
+      }
+    },
+    {
+      "input": {
+        "flags": 741419602,
+        "currentSpeed": 60.91686248779297,
+        "rate": 17.385465621948242,
+        "stopDistance": 29.064285278320312,
+        "thresholdDistance": 135.50816345214844,
+        "desiredSpeed": 172.34634399414062,
+        "delta": 0.014742555096745491,
+        "lookaheadSpeed": 30.45732307434082,
+        "lookaheadDistance": 110.41353607177734,
+        "storedLimitSpeed": 144.8904571533203,
+        "storedLimitDistance": 60.722496032714844
+      },
+      "expected": {
+        "flags": 741354067,
+        "targetSpeed": 0.0,
+        "speedChange": 0.25630617141723633
+      }
+    },
+    {
+      "input": {
+        "flags": 1595108864,
+        "currentSpeed": 63.73859405517578,
+        "rate": 19.28258514404297,
+        "stopDistance": 19.35343360900879,
+        "thresholdDistance": 80.52123260498047,
+        "desiredSpeed": 60.80698013305664,
+        "delta": 0.09550278633832932,
+        "lookaheadSpeed": 132.8237762451172,
+        "lookaheadDistance": -19.60963249206543,
+        "storedLimitSpeed": 159.0441436767578,
+        "storedLimitDistance": 75.40031433105469
+      },
+      "expected": {
+        "flags": 1595108864,
+        "targetSpeed": 60.80698013305664,
+        "speedChange": 1.8415405750274658
+      }
+    },
+    {
+      "input": {
+        "flags": 2010067366,
+        "currentSpeed": 70.38265228271484,
+        "rate": 10.984139442443848,
+        "stopDistance": -2.7966372966766357,
+        "thresholdDistance": 103.99169158935547,
+        "desiredSpeed": 123.56761169433594,
+        "delta": 0.08943593502044678,
+        "lookaheadSpeed": 21.922443389892578,
+        "lookaheadDistance": 64.93058776855469,
+        "storedLimitSpeed": 111.95443725585938,
+        "storedLimitDistance": 112.12247467041016
+      },
+      "expected": {
+        "flags": 2010001831,
+        "targetSpeed": 0.0,
+        "speedChange": 0.982376754283905
+      }
+    },
+    {
+      "input": {
+        "flags": 1999809013,
+        "currentSpeed": 0.0,
+        "rate": 15.78268051147461,
+        "stopDistance": 32.404232025146484,
+        "thresholdDistance": 131.25741577148438,
+        "desiredSpeed": 174.27593994140625,
+        "delta": 0.0003490329545456916,
+        "lookaheadSpeed": 64.23282623291016,
+        "lookaheadDistance": 8.433427810668945,
+        "storedLimitSpeed": 167.4031219482422,
+        "storedLimitDistance": 142.30763244628906
+      },
+      "expected": {
+        "flags": 1999776245,
+        "targetSpeed": 0.0,
+        "speedChange": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1609620519,
+        "currentSpeed": 10.50840950012207,
+        "rate": 16.45569610595703,
+        "stopDistance": 79.8934326171875,
+        "thresholdDistance": 90.51590728759766,
+        "desiredSpeed": 122.70015716552734,
+        "delta": 0.003020897274836898,
+        "lookaheadSpeed": 161.71728515625,
+        "lookaheadDistance": -1.2796213626861572,
+        "storedLimitSpeed": 168.15447998046875,
+        "storedLimitDistance": 14.160725593566895
+      },
+      "expected": {
+        "flags": 1609587751,
+        "targetSpeed": 0.0,
+        "speedChange": 0.049710966646671295
+      }
+    },
+    {
+      "input": {
+        "flags": 3543476488,
+        "currentSpeed": 39.37218475341797,
+        "rate": 7.569177150726318,
+        "stopDistance": -6.4830780029296875,
+        "thresholdDistance": 106.91532897949219,
+        "desiredSpeed": 45.717586517333984,
+        "delta": 0.044827159494161606,
+        "lookaheadSpeed": 145.27752685546875,
+        "lookaheadDistance": 152.02938842773438,
+        "storedLimitSpeed": 51.54205322265625,
+        "storedLimitDistance": 97.08683013916016
+      },
+      "expected": {
+        "flags": 3543410953,
+        "targetSpeed": 0.0,
+        "speedChange": 0.33930471539497375
+      }
+    },
+    {
+      "input": {
+        "flags": 1815444322,
+        "currentSpeed": 35.98453140258789,
+        "rate": 3.4982402324676514,
+        "stopDistance": 18.0041446685791,
+        "thresholdDistance": 47.41652297973633,
+        "desiredSpeed": 176.86305236816406,
+        "delta": 0.02210261858999729,
+        "lookaheadSpeed": 75.427001953125,
+        "lookaheadDistance": 177.73419189453125,
+        "storedLimitSpeed": 30.701902389526367,
+        "storedLimitDistance": 0.06405198574066162
+      },
+      "expected": {
+        "flags": 1815378787,
+        "targetSpeed": 0.0,
+        "speedChange": 0.07732027024030685
+      }
+    },
+    {
+      "input": {
+        "flags": 753889288,
+        "currentSpeed": 18.3107852935791,
+        "rate": 20.6375789642334,
+        "stopDistance": 85.375732421875,
+        "thresholdDistance": 52.87591552734375,
+        "desiredSpeed": 15.53418254852295,
+        "delta": 0.000535903382115066,
+        "lookaheadSpeed": 93.02474975585938,
+        "lookaheadDistance": 162.3102264404297,
+        "storedLimitSpeed": 170.51683044433594,
+        "storedLimitDistance": 68.4035873413086
+      },
+      "expected": {
+        "flags": 753823753,
+        "targetSpeed": 0.0,
+        "speedChange": 0.011059748008847237
+      }
+    },
+    {
+      "input": {
+        "flags": 252977372,
+        "currentSpeed": 68.541748046875,
+        "rate": 25.908002853393555,
+        "stopDistance": 110.44540405273438,
+        "thresholdDistance": 122.11431121826172,
+        "desiredSpeed": 93.95101928710938,
+        "delta": 0.029823051765561104,
+        "lookaheadSpeed": 39.53199768066406,
+        "lookaheadDistance": -9.856411933898926,
+        "storedLimitSpeed": 112.38450622558594,
+        "storedLimitDistance": 170.48037719726562
+      },
+      "expected": {
+        "flags": 252977372,
+        "targetSpeed": 39.53199768066406,
+        "speedChange": 0.772655725479126
+      }
+    },
+    {
+      "input": {
+        "flags": 967454239,
+        "currentSpeed": 77.62055969238281,
+        "rate": 8.42626667022705,
+        "stopDistance": 128.5830078125,
+        "thresholdDistance": 32.35442352294922,
+        "desiredSpeed": 147.92208862304688,
+        "delta": 0.09857288002967834,
+        "lookaheadSpeed": 155.25518798828125,
+        "lookaheadDistance": 42.30078887939453,
+        "storedLimitSpeed": 109.39457702636719,
+        "storedLimitDistance": 129.97817993164062
+      },
+      "expected": {
+        "flags": 967454238,
+        "targetSpeed": 109.39457702636719,
+        "speedChange": 0.8306013941764832
+      }
+    },
+    {
+      "input": {
+        "flags": 4146222137,
+        "currentSpeed": 40.485923767089844,
+        "rate": 26.10372543334961,
+        "stopDistance": -7.5365190505981445,
+        "thresholdDistance": 116.66744232177734,
+        "desiredSpeed": 79.14432525634766,
+        "delta": 0.03585291653871536,
+        "lookaheadSpeed": 98.19760131835938,
+        "lookaheadDistance": 41.02848434448242,
+        "storedLimitSpeed": 118.47306060791016,
+        "storedLimitDistance": 57.37081527709961
+      },
+      "expected": {
+        "flags": 4146222137,
+        "targetSpeed": 0.0,
+        "speedChange": 0.9358946681022644
+      }
+    },
+    {
+      "input": {
+        "flags": 148454312,
+        "currentSpeed": 12.74229907989502,
+        "rate": 16.029582977294922,
+        "stopDistance": 28.400407791137695,
+        "thresholdDistance": 38.454917907714844,
+        "desiredSpeed": 110.9583511352539,
+        "delta": 0.08229818195104599,
+        "lookaheadSpeed": 149.09161376953125,
+        "lookaheadDistance": 135.5275115966797,
+        "storedLimitSpeed": 112.84343719482422,
+        "storedLimitDistance": 46.95595169067383
+      },
+      "expected": {
+        "flags": 148388777,
+        "targetSpeed": 0.0,
+        "speedChange": 1.3192055225372314
+      }
+    },
+    {
+      "input": {
+        "flags": 1314770121,
+        "currentSpeed": 79.73029327392578,
+        "rate": 18.92006492614746,
+        "stopDistance": 104.90349578857422,
+        "thresholdDistance": 120.1935806274414,
+        "desiredSpeed": 157.46954345703125,
+        "delta": 0.0834563598036766,
+        "lookaheadSpeed": 81.9865951538086,
+        "lookaheadDistance": 169.46351623535156,
+        "storedLimitSpeed": 34.61237335205078,
+        "storedLimitDistance": 26.998971939086914
+      },
+      "expected": {
+        "flags": 1314671817,
+        "targetSpeed": 0.0,
+        "speedChange": 1.5789997577667236
+      }
+    },
+    {
+      "input": {
+        "flags": 2172359731,
+        "currentSpeed": 55.104881286621094,
+        "rate": 25.861587524414062,
+        "stopDistance": 73.65003967285156,
+        "thresholdDistance": 115.2101821899414,
+        "desiredSpeed": 116.55345916748047,
+        "delta": 0.04582507908344269,
+        "lookaheadSpeed": 192.98707580566406,
+        "lookaheadDistance": 189.51803588867188,
+        "storedLimitSpeed": 139.6248016357422,
+        "storedLimitDistance": 54.21720504760742
+      },
+      "expected": {
+        "flags": 2172261427,
+        "targetSpeed": 0.0,
+        "speedChange": 1.185109257698059
+      }
+    },
+    {
+      "input": {
+        "flags": 2666039161,
+        "currentSpeed": 0.0,
+        "rate": 12.12962532043457,
+        "stopDistance": -13.719827651977539,
+        "thresholdDistance": 64.61012268066406,
+        "desiredSpeed": 45.369300842285156,
+        "delta": 0.008391671814024448,
+        "lookaheadSpeed": 115.92839050292969,
+        "lookaheadDistance": 12.113607406616211,
+        "storedLimitSpeed": 55.173946380615234,
+        "storedLimitDistance": 63.02993392944336
+      },
+      "expected": {
+        "flags": 2666006393,
+        "targetSpeed": 0.0,
+        "speedChange": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 4195023176,
+        "currentSpeed": 85.9797134399414,
+        "rate": 13.11195182800293,
+        "stopDistance": 43.531375885009766,
+        "thresholdDistance": 39.434051513671875,
+        "desiredSpeed": 137.45330810546875,
+        "delta": 0.0127031859010458,
+        "lookaheadSpeed": 172.10183715820312,
+        "lookaheadDistance": 85.82364654541016,
+        "storedLimitSpeed": 60.080055236816406,
+        "storedLimitDistance": 110.61149597167969
+      },
+      "expected": {
+        "flags": 4194990409,
+        "targetSpeed": 0.0,
+        "speedChange": 0.16656355559825897
+      }
+    },
+    {
+      "input": {
+        "flags": 1240885044,
+        "currentSpeed": 86.71543884277344,
+        "rate": 16.790306091308594,
+        "stopDistance": 64.95866394042969,
+        "thresholdDistance": 17.913068771362305,
+        "desiredSpeed": 198.88917541503906,
+        "delta": 0.060590118169784546,
+        "lookaheadSpeed": 12.288167953491211,
+        "lookaheadDistance": 23.776933670043945,
+        "storedLimitSpeed": 148.3858642578125,
+        "storedLimitDistance": 125.36869049072266
+      },
+      "expected": {
+        "flags": 1240885044,
+        "targetSpeed": 12.288167953491211,
+        "speedChange": 1.0173265933990479
+      }
+    },
+    {
+      "input": {
+        "flags": 3720849453,
+        "currentSpeed": 16.265182495117188,
+        "rate": 7.052443504333496,
+        "stopDistance": 104.92582702636719,
+        "thresholdDistance": 92.1202392578125,
+        "desiredSpeed": 23.753488540649414,
+        "delta": 0.03213130682706833,
+        "lookaheadSpeed": 55.97535705566406,
+        "lookaheadDistance": 90.42449951171875,
+        "storedLimitSpeed": 20.678319931030273,
+        "storedLimitDistance": 165.19839477539062
+      },
+      "expected": {
+        "flags": 3720751149,
+        "targetSpeed": 0.0,
+        "speedChange": 0.22660422325134277
+      }
+    },
+    {
+      "input": {
+        "flags": 1498289430,
+        "currentSpeed": 92.53327178955078,
+        "rate": 3.356961488723755,
+        "stopDistance": 79.12322998046875,
+        "thresholdDistance": 28.00234603881836,
+        "desiredSpeed": 20.407224655151367,
+        "delta": 0.03662492707371712,
+        "lookaheadSpeed": 95.91173553466797,
+        "lookaheadDistance": 117.82331848144531,
+        "storedLimitSpeed": 33.94612121582031,
+        "storedLimitDistance": 143.9048309326172
+      },
+      "expected": {
+        "flags": 1498289430,
+        "targetSpeed": 20.407224655151367,
+        "speedChange": 0.12294846773147583
+      }
+    },
+    {
+      "input": {
+        "flags": 1735740310,
+        "currentSpeed": 30.71657943725586,
+        "rate": 23.96824073791504,
+        "stopDistance": -2.668426513671875,
+        "thresholdDistance": 86.46049499511719,
+        "desiredSpeed": 167.35177612304688,
+        "delta": 0.0090857595205307,
+        "lookaheadSpeed": 130.91378784179688,
+        "lookaheadDistance": 95.19535827636719,
+        "storedLimitSpeed": 22.545719146728516,
+        "storedLimitDistance": 7.2251434326171875
+      },
+      "expected": {
+        "flags": 1735674775,
+        "targetSpeed": 0.0,
+        "speedChange": 0.21776966750621796
+      }
+    },
+    {
+      "input": {
+        "flags": 2210076889,
+        "currentSpeed": 77.62106323242188,
+        "rate": 29.44495964050293,
+        "stopDistance": 145.32489013671875,
+        "thresholdDistance": 43.71687316894531,
+        "desiredSpeed": 120.31262969970703,
+        "delta": 0.037464920431375504,
+        "lookaheadSpeed": 66.08735656738281,
+        "lookaheadDistance": 93.16315460205078,
+        "storedLimitSpeed": 172.64306640625,
+        "storedLimitDistance": 74.90400695800781
+      },
+      "expected": {
+        "flags": 2210011353,
+        "targetSpeed": 0.0,
+        "speedChange": 1.103153109550476
+      }
+    },
+    {
+      "input": {
+        "flags": 2905888601,
+        "currentSpeed": 42.9907112121582,
+        "rate": 7.954568386077881,
+        "stopDistance": 126.5188980102539,
+        "thresholdDistance": 113.55143737792969,
+        "desiredSpeed": 134.1114501953125,
+        "delta": 0.08242996782064438,
+        "lookaheadSpeed": 144.88038635253906,
+        "lookaheadDistance": 61.35472106933594,
+        "storedLimitSpeed": 23.79199981689453,
+        "storedLimitDistance": 132.0566864013672
+      },
+      "expected": {
+        "flags": 2905888600,
+        "targetSpeed": 23.79199981689453,
+        "speedChange": 0.4001574218273163
+      }
+    },
+    {
+      "input": {
+        "flags": 2496260603,
+        "currentSpeed": 61.04775619506836,
+        "rate": 23.30364227294922,
+        "stopDistance": 65.59252166748047,
+        "thresholdDistance": 108.702880859375,
+        "desiredSpeed": 0.4573667645454407,
+        "delta": 0.07743542641401291,
+        "lookaheadSpeed": 78.84735107421875,
+        "lookaheadDistance": 140.9114532470703,
+        "storedLimitSpeed": 42.45213317871094,
+        "storedLimitDistance": 162.21188354492188
+      },
+      "expected": {
+        "flags": 2496162299,
+        "targetSpeed": 0.0,
+        "speedChange": 1.8045275211334229
+      }
+    },
+    {
+      "input": {
+        "flags": 1152853011,
+        "currentSpeed": 49.23211669921875,
+        "rate": 24.892417907714844,
+        "stopDistance": -17.802780151367188,
+        "thresholdDistance": 37.19975280761719,
+        "desiredSpeed": 39.15125274658203,
+        "delta": 0.08016368001699448,
+        "lookaheadSpeed": 105.5598373413086,
+        "lookaheadDistance": 198.8389434814453,
+        "storedLimitSpeed": 66.50853729248047,
+        "storedLimitDistance": 174.56002807617188
+      },
+      "expected": {
+        "flags": 1152787475,
+        "targetSpeed": 0.0,
+        "speedChange": 1.9954677820205688
+      }
+    },
+    {
+      "input": {
+        "flags": 3635721749,
+        "currentSpeed": 55.114463806152344,
+        "rate": 8.341399192810059,
+        "stopDistance": 141.54629516601562,
+        "thresholdDistance": 43.376983642578125,
+        "desiredSpeed": 181.0918426513672,
+        "delta": 0.06598949432373047,
+        "lookaheadSpeed": 178.2917938232422,
+        "lookaheadDistance": 17.513519287109375,
+        "storedLimitSpeed": 113.26834869384766,
+        "storedLimitDistance": 9.1709566116333
+      },
+      "expected": {
+        "flags": 3635688981,
+        "targetSpeed": 0.0,
+        "speedChange": 0.5504447221755981
+      }
+    },
+    {
+      "input": {
+        "flags": 2391394102,
+        "currentSpeed": 0.0,
+        "rate": 27.484540939331055,
+        "stopDistance": 0.44020524621009827,
+        "thresholdDistance": 33.00121307373047,
+        "desiredSpeed": 105.71397399902344,
+        "delta": 0.03923095017671585,
+        "lookaheadSpeed": 97.3038558959961,
+        "lookaheadDistance": 34.31155776977539,
+        "storedLimitSpeed": 159.84011840820312,
+        "storedLimitDistance": 4.51128625869751
+      },
+      "expected": {
+        "flags": 2391394102,
+        "targetSpeed": 97.3038558959961,
+        "speedChange": 1.078244686126709
+      }
+    },
+    {
+      "input": {
+        "flags": 2608809342,
+        "currentSpeed": 18.854129791259766,
+        "rate": 2.4182825088500977,
+        "stopDistance": 139.0032196044922,
+        "thresholdDistance": 45.560245513916016,
+        "desiredSpeed": 163.30657958984375,
+        "delta": 0.03312355652451515,
+        "lookaheadSpeed": 96.53225708007812,
+        "lookaheadDistance": 84.69347381591797,
+        "storedLimitSpeed": 192.3965606689453,
+        "storedLimitDistance": 156.6255645751953
+      },
+      "expected": {
+        "flags": 2608809342,
+        "targetSpeed": 96.53225708007812,
+        "speedChange": 0.0801021158695221
+      }
+    },
+    {
+      "input": {
+        "flags": 971999748,
+        "currentSpeed": 64.95809936523438,
+        "rate": 12.938185691833496,
+        "stopDistance": 89.5467529296875,
+        "thresholdDistance": 146.1129608154297,
+        "desiredSpeed": 67.10992431640625,
+        "delta": 0.031004199758172035,
+        "lookaheadSpeed": 156.807373046875,
+        "lookaheadDistance": 13.395078659057617,
+        "storedLimitSpeed": 126.41353607177734,
+        "storedLimitDistance": 65.80368041992188
+      },
+      "expected": {
+        "flags": 971901445,
+        "targetSpeed": 0.0,
+        "speedChange": 0.4011380970478058
+      }
+    },
+    {
+      "input": {
+        "flags": 1422246854,
+        "currentSpeed": 99.62873840332031,
+        "rate": 18.98846435546875,
+        "stopDistance": 89.78620147705078,
+        "thresholdDistance": 75.90473937988281,
+        "desiredSpeed": 78.1544189453125,
+        "delta": 0.05731819197535515,
+        "lookaheadSpeed": 149.63592529296875,
+        "lookaheadDistance": -8.27290153503418,
+        "storedLimitSpeed": 72.57756042480469,
+        "storedLimitDistance": 2.4076993465423584
+      },
+      "expected": {
+        "flags": 1422148551,
+        "targetSpeed": 0.0,
+        "speedChange": 1.0883843898773193
+      }
+    },
+    {
+      "input": {
+        "flags": 2173873291,
+        "currentSpeed": 75.40386199951172,
+        "rate": 22.360368728637695,
+        "stopDistance": 136.59339904785156,
+        "thresholdDistance": 18.660991668701172,
+        "desiredSpeed": 52.54741668701172,
+        "delta": 0.08477729558944702,
+        "lookaheadSpeed": 127.0708999633789,
+        "lookaheadDistance": 80.76934051513672,
+        "storedLimitSpeed": 90.42791748046875,
+        "storedLimitDistance": 195.4638214111328
+      },
+      "expected": {
+        "flags": 2173840523,
+        "targetSpeed": 0.0,
+        "speedChange": 1.8956515789031982
+      }
+    },
+    {
+      "input": {
+        "flags": 2376967257,
+        "currentSpeed": 54.459659576416016,
+        "rate": 1.2367019653320312,
+        "stopDistance": 21.513202667236328,
+        "thresholdDistance": 140.91151428222656,
+        "desiredSpeed": 68.03164672851562,
+        "delta": 0.04196956381201744,
+        "lookaheadSpeed": 15.71048355102539,
+        "lookaheadDistance": 93.86170196533203,
+        "storedLimitSpeed": 186.72183227539062,
+        "storedLimitDistance": 78.00452423095703
+      },
+      "expected": {
+        "flags": 2376868953,
+        "targetSpeed": 0.0,
+        "speedChange": 0.05190384387969971
+      }
+    },
+    {
+      "input": {
+        "flags": 3017823117,
+        "currentSpeed": 94.85122680664062,
+        "rate": 5.715291500091553,
+        "stopDistance": 137.3820343017578,
+        "thresholdDistance": 99.69841003417969,
+        "desiredSpeed": 199.30067443847656,
+        "delta": 0.08058729022741318,
+        "lookaheadSpeed": 154.80775451660156,
+        "lookaheadDistance": -4.644395351409912,
+        "storedLimitSpeed": 147.82037353515625,
+        "storedLimitDistance": 77.24252319335938
+      },
+      "expected": {
+        "flags": 3017823116,
+        "targetSpeed": 147.82037353515625,
+        "speedChange": 0.46057984232902527
+      }
+    },
+    {
+      "input": {
+        "flags": 2477081070,
+        "currentSpeed": 60.38505935668945,
+        "rate": 6.764922618865967,
+        "stopDistance": 79.30198669433594,
+        "thresholdDistance": 53.061614990234375,
+        "desiredSpeed": 142.13938903808594,
+        "delta": 0.09848394244909286,
+        "lookaheadSpeed": 152.4632110595703,
+        "lookaheadDistance": 55.89324951171875,
+        "storedLimitSpeed": 80.84330749511719,
+        "storedLimitDistance": 124.57937622070312
+      },
+      "expected": {
+        "flags": 2477015535,
+        "targetSpeed": 0.0,
+        "speedChange": 0.6662362217903137
+      }
+    },
+    {
+      "input": {
+        "flags": 4173762213,
+        "currentSpeed": 66.73177337646484,
+        "rate": 13.28895378112793,
+        "stopDistance": 131.53623962402344,
+        "thresholdDistance": 59.89643096923828,
+        "desiredSpeed": 6.469460487365723,
+        "delta": 0.050410978496074677,
+        "lookaheadSpeed": 31.31144142150879,
+        "lookaheadDistance": 192.9337921142578,
+        "storedLimitSpeed": 80.72740173339844,
+        "storedLimitDistance": 17.684057235717773
+      },
+      "expected": {
+        "flags": 4173729445,
+        "targetSpeed": 0.0,
+        "speedChange": 0.6699091792106628
+      }
+    },
+    {
+      "input": {
+        "flags": 3345325348,
+        "currentSpeed": 96.03305053710938,
+        "rate": 20.916839599609375,
+        "stopDistance": 27.52725601196289,
+        "thresholdDistance": 4.288383960723877,
+        "desiredSpeed": 85.79784393310547,
+        "delta": 0.06979379057884216,
+        "lookaheadSpeed": 3.1016693115234375,
+        "lookaheadDistance": 196.725830078125,
+        "storedLimitSpeed": 190.4368896484375,
+        "storedLimitDistance": 19.961835861206055
+      },
+      "expected": {
+        "flags": 3345325348,
+        "targetSpeed": 3.1016693115234375,
+        "speedChange": 1.4598655700683594
+      }
+    },
+    {
+      "input": {
+        "flags": 670346586,
+        "currentSpeed": 70.7075424194336,
+        "rate": 15.622392654418945,
+        "stopDistance": 136.08868408203125,
+        "thresholdDistance": 73.30908203125,
+        "desiredSpeed": 56.88716506958008,
+        "delta": 0.07970122247934341,
+        "lookaheadSpeed": 50.76985168457031,
+        "lookaheadDistance": 161.04122924804688,
+        "storedLimitSpeed": 31.369173049926758,
+        "storedLimitDistance": 102.99456024169922
+      },
+      "expected": {
+        "flags": 670346586,
+        "targetSpeed": 31.369173049926758,
+        "speedChange": 1.2451237440109253
+      }
+    },
+    {
+      "input": {
+        "flags": 2610624407,
+        "currentSpeed": 0.0,
+        "rate": 11.871249198913574,
+        "stopDistance": 9.050549507141113,
+        "thresholdDistance": 137.3333282470703,
+        "desiredSpeed": 76.11610412597656,
+        "delta": 0.03247903659939766,
+        "lookaheadSpeed": 57.059932708740234,
+        "lookaheadDistance": 184.0556182861328,
+        "storedLimitSpeed": 51.70661926269531,
+        "storedLimitDistance": 160.71563720703125
+      },
+      "expected": {
+        "flags": 2610591639,
+        "targetSpeed": 0.0,
+        "speedChange": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3796076015,
+        "currentSpeed": 39.60255432128906,
+        "rate": 13.021409034729004,
+        "stopDistance": -11.210723876953125,
+        "thresholdDistance": 94.97462463378906,
+        "desiredSpeed": 48.03056335449219,
+        "delta": 0.0011185513576492667,
+        "lookaheadSpeed": 159.19772338867188,
+        "lookaheadDistance": 125.03589630126953,
+        "storedLimitSpeed": 181.13790893554688,
+        "storedLimitDistance": -6.691623687744141
+      },
+      "expected": {
+        "flags": 3795977711,
+        "targetSpeed": 0.0,
+        "speedChange": 0.014565114863216877
+      }
+    },
+    {
+      "input": {
+        "flags": 4055013666,
+        "currentSpeed": 86.13018035888672,
+        "rate": 17.28105354309082,
+        "stopDistance": 85.1236343383789,
+        "thresholdDistance": 96.04589080810547,
+        "desiredSpeed": 77.94440460205078,
+        "delta": 0.09071873128414154,
+        "lookaheadSpeed": 103.08187103271484,
+        "lookaheadDistance": -16.57861328125,
+        "storedLimitSpeed": 130.6609649658203,
+        "storedLimitDistance": 108.5044937133789
+      },
+      "expected": {
+        "flags": 4054980899,
+        "targetSpeed": 0.0,
+        "speedChange": 1.5677152872085571
+      }
+    },
+    {
+      "input": {
+        "flags": 3968586312,
+        "currentSpeed": 52.2740592956543,
+        "rate": 29.32463836669922,
+        "stopDistance": 110.13836669921875,
+        "thresholdDistance": 72.45606231689453,
+        "desiredSpeed": 167.46051025390625,
+        "delta": 0.029262972995638847,
+        "lookaheadSpeed": 115.61427307128906,
+        "lookaheadDistance": 102.7144775390625,
+        "storedLimitSpeed": 55.66850662231445,
+        "storedLimitDistance": -2.9134418964385986
+      },
+      "expected": {
+        "flags": 3968488009,
+        "targetSpeed": 0.0,
+        "speedChange": 0.8581261038780212
+      }
+    },
+    {
+      "input": {
+        "flags": 2648298149,
+        "currentSpeed": 26.55267333984375,
+        "rate": 3.2867140769958496,
+        "stopDistance": 85.2092056274414,
+        "thresholdDistance": 136.5775604248047,
+        "desiredSpeed": 143.36573791503906,
+        "delta": 0.047434594482183456,
+        "lookaheadSpeed": 119.43669128417969,
+        "lookaheadDistance": 153.01539611816406,
+        "storedLimitSpeed": 84.48747253417969,
+        "storedLimitDistance": 64.83275604248047
+      },
+      "expected": {
+        "flags": 2648199845,
+        "targetSpeed": 0.0,
+        "speedChange": 0.15590395033359528
+      }
+    },
+    {
+      "input": {
+        "flags": 838277377,
+        "currentSpeed": 59.525020599365234,
+        "rate": 9.721572875976562,
+        "stopDistance": 56.69199752807617,
+        "thresholdDistance": 44.139732360839844,
+        "desiredSpeed": 68.71525573730469,
+        "delta": 0.05987066775560379,
+        "lookaheadSpeed": 175.86497497558594,
+        "lookaheadDistance": 11.578835487365723,
+        "storedLimitSpeed": 180.218994140625,
+        "storedLimitDistance": 57.99468994140625
+      },
+      "expected": {
+        "flags": 838211841,
+        "targetSpeed": 0.0,
+        "speedChange": 0.5820370316505432
+      }
+    },
+    {
+      "input": {
+        "flags": 1591730573,
+        "currentSpeed": 87.69525146484375,
+        "rate": 10.056764602661133,
+        "stopDistance": 65.05181884765625,
+        "thresholdDistance": 89.52289581298828,
+        "desiredSpeed": 143.29331970214844,
+        "delta": 0.07817245274782181,
+        "lookaheadSpeed": 164.3459014892578,
+        "lookaheadDistance": 15.98083782196045,
+        "storedLimitSpeed": 132.14419555664062,
+        "storedLimitDistance": 64.63015747070312
+      },
+      "expected": {
+        "flags": 1591632269,
+        "targetSpeed": 0.0,
+        "speedChange": 0.7861619591712952
+      }
+    },
+    {
+      "input": {
+        "flags": 1230969629,
+        "currentSpeed": 17.661842346191406,
+        "rate": 19.500614166259766,
+        "stopDistance": 26.97219467163086,
+        "thresholdDistance": 122.77702331542969,
+        "desiredSpeed": 165.8952178955078,
+        "delta": 0.009454093873500824,
+        "lookaheadSpeed": 151.0721893310547,
+        "lookaheadDistance": 163.8177490234375,
+        "storedLimitSpeed": 25.54036521911621,
+        "storedLimitDistance": 74.27412414550781
+      },
+      "expected": {
+        "flags": 1230904093,
+        "targetSpeed": 0.0,
+        "speedChange": 0.18436063826084137
+      }
+    },
+    {
+      "input": {
+        "flags": 3043289568,
+        "currentSpeed": 84.31884765625,
+        "rate": 22.180519104003906,
+        "stopDistance": 19.70606803894043,
+        "thresholdDistance": 44.3850212097168,
+        "desiredSpeed": 4.099449157714844,
+        "delta": 0.06143698841333389,
+        "lookaheadSpeed": 63.20389175415039,
+        "lookaheadDistance": 59.672080993652344,
+        "storedLimitSpeed": 48.217350006103516,
+        "storedLimitDistance": 119.39622497558594
+      },
+      "expected": {
+        "flags": 3043256801,
+        "targetSpeed": 0.0,
+        "speedChange": 1.3627042770385742
+      }
+    },
+    {
+      "input": {
+        "flags": 125587435,
+        "currentSpeed": 90.20451354980469,
+        "rate": 19.147619247436523,
+        "stopDistance": 17.093000411987305,
+        "thresholdDistance": 28.60804557800293,
+        "desiredSpeed": 73.98429107666016,
+        "delta": 0.047872986644506454,
+        "lookaheadSpeed": 119.69094848632812,
+        "lookaheadDistance": 30.2835693359375,
+        "storedLimitSpeed": 109.58729553222656,
+        "storedLimitDistance": 64.33348846435547
+      },
+      "expected": {
+        "flags": 125587435,
+        "targetSpeed": 0.0,
+        "speedChange": 0.9166536927223206
+      }
+    },
+    {
+      "input": {
+        "flags": 3788598170,
+        "currentSpeed": 64.28839111328125,
+        "rate": 27.851675033569336,
+        "stopDistance": 34.73716354370117,
+        "thresholdDistance": 3.901796579360962,
+        "desiredSpeed": 112.7364501953125,
+        "delta": 0.026982661336660385,
+        "lookaheadSpeed": 135.610107421875,
+        "lookaheadDistance": 101.8615951538086,
+        "storedLimitSpeed": 40.161842346191406,
+        "storedLimitDistance": 61.44603729248047
+      },
+      "expected": {
+        "flags": 3788532635,
+        "targetSpeed": 0.0,
+        "speedChange": 0.7515122890472412
+      }
+    },
+    {
+      "input": {
+        "flags": 2776743874,
+        "currentSpeed": 0.0,
+        "rate": 0.5495320558547974,
+        "stopDistance": -11.73369312286377,
+        "thresholdDistance": 11.059159278869629,
+        "desiredSpeed": 198.78851318359375,
+        "delta": 0.04680069535970688,
+        "lookaheadSpeed": 196.40562438964844,
+        "lookaheadDistance": 59.27003479003906,
+        "storedLimitSpeed": 44.53513717651367,
+        "storedLimitDistance": 128.36903381347656
+      },
+      "expected": {
+        "flags": 2776743874,
+        "targetSpeed": 44.53513717651367,
+        "speedChange": 0.025718482211232185
+      }
+    },
+    {
+      "input": {
+        "flags": 4142178028,
+        "currentSpeed": 79.5550308227539,
+        "rate": 17.59309959411621,
+        "stopDistance": 76.23448944091797,
+        "thresholdDistance": 50.3411750793457,
+        "desiredSpeed": 190.9960174560547,
+        "delta": 0.054516732692718506,
+        "lookaheadSpeed": 42.62201690673828,
+        "lookaheadDistance": 16.155574798583984,
+        "storedLimitSpeed": 140.36056518554688,
+        "storedLimitDistance": -2.3359365463256836
+      },
+      "expected": {
+        "flags": 4142178028,
+        "targetSpeed": 42.62201690673828,
+        "speedChange": 0.9591183066368103
+      }
+    },
+    {
+      "input": {
+        "flags": 575540087,
+        "currentSpeed": 39.11458206176758,
+        "rate": 15.624802589416504,
+        "stopDistance": 108.91699981689453,
+        "thresholdDistance": 51.575538635253906,
+        "desiredSpeed": 133.3458709716797,
+        "delta": 0.0920340046286583,
+        "lookaheadSpeed": 102.74418640136719,
+        "lookaheadDistance": 138.99920654296875,
+        "storedLimitSpeed": 28.557292938232422,
+        "storedLimitDistance": 21.117799758911133
+      },
+      "expected": {
+        "flags": 575540086,
+        "targetSpeed": 28.557292938232422,
+        "speedChange": 1.4380131959915161
+      }
+    },
+    {
+      "input": {
+        "flags": 1238892971,
+        "currentSpeed": 71.27627563476562,
+        "rate": 14.254761695861816,
+        "stopDistance": 53.11817169189453,
+        "thresholdDistance": 111.00697326660156,
+        "desiredSpeed": 129.9590301513672,
+        "delta": 0.09712408483028412,
+        "lookaheadSpeed": 32.25161361694336,
+        "lookaheadDistance": 141.90635681152344,
+        "storedLimitSpeed": 86.8407974243164,
+        "storedLimitDistance": 30.734146118164062
+      },
+      "expected": {
+        "flags": 1238892971,
+        "targetSpeed": 0.0,
+        "speedChange": 1.3844807147979736
+      }
+    },
+    {
+      "input": {
+        "flags": 3277673792,
+        "currentSpeed": 18.230554580688477,
+        "rate": 4.5142693519592285,
+        "stopDistance": 126.23443603515625,
+        "thresholdDistance": 94.25048828125,
+        "desiredSpeed": 37.097599029541016,
+        "delta": 0.047204967588186264,
+        "lookaheadSpeed": 159.14114379882812,
+        "lookaheadDistance": -3.142775774002075,
+        "storedLimitSpeed": 194.009521484375,
+        "storedLimitDistance": 36.981204986572266
+      },
+      "expected": {
+        "flags": 3277673792,
+        "targetSpeed": 37.097599029541016,
+        "speedChange": 0.21309593319892883
+      }
+    },
+    {
+      "input": {
+        "flags": 1762709943,
+        "currentSpeed": 32.37856674194336,
+        "rate": 27.877975463867188,
+        "stopDistance": 55.2395133972168,
+        "thresholdDistance": 27.933425903320312,
+        "desiredSpeed": 74.07684326171875,
+        "delta": 0.003123285947367549,
+        "lookaheadSpeed": 12.095952987670898,
+        "lookaheadDistance": 51.514041900634766,
+        "storedLimitSpeed": 108.33246612548828,
+        "storedLimitDistance": 110.9853286743164
+      },
+      "expected": {
+        "flags": 1762677175,
+        "targetSpeed": 0.0,
+        "speedChange": 0.08707088977098465
+      }
+    },
+    {
+      "input": {
+        "flags": 661402468,
+        "currentSpeed": 57.47935104370117,
+        "rate": 2.1131649017333984,
+        "stopDistance": 34.54301071166992,
+        "thresholdDistance": 5.995980262756348,
+        "desiredSpeed": 28.038105010986328,
+        "delta": 0.07540402561426163,
+        "lookaheadSpeed": 164.7913818359375,
+        "lookaheadDistance": 107.30786895751953,
+        "storedLimitSpeed": 47.4228401184082,
+        "storedLimitDistance": 83.44037628173828
+      },
+      "expected": {
+        "flags": 661402468,
+        "targetSpeed": 28.038105010986328,
+        "speedChange": 0.15934114158153534
+      }
+    },
+    {
+      "input": {
+        "flags": 1434049363,
+        "currentSpeed": 93.68344116210938,
+        "rate": 4.193398475646973,
+        "stopDistance": -11.032798767089844,
+        "thresholdDistance": 32.34975051879883,
+        "desiredSpeed": 2.779204845428467,
+        "delta": 0.0854979082942009,
+        "lookaheadSpeed": 97.74361419677734,
+        "lookaheadDistance": 72.0689926147461,
+        "storedLimitSpeed": 29.049102783203125,
+        "storedLimitDistance": 6.162430286407471
+      },
+      "expected": {
+        "flags": 1433951059,
+        "targetSpeed": 0.0,
+        "speedChange": 0.3585267961025238
+      }
+    },
+    {
+      "input": {
+        "flags": 4027767970,
+        "currentSpeed": 36.388587951660156,
+        "rate": 11.10142707824707,
+        "stopDistance": 130.53900146484375,
+        "thresholdDistance": 122.73656463623047,
+        "desiredSpeed": 77.44031524658203,
+        "delta": 4.96899192512501e-05,
+        "lookaheadSpeed": 174.6771240234375,
+        "lookaheadDistance": 101.39268493652344,
+        "storedLimitSpeed": 98.27656555175781,
+        "storedLimitDistance": 140.49391174316406
+      },
+      "expected": {
+        "flags": 4027767970,
+        "targetSpeed": 77.44031524658203,
+        "speedChange": 0.0005516289966180921
+      }
+    },
+    {
+      "input": {
+        "flags": 3194267429,
+        "currentSpeed": 11.572484970092773,
+        "rate": 8.939325332641602,
+        "stopDistance": 114.76742553710938,
+        "thresholdDistance": 90.4351577758789,
+        "desiredSpeed": 121.44983673095703,
+        "delta": 0.07427700608968735,
+        "lookaheadSpeed": 6.371269226074219,
+        "lookaheadDistance": 168.46160888671875,
+        "storedLimitSpeed": 103.41349792480469,
+        "storedLimitDistance": 6.3377909660339355
+      },
+      "expected": {
+        "flags": 3194234661,
+        "targetSpeed": 0.0,
+        "speedChange": 0.663986325263977
+      }
+    },
+    {
+      "input": {
+        "flags": 2281857229,
+        "currentSpeed": 55.931678771972656,
+        "rate": 17.283239364624023,
+        "stopDistance": 7.716268539428711,
+        "thresholdDistance": 124.96183776855469,
+        "desiredSpeed": 153.7557830810547,
+        "delta": 0.040461037307977676,
+        "lookaheadSpeed": 180.33355712890625,
+        "lookaheadDistance": 5.017106056213379,
+        "storedLimitSpeed": 171.54666137695312,
+        "storedLimitDistance": 1.3311491012573242
+      },
+      "expected": {
+        "flags": 2281857229,
+        "targetSpeed": 0.0,
+        "speedChange": 0.6992977857589722
+      }
+    },
+    {
+      "input": {
+        "flags": 455839423,
+        "currentSpeed": 0.0,
+        "rate": 24.442975997924805,
+        "stopDistance": -9.033967971801758,
+        "thresholdDistance": 72.70609283447266,
+        "desiredSpeed": 80.87936401367188,
+        "delta": 0.0007640646654181182,
+        "lookaheadSpeed": 117.33196258544922,
+        "lookaheadDistance": 134.42999267578125,
+        "storedLimitSpeed": 144.53277587890625,
+        "storedLimitDistance": 92.347412109375
+      },
+      "expected": {
+        "flags": 455741119,
+        "targetSpeed": 0.0,
+        "speedChange": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2945046550,
+        "currentSpeed": 27.519269943237305,
+        "rate": 8.258610725402832,
+        "stopDistance": -12.532525062561035,
+        "thresholdDistance": 119.43199920654297,
+        "desiredSpeed": 106.27392578125,
+        "delta": 0.09413908421993256,
+        "lookaheadSpeed": 42.140499114990234,
+        "lookaheadDistance": 37.07274627685547,
+        "storedLimitSpeed": 135.64471435546875,
+        "storedLimitDistance": 69.66650390625
+      },
+      "expected": {
+        "flags": 2944948247,
+        "targetSpeed": 0.0,
+        "speedChange": 0.7774580717086792
+      }
+    },
+    {
+      "input": {
+        "flags": 3788840339,
+        "currentSpeed": 3.0166003704071045,
+        "rate": 21.984439849853516,
+        "stopDistance": 72.55694580078125,
+        "thresholdDistance": 123.22801971435547,
+        "desiredSpeed": 52.46974182128906,
+        "delta": 0.09862255305051804,
+        "lookaheadSpeed": 151.53955078125,
+        "lookaheadDistance": 36.045692443847656,
+        "storedLimitSpeed": 143.957763671875,
+        "storedLimitDistance": 127.3110122680664
+      },
+      "expected": {
+        "flags": 3788774803,
+        "targetSpeed": 0.0,
+        "speedChange": 2.168161630630493
+      }
+    },
+    {
+      "input": {
+        "flags": 1332017109,
+        "currentSpeed": 3.079457998275757,
+        "rate": 2.6276657581329346,
+        "stopDistance": 23.550758361816406,
+        "thresholdDistance": 89.38115692138672,
+        "desiredSpeed": 190.1482696533203,
+        "delta": 0.07629125565290451,
+        "lookaheadSpeed": 29.709449768066406,
+        "lookaheadDistance": 58.30244064331055,
+        "storedLimitSpeed": 195.53973388671875,
+        "storedLimitDistance": 74.4766845703125
+      },
+      "expected": {
+        "flags": 1331984341,
+        "targetSpeed": 0.0,
+        "speedChange": 0.20046791434288025
+      }
+    },
+    {
+      "input": {
+        "flags": 1066376771,
+        "currentSpeed": 83.91307067871094,
+        "rate": 25.136747360229492,
+        "stopDistance": 145.8046112060547,
+        "thresholdDistance": 94.5310287475586,
+        "desiredSpeed": 78.84154510498047,
+        "delta": 0.03374892845749855,
+        "lookaheadSpeed": 166.04965209960938,
+        "lookaheadDistance": 60.06431198120117,
+        "storedLimitSpeed": 130.8567657470703,
+        "storedLimitDistance": 194.22364807128906
+      },
+      "expected": {
+        "flags": 1066278467,
+        "targetSpeed": 0.0,
+        "speedChange": 0.8483383059501648
+      }
+    },
+    {
+      "input": {
+        "flags": 4115275262,
+        "currentSpeed": 86.67456817626953,
+        "rate": 25.53925132751465,
+        "stopDistance": 109.6368179321289,
+        "thresholdDistance": 62.86477279663086,
+        "desiredSpeed": 163.63916015625,
+        "delta": 0.025118649005889893,
+        "lookaheadSpeed": 164.58465576171875,
+        "lookaheadDistance": 153.23684692382812,
+        "storedLimitSpeed": 128.13258361816406,
+        "storedLimitDistance": 5.345142364501953
+      },
+      "expected": {
+        "flags": 4115275262,
+        "targetSpeed": 128.13258361816406,
+        "speedChange": 0.6415114998817444
+      }
+    },
+    {
+      "input": {
+        "flags": 2794109523,
+        "currentSpeed": 2.7231502532958984,
+        "rate": 5.014714241027832,
+        "stopDistance": 51.35861587524414,
+        "thresholdDistance": 80.11192321777344,
+        "desiredSpeed": 31.027481079101562,
+        "delta": 0.08951304107904434,
+        "lookaheadSpeed": 137.75924682617188,
+        "lookaheadDistance": 173.18125915527344,
+        "storedLimitSpeed": 44.304840087890625,
+        "storedLimitDistance": 54.57709503173828
+      },
+      "expected": {
+        "flags": 2794076755,
+        "targetSpeed": 0.0,
+        "speedChange": 0.4488823115825653
+      }
+    },
+    {
+      "input": {
+        "flags": 2188816031,
+        "currentSpeed": 29.795793533325195,
+        "rate": 4.402301788330078,
+        "stopDistance": 87.83917236328125,
+        "thresholdDistance": 143.6200714111328,
+        "desiredSpeed": 95.08450317382812,
+        "delta": 0.09580395370721817,
+        "lookaheadSpeed": 77.91315460205078,
+        "lookaheadDistance": 137.83570861816406,
+        "storedLimitSpeed": 168.74436950683594,
+        "storedLimitDistance": -8.633907318115234
+      },
+      "expected": {
+        "flags": 2188783263,
+        "targetSpeed": 0.0,
+        "speedChange": 0.42175790667533875
+      }
+    },
+    {
+      "input": {
+        "flags": 1653022402,
+        "currentSpeed": 49.166290283203125,
+        "rate": 21.031038284301758,
+        "stopDistance": -12.481788635253906,
+        "thresholdDistance": 90.27163696289062,
+        "desiredSpeed": 146.98326110839844,
+        "delta": 0.01902199164032936,
+        "lookaheadSpeed": 199.8119354248047,
+        "lookaheadDistance": 196.27041625976562,
+        "storedLimitSpeed": 25.705718994140625,
+        "storedLimitDistance": 175.6996612548828
+      },
+      "expected": {
+        "flags": 1653022402,
+        "targetSpeed": 25.705718994140625,
+        "speedChange": 0.0950852558016777
+      }
+    },
+    {
+      "input": {
+        "flags": 909601871,
+        "currentSpeed": 14.918457984924316,
+        "rate": 2.1360373497009277,
+        "stopDistance": -13.365462303161621,
+        "thresholdDistance": 49.06599426269531,
+        "desiredSpeed": 87.129638671875,
+        "delta": 0.07861368358135223,
+        "lookaheadSpeed": 54.97002410888672,
+        "lookaheadDistance": 20.399991989135742,
+        "storedLimitSpeed": 162.77073669433594,
+        "storedLimitDistance": 103.50899505615234
+      },
+      "expected": {
+        "flags": 909536335,
+        "targetSpeed": 0.0,
+        "speedChange": 0.1679217666387558
+      }
+    },
+    {
+      "input": {
+        "flags": 4287403662,
+        "currentSpeed": 80.15956115722656,
+        "rate": 14.689876556396484,
+        "stopDistance": 62.18400573730469,
+        "thresholdDistance": 74.43682861328125,
+        "desiredSpeed": 12.443512916564941,
+        "delta": 0.026166846975684166,
+        "lookaheadSpeed": 87.15953826904297,
+        "lookaheadDistance": 92.33878326416016,
+        "storedLimitSpeed": 154.36900329589844,
+        "storedLimitDistance": 151.34671020507812
+      },
+      "expected": {
+        "flags": 4287403662,
+        "targetSpeed": 12.443512916564941,
+        "speedChange": 0.3843877613544464
+      }
+    },
+    {
+      "input": {
+        "flags": 2092947957,
+        "currentSpeed": 0.0,
+        "rate": 24.85158920288086,
+        "stopDistance": 49.755313873291016,
+        "thresholdDistance": 145.48924255371094,
+        "desiredSpeed": 77.78231811523438,
+        "delta": 0.028410468250513077,
+        "lookaheadSpeed": 122.95083618164062,
+        "lookaheadDistance": 8.318984031677246,
+        "storedLimitSpeed": 28.574974060058594,
+        "storedLimitDistance": -11.51928424835205
+      },
+      "expected": {
+        "flags": 2092849653,
+        "targetSpeed": 0.0,
+        "speedChange": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2575261212,
+        "currentSpeed": 31.369169235229492,
+        "rate": 19.587011337280273,
+        "stopDistance": -15.29821491241455,
+        "thresholdDistance": 73.17117309570312,
+        "desiredSpeed": 141.0396728515625,
+        "delta": 0.02892446517944336,
+        "lookaheadSpeed": 77.87054443359375,
+        "lookaheadDistance": 134.9052276611328,
+        "storedLimitSpeed": 50.99581527709961,
+        "storedLimitDistance": 113.0770263671875
+      },
+      "expected": {
+        "flags": 2575261212,
+        "targetSpeed": 50.99581527709961,
+        "speedChange": 0.2067519873380661
+      }
+    },
+    {
+      "input": {
+        "flags": 1361592588,
+        "currentSpeed": 49.213680267333984,
+        "rate": 14.534502983093262,
+        "stopDistance": 99.35504150390625,
+        "thresholdDistance": 67.04957580566406,
+        "desiredSpeed": 66.60499572753906,
+        "delta": 0.02720952406525612,
+        "lookaheadSpeed": 135.4632110595703,
+        "lookaheadDistance": 161.65835571289062,
+        "storedLimitSpeed": 28.6154727935791,
+        "storedLimitDistance": 38.16336441040039
+      },
+      "expected": {
+        "flags": 1361592588,
+        "targetSpeed": 28.6154727935791,
+        "speedChange": 0.39547690749168396
+      }
+    },
+    {
+      "input": {
+        "flags": 2191625271,
+        "currentSpeed": 71.26873016357422,
+        "rate": 22.59967613220215,
+        "stopDistance": 63.95353317260742,
+        "thresholdDistance": 27.918731689453125,
+        "desiredSpeed": 5.657212734222412,
+        "delta": 0.027395756915211678,
+        "lookaheadSpeed": 153.49972534179688,
+        "lookaheadDistance": 10.520771026611328,
+        "storedLimitSpeed": 154.221923828125,
+        "storedLimitDistance": -3.6516826152801514
+      },
+      "expected": {
+        "flags": 2191526967,
+        "targetSpeed": 0.0,
+        "speedChange": 0.6191352605819702
+      }
+    },
+    {
+      "input": {
+        "flags": 1634635843,
+        "currentSpeed": 71.34280395507812,
+        "rate": 15.798844337463379,
+        "stopDistance": 77.8740234375,
+        "thresholdDistance": 95.24077606201172,
+        "desiredSpeed": 32.0650634765625,
+        "delta": 0.08976498246192932,
+        "lookaheadSpeed": 85.38973236083984,
+        "lookaheadDistance": 31.925617218017578,
+        "storedLimitSpeed": 90.83536529541016,
+        "storedLimitDistance": 147.92190551757812
+      },
+      "expected": {
+        "flags": 1634603075,
+        "targetSpeed": 0.0,
+        "speedChange": 1.4181829690933228
+      }
+    },
+    {
+      "input": {
+        "flags": 1448916724,
+        "currentSpeed": 82.6852798461914,
+        "rate": 12.50642204284668,
+        "stopDistance": -3.3630595207214355,
+        "thresholdDistance": 34.087650299072266,
+        "desiredSpeed": 92.8209228515625,
+        "delta": 0.07289635390043259,
+        "lookaheadSpeed": 35.955055236816406,
+        "lookaheadDistance": 17.68936538696289,
+        "storedLimitSpeed": 33.1285400390625,
+        "storedLimitDistance": 12.95586109161377
+      },
+      "expected": {
+        "flags": 1448916724,
+        "targetSpeed": 33.1285400390625,
+        "speedChange": 0.9116725921630859
+      }
+    },
+    {
+      "input": {
+        "flags": 1084532062,
+        "currentSpeed": 48.66183090209961,
+        "rate": 26.17120361328125,
+        "stopDistance": 126.53752136230469,
+        "thresholdDistance": 31.045886993408203,
+        "desiredSpeed": 0.4276350736618042,
+        "delta": 0.07189275324344635,
+        "lookaheadSpeed": 20.20835304260254,
+        "lookaheadDistance": 21.686725616455078,
+        "storedLimitSpeed": 40.22383499145508,
+        "storedLimitDistance": 183.99473571777344
+      },
+      "expected": {
+        "flags": 1084532062,
+        "targetSpeed": 0.4276350736618042,
+        "speedChange": 1.8815199136734009
+      }
+    },
+    {
+      "input": {
+        "flags": 405015113,
+        "currentSpeed": 56.41149139404297,
+        "rate": 6.486562252044678,
+        "stopDistance": 140.00233459472656,
+        "thresholdDistance": 0.5208349823951721,
+        "desiredSpeed": 175.82131958007812,
+        "delta": 0.07313847541809082,
+        "lookaheadSpeed": 177.2451629638672,
+        "lookaheadDistance": 87.85749816894531,
+        "storedLimitSpeed": 25.355066299438477,
+        "storedLimitDistance": 102.01911926269531
+      },
+      "expected": {
+        "flags": 405015112,
+        "targetSpeed": 25.355066299438477,
+        "speedChange": 0.4744172692298889
+      }
+    },
+    {
+      "input": {
+        "flags": 4112866371,
+        "currentSpeed": 96.34375,
+        "rate": 6.639586448669434,
+        "stopDistance": 34.446083068847656,
+        "thresholdDistance": 118.13165283203125,
+        "desiredSpeed": 60.79975891113281,
+        "delta": 0.07742936164140701,
+        "lookaheadSpeed": 173.08535766601562,
+        "lookaheadDistance": 37.76911544799805,
+        "storedLimitSpeed": 8.228678703308105,
+        "storedLimitDistance": 40.584083557128906
+      },
+      "expected": {
+        "flags": 4112800835,
+        "targetSpeed": 0.0,
+        "speedChange": 0.5140989422798157
+      }
+    },
+    {
+      "input": {
+        "flags": 3602638780,
+        "currentSpeed": 28.93665885925293,
+        "rate": 11.932537078857422,
+        "stopDistance": 141.97659301757812,
+        "thresholdDistance": 33.84978485107422,
+        "desiredSpeed": 156.7018585205078,
+        "delta": 0.038144707679748535,
+        "lookaheadSpeed": 78.26747131347656,
+        "lookaheadDistance": 12.806988716125488,
+        "storedLimitSpeed": 121.46131896972656,
+        "storedLimitDistance": 5.041129112243652
+      },
+      "expected": {
+        "flags": 3602638780,
+        "targetSpeed": 78.26747131347656,
+        "speedChange": 0.4551631510257721
+      }
+    },
+    {
+      "input": {
+        "flags": 176578451,
+        "currentSpeed": 0.4600619971752167,
+        "rate": 15.649565696716309,
+        "stopDistance": 86.74809265136719,
+        "thresholdDistance": 147.90914916992188,
+        "desiredSpeed": 76.60639190673828,
+        "delta": 0.05783556029200554,
+        "lookaheadSpeed": 24.578706741333008,
+        "lookaheadDistance": 29.294384002685547,
+        "storedLimitSpeed": 181.9785919189453,
+        "storedLimitDistance": 118.1031265258789
+      },
+      "expected": {
+        "flags": 176578451,
+        "targetSpeed": 0.0,
+        "speedChange": 7.05566126271151e-05
+      }
+    },
+    {
+      "input": {
+        "flags": 619970699,
+        "currentSpeed": 0.0,
+        "rate": 14.067989349365234,
+        "stopDistance": 137.5953826904297,
+        "thresholdDistance": 133.06065368652344,
+        "desiredSpeed": 190.268310546875,
+        "delta": 0.07567206025123596,
+        "lookaheadSpeed": 199.61477661132812,
+        "lookaheadDistance": 187.72352600097656,
+        "storedLimitSpeed": 17.224576950073242,
+        "storedLimitDistance": 158.42930603027344
+      },
+      "expected": {
+        "flags": 619970699,
+        "targetSpeed": 0.0,
+        "speedChange": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3152362673,
+        "currentSpeed": 99.94617462158203,
+        "rate": 1.7832906246185303,
+        "stopDistance": -8.744942665100098,
+        "thresholdDistance": 22.37079429626465,
+        "desiredSpeed": 37.240848541259766,
+        "delta": 0.001899942522868514,
+        "lookaheadSpeed": 86.82266998291016,
+        "lookaheadDistance": 121.1714096069336,
+        "storedLimitSpeed": 175.9911651611328,
+        "storedLimitDistance": 14.847121238708496
+      },
+      "expected": {
+        "flags": 3152297137,
+        "targetSpeed": 0.0,
+        "speedChange": 0.0033881496638059616
+      }
+    },
+    {
+      "input": {
+        "flags": 2857359902,
+        "currentSpeed": 4.500542163848877,
+        "rate": 15.180569648742676,
+        "stopDistance": 40.682701110839844,
+        "thresholdDistance": 123.70999908447266,
+        "desiredSpeed": 197.99179077148438,
+        "delta": 0.06663821637630463,
+        "lookaheadSpeed": 81.92737579345703,
+        "lookaheadDistance": 77.69440460205078,
+        "storedLimitSpeed": 42.64665985107422,
+        "storedLimitDistance": 139.0849151611328
+      },
+      "expected": {
+        "flags": 2857261599,
+        "targetSpeed": 0.0,
+        "speedChange": 1.0116060972213745
+      }
+    },
+    {
+      "input": {
+        "flags": 3921690448,
+        "currentSpeed": 64.03997802734375,
+        "rate": 9.176222801208496,
+        "stopDistance": 4.1981425285339355,
+        "thresholdDistance": 99.86557006835938,
+        "desiredSpeed": 174.9515380859375,
+        "delta": 0.02727007493376732,
+        "lookaheadSpeed": 170.10108947753906,
+        "lookaheadDistance": -11.0543212890625,
+        "storedLimitSpeed": 8.100001335144043,
+        "storedLimitDistance": 75.7470703125
+      },
+      "expected": {
+        "flags": 3921690448,
+        "targetSpeed": 8.100001335144043,
+        "speedChange": 0.25023627281188965
+      }
+    },
+    {
+      "input": {
+        "flags": 125959099,
+        "currentSpeed": 51.40522766113281,
+        "rate": 23.381145477294922,
+        "stopDistance": 68.8393325805664,
+        "thresholdDistance": 35.920448303222656,
+        "desiredSpeed": 66.75174713134766,
+        "delta": 0.03384596109390259,
+        "lookaheadSpeed": 2.7739624977111816,
+        "lookaheadDistance": 143.22328186035156,
+        "storedLimitSpeed": 170.22154235839844,
+        "storedLimitDistance": 18.77418327331543
+      },
+      "expected": {
+        "flags": 125860795,
+        "targetSpeed": 0.0,
+        "speedChange": 0.7913573384284973
+      }
+    },
+    {
+      "input": {
+        "flags": 1662907203,
+        "currentSpeed": 32.55595397949219,
+        "rate": 14.398512840270996,
+        "stopDistance": -5.724212169647217,
+        "thresholdDistance": 12.426159858703613,
+        "desiredSpeed": 56.85991287231445,
+        "delta": 0.038998667150735855,
+        "lookaheadSpeed": 58.660160064697266,
+        "lookaheadDistance": 98.76001739501953,
+        "storedLimitSpeed": 82.38333129882812,
+        "storedLimitDistance": 184.8192596435547
+      },
+      "expected": {
+        "flags": 1662808899,
+        "targetSpeed": 0.0,
+        "speedChange": 0.5615227818489075
+      }
+    },
+    {
+      "input": {
+        "flags": 1726629666,
+        "currentSpeed": 99.70803833007812,
+        "rate": 9.675125122070312,
+        "stopDistance": 31.16229820251465,
+        "thresholdDistance": 146.84576416015625,
+        "desiredSpeed": 191.1133270263672,
+        "delta": 0.0005815173499286175,
+        "lookaheadSpeed": 112.32454681396484,
+        "lookaheadDistance": 30.33479881286621,
+        "storedLimitSpeed": 96.28724670410156,
+        "storedLimitDistance": -17.394723892211914
+      },
+      "expected": {
+        "flags": 1726629666,
+        "targetSpeed": 96.28724670410156,
+        "speedChange": 0.005626253318041563
+      }
+    },
+    {
+      "input": {
+        "flags": 1438866379,
+        "currentSpeed": 49.52460861206055,
+        "rate": 25.979110717773438,
+        "stopDistance": 119.21644592285156,
+        "thresholdDistance": 81.64932250976562,
+        "desiredSpeed": 61.17059326171875,
+        "delta": 0.08000227063894272,
+        "lookaheadSpeed": 155.89747619628906,
+        "lookaheadDistance": 162.9208526611328,
+        "storedLimitSpeed": 7.582810401916504,
+        "storedLimitDistance": 40.93149185180664
+      },
+      "expected": {
+        "flags": 1438800843,
+        "targetSpeed": 0.0,
+        "speedChange": 2.07838773727417
+      }
+    },
+    {
+      "input": {
+        "flags": 2510142647,
+        "currentSpeed": 65.55962371826172,
+        "rate": 11.296562194824219,
+        "stopDistance": -19.24715805053711,
+        "thresholdDistance": 3.5140600204467773,
+        "desiredSpeed": 11.888668060302734,
+        "delta": 0.09480582922697067,
+        "lookaheadSpeed": 86.96626281738281,
+        "lookaheadDistance": 114.39888763427734,
+        "storedLimitSpeed": 119.67391204833984,
+        "storedLimitDistance": 193.5524139404297
+      },
+      "expected": {
+        "flags": 2510044343,
+        "targetSpeed": 0.0,
+        "speedChange": 1.0709799528121948
+      }
+    },
+    {
+      "input": {
+        "flags": 2960697571,
+        "currentSpeed": 88.02293395996094,
+        "rate": 15.5952787399292,
+        "stopDistance": 123.62738037109375,
+        "thresholdDistance": 130.3759765625,
+        "desiredSpeed": 99.69615936279297,
+        "delta": 0.01363314688205719,
+        "lookaheadSpeed": 88.80945587158203,
+        "lookaheadDistance": -14.984307289123535,
+        "storedLimitSpeed": 160.86341857910156,
+        "storedLimitDistance": 64.75868225097656
+      },
+      "expected": {
+        "flags": 2960664803,
+        "targetSpeed": 0.0,
+        "speedChange": 0.21261271834373474
+      }
+    },
+    {
+      "input": {
+        "flags": 1277747342,
+        "currentSpeed": 13.390816688537598,
+        "rate": 14.19008731842041,
+        "stopDistance": 76.11300659179688,
+        "thresholdDistance": 137.0770263671875,
+        "desiredSpeed": 136.49227905273438,
+        "delta": 0.08373980224132538,
+        "lookaheadSpeed": 198.20457458496094,
+        "lookaheadDistance": 14.00044059753418,
+        "storedLimitSpeed": 26.819181442260742,
+        "storedLimitDistance": 50.854217529296875
+      },
+      "expected": {
+        "flags": 1277714575,
+        "targetSpeed": 0.0,
+        "speedChange": 1.1882750988006592
+      }
+    },
+    {
+      "input": {
+        "flags": 1483441259,
+        "currentSpeed": 0.0,
+        "rate": 29.513282775878906,
+        "stopDistance": 123.78748321533203,
+        "thresholdDistance": 146.07925415039062,
+        "desiredSpeed": 125.06707763671875,
+        "delta": 0.05548801273107529,
+        "lookaheadSpeed": 181.13197326660156,
+        "lookaheadDistance": 197.14015197753906,
+        "storedLimitSpeed": 82.33203125,
+        "storedLimitDistance": 16.681455612182617
+      },
+      "expected": {
+        "flags": 1483342955,
+        "targetSpeed": 0.0,
+        "speedChange": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3740583787,
+        "currentSpeed": 94.828369140625,
+        "rate": 17.177349090576172,
+        "stopDistance": 83.16593933105469,
+        "thresholdDistance": 59.707767486572266,
+        "desiredSpeed": 50.6822395324707,
+        "delta": 0.050734080374240875,
+        "lookaheadSpeed": 147.62525939941406,
+        "lookaheadDistance": 146.5007781982422,
+        "storedLimitSpeed": 184.12344360351562,
+        "storedLimitDistance": 35.30451202392578
+      },
+      "expected": {
+        "flags": 3740551019,
+        "targetSpeed": 0.0,
+        "speedChange": 0.8714770078659058
+      }
+    },
+    {
+      "input": {
+        "flags": 2055149501,
+        "currentSpeed": 50.36600112915039,
+        "rate": 14.75439167022705,
+        "stopDistance": 87.29801940917969,
+        "thresholdDistance": 129.7052764892578,
+        "desiredSpeed": 21.2376651763916,
+        "delta": 0.07694630324840546,
+        "lookaheadSpeed": 77.97926330566406,
+        "lookaheadDistance": 23.57102394104004,
+        "storedLimitSpeed": 20.03345489501953,
+        "storedLimitDistance": 88.9878921508789
+      },
+      "expected": {
+        "flags": 2055083965,
+        "targetSpeed": 0.0,
+        "speedChange": 1.1352958679199219
+      }
+    },
+    {
+      "input": {
+        "flags": 3908427242,
+        "currentSpeed": 3.5152053833007812,
+        "rate": 25.76984405517578,
+        "stopDistance": -3.6306724548339844,
+        "thresholdDistance": 53.98941421508789,
+        "desiredSpeed": 151.96408081054688,
+        "delta": 0.010968198999762535,
+        "lookaheadSpeed": 125.48780059814453,
+        "lookaheadDistance": -15.09790325164795,
+        "storedLimitSpeed": 37.31550979614258,
+        "storedLimitDistance": 131.44334411621094
+      },
+      "expected": {
+        "flags": 3908427242,
+        "targetSpeed": 37.31550979614258,
+        "speedChange": 0.05758035182952881
+      }
+    },
+    {
+      "input": {
+        "flags": 2118400473,
+        "currentSpeed": 83.2071533203125,
+        "rate": 27.23343276977539,
+        "stopDistance": 61.058074951171875,
+        "thresholdDistance": 82.16992950439453,
+        "desiredSpeed": 82.06787109375,
+        "delta": 0.00576808350160718,
+        "lookaheadSpeed": 183.6691131591797,
+        "lookaheadDistance": 92.2104263305664,
+        "storedLimitSpeed": 102.00715637207031,
+        "storedLimitDistance": 23.02729606628418
+      },
+      "expected": {
+        "flags": 2118400473,
+        "targetSpeed": 0.0,
+        "speedChange": 0.15708471834659576
+      }
+    },
+    {
+      "input": {
+        "flags": 179937409,
+        "currentSpeed": 28.510501861572266,
+        "rate": 23.251798629760742,
+        "stopDistance": 103.13587188720703,
+        "thresholdDistance": 91.0865478515625,
+        "desiredSpeed": 178.4055633544922,
+        "delta": 0.046081990003585815,
+        "lookaheadSpeed": 18.788970947265625,
+        "lookaheadDistance": 60.472923278808594,
+        "storedLimitSpeed": 136.55697631835938,
+        "storedLimitDistance": 122.09831237792969
+      },
+      "expected": {
+        "flags": 179839105,
+        "targetSpeed": 0.0,
+        "speedChange": 1.0714890956878662
+      }
+    },
+    {
+      "input": {
+        "flags": 505976928,
+        "currentSpeed": 40.42623519897461,
+        "rate": 1.2708523273468018,
+        "stopDistance": -2.7990100383758545,
+        "thresholdDistance": 42.713443756103516,
+        "desiredSpeed": 53.638187408447266,
+        "delta": 0.09564972668886185,
+        "lookaheadSpeed": 47.7380485534668,
+        "lookaheadDistance": 3.9797778129577637,
+        "storedLimitSpeed": 31.612340927124023,
+        "storedLimitDistance": 105.72940826416016
+      },
+      "expected": {
+        "flags": 505944161,
+        "targetSpeed": 0.0,
+        "speedChange": 0.12155667692422867
+      }
+    },
+    {
+      "input": {
+        "flags": 1030928744,
+        "currentSpeed": 79.65083312988281,
+        "rate": 17.53131675720215,
+        "stopDistance": 45.7049560546875,
+        "thresholdDistance": 101.30323791503906,
+        "desiredSpeed": 121.48828125,
+        "delta": 0.06444154679775238,
+        "lookaheadSpeed": 153.07479858398438,
+        "lookaheadDistance": 126.04324340820312,
+        "storedLimitSpeed": 129.4616241455078,
+        "storedLimitDistance": 129.1304168701172
+      },
+      "expected": {
+        "flags": 1030895977,
+        "targetSpeed": 0.0,
+        "speedChange": 1.1297451257705688
+      }
+    },
+    {
+      "input": {
+        "flags": 995510057,
+        "currentSpeed": 38.61320114135742,
+        "rate": 9.361091613769531,
+        "stopDistance": 58.47419738769531,
+        "thresholdDistance": 68.30599975585938,
+        "desiredSpeed": 111.17179107666016,
+        "delta": 0.08492040634155273,
+        "lookaheadSpeed": 29.95624542236328,
+        "lookaheadDistance": 5.613630294799805,
+        "storedLimitSpeed": 48.16262435913086,
+        "storedLimitDistance": 59.99652099609375
+      },
+      "expected": {
+        "flags": 995510057,
+        "targetSpeed": 0.0,
+        "speedChange": 0.7949476838111877
+      }
+    },
+    {
+      "input": {
+        "flags": 1099210165,
+        "currentSpeed": 55.83842849731445,
+        "rate": 10.969429016113281,
+        "stopDistance": -17.518909454345703,
+        "thresholdDistance": 117.01185607910156,
+        "desiredSpeed": 55.193214416503906,
+        "delta": 0.07903898507356644,
+        "lookaheadSpeed": 43.028221130371094,
+        "lookaheadDistance": -3.9413702487945557,
+        "storedLimitSpeed": 14.099315643310547,
+        "storedLimitDistance": 76.17820739746094
+      },
+      "expected": {
+        "flags": 1099177397,
+        "targetSpeed": 0.0,
+        "speedChange": 0.8670125603675842
+      }
+    },
+    {
+      "input": {
+        "flags": 1507167628,
+        "currentSpeed": 42.969120025634766,
+        "rate": 15.05791187286377,
+        "stopDistance": 91.34043884277344,
+        "thresholdDistance": 15.567646026611328,
+        "desiredSpeed": 135.98333740234375,
+        "delta": 0.01617666520178318,
+        "lookaheadSpeed": 84.45770263671875,
+        "lookaheadDistance": 64.20430755615234,
+        "storedLimitSpeed": 31.143014907836914,
+        "storedLimitDistance": 194.87477111816406
+      },
+      "expected": {
+        "flags": 1507167628,
+        "targetSpeed": 31.143014907836914,
+        "speedChange": 0.03637763112783432
+      }
+    },
+    {
+      "input": {
+        "flags": 1924754778,
+        "currentSpeed": 0.0,
+        "rate": 13.05282974243164,
+        "stopDistance": 0.14611516892910004,
+        "thresholdDistance": 28.135452270507812,
+        "desiredSpeed": 130.65367126464844,
+        "delta": 0.03943173214793205,
+        "lookaheadSpeed": 7.1761603355407715,
+        "lookaheadDistance": 167.63223266601562,
+        "storedLimitSpeed": 114.0077896118164,
+        "storedLimitDistance": 155.11497497558594
+      },
+      "expected": {
+        "flags": 1924754778,
+        "targetSpeed": 7.1761603355407715,
+        "speedChange": 0.006056790705770254
+      }
+    },
+    {
+      "input": {
+        "flags": 1524435298,
+        "currentSpeed": 62.80659484863281,
+        "rate": 24.381786346435547,
+        "stopDistance": 135.01119995117188,
+        "thresholdDistance": 14.460776329040527,
+        "desiredSpeed": 77.1346206665039,
+        "delta": 0.006859293673187494,
+        "lookaheadSpeed": 18.81049156188965,
+        "lookaheadDistance": 41.59296798706055,
+        "storedLimitSpeed": 19.487464904785156,
+        "storedLimitDistance": 90.75860595703125
+      },
+      "expected": {
+        "flags": 1524369763,
+        "targetSpeed": 0.0,
+        "speedChange": 0.16724182665348053
+      }
+    },
+    {
+      "input": {
+        "flags": 2151313298,
+        "currentSpeed": 8.02428913116455,
+        "rate": 25.401994705200195,
+        "stopDistance": 115.56005096435547,
+        "thresholdDistance": 140.5947723388672,
+        "desiredSpeed": 101.37185668945312,
+        "delta": 0.014075448736548424,
+        "lookaheadSpeed": 128.49777221679688,
+        "lookaheadDistance": 105.53170013427734,
+        "storedLimitSpeed": 103.52877044677734,
+        "storedLimitDistance": 156.9833984375
+      },
+      "expected": {
+        "flags": 2151313298,
+        "targetSpeed": 100.0,
+        "speedChange": 0.357544481754303
+      }
+    },
+    {
+      "input": {
+        "flags": 1349363203,
+        "currentSpeed": 93.59297180175781,
+        "rate": 28.873804092407227,
+        "stopDistance": 57.5109748840332,
+        "thresholdDistance": 71.61021423339844,
+        "desiredSpeed": 171.00950622558594,
+        "delta": 0.014988853596150875,
+        "lookaheadSpeed": 89.02953338623047,
+        "lookaheadDistance": 42.23434829711914,
+        "storedLimitSpeed": 87.74991607666016,
+        "storedLimitDistance": 21.280197143554688
+      },
+      "expected": {
+        "flags": 1349264899,
+        "targetSpeed": 0.0,
+        "speedChange": 0.4327852129936218
+      }
+    },
+    {
+      "input": {
+        "flags": 555288156,
+        "currentSpeed": 29.79945945739746,
+        "rate": 20.650754928588867,
+        "stopDistance": 104.1989517211914,
+        "thresholdDistance": 80.18988037109375,
+        "desiredSpeed": 162.38125610351562,
+        "delta": 0.07878685742616653,
+        "lookaheadSpeed": 142.2622528076172,
+        "lookaheadDistance": 56.74435806274414,
+        "storedLimitSpeed": 48.387062072753906,
+        "storedLimitDistance": 138.6945037841797
+      },
+      "expected": {
+        "flags": 555288156,
+        "targetSpeed": 48.387062072753906,
+        "speedChange": 0.41278111934661865
+      }
+    },
+    {
+      "input": {
+        "flags": 957841314,
+        "currentSpeed": 51.65967559814453,
+        "rate": 10.265891075134277,
+        "stopDistance": 140.56275939941406,
+        "thresholdDistance": 16.68416976928711,
+        "desiredSpeed": 90.41094207763672,
+        "delta": 0.0994112640619278,
+        "lookaheadSpeed": 197.68978881835938,
+        "lookaheadDistance": 112.45328521728516,
+        "storedLimitSpeed": 76.73927307128906,
+        "storedLimitDistance": 109.67933654785156
+      },
+      "expected": {
+        "flags": 957841314,
+        "targetSpeed": 76.73927307128906,
+        "speedChange": 1.020545244216919
+      }
+    },
+    {
+      "input": {
+        "flags": 1907760418,
+        "currentSpeed": 62.35432815551758,
+        "rate": 8.91487979888916,
+        "stopDistance": 56.25252914428711,
+        "thresholdDistance": 57.78316879272461,
+        "desiredSpeed": 68.36383819580078,
+        "delta": 0.05534017086029053,
+        "lookaheadSpeed": 125.57759094238281,
+        "lookaheadDistance": 64.02568054199219,
+        "storedLimitSpeed": 185.4689178466797,
+        "storedLimitDistance": 9.706034660339355
+      },
+      "expected": {
+        "flags": 1907760418,
+        "targetSpeed": 68.36383819580078,
+        "speedChange": 0.4933509826660156
+      }
+    },
+    {
+      "input": {
+        "flags": 293344041,
+        "currentSpeed": 26.53765106201172,
+        "rate": 28.376890182495117,
+        "stopDistance": 4.847908973693848,
+        "thresholdDistance": 24.148143768310547,
+        "desiredSpeed": 83.36125946044922,
+        "delta": 0.024120384827256203,
+        "lookaheadSpeed": 49.36310577392578,
+        "lookaheadDistance": 176.02621459960938,
+        "storedLimitSpeed": 104.6803207397461,
+        "storedLimitDistance": 169.310546875
+      },
+      "expected": {
+        "flags": 293344041,
+        "targetSpeed": 0.0,
+        "speedChange": 0.6844615340232849
+      }
+    },
+    {
+      "input": {
+        "flags": 665479658,
+        "currentSpeed": 85.16822814941406,
+        "rate": 18.570106506347656,
+        "stopDistance": 127.35296630859375,
+        "thresholdDistance": 78.3998794555664,
+        "desiredSpeed": 3.104727029800415,
+        "delta": 0.03499489277601242,
+        "lookaheadSpeed": 67.5940170288086,
+        "lookaheadDistance": 88.09725952148438,
+        "storedLimitSpeed": 134.7701416015625,
+        "storedLimitDistance": -7.3510003089904785
+      },
+      "expected": {
+        "flags": 665479658,
+        "targetSpeed": 3.104727029800415,
+        "speedChange": 0.6498588919639587
+      }
+    },
+    {
+      "input": {
+        "flags": 3927071640,
+        "currentSpeed": 0.9087130427360535,
+        "rate": 21.706745147705078,
+        "stopDistance": -3.3765740394592285,
+        "thresholdDistance": 131.30931091308594,
+        "desiredSpeed": 58.359046936035156,
+        "delta": 0.08526141196489334,
+        "lookaheadSpeed": 197.53106689453125,
+        "lookaheadDistance": 2.433120012283325,
+        "storedLimitSpeed": 69.30560302734375,
+        "storedLimitDistance": 53.53937911987305
+      },
+      "expected": {
+        "flags": 3927071640,
+        "targetSpeed": 58.359046936035156,
+        "speedChange": 1.8507477045059204
+      }
+    },
+    {
+      "input": {
+        "flags": 1593985617,
+        "currentSpeed": 99.8815689086914,
+        "rate": 0.35040321946144104,
+        "stopDistance": 12.661688804626465,
+        "thresholdDistance": 38.426780700683594,
+        "desiredSpeed": 198.3331756591797,
+        "delta": 0.0006605152157135308,
+        "lookaheadSpeed": 122.27471160888672,
+        "lookaheadDistance": 154.66880798339844,
+        "storedLimitSpeed": 111.71237182617188,
+        "storedLimitDistance": 48.613155364990234
+      },
+      "expected": {
+        "flags": 1593985617,
+        "targetSpeed": 0.0,
+        "speedChange": 0.00023144665465224534
+      }
+    },
+    {
+      "input": {
+        "flags": 420983843,
+        "currentSpeed": 0.0,
+        "rate": 29.16571044921875,
+        "stopDistance": 134.813720703125,
+        "thresholdDistance": 8.469816207885742,
+        "desiredSpeed": 146.91061401367188,
+        "delta": 0.07722549140453339,
+        "lookaheadSpeed": 152.7079315185547,
+        "lookaheadDistance": 47.0250129699707,
+        "storedLimitSpeed": 6.843157768249512,
+        "storedLimitDistance": 30.33072280883789
+      },
+      "expected": {
+        "flags": 420885539,
+        "targetSpeed": 0.0,
+        "speedChange": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 4257219821,
+        "currentSpeed": 42.452415466308594,
+        "rate": 22.57747459411621,
+        "stopDistance": 87.9426040649414,
+        "thresholdDistance": 112.59199523925781,
+        "desiredSpeed": 131.98446655273438,
+        "delta": 0.04532252997159958,
+        "lookaheadSpeed": 88.49736785888672,
+        "lookaheadDistance": 170.3288116455078,
+        "storedLimitSpeed": 15.183045387268066,
+        "storedLimitDistance": 74.33724975585938
+      },
+      "expected": {
+        "flags": 4257219821,
+        "targetSpeed": 0.0,
+        "speedChange": 0.46439722180366516
+      }
+    },
+    {
+      "input": {
+        "flags": 767186457,
+        "currentSpeed": 51.25505828857422,
+        "rate": 3.0809051990509033,
+        "stopDistance": 6.552083492279053,
+        "thresholdDistance": 27.588417053222656,
+        "desiredSpeed": 150.65579223632812,
+        "delta": 0.09796310216188431,
+        "lookaheadSpeed": 4.584907531738281,
+        "lookaheadDistance": 25.744483947753906,
+        "storedLimitSpeed": 112.20750427246094,
+        "storedLimitDistance": 31.531795501708984
+      },
+      "expected": {
+        "flags": 767186457,
+        "targetSpeed": 0.0,
+        "speedChange": 0.3018150329589844
+      }
+    }
+  ]
+}
