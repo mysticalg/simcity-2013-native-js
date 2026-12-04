@@ -479,5 +479,23 @@
   "limitations": [
     "Static binding evidence plus isolated original position-output execution; movement scheduling, field producer semantics, route attachment and live agent state are not established by the method table.",
     "Other method roles are unresolved and are not labelled as update, acceleration or lane-change functions without further evidence."
-  ]
+  ],
+  "updateDispatcher": {
+    "methodOffset": 148,
+    "function": "007368e0",
+    "innerUpdate": "00736080",
+    "innerUpdateCallSite": "00736942",
+    "prepareMethodOffset": 252,
+    "currentDeltaOffset": 668,
+    "previousDeltaOffset": 672,
+    "maximumStep": {
+      "address": "00d851a8",
+      "value": 0.10000000149011612
+    },
+    "minimumRemainder": {
+      "address": "00d26ab4",
+      "value": 1.52587890625e-05
+    },
+    "limitations": "Raw native time units; schedule/reference tests supply explicit no-op prepare and motion consumers. No live movement is claimed."
+  }
 }
