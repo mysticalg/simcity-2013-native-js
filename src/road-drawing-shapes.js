@@ -3,6 +3,26 @@
 // This is an internal geometry component, not a replacement road-input tool.
 const f=Math.fround,add=(a,b)=>f(a+b),sub=(a,b)=>f(a-b),mul=(a,b)=>f(a*b);
 const finite=n=>Number.isFinite(n)&&Number.isFinite(f(n));
+// Scoring loop 007c9e30..007c9f2c. Tangents are supplied after the native
+// endpoint lookup; endpoint-bit reversal applies to scoring, not stored basis.
+export function scoreNativeRoadAlignment(candidates,delta,normalizationEpsilon){
+  if(!Array.isArray(candidates)||!Array.isArray(delta)||delta.length!==3||!delta.every(finite)||!finite(normalizationEpsilon)||normalizationEpsilon<=0)throw Error('Invalid original alignment scoring inputs');
+  delta=delta.map(f);normalizationEpsilon=f(normalizationEpsilon);
+  let maximum=-3.4028234663852886e38,minimum=3.4028234663852886e38,mostAligned=-1,leastAligned=-1;
+  const scores=[];
+  for(const row of candidates){
+    if(!Number.isInteger(row.connection)||row.connection<0||row.connection>0x7fffffff||!Array.isArray(row.tangent)||row.tangent.length!==3||!row.tangent.every(finite))throw Error('Invalid original alignment tangent');
+    const t=row.tangent.map(f),square=add(add(mul(t[0],t[0]),mul(t[1],t[1])),mul(t[2],t[2]));
+    const inverse=f(1/f(Math.sqrt(add(square,normalizationEpsilon))));
+    const n=t.map(v=>{const result=mul(v,inverse);return row.connection&1?f(-result):result;});
+    const score=add(add(mul(n[2],delta[2]),mul(n[1],delta[1])),mul(n[0],delta[0]));
+    if(!finite(score))throw Error('Nonfinite original alignment score');
+    scores.push(score);
+    if(score>maximum){maximum=score;mostAligned=row.connection>>1;}
+    if(score<minimum){minimum=score;leastAligned=row.connection>>1;}
+  }
+  return {mostAligned,leastAligned,maximum,minimum,scores};
+}
 // 00609cd0 / 0060a160 and the ring termination in 007c9cb0. Encoded
 // connections retain their endpoint bit; adjacency is not sorted by angle.
 export function nativeRoadConnectionRing(nodeHeads,segments,nodeIndex){

@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {nativeRectangleRoadLines,resolveNativeRoadDrawingBasis,nativeRoadConnectionRing} from '../src/road-drawing-shapes.js';
+import {nativeRectangleRoadLines,resolveNativeRoadDrawingBasis,nativeRoadConnectionRing,scoreNativeRoadAlignment} from '../src/road-drawing-shapes.js';
 const fixture=JSON.parse(readFileSync(new URL('./fixtures/native-road-rectangle.json',import.meta.url),'utf8'));
 
 test('native node adjacency retains endpoint bits and source ordering for closed and terminated rings',()=>{
@@ -50,4 +50,13 @@ test('rectangle planning preserves inputs and guards invalid or nonfinite geomet
   nativeRectangleRoadLines(row.start,row.end,row.options);assert.deepEqual(row,before);
   for(const patch of[{minimumExtent:-1},{normalizationEpsilon:-1},{basis:[Infinity,1,0]},{constrain:1}])assert.throws(()=>nativeRectangleRoadLines(row.start,row.end,{...row.options,...patch}),/Invalid original/);
   assert.throws(()=>nativeRectangleRoadLines([0,0],[10,20],{...row.options,basis:[0,0,0],normalizationEpsilon:0}),/Nonfinite/);
+});
+
+test('junction alignment scores normalize source tangents and reverse incoming endpoint directions',()=>{
+ const rows=[{connection:4,tangent:[4,0,0]},{connection:7,tangent:[2,0,0]},{connection:8,tangent:[0,3,0]},{connection:10,tangent:[4,0,0]}];
+ const result=scoreNativeRoadAlignment(rows,[10,0,0],1e-8);
+ assert.equal(result.mostAligned,2);assert.equal(result.leastAligned,3);assert.deepEqual(result.scores,[10,-10,0,10]);
+ assert.equal(scoreNativeRoadAlignment([...rows].reverse(),[10,0,0],1e-8).mostAligned,5);
+ assert.equal(scoreNativeRoadAlignment([{connection:0,tangent:[0,0,3]}],[0,0,5],1e-8).maximum,5);
+ assert.throws(()=>scoreNativeRoadAlignment(rows,[Infinity,0,0],1e-8),/Invalid/);
 });
