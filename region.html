@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#143d52" />
-    <title>SimCity Â· Native browser development</title>
+    <title>SimCity · Native browser development</title>
     <link rel="icon" href="./assets/ui/r.png" />
     <link rel="stylesheet" href="./style.css?v=__SIMCITY_BUILD__" />
     <script type="importmap">
@@ -40,7 +40,7 @@
       <header>
         <img src="./assets/ui/logo.png" alt="SimCity" /><span class="city-name"
           >New city</span
-        ><span class="build">Multiplayer development Â· 0.2.2</span>
+        ><span class="build">Multiplayer development · 0.2.3</span>
         <div class="header-actions">
           <label><input id="autosave" type="checkbox" /> Autosave (5 min)</label
           ><button id="save">Save city</button
@@ -52,8 +52,8 @@
       </header>
       <section class="status" aria-label="City statistics">
         <div>
-          <small>TREASURY</small><strong id="cash">Â§50,000</strong
-          ><span id="budget">Â§0 / hour</span>
+          <small>TREASURY</small><strong id="cash">§50,000</strong
+          ><span id="budget">§0 / hour</span>
         </div>
         <div>
           <small>RESIDENTS</small><strong id="population">0</strong
@@ -71,11 +71,22 @@
           Connect a road to the regional entrance, then zone homes and jobs
           beside it.
         </p>
-        <div class="hint" id="tool-hint">Drag roads Â· Click or paint zones</div>
+        <div class="hint" id="tool-hint">Drag roads · Click or paint zones</div>
         <div id="road-options" hidden>
           <label for="road-type">Road type</label>
           <select id="road-type" aria-label="Road type"></select>
           <p class="small">Q / E or controller X: change road type.</p>
+        </div>
+        <label for="map-overlay">Map view</label>
+        <select id="map-overlay" aria-label="Map view">
+          <option value="0">City</option>
+          <option value="1">Groundwater terrain</option>
+          <option value="2">Soil</option>
+          <option value="3">Forest density</option>
+        </select>
+        <div id="map-legend" hidden role="status">
+          <span>Low</span><span class="map-ramp"></span><span>High</span>
+          <small>Original terrain field. Initial conditions; city consumption is not reflected.</small>
         </div>
         <label id="tax-label"
           >Tax rate <output id="tax-value">9%</output
@@ -92,27 +103,27 @@
         Regional entrance<span>Connect a road here</span>
       </div>
       <div id="toast" role="status">
-        Loading original buildings and materialsâ€¦
+        Loading original buildings and materials…
       </div>
       <div class="time">
-        <span id="clock">Day 1 Â· 08:00</span
-        ><button data-speed="0" aria-label="Pause simulation">â…¡</button
+        <span id="clock">Day 1 · 08:00</span
+        ><button data-speed="0" aria-label="Pause simulation">Ⅱ</button
         ><button
           data-speed="1"
           class="active"
           aria-label="Turtle speed"
           title="Turtle"
         >
-          1Ã—</button
+          1×</button
         ><button data-speed="3" aria-label="Llama speed" title="Llama">
-          3Ã—</button
+          3×</button
         ><button data-speed="10" aria-label="Cheetah speed" title="Cheetah">
-          10Ã—
+          10×
         </button>
       </div>
       <nav class="toolbar" aria-label="Build tools">
         <button data-tool="inspect" class="active" aria-label="Inspect city">
-          <span class="inspect-icon">âŒ–</span><span>Inspect</span
+          <span class="inspect-icon">⌖</span><span>Inspect</span
           ><kbd>0</kbd></button
         ><button data-tool="road">
           <img src="./assets/ui/roads.png" alt="" /><span>Roads</span
@@ -139,7 +150,7 @@
       </nav>
       <footer>
         <span id="pad">Keyboard & mouse</span
-        ><span>WASD pan Â· Wheel zoom Â· Middle drag orbit Â· Right drag pan</span
+        ><span>WASD pan · Wheel zoom · Middle drag orbit · Right drag pan</span
         ><a
           href="https://buymeacoffee.com/dhooksterm"
           target="_blank"
@@ -164,16 +175,16 @@
             Roads, zoning and basic services are playable. Full original
             simulation and visual fidelity are still in development.
           </p>
-          <p class="small" id="region-summary">Loading public regionsâ€¦</p>
+          <p class="small" id="region-summary">Loading public regions…</p>
           <label for="region-select">Choose a free public region</label
           ><select id="region-select" aria-label="Public region"></select>
           <label for="region-site">Choose a city site</label
           ><select id="region-site" aria-label="City site"></select
-          ><button id="play" class="primary" disabled>Connectingâ€¦</button>
+          ><button id="play" class="primary" disabled>Connecting…</button>
           <button
             id="preview"
             disabled
-            title="Read-only preview Â· controller X"
+            title="Read-only preview · controller X"
           >
             Preview site
           </button>
@@ -199,12 +210,12 @@
           </dd>
           <dt>Keyboard</dt>
           <dd>
-            0â€“7: tools. WASD: pan. Q / E: rotate service. Space: region clock
+            0–7: tools. WASD: pan. Q / E: rotate service. Space: region clock
             status. Escape: inspect.
           </dd>
           <dt>Control pad</dt>
           <dd>
-            Left stick: cursor. Right stick: pan. A: place / start road, A
+            M: map view. Left/right D-pad: map view. Left stick: cursor. Right stick: pan. A: place / start road, A
             again: end road. B: cancel. LB / RB: tools. D-pad up / down: zoom.
             On the region screen, X previews a site without claiming it. Start:
             pause your city. Back: Help. Y: save city. In Help, A / B closes, up

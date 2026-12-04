@@ -115,6 +115,13 @@ export class CityView {
     this.camera.updateProjectionMatrix();
     this.dirty = true;
   }
+  setOverlay(mode) {
+    if (![0, 1, 2, 3].includes(mode)) throw Error("Unknown terrain overlay");
+    this.overlayMode = mode;
+    const uniform = this.ground.material.userData.overlayUniform;
+    if (uniform) uniform.value = mode;
+    this.dirty = true;
+  }
   setTerrain(terrain, roads = [], material) {
     this.terrain = terrain;
     const size = 257,
@@ -159,6 +166,7 @@ export class CityView {
         vertexColors: true,
         roughness: 1,
       });
+    this.setOverlay(this.overlayMode ?? 0);
     this.ground.position.z = 0;
     if (!this.water) {
       this.water = new THREE.Mesh(

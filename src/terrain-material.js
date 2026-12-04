@@ -67,8 +67,11 @@ export async function terrainMaterial(layout, renderer) {
     for (const texture of [...details, eco, normals]) texture.dispose();
   });
   material.userData.sourceTextures = manifest.detailTextures;
+  const overlay = { value: 0 };
+  material.userData.overlayUniform = overlay;
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, {
+      scOverlay: overlay,
       scDirt: { value: details[0] },
       scGrass: { value: details[1] },
       scCliff: { value: details[2] },
@@ -102,6 +105,8 @@ export async function terrainMaterial(layout, renderer) {
 varying vec3 scWorld;
 uniform sampler2D scDirt,scGrass,scCliff,scSand,scEco,scNormals;
 uniform vec3 scOrigin;
+uniform float scOverlay;
+vec3 scOverlayColor;
 uniform vec4 scEcoInfo,scNormalInfo;`,
       )
       .replace(
@@ -109,6 +114,10 @@ uniform vec4 scEcoInfo,scNormalInfo;`,
         `#include <color_fragment>
 vec2 ecoUV=clamp((scWorld.xy-scEcoInfo.xy)/scEcoInfo.zw,0.0,1.0);
 vec3 ecoChannels=texture2D(scEco,ecoUV).rgb;
+// Original ecology channels; this readable palette is a presentation choice.
+float overlayAmount=scOverlay<1.5?ecoChannels.b:(scOverlay<2.5?ecoChannels.r:ecoChannels.g);
+vec3 overlayHigh=scOverlay<1.5?vec3(0.08,0.55,1.0):(scOverlay<2.5?vec3(1.0,0.64,0.13):vec3(0.15,0.9,0.3));
+scOverlayColor=mix(vec3(0.045,0.065,0.085),overlayHigh,overlayAmount);
 vec2 normalUV=clamp((scWorld.xy-scNormalInfo.xy+scNormalInfo.z*0.5)/(scNormalInfo.z*scNormalInfo.w),0.0,1.0);
 vec3 terrainNormal=normalize(texture2D(scNormals,normalUV).rgb*2.0-1.0);
 float flatness=clamp(terrainNormal.z,0.0,1.0);
@@ -128,12 +137,11 @@ vec3 cliffY=texture2D(scCliff,world.xz/40.0).rgb;
 diffuseColor.rgb=ground*weights.z+cliffX*weights.x+cliffY*weights.y;
 `,
       );
+    shader.fragmentShader = shader.fragmentShader.replace(
+      "#include <opaque_fragment>",
+      "if(scOverlay>0.5) outgoingLight=scOverlayColor;\n#include <opaque_fragment>",
+    );
   };
-  material.customProgramCacheKey = () => "simcity-original-terrain-v1";
-  material.addEventListener("dispose", () => {
-    eco.dispose();
-    normals.dispose();
-    for (const texture of details) texture.dispose();
-  });
+  material.customProgramCacheKey = () => "simcity-original-terrain-v2";
   return material;
 }

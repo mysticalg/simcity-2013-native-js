@@ -419,6 +419,16 @@ for (const choice of BUILDABLE_ROADS) {
   $("road-type").append(option);
 }
 $("road-type").onchange = () => { roadEntry = Number($("road-type").value); updateRoadChoice(); };
+function setMapOverlay(mode) {
+  view?.setOverlay(mode);
+  $("map-overlay").value = String(mode);
+  $("map-legend").hidden = mode === 0;
+  $("map-legend").style.setProperty("--map-color", ["", "#168dff", "#ffa321", "#26e64d"][mode]);
+}
+function cycleMapOverlay(direction = 1) {
+  setMapOverlay((Number($("map-overlay").value) + direction + 4) % 4);
+}
+$("map-overlay").onchange = () => setMapOverlay(Number($("map-overlay").value));
 function inspect(point) {
   const l = city.lots.find(
     (l) =>
@@ -556,6 +566,7 @@ window.addEventListener("keydown", (e) => {
   const k = Number(e.key);
   if (e.key.length === 1 && k >= 0 && k <= 7) setTool(tools[k]);
   if (e.key === "Escape") setTool("inspect");
+  if (e.code === "KeyM") cycleMapOverlay();
   if (e.code === "KeyQ") { if (tool === "road") cycleRoadChoice(); else rotation += Math.PI / 2; }
   if (e.code === "KeyE") { if (tool === "road") cycleRoadChoice(-1); else rotation -= Math.PI / 2; }
 });
@@ -809,6 +820,7 @@ function gamepad(dt) {
     $("help").click();
     return;
   }
+  if (input.pressed[14] || input.pressed[15]) cycleMapOverlay(input.pressed[15] ? 1 : -1);
   if (input.pressed[3]) $("save").click();
   view.pan(rx * dt * 220, -ry * dt * 220);
   if (input.down[12] || input.down[13]) {
