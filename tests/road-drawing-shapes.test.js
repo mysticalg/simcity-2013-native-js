@@ -120,3 +120,11 @@ test('native road search filters active generations and all eight classification
  assert.deepEqual(nativeRoadSearchCandidates(state,mask),[1,2,3,4,5]);state.generations[2]=3;
  assert.deepEqual(nativeRoadSearchCandidates(state,mask),[1,3,4,5]);
 });
+
+test('road classification filtering matches 80 original instruction runs',()=>{
+ const reference=JSON.parse(readFileSync(new URL('./fixtures/native-road-search-filter.json',import.meta.url),'utf8'));assert.equal(reference.cases.length,80);
+ for(const [i,row]of reference.cases.entries()){
+  const state={generations:row.generations,segments:new Map(row.identities.map((_,index)=>[index,{pathIndex:index}])),paths:new Map(row.identities.map((identity,index)=>[index,{identity}]))};
+  assert.deepEqual(nativeRoadSearchCandidates(state,row.mask),row.expected,'original road filter '+i);
+ }
+});
