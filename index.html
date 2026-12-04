@@ -64,7 +64,7 @@
       <header>
         <img src="./assets/ui/logo.png" alt="SimCity" /><span class="city-name"
           >New city</span
-        ><small id="creator-name"></small><span class="build">Multiplayer development · 0.2.52</span>
+        ><small id="creator-name"></small><span class="build">Multiplayer development · 0.2.53</span>
         <div class="header-actions">
           <label><input id="autosave" type="checkbox" /> Autosave (5 min)</label
           ><button id="save">Save city</button
@@ -91,6 +91,7 @@
         </div>
       </section>
       <aside id="tool-panel">
+        <nav id="construction-menu" aria-label="Construction categories"></nav>
         <h1 id="tool-title">Welcome, Mayor.</h1>
         <p id="tool-description">
           Connect a road to the regional entrance, then zone homes and jobs
@@ -121,7 +122,7 @@
         </div>
         <div id="building-options" hidden>
           <label for="building-category">Service category</label>
-          <select id="building-category" aria-label="Service category"></select>
+          <select id="building-category" aria-label="Service category"></select><div id="building-inventory" aria-label="Available buildings"></div>
           <div class="tool-choice-actions"><button id="category-previous" type="button" aria-label="Previous service category">← Category</button><button id="category-next" type="button" aria-label="Next service category">Category →</button></div>
           <label for="building-type">Choose a building or park</label>
           <select id="building-type" aria-label="Building or park"></select>

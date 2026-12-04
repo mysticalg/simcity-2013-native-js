@@ -530,6 +530,7 @@ function setTool(next) {
   lastPaint = "";
   for (const b of document.querySelectorAll("[data-tool]"))
     b.classList.toggle("active", b.dataset.tool === tool);
+  for(const b of document.querySelectorAll('[data-construction-tool]'))b.setAttribute('aria-pressed',String(b.dataset.constructionTool===tool&&(tool!=='civic'||b.dataset.category===civicCategory)));
   $("road-options").hidden = tool !== "road" || (shared && !mine);
   $("building-options").hidden = tool !== "civic" || (shared && !mine);
   updateRotationControls();
@@ -597,11 +598,20 @@ function populateCivicInventory(){
   if(!choices.some(asset=>asset.id===civicAssetId))civicAssetId=choices.find(asset=>asset.id===civicCategoryMemory.get(civicCategory))?.id??choices[0]?.id;
   selector.value=civicAssetId??'';$('building-category').value=civicCategory;
   $('building-previous').disabled=$('building-next').disabled=choices.length<2;
+  const inventory=$('building-inventory');inventory.replaceChildren();
+  for(const asset of choices){
+    const button=document.createElement('button');button.type='button';button.dataset.asset=asset.id;
+    button.setAttribute('aria-pressed',String(asset.id===civicAssetId));
+    if(asset.thumbnail){const image=document.createElement('img');image.src=assetUrl('./assets/'+asset.thumbnail);image.alt='';image.loading='lazy';button.append(image);}
+    const label=document.createElement('span');label.textContent=asset.name+' · §'+city.constructionCost(asset).toLocaleString();button.append(label);
+    button.onclick=()=>{civicAssetId=asset.id;lastPaint='';updateCivicChoice();view?.showGhost(null);if(started)sound('select');};inventory.append(button);
+  }
 }
 function setCivicCategory(category){
   if(!civicCategoryChoices.includes(category)||(shared&&!mine))return;
   civicCategoryMemory.set(civicCategory,civicAssetId);civicCategory=category;
   populateCivicInventory();lastPaint='';updateCivicChoice();view?.showGhost(null);if(started)sound('select');
+  for(const button of document.querySelectorAll('[data-category]'))button.setAttribute('aria-pressed',String(button.dataset.category===category&&tool==='civic'));
 }
 function cycleCivicCategory(direction=1){setCivicCategory(civicCategoryChoices[(civicCategoryChoices.indexOf(civicCategory)+direction+civicCategoryChoices.length)%civicCategoryChoices.length]);}
 $('building-category').onchange=()=>setCivicCategory($('building-category').value);
@@ -630,6 +640,7 @@ $("building-previous").onclick=()=>cycleCivicChoice(-1);
 $("building-next").onclick=()=>cycleCivicChoice(1);
 function civicHint(asset){return `§${city.constructionCost(asset).toLocaleString()} construction · §${asset.upkeep.toLocaleString()} / hour`;}
 function updateCivicChoice(){
+  for(const button of document.querySelectorAll('#building-inventory [data-asset]'))button.setAttribute('aria-pressed',String(button.dataset.asset===civicAssetId));
   const asset=civicAsset();if(!asset)return;
   $("building-type").value=asset.id;
   civicCategoryMemory.set(civicCategory,asset.id);
@@ -1388,6 +1399,10 @@ function frame(now) {
     city.developmentPolicy=1;city.maintenancePolicy=1;
     for(const category of civicCategoryChoices){const option=document.createElement('option');option.value=category;option.textContent=category;$('building-category').append(option);}
     populateCivicInventory();
+    for(const [label,target,category] of [['Roads','road'],['Homes','r'],['Shops','c'],['Industry','i'],['Power','power'],['Water','water'],...civicCategoryChoices.map(category=>[category,'civic',category])]){
+      const button=document.createElement('button');button.type='button';button.textContent=label;button.dataset.constructionTool=target;if(category)button.dataset.category=category;button.setAttribute('aria-pressed','false');
+      button.onclick=()=>{if(shared&&!mine){toast('Open an editable city to build.');return;}setTool(target);if(category)setCivicCategory(category);};$('construction-menu').append(button);
+    }
     view = new CityView(canvas, catalog);
     if (!shared) await (modelsReady = view.load());
     view.sync(city);
