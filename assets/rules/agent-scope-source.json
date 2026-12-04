@@ -1,0 +1,2859 @@
+{
+  "format": 1,
+  "flag": 33554432,
+  "textPackage": "HeroesAndVillains-Scripts_257365692.package",
+  "compiledSource": {
+    "package": "HeroesAndVillains-Scripts_277156632.package",
+    "tgi": "08068aeb:40800201:8a65f150",
+    "sha256": "1ade27c70f180eb29dc5361ae859794b49c6bc77c9b4d185a498431023e3302e"
+  },
+  "matches": [
+    {
+      "rule": "534d2ae1",
+      "name": "HeroBase_MaxisManReturn",
+      "flags": 33554432,
+      "aecTgi": "08068aec:40800201:2ec2f2f2",
+      "aecSha256": "b279745733ca20459256d9e266893c5489b33b9f032a3910816789cab1c36556",
+      "commands": [
+        {
+          "resource": "MaxisMan",
+          "mode": "in",
+          "count": 1,
+          "sourceLine": 85
+        }
+      ],
+      "operands": [
+        {
+          "resource": 629268551,
+          "input": 1,
+          "output": 0
+        }
+      ],
+      "byteOffset": 6713
+    },
+    {
+      "rule": "f1b3f9c6",
+      "name": "HeroBase_MaxisManReturn_EmptyHeroPoints",
+      "flags": 33554432,
+      "aecTgi": "08068aec:40800201:2ec2f2f2",
+      "aecSha256": "b279745733ca20459256d9e266893c5489b33b9f032a3910816789cab1c36556",
+      "commands": [
+        {
+          "resource": "HeroPoints",
+          "mode": "in",
+          "count": 1,
+          "sourceLine": 95
+        }
+      ],
+      "operands": [
+        {
+          "resource": 2358228096,
+          "input": 1,
+          "output": 0
+        }
+      ],
+      "byteOffset": 6857
+    },
+    {
+      "rule": "dcc27449",
+      "name": "HeroBase_MaxisManReturn_EmptyHeroPoints_FromCriminals",
+      "flags": 33554432,
+      "aecTgi": "08068aec:40800201:2ec2f2f2",
+      "aecSha256": "b279745733ca20459256d9e266893c5489b33b9f032a3910816789cab1c36556",
+      "commands": [
+        {
+          "resource": "Criminal",
+          "mode": "in",
+          "count": 1,
+          "sourceLine": 102
+        }
+      ],
+      "operands": [
+        {
+          "resource": 504673986,
+          "input": 1,
+          "output": 0
+        }
+      ],
+      "byteOffset": 7001
+    },
+    {
+      "rule": "6cb6500e",
+      "name": "HeroBase_MaxisManReturn_ImprisonDrVu",
+      "flags": 33554432,
+      "aecTgi": "08068aec:40800201:2ec2f2f2",
+      "aecSha256": "b279745733ca20459256d9e266893c5489b33b9f032a3910816789cab1c36556",
+      "commands": [
+        {
+          "resource": "DrVu_Imprisoned",
+          "mode": "in",
+          "count": 1,
+          "sourceLine": 131
+        }
+      ],
+      "operands": [
+        {
+          "resource": 2851815543,
+          "input": 1,
+          "output": 0
+        }
+      ],
+      "byteOffset": 7577
+    },
+    {
+      "rule": "1a7bd5b3",
+      "name": "VillainGarage_DrVuReturn",
+      "flags": 33554432,
+      "aecTgi": "08068aec:40800201:3ef3df2d",
+      "aecSha256": "717679457362f390d3ba7b8f5c0f7d09e84a4e3b87fc53f32d1c217b2f0e713e",
+      "commands": [
+        {
+          "resource": "DrVu",
+          "mode": "in",
+          "count": 1,
+          "sourceLine": 66
+        }
+      ],
+      "operands": [
+        {
+          "resource": 2298126840,
+          "input": 1,
+          "output": 0
+        }
+      ],
+      "byteOffset": 42305
+    },
+    {
+      "rule": "49230168",
+      "name": "VillainGarage_DrVuReturn_SendXP",
+      "flags": 33554432,
+      "aecTgi": "08068aec:40800201:3ef3df2d",
+      "aecSha256": "717679457362f390d3ba7b8f5c0f7d09e84a4e3b87fc53f32d1c217b2f0e713e",
+      "commands": [
+        {
+          "resource": "VillainPoints",
+          "mode": "in",
+          "count": 1,
+          "sourceLine": 79
+        }
+      ],
+      "operands": [
+        {
+          "resource": 1515009107,
+          "input": 1,
+          "output": 0
+        }
+      ],
+      "byteOffset": 42593
+    },
+    {
+      "rule": "396d08a9",
+      "name": "HeroGarage_MaxisManReturn",
+      "flags": 33554432,
+      "aecTgi": "08068aec:40800201:3f4ffdfa",
+      "aecSha256": "2015b9edec78193094b4ffefb7051fb99bb6b32146d28694ea83e3a916ef5749",
+      "commands": [
+        {
+          "resource": "MaxisMan",
+          "mode": "in",
+          "count": 1,
+          "sourceLine": 51
+        }
+      ],
+      "operands": [
+        {
+          "resource": 629268551,
+          "input": 1,
+          "output": 0
+        }
+      ],
+      "byteOffset": 9077
+    },
+    {
+      "rule": "cace792e",
+      "name": "HeroGarage_MaxisManReturn_EmptyHeroPoints",
+      "flags": 33554432,
+      "aecTgi": "08068aec:40800201:3f4ffdfa",
+      "aecSha256": "2015b9edec78193094b4ffefb7051fb99bb6b32146d28694ea83e3a916ef5749",
+      "commands": [
+        {
+          "resource": "HeroPoints",
+          "mode": "in",
+          "count": 1,
+          "sourceLine": 57
+        }
+      ],
+      "operands": [
+        {
+          "resource": 2358228096,
+          "input": 1,
+          "output": 0
+        }
+      ],
+      "byteOffset": 9221
+    },
+    {
+      "rule": "954aef71",
+      "name": "HeroGarage_MaxisManReturn_EmptyHeroPoints_FromCriminals",
+      "flags": 33554432,
+      "aecTgi": "08068aec:40800201:3f4ffdfa",
+      "aecSha256": "2015b9edec78193094b4ffefb7051fb99bb6b32146d28694ea83e3a916ef5749",
+      "commands": [
+        {
+          "resource": "Criminal",
+          "mode": "in",
+          "count": 1,
+          "sourceLine": 64
+        }
+      ],
+      "operands": [
+        {
+          "resource": 504673986,
+          "input": 1,
+          "output": 0
+        }
+      ],
+      "byteOffset": 9365
+    },
+    {
+      "rule": "56789751",
+      "name": "HeroGarage_MaxisManReturn_TestDrVuImprisoned",
+      "flags": 33554432,
+      "aecTgi": "08068aec:40800201:3f4ffdfa",
+      "aecSha256": "2015b9edec78193094b4ffefb7051fb99bb6b32146d28694ea83e3a916ef5749",
+      "commands": [
+        {
+          "resource": "DrVu_Imprisoned",
+          "mode": "atLeast",
+          "count": 1,
+          "sourceLine": 86
+        }
+      ],
+      "operands": [
+        {
+          "resource": 2851815543,
+          "input": 1,
+          "output": 1
+        }
+      ],
+      "byteOffset": 9797
+    },
+    {
+      "rule": "8669ac18",
+      "name": "HeroReticulator_MaxisManReturn",
+      "flags": 33554432,
+      "aecTgi": "08068aec:40800201:570cb3c5",
+      "aecSha256": "491151ce9f95c9dd44cbbd23050185b925fba3cbf0bd3e3d3befe1b00c12fd78",
+      "commands": [
+        {
+          "resource": "MaxisMan",
+          "mode": "in",
+          "count": 1,
+          "sourceLine": 80
+        }
+      ],
+      "operands": [
+        {
+          "resource": 629268551,
+          "input": 1,
+          "output": 0
+        }
+      ],
+      "byteOffset": 13169
+    },
+    {
+      "rule": "b2d66f73",
+      "name": "HeroReticulator_MaxisManReturn_EmptyHeroPoints",
+      "flags": 33554432,
+      "aecTgi": "08068aec:40800201:570cb3c5",
+      "aecSha256": "491151ce9f95c9dd44cbbd23050185b925fba3cbf0bd3e3d3befe1b00c12fd78",
+      "commands": [
+        {
+          "resource": "HeroPoints",
+          "mode": "in",
+          "count": 1,
+          "sourceLine": 86
+        }
+      ],
+      "operands": [
+        {
+          "resource": 2358228096,
+          "input": 1,
+          "output": 0
+        }
+      ],
+      "byteOffset": 13313
+    },
+    {
+      "rule": "9bab09ee",
+      "name": "HeroReticulator_MaxisManReturn_TestDrVuImprisoned",
+      "flags": 33554432,
+      "aecTgi": "08068aec:40800201:570cb3c5",
+      "aecSha256": "491151ce9f95c9dd44cbbd23050185b925fba3cbf0bd3e3d3befe1b00c12fd78",
+      "commands": [
+        {
+          "resource": "DrVu_Imprisoned",
+          "mode": "atLeast",
+          "count": 1,
+          "sourceLine": 98
+        }
+      ],
+      "operands": [
+        {
+          "resource": 2851815543,
+          "input": 1,
+          "output": 1
+        }
+      ],
+      "byteOffset": 13601
+    },
+    {
+      "rule": "22ad259f",
+      "name": "VillainBase_DrVuReturn",
+      "flags": 33554432,
+      "aecTgi": "08068aec:40800201:573ad901",
+      "aecSha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7",
+      "commands": [
+        {
+          "resource": "DrVu",
+          "mode": "in",
+          "count": 1,
+          "sourceLine": 319
+        }
+      ],
+      "operands": [
+        {
+          "resource": 2298126840,
+          "input": 1,
+          "output": 0
+        }
+      ],
+      "byteOffset": 37469
+    },
+    {
+      "rule": "da48da30",
+      "name": "VillainBase_AbsorbCriminal_CheckAgent",
+      "flags": 33554432,
+      "aecTgi": "08068aec:40800201:573ad901",
+      "aecSha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7",
+      "commands": [
+        {
+          "resource": "Criminal",
+          "mode": "atLeast",
+          "count": 1,
+          "sourceLine": 337
+        }
+      ],
+      "operands": [
+        {
+          "resource": 504673986,
+          "input": 1,
+          "output": 1
+        }
+      ],
+      "byteOffset": 37901
+    },
+    {
+      "rule": "0a183f84",
+      "name": "VillainBase_AbsorbCriminalXP",
+      "flags": 33554432,
+      "aecTgi": "08068aec:40800201:573ad901",
+      "aecSha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7",
+      "commands": [
+        {
+          "resource": "CriminalXP",
+          "mode": "in",
+          "count": 1,
+          "sourceLine": 351
+        }
+      ],
+      "operands": [
+        {
+          "resource": 656078922,
+          "input": 1,
+          "output": 0
+        }
+      ],
+      "byteOffset": 38189
+    },
+    {
+      "rule": "1a65f588",
+      "name": "VillainBase_FightMaxisMan",
+      "flags": 33554432,
+      "aecTgi": "08068aec:40800201:573ad901",
+      "aecSha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7",
+      "commands": [
+        {
+          "resource": "MaxisMan",
+          "mode": "atLeast",
+          "count": 1,
+          "sourceLine": 444
+        }
+      ],
+      "operands": [
+        {
+          "resource": 629268551,
+          "input": 1,
+          "output": 1
+        }
+      ],
+      "byteOffset": 40637
+    },
+    {
+      "rule": "7f3acba8",
+      "name": "VillainBase_FightMaxisMan_Lose",
+      "flags": 33554432,
+      "aecTgi": "08068aec:40800201:573ad901",
+      "aecSha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7",
+      "commands": [
+        {
+          "resource": "DrVu_Imprisoned",
+          "mode": "out",
+          "count": 1,
+          "sourceLine": 452
+        }
+      ],
+      "operands": [
+        {
+          "resource": 2851815543,
+          "input": 0,
+          "output": 1
+        }
+      ],
+      "byteOffset": 40781
+    },
+    {
+      "rule": "acda8c72",
+      "name": "HeroEmergencyResponse_CrimeInProgress",
+      "flags": 33554432,
+      "aecTgi": "08068aec:40800201:766099d1",
+      "aecSha256": "6383d18d66847721ce73c3e66fd4ecb96e4d6fa82ab5d6871d5c2c6f854a3648",
+      "commands": [
+        {
+          "resource": "MaxisMan",
+          "mode": "atLeast",
+          "count": 1,
+          "sourceLine": 7
+        }
+      ],
+      "operands": [
+        {
+          "resource": 629268551,
+          "input": 1,
+          "output": 1
+        }
+      ],
+      "byteOffset": 14033
+    },
+    {
+      "rule": "a64e29e6",
+      "name": "HeroEmergencyResponse_Crime_DepositAtJail",
+      "flags": 33554432,
+      "aecTgi": "08068aec:40800201:766099d1",
+      "aecSha256": "6383d18d66847721ce73c3e66fd4ecb96e4d6fa82ab5d6871d5c2c6f854a3648",
+      "commands": [
+        {
+          "resource": "Criminal",
+          "mode": "atLeast",
+          "count": 1,
+          "sourceLine": 151
+        }
+      ],
+      "operands": [
+        {
+          "resource": 504673986,
+          "input": 1,
+          "output": 1
+        }
+      ],
+      "byteOffset": 21617
+    },
+    {
+      "rule": "19e10d32",
+      "name": "HeroVillain_HeroLeave",
+      "flags": 33554432,
+      "aecTgi": "08068aec:40800201:8c487cb7",
+      "aecSha256": "f68960c4a86a914aff7de1afe6dd7d9625121fb560a25d5ae513201d181fbbb1",
+      "commands": [
+        {
+          "resource": "MaxisMan",
+          "mode": "atLeast",
+          "count": 1,
+          "sourceLine": 140
+        }
+      ],
+      "operands": [
+        {
+          "resource": 629268551,
+          "input": 1,
+          "output": 1
+        }
+      ],
+      "byteOffset": 4049
+    },
+    {
+      "rule": "b960eb37",
+      "name": "HeroVillain_HeroLeave_TestGlobals",
+      "flags": 33554432,
+      "aecTgi": "08068aec:40800201:8c487cb7",
+      "aecSha256": "f68960c4a86a914aff7de1afe6dd7d9625121fb560a25d5ae513201d181fbbb1",
+      "commands": [
+        {
+          "resource": "MaxisMan",
+          "mode": "in",
+          "count": 1,
+          "sourceLine": 148
+        }
+      ],
+      "operands": [
+        {
+          "resource": 629268551,
+          "input": 1,
+          "output": 0
+        }
+      ],
+      "byteOffset": 4193
+    },
+    {
+      "rule": "40af39a5",
+      "name": "HeroVillain_HeroLeave_TestImprisoned",
+      "flags": 33554432,
+      "aecTgi": "08068aec:40800201:8c487cb7",
+      "aecSha256": "f68960c4a86a914aff7de1afe6dd7d9625121fb560a25d5ae513201d181fbbb1",
+      "commands": [
+        {
+          "resource": "DrVu_Imprisoned",
+          "mode": "in",
+          "count": 1,
+          "sourceLine": 155
+        }
+      ],
+      "operands": [
+        {
+          "resource": 2851815543,
+          "input": 1,
+          "output": 0
+        }
+      ],
+      "byteOffset": 4337
+    },
+    {
+      "rule": "314faf97",
+      "name": "HeroVillain_VillainLeave",
+      "flags": 33554432,
+      "aecTgi": "08068aec:40800201:8c487cb7",
+      "aecSha256": "f68960c4a86a914aff7de1afe6dd7d9625121fb560a25d5ae513201d181fbbb1",
+      "commands": [
+        {
+          "resource": "DrVu",
+          "mode": "atLeast",
+          "count": 1,
+          "sourceLine": 181
+        }
+      ],
+      "operands": [
+        {
+          "resource": 2298126840,
+          "input": 1,
+          "output": 1
+        }
+      ],
+      "byteOffset": 4961
+    },
+    {
+      "rule": "9329c5f2",
+      "name": "HeroVillain_VillainLeave_TestGlobals",
+      "flags": 33554432,
+      "aecTgi": "08068aec:40800201:8c487cb7",
+      "aecSha256": "f68960c4a86a914aff7de1afe6dd7d9625121fb560a25d5ae513201d181fbbb1",
+      "commands": [
+        {
+          "resource": "DrVu",
+          "mode": "in",
+          "count": 1,
+          "sourceLine": 189
+        }
+      ],
+      "operands": [
+        {
+          "resource": 2298126840,
+          "input": 1,
+          "output": 0
+        }
+      ],
+      "byteOffset": 5105
+    },
+    {
+      "rule": "3fb7cbed",
+      "name": "DrVu_ArriveAtHighTech",
+      "flags": 33554432,
+      "aecTgi": "08068aec:40800201:e4620285",
+      "aecSha256": "8ada066978e5fcae8b33a0262a6391c395716b55121939a387cdb89c1a7d2fe5",
+      "commands": [
+        {
+          "resource": "DrVu",
+          "mode": "atLeast",
+          "count": 1,
+          "sourceLine": 16
+        }
+      ],
+      "operands": [
+        {
+          "resource": 2298126840,
+          "input": 1,
+          "output": 1
+        }
+      ],
+      "byteOffset": 44345
+    },
+    {
+      "rule": "1231749c",
+      "name": "DrVu_HighTechReward_Profit_VuMobileBonus",
+      "flags": 33554432,
+      "aecTgi": "08068aec:40800201:e4620285",
+      "aecSha256": "8ada066978e5fcae8b33a0262a6391c395716b55121939a387cdb89c1a7d2fe5",
+      "commands": [
+        {
+          "resource": "Villain_Garage_Built",
+          "mode": "is",
+          "count": 1,
+          "sourceLine": 29
+        }
+      ],
+      "operands": [
+        {
+          "resource": 512934171,
+          "input": 1,
+          "output": -2
+        }
+      ],
+      "byteOffset": 44633
+    }
+  ],
+  "rules": {
+    "534d2ae1": {
+      "id": "534d2ae1",
+      "byteOffset": 6713,
+      "raw": [
+        1397566177,
+        33554432,
+        4294967295,
+        2444,
+        1,
+        2456,
+        1,
+        4294967295,
+        0,
+        2468,
+        2,
+        2492,
+        1,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        4055103942,
+        4294967295,
+        0,
+        1,
+        4055103942,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 629268551,
+            "input": 0,
+            "output": 1
+          }
+        ],
+        "nearby": [
+          {
+            "resource": 629268551,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 3275203686,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 4147144774,
+            "input": 999999,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "f1b3f9c6",
+      "onFailRule": "f1b3f9c6",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 1,
+      "fromBinOperations": [
+        {
+          "sourceScopeIndex": 3,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 3,
+          "writeMode": 0,
+          "targetOperationIndex": 1,
+          "sourceResource": 4147144774,
+          "rawSourceFlags": 3,
+          "rawTargetFlags": 3
+        }
+      ],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "f1b3f9c6": {
+      "id": "f1b3f9c6",
+      "byteOffset": 6857,
+      "raw": [
+        4055103942,
+        33554432,
+        4294967295,
+        4294967295,
+        0,
+        2500,
+        1,
+        4294967295,
+        0,
+        2512,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3703731273,
+        4294967295,
+        0,
+        1,
+        3703731273,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [
+          {
+            "resource": 2358228096,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 2358228096,
+            "input": 0,
+            "output": 1
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 0,
+      "maxApply": 0,
+      "onSuccessRule": "dcc27449",
+      "onFailRule": "dcc27449",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "dcc27449": {
+      "id": "dcc27449",
+      "byteOffset": 7001,
+      "raw": [
+        3703731273,
+        33554432,
+        4294967295,
+        4294967295,
+        0,
+        2524,
+        1,
+        4294967295,
+        0,
+        2536,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3036634909,
+        4294967295,
+        0,
+        1,
+        3036634909,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [
+          {
+            "resource": 504673986,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 2358228096,
+            "input": 0,
+            "output": 75
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 0,
+      "maxApply": 0,
+      "onSuccessRule": "b4ff5f1d",
+      "onFailRule": "b4ff5f1d",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "6cb6500e": {
+      "id": "6cb6500e",
+      "byteOffset": 7577,
+      "raw": [
+        1823887374,
+        33554432,
+        4294967295,
+        2660,
+        1,
+        2672,
+        1,
+        4294967295,
+        0,
+        2684,
+        1,
+        2696,
+        2,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 2851815543,
+            "input": 0,
+            "output": 999999
+          }
+        ],
+        "nearby": [
+          {
+            "resource": 2851815543,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 2851815543,
+            "input": 0,
+            "output": 999999
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "00000000",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 2,
+      "fromBinOperations": [
+        {
+          "sourceScopeIndex": 0,
+          "readRemainingCapacity": true,
+          "targetScopeIndex": 0,
+          "writeMode": 2,
+          "targetOperationIndex": 0,
+          "sourceResource": 2851815543,
+          "rawSourceFlags": 16,
+          "rawTargetFlags": 32
+        },
+        {
+          "sourceScopeIndex": 3,
+          "readRemainingCapacity": true,
+          "targetScopeIndex": 3,
+          "writeMode": 2,
+          "targetOperationIndex": 0,
+          "sourceResource": 2851815543,
+          "rawSourceFlags": 19,
+          "rawTargetFlags": 35
+        }
+      ],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "1a7bd5b3": {
+      "id": "1a7bd5b3",
+      "byteOffset": 42305,
+      "raw": [
+        444323251,
+        33554432,
+        4294967295,
+        4294967295,
+        0,
+        13828,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        3634504364,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [
+          {
+            "resource": 2298126840,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "d8a222ac",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "49230168": {
+      "id": "49230168",
+      "byteOffset": 42593,
+      "raw": [
+        1227030888,
+        33554432,
+        4294967295,
+        4294967295,
+        0,
+        13864,
+        1,
+        4294967295,
+        0,
+        13876,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2008482707,
+        4294967295,
+        0,
+        1,
+        2008482707,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [
+          {
+            "resource": 1515009107,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 1515009107,
+            "input": 0,
+            "output": 100
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 0,
+      "maxApply": 0,
+      "onSuccessRule": "77b70393",
+      "onFailRule": "77b70393",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "396d08a9": {
+      "id": "396d08a9",
+      "byteOffset": 9077,
+      "raw": [
+        963446953,
+        33554432,
+        4294967295,
+        4294967295,
+        0,
+        3124,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        3402529070,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [
+          {
+            "resource": 629268551,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "cace792e",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "cace792e": {
+      "id": "cace792e",
+      "byteOffset": 9221,
+      "raw": [
+        3402529070,
+        33554432,
+        4294967295,
+        4294967295,
+        0,
+        3136,
+        1,
+        4294967295,
+        0,
+        3148,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2504716145,
+        4294967295,
+        0,
+        1,
+        2504716145,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [
+          {
+            "resource": 2358228096,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 2358228096,
+            "input": 0,
+            "output": 1
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 0,
+      "maxApply": 0,
+      "onSuccessRule": "954aef71",
+      "onFailRule": "954aef71",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "954aef71": {
+      "id": "954aef71",
+      "byteOffset": 9365,
+      "raw": [
+        2504716145,
+        33554432,
+        4294967295,
+        4294967295,
+        0,
+        3160,
+        1,
+        4294967295,
+        0,
+        3172,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2281902005,
+        4294967295,
+        0,
+        1,
+        2281902005,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [
+          {
+            "resource": 504673986,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 2358228096,
+            "input": 0,
+            "output": 75
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 0,
+      "maxApply": 0,
+      "onSuccessRule": "88030fb5",
+      "onFailRule": "88030fb5",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "56789751": {
+      "id": "56789751",
+      "byteOffset": 9797,
+      "raw": [
+        1450743633,
+        33554432,
+        4294967295,
+        4294967295,
+        0,
+        3260,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        615685812,
+        4294967295,
+        0,
+        1,
+        1187550014,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [
+          {
+            "resource": 2851815543,
+            "input": 1,
+            "output": 1
+          }
+        ],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "24b29eb4",
+      "onFailRule": "46c8933e",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "8669ac18": {
+      "id": "8669ac18",
+      "byteOffset": 13169,
+      "raw": [
+        2255072280,
+        33554432,
+        4294967295,
+        4294967295,
+        0,
+        4740,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        3000397683,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [
+          {
+            "resource": 629268551,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "b2d66f73",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "b2d66f73": {
+      "id": "b2d66f73",
+      "byteOffset": 13313,
+      "raw": [
+        3000397683,
+        33554432,
+        4294967295,
+        4294967295,
+        0,
+        4752,
+        1,
+        4294967295,
+        0,
+        4764,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2448145448,
+        4294967295,
+        0,
+        1,
+        2448145448,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [
+          {
+            "resource": 2358228096,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 2358228096,
+            "input": 0,
+            "output": 1
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 0,
+      "maxApply": 0,
+      "onSuccessRule": "91ebbc28",
+      "onFailRule": "91ebbc28",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "9bab09ee": {
+      "id": "9bab09ee",
+      "byteOffset": 13601,
+      "raw": [
+        2611677678,
+        33554432,
+        4294967295,
+        4294967295,
+        0,
+        4796,
+        1,
+        4294967295,
+        0,
+        4808,
+        1,
+        4820,
+        1,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        400531395,
+        4294967295,
+        0,
+        1,
+        1179405805,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [
+          {
+            "resource": 2851815543,
+            "input": 1,
+            "output": 1
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 2851815543,
+            "input": 0,
+            "output": 999999
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "17df9fc3",
+      "onFailRule": "464c4ded",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 1,
+      "fromBinOperations": [
+        {
+          "sourceScopeIndex": 3,
+          "readRemainingCapacity": true,
+          "targetScopeIndex": 3,
+          "writeMode": 2,
+          "targetOperationIndex": 0,
+          "sourceResource": 2851815543,
+          "rawSourceFlags": 19,
+          "rawTargetFlags": 35
+        }
+      ],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "22ad259f": {
+      "id": "22ad259f",
+      "byteOffset": 37469,
+      "raw": [
+        581772703,
+        33554432,
+        4294967295,
+        12176,
+        1,
+        12188,
+        1,
+        4294967295,
+        0,
+        12200,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 2298126840,
+            "input": 0,
+            "output": 1
+          }
+        ],
+        "nearby": [
+          {
+            "resource": 2298126840,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 2129882965,
+            "input": 1,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "00000000",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "da48da30": {
+      "id": "da48da30",
+      "byteOffset": 37901,
+      "raw": [
+        3662207536,
+        33554432,
+        4294967295,
+        4294967295,
+        0,
+        12224,
+        1,
+        4294967295,
+        0,
+        12236,
+        2,
+        12260,
+        2,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        169361284,
+        4294967295,
+        0,
+        1,
+        1026510331,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [
+          {
+            "resource": 504673986,
+            "input": 1,
+            "output": 1
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 1225988111,
+            "input": 999999,
+            "output": 0
+          },
+          {
+            "resource": 3190558387,
+            "input": 999999,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "0a183f84",
+      "onFailRule": "3d2f4dfb",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 2,
+      "fromBinOperations": [
+        {
+          "sourceScopeIndex": 3,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 3,
+          "writeMode": 0,
+          "targetOperationIndex": 0,
+          "sourceResource": 1225988111,
+          "rawSourceFlags": 3,
+          "rawTargetFlags": 3
+        },
+        {
+          "sourceScopeIndex": 3,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 3,
+          "writeMode": 0,
+          "targetOperationIndex": 1,
+          "sourceResource": 3190558387,
+          "rawSourceFlags": 3,
+          "rawTargetFlags": 3
+        }
+      ],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "0a183f84": {
+      "id": "0a183f84",
+      "byteOffset": 38189,
+      "raw": [
+        169361284,
+        33554432,
+        4294967295,
+        4294967295,
+        0,
+        12288,
+        1,
+        4294967295,
+        0,
+        12300,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        1,
+        99530917,
+        4294967295,
+        0,
+        1,
+        2818767282,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [
+          {
+            "resource": 656078922,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 3190558387,
+            "input": 0,
+            "output": 50
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 0,
+      "maxApply": 0,
+      "onSuccessRule": "05eeb8a5",
+      "onFailRule": "a802f9b2",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "1a65f588": {
+      "id": "1a65f588",
+      "byteOffset": 40637,
+      "raw": [
+        442889608,
+        33554432,
+        4294967295,
+        12980,
+        1,
+        12992,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2134559656,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 2298126840,
+            "input": 1,
+            "output": 1
+          }
+        ],
+        "nearby": [
+          {
+            "resource": 629268551,
+            "input": 1,
+            "output": 1
+          }
+        ],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "7f3acba8",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "7f3acba8": {
+      "id": "7f3acba8",
+      "byteOffset": 40781,
+      "raw": [
+        2134559656,
+        33554432,
+        4294967295,
+        13004,
+        1,
+        13016,
+        1,
+        4294967295,
+        0,
+        13028,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        3481456549,
+        13040,
+        2,
+        1,
+        3481456549,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 2298126840,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "nearby": [
+          {
+            "resource": 2851815543,
+            "input": 0,
+            "output": 1
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 2129882965,
+            "input": 0,
+            "output": 1
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "cf82cfa5",
+      "onFailRule": "cf82cfa5",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [
+        {
+          "type": 132,
+          "flags": 0,
+          "value": 3698925310,
+          "parameter": 4294967295,
+          "poolOffset": 13040
+        },
+        {
+          "type": 134,
+          "flags": 1,
+          "value": 2317636828,
+          "parameter": 4294967295,
+          "poolOffset": 13052
+        }
+      ],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "acda8c72": {
+      "id": "acda8c72",
+      "byteOffset": 14033,
+      "raw": [
+        2900003954,
+        33554432,
+        4294967295,
+        4904,
+        1,
+        4916,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4928,
+        1,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1568947319,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 4123827660,
+            "input": 999999,
+            "output": 0
+          }
+        ],
+        "nearby": [
+          {
+            "resource": 629268551,
+            "input": 1,
+            "output": 1
+          }
+        ],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "5d843c77",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 1,
+      "fromBinOperations": [
+        {
+          "sourceScopeIndex": 0,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 0,
+          "writeMode": 0,
+          "targetOperationIndex": 0,
+          "sourceResource": 4123827660,
+          "rawSourceFlags": 0,
+          "rawTargetFlags": 0
+        }
+      ],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "a64e29e6": {
+      "id": "a64e29e6",
+      "byteOffset": 21617,
+      "raw": [
+        2790140390,
+        33554432,
+        4294967295,
+        4294967295,
+        0,
+        6740,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        3941814063,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [
+          {
+            "resource": 504673986,
+            "input": 1,
+            "output": 1
+          }
+        ],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "eaf34f2f",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "19e10d32": {
+      "id": "19e10d32",
+      "byteOffset": 4049,
+      "raw": [
+        434179378,
+        33554432,
+        4294967295,
+        4294967295,
+        0,
+        1748,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3110136631,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [
+          {
+            "resource": 629268551,
+            "input": 1,
+            "output": 1
+          }
+        ],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 0,
+      "maxApply": 0,
+      "onSuccessRule": "b960eb37",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "b960eb37": {
+      "id": "b960eb37",
+      "byteOffset": 4193,
+      "raw": [
+        3110136631,
+        33554432,
+        4294967295,
+        4294967295,
+        0,
+        1760,
+        1,
+        4294967295,
+        0,
+        1772,
+        2,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1085225381,
+        4294967295,
+        0,
+        1,
+        742262404,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [
+          {
+            "resource": 629268551,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 3622222446,
+            "input": 0,
+            "output": -1
+          },
+          {
+            "resource": 3275203686,
+            "input": 1,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "40af39a5",
+      "onFailRule": "2c3e0684",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "40af39a5": {
+      "id": "40af39a5",
+      "byteOffset": 4337,
+      "raw": [
+        1085225381,
+        33554432,
+        4294967295,
+        4294967295,
+        0,
+        1796,
+        1,
+        4294967295,
+        0,
+        1808,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [
+          {
+            "resource": 2851815543,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 2363444818,
+            "input": 0,
+            "output": 1
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "00000000",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "314faf97": {
+      "id": "314faf97",
+      "byteOffset": 4961,
+      "raw": [
+        827305879,
+        33554432,
+        4294967295,
+        4294967295,
+        0,
+        1892,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2468988402,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [
+          {
+            "resource": 2298126840,
+            "input": 1,
+            "output": 1
+          }
+        ],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 0,
+      "maxApply": 0,
+      "onSuccessRule": "9329c5f2",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "9329c5f2": {
+      "id": "9329c5f2",
+      "byteOffset": 5105,
+      "raw": [
+        2468988402,
+        33554432,
+        4294967295,
+        4294967295,
+        0,
+        1904,
+        1,
+        4294967295,
+        0,
+        1916,
+        2,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        1,
+        1703660463,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [
+          {
+            "resource": 2298126840,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 224205059,
+            "input": 0,
+            "output": -1
+          },
+          {
+            "resource": 2129882965,
+            "input": 1,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "00000000",
+      "onFailRule": "658bcbaf",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "3fb7cbed": {
+      "id": "3fb7cbed",
+      "byteOffset": 44345,
+      "raw": [
+        1069009901,
+        33554432,
+        4294967295,
+        14408,
+        1,
+        14420,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1832785563,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 3670813332,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "nearby": [
+          {
+            "resource": 2298126840,
+            "input": 1,
+            "output": 1
+          }
+        ],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "6d3e169b",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "1231749c": {
+      "id": "1231749c",
+      "byteOffset": 44633,
+      "raw": [
+        305231004,
+        33554432,
+        4294967295,
+        14444,
+        1,
+        14456,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        0,
+        90,
+        0,
+        1,
+        954490518,
+        4294967295,
+        0,
+        1,
+        954490518,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 3478285230,
+            "input": 0,
+            "output": 1
+          }
+        ],
+        "nearby": [
+          {
+            "resource": 512934171,
+            "input": 1,
+            "output": -2
+          }
+        ],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 0,
+      "maxApply": 90,
+      "onSuccessRule": "38e45e96",
+      "onFailRule": "38e45e96",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    }
+  },
+  "guardedMainOperandCensus": {
+    "package": "SimCity-Scripts_287520926.package",
+    "tgi": "08068aeb:40800200:622b9cd7",
+    "sha256": "a388e3c15080a4721e7d0047da180f6ee9f38292060c67892fa34b952564c381",
+    "unitRules": 28441,
+    "negativeInputRules": 809,
+    "negativeInputOperations": 843,
+    "values": {
+      "-6": 1,
+      "-2": 7,
+      "-1": 835
+    },
+    "decodedTables": {
+      "local": 512,
+      "global": 47,
+      "nearby": 284
+    },
+    "examples": [
+      {
+        "rule": "b0e0efca",
+        "byteOffset": 183125,
+        "flags": 0,
+        "table": "local",
+        "resource": 1400428281,
+        "input": -1,
+        "output": 0
+      },
+      {
+        "rule": "da2a8a0b",
+        "byteOffset": 184193,
+        "flags": 0,
+        "table": "local",
+        "resource": 1400428281,
+        "input": -1,
+        "output": 0
+      },
+      {
+        "rule": "2252e31f",
+        "byteOffset": 185261,
+        "flags": 0,
+        "table": "local",
+        "resource": 1400428281,
+        "input": -1,
+        "output": 0
+      },
+      {
+        "rule": "2e940238",
+        "byteOffset": 186329,
+        "flags": 0,
+        "table": "local",
+        "resource": 1400428281,
+        "input": -1,
+        "output": 0
+      },
+      {
+        "rule": "96050898",
+        "byteOffset": 187397,
+        "flags": 0,
+        "table": "local",
+        "resource": 1400428281,
+        "input": -1,
+        "output": 0
+      },
+      {
+        "rule": "86eb1761",
+        "byteOffset": 188465,
+        "flags": 0,
+        "table": "local",
+        "resource": 1400428281,
+        "input": -1,
+        "output": 0
+      }
+    ]
+  },
+  "limitations": [
+    "Only exact literal agent operand tables and the isolated scope flag are matched across installed revisions.",
+    "This does not prove all other fields or surrounding DLC behavior are unchanged.",
+    "An explicit bound transaction inventory is required; nearby-unit bins are not a fallback.",
+    "Creation, transport handlers, agent eligibility, dispatch, routes and automatic city traffic remain separate work."
+  ]
+}

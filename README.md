@@ -31,6 +31,8 @@ The SQL-backed hosted server supports public Cape Trinity, Sunrunner Bay and Whi
 - Wind plants and water towers include their original resource-backed tree slots and source tree models. These load only when needed and render in shared instanced batches; seasonal and terrain-wide forest behavior remains incomplete. [Tree recovery details](docs/original-lot-trees.md).
 - All assets used by the hosted runtime are bundled in this repository.
 
+The native rule interpreter now distinguishes carried transaction resources from nearby-building inventories, backed by 27 exact readable/compiled script matches. Original worker-return accounting runs against explicit arrival fixtures; autonomous commuting and motion remain unfinished. This engine work adds no live traffic or automatic saves. [Transaction recovery](docs/original-transactions.md).
+
 ## Recovered evidence and remaining limits
 
 The source is the installed **PC SimCity / SimCity (2013)** executable with file/product version **10.3.4.0**. The current version file records build `672506761`, changelist `997255`, April 24, 2026. A read-only recheck on December 4 found no changes in the 15 tracked extraction inputs or either located SimCity executable. This does not establish that every component or DLC is installed. Cities of Tomorrow data is present. This is separate from SimCity SNES and SimCity 4 projects.

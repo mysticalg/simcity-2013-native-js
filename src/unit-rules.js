@@ -2,12 +2,22 @@ import { countBinRule, runBinRule, INT32_MAX } from "./bin-rules.js";
 import { validateUnitEvents, prepareUnitEvents, emitUnitEvents } from "./unit-events.js";
 import { specializeResourceProperties } from "./resource-properties.js";
 const scopes = ["local", "nearby", "map", "global"];
+export const AGENT_RESOURCE_FLAG = 0x02000000;
+const agentScope = rule => rule.raw?.[1] === AGENT_RESOURCE_FLAG;
+const scopeName = (rule, scope) => scope === 'nearby' && agentScope(rule) ? 'agent' : scope;
+const scopeBins = (rule, context, scope) => context[scopeName(rule,scope)];
+function validateAgentScope(rule,context) {
+  if (agentScope(rule) && (typeof context.agent?.get !== 'function' ||
+      ['local','nearby','map','global'].some(scope => context[scope] === context.agent)))
+    throw Error('Missing or aliased native transaction inventory');
+}
 const word = (words) =>
   BigInt(words?.[0] >>> 0) | (BigInt(words?.[1] >>> 0) << 32n);
 
 // Resolve verified property operands, then runtime from-bin substitutions.
 // This does not initialize bins or schedule a rule.
 export function specializeUnitRule(rule, context) {
+  validateAgentScope(rule,context);
   if (context.floatProperties !== undefined)
     rule = specializeResourceProperties(rule, context.floatProperties, {complete:context.completeFloatProperties === true});
   if (!rule.fromBinCount) return rule;
@@ -21,7 +31,7 @@ export function specializeUnitRule(rule, context) {
         !scopes[row.sourceScopeIndex] || !scopes[row.targetScopeIndex] ||
         ![0, 2].includes(row.writeMode))
       throw Error("Unsupported dynamic bin substitution");
-    const bin = context[scopes[row.sourceScopeIndex]]?.get(row.sourceResource);
+    const bin = scopeBins(rule,context,scopes[row.sourceScopeIndex])?.get(row.sourceResource);
     const operation = copy.scopes[scopes[row.targetScopeIndex]]?.[row.targetOperationIndex];
     if (!bin || !operation) throw Error("Missing dynamic source bin or target operation");
     const value = row.readRemainingCapacity ? bin.capacity - bin.amount : bin.amount;
@@ -45,7 +55,7 @@ function supported(rule) {
   )
     throw Error("Missing native UnitRule header");
   if (
-    r[1] ||
+    (r[1] !== 0 && r[1] !== AGENT_RESOURCE_FLAG) ||
     r[12] ||
     r[14] ||
     r[17] ||
@@ -106,9 +116,10 @@ export function countUnitRule(rule, context) {
   for (const scope of scopes) {
     const operations = rule.scopes[scope];
     if (!operations.length) continue;
-    if (!context[scope]) return { count: 0, reason: "missing-scope", scope };
-    const result = countBinRule(binRule(rule, operations), context[scope]);
-    if (!result.count) return { ...result, scope };
+    const bins = scopeBins(rule,context,scope), name = scopeName(rule,scope);
+    if (!bins) return { count: 0, reason: "missing-scope", scope:name };
+    const result = countBinRule(binRule(rule, operations), bins);
+    if (!result.count) return { ...result, scope:name };
     count = Math.min(count, result.count);
   }
   if (count > 0 && count < rule.minApply)
@@ -138,12 +149,12 @@ export function runUnitRule(rule, context) {
     if (!operations.length) continue;
     const write = runBinRule(
       binRule(rule, operations, result.count, result.count),
-      context[scope],
+      scopeBins(rule,context,scope),
     );
     changes.push(
-      ...(write.changes || []).map((change) => ({ ...change, scope })),
+      ...(write.changes || []).map((change) => ({ ...change, scope:scopeName(rule,scope) })),
     );
-    if (!write.ok) return { ...write, changes, scope, nextRule: null };
+    if (!write.ok) return { ...write, changes, scope:scopeName(rule,scope), nextRule: null };
   }
   const control = rule.localControl;
   if (control) {
