@@ -3,6 +3,27 @@
 // This is an internal geometry component, not a replacement road-input tool.
 const f=Math.fround,add=(a,b)=>f(a+b),sub=(a,b)=>f(a-b),mul=(a,b)=>f(a*b);
 const finite=n=>Number.isFinite(n)&&Number.isFinite(f(n));
+// Node-hit branch of 007c9cb0. Spatial selection of the node/segment remains
+// external; this composes the recovered ring and direction-selection rules.
+export function nativeRoadNodeDrawingBasis(state,nodeIndex,start,end,{defaultBasis,normalizationEpsilon,secondaryThreshold}={}){
+  const vector=v=>Array.isArray(v)&&v.length===3&&v.every(finite);
+  if(!vector(start)||!vector(end)||!vector(defaultBasis)||!finite(secondaryThreshold)||!(state?.paths instanceof Map)||!Array.isArray(state.tangents))throw Error('Invalid original node alignment inputs');
+  const ring=nativeRoadConnectionRing(state.nodeHeads,state.segments,nodeIndex);
+  const tangentFor=index=>{
+    const segment=state.segments.get(index);
+    if(!segment||![segment.startNode,segment.endNode].includes(nodeIndex))throw Error('Original alignment road is not incident to the node');
+    const tangent=state.tangents[segment.startNode===nodeIndex?segment.startTangent:segment.endTangent];
+    if(!vector(tangent))throw Error('Missing original alignment endpoint tangent');return tangent;
+  };
+  const result=scoreNativeRoadAlignment(ring.map(connection=>({connection,tangent:tangentFor(connection>>1)})),end.map((n,i)=>sub(f(n),f(start[i]))),normalizationEpsilon);
+  const pathFor=index=>{
+    const identity=state.paths.get(state.segments.get(index).pathIndex)?.identity;
+    if(!Number.isInteger(identity)||identity<0||identity>0xffffffff)throw Error('Missing original alignment path identity');return identity;
+  };
+  return {basis:result.mostAligned<0?defaultBasis.map(f):tangentFor(result.mostAligned).map(f),
+    pathA:result.mostAligned<0?-1:pathFor(result.mostAligned),
+    pathB:result.leastAligned>=0&&result.leastAligned!==result.mostAligned&&result.minimum<f(secondaryThreshold)?pathFor(result.leastAligned):-1};
+}
 // Scoring loop 007c9e30..007c9f2c. Tangents are supplied after the native
 // endpoint lookup; endpoint-bit reversal applies to scoring, not stored basis.
 export function scoreNativeRoadAlignment(candidates,delta,normalizationEpsilon){

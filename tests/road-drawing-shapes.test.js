@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {nativeRectangleRoadLines,resolveNativeRoadDrawingBasis,nativeRoadConnectionRing,scoreNativeRoadAlignment} from '../src/road-drawing-shapes.js';
+import {nativeRectangleRoadLines,resolveNativeRoadDrawingBasis,nativeRoadConnectionRing,scoreNativeRoadAlignment,nativeRoadNodeDrawingBasis} from '../src/road-drawing-shapes.js';
 const fixture=JSON.parse(readFileSync(new URL('./fixtures/native-road-rectangle.json',import.meta.url),'utf8'));
 
 test('native node adjacency retains endpoint bits and source ordering for closed and terminated rings',()=>{
@@ -68,4 +68,12 @@ test('junction scoring winners and extrema match 120 original instruction execut
   const {scores,...actual}=scoreNativeRoadAlignment(row.candidates,row.delta,row.epsilon);
   assert.deepEqual(actual,row.expected,'native scoring '+i);
  }
+});
+
+test('node alignment composes original endpoint tangents and path identities without normalizing the returned basis',()=>{
+ const state={nodeHeads:[0],segments:new Map([[0,{startNode:0,endNode:1,startTangent:0,endTangent:1,pathIndex:0,nextConnections:[3,-1]}],[1,{startNode:2,endNode:0,startTangent:2,endTangent:3,pathIndex:1,nextConnections:[-1,0]}]]),tangents:[[4,0,0],[0,1,0],[0,1,0],[3,0,0]],paths:new Map([[0,{identity:0x13e5fc33}],[1,{identity:0x22a85851}]])};
+ const options={defaultBasis:[1,0,0],normalizationEpsilon:1e-8,secondaryThreshold:.1};
+ assert.deepEqual(nativeRoadNodeDrawingBasis(state,0,[0,0,0],[10,0,0],options),{basis:[4,0,0],pathA:0x13e5fc33,pathB:0x22a85851});
+ assert.deepEqual(nativeRoadNodeDrawingBasis(state,0,[0,0,0],[-10,0,0],options),{basis:[3,0,0],pathA:0x22a85851,pathB:0x13e5fc33});
+ state.nodeHeads[0]=-1;assert.deepEqual(nativeRoadNodeDrawingBasis(state,0,[0,0,0],[10,0,0],options),{basis:[1,0,0],pathA:-1,pathB:-1});
 });
