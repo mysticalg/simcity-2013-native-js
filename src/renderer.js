@@ -226,10 +226,11 @@ export class CityView {
     const helper = await (await fetch(assetUrl("./assets/"+this.lotDefinitions.shader.file))).text();
     this.lotMaterials = new Map();
     await Promise.all(Object.entries(this.lotDefinitions.assets).map(async ([id,definition]) => {
-      const [atlas,mask]=await Promise.all([this.texture(this.lotDefinitions.images[definition.atlas]),this.texture(this.lotDefinitions.images[definition.mask])]);
+      const [atlas,mask,normals]=await Promise.all([this.texture(this.lotDefinitions.images[definition.atlas]),this.texture(this.lotDefinitions.images[definition.mask]),this.texture(this.lotDefinitions.images[definition.normal])]);
+      normals.colorSpace=THREE.NoColorSpace;
       atlas.colorSpace=THREE.SRGBColorSpace;
       mask.colorSpace=THREE.NoColorSpace;mask.minFilter=mask.magFilter=THREE.LinearFilter;mask.generateMipmaps=false;mask.needsUpdate=true;
-      this.lotMaterials.set(id,lotMaterial(definition,atlas,mask,helper));
+      this.lotMaterials.set(id,lotMaterial(definition,atlas,mask,helper,normals));
     }));
     this.roadMaterials = new Map();
     const textures = new Set(
