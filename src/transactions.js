@@ -1,4 +1,5 @@
 import {ResourceBins,INT32_MAX} from './bin-rules.js';
+import {runUnitRule,AGENT_RESOURCE_FLAG} from './unit-rules.js';
 const identity = value => Number.isInteger(value) && value >= 0 && value <= 0xffffffff;
 const amount = value => Number.isInteger(value) && value >= 0 && value <= INT32_MAX;
 
@@ -18,4 +19,27 @@ export function createTransactionInventory(definitions, entry) {
     return [row.resource,row.amount,row.capacity];
   });
   return {entry,handler:definition.handler,bins:new ResourceBins(entries)};
+}
+
+// Explicit createAgent/load boundary. It binds a new declared inventory while
+// executing the intact resource/control program; it does not send the result.
+export function runCreateAgentRule(rule, context, definitions) {
+  if (!rule || !Array.isArray(rule.raw) || rule.raw.length !== 36 ||
+      rule.raw[1] !== AGENT_RESOURCE_FLAG || !identity(rule.transportId) || !rule.transportId ||
+      rule.raw[34] !== rule.transportId || rule.minApply !== 1 || rule.maxApply !== 1 ||
+      rule.raw[15] !== 1 || rule.raw[16] !== 1 ||
+      rule.transports?.length !== 0 || rule.handlerId || rule.raw[35])
+    throw Error('Unsupported native create-agent boundary');
+  if (!context || typeof context !== 'object' || Array.isArray(context) || 'agent' in context)
+    throw Error('Create-agent rule requires an unbound transaction context');
+  const transaction = createTransactionInventory(definitions,rule.transportId);
+  const program = structuredClone(rule);
+  // Creation has been fulfilled above. The resource executor still checks every
+  // remaining native action, flag, event, property and agent-test field.
+  program.transportId = 0;
+  program.raw[34] = 0;
+  const bound = {...context,agent:transaction.bins};
+  const result = runUnitRule(program,bound);
+  if (Object.hasOwn(bound,'localFlags')) context.localFlags = bound.localFlags;
+  return {...result,transaction:result.ok ? transaction : null};
 }

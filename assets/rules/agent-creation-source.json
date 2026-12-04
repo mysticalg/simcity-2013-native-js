@@ -1,0 +1,949 @@
+{
+  "format": 1,
+  "matches": [
+    {
+      "name": "HeroBase_MaxisManSendToNeedsAmbulance",
+      "entryName": "MaxisMan_RegularCar",
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:2ec2f2f2",
+        "sha256": "b279745733ca20459256d9e266893c5489b33b9f032a3910816789cab1c36556"
+      },
+      "sourceLine": 157,
+      "compiledSource": {
+        "package": "HeroesAndVillains-Scripts_277156632.package",
+        "tgi": "08068aeb:40800201:8a65f150",
+        "sha256": "1ade27c70f180eb29dc5361ae859794b49c6bc77c9b4d185a498431023e3302e"
+      },
+      "command": "options -createAgent MaxisMan_RegularCar",
+      "rule": {
+        "id": "45c15d55",
+        "byteOffset": 7865,
+        "raw": [
+          1170300245,
+          41943040,
+          4294967295,
+          2820,
+          1,
+          2832,
+          3,
+          4294967295,
+          0,
+          2868,
+          2,
+          4294967295,
+          0,
+          4294967295,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          4294967295,
+          0,
+          0,
+          0,
+          4294967295,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4294967295,
+          0,
+          5,
+          3611009260,
+          0
+        ],
+        "scopes": {
+          "local": [
+            {
+              "resource": 629268551,
+              "input": 1,
+              "output": 0
+            }
+          ],
+          "nearby": [
+            {
+              "resource": 629268551,
+              "input": 0,
+              "output": 1
+            },
+            {
+              "resource": 2358228096,
+              "input": 0,
+              "output": 25
+            },
+            {
+              "resource": 3877225638,
+              "input": 0,
+              "output": 6
+            }
+          ],
+          "map": [],
+          "global": [
+            {
+              "resource": 3275203686,
+              "input": 0,
+              "output": 1
+            },
+            {
+              "resource": 4147144774,
+              "input": 0,
+              "output": 1
+            }
+          ]
+        },
+        "schedule": null,
+        "minApply": 1,
+        "maxApply": 1,
+        "onSuccessRule": "00000000",
+        "onFailRule": "00000000",
+        "transports": [
+          {
+            "sink": 1040953399,
+            "life": [
+              -1.0,
+              -1.0
+            ]
+          },
+          {
+            "sink": 1040953399,
+            "life": [
+              30.0,
+              30.0
+            ]
+          },
+          {
+            "sink": 1245912089,
+            "life": [
+              -1.0,
+              -1.0
+            ]
+          },
+          {
+            "sink": 4108274246,
+            "life": [
+              -1.0,
+              -1.0
+            ]
+          },
+          {
+            "sink": 434179378,
+            "life": [
+              -1.0,
+              -1.0
+            ]
+          }
+        ],
+        "transportId": 3611009260,
+        "handlerId": 0,
+        "agentTests": [],
+        "successEvents": [],
+        "failureEvents": [],
+        "propertyOperations": [],
+        "fromBinCount": 0,
+        "fromBinOperations": [],
+        "localControl": null,
+        "controlTailWords": []
+      },
+      "readableCommands": [
+        "applyCount 1",
+        "local MaxisMan in 1",
+        "global MaxisMan_Out out 1",
+        "global MaxisMan_OutToNeedsAmbulance out 1",
+        "options -createAgent MaxisMan_RegularCar",
+        "agent MaxisMan out 1",
+        "agent HeroPoints out ${HeroPoints_Base}",
+        "agent HealthOutreach out ${HeroBase_MaxHeals}",
+        "options -sendTo NeedsAmbulance_MaxisMan -switchTo NeedsAmbulance_MaxisMan ${HeroBase_PatrolTime}",
+        "options -or MaxisManReturn_SuperCar -or MaxisManReturn_RegularCar -or HeroVillain_HeroLeave"
+      ]
+    },
+    {
+      "name": "VillainGarage_DrVu_Patrol_Send",
+      "entryName": "DrVu_SuperCar",
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:3ef3df2d",
+        "sha256": "717679457362f390d3ba7b8f5c0f7d09e84a4e3b87fc53f32d1c217b2f0e713e"
+      },
+      "sourceLine": 57,
+      "compiledSource": {
+        "package": "HeroesAndVillains-Scripts_277156632.package",
+        "tgi": "08068aeb:40800201:8a65f150",
+        "sha256": "1ade27c70f180eb29dc5361ae859794b49c6bc77c9b4d185a498431023e3302e"
+      },
+      "command": "options -createAgent DrVu_SuperCar",
+      "rule": {
+        "id": "ecde97c3",
+        "byteOffset": 42113,
+        "raw": [
+          3974010819,
+          41943040,
+          4294967295,
+          4294967295,
+          0,
+          13816,
+          1,
+          4294967295,
+          0,
+          4294967295,
+          0,
+          4294967295,
+          0,
+          4294967295,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          4294967295,
+          0,
+          0,
+          0,
+          4294967295,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4294967295,
+          0,
+          4,
+          2722417150,
+          0
+        ],
+        "scopes": {
+          "local": [],
+          "nearby": [
+            {
+              "resource": 2298126840,
+              "input": 0,
+              "output": 1
+            }
+          ],
+          "map": [],
+          "global": []
+        },
+        "schedule": null,
+        "minApply": 1,
+        "maxApply": 1,
+        "onSuccessRule": "00000000",
+        "onFailRule": "00000000",
+        "transports": [
+          {
+            "sink": 3670813332,
+            "life": [
+              -1.0,
+              -1.0
+            ]
+          },
+          {
+            "sink": 4006952448,
+            "life": [
+              -1.0,
+              -1.0
+            ]
+          },
+          {
+            "sink": 3854823323,
+            "life": [
+              -1.0,
+              -1.0
+            ]
+          },
+          {
+            "sink": 827305879,
+            "life": [
+              -1.0,
+              -1.0
+            ]
+          }
+        ],
+        "transportId": 2722417150,
+        "handlerId": 0,
+        "agentTests": [],
+        "successEvents": [],
+        "failureEvents": [],
+        "propertyOperations": [],
+        "fromBinCount": 0,
+        "fromBinOperations": [],
+        "localControl": null,
+        "controlTailWords": []
+      },
+      "readableCommands": [
+        "applyCount 1",
+        "options -createAgent DrVu_SuperCar",
+        "agent DrVu out 1",
+        "options -sendTo DrVu_HighTechTarget -or DrVuReturn_SuperCar -or DrVuReturn_RegularCar -or HeroVillain_VillainLeave"
+      ]
+    },
+    {
+      "name": "VillainBase_DrVu_Patrol",
+      "entryName": "DrVu_RegularCar",
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:573ad901",
+        "sha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7"
+      },
+      "sourceLine": 287,
+      "compiledSource": {
+        "package": "HeroesAndVillains-Scripts_277156632.package",
+        "tgi": "08068aeb:40800201:8a65f150",
+        "sha256": "1ade27c70f180eb29dc5361ae859794b49c6bc77c9b4d185a498431023e3302e"
+      },
+      "command": "options -createAgent DrVu_RegularCar",
+      "rule": {
+        "id": "a2916fc2",
+        "byteOffset": 36989,
+        "raw": [
+          2727440322,
+          41943040,
+          11852,
+          11920,
+          2,
+          11944,
+          1,
+          4294967295,
+          0,
+          11956,
+          2,
+          4294967295,
+          0,
+          11984,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          4294967295,
+          0,
+          0,
+          0,
+          4294967295,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          12048,
+          1,
+          4,
+          1088575461,
+          1420550028
+        ],
+        "scopes": {
+          "local": [
+            {
+              "resource": 512934171,
+              "input": 0,
+              "output": -1
+            },
+            {
+              "resource": 2298126840,
+              "input": 1,
+              "output": 0
+            }
+          ],
+          "nearby": [
+            {
+              "resource": 2298126840,
+              "input": 0,
+              "output": 1
+            }
+          ],
+          "map": [],
+          "global": [
+            {
+              "resource": 1274093458,
+              "input": 0,
+              "output": -1
+            },
+            {
+              "resource": 2129882965,
+              "input": 0,
+              "output": 1
+            }
+          ]
+        },
+        "schedule": {
+          "priority": 0,
+          "rate": 16,
+          "counterOffset": 0,
+          "windows": [
+            {
+              "period": 0,
+              "start": 0.0,
+              "end": 0.0
+            },
+            {
+              "period": 0,
+              "start": 0.0,
+              "end": 0.0
+            },
+            {
+              "period": 0,
+              "start": 0.0,
+              "end": 0.0
+            }
+          ],
+          "triggerTime": 0.3333333432674408,
+          "triggerPeriod": 311764537,
+          "triggerCount": 0,
+          "triggerVariance": 0.0,
+          "chance": 1.0
+        },
+        "minApply": 1,
+        "maxApply": 1,
+        "onSuccessRule": "00000000",
+        "onFailRule": "00000000",
+        "transports": [
+          {
+            "sink": 3670813332,
+            "life": [
+              -1.0,
+              -1.0
+            ]
+          },
+          {
+            "sink": 4006952448,
+            "life": [
+              -1.0,
+              -1.0
+            ]
+          },
+          {
+            "sink": 3854823323,
+            "life": [
+              -1.0,
+              -1.0
+            ]
+          },
+          {
+            "sink": 827305879,
+            "life": [
+              -1.0,
+              -1.0
+            ]
+          }
+        ],
+        "transportId": 1088575461,
+        "handlerId": 1420550028,
+        "agentTests": [
+          {
+            "typeId": 3670813332,
+            "range": [
+              0.0,
+              3.4028232635611926e+38
+            ],
+            "rangeBits": [
+              0,
+              2139095038
+            ],
+            "poolOffset": 12048
+          }
+        ],
+        "successEvents": [],
+        "failureEvents": [],
+        "propertyOperations": [],
+        "fromBinCount": 0,
+        "fromBinOperations": [],
+        "localControl": {
+          "testMask": [
+            537395200,
+            0
+          ],
+          "testValue": [
+            537395200,
+            0
+          ],
+          "setMask": [
+            0,
+            0
+          ],
+          "setValue": [
+            0,
+            0
+          ]
+        },
+        "controlTailWords": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "readableCommands": [
+        "applyCount 1",
+        "flags -if OpenForBusiness ActiveBuilding",
+        "local Villain_Garage_Built is 0",
+        "timeTrigger Day ${Hour8}",
+        "local DrVu in 1",
+        "global MaxisMan_Attacking is 0",
+        "global DrVu_Out out 1",
+        "options -createAgent DrVu_RegularCar",
+        "agent DrVu out 1",
+        "testAgent CarTraffic -canReach DrVu_HighTechTarget",
+        "options -sendTo DrVu_HighTechTarget -or DrVuReturn_SuperCar -or DrVuReturn_RegularCar -or HeroVillain_VillainLeave"
+      ]
+    },
+    {
+      "name": "PoliceLotR1_LoadFrenchPatrolCar",
+      "entryName": "FrenchPatrolCar",
+      "source": {
+        "package": "SimCityDLCParis-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:2fb4aff8",
+        "sha256": "291e65f6200e005c50d298497a15b9a5b46f92349f9a8b40f204eab5ba9f90f7"
+      },
+      "sourceLine": 52,
+      "compiledSource": {
+        "package": "SimCityDLCParis-Scripts_276985846.package",
+        "tgi": "08068aeb:40800201:7b9d5ba4",
+        "sha256": "85513a1140f301feb5d9d004f89dfe8d0e09a3e1c8c0275293e844763dd0509e"
+      },
+      "command": "options -createAgent FrenchPatrolCar",
+      "rule": {
+        "id": "c9c95996",
+        "byteOffset": 2285,
+        "raw": [
+          3385416086,
+          33554432,
+          4294967295,
+          4294967295,
+          0,
+          792,
+          1,
+          4294967295,
+          0,
+          804,
+          1,
+          4294967295,
+          0,
+          4294967295,
+          0,
+          1,
+          1,
+          0,
+          1,
+          3543705301,
+          4294967295,
+          0,
+          0,
+          0,
+          4294967295,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4294967295,
+          0,
+          0,
+          3061522267,
+          0
+        ],
+        "scopes": {
+          "local": [],
+          "nearby": [
+            {
+              "resource": 576777595,
+              "input": 0,
+              "output": 4
+            }
+          ],
+          "map": [],
+          "global": [
+            {
+              "resource": 3675547118,
+              "input": 1,
+              "output": 1
+            }
+          ]
+        },
+        "schedule": null,
+        "minApply": 1,
+        "maxApply": 1,
+        "onSuccessRule": "d338a6d5",
+        "onFailRule": "00000000",
+        "transports": [],
+        "transportId": 3061522267,
+        "handlerId": 0,
+        "agentTests": [],
+        "successEvents": [],
+        "failureEvents": [],
+        "propertyOperations": [],
+        "fromBinCount": 0,
+        "fromBinOperations": [],
+        "localControl": null,
+        "controlTailWords": []
+      },
+      "readableCommands": [
+        "applyCount 1",
+        "agent PatrolPoint out $NumberOfPatrolPoints",
+        "options -createAgent FrenchPatrolCar",
+        "global FrenchPatrolCarEnabled atLeast 1",
+        "onSuccess PoliceLotR1_TrySendPatrolCar"
+      ]
+    }
+  ],
+  "selectedRule": "c9c95996",
+  "transports": {
+    "b67b1f5b": {
+      "handler": 1420550028,
+      "bins": [
+        {
+          "resource": 291106007,
+          "amount": 0,
+          "capacity": 1
+        },
+        {
+          "resource": 576777595,
+          "amount": 0,
+          "capacity": 100
+        },
+        {
+          "resource": 3411336827,
+          "amount": 0,
+          "capacity": 1
+        },
+        {
+          "resource": 504673986,
+          "amount": 0,
+          "capacity": 1
+        },
+        {
+          "resource": 1965608153,
+          "amount": 0,
+          "capacity": 3
+        },
+        {
+          "resource": 578176265,
+          "amount": 0,
+          "capacity": 1
+        },
+        {
+          "resource": 489608795,
+          "amount": 0,
+          "capacity": 1
+        },
+        {
+          "resource": 210128832,
+          "amount": 0,
+          "capacity": 1
+        },
+        {
+          "resource": 3072965302,
+          "amount": 0,
+          "capacity": 1
+        },
+        {
+          "resource": 831598359,
+          "amount": 0,
+          "capacity": 1
+        },
+        {
+          "resource": 4039250154,
+          "amount": 0,
+          "capacity": 1
+        },
+        {
+          "resource": 878884418,
+          "amount": 0,
+          "capacity": 1
+        },
+        {
+          "resource": 3793237216,
+          "amount": 0,
+          "capacity": 1
+        },
+        {
+          "resource": 247414773,
+          "amount": 0,
+          "capacity": 1
+        },
+        {
+          "resource": 4284702440,
+          "amount": 0,
+          "capacity": 1
+        }
+      ],
+      "maxSpeed": 15.0
+    }
+  },
+  "prototypeSources": {
+    "00b1b104:48e0c600:905d2917": {
+      "package": "SimCity-Scripts_287520926.package",
+      "tgi": "00b1b104:48e0c600:905d2917",
+      "sha256": "1db5c7c9766946c173769d2167d514924cee38668bcb35e544574d4106a31c7f"
+    },
+    "00b1b104:47efc600:b67b1f5b": {
+      "package": "SimCityDLCParis-Scripts_276985846.package",
+      "tgi": "00b1b104:47efc600:b67b1f5b",
+      "sha256": "165e172e3b9354d2dca08e8c0e1282d3aa94d26a4ed88f05ee9e80e5b06bbb8e"
+    }
+  },
+  "globalDeclarations": [
+    {
+      "resource": 3675547118,
+      "capacity": 2147483647,
+      "amount": 0,
+      "index": 0,
+      "source": {
+        "package": "SimCityDLCParis-Scripts_276985846.package",
+        "tgi": "00b1b104:47efc700:b0ae31bd",
+        "sha256": "ff956fa173ac430ea817b8576f729643c00676cb157602f3149c1f0aa92ab581"
+      }
+    }
+  ],
+  "lifecycle": {
+    "FrenchPoliceLot_EnableFrenchPatrolCarOnCreate": {
+      "id": "6bd27321",
+      "byteOffset": 1853,
+      "raw": [
+        1808954145,
+        0,
+        4294967295,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        608,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [],
+        "map": [],
+        "global": [
+          {
+            "resource": 3675547118,
+            "input": 0,
+            "output": 1
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "00000000",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "FrenchPoliceLot_DisableFrenchPatrolCarOnDestroy": {
+      "id": "73a79d16",
+      "byteOffset": 1997,
+      "raw": [
+        1940364566,
+        0,
+        4294967295,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        620,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [],
+        "map": [],
+        "global": [
+          {
+            "resource": 3675547118,
+            "input": 1,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "00000000",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    }
+  },
+  "dispatchRule": {
+    "id": "d338a6d5",
+    "byteOffset": 2458409,
+    "raw": [
+      3543705301,
+      2147483648,
+      4294967295,
+      886340,
+      2,
+      886364,
+      1,
+      4294967295,
+      0,
+      4294967295,
+      0,
+      4294967295,
+      0,
+      4294967295,
+      0,
+      1,
+      1,
+      0,
+      1,
+      2164393228,
+      4294967295,
+      0,
+      1,
+      2293376625,
+      4294967295,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4294967295,
+      0,
+      0,
+      0,
+      0
+    ],
+    "scopes": {
+      "local": [
+        {
+          "resource": 1632361585,
+          "input": 0,
+          "output": 1
+        },
+        {
+          "resource": 291106007,
+          "input": 1,
+          "output": 0
+        }
+      ],
+      "nearby": [
+        {
+          "resource": 1632361585,
+          "input": 1,
+          "output": 0
+        }
+      ],
+      "map": [],
+      "global": []
+    },
+    "schedule": null,
+    "minApply": 1,
+    "maxApply": 1,
+    "onSuccessRule": "8102050c",
+    "onFailRule": "88b22671",
+    "transports": [],
+    "transportId": 0,
+    "handlerId": 0,
+    "agentTests": [],
+    "successEvents": [],
+    "failureEvents": [],
+    "propertyOperations": [],
+    "fromBinCount": 0,
+    "fromBinOperations": [],
+    "localControl": null,
+    "controlTailWords": []
+  },
+  "dispatchSource": {
+    "package": "SimCity-Scripts_287520926.package",
+    "tgi": "08068aeb:40800200:622b9cd7",
+    "sha256": "a388e3c15080a4721e7d0047da180f6ee9f38292060c67892fa34b952564c381"
+  },
+  "identities": {
+    "PatrolPoint": 576777595,
+    "FrenchPatrolCarEnabled": 3675547118
+  },
+  "limitations": [
+    "Four readable createAgent identities match compiled records; surrounding revision equivalence is not assumed.",
+    "The compiled Paris load output is four; its readable tuning variable is retained, not recompiled or assumed current.",
+    "Only the selected original declared-prototype creation/load boundary is executed.",
+    "Native transaction pool slots, handler admission, dispatch, destinations, movement, cancellation and cleanup remain separate.",
+    "The preceding connected-unit rule still requires two reachability tests and is not bypassed in city gameplay."
+  ]
+}

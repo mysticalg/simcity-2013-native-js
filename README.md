@@ -134,3 +134,5 @@ Routing now applies recovered vehicle path-filter declarations. Live routing dat
 Sunrunner Bay adds original Corsair Coast and Plunder Point terrain, ecology and entrance roads. Template-aware caches and SQL layout selection keep equal city UIDs separate. [Region recovery, previews and limits](docs/original-region-templates.md).
 
 Whitewater Valley (`Confluence`, environment `beaf0510`) adds five original sites: Brakeman’s Folly, Whitewater Crossing, Twain, Elm Grove and Riverbend. Its overview crop aligns to the native 8 m field without changing authored city positions; Twain retains its original X coordinate of 2550 m. All five city fields, ecology, maps and bootstrap curves have extraction receipts. Traffic execution and original environment rendering remain incomplete.
+
+The original Paris patrol transaction can now be created and loaded from its declared 15-bin prototype through an explicit native rule boundary. Connected-unit and reachability gates, dispatch and moving traffic remain incomplete. [Creation source and limits](docs/original-agent-creation.md).
