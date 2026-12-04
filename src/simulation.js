@@ -2,7 +2,8 @@ import {initializeUnitControls,validateUnitControls,toggleUnitControls,controlsA
 import { initialCityMinute } from "./sim-clock.js";
 import { buildRoadNetwork } from "./road-network.js";
 import { roadWidth, STREET_ENTRY, BUILDABLE_ROADS } from "./road-surfaces.js";
-import { initialBudgetCash, settleAdjustedBudget } from "./bin-rules.js";
+import { initialBudgetCash } from "./bin-rules.js";
+import { settleCityBudget } from "./budget.js";
 export const CITY_HALF = 1024;
 export const snap = (n, step = 8) => Math.round(n / step) * step;
 export function nearestOnRoad(p, roads) {
@@ -443,7 +444,7 @@ export class City {
         }
       }
       if (this.minute % 60 === 0) {
-        this.budgetTrace = settleAdjustedBudget(
+        this.budgetTrace = settleCityBudget(
           this.economyRules,
           this.cash,
           this.stats.income,

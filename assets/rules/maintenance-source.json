@@ -1,0 +1,2127 @@
+{
+  "format": 1,
+  "bundle": "77612fd4",
+  "playerRule": "0c614160",
+  "source": {
+    "package": "SimCity-Scripts_287520926.package",
+    "tgi": "08068aeb:40800200:622b9cd7",
+    "sha256": "a388e3c15080a4721e7d0047da180f6ee9f38292060c67892fa34b952564c381"
+  },
+  "provider": {
+    "07e0ad23": [
+      [
+        276811212,
+        0,
+        0
+      ],
+      [
+        815204315,
+        0,
+        0
+      ],
+      [
+        3572642349,
+        0,
+        0
+      ],
+      [
+        4227066323,
+        0,
+        0
+      ]
+    ],
+    "07e0ad24": [
+      1000000000,
+      1,
+      1,
+      0
+    ],
+    "08080d58": [],
+    "08327d49": [
+      [
+        1536090292,
+        0,
+        0
+      ],
+      [
+        3574530744,
+        0,
+        0
+      ]
+    ],
+    "08327d4d": [
+      [
+        4198929331,
+        0,
+        0
+      ]
+    ],
+    "08327d52": [
+      [
+        3329163713,
+        0,
+        0
+      ]
+    ],
+    "08635e12": [
+      0,
+      1,
+      1,
+      0
+    ],
+    "0a6fe749": [
+      [
+        4227066323,
+        0,
+        0
+      ]
+    ],
+    "0a6fe74a": [
+      162404823
+    ],
+    "0a6fe74b": [
+      [
+        4227066323,
+        0,
+        0
+      ]
+    ],
+    "0a6fe74c": [
+      162404823
+    ],
+    "0a6fe74d": [
+      1.0
+    ],
+    "0a6fe74e": [
+      1.0
+    ],
+    "0c614160": [
+      [
+        2863714441,
+        0,
+        0
+      ],
+      [
+        817746278,
+        0,
+        0
+      ]
+    ]
+  },
+  "registrations": {
+    "0c614160": [
+      [
+        2863714441,
+        0,
+        0
+      ],
+      [
+        817746278,
+        0,
+        0
+      ]
+    ],
+    "08327d49": [
+      [
+        1536090292,
+        0,
+        0
+      ],
+      [
+        3574530744,
+        0,
+        0
+      ]
+    ],
+    "08327d4d": [
+      [
+        4198929331,
+        0,
+        0
+      ]
+    ],
+    "08327d52": [
+      [
+        3329163713,
+        0,
+        0
+      ]
+    ],
+    "08080d58": []
+  },
+  "rules": {
+    "aab0d089": {
+      "id": "aab0d089",
+      "byteOffset": 1124129,
+      "raw": [
+        2863714441,
+        0,
+        461012,
+        461080,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        461092,
+        2,
+        4294967295,
+        0,
+        461120,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1401789654,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 4227066323,
+            "input": 0,
+            "output": 0
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": [
+          {
+            "resource": 3986250326,
+            "input": 0,
+            "output": 0
+          },
+          {
+            "resource": 4227066323,
+            "input": 0,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": {
+        "priority": 100,
+        "rate": 16,
+        "counterOffset": 0,
+        "windows": [
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          }
+        ],
+        "triggerTime": -1.0,
+        "triggerPeriod": 0,
+        "triggerCount": 0,
+        "triggerVariance": 0.0,
+        "chance": 1.0
+      },
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "538d9cd6",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [
+        {
+          "byteOffset": 4407468,
+          "property": 162404823,
+          "multiplier": 1.0,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 0,
+          "data8": 0,
+          "opId": 7
+        },
+        {
+          "byteOffset": 4407488,
+          "property": 162404823,
+          "multiplier": 1.0,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 0,
+          "data8": 0,
+          "opId": 10
+        },
+        {
+          "byteOffset": 4407508,
+          "property": 162404823,
+          "multiplier": 1.0,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 1,
+          "data8": 0,
+          "opId": 10
+        },
+        {
+          "byteOffset": 4407528,
+          "property": 181821191,
+          "multiplier": 1.0,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 1,
+          "data8": 0,
+          "opId": 14
+        }
+      ],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": {
+        "testMask": [
+          524288,
+          0
+        ],
+        "testValue": [
+          0,
+          0
+        ],
+        "setMask": [
+          0,
+          0
+        ],
+        "setValue": [
+          0,
+          0
+        ]
+      },
+      "controlTailWords": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "30bdd166": {
+      "id": "30bdd166",
+      "byteOffset": 1124417,
+      "raw": [
+        817746278,
+        0,
+        461352,
+        461420,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        461432,
+        2,
+        4294967295,
+        0,
+        461456,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1057250787,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 4227066323,
+            "input": 0,
+            "output": 0
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": [
+          {
+            "resource": 3986250326,
+            "input": 0,
+            "output": 0
+          },
+          {
+            "resource": 4227066323,
+            "input": 0,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": {
+        "priority": 100,
+        "rate": 16,
+        "counterOffset": 0,
+        "windows": [
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          }
+        ],
+        "triggerTime": -1.0,
+        "triggerPeriod": 0,
+        "triggerCount": 0,
+        "triggerVariance": 0.0,
+        "chance": 1.0
+      },
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "3f045de3",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [
+        {
+          "byteOffset": 4407636,
+          "property": 162404823,
+          "multiplier": 1.0,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 0,
+          "data8": 1,
+          "opId": 7
+        },
+        {
+          "byteOffset": 4407656,
+          "property": 162404823,
+          "multiplier": 1.0,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 0,
+          "data8": 1,
+          "opId": 10
+        },
+        {
+          "byteOffset": 4407676,
+          "property": 162404823,
+          "multiplier": 1.0,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 1,
+          "data8": 1,
+          "opId": 10
+        },
+        {
+          "byteOffset": 4407696,
+          "property": 181821191,
+          "multiplier": 1.0,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 1,
+          "data8": 0,
+          "opId": 14
+        }
+      ],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": {
+        "testMask": [
+          524288,
+          0
+        ],
+        "testValue": [
+          524288,
+          0
+        ],
+        "setMask": [
+          0,
+          0
+        ],
+        "setValue": [
+          0,
+          0
+        ]
+      },
+      "controlTailWords": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "5b8ee0b4": {
+      "id": "5b8ee0b4",
+      "byteOffset": 1123985,
+      "raw": [
+        1536090292,
+        0,
+        460920,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        460988,
+        2,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1057250787,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [],
+        "map": [],
+        "global": [
+          {
+            "resource": 3986250326,
+            "input": 0,
+            "output": 0
+          },
+          {
+            "resource": 4227066323,
+            "input": 0,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": {
+        "priority": 1000,
+        "rate": 16,
+        "counterOffset": 0,
+        "windows": [
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          }
+        ],
+        "triggerTime": -1.0,
+        "triggerPeriod": 0,
+        "triggerCount": 0,
+        "triggerVariance": 0.0,
+        "chance": 1.0
+      },
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "3f045de3",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [
+        {
+          "byteOffset": 4407404,
+          "property": 162404823,
+          "multiplier": 1.0,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 0,
+          "data8": 1,
+          "opId": 10
+        },
+        {
+          "byteOffset": 4407424,
+          "property": 162404823,
+          "multiplier": 1.0,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 1,
+          "data8": 1,
+          "opId": 10
+        },
+        {
+          "byteOffset": 4407444,
+          "property": 181821191,
+          "multiplier": 1.0,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 1,
+          "data8": 0,
+          "opId": 14
+        }
+      ],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "d50f02b8": {
+      "id": "d50f02b8",
+      "byteOffset": 1123265,
+      "raw": [
+        3574530744,
+        0,
+        460608,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        460676,
+        2,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        460700,
+        1,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [],
+        "map": [],
+        "global": [
+          {
+            "resource": 1840332184,
+            "input": 1,
+            "output": 1
+          },
+          {
+            "resource": 932594546,
+            "input": 1,
+            "output": 1
+          }
+        ]
+      },
+      "schedule": {
+        "priority": 0,
+        "rate": 16,
+        "counterOffset": 0,
+        "windows": [
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          }
+        ],
+        "triggerTime": 0.009999999776482582,
+        "triggerPeriod": 3584069523,
+        "triggerCount": 0,
+        "triggerVariance": 0.0,
+        "chance": 1.0
+      },
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "00000000",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [
+        {
+          "type": 132,
+          "flags": 0,
+          "value": 292097996,
+          "parameter": 4294967295,
+          "poolOffset": 460700
+        }
+      ],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "fa4693b3": {
+      "id": "fa4693b3",
+      "byteOffset": 1123841,
+      "raw": [
+        4198929331,
+        0,
+        4294967295,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        460832,
+        2,
+        4294967295,
+        0,
+        460856,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1401789654,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [],
+        "map": [],
+        "global": [
+          {
+            "resource": 3986250326,
+            "input": 0,
+            "output": 0
+          },
+          {
+            "resource": 4227066323,
+            "input": 0,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "538d9cd6",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [
+        {
+          "byteOffset": 4407340,
+          "property": 162404823,
+          "multiplier": 1.0,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 0,
+          "data8": 0,
+          "opId": 10
+        },
+        {
+          "byteOffset": 4407360,
+          "property": 162404823,
+          "multiplier": 1.0,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 1,
+          "data8": 0,
+          "opId": 10
+        },
+        {
+          "byteOffset": 4407380,
+          "property": 181821191,
+          "multiplier": 1.0,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 1,
+          "data8": 0,
+          "opId": 14
+        }
+      ],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": {
+        "testMask": [
+          524288,
+          0
+        ],
+        "testValue": [
+          524288,
+          0
+        ],
+        "setMask": [
+          0,
+          0
+        ],
+        "setValue": [
+          0,
+          0
+        ]
+      },
+      "controlTailWords": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "c66f01c1": {
+      "id": "c66f01c1",
+      "byteOffset": 1124273,
+      "raw": [
+        3329163713,
+        0,
+        461184,
+        461252,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        461264,
+        2,
+        4294967295,
+        0,
+        461288,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1401789654,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 4227066323,
+            "input": 0,
+            "output": 0
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": [
+          {
+            "resource": 3986250326,
+            "input": 0,
+            "output": 0
+          },
+          {
+            "resource": 4227066323,
+            "input": 0,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": {
+        "priority": 100,
+        "rate": 16,
+        "counterOffset": 0,
+        "windows": [
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          }
+        ],
+        "triggerTime": -1.0,
+        "triggerPeriod": 0,
+        "triggerCount": 0,
+        "triggerVariance": 0.0,
+        "chance": 1.0
+      },
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "538d9cd6",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [
+        {
+          "byteOffset": 4407552,
+          "property": 162404823,
+          "multiplier": 1.0,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 0,
+          "data8": 0,
+          "opId": 7
+        },
+        {
+          "byteOffset": 4407572,
+          "property": 162404823,
+          "multiplier": 1.0,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 0,
+          "data8": 0,
+          "opId": 10
+        },
+        {
+          "byteOffset": 4407592,
+          "property": 162404823,
+          "multiplier": 1.0,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 1,
+          "data8": 0,
+          "opId": 10
+        },
+        {
+          "byteOffset": 4407612,
+          "property": 181821191,
+          "multiplier": 1.0,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 1,
+          "data8": 0,
+          "opId": 14
+        }
+      ],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": {
+        "testMask": [
+          16384,
+          0
+        ],
+        "testValue": [
+          0,
+          0
+        ],
+        "setMask": [
+          0,
+          0
+        ],
+        "setValue": [
+          0,
+          0
+        ]
+      },
+      "controlTailWords": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "538d9cd6": {
+      "id": "538d9cd6",
+      "byteOffset": 1124705,
+      "raw": [
+        1401789654,
+        0,
+        4294967295,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        461532,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        997743838,
+        4294967295,
+        0,
+        1,
+        997743838,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [],
+        "map": [],
+        "global": [
+          {
+            "resource": 748895195,
+            "input": 0,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "3b785cde",
+      "onFailRule": "3b785cde",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [
+        {
+          "byteOffset": 4407764,
+          "property": 162404823,
+          "multiplier": 1.0,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 0,
+          "data8": 0,
+          "opId": 10
+        },
+        {
+          "byteOffset": 4407784,
+          "property": 216832171,
+          "multiplier": 1.0,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 0,
+          "data8": 0,
+          "opId": 14
+        }
+      ],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "3f045de3": {
+      "id": "3f045de3",
+      "byteOffset": 1124561,
+      "raw": [
+        1057250787,
+        0,
+        4294967295,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        461520,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        997743838,
+        4294967295,
+        0,
+        1,
+        997743838,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [],
+        "map": [],
+        "global": [
+          {
+            "resource": 748895195,
+            "input": 0,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "3b785cde",
+      "onFailRule": "3b785cde",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [
+        {
+          "byteOffset": 4407720,
+          "property": 162404823,
+          "multiplier": 1.0,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 0,
+          "data8": 1,
+          "opId": 10
+        },
+        {
+          "byteOffset": 4407740,
+          "property": 216832171,
+          "multiplier": 1.0,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 0,
+          "data8": 0,
+          "opId": 14
+        }
+      ],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "3b785cde": {
+      "id": "3b785cde",
+      "byteOffset": 1124849,
+      "raw": [
+        997743838,
+        0,
+        4294967295,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        461544,
+        2,
+        461568,
+        2,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1888803239,
+        4294967295,
+        0,
+        1,
+        1888803239,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [],
+        "map": [],
+        "global": [
+          {
+            "resource": 3737293454,
+            "input": 999999,
+            "output": 0
+          },
+          {
+            "resource": 1840332184,
+            "input": 999999,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "7094d9a7",
+      "onFailRule": "7094d9a7",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 2,
+      "fromBinOperations": [
+        {
+          "sourceScopeIndex": 3,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 3,
+          "writeMode": 0,
+          "targetOperationIndex": 0,
+          "sourceResource": 3737293454,
+          "rawSourceFlags": 3,
+          "rawTargetFlags": 3
+        },
+        {
+          "sourceScopeIndex": 3,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 3,
+          "writeMode": 0,
+          "targetOperationIndex": 1,
+          "sourceResource": 1840332184,
+          "rawSourceFlags": 3,
+          "rawTargetFlags": 3
+        }
+      ],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "7094d9a7": {
+      "id": "7094d9a7",
+      "byteOffset": 1124993,
+      "raw": [
+        1888803239,
+        0,
+        4294967295,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        461584,
+        2,
+        461608,
+        2,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        3508286091,
+        4294967295,
+        0,
+        1,
+        3508286091,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [],
+        "map": [],
+        "global": [
+          {
+            "resource": 3737293454,
+            "input": 0,
+            "output": 999999
+          },
+          {
+            "resource": 1840332184,
+            "input": 0,
+            "output": 999999
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "d11c328b",
+      "onFailRule": "d11c328b",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 2,
+      "fromBinOperations": [
+        {
+          "sourceScopeIndex": 3,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 3,
+          "writeMode": 2,
+          "targetOperationIndex": 0,
+          "sourceResource": 276811212,
+          "rawSourceFlags": 3,
+          "rawTargetFlags": 35
+        },
+        {
+          "sourceScopeIndex": 3,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 3,
+          "writeMode": 2,
+          "targetOperationIndex": 1,
+          "sourceResource": 3986250326,
+          "rawSourceFlags": 3,
+          "rawTargetFlags": 35
+        }
+      ],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "d11c328b": {
+      "id": "d11c328b",
+      "byteOffset": 1125137,
+      "raw": [
+        3508286091,
+        0,
+        4294967295,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        461624,
+        2,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [],
+        "map": [],
+        "global": [
+          {
+            "resource": 3737293454,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 1840332184,
+            "input": 1,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 0,
+      "maxApply": 0,
+      "onSuccessRule": "00000000",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    }
+  },
+  "assets": {
+    "b5923139-a8a8d19e": {
+      "unit": "b5923139",
+      "properties": {
+        "09ae19d7": {
+          "value": 40.0,
+          "source": "00b1b104:40e0c000:b5923139",
+          "present": true
+        },
+        "0ad65f07": {
+          "value": [
+            260897934,
+            0,
+            0
+          ],
+          "source": "00b1b104:40e0c000:b5923139",
+          "present": true
+        },
+        "0ad65f08": {
+          "value": [
+            2467381325,
+            0,
+            0
+          ],
+          "source": "00b1b104:40e0c000:b5923139",
+          "present": true
+        },
+        "0cec98ab": {
+          "value": null,
+          "source": null,
+          "present": false
+        }
+      },
+      "enabledBundles": [
+        "1b26b735",
+        "a6fd95ee",
+        "44f5cf6c",
+        "77612fd4",
+        "3575bfd4",
+        "8086d38a",
+        "8ba6d35d",
+        "a6367625",
+        "4a42f50e",
+        "e7690450",
+        "ff3a51ed",
+        "4cf9b596",
+        "e447343a",
+        "dffa74fc",
+        "d0e7979f",
+        "406ccc43",
+        "e0c02e1f",
+        "30645625",
+        "b741fa37",
+        "f236bb93",
+        "11d271cd",
+        "18ca40a1",
+        "ee31e6b8",
+        "d9ea45d4",
+        "2b1e8f1d",
+        "8272746d",
+        "6404fa6e",
+        "16761677",
+        "cc153ace",
+        "158eb153",
+        "4106b159",
+        "bd50afd9",
+        "148fbf48",
+        "cf341cac",
+        "9a1bfb2f"
+      ],
+      "playerProviders": [
+        {
+          "bundle": "44f5cf6c",
+          "rules": [
+            "9400af3f"
+          ],
+          "source": "00b1b104:40e0c700:44f5cf6c"
+        },
+        {
+          "bundle": "77612fd4",
+          "rules": [
+            "aab0d089",
+            "30bdd166"
+          ],
+          "source": "00b1b104:40e0c700:77612fd4"
+        },
+        {
+          "bundle": "8ba6d35d",
+          "rules": [
+            "2e2cd5d2",
+            "2e2cd5d3",
+            "2a83f372",
+            "2a83f373",
+            "8b1e8294",
+            "8b1e8295",
+            "302be934",
+            "302be935"
+          ],
+          "source": "00b1b104:40e0c700:8ba6d35d"
+        },
+        {
+          "bundle": "4cf9b596",
+          "rules": [
+            "ba16c37e"
+          ],
+          "source": "00b1b104:40e0c700:4cf9b596"
+        },
+        {
+          "bundle": "406ccc43",
+          "rules": [],
+          "source": "00b1b104:40e0c700:406ccc43"
+        },
+        {
+          "bundle": "30645625",
+          "rules": [
+            "57f18705",
+            "bf56d06b",
+            "ca3367a7",
+            "5c9fa729",
+            "1e6325dd",
+            "3555ddf1",
+            "c8d1eeea"
+          ],
+          "source": "00b1b104:40e0c700:30645625"
+        }
+      ]
+    },
+    "d552c1f3-5dc95780": {
+      "unit": "d552c1f3",
+      "properties": {
+        "09ae19d7": {
+          "value": 40.0,
+          "source": "00b1b104:40e0c000:d552c1f3",
+          "present": true
+        },
+        "0ad65f07": {
+          "value": [
+            260897934,
+            0,
+            0
+          ],
+          "source": "00b1b104:40e0c000:d552c1f3",
+          "present": true
+        },
+        "0ad65f08": {
+          "value": [
+            2467381325,
+            0,
+            0
+          ],
+          "source": "00b1b104:40e0c000:d552c1f3",
+          "present": true
+        },
+        "0cec98ab": {
+          "value": null,
+          "source": null,
+          "present": false
+        }
+      },
+      "enabledBundles": [
+        "1b26b735",
+        "a6fd95ee",
+        "44f5cf6c",
+        "77612fd4",
+        "3575bfd4",
+        "8086d38a",
+        "8ba6d35d",
+        "a6367625",
+        "4a42f50e",
+        "e7690450",
+        "ff3a51ed",
+        "93074bca",
+        "2a2459b7",
+        "24d06689",
+        "d98ace6f",
+        "e3391e19",
+        "cb7cea90",
+        "9ddabab2",
+        "5b721eb9",
+        "78cb77bd",
+        "3f5dc168",
+        "73a1c911"
+      ],
+      "playerProviders": [
+        {
+          "bundle": "44f5cf6c",
+          "rules": [
+            "9400af3f"
+          ],
+          "source": "00b1b104:40e0c700:44f5cf6c"
+        },
+        {
+          "bundle": "77612fd4",
+          "rules": [
+            "aab0d089",
+            "30bdd166"
+          ],
+          "source": "00b1b104:40e0c700:77612fd4"
+        },
+        {
+          "bundle": "8ba6d35d",
+          "rules": [
+            "2e2cd5d2",
+            "2e2cd5d3",
+            "2a83f372",
+            "2a83f373",
+            "8b1e8294",
+            "8b1e8295",
+            "302be934",
+            "302be935"
+          ],
+          "source": "00b1b104:40e0c700:8ba6d35d"
+        },
+        {
+          "bundle": "93074bca",
+          "rules": [
+            "db0087b1"
+          ],
+          "source": "00b1b104:40e0c700:93074bca"
+        },
+        {
+          "bundle": "24d06689",
+          "rules": [
+            "c64f641c",
+            "b6c5a6d2",
+            "d7ed16be",
+            "725e4fdc",
+            "c7005dd4",
+            "5ed54297",
+            "4da04c3e",
+            "01021041"
+          ],
+          "source": "00b1b104:40e0c700:24d06689"
+        },
+        {
+          "bundle": "e3391e19",
+          "rules": [],
+          "source": "00b1b104:40e0c700:e3391e19"
+        },
+        {
+          "bundle": "5b721eb9",
+          "rules": [
+            "86e3a7e6"
+          ],
+          "source": "00b1b104:40e0c700:5b721eb9"
+        },
+        {
+          "bundle": "3f5dc168",
+          "rules": [
+            "7f6b8ebc"
+          ],
+          "source": "00b1b104:40e0c700:3f5dc168"
+        }
+      ]
+    },
+    "bbf240b9-bbf240b9": {
+      "unit": "bbf240b9",
+      "properties": {
+        "09ae19d7": {
+          "value": 100.0,
+          "source": "00b1b104:40e0c000:bbf240b9",
+          "present": true
+        },
+        "0ad65f07": {
+          "value": [
+            1626720268,
+            0,
+            0
+          ],
+          "source": "00b1b104:48e0c000:8ce11ad2",
+          "present": true
+        },
+        "0ad65f08": {
+          "value": [
+            3232477083,
+            0,
+            0
+          ],
+          "source": "00b1b104:48e0c000:8ce11ad2",
+          "present": true
+        },
+        "0cec98ab": {
+          "value": null,
+          "source": null,
+          "present": false
+        }
+      },
+      "enabledBundles": [
+        "1b26b735",
+        "a6fd95ee",
+        "44f5cf6c",
+        "77612fd4",
+        "3575bfd4",
+        "8086d38a",
+        "8ba6d35d",
+        "a6367625",
+        "4a42f50e",
+        "e7690450",
+        "ff3a51ed",
+        "4cf9b596",
+        "e447343a",
+        "cde7d1e2",
+        "d0e7979f",
+        "406ccc43",
+        "e0c02e1f",
+        "11d271cd",
+        "18ca40a1",
+        "ee31e6b8",
+        "d9ea45d4",
+        "2b1e8f1d",
+        "6404fa6e",
+        "16761677",
+        "cc153ace",
+        "a8d0e850",
+        "21cafb39",
+        "54e477a9"
+      ],
+      "playerProviders": [
+        {
+          "bundle": "44f5cf6c",
+          "rules": [
+            "9400af3f"
+          ],
+          "source": "00b1b104:40e0c700:44f5cf6c"
+        },
+        {
+          "bundle": "77612fd4",
+          "rules": [
+            "aab0d089",
+            "30bdd166"
+          ],
+          "source": "00b1b104:40e0c700:77612fd4"
+        },
+        {
+          "bundle": "8ba6d35d",
+          "rules": [
+            "2e2cd5d2",
+            "2e2cd5d3",
+            "2a83f372",
+            "2a83f373",
+            "8b1e8294",
+            "8b1e8295",
+            "302be934",
+            "302be935"
+          ],
+          "source": "00b1b104:40e0c700:8ba6d35d"
+        },
+        {
+          "bundle": "4cf9b596",
+          "rules": [
+            "ba16c37e"
+          ],
+          "source": "00b1b104:40e0c700:4cf9b596"
+        },
+        {
+          "bundle": "406ccc43",
+          "rules": [],
+          "source": "00b1b104:40e0c700:406ccc43"
+        },
+        {
+          "bundle": "a8d0e850",
+          "rules": [
+            "4ed6176e"
+          ],
+          "source": "00b1b104:40e0c700:a8d0e850"
+        },
+        {
+          "bundle": "54e477a9",
+          "rules": [
+            "d3dd3768"
+          ],
+          "source": "00b1b104:40e0c700:54e477a9"
+        }
+      ]
+    }
+  },
+  "sources": {
+    "00b1b104:40e0c700:77612fd4": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "8901c14591e61916fe1dc7f3038f92ee076a02368f5dfe2ea77e2f53d0390381"
+    },
+    "00b1b104:48e0c000:593b61d2": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    "00b1b104:48e0c000:9ec474ff": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "330335291c340d0cf5ec6d38c308f8d4dfb84a0979a942defeeccc043087fbf2"
+    },
+    "00b1b104:48e0c000:f98bcb35": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "8e848beae304d636489cc661765f19a7238da6e59d93164b5f44f3bde89a17b6"
+    },
+    "00b1b104:48e0c000:2a25cf66": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "56da5daf4744f3ba608f0e3997c65320c38ffb48b562d0550f7ef00b17cef23d"
+    },
+    "00b1b104:48e0c000:6d766518": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "fa20a0a38a00b699256721d2621e8a89050ba3f7ff256af9ed7afb112e5da419"
+    },
+    "00b1b104:40e0c000:b5923139": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "bed9fc718b7a843f8c92f63b6b2c896f5ff022c29010c0c760a94ddbe89b832b"
+    },
+    "00b1b104:40e0c700:1b26b735": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "aa3f2ad88a66edea899d83fc787c6766dda562cf28782b0cd42ef809ac40c854"
+    },
+    "00b1b104:40e0c700:a6fd95ee": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "940dd38907b06b25eeddc9c0e7a54c2dd237612d975eb76a3a5891f6e83d6053"
+    },
+    "00b1b104:40e0c700:44f5cf6c": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "d3579b1155ee5df7a5e2f0185a04dfe73d8b9fece779682f4086b6a17226b0cd"
+    },
+    "00b1b104:40e0c700:3575bfd4": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "ccf8eff75647c6a426338224c03595053541f9bba0bebeb7fb3a2eb2ddd18cb5"
+    },
+    "00b1b104:40e0c700:8086d38a": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    "00b1b104:40e0c700:8ba6d35d": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "ab49059339b61ab06dec4889cc750bf0b95e29d16ef027348f792e26d3e664ee"
+    },
+    "00b1b104:40e0c700:a6367625": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "f2c4d0b46297a11b9ca9d664b63ecf88630c6e7b86d7ebaf4206b3bf8f15b837"
+    },
+    "00b1b104:40e0c700:4a42f50e": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "b1849e34e7cacf57058fbdb16bebf8c56c0ef6276c6d70b2ed243d3c03b26205"
+    },
+    "00b1b104:40e0c700:e7690450": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "06992874d9c3027c30a27c0eadd1185ebb1277298fb11e58170029bae2c87d6b"
+    },
+    "00b1b104:40e0c700:ff3a51ed": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "63afd2e67f68268d5c6755c53df8c60b3bb32829451425125727e6d0ad494ebb"
+    },
+    "00b1b104:40e0c700:4cf9b596": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "a554daef10593c1dc8cc9559b7c63057571fb4c28c90f264954a20644969985c"
+    },
+    "00b1b104:40e0c700:e447343a": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "bbbeeb3a81231ba30a0ec8021f620d01154b6c90f9941f4f0d1dd0e1724eda4d"
+    },
+    "00b1b104:40e0c700:dffa74fc": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "d4037a1ae2c984c53547387cfbf7e50ccbf611aa859486d5c9112c86e56cda8c"
+    },
+    "00b1b104:40e0c700:d0e7979f": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "3cfffb01f86bac0bc754eeb91a4e6883c05d710dda616144d7f1d0fb9043b299"
+    },
+    "00b1b104:40e0c700:406ccc43": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "782b9203443d02bb0cdf1313ad1e9e871a42ba21c5c315e31b3c855a93637948"
+    },
+    "00b1b104:40e0c700:e0c02e1f": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "b1584283284d8a8de464dd6a5bf4f4ff2725277172bc88423d86d16e5c84c70c"
+    },
+    "00b1b104:40e0c700:30645625": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "94b9bbb8f054f5de1cb59cf8c0f7af178da599b577bd4d7a7616500c7b8d0872"
+    },
+    "00b1b104:40e0c700:b741fa37": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "063d36c89c3db9b75a1374d90dee0b0c0df7af8c6529c514014353dc6d9734ce"
+    },
+    "00b1b104:40e0c700:f236bb93": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "c5a8e9fa86c43d6585acb0102c1b79f60755f35388c72d46146ecdf2606e5f02"
+    },
+    "00b1b104:40e0c700:11d271cd": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "4a607113243222d913ea33ec2029fbfad3fefc7f16b1973ff2bd682049354524"
+    },
+    "00b1b104:40e0c700:18ca40a1": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "5a3c383b803baa13191b66359823fac3cc486151e5c27a2db5dd5ba1fd85f2a5"
+    },
+    "00b1b104:40e0c700:ee31e6b8": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "224888844ccfeac4e0b3fcf616a13433741c402b9c47a3947dc7756194527430"
+    },
+    "00b1b104:40e0c700:d9ea45d4": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "0b510d96250b6d0c4c770579749d237698ea4851cd6b959923106141482a0479"
+    },
+    "00b1b104:40e0c700:2b1e8f1d": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "da930fe9998186bbc702e3276960684c77b8f702646d23f2b790d882a84b4d06"
+    },
+    "00b1b104:40e0c700:8272746d": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "184c2362d232aa8b1c13a11475b7a5ff467501e746c8288045aa16fcc9751d4b"
+    },
+    "00b1b104:40e0c700:6404fa6e": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "821962c707fe28e4bbfff5d7bf63eb205842741b67003cbadbd2f00f5cb84f8c"
+    },
+    "00b1b104:40e0c700:16761677": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "a536f48ffc3cb65846d90de854f075626a377013df99e9eef56ddb972ed08dd2"
+    },
+    "00b1b104:40e0c700:cc153ace": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    "00b1b104:40e0c700:158eb153": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "d11b267c94af91184612fc5c8a558f53e805bd118c1cfe2c0c3f969264b03e5a"
+    },
+    "00b1b104:40e0c700:4106b159": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "b04a7f8b32019bfcc0e9eabd54c7ec2b27aca482e2511f9bbc3b87465a1bbe30"
+    },
+    "00b1b104:40e0c700:bd50afd9": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "e24f1574f254e680dff62003cad4c18ca73395378f06410db21e3f6da9851174"
+    },
+    "00b1b104:40e0c700:148fbf48": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "6c62cfee951852bf53161d35bbc77ba51297d59f0cb4254160efb6fbdbbfff75"
+    },
+    "00b1b104:40e0c700:cf341cac": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "94602b343add206a7671ca9da89bb2e5db8e216a805da9c592dcda07c340680e"
+    },
+    "00b1b104:40e0c700:9a1bfb2f": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    "00b1b104:48e0c000:c34674d9": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "259ee3daf4db8313e22af4593562ba56a23a993c41da104c81bd72e2c0edc8aa"
+    },
+    "00b1b104:48e0c000:0e82c8d7": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "18fc3eb9a43417ef96c30a7c02af808a5b1b3538c05cea7abf17316231ce2208"
+    },
+    "00b1b104:40e0c000:d552c1f3": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "1f5908a141c36b9fb492cf2721aadb75bff72a3d9c9c2d359a1b8e1caaa04500"
+    },
+    "00b1b104:40e0c700:93074bca": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "aeffb1ca8af149b62bb3ea75e85abd9dcd7566a9465d3c148adffcd28a47a3d6"
+    },
+    "00b1b104:40e0c700:2a2459b7": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "3fd2b489f45d855462b9234bca77400fb0d28ef73ed02f7eaf8cca1d5f825305"
+    },
+    "00b1b104:40e0c700:24d06689": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "3a1b56fcb6bc60b296ae43ef549d54026fc793b67ceff5a03d7c3632c071fbca"
+    },
+    "00b1b104:40e0c700:d98ace6f": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "040386cf70c7356128aeb28f2d13866ad8d93a621eb1bcc9596317b3ca844532"
+    },
+    "00b1b104:40e0c700:e3391e19": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "fbe048686234c21012ca1063358b4af7539db5339a96e98900717dbbbe773677"
+    },
+    "00b1b104:40e0c700:cb7cea90": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "282fca6d1ce50a5247fa58f49950bcb63a6df1b456742b55750c455c6a2fe5b6"
+    },
+    "00b1b104:40e0c700:9ddabab2": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    "00b1b104:40e0c700:5b721eb9": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "fcf05a73aca054253c4a05dc3b62f195481854996582dc90bc08776a6497736e"
+    },
+    "00b1b104:40e0c700:78cb77bd": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "1a52ffdc77ee4e37cd730f82236472d75bdea7a7ba0282f158cabc7631fd7633"
+    },
+    "00b1b104:40e0c700:3f5dc168": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "4173e9ad1f033ea3db08e996dfa8ad60bfa8138d079d17f2a91f858bc037fca4"
+    },
+    "00b1b104:40e0c700:73a1c911": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "ba11f73dac82a50afc53de13fc0c359e4891f7c6efd474f698077c7aef377d6d"
+    },
+    "00b1b104:48e0c000:8ce11ad2": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "5ebecb4923292f0e937e1bf94ab63d7209728b89e487c18f88be0d4194b1f09a"
+    },
+    "00b1b104:40e0c000:bbf240b9": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "09066877ac8ee8ca3737804a2e6328a1b5a6aed6f67232a92e94cbc92cc19dd7"
+    },
+    "00b1b104:40e0c700:cde7d1e2": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "607599f4e22d6915d5125f8695d86d8696cfa1b1a8942d6c996b72d850444863"
+    },
+    "00b1b104:40e0c700:a8d0e850": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "50c578f23c9d66933f8241d776f119231f04428703c9509bfac0d2ee392d0cc2"
+    },
+    "00b1b104:40e0c700:21cafb39": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "1e5623202cc175e6ad17f1be78869ebd88ed006d1045842096973da51f310580"
+    },
+    "00b1b104:40e0c700:54e477a9": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "17a1b6113c46ec6acd697c0049fa52598cca8946d43e4e9b0fbe45eca81b7011"
+    }
+  },
+  "limitations": [
+    "Static registrations and branch closure; not the native scheduler or a verified dispatch order.",
+    "Property opcodes 10 and 14, operand mode 0, and later branch actions are retained without assumed semantics.",
+    "Player commands have additional providers beyond the switch pair. The live switch implementation remains a partial command.",
+    "An absent inherited key is different from a zero resource identity; no category fallback is invented.",
+    "No maintenance, jobs, treasury or public city state is changed by this recovery."
+  ]
+}

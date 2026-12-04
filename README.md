@@ -12,6 +12,8 @@ Nine Cape Trinity instances, one original Sunrunner Bay instance and one origina
 
 Wind plants and water towers now have Shut down / Reopen controls using the original player-rule program, with original switch effects. Keyboard O and controller X work in Inspect; maintenance totals remain provisional and currently stay unchanged. [Utility control details](docs/original-unit-controls.md).
 
+The original budget adjustment chain now cancels matching income and expenses before treasury settlement. This fixes money appearing in low-cash cities. Tax production, maintenance shutdown effects and hourly timing remain provisional. [Budget recovery](docs/original-budget-adjustment.md).
+
 ## Playable now
 
 The SQL-backed hosted server supports public Cape Trinity, Sunrunner Bay and Whitewater Valley guest claims, read-only site previews and city visits and shared server-executed construction. Its cities use original heightfields, avenue curves, ecology fields and recovered ground textures. Fresh isolated browser sessions verified the hosted claim/edit/visit workflow and shared updates. The Pages entry forwards to the shared game. See [server setup and limits](server/README.md) and [terrain recovery](docs/terrain.md).
@@ -21,7 +23,7 @@ The SQL-backed hosted server supports public Cape Trinity, Sunrunner Bay and Whi
 - Select original water-table, coal, ore, oil and wind starting-field overlays. Each field downloads only on selection; repeated selections use the cache. These fields do not yet simulate depletion or changing weather.
 - Road ribbons now conform to the rendered terrain on hills, with cached projection and shared original textures. Native grading and retaining walls remain unfinished.
 - Draw five original street/avenue types connected to the regional entrance; paint residential, commercial and industrial lots. The road selector, Q/E and pad X cycle the recovered choices, including High Density Street and Medium Density Avenue.
-- Grow original buildings, supply wind power and water, inspect connectivity, collect a budget and bulldoze lots or roads. Wind plants assemble their preplaced turbine from recovered attachment transforms and now include the original upper/blade geometry. Packed animation deformation is recovered, while automatic native motion remains unfinished. The two original adjusted-budget resource records now run through native resource-bin arithmetic; their input totals and timing are still provisional.
+- Grow original buildings, supply wind power and water, inspect connectivity, collect a budget and bulldoze lots or roads. Wind plants assemble their preplaced turbine from recovered attachment transforms and now include the original upper/blade geometry. Packed animation deformation is recovered, while automatic native motion remains unfinished. The original three-rule adjustment chain and treasury pair now run through native resource-bin arithmetic; their raw input totals and timing are still provisional.
 - City ownership and saves persist in SQLite on the server. Use Save city to publish pending edits. Optional autosave runs every five minutes; guest cookies retain ownership across reloads. Leaving or closing with unsaved work warns before discarding it. Concurrent saves from another tab are rejected and retain your local draft.
 - Keyboard, mouse and standard browser Gamepad API controls, connection/disconnection handling and dead zones.
 - Original recovered UI sound effects enabled by default; Start unlocks audio, with mute and volume controls.

@@ -106,7 +106,7 @@ export function runBinRule(rule, bins, flags = 0n) {
   return { id: rule.id, applied: count, ok: true, changes };
 }
 
-function budgetBin(program, name) {
+export function budgetBinDeclaration(program, name) {
   const declaration = program.binDeclarations?.[name];
   if (!declaration || declaration.resource !== program.resources?.[name] ||
       !Number.isInteger(declaration.resource) || declaration.resource < 0 || declaration.resource > 0xffffffff ||
@@ -117,7 +117,7 @@ function budgetBin(program, name) {
 }
 
 export function initialBudgetCash(program) {
-  return budgetBin(program,'money').amount;
+  return budgetBinDeclaration(program,'money').amount;
 }
 
 export function settleAdjustedBudget(
@@ -130,9 +130,9 @@ export function settleAdjustedBudget(
     Math.min(INT32_MAX, Math.max(0, Math.trunc(value)));
   const id = program.resources;
   const bins = new ResourceBins([
-    [id.money, integer(cash), budgetBin(program,'money').capacity],
-    [id.adjustedIncome, integer(adjustedIncome), budgetBin(program,'adjustedIncome').capacity],
-    [id.adjustedExpenses, integer(adjustedExpenses), budgetBin(program,'adjustedExpenses').capacity],
+    [id.money, integer(cash), budgetBinDeclaration(program,'money').capacity],
+    [id.adjustedIncome, integer(adjustedIncome), budgetBinDeclaration(program,'adjustedIncome').capacity],
+    [id.adjustedExpenses, integer(adjustedExpenses), budgetBinDeclaration(program,'adjustedExpenses').capacity],
   ]);
   // The installed debit record links to the credit record. The current city loop invokes
   // this pair hourly; the original root scheduler and income/expense producers remain incomplete.

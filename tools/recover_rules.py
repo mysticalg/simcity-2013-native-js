@@ -1,4 +1,4 @@
-"""Recover the two original adjusted-budget resource rules without changing the installation."""
+"""Recover original budget adjustment and settlement rules without changing the installation."""
 from pathlib import Path
 import hashlib
 import json
@@ -9,6 +9,8 @@ from properties import props
 MONEY = 0x37964372
 EXPENSES = 0x6DB13D98
 INCOME = 0xDEC2928E
+RAW_INCOME = 0x107FCDCC
+RAW_EXPENSES = 0xED995A56
 
 def recover(package_path, output):
     package = Package(package_path)
@@ -29,7 +31,35 @@ def recover(package_path, output):
             raise ValueError('Adjusted-budget rule signature changed; inspect the new source')
         if rule['flags'] or rule['globalPropertySetsPresent'] or rule['raw'][21] or rule['raw'][25] or rule['fromBinCount'] or rule['applyResource'] or any(rule['testMask'] + rule['setMask']):
             raise ValueError('Budget rule needs unsupported dynamic/flag behavior')
-    ids = dict(money=MONEY, adjustedExpenses=EXPENSES, adjustedIncome=INCOME)
+    adjustment_ids = [0x3B785CDE, 0x7094D9A7, 0xD11C328B]
+    adjustments = {f'{identity:08x}': parsed.unit_rule(identity) for identity in adjustment_ids}
+    for index, rule in enumerate(adjustments.values()):
+        following = f'{adjustment_ids[index+1]:08x}' if index < 2 else '00000000'
+        if rule['onSuccessRule'] != following or rule['onFailRule'] != following:
+            raise ValueError('Original adjustment branch graph changed')
+        if any(rule['scopes'][scope] for scope in ['local', 'nearby', 'map']) or rule['propertyOperations'] or rule['schedule'] or rule['localControl'] or rule['controlTailWords']:
+            raise ValueError('Budget adjustment requires unsupported semantics')
+        r = rule['raw']
+        if r[1] or r[14] or r[17] or r[21] or r[25] or any(r[26:31]) or any(r[32:36]):
+            raise ValueError('Changed original adjustment actions')
+    expected_ops = [
+        [(INCOME,999999,0),(EXPENSES,999999,0)],
+        [(INCOME,0,999999),(EXPENSES,0,999999)],
+        [(INCOME,1,0),(EXPENSES,1,0)]]
+    for rule, expected_ops_row in zip(adjustments.values(), expected_ops):
+        if [(op['resource'],op['input'],op['output']) for op in rule['scopes']['global']] != expected_ops_row:
+            raise ValueError('Original adjustment operands changed')
+    for identity, resources, mode in [(adjustment_ids[0],[INCOME,EXPENSES],0),
+                                      (adjustment_ids[1],[RAW_INCOME,RAW_EXPENSES],2)]:
+        rows=adjustments[f'{identity:08x}']['fromBinOperations']
+        if rows != [dict(sourceScopeIndex=3,readRemainingCapacity=False,targetScopeIndex=3,
+                        writeMode=mode,targetOperationIndex=index,sourceResource=resource,
+                        rawSourceFlags=3,rawTargetFlags=3 | (mode<<4)) for index,resource in enumerate(resources)]:
+            raise ValueError('Original adjustment substitutions changed')
+    if [(rule['minApply'],rule['maxApply']) for rule in adjustments.values()] != [(1,1),(1,1),(0,0)]:
+        raise ValueError('Original adjustment application limits changed')
+    ids = dict(money=MONEY, adjustedExpenses=EXPENSES, adjustedIncome=INCOME,
+               income=RAW_INCOME,expenses=RAW_EXPENSES)
     declarations = {name: [] for name in ids}
     for declaration_key in sorted(package.index):
         if declaration_key[:2] != (0x00b1b104, 0x40e0c700):
@@ -62,7 +92,9 @@ def recover(package_path, output):
         version=parsed.version, unitRules=parsed.unit_count, globalRules=parsed.global_count,
         mapRules=parsed.map_count, zoneRules=parsed.zone_count, exactConsumption=True),
         resources=ids, binDeclarations=bins,
-        resourceNames={str(MONEY):'kResourceIDSimoleons', str(EXPENSES):'kResourceIDAdjustedExpenses', str(INCOME):'kResourceIDAdjustedIncome'},
+        resourceNames={str(MONEY):'kResourceIDSimoleons', str(EXPENSES):'kResourceIDAdjustedExpenses', str(INCOME):'kResourceIDAdjustedIncome',
+                       str(RAW_INCOME):'kResourceIDIncome',str(RAW_EXPENSES):'kResourceIDExpenses'},
+        adjustmentRoot=f'{adjustment_ids[0]:08x}', adjustmentRules=adjustments,
         debit=debit, credit=credit)
     Path(output).parent.mkdir(parents=True, exist_ok=True)
     Path(output).write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8', newline='\n')
