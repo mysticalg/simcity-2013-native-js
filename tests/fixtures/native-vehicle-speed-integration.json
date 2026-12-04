@@ -1,0 +1,4876 @@
+{
+  "routine": "0071db30",
+  "sourceExecutableSha256": "4e5f136a7bf58a52c4b97ed9c9a615a118d4a696e13aa8caa6a0a51fd4516d35",
+  "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+  "scope": "Complete original speed integration routine with synthetic native records, no helper hooks. Does not perform lane transitions, departures or pose output.",
+  "stopCountdownReset": {
+    "address": "00d26ad0",
+    "value": 5.0
+  },
+  "cases": [
+    {
+      "input": {
+        "flags": 3504231012,
+        "currentSpeed": 0,
+        "targetSpeed": 43.55411148071289,
+        "speedChange": 79.06912994384766,
+        "acceleration": 72.23808288574219,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 4146.6806640625,
+        "stopCountdown": -31.371557235717773,
+        "stoppedTime": 38.32155990600586
+      },
+      "expected": {
+        "currentSpeed": 7.223807915579528e-05,
+        "elapsed": 4146.6806640625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1370047112,
+        "currentSpeed": 18.763050079345703,
+        "targetSpeed": 18.763050079345703,
+        "speedChange": 73.53722381591797,
+        "acceleration": 38.8597526550293,
+        "delta": 0.009999999776482582,
+        "elapsed": 833.9501953125,
+        "stopCountdown": 97.39430236816406,
+        "stoppedTime": 74.82707214355469
+      },
+      "expected": {
+        "currentSpeed": 18.763050079345703,
+        "elapsed": 833.960205078125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 990963857,
+        "currentSpeed": 66.08354949951172,
+        "targetSpeed": 0,
+        "speedChange": 9.675872802734375,
+        "acceleration": 83.94766998291016,
+        "delta": 0.0,
+        "elapsed": 7592.43359375,
+        "stopCountdown": 55.916770935058594,
+        "stoppedTime": 62.58967971801758
+      },
+      "expected": {
+        "currentSpeed": 56.407676696777344,
+        "elapsed": 7592.43359375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 638491168,
+        "currentSpeed": 72.54847717285156,
+        "targetSpeed": 47.97296142578125,
+        "speedChange": 40.2475471496582,
+        "acceleration": 18.14488410949707,
+        "delta": 0.10000000149011612,
+        "elapsed": 9464.091796875,
+        "stopCountdown": 95.99982452392578,
+        "stoppedTime": 44.6461181640625
+      },
+      "expected": {
+        "currentSpeed": 47.97296142578125,
+        "elapsed": 9464.19140625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 910864198,
+        "currentSpeed": 37.77156448364258,
+        "targetSpeed": 12.726856231689453,
+        "speedChange": 6.212100505828857,
+        "acceleration": 5.728515625,
+        "delta": 0.10000000149011612,
+        "elapsed": 6826.1171875,
+        "stopCountdown": 63.569515228271484,
+        "stoppedTime": 95.78973388671875
+      },
+      "expected": {
+        "currentSpeed": 31.559463500976562,
+        "elapsed": 6826.21728515625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3994858051,
+        "currentSpeed": 88.20219421386719,
+        "targetSpeed": 41.93701171875,
+        "speedChange": 41.45947265625,
+        "acceleration": 55.737335205078125,
+        "delta": 0.10000000149011612,
+        "elapsed": 6680.57275390625,
+        "stopCountdown": 5.904246807098389,
+        "stoppedTime": 5.369980335235596
+      },
+      "expected": {
+        "currentSpeed": 46.74272155761719,
+        "elapsed": 6680.6728515625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3416460049,
+        "currentSpeed": 6.915828227996826,
+        "targetSpeed": 3.5226259231567383,
+        "speedChange": 3.602369785308838,
+        "acceleration": 42.969329833984375,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 7997.1025390625,
+        "stopCountdown": -84.24248504638672,
+        "stoppedTime": 65.70047760009766
+      },
+      "expected": {
+        "currentSpeed": 3.5226259231567383,
+        "elapsed": 7997.1025390625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1589997899,
+        "currentSpeed": 44.21250534057617,
+        "targetSpeed": 5.135587215423584,
+        "speedChange": 83.39427185058594,
+        "acceleration": 59.83150100708008,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 3257.9833984375,
+        "stopCountdown": -74.08824920654297,
+        "stoppedTime": 4.1760640144348145
+      },
+      "expected": {
+        "currentSpeed": 5.135587215423584,
+        "elapsed": 3257.9833984375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2887933808,
+        "currentSpeed": 0,
+        "targetSpeed": 51.69163513183594,
+        "speedChange": 45.53477096557617,
+        "acceleration": 77.09586334228516,
+        "delta": 0.10000000149011612,
+        "elapsed": 3906.3154296875,
+        "stopCountdown": 23.480480194091797,
+        "stoppedTime": 94.33058166503906
+      },
+      "expected": {
+        "currentSpeed": 7.7095866203308105,
+        "elapsed": 3906.41552734375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 682158341,
+        "currentSpeed": 35.65373611450195,
+        "targetSpeed": 35.65373611450195,
+        "speedChange": 48.71351623535156,
+        "acceleration": 12.108355522155762,
+        "delta": 0.0,
+        "elapsed": 6798.06396484375,
+        "stopCountdown": -16.752880096435547,
+        "stoppedTime": 98.87080383300781
+      },
+      "expected": {
+        "currentSpeed": 35.65373611450195,
+        "elapsed": 6798.06396484375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2562526383,
+        "currentSpeed": 82.9049072265625,
+        "targetSpeed": 0,
+        "speedChange": 17.15272331237793,
+        "acceleration": 71.97694396972656,
+        "delta": 0.0,
+        "elapsed": 6952.87158203125,
+        "stopCountdown": -69.97174835205078,
+        "stoppedTime": 6.867366313934326
+      },
+      "expected": {
+        "currentSpeed": 65.75218200683594,
+        "elapsed": 6952.87158203125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1714427629,
+        "currentSpeed": 35.28681564331055,
+        "targetSpeed": 83.06989288330078,
+        "speedChange": 0.6828122735023499,
+        "acceleration": 57.760066986083984,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 7015.962890625,
+        "stopCountdown": -51.813026428222656,
+        "stoppedTime": 71.23570251464844
+      },
+      "expected": {
+        "currentSpeed": 35.28687286376953,
+        "elapsed": 7015.962890625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2612022469,
+        "currentSpeed": 55.812625885009766,
+        "targetSpeed": 82.3885269165039,
+        "speedChange": 1.6869838237762451,
+        "acceleration": 96.58209228515625,
+        "delta": 0.0,
+        "elapsed": 4117.65869140625,
+        "stopCountdown": 31.30084991455078,
+        "stoppedTime": 99.4997787475586
+      },
+      "expected": {
+        "currentSpeed": 55.812625885009766,
+        "elapsed": 4117.65869140625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3202292494,
+        "currentSpeed": 30.85494613647461,
+        "targetSpeed": 31.124418258666992,
+        "speedChange": 63.1761589050293,
+        "acceleration": 4.869215965270996,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 2961.25927734375,
+        "stopCountdown": -98.53388977050781,
+        "stoppedTime": 95.1274185180664
+      },
+      "expected": {
+        "currentSpeed": 30.854951858520508,
+        "elapsed": 2961.25927734375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2216133719,
+        "currentSpeed": 2.4563190937042236,
+        "targetSpeed": 1.5594117641448975,
+        "speedChange": 65.2564926147461,
+        "acceleration": 8.20107650756836,
+        "delta": 0.009999999776482582,
+        "elapsed": 5899.48486328125,
+        "stopCountdown": 6.203988552093506,
+        "stoppedTime": 22.176809310913086
+      },
+      "expected": {
+        "currentSpeed": 1.5594117641448975,
+        "elapsed": 5899.49462890625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 4267741356,
+        "currentSpeed": 52.44663619995117,
+        "targetSpeed": 40.43880081176758,
+        "speedChange": 90.60025787353516,
+        "acceleration": 81.73021697998047,
+        "delta": 0.10000000149011612,
+        "elapsed": 4140.89697265625,
+        "stopCountdown": -50.924800872802734,
+        "stoppedTime": 33.85044860839844
+      },
+      "expected": {
+        "currentSpeed": 40.43880081176758,
+        "elapsed": 4140.9970703125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 92926092,
+        "currentSpeed": 0,
+        "targetSpeed": 0.6499620079994202,
+        "speedChange": 37.28672790527344,
+        "acceleration": 18.758451461791992,
+        "delta": 0.009999999776482582,
+        "elapsed": 5898.27783203125,
+        "stopCountdown": -42.657535552978516,
+        "stoppedTime": 6.815074920654297
+      },
+      "expected": {
+        "currentSpeed": 0.1875845044851303,
+        "elapsed": 5898.28759765625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3065462480,
+        "currentSpeed": 41.75885009765625,
+        "targetSpeed": 41.75885009765625,
+        "speedChange": 24.034969329833984,
+        "acceleration": 78.61097717285156,
+        "delta": 0.0,
+        "elapsed": 4902.35888671875,
+        "stopCountdown": -59.650718688964844,
+        "stoppedTime": 82.423583984375
+      },
+      "expected": {
+        "currentSpeed": 41.75885009765625,
+        "elapsed": 4902.35888671875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 270487271,
+        "currentSpeed": 35.96295928955078,
+        "targetSpeed": 0,
+        "speedChange": 52.09117889404297,
+        "acceleration": 19.222593307495117,
+        "delta": 0.0,
+        "elapsed": 5777.17529296875,
+        "stopCountdown": 66.68486022949219,
+        "stoppedTime": 8.815014839172363
+      },
+      "expected": {
+        "currentSpeed": 0.0,
+        "elapsed": 5777.17529296875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2505912507,
+        "currentSpeed": 90.53822326660156,
+        "targetSpeed": 5.521915912628174,
+        "speedChange": 1.3391915559768677,
+        "acceleration": 94.30218505859375,
+        "delta": 0.009999999776482582,
+        "elapsed": 7246.0458984375,
+        "stopCountdown": -24.642004013061523,
+        "stoppedTime": 22.02509307861328
+      },
+      "expected": {
+        "currentSpeed": 89.19902801513672,
+        "elapsed": 7246.0556640625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1519548723,
+        "currentSpeed": 28.906436920166016,
+        "targetSpeed": 35.839019775390625,
+        "speedChange": 36.95433807373047,
+        "acceleration": 15.934587478637695,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 9799.6455078125,
+        "stopCountdown": 72.36579132080078,
+        "stoppedTime": 68.65511322021484
+      },
+      "expected": {
+        "currentSpeed": 28.906452178955078,
+        "elapsed": 9799.6455078125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3694343700,
+        "currentSpeed": 64.9147720336914,
+        "targetSpeed": 14.277358055114746,
+        "speedChange": 12.987003326416016,
+        "acceleration": 38.71198272705078,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 3612.218505859375,
+        "stopCountdown": 48.91328430175781,
+        "stoppedTime": 66.29397583007812
+      },
+      "expected": {
+        "currentSpeed": 51.92776870727539,
+        "elapsed": 3612.218505859375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 301232594,
+        "currentSpeed": 61.06328582763672,
+        "targetSpeed": 81.63790130615234,
+        "speedChange": 10.402138710021973,
+        "acceleration": 52.43538284301758,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 4978.24853515625,
+        "stopCountdown": 80.71490478515625,
+        "stoppedTime": 24.032861709594727
+      },
+      "expected": {
+        "currentSpeed": 61.06333923339844,
+        "elapsed": 4978.24853515625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3967114269,
+        "currentSpeed": 78.15189361572266,
+        "targetSpeed": 27.97887420654297,
+        "speedChange": 72.62222290039062,
+        "acceleration": 57.31903839111328,
+        "delta": 0.009999999776482582,
+        "elapsed": 4487.966796875,
+        "stopCountdown": 89.6803207397461,
+        "stoppedTime": 14.675891876220703
+      },
+      "expected": {
+        "currentSpeed": 27.97887420654297,
+        "elapsed": 4487.9765625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3712190959,
+        "currentSpeed": 0,
+        "targetSpeed": 42.862060546875,
+        "speedChange": 58.242576599121094,
+        "acceleration": 79.81199645996094,
+        "delta": 0.009999999776482582,
+        "elapsed": 6989.05126953125,
+        "stopCountdown": -76.13094329833984,
+        "stoppedTime": 87.02234649658203
+      },
+      "expected": {
+        "currentSpeed": 0.7981199622154236,
+        "elapsed": 6989.06103515625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3117129053,
+        "currentSpeed": 94.53800201416016,
+        "targetSpeed": 94.53800201416016,
+        "speedChange": 24.589197158813477,
+        "acceleration": 6.109924793243408,
+        "delta": 0.10000000149011612,
+        "elapsed": 2044.243408203125,
+        "stopCountdown": 3.533108949661255,
+        "stoppedTime": 82.66555786132812
+      },
+      "expected": {
+        "currentSpeed": 94.53800201416016,
+        "elapsed": 2044.3433837890625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 4159523575,
+        "currentSpeed": 76.68862915039062,
+        "targetSpeed": 0,
+        "speedChange": 66.78768920898438,
+        "acceleration": 10.240050315856934,
+        "delta": 0.10000000149011612,
+        "elapsed": 8489.6611328125,
+        "stopCountdown": 49.30009078979492,
+        "stoppedTime": 63.47568893432617
+      },
+      "expected": {
+        "currentSpeed": 9.90093994140625,
+        "elapsed": 8489.7607421875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3942380100,
+        "currentSpeed": 84.45820617675781,
+        "targetSpeed": 33.127220153808594,
+        "speedChange": 91.15782165527344,
+        "acceleration": 1.1158841848373413,
+        "delta": 0.0,
+        "elapsed": 2469.108642578125,
+        "stopCountdown": 81.2621841430664,
+        "stoppedTime": 84.30308532714844
+      },
+      "expected": {
+        "currentSpeed": 33.127220153808594,
+        "elapsed": 2469.108642578125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2073094497,
+        "currentSpeed": 69.86761474609375,
+        "targetSpeed": 7.059900760650635,
+        "speedChange": 16.905433654785156,
+        "acceleration": 56.12306594848633,
+        "delta": 0.0,
+        "elapsed": 6655.66943359375,
+        "stopCountdown": 39.225830078125,
+        "stoppedTime": 27.608409881591797
+      },
+      "expected": {
+        "currentSpeed": 52.962181091308594,
+        "elapsed": 6655.66943359375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3487788511,
+        "currentSpeed": 91.5128173828125,
+        "targetSpeed": 40.53315353393555,
+        "speedChange": 8.279379844665527,
+        "acceleration": 46.725318908691406,
+        "delta": 0.0,
+        "elapsed": 2144.864990234375,
+        "stopCountdown": -2.3385729789733887,
+        "stoppedTime": 64.0859603881836
+      },
+      "expected": {
+        "currentSpeed": 83.23343658447266,
+        "elapsed": 2144.864990234375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1540625476,
+        "currentSpeed": 61.34914779663086,
+        "targetSpeed": 18.252731323242188,
+        "speedChange": 99.65872192382812,
+        "acceleration": 94.366455078125,
+        "delta": 0.10000000149011612,
+        "elapsed": 553.8995971679688,
+        "stopCountdown": 87.54315948486328,
+        "stoppedTime": 30.3659610748291
+      },
+      "expected": {
+        "currentSpeed": 18.252731323242188,
+        "elapsed": 553.9995727539062,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 99051892,
+        "currentSpeed": 1.3665697574615479,
+        "targetSpeed": 39.73750305175781,
+        "speedChange": 20.541431427001953,
+        "acceleration": 75.0345687866211,
+        "delta": 0.10000000149011612,
+        "elapsed": 351.3375549316406,
+        "stopCountdown": -79.39698028564453,
+        "stoppedTime": 2.8227827548980713
+      },
+      "expected": {
+        "currentSpeed": 8.870026588439941,
+        "elapsed": 351.43756103515625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2902254914,
+        "currentSpeed": 0,
+        "targetSpeed": 15.777670860290527,
+        "speedChange": 32.54289627075195,
+        "acceleration": 24.280996322631836,
+        "delta": 0.009999999776482582,
+        "elapsed": 1515.2054443359375,
+        "stopCountdown": 94.1986312866211,
+        "stoppedTime": 65.12645721435547
+      },
+      "expected": {
+        "currentSpeed": 0.2428099513053894,
+        "elapsed": 1515.2154541015625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 858164023,
+        "currentSpeed": 63.476314544677734,
+        "targetSpeed": 63.476314544677734,
+        "speedChange": 81.75669860839844,
+        "acceleration": 21.40011215209961,
+        "delta": 0.10000000149011612,
+        "elapsed": 3879.099609375,
+        "stopCountdown": -5.337408542633057,
+        "stoppedTime": 11.5359468460083
+      },
+      "expected": {
+        "currentSpeed": 63.476314544677734,
+        "elapsed": 3879.19970703125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1113613116,
+        "currentSpeed": 11.393277168273926,
+        "targetSpeed": 0,
+        "speedChange": 47.27671813964844,
+        "acceleration": 84.07140350341797,
+        "delta": 0.009999999776482582,
+        "elapsed": 7169.1455078125,
+        "stopCountdown": -88.49173736572266,
+        "stoppedTime": 33.20048141479492
+      },
+      "expected": {
+        "currentSpeed": 0.0,
+        "elapsed": 7169.1552734375,
+        "stopCountdown": -88.50173950195312,
+        "stoppedTime": 33.210479736328125
+      }
+    },
+    {
+      "input": {
+        "flags": 1324965982,
+        "currentSpeed": 24.277149200439453,
+        "targetSpeed": 99.83818054199219,
+        "speedChange": 44.007659912109375,
+        "acceleration": 39.12095260620117,
+        "delta": 0.0,
+        "elapsed": 8152.68359375,
+        "stopCountdown": -94.37334442138672,
+        "stoppedTime": 74.80484771728516
+      },
+      "expected": {
+        "currentSpeed": 24.277149200439453,
+        "elapsed": 8152.68359375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 171376481,
+        "currentSpeed": 0.5934791564941406,
+        "targetSpeed": 48.37119674682617,
+        "speedChange": 82.17848205566406,
+        "acceleration": 82.46615600585938,
+        "delta": 0.10000000149011612,
+        "elapsed": 7041.60986328125,
+        "stopCountdown": -33.2563591003418,
+        "stoppedTime": 4.011207580566406
+      },
+      "expected": {
+        "currentSpeed": 8.840094566345215,
+        "elapsed": 7041.7099609375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 364578619,
+        "currentSpeed": 3.888425827026367,
+        "targetSpeed": 82.45162200927734,
+        "speedChange": 80.169189453125,
+        "acceleration": 74.62854766845703,
+        "delta": 0.10000000149011612,
+        "elapsed": 7599.25537109375,
+        "stopCountdown": 49.26293182373047,
+        "stoppedTime": 35.34989929199219
+      },
+      "expected": {
+        "currentSpeed": 11.351280212402344,
+        "elapsed": 7599.35546875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3352427749,
+        "currentSpeed": 72.1554183959961,
+        "targetSpeed": 86.05300903320312,
+        "speedChange": 76.58413696289062,
+        "acceleration": 76.89913940429688,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 602.9694213867188,
+        "stopCountdown": -52.467872619628906,
+        "stoppedTime": 99.7467041015625
+      },
+      "expected": {
+        "currentSpeed": 72.1554946899414,
+        "elapsed": 602.9694213867188,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3022869791,
+        "currentSpeed": 30.369224548339844,
+        "targetSpeed": 33.047855377197266,
+        "speedChange": 85.21170043945312,
+        "acceleration": 65.21268463134766,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 1443.8646240234375,
+        "stopCountdown": 42.85902404785156,
+        "stoppedTime": 3.9945528507232666
+      },
+      "expected": {
+        "currentSpeed": 30.36928939819336,
+        "elapsed": 1443.8646240234375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2238915426,
+        "currentSpeed": 0,
+        "targetSpeed": 91.51995849609375,
+        "speedChange": 47.56965255737305,
+        "acceleration": 93.18738555908203,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 8420.9306640625,
+        "stopCountdown": 8.815909385681152,
+        "stoppedTime": 51.18670654296875
+      },
+      "expected": {
+        "currentSpeed": 9.318738739239052e-05,
+        "elapsed": 8420.9306640625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 19995838,
+        "currentSpeed": 38.538352966308594,
+        "targetSpeed": 38.538352966308594,
+        "speedChange": 36.08488082885742,
+        "acceleration": 3.548379421234131,
+        "delta": 0.10000000149011612,
+        "elapsed": 7643.16064453125,
+        "stopCountdown": -73.67610931396484,
+        "stoppedTime": 71.36058044433594
+      },
+      "expected": {
+        "currentSpeed": 38.538352966308594,
+        "elapsed": 7643.2607421875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 215217144,
+        "currentSpeed": 69.83536529541016,
+        "targetSpeed": 0,
+        "speedChange": 18.984718322753906,
+        "acceleration": 65.30947875976562,
+        "delta": 0.10000000149011612,
+        "elapsed": 3139.201171875,
+        "stopCountdown": 42.68629455566406,
+        "stoppedTime": 41.833961486816406
+      },
+      "expected": {
+        "currentSpeed": 50.85064697265625,
+        "elapsed": 3139.30126953125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 682594124,
+        "currentSpeed": 38.57225036621094,
+        "targetSpeed": 92.9555892944336,
+        "speedChange": 44.49736404418945,
+        "acceleration": 75.3556137084961,
+        "delta": 0.0,
+        "elapsed": 81.37803649902344,
+        "stopCountdown": -17.68898582458496,
+        "stoppedTime": 32.2735481262207
+      },
+      "expected": {
+        "currentSpeed": 38.57225036621094,
+        "elapsed": 81.37803649902344,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1110713865,
+        "currentSpeed": 77.12345123291016,
+        "targetSpeed": 67.07071685791016,
+        "speedChange": 45.95266342163086,
+        "acceleration": 80.67965698242188,
+        "delta": 0.0,
+        "elapsed": 7621.41650390625,
+        "stopCountdown": 25.86263084411621,
+        "stoppedTime": 72.73001098632812
+      },
+      "expected": {
+        "currentSpeed": 67.07071685791016,
+        "elapsed": 7621.41650390625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1810321724,
+        "currentSpeed": 89.43651580810547,
+        "targetSpeed": 72.15716552734375,
+        "speedChange": 92.40885925292969,
+        "acceleration": 57.2902946472168,
+        "delta": 0.009999999776482582,
+        "elapsed": 8300.6123046875,
+        "stopCountdown": 76.8548812866211,
+        "stoppedTime": 59.923397064208984
+      },
+      "expected": {
+        "currentSpeed": 72.15716552734375,
+        "elapsed": 8300.6220703125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3790202342,
+        "currentSpeed": 15.155929565429688,
+        "targetSpeed": 40.887943267822266,
+        "speedChange": 0.7430016994476318,
+        "acceleration": 73.29389190673828,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 8988.318359375,
+        "stopCountdown": 8.329887390136719,
+        "stoppedTime": 79.52896118164062
+      },
+      "expected": {
+        "currentSpeed": 15.15600299835205,
+        "elapsed": 8988.318359375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1751136466,
+        "currentSpeed": 50.01051712036133,
+        "targetSpeed": 3.359731912612915,
+        "speedChange": 42.50494384765625,
+        "acceleration": 90.9541015625,
+        "delta": 0.009999999776482582,
+        "elapsed": 135.55389404296875,
+        "stopCountdown": 75.36588287353516,
+        "stoppedTime": 1.4653480052947998
+      },
+      "expected": {
+        "currentSpeed": 7.505573272705078,
+        "elapsed": 135.5638885498047,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3738395116,
+        "currentSpeed": 0,
+        "targetSpeed": 53.839622497558594,
+        "speedChange": 51.56453323364258,
+        "acceleration": 16.94870376586914,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 4009.3369140625,
+        "stopCountdown": -2.543166399002075,
+        "stoppedTime": 11.333980560302734
+      },
+      "expected": {
+        "currentSpeed": 1.6948702977970243e-05,
+        "elapsed": 4009.3369140625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 185173304,
+        "currentSpeed": 4.424685478210449,
+        "targetSpeed": 4.424685478210449,
+        "speedChange": 65.0252914428711,
+        "acceleration": 19.832826614379883,
+        "delta": 0.10000000149011612,
+        "elapsed": 3369.74853515625,
+        "stopCountdown": -48.37290954589844,
+        "stoppedTime": 5.543515205383301
+      },
+      "expected": {
+        "currentSpeed": 4.424685478210449,
+        "elapsed": 3369.8486328125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2615652612,
+        "currentSpeed": 73.55715942382812,
+        "targetSpeed": 0,
+        "speedChange": 1.83799409866333,
+        "acceleration": 1.588455080986023,
+        "delta": 0.10000000149011612,
+        "elapsed": 2765.214111328125,
+        "stopCountdown": 99.31482696533203,
+        "stoppedTime": 5.022062301635742
+      },
+      "expected": {
+        "currentSpeed": 71.71916198730469,
+        "elapsed": 2765.314208984375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2855398602,
+        "currentSpeed": 41.775115966796875,
+        "targetSpeed": 74.18022155761719,
+        "speedChange": 34.068443298339844,
+        "acceleration": 61.14412307739258,
+        "delta": 0.009999999776482582,
+        "elapsed": 449.75921630859375,
+        "stopCountdown": 23.838193893432617,
+        "stoppedTime": 92.09929656982422
+      },
+      "expected": {
+        "currentSpeed": 42.386558532714844,
+        "elapsed": 449.76922607421875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1093796733,
+        "currentSpeed": 18.208391189575195,
+        "targetSpeed": 26.69538116455078,
+        "speedChange": 94.63453674316406,
+        "acceleration": 70.69718933105469,
+        "delta": 0.0,
+        "elapsed": 4133.93798828125,
+        "stopCountdown": 54.4750862121582,
+        "stoppedTime": 22.504859924316406
+      },
+      "expected": {
+        "currentSpeed": 18.208391189575195,
+        "elapsed": 4133.93798828125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 412359749,
+        "currentSpeed": 74.23634338378906,
+        "targetSpeed": 63.63719177246094,
+        "speedChange": 20.614580154418945,
+        "acceleration": 80.27481842041016,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 2602.550048828125,
+        "stopCountdown": -62.9256477355957,
+        "stoppedTime": 22.4578914642334
+      },
+      "expected": {
+        "currentSpeed": 63.63719177246094,
+        "elapsed": 2602.550048828125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2368581130,
+        "currentSpeed": 33.57233428955078,
+        "targetSpeed": 67.76184844970703,
+        "speedChange": 98.81473541259766,
+        "acceleration": 9.485575675964355,
+        "delta": 0.0,
+        "elapsed": 4739.9541015625,
+        "stopCountdown": -30.153667449951172,
+        "stoppedTime": 9.38818645477295
+      },
+      "expected": {
+        "currentSpeed": 33.57233428955078,
+        "elapsed": 4739.9541015625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 4133856369,
+        "currentSpeed": 89.44110870361328,
+        "targetSpeed": 25.299413681030273,
+        "speedChange": 96.054443359375,
+        "acceleration": 22.49483299255371,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 6305.00537109375,
+        "stopCountdown": 47.81866455078125,
+        "stoppedTime": 32.821998596191406
+      },
+      "expected": {
+        "currentSpeed": 25.299413681030273,
+        "elapsed": 6305.00537109375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2804070520,
+        "currentSpeed": 0,
+        "targetSpeed": 5.885458946228027,
+        "speedChange": 18.767831802368164,
+        "acceleration": 39.74711227416992,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 9848.861328125,
+        "stopCountdown": 40.6242561340332,
+        "stoppedTime": 62.67384338378906
+      },
+      "expected": {
+        "currentSpeed": 3.974711216869764e-05,
+        "elapsed": 9848.861328125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1552301455,
+        "currentSpeed": 41.597225189208984,
+        "targetSpeed": 41.597225189208984,
+        "speedChange": 94.96630859375,
+        "acceleration": 97.45072937011719,
+        "delta": 0.0,
+        "elapsed": 672.2392578125,
+        "stopCountdown": 46.13043975830078,
+        "stoppedTime": 14.378050804138184
+      },
+      "expected": {
+        "currentSpeed": 41.597225189208984,
+        "elapsed": 672.2392578125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3072321978,
+        "currentSpeed": 48.345272064208984,
+        "targetSpeed": 0,
+        "speedChange": 64.31107330322266,
+        "acceleration": 5.018438816070557,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 1819.4041748046875,
+        "stopCountdown": 46.51499557495117,
+        "stoppedTime": 13.47205638885498
+      },
+      "expected": {
+        "currentSpeed": 0.0,
+        "elapsed": 1819.4041748046875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3958708891,
+        "currentSpeed": 27.681312561035156,
+        "targetSpeed": 91.37152099609375,
+        "speedChange": 35.306365966796875,
+        "acceleration": 42.96171569824219,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 9838.05078125,
+        "stopCountdown": -24.73506736755371,
+        "stoppedTime": 63.81730651855469
+      },
+      "expected": {
+        "currentSpeed": 27.68135643005371,
+        "elapsed": 9838.05078125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3950622574,
+        "currentSpeed": 91.75161743164062,
+        "targetSpeed": 48.482940673828125,
+        "speedChange": 61.80974197387695,
+        "acceleration": 89.61923217773438,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 8123.7490234375,
+        "stopCountdown": 24.15835952758789,
+        "stoppedTime": 98.8254623413086
+      },
+      "expected": {
+        "currentSpeed": 48.482940673828125,
+        "elapsed": 8123.7490234375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1860075698,
+        "currentSpeed": 80.23226165771484,
+        "targetSpeed": 35.584449768066406,
+        "speedChange": 9.229510307312012,
+        "acceleration": 29.463165283203125,
+        "delta": 0.10000000149011612,
+        "elapsed": 3430.011962890625,
+        "stopCountdown": 34.539161682128906,
+        "stoppedTime": 21.86079978942871
+      },
+      "expected": {
+        "currentSpeed": 71.00275421142578,
+        "elapsed": 3430.112060546875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3664615915,
+        "currentSpeed": 95.44429016113281,
+        "targetSpeed": 55.99436950683594,
+        "speedChange": 25.57616424560547,
+        "acceleration": 39.85346603393555,
+        "delta": 0.0,
+        "elapsed": 5738.9541015625,
+        "stopCountdown": -91.12220001220703,
+        "stoppedTime": 69.8773193359375
+      },
+      "expected": {
+        "currentSpeed": 69.86812591552734,
+        "elapsed": 5738.9541015625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 4286008866,
+        "currentSpeed": 60.59468078613281,
+        "targetSpeed": 41.9760627746582,
+        "speedChange": 3.597599744796753,
+        "acceleration": 2.726416826248169,
+        "delta": 0.10000000149011612,
+        "elapsed": 9889.9404296875,
+        "stopCountdown": -41.028263092041016,
+        "stoppedTime": 26.872072219848633
+      },
+      "expected": {
+        "currentSpeed": 56.9970817565918,
+        "elapsed": 9890.0400390625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1895597624,
+        "currentSpeed": 0,
+        "targetSpeed": 69.42163848876953,
+        "speedChange": 62.21149826049805,
+        "acceleration": 78.45303344726562,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 5256.17431640625,
+        "stopCountdown": 99.3339614868164,
+        "stoppedTime": 46.104122161865234
+      },
+      "expected": {
+        "currentSpeed": 7.845303480280563e-05,
+        "elapsed": 5256.17431640625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3696395726,
+        "currentSpeed": 87.53924560546875,
+        "targetSpeed": 87.53924560546875,
+        "speedChange": 83.9425277709961,
+        "acceleration": 0.0500393845140934,
+        "delta": 0.0,
+        "elapsed": 9940.3896484375,
+        "stopCountdown": -77.4527816772461,
+        "stoppedTime": 85.6275405883789
+      },
+      "expected": {
+        "currentSpeed": 87.53924560546875,
+        "elapsed": 9940.3896484375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2977515747,
+        "currentSpeed": 86.73555755615234,
+        "targetSpeed": 0,
+        "speedChange": 45.40432357788086,
+        "acceleration": 94.4559326171875,
+        "delta": 0.10000000149011612,
+        "elapsed": 7184.06787109375,
+        "stopCountdown": 75.37688446044922,
+        "stoppedTime": 56.55329895019531
+      },
+      "expected": {
+        "currentSpeed": 41.331233978271484,
+        "elapsed": 7184.16796875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 4279003906,
+        "currentSpeed": 6.480484962463379,
+        "targetSpeed": 29.128549575805664,
+        "speedChange": 3.3342208862304688,
+        "acceleration": 36.97850036621094,
+        "delta": 0.009999999776482582,
+        "elapsed": 5204.3955078125,
+        "stopCountdown": 64.88986206054688,
+        "stoppedTime": 77.28166961669922
+      },
+      "expected": {
+        "currentSpeed": 6.850269794464111,
+        "elapsed": 5204.4052734375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 4223185941,
+        "currentSpeed": 47.48701477050781,
+        "targetSpeed": 19.581806182861328,
+        "speedChange": 33.21085739135742,
+        "acceleration": 60.379005432128906,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 562.4663696289062,
+        "stopCountdown": 67.62333679199219,
+        "stoppedTime": 52.63782501220703
+      },
+      "expected": {
+        "currentSpeed": 19.581806182861328,
+        "elapsed": 562.4663696289062,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 4257625093,
+        "currentSpeed": 78.00222778320312,
+        "targetSpeed": 98.89109802246094,
+        "speedChange": 94.4720458984375,
+        "acceleration": 83.18716430664062,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 2110.3681640625,
+        "stopCountdown": -27.200803756713867,
+        "stoppedTime": 27.460994720458984
+      },
+      "expected": {
+        "currentSpeed": 78.00231170654297,
+        "elapsed": 2110.3681640625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1053561567,
+        "currentSpeed": 64.34944152832031,
+        "targetSpeed": 50.01459503173828,
+        "speedChange": 23.54972267150879,
+        "acceleration": 39.089195251464844,
+        "delta": 0.10000000149011612,
+        "elapsed": 8055.1455078125,
+        "stopCountdown": 35.89139175415039,
+        "stoppedTime": 11.949309349060059
+      },
+      "expected": {
+        "currentSpeed": 50.01459503173828,
+        "elapsed": 8055.24560546875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3135695319,
+        "currentSpeed": 42.4276008605957,
+        "targetSpeed": 90.15377807617188,
+        "speedChange": 74.53492736816406,
+        "acceleration": 22.861330032348633,
+        "delta": 0.0,
+        "elapsed": 99.9700927734375,
+        "stopCountdown": 45.18124771118164,
+        "stoppedTime": 0.12163722515106201
+      },
+      "expected": {
+        "currentSpeed": 42.4276008605957,
+        "elapsed": 99.9700927734375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 722954008,
+        "currentSpeed": 0,
+        "targetSpeed": 80.88890838623047,
+        "speedChange": 51.24380874633789,
+        "acceleration": 1.8246254920959473,
+        "delta": 0.009999999776482582,
+        "elapsed": 6689.36083984375,
+        "stopCountdown": 16.49502182006836,
+        "stoppedTime": 28.05406379699707
+      },
+      "expected": {
+        "currentSpeed": 0.018246253952383995,
+        "elapsed": 6689.37060546875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 47242613,
+        "currentSpeed": 25.407798767089844,
+        "targetSpeed": 25.407798767089844,
+        "speedChange": 3.9456562995910645,
+        "acceleration": 74.76946258544922,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 2413.84619140625,
+        "stopCountdown": 91.25614166259766,
+        "stoppedTime": 1.1710889339447021
+      },
+      "expected": {
+        "currentSpeed": 25.407798767089844,
+        "elapsed": 2413.84619140625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 841099002,
+        "currentSpeed": 81.04279327392578,
+        "targetSpeed": 0,
+        "speedChange": 11.963170051574707,
+        "acceleration": 93.98365020751953,
+        "delta": 0.10000000149011612,
+        "elapsed": 7092.95458984375,
+        "stopCountdown": 30.012939453125,
+        "stoppedTime": 40.071739196777344
+      },
+      "expected": {
+        "currentSpeed": 69.07962036132812,
+        "elapsed": 7093.0546875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1563235648,
+        "currentSpeed": 55.06918716430664,
+        "targetSpeed": 43.59315490722656,
+        "speedChange": 82.65084075927734,
+        "acceleration": 18.658477783203125,
+        "delta": 0.009999999776482582,
+        "elapsed": 9803.9521484375,
+        "stopCountdown": -46.73992919921875,
+        "stoppedTime": 37.53239822387695
+      },
+      "expected": {
+        "currentSpeed": 43.59315490722656,
+        "elapsed": 9803.9619140625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 897893378,
+        "currentSpeed": 21.851449966430664,
+        "targetSpeed": 68.0019302368164,
+        "speedChange": 98.96961975097656,
+        "acceleration": 54.34779357910156,
+        "delta": 0.009999999776482582,
+        "elapsed": 7313.935546875,
+        "stopCountdown": -22.399415969848633,
+        "stoppedTime": 55.945613861083984
+      },
+      "expected": {
+        "currentSpeed": 22.394927978515625,
+        "elapsed": 7313.9453125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1588595113,
+        "currentSpeed": 34.318092346191406,
+        "targetSpeed": 90.3984375,
+        "speedChange": 36.77230453491211,
+        "acceleration": 78.51366424560547,
+        "delta": 0.009999999776482582,
+        "elapsed": 5641.98193359375,
+        "stopCountdown": -54.06843185424805,
+        "stoppedTime": 76.12371826171875
+      },
+      "expected": {
+        "currentSpeed": 35.10322952270508,
+        "elapsed": 5641.99169921875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1651986618,
+        "currentSpeed": 39.36055374145508,
+        "targetSpeed": 75.21668243408203,
+        "speedChange": 44.91868591308594,
+        "acceleration": 47.744537353515625,
+        "delta": 0.10000000149011612,
+        "elapsed": 4830.33984375,
+        "stopCountdown": 9.041677474975586,
+        "stoppedTime": 11.693920135498047
+      },
+      "expected": {
+        "currentSpeed": 44.135005950927734,
+        "elapsed": 4830.43994140625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1959617104,
+        "currentSpeed": 54.61686706542969,
+        "targetSpeed": 90.08617401123047,
+        "speedChange": 93.06492614746094,
+        "acceleration": 52.600120544433594,
+        "delta": 0.0,
+        "elapsed": 9654.302734375,
+        "stopCountdown": -47.51362991333008,
+        "stoppedTime": 33.397193908691406
+      },
+      "expected": {
+        "currentSpeed": 54.61686706542969,
+        "elapsed": 9654.302734375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 877882054,
+        "currentSpeed": 0,
+        "targetSpeed": 37.80433654785156,
+        "speedChange": 7.871946334838867,
+        "acceleration": 0.8921424150466919,
+        "delta": 0.10000000149011612,
+        "elapsed": 2798.78369140625,
+        "stopCountdown": 15.328466415405273,
+        "stoppedTime": 50.54481506347656
+      },
+      "expected": {
+        "currentSpeed": 0.08921424299478531,
+        "elapsed": 2798.8837890625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 573589937,
+        "currentSpeed": 82.69646453857422,
+        "targetSpeed": 82.69646453857422,
+        "speedChange": 30.914762496948242,
+        "acceleration": 65.56036376953125,
+        "delta": 0.10000000149011612,
+        "elapsed": 5772.7822265625,
+        "stopCountdown": 15.44352912902832,
+        "stoppedTime": 8.025757789611816
+      },
+      "expected": {
+        "currentSpeed": 82.69646453857422,
+        "elapsed": 5772.88232421875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2493483031,
+        "currentSpeed": 35.54556655883789,
+        "targetSpeed": 0,
+        "speedChange": 36.65683364868164,
+        "acceleration": 68.4592514038086,
+        "delta": 0.10000000149011612,
+        "elapsed": 8418.298828125,
+        "stopCountdown": 29.186405181884766,
+        "stoppedTime": 89.65078735351562
+      },
+      "expected": {
+        "currentSpeed": 0.0,
+        "elapsed": 8418.3984375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3338250805,
+        "currentSpeed": 60.008365631103516,
+        "targetSpeed": 14.304539680480957,
+        "speedChange": 17.291107177734375,
+        "acceleration": 9.139355659484863,
+        "delta": 0.0,
+        "elapsed": 3433.1826171875,
+        "stopCountdown": -51.904144287109375,
+        "stoppedTime": 70.82347106933594
+      },
+      "expected": {
+        "currentSpeed": 42.71725845336914,
+        "elapsed": 3433.1826171875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2123550291,
+        "currentSpeed": 46.58607864379883,
+        "targetSpeed": 61.20725631713867,
+        "speedChange": 75.63660430908203,
+        "acceleration": 17.657316207885742,
+        "delta": 0.009999999776482582,
+        "elapsed": 4375.85400390625,
+        "stopCountdown": -40.26885986328125,
+        "stoppedTime": 68.68903350830078
+      },
+      "expected": {
+        "currentSpeed": 46.76265335083008,
+        "elapsed": 4375.86376953125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 4126710802,
+        "currentSpeed": 46.26374816894531,
+        "targetSpeed": 89.20575714111328,
+        "speedChange": 56.84638214111328,
+        "acceleration": 57.0810432434082,
+        "delta": 0.0,
+        "elapsed": 1735.2684326171875,
+        "stopCountdown": -49.063926696777344,
+        "stoppedTime": 4.1682538986206055
+      },
+      "expected": {
+        "currentSpeed": 46.26374816894531,
+        "elapsed": 1735.2684326171875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 988573989,
+        "currentSpeed": 79.9866714477539,
+        "targetSpeed": 75.42894744873047,
+        "speedChange": 46.71730422973633,
+        "acceleration": 75.18159484863281,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 7785.28466796875,
+        "stopCountdown": 54.757938385009766,
+        "stoppedTime": 43.03706741333008
+      },
+      "expected": {
+        "currentSpeed": 75.42894744873047,
+        "elapsed": 7785.28466796875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2034506536,
+        "currentSpeed": 77.02094268798828,
+        "targetSpeed": 99.82271575927734,
+        "speedChange": 15.080459594726562,
+        "acceleration": 17.607542037963867,
+        "delta": 0.009999999776482582,
+        "elapsed": 4521.75634765625,
+        "stopCountdown": 84.58780670166016,
+        "stoppedTime": 75.2568588256836
+      },
+      "expected": {
+        "currentSpeed": 77.197021484375,
+        "elapsed": 4521.76611328125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 4087961185,
+        "currentSpeed": 0,
+        "targetSpeed": 29.40443229675293,
+        "speedChange": 51.10712814331055,
+        "acceleration": 25.481040954589844,
+        "delta": 0.009999999776482582,
+        "elapsed": 1578.4359130859375,
+        "stopCountdown": -87.73323059082031,
+        "stoppedTime": 91.97769165039062
+      },
+      "expected": {
+        "currentSpeed": 0.2548103928565979,
+        "elapsed": 1578.4459228515625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3903923879,
+        "currentSpeed": 98.37109375,
+        "targetSpeed": 98.37109375,
+        "speedChange": 31.20236587524414,
+        "acceleration": 55.760093688964844,
+        "delta": 0.0,
+        "elapsed": 3971.44482421875,
+        "stopCountdown": 19.329349517822266,
+        "stoppedTime": 60.7390022277832
+      },
+      "expected": {
+        "currentSpeed": 98.37109375,
+        "elapsed": 3971.44482421875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3848702945,
+        "currentSpeed": 64.02043914794922,
+        "targetSpeed": 0,
+        "speedChange": 18.130455017089844,
+        "acceleration": 73.72118377685547,
+        "delta": 0.009999999776482582,
+        "elapsed": 9191.3896484375,
+        "stopCountdown": 43.06144332885742,
+        "stoppedTime": 43.822208404541016
+      },
+      "expected": {
+        "currentSpeed": 45.889984130859375,
+        "elapsed": 9191.3994140625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 232515048,
+        "currentSpeed": 87.87080383300781,
+        "targetSpeed": 53.43010711669922,
+        "speedChange": 16.430932998657227,
+        "acceleration": 81.5395736694336,
+        "delta": 0.009999999776482582,
+        "elapsed": 7228.77734375,
+        "stopCountdown": 41.63762664794922,
+        "stoppedTime": 66.1018295288086
+      },
+      "expected": {
+        "currentSpeed": 71.43987274169922,
+        "elapsed": 7228.787109375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 256661374,
+        "currentSpeed": 34.710269927978516,
+        "targetSpeed": 39.04392623901367,
+        "speedChange": 98.2033920288086,
+        "acceleration": 41.596160888671875,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 8863.171875,
+        "stopCountdown": 90.26871490478516,
+        "stoppedTime": 35.93355941772461
+      },
+      "expected": {
+        "currentSpeed": 34.71031188964844,
+        "elapsed": 8863.171875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3567368989,
+        "currentSpeed": 35.5214958190918,
+        "targetSpeed": 33.6484489440918,
+        "speedChange": 22.826696395874023,
+        "acceleration": 41.86956024169922,
+        "delta": 0.10000000149011612,
+        "elapsed": 2357.0166015625,
+        "stopCountdown": -37.99075698852539,
+        "stoppedTime": 98.6971435546875
+      },
+      "expected": {
+        "currentSpeed": 33.6484489440918,
+        "elapsed": 2357.11669921875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1326419249,
+        "currentSpeed": 45.28892135620117,
+        "targetSpeed": 63.16789245605469,
+        "speedChange": 99.39047241210938,
+        "acceleration": 74.6277084350586,
+        "delta": 0.009999999776482582,
+        "elapsed": 8629.2265625,
+        "stopCountdown": -52.867794036865234,
+        "stoppedTime": 5.526247501373291
+      },
+      "expected": {
+        "currentSpeed": 46.03519821166992,
+        "elapsed": 8629.236328125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3831170395,
+        "currentSpeed": 79.85997772216797,
+        "targetSpeed": 30.190725326538086,
+        "speedChange": 79.39822387695312,
+        "acceleration": 67.22541809082031,
+        "delta": 0.10000000149011612,
+        "elapsed": 8852.6943359375,
+        "stopCountdown": -63.0723991394043,
+        "stoppedTime": 1.7056946754455566
+      },
+      "expected": {
+        "currentSpeed": 30.190725326538086,
+        "elapsed": 8852.7939453125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1470638599,
+        "currentSpeed": 0,
+        "targetSpeed": 46.65084457397461,
+        "speedChange": 94.2794418334961,
+        "acceleration": 37.9355354309082,
+        "delta": 0.10000000149011612,
+        "elapsed": 4758.9990234375,
+        "stopCountdown": 0.6296290159225464,
+        "stoppedTime": 31.719776153564453
+      },
+      "expected": {
+        "currentSpeed": 3.793553590774536,
+        "elapsed": 4759.09912109375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1468260263,
+        "currentSpeed": 6.097705364227295,
+        "targetSpeed": 6.097705364227295,
+        "speedChange": 36.404605865478516,
+        "acceleration": 75.63416290283203,
+        "delta": 0.10000000149011612,
+        "elapsed": 2316.173583984375,
+        "stopCountdown": 26.971477508544922,
+        "stoppedTime": 72.36017608642578
+      },
+      "expected": {
+        "currentSpeed": 6.097705364227295,
+        "elapsed": 2316.273681640625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2109568619,
+        "currentSpeed": 56.29468536376953,
+        "targetSpeed": 0,
+        "speedChange": 36.80643844604492,
+        "acceleration": 32.780216217041016,
+        "delta": 0.10000000149011612,
+        "elapsed": 4725.583984375,
+        "stopCountdown": 61.39503479003906,
+        "stoppedTime": 83.97860717773438
+      },
+      "expected": {
+        "currentSpeed": 19.48824691772461,
+        "elapsed": 4725.68408203125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 29257062,
+        "currentSpeed": 33.06138610839844,
+        "targetSpeed": 64.3551025390625,
+        "speedChange": 38.3551025390625,
+        "acceleration": 43.38101577758789,
+        "delta": 0.0,
+        "elapsed": 5343.697265625,
+        "stopCountdown": -68.3182373046875,
+        "stoppedTime": 19.779983520507812
+      },
+      "expected": {
+        "currentSpeed": 33.06138610839844,
+        "elapsed": 5343.697265625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 909945133,
+        "currentSpeed": 65.87760162353516,
+        "targetSpeed": 11.589253425598145,
+        "speedChange": 18.196247100830078,
+        "acceleration": 53.811431884765625,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 7582.02880859375,
+        "stopCountdown": -70.94638061523438,
+        "stoppedTime": 70.19688415527344
+      },
+      "expected": {
+        "currentSpeed": 47.68135452270508,
+        "elapsed": 7582.02880859375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3160007213,
+        "currentSpeed": 47.26521682739258,
+        "targetSpeed": 10.287582397460938,
+        "speedChange": 6.317440986633301,
+        "acceleration": 33.26780319213867,
+        "delta": 0.0,
+        "elapsed": 298.0372314453125,
+        "stopCountdown": 18.44600486755371,
+        "stoppedTime": 64.12260437011719
+      },
+      "expected": {
+        "currentSpeed": 40.947776794433594,
+        "elapsed": 298.0372314453125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 211941594,
+        "currentSpeed": 81.12273406982422,
+        "targetSpeed": 77.3725357055664,
+        "speedChange": 34.04096984863281,
+        "acceleration": 93.70992279052734,
+        "delta": 0.009999999776482582,
+        "elapsed": 9266.4755859375,
+        "stopCountdown": -12.808929443359375,
+        "stoppedTime": 21.218616485595703
+      },
+      "expected": {
+        "currentSpeed": 77.3725357055664,
+        "elapsed": 9266.4853515625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3426340991,
+        "currentSpeed": 82.59523010253906,
+        "targetSpeed": 38.21342849731445,
+        "speedChange": 30.48810386657715,
+        "acceleration": 89.06562805175781,
+        "delta": 0.009999999776482582,
+        "elapsed": 1254.8538818359375,
+        "stopCountdown": -18.57942771911621,
+        "stoppedTime": 59.12797927856445
+      },
+      "expected": {
+        "currentSpeed": 52.10712432861328,
+        "elapsed": 1254.8638916015625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3332807594,
+        "currentSpeed": 0,
+        "targetSpeed": 24.536523818969727,
+        "speedChange": 60.135780334472656,
+        "acceleration": 22.32012939453125,
+        "delta": 0.009999999776482582,
+        "elapsed": 1967.2880859375,
+        "stopCountdown": 65.99935913085938,
+        "stoppedTime": 8.33719539642334
+      },
+      "expected": {
+        "currentSpeed": 0.22320128977298737,
+        "elapsed": 1967.298095703125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2778730934,
+        "currentSpeed": 82.84900665283203,
+        "targetSpeed": 82.84900665283203,
+        "speedChange": 45.39933776855469,
+        "acceleration": 67.89876556396484,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 2377.341796875,
+        "stopCountdown": -9.098923683166504,
+        "stoppedTime": 67.63888549804688
+      },
+      "expected": {
+        "currentSpeed": 82.84900665283203,
+        "elapsed": 2377.341796875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2627344311,
+        "currentSpeed": 67.07647705078125,
+        "targetSpeed": 0,
+        "speedChange": 64.35003662109375,
+        "acceleration": 93.8438491821289,
+        "delta": 0.009999999776482582,
+        "elapsed": 2512.933837890625,
+        "stopCountdown": -23.656476974487305,
+        "stoppedTime": 20.22679901123047
+      },
+      "expected": {
+        "currentSpeed": 2.7264404296875,
+        "elapsed": 2512.94384765625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 372064426,
+        "currentSpeed": 67.9245376586914,
+        "targetSpeed": 7.858494758605957,
+        "speedChange": 9.893855094909668,
+        "acceleration": 12.745133399963379,
+        "delta": 0.009999999776482582,
+        "elapsed": 6812.61376953125,
+        "stopCountdown": 52.49159622192383,
+        "stoppedTime": 76.54988098144531
+      },
+      "expected": {
+        "currentSpeed": 58.03068161010742,
+        "elapsed": 6812.62353515625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2305132432,
+        "currentSpeed": 15.160358428955078,
+        "targetSpeed": 50.66144943237305,
+        "speedChange": 80.76956939697266,
+        "acceleration": 69.05794525146484,
+        "delta": 0.10000000149011612,
+        "elapsed": 2708.960693359375,
+        "stopCountdown": 61.61733627319336,
+        "stoppedTime": 7.4441657066345215
+      },
+      "expected": {
+        "currentSpeed": 22.066152572631836,
+        "elapsed": 2709.060791015625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3033430155,
+        "currentSpeed": 10.032876014709473,
+        "targetSpeed": 23.18169403076172,
+        "speedChange": 81.26385498046875,
+        "acceleration": 41.96159744262695,
+        "delta": 0.009999999776482582,
+        "elapsed": 2392.732421875,
+        "stopCountdown": -57.8918342590332,
+        "stoppedTime": 72.05883026123047
+      },
+      "expected": {
+        "currentSpeed": 10.452491760253906,
+        "elapsed": 2392.742431640625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 4262718685,
+        "currentSpeed": 14.445597648620605,
+        "targetSpeed": 85.02593231201172,
+        "speedChange": 91.2513656616211,
+        "acceleration": 2.7056374549865723,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 4679.5771484375,
+        "stopCountdown": 49.47346878051758,
+        "stoppedTime": 80.48733520507812
+      },
+      "expected": {
+        "currentSpeed": 14.445600509643555,
+        "elapsed": 4679.5771484375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 50741708,
+        "currentSpeed": 40.625267028808594,
+        "targetSpeed": 48.588897705078125,
+        "speedChange": 28.424495697021484,
+        "acceleration": 36.438873291015625,
+        "delta": 0.009999999776482582,
+        "elapsed": 1647.2919921875,
+        "stopCountdown": 5.4271240234375,
+        "stoppedTime": 8.872101783752441
+      },
+      "expected": {
+        "currentSpeed": 40.989654541015625,
+        "elapsed": 1647.302001953125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 156446006,
+        "currentSpeed": 0,
+        "targetSpeed": 14.728939056396484,
+        "speedChange": 39.04218673706055,
+        "acceleration": 27.0709285736084,
+        "delta": 0.10000000149011612,
+        "elapsed": 5928.7529296875,
+        "stopCountdown": 20.760154724121094,
+        "stoppedTime": 27.936840057373047
+      },
+      "expected": {
+        "currentSpeed": 2.7070930004119873,
+        "elapsed": 5928.85302734375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2158523640,
+        "currentSpeed": 36.68333053588867,
+        "targetSpeed": 36.68333053588867,
+        "speedChange": 92.96295928955078,
+        "acceleration": 96.06063842773438,
+        "delta": 0.009999999776482582,
+        "elapsed": 1099.81298828125,
+        "stopCountdown": -83.27082824707031,
+        "stoppedTime": 90.08543395996094
+      },
+      "expected": {
+        "currentSpeed": 36.68333053588867,
+        "elapsed": 1099.822998046875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1557318082,
+        "currentSpeed": 70.37091827392578,
+        "targetSpeed": 0,
+        "speedChange": 3.1327552795410156,
+        "acceleration": 58.886478424072266,
+        "delta": 0.009999999776482582,
+        "elapsed": 9268.8232421875,
+        "stopCountdown": -67.98652648925781,
+        "stoppedTime": 38.814998626708984
+      },
+      "expected": {
+        "currentSpeed": 67.2381591796875,
+        "elapsed": 9268.8330078125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 820931557,
+        "currentSpeed": 49.4829216003418,
+        "targetSpeed": 94.36217498779297,
+        "speedChange": 57.17182922363281,
+        "acceleration": 20.403676986694336,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 2803.485107421875,
+        "stopCountdown": -53.65906524658203,
+        "stoppedTime": 87.07349395751953
+      },
+      "expected": {
+        "currentSpeed": 49.482940673828125,
+        "elapsed": 2803.485107421875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 4010464173,
+        "currentSpeed": 63.421878814697266,
+        "targetSpeed": 30.227596282958984,
+        "speedChange": 3.1483492851257324,
+        "acceleration": 25.940637588500977,
+        "delta": 0.009999999776482582,
+        "elapsed": 6535.83984375,
+        "stopCountdown": -14.094955444335938,
+        "stoppedTime": 81.80355834960938
+      },
+      "expected": {
+        "currentSpeed": 60.273529052734375,
+        "elapsed": 6535.849609375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 490088468,
+        "currentSpeed": 86.78534698486328,
+        "targetSpeed": 33.60319519042969,
+        "speedChange": 69.50597381591797,
+        "acceleration": 6.434406280517578,
+        "delta": 0.0,
+        "elapsed": 7962.2568359375,
+        "stopCountdown": 81.67515563964844,
+        "stoppedTime": 7.316359519958496
+      },
+      "expected": {
+        "currentSpeed": 33.60319519042969,
+        "elapsed": 7962.2568359375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 4118059107,
+        "currentSpeed": 7.434438228607178,
+        "targetSpeed": 66.1835708618164,
+        "speedChange": 40.92632293701172,
+        "acceleration": 32.521759033203125,
+        "delta": 0.009999999776482582,
+        "elapsed": 3955.159912109375,
+        "stopCountdown": 20.98359489440918,
+        "stoppedTime": 21.247180938720703
+      },
+      "expected": {
+        "currentSpeed": 7.759655952453613,
+        "elapsed": 3955.169921875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2435840239,
+        "currentSpeed": 43.13454055786133,
+        "targetSpeed": 24.512351989746094,
+        "speedChange": 51.02284622192383,
+        "acceleration": 54.38596725463867,
+        "delta": 0.009999999776482582,
+        "elapsed": 625.8316040039062,
+        "stopCountdown": -21.419422149658203,
+        "stoppedTime": 42.40665054321289
+      },
+      "expected": {
+        "currentSpeed": 24.512351989746094,
+        "elapsed": 625.8416137695312,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2175486643,
+        "currentSpeed": 0,
+        "targetSpeed": 92.9276123046875,
+        "speedChange": 1.9513452053070068,
+        "acceleration": 81.10968780517578,
+        "delta": 0.0,
+        "elapsed": 3816.7890625,
+        "stopCountdown": 88.31412506103516,
+        "stoppedTime": 74.76248168945312
+      },
+      "expected": {
+        "currentSpeed": 0.0,
+        "elapsed": 3816.7890625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2705326784,
+        "currentSpeed": 29.38250160217285,
+        "targetSpeed": 29.38250160217285,
+        "speedChange": 22.633317947387695,
+        "acceleration": 61.324337005615234,
+        "delta": 0.009999999776482582,
+        "elapsed": 5436.02001953125,
+        "stopCountdown": -53.74406051635742,
+        "stoppedTime": 92.82302856445312
+      },
+      "expected": {
+        "currentSpeed": 29.38250160217285,
+        "elapsed": 5436.02978515625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3938581082,
+        "currentSpeed": 56.209022521972656,
+        "targetSpeed": 0,
+        "speedChange": 65.33963012695312,
+        "acceleration": 64.81688690185547,
+        "delta": 0.10000000149011612,
+        "elapsed": 375.98443603515625,
+        "stopCountdown": -90.88806915283203,
+        "stoppedTime": 86.24869537353516
+      },
+      "expected": {
+        "currentSpeed": 0.0,
+        "elapsed": 376.0844421386719,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1273581208,
+        "currentSpeed": 33.849388122558594,
+        "targetSpeed": 56.146453857421875,
+        "speedChange": 38.62507247924805,
+        "acceleration": 27.835926055908203,
+        "delta": 0.10000000149011612,
+        "elapsed": 22.072086334228516,
+        "stopCountdown": -68.4179458618164,
+        "stoppedTime": 87.40872955322266
+      },
+      "expected": {
+        "currentSpeed": 36.63298034667969,
+        "elapsed": 22.172086715698242,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 783165351,
+        "currentSpeed": 11.517667770385742,
+        "targetSpeed": 4.529095649719238,
+        "speedChange": 55.27296447753906,
+        "acceleration": 6.201869487762451,
+        "delta": 0.009999999776482582,
+        "elapsed": 9344.7353515625,
+        "stopCountdown": -36.13994216918945,
+        "stoppedTime": 5.565084934234619
+      },
+      "expected": {
+        "currentSpeed": 4.529095649719238,
+        "elapsed": 9344.7451171875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 687916015,
+        "currentSpeed": 9.33502197265625,
+        "targetSpeed": 20.611310958862305,
+        "speedChange": 66.81800842285156,
+        "acceleration": 95.04424285888672,
+        "delta": 0.0,
+        "elapsed": 9072.58984375,
+        "stopCountdown": 3.872728109359741,
+        "stoppedTime": 26.289766311645508
+      },
+      "expected": {
+        "currentSpeed": 9.33502197265625,
+        "elapsed": 9072.58984375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2679789787,
+        "currentSpeed": 91.09915161132812,
+        "targetSpeed": 7.74910306930542,
+        "speedChange": 76.01332092285156,
+        "acceleration": 82.27913665771484,
+        "delta": 0.009999999776482582,
+        "elapsed": 29.005197525024414,
+        "stopCountdown": 72.24008178710938,
+        "stoppedTime": 96.23963928222656
+      },
+      "expected": {
+        "currentSpeed": 15.085830688476562,
+        "elapsed": 29.01519775390625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 4130099309,
+        "currentSpeed": 96.53462982177734,
+        "targetSpeed": 60.0601921081543,
+        "speedChange": 44.74318313598633,
+        "acceleration": 55.321990966796875,
+        "delta": 0.10000000149011612,
+        "elapsed": 172.2284698486328,
+        "stopCountdown": 97.4573974609375,
+        "stoppedTime": 31.562007904052734
+      },
+      "expected": {
+        "currentSpeed": 60.0601921081543,
+        "elapsed": 172.32847595214844,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2610621283,
+        "currentSpeed": 0,
+        "targetSpeed": 72.72710418701172,
+        "speedChange": 69.57674407958984,
+        "acceleration": 99.14566040039062,
+        "delta": 0.009999999776482582,
+        "elapsed": 9535.875,
+        "stopCountdown": 29.056793212890625,
+        "stoppedTime": 60.44587707519531
+      },
+      "expected": {
+        "currentSpeed": 0.9914565682411194,
+        "elapsed": 9535.884765625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3855577197,
+        "currentSpeed": 94.10302734375,
+        "targetSpeed": 94.10302734375,
+        "speedChange": 82.62832641601562,
+        "acceleration": 23.648027420043945,
+        "delta": 0.0,
+        "elapsed": 9898.0126953125,
+        "stopCountdown": -50.00662612915039,
+        "stoppedTime": 12.703164100646973
+      },
+      "expected": {
+        "currentSpeed": 94.10302734375,
+        "elapsed": 9898.0126953125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3399539896,
+        "currentSpeed": 28.387537002563477,
+        "targetSpeed": 0,
+        "speedChange": 25.44043731689453,
+        "acceleration": 38.0652961730957,
+        "delta": 0.10000000149011612,
+        "elapsed": 8023.96728515625,
+        "stopCountdown": -14.822383880615234,
+        "stoppedTime": 4.9235968589782715
+      },
+      "expected": {
+        "currentSpeed": 2.9470996856689453,
+        "elapsed": 8024.0673828125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2546198443,
+        "currentSpeed": 16.64348030090332,
+        "targetSpeed": 52.719356536865234,
+        "speedChange": 29.347753524780273,
+        "acceleration": 56.36494827270508,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 755.9573364257812,
+        "stopCountdown": -98.29168701171875,
+        "stoppedTime": 11.389989852905273
+      },
+      "expected": {
+        "currentSpeed": 16.643537521362305,
+        "elapsed": 755.9573364257812,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 155333598,
+        "currentSpeed": 13.317925453186035,
+        "targetSpeed": 95.0112075805664,
+        "speedChange": 45.198272705078125,
+        "acceleration": 1.9042409658432007,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 3911.697509765625,
+        "stopCountdown": -56.466556549072266,
+        "stoppedTime": 53.511898040771484
+      },
+      "expected": {
+        "currentSpeed": 13.317927360534668,
+        "elapsed": 3911.697509765625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3520704637,
+        "currentSpeed": 6.936360836029053,
+        "targetSpeed": 12.01370906829834,
+        "speedChange": 81.14537048339844,
+        "acceleration": 57.90864944458008,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 3700.0,
+        "stopCountdown": 7.813767910003662,
+        "stoppedTime": 43.22760772705078
+      },
+      "expected": {
+        "currentSpeed": 6.936418533325195,
+        "elapsed": 3700.0,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 315806332,
+        "currentSpeed": 27.23200035095215,
+        "targetSpeed": 83.38899993896484,
+        "speedChange": 87.7193603515625,
+        "acceleration": 54.886653900146484,
+        "delta": 0.10000000149011612,
+        "elapsed": 3633.537353515625,
+        "stopCountdown": -9.834466934204102,
+        "stoppedTime": 61.20079040527344
+      },
+      "expected": {
+        "currentSpeed": 32.720664978027344,
+        "elapsed": 3633.637451171875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1308046203,
+        "currentSpeed": 26.984827041625977,
+        "targetSpeed": 99.51700592041016,
+        "speedChange": 94.15686798095703,
+        "acceleration": 5.090944766998291,
+        "delta": 0.10000000149011612,
+        "elapsed": 138.40753173828125,
+        "stopCountdown": -18.96015167236328,
+        "stoppedTime": 0.3912052512168884
+      },
+      "expected": {
+        "currentSpeed": 27.493921279907227,
+        "elapsed": 138.50753784179688,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3006848820,
+        "currentSpeed": 0,
+        "targetSpeed": 11.099596977233887,
+        "speedChange": 75.86398315429688,
+        "acceleration": 20.348474502563477,
+        "delta": 0.009999999776482582,
+        "elapsed": 496.4416198730469,
+        "stopCountdown": 76.99185943603516,
+        "stoppedTime": 34.92576599121094
+      },
+      "expected": {
+        "currentSpeed": 0.20348474383354187,
+        "elapsed": 496.4516296386719,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3168276655,
+        "currentSpeed": 2.5148842334747314,
+        "targetSpeed": 2.5148842334747314,
+        "speedChange": 68.61797332763672,
+        "acceleration": 47.18983459472656,
+        "delta": 0.10000000149011612,
+        "elapsed": 415.3360595703125,
+        "stopCountdown": -51.772396087646484,
+        "stoppedTime": 98.48310852050781
+      },
+      "expected": {
+        "currentSpeed": 2.5148842334747314,
+        "elapsed": 415.4360656738281,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2505112121,
+        "currentSpeed": 71.73480987548828,
+        "targetSpeed": 0,
+        "speedChange": 61.565303802490234,
+        "acceleration": 34.98711013793945,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 7160.97509765625,
+        "stopCountdown": -83.1255874633789,
+        "stoppedTime": 94.60606384277344
+      },
+      "expected": {
+        "currentSpeed": 10.169506072998047,
+        "elapsed": 7160.97509765625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1730303402,
+        "currentSpeed": 29.517559051513672,
+        "targetSpeed": 27.752281188964844,
+        "speedChange": 88.20274353027344,
+        "acceleration": 18.221878051757812,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 1997.8917236328125,
+        "stopCountdown": -89.86558532714844,
+        "stoppedTime": 68.50262451171875
+      },
+      "expected": {
+        "currentSpeed": 27.752281188964844,
+        "elapsed": 1997.8917236328125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 53049190,
+        "currentSpeed": 18.525733947753906,
+        "targetSpeed": 44.56669616699219,
+        "speedChange": 75.74565124511719,
+        "acceleration": 69.84040832519531,
+        "delta": 0.009999999776482582,
+        "elapsed": 1536.5029296875,
+        "stopCountdown": -48.71242904663086,
+        "stoppedTime": 82.60899353027344
+      },
+      "expected": {
+        "currentSpeed": 19.224138259887695,
+        "elapsed": 1536.512939453125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2407931895,
+        "currentSpeed": 60.02577590942383,
+        "targetSpeed": 51.20244598388672,
+        "speedChange": 36.86662292480469,
+        "acceleration": 26.475709915161133,
+        "delta": 0.0,
+        "elapsed": 8505.123046875,
+        "stopCountdown": 31.968185424804688,
+        "stoppedTime": 95.95925903320312
+      },
+      "expected": {
+        "currentSpeed": 51.20244598388672,
+        "elapsed": 8505.123046875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2027053935,
+        "currentSpeed": 37.432735443115234,
+        "targetSpeed": 58.22233200073242,
+        "speedChange": 21.72113609313965,
+        "acceleration": 99.54957580566406,
+        "delta": 0.009999999776482582,
+        "elapsed": 8994.2373046875,
+        "stopCountdown": -16.952787399291992,
+        "stoppedTime": 53.70070266723633
+      },
+      "expected": {
+        "currentSpeed": 38.42823028564453,
+        "elapsed": 8994.2470703125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 559743718,
+        "currentSpeed": 83.97978973388672,
+        "targetSpeed": 67.11139678955078,
+        "speedChange": 51.57857894897461,
+        "acceleration": 19.181657791137695,
+        "delta": 0.10000000149011612,
+        "elapsed": 6639.5078125,
+        "stopCountdown": 65.67218017578125,
+        "stoppedTime": 81.99745178222656
+      },
+      "expected": {
+        "currentSpeed": 67.11139678955078,
+        "elapsed": 6639.60791015625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 4294561902,
+        "currentSpeed": 0,
+        "targetSpeed": 34.5999870300293,
+        "speedChange": 27.068727493286133,
+        "acceleration": 42.3524169921875,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 7906.201171875,
+        "stopCountdown": -4.340949058532715,
+        "stoppedTime": 35.03440856933594
+      },
+      "expected": {
+        "currentSpeed": 4.235241794958711e-05,
+        "elapsed": 7906.201171875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 285783844,
+        "currentSpeed": 65.73654174804688,
+        "targetSpeed": 65.73654174804688,
+        "speedChange": 43.13865280151367,
+        "acceleration": 27.467485427856445,
+        "delta": 0.0,
+        "elapsed": 2800.805908203125,
+        "stopCountdown": -62.88151168823242,
+        "stoppedTime": 97.24288177490234
+      },
+      "expected": {
+        "currentSpeed": 65.73654174804688,
+        "elapsed": 2800.805908203125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3739527744,
+        "currentSpeed": 27.023086547851562,
+        "targetSpeed": 0,
+        "speedChange": 65.22466278076172,
+        "acceleration": 9.563910484313965,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 183.45480346679688,
+        "stopCountdown": 11.06954574584961,
+        "stoppedTime": 53.13882064819336
+      },
+      "expected": {
+        "currentSpeed": 0.0,
+        "elapsed": 183.45480346679688,
+        "stopCountdown": 11.069544792175293,
+        "stoppedTime": 53.13882064819336
+      }
+    },
+    {
+      "input": {
+        "flags": 3427751693,
+        "currentSpeed": 51.0189094543457,
+        "targetSpeed": 28.8542537689209,
+        "speedChange": 58.8842887878418,
+        "acceleration": 67.90907287597656,
+        "delta": 0.0,
+        "elapsed": 5274.5107421875,
+        "stopCountdown": -93.06532287597656,
+        "stoppedTime": 65.77672576904297
+      },
+      "expected": {
+        "currentSpeed": 28.8542537689209,
+        "elapsed": 5274.5107421875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 916243561,
+        "currentSpeed": 32.89459228515625,
+        "targetSpeed": 80.29753112792969,
+        "speedChange": 11.486189842224121,
+        "acceleration": 92.49788665771484,
+        "delta": 0.0,
+        "elapsed": 1570.9566650390625,
+        "stopCountdown": -48.87921905517578,
+        "stoppedTime": 7.903662204742432
+      },
+      "expected": {
+        "currentSpeed": 32.89459228515625,
+        "elapsed": 1570.9566650390625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 624076641,
+        "currentSpeed": 97.11652374267578,
+        "targetSpeed": 63.73716354370117,
+        "speedChange": 94.7138900756836,
+        "acceleration": 18.355430603027344,
+        "delta": 0.009999999776482582,
+        "elapsed": 250.89352416992188,
+        "stopCountdown": 97.71246337890625,
+        "stoppedTime": 47.57122802734375
+      },
+      "expected": {
+        "currentSpeed": 63.73716354370117,
+        "elapsed": 250.9035186767578,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 364707198,
+        "currentSpeed": 8.354691505432129,
+        "targetSpeed": 12.433835983276367,
+        "speedChange": 12.030258178710938,
+        "acceleration": 85.87654113769531,
+        "delta": 0.10000000149011612,
+        "elapsed": 1961.1866455078125,
+        "stopCountdown": 1.3208577632904053,
+        "stoppedTime": 28.114973068237305
+      },
+      "expected": {
+        "currentSpeed": 12.433835983276367,
+        "elapsed": 1961.28662109375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2573177931,
+        "currentSpeed": 1.0952357053756714,
+        "targetSpeed": 85.5660629272461,
+        "speedChange": 30.257892608642578,
+        "acceleration": 10.149477005004883,
+        "delta": 0.0,
+        "elapsed": 218.21754455566406,
+        "stopCountdown": -80.25752258300781,
+        "stoppedTime": 86.68702697753906
+      },
+      "expected": {
+        "currentSpeed": 1.0952357053756714,
+        "elapsed": 218.21754455566406,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2306807711,
+        "currentSpeed": 0,
+        "targetSpeed": 97.16536712646484,
+        "speedChange": 25.76839256286621,
+        "acceleration": 88.50186920166016,
+        "delta": 0.009999999776482582,
+        "elapsed": 9416.1923828125,
+        "stopCountdown": -89.98373413085938,
+        "stoppedTime": 99.7022476196289
+      },
+      "expected": {
+        "currentSpeed": 0.8850186467170715,
+        "elapsed": 9416.2021484375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 854710967,
+        "currentSpeed": 87.48529052734375,
+        "targetSpeed": 87.48529052734375,
+        "speedChange": 55.004512786865234,
+        "acceleration": 4.259027004241943,
+        "delta": 0.009999999776482582,
+        "elapsed": 4548.8837890625,
+        "stopCountdown": 98.65921020507812,
+        "stoppedTime": 36.58266830444336
+      },
+      "expected": {
+        "currentSpeed": 87.48529052734375,
+        "elapsed": 4548.8935546875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 4242984757,
+        "currentSpeed": 5.040287017822266,
+        "targetSpeed": 0,
+        "speedChange": 21.75934600830078,
+        "acceleration": 80.40450286865234,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 7221.43115234375,
+        "stopCountdown": 76.55313110351562,
+        "stoppedTime": 13.852928161621094
+      },
+      "expected": {
+        "currentSpeed": 0.0,
+        "elapsed": 7221.43115234375,
+        "stopCountdown": 76.55313110351562,
+        "stoppedTime": 13.85292911529541
+      }
+    },
+    {
+      "input": {
+        "flags": 2254106468,
+        "currentSpeed": 81.20700073242188,
+        "targetSpeed": 36.5603141784668,
+        "speedChange": 9.121283531188965,
+        "acceleration": 32.2725715637207,
+        "delta": 0.009999999776482582,
+        "elapsed": 9048.5107421875,
+        "stopCountdown": -19.74289321899414,
+        "stoppedTime": 65.34941864013672
+      },
+      "expected": {
+        "currentSpeed": 72.0857162475586,
+        "elapsed": 9048.5205078125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 962185370,
+        "currentSpeed": 88.86420440673828,
+        "targetSpeed": 2.8857555389404297,
+        "speedChange": 40.50609588623047,
+        "acceleration": 50.427528381347656,
+        "delta": 0.10000000149011612,
+        "elapsed": 6520.46044921875,
+        "stopCountdown": -33.78770446777344,
+        "stoppedTime": 18.878469467163086
+      },
+      "expected": {
+        "currentSpeed": 48.35810852050781,
+        "elapsed": 6520.560546875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3852698582,
+        "currentSpeed": 47.190467834472656,
+        "targetSpeed": 61.630699157714844,
+        "speedChange": 14.32160472869873,
+        "acceleration": 41.475704193115234,
+        "delta": 0.10000000149011612,
+        "elapsed": 7394.10791015625,
+        "stopCountdown": 16.003843307495117,
+        "stoppedTime": 51.376182556152344
+      },
+      "expected": {
+        "currentSpeed": 51.33803939819336,
+        "elapsed": 7394.2080078125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2763793199,
+        "currentSpeed": 63.41543960571289,
+        "targetSpeed": 0.8890718817710876,
+        "speedChange": 36.828025817871094,
+        "acceleration": 49.414093017578125,
+        "delta": 0.10000000149011612,
+        "elapsed": 6153.4755859375,
+        "stopCountdown": 86.16844940185547,
+        "stoppedTime": 8.851118087768555
+      },
+      "expected": {
+        "currentSpeed": 26.587413787841797,
+        "elapsed": 6153.57568359375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 730542416,
+        "currentSpeed": 45.617027282714844,
+        "targetSpeed": 35.69518280029297,
+        "speedChange": 95.57266998291016,
+        "acceleration": 10.96768569946289,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 5174.673828125,
+        "stopCountdown": -55.341156005859375,
+        "stoppedTime": 40.74595642089844
+      },
+      "expected": {
+        "currentSpeed": 35.69518280029297,
+        "elapsed": 5174.673828125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1490391107,
+        "currentSpeed": 0,
+        "targetSpeed": 37.56324005126953,
+        "speedChange": 15.404557228088379,
+        "acceleration": 42.175716400146484,
+        "delta": 0.0,
+        "elapsed": 89.53854370117188,
+        "stopCountdown": -45.42662048339844,
+        "stoppedTime": 60.81166458129883
+      },
+      "expected": {
+        "currentSpeed": 0.0,
+        "elapsed": 89.53854370117188,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3410223875,
+        "currentSpeed": 47.855567932128906,
+        "targetSpeed": 47.855567932128906,
+        "speedChange": 20.345121383666992,
+        "acceleration": 63.82149887084961,
+        "delta": 0.009999999776482582,
+        "elapsed": 6114.7314453125,
+        "stopCountdown": -9.366791725158691,
+        "stoppedTime": 6.431967735290527
+      },
+      "expected": {
+        "currentSpeed": 47.855567932128906,
+        "elapsed": 6114.7412109375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1516578217,
+        "currentSpeed": 24.756086349487305,
+        "targetSpeed": 0,
+        "speedChange": 58.64535140991211,
+        "acceleration": 7.912466526031494,
+        "delta": 0.10000000149011612,
+        "elapsed": 7385.57373046875,
+        "stopCountdown": 47.34614944458008,
+        "stoppedTime": 17.48227882385254
+      },
+      "expected": {
+        "currentSpeed": 0.0,
+        "elapsed": 7385.673828125,
+        "stopCountdown": 47.246150970458984,
+        "stoppedTime": 17.582279205322266
+      }
+    },
+    {
+      "input": {
+        "flags": 724323165,
+        "currentSpeed": 86.18092346191406,
+        "targetSpeed": 31.819684982299805,
+        "speedChange": 73.87053680419922,
+        "acceleration": 19.382701873779297,
+        "delta": 0.0,
+        "elapsed": 8587.6533203125,
+        "stopCountdown": 73.38982391357422,
+        "stoppedTime": 16.955772399902344
+      },
+      "expected": {
+        "currentSpeed": 31.819684982299805,
+        "elapsed": 8587.6533203125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1005738707,
+        "currentSpeed": 65.37158966064453,
+        "targetSpeed": 73.40374755859375,
+        "speedChange": 60.771488189697266,
+        "acceleration": 77.55298614501953,
+        "delta": 0.009999999776482582,
+        "elapsed": 8525.5888671875,
+        "stopCountdown": -17.31093978881836,
+        "stoppedTime": 92.36832427978516
+      },
+      "expected": {
+        "currentSpeed": 66.1471176147461,
+        "elapsed": 8525.5986328125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3411842353,
+        "currentSpeed": 98.34601593017578,
+        "targetSpeed": 65.7792739868164,
+        "speedChange": 45.25582504272461,
+        "acceleration": 25.607982635498047,
+        "delta": 0.009999999776482582,
+        "elapsed": 8486.4111328125,
+        "stopCountdown": 88.87715148925781,
+        "stoppedTime": 93.73841094970703
+      },
+      "expected": {
+        "currentSpeed": 65.7792739868164,
+        "elapsed": 8486.4208984375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1764111844,
+        "currentSpeed": 46.6364860534668,
+        "targetSpeed": 87.31693267822266,
+        "speedChange": 39.60498046875,
+        "acceleration": 47.094486236572266,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 7998.10546875,
+        "stopCountdown": 84.3132095336914,
+        "stoppedTime": 52.80117416381836
+      },
+      "expected": {
+        "currentSpeed": 46.636531829833984,
+        "elapsed": 7998.10546875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3487381909,
+        "currentSpeed": 39.91746520996094,
+        "targetSpeed": 83.42274475097656,
+        "speedChange": 61.2142333984375,
+        "acceleration": 16.445148468017578,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 2558.37744140625,
+        "stopCountdown": 64.48401641845703,
+        "stoppedTime": 98.7840347290039
+      },
+      "expected": {
+        "currentSpeed": 39.91748046875,
+        "elapsed": 2558.37744140625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 4222922400,
+        "currentSpeed": 0,
+        "targetSpeed": 58.95536422729492,
+        "speedChange": 33.325958251953125,
+        "acceleration": 9.317813873291016,
+        "delta": 0.10000000149011612,
+        "elapsed": 6772.7294921875,
+        "stopCountdown": 28.634435653686523,
+        "stoppedTime": 90.61583709716797
+      },
+      "expected": {
+        "currentSpeed": 0.9317814111709595,
+        "elapsed": 6772.82958984375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3435452199,
+        "currentSpeed": 69.50871276855469,
+        "targetSpeed": 69.50871276855469,
+        "speedChange": 4.260898590087891,
+        "acceleration": 39.63908386230469,
+        "delta": 0.0,
+        "elapsed": 7252.64892578125,
+        "stopCountdown": 37.25740432739258,
+        "stoppedTime": 39.306304931640625
+      },
+      "expected": {
+        "currentSpeed": 69.50871276855469,
+        "elapsed": 7252.64892578125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1816856152,
+        "currentSpeed": 35.161312103271484,
+        "targetSpeed": 0,
+        "speedChange": 69.96927642822266,
+        "acceleration": 89.55941009521484,
+        "delta": 0.0,
+        "elapsed": 466.4199523925781,
+        "stopCountdown": 90.73336791992188,
+        "stoppedTime": 9.628716468811035
+      },
+      "expected": {
+        "currentSpeed": 0.0,
+        "elapsed": 466.4199523925781,
+        "stopCountdown": 90.73336791992188,
+        "stoppedTime": 9.628716468811035
+      }
+    },
+    {
+      "input": {
+        "flags": 4050877645,
+        "currentSpeed": 30.670976638793945,
+        "targetSpeed": 20.90765380859375,
+        "speedChange": 41.790836334228516,
+        "acceleration": 14.601016998291016,
+        "delta": 0.009999999776482582,
+        "elapsed": 3607.795166015625,
+        "stopCountdown": -76.67484283447266,
+        "stoppedTime": 12.714102745056152
+      },
+      "expected": {
+        "currentSpeed": 20.90765380859375,
+        "elapsed": 3607.80517578125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3766096736,
+        "currentSpeed": 61.2752685546875,
+        "targetSpeed": 47.97415542602539,
+        "speedChange": 78.63372039794922,
+        "acceleration": 91.23807525634766,
+        "delta": 0.009999999776482582,
+        "elapsed": 7028.0693359375,
+        "stopCountdown": -59.604496002197266,
+        "stoppedTime": 81.72209167480469
+      },
+      "expected": {
+        "currentSpeed": 47.97415542602539,
+        "elapsed": 7028.0791015625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 4276080959,
+        "currentSpeed": 15.505674362182617,
+        "targetSpeed": 72.25775909423828,
+        "speedChange": 68.70197296142578,
+        "acceleration": 26.190126419067383,
+        "delta": 0.009999999776482582,
+        "elapsed": 9838.0751953125,
+        "stopCountdown": 64.95303344726562,
+        "stoppedTime": 57.732112884521484
+      },
+      "expected": {
+        "currentSpeed": 15.76757526397705,
+        "elapsed": 9838.0849609375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3465683774,
+        "currentSpeed": 16.215126037597656,
+        "targetSpeed": 30.268604278564453,
+        "speedChange": 46.869117736816406,
+        "acceleration": 53.27504348754883,
+        "delta": 0.0,
+        "elapsed": 7590.28759765625,
+        "stopCountdown": -11.430769920349121,
+        "stoppedTime": 79.45167541503906
+      },
+      "expected": {
+        "currentSpeed": 16.215126037597656,
+        "elapsed": 7590.28759765625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3960050870,
+        "currentSpeed": 62.361000061035156,
+        "targetSpeed": 32.55699157714844,
+        "speedChange": 27.21408462524414,
+        "acceleration": 46.44747543334961,
+        "delta": 0.009999999776482582,
+        "elapsed": 3841.3759765625,
+        "stopCountdown": -91.76299285888672,
+        "stoppedTime": 33.71036148071289
+      },
+      "expected": {
+        "currentSpeed": 35.146915435791016,
+        "elapsed": 3841.385986328125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1184201924,
+        "currentSpeed": 0,
+        "targetSpeed": 79.8758773803711,
+        "speedChange": 48.73511505126953,
+        "acceleration": 70.05754089355469,
+        "delta": 0.009999999776482582,
+        "elapsed": 3954.11962890625,
+        "stopCountdown": -37.172183990478516,
+        "stoppedTime": 81.72364807128906
+      },
+      "expected": {
+        "currentSpeed": 0.7005754113197327,
+        "elapsed": 3954.129638671875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1886852342,
+        "currentSpeed": 21.698997497558594,
+        "targetSpeed": 21.698997497558594,
+        "speedChange": 54.16191482543945,
+        "acceleration": 82.29347229003906,
+        "delta": 0.10000000149011612,
+        "elapsed": 39.572021484375,
+        "stopCountdown": -33.120487213134766,
+        "stoppedTime": 13.069417953491211
+      },
+      "expected": {
+        "currentSpeed": 21.698997497558594,
+        "elapsed": 39.672019958496094,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3577966503,
+        "currentSpeed": 71.73754119873047,
+        "targetSpeed": 0,
+        "speedChange": 95.42366790771484,
+        "acceleration": 81.11479187011719,
+        "delta": 0.10000000149011612,
+        "elapsed": 5525.4970703125,
+        "stopCountdown": -82.60263061523438,
+        "stoppedTime": 96.06388854980469
+      },
+      "expected": {
+        "currentSpeed": 0.0,
+        "elapsed": 5525.59716796875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1229274198,
+        "currentSpeed": 52.0451545715332,
+        "targetSpeed": 81.1715316772461,
+        "speedChange": 25.452524185180664,
+        "acceleration": 12.812731742858887,
+        "delta": 0.10000000149011612,
+        "elapsed": 983.9865112304688,
+        "stopCountdown": 86.08651733398438,
+        "stoppedTime": 82.4928970336914
+      },
+      "expected": {
+        "currentSpeed": 53.3264274597168,
+        "elapsed": 984.0864868164062,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2669287253,
+        "currentSpeed": 93.2369384765625,
+        "targetSpeed": 88.42731475830078,
+        "speedChange": 56.43953323364258,
+        "acceleration": 12.019293785095215,
+        "delta": 0.0,
+        "elapsed": 6570.5380859375,
+        "stopCountdown": 45.93388748168945,
+        "stoppedTime": 82.75335693359375
+      },
+      "expected": {
+        "currentSpeed": 88.42731475830078,
+        "elapsed": 6570.5380859375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3744140596,
+        "currentSpeed": 53.43080520629883,
+        "targetSpeed": 99.20941925048828,
+        "speedChange": 73.85852813720703,
+        "acceleration": 87.29559326171875,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 428.79522705078125,
+        "stopCountdown": 73.4022216796875,
+        "stoppedTime": 78.52062225341797
+      },
+      "expected": {
+        "currentSpeed": 53.43089294433594,
+        "elapsed": 428.79522705078125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3744094315,
+        "currentSpeed": 39.997589111328125,
+        "targetSpeed": 27.84712791442871,
+        "speedChange": 26.49382972717285,
+        "acceleration": 44.59017562866211,
+        "delta": 0.10000000149011612,
+        "elapsed": 4990.18505859375,
+        "stopCountdown": 87.91071319580078,
+        "stoppedTime": 21.076000213623047
+      },
+      "expected": {
+        "currentSpeed": 27.84712791442871,
+        "elapsed": 4990.28515625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1436476027,
+        "currentSpeed": 57.985408782958984,
+        "targetSpeed": 12.498037338256836,
+        "speedChange": 5.94752836227417,
+        "acceleration": 81.60002136230469,
+        "delta": 0.10000000149011612,
+        "elapsed": 9114.6728515625,
+        "stopCountdown": -83.66123962402344,
+        "stoppedTime": 54.952064514160156
+      },
+      "expected": {
+        "currentSpeed": 52.037879943847656,
+        "elapsed": 9114.7724609375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2738341486,
+        "currentSpeed": 0,
+        "targetSpeed": 70.41284942626953,
+        "speedChange": 18.198436737060547,
+        "acceleration": 87.60743713378906,
+        "delta": 0.009999999776482582,
+        "elapsed": 3743.06494140625,
+        "stopCountdown": 54.478729248046875,
+        "stoppedTime": 75.0185546875
+      },
+      "expected": {
+        "currentSpeed": 0.8760743737220764,
+        "elapsed": 3743.074951171875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3346695245,
+        "currentSpeed": 50.09074783325195,
+        "targetSpeed": 50.09074783325195,
+        "speedChange": 99.29280090332031,
+        "acceleration": 46.852996826171875,
+        "delta": 0.0,
+        "elapsed": 5917.8310546875,
+        "stopCountdown": 12.863470077514648,
+        "stoppedTime": 63.04927062988281
+      },
+      "expected": {
+        "currentSpeed": 50.09074783325195,
+        "elapsed": 5917.8310546875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1665708115,
+        "currentSpeed": 78.67814636230469,
+        "targetSpeed": 0,
+        "speedChange": 6.887900352478027,
+        "acceleration": 92.28996276855469,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 3866.81103515625,
+        "stopCountdown": -79.8290023803711,
+        "stoppedTime": 2.7225770950317383
+      },
+      "expected": {
+        "currentSpeed": 71.79024505615234,
+        "elapsed": 3866.81103515625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2651252143,
+        "currentSpeed": 72.57959747314453,
+        "targetSpeed": 45.23563766479492,
+        "speedChange": 8.44154167175293,
+        "acceleration": 17.47100257873535,
+        "delta": 0.009999999776482582,
+        "elapsed": 4233.53466796875,
+        "stopCountdown": -56.298439025878906,
+        "stoppedTime": 22.87322425842285
+      },
+      "expected": {
+        "currentSpeed": 64.13805389404297,
+        "elapsed": 4233.54443359375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 677296332,
+        "currentSpeed": 69.41173553466797,
+        "targetSpeed": 93.02283477783203,
+        "speedChange": 92.13359069824219,
+        "acceleration": 68.36231231689453,
+        "delta": 0.009999999776482582,
+        "elapsed": 438.0486145019531,
+        "stopCountdown": 9.026083946228027,
+        "stoppedTime": 57.7135009765625
+      },
+      "expected": {
+        "currentSpeed": 70.0953598022461,
+        "elapsed": 438.0586242675781,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3975799057,
+        "currentSpeed": 80.17622375488281,
+        "targetSpeed": 34.45793151855469,
+        "speedChange": 1.3477340936660767,
+        "acceleration": 14.660293579101562,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 5435.90380859375,
+        "stopCountdown": -4.093868732452393,
+        "stoppedTime": 38.80943298339844
+      },
+      "expected": {
+        "currentSpeed": 78.8284912109375,
+        "elapsed": 5435.90380859375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 105606956,
+        "currentSpeed": 11.073074340820312,
+        "targetSpeed": 28.62666130065918,
+        "speedChange": 9.632547378540039,
+        "acceleration": 57.71378707885742,
+        "delta": 0.10000000149011612,
+        "elapsed": 5927.919921875,
+        "stopCountdown": -36.47456359863281,
+        "stoppedTime": 22.359933853149414
+      },
+      "expected": {
+        "currentSpeed": 16.844453811645508,
+        "elapsed": 5928.02001953125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1907039355,
+        "currentSpeed": 33.51101303100586,
+        "targetSpeed": 45.26395797729492,
+        "speedChange": 2.281822681427002,
+        "acceleration": 63.599395751953125,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 9803.1318359375,
+        "stopCountdown": 61.43018341064453,
+        "stoppedTime": 3.0449376106262207
+      },
+      "expected": {
+        "currentSpeed": 33.511077880859375,
+        "elapsed": 9803.1318359375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3680300056,
+        "currentSpeed": 0,
+        "targetSpeed": 15.977561950683594,
+        "speedChange": 42.72896194458008,
+        "acceleration": 24.102325439453125,
+        "delta": 0.0,
+        "elapsed": 6533.33056640625,
+        "stopCountdown": -8.417594909667969,
+        "stoppedTime": 73.77066040039062
+      },
+      "expected": {
+        "currentSpeed": 0.0,
+        "elapsed": 6533.33056640625,
+        "stopCountdown": -8.417594909667969,
+        "stoppedTime": 73.77066040039062
+      }
+    },
+    {
+      "input": {
+        "flags": 314882695,
+        "currentSpeed": 37.29006576538086,
+        "targetSpeed": 37.29006576538086,
+        "speedChange": 68.79522705078125,
+        "acceleration": 7.215241432189941,
+        "delta": 0.0,
+        "elapsed": 2306.455322265625,
+        "stopCountdown": 92.88742065429688,
+        "stoppedTime": 79.06140899658203
+      },
+      "expected": {
+        "currentSpeed": 37.29006576538086,
+        "elapsed": 2306.455322265625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3379894292,
+        "currentSpeed": 9.419723510742188,
+        "targetSpeed": 0,
+        "speedChange": 33.1588134765625,
+        "acceleration": 21.20516586303711,
+        "delta": 0.009999999776482582,
+        "elapsed": 9171.9970703125,
+        "stopCountdown": 61.50342559814453,
+        "stoppedTime": 17.984529495239258
+      },
+      "expected": {
+        "currentSpeed": 0.0,
+        "elapsed": 9172.0068359375,
+        "stopCountdown": 61.49342727661133,
+        "stoppedTime": 17.994529724121094
+      }
+    },
+    {
+      "input": {
+        "flags": 2718237125,
+        "currentSpeed": 53.64571762084961,
+        "targetSpeed": 86.71673583984375,
+        "speedChange": 17.55512237548828,
+        "acceleration": 42.166927337646484,
+        "delta": 0.10000000149011612,
+        "elapsed": 1977.5025634765625,
+        "stopCountdown": -38.14878845214844,
+        "stoppedTime": 78.24343872070312
+      },
+      "expected": {
+        "currentSpeed": 57.86241149902344,
+        "elapsed": 1977.6025390625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 555366482,
+        "currentSpeed": 27.020910263061523,
+        "targetSpeed": 13.999370574951172,
+        "speedChange": 95.3484115600586,
+        "acceleration": 1.2928467988967896,
+        "delta": 0.0,
+        "elapsed": 9003.3486328125,
+        "stopCountdown": -76.08283996582031,
+        "stoppedTime": 74.1968002319336
+      },
+      "expected": {
+        "currentSpeed": 13.999370574951172,
+        "elapsed": 9003.3486328125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3015399845,
+        "currentSpeed": 80.37291717529297,
+        "targetSpeed": 73.70012664794922,
+        "speedChange": 26.131547927856445,
+        "acceleration": 3.638916254043579,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 3285.3232421875,
+        "stopCountdown": -91.09461212158203,
+        "stoppedTime": 70.22029113769531
+      },
+      "expected": {
+        "currentSpeed": 73.70012664794922,
+        "elapsed": 3285.3232421875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2498571458,
+        "currentSpeed": 61.857730865478516,
+        "targetSpeed": 82.12190246582031,
+        "speedChange": 49.371829986572266,
+        "acceleration": 85.43608093261719,
+        "delta": 0.0,
+        "elapsed": 5586.68701171875,
+        "stopCountdown": -51.10999298095703,
+        "stoppedTime": 10.908833503723145
+      },
+      "expected": {
+        "currentSpeed": 61.857730865478516,
+        "elapsed": 5586.68701171875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2551585501,
+        "currentSpeed": 8.839487075805664,
+        "targetSpeed": 49.13007354736328,
+        "speedChange": 51.109466552734375,
+        "acceleration": 46.42021179199219,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 1325.9344482421875,
+        "stopCountdown": 44.9908447265625,
+        "stoppedTime": 67.59029388427734
+      },
+      "expected": {
+        "currentSpeed": 8.839533805847168,
+        "elapsed": 1325.9344482421875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 601926923,
+        "currentSpeed": 0,
+        "targetSpeed": 79.5926513671875,
+        "speedChange": 12.622204780578613,
+        "acceleration": 20.727537155151367,
+        "delta": 0.009999999776482582,
+        "elapsed": 1703.543701171875,
+        "stopCountdown": -56.76289749145508,
+        "stoppedTime": 1.7566466331481934
+      },
+      "expected": {
+        "currentSpeed": 0.2072753608226776,
+        "elapsed": 1703.5537109375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1783978276,
+        "currentSpeed": 81.72190856933594,
+        "targetSpeed": 81.72190856933594,
+        "speedChange": 32.160518646240234,
+        "acceleration": 38.66300964355469,
+        "delta": 0.009999999776482582,
+        "elapsed": 2413.223876953125,
+        "stopCountdown": -63.52442932128906,
+        "stoppedTime": 35.9203987121582
+      },
+      "expected": {
+        "currentSpeed": 81.72190856933594,
+        "elapsed": 2413.23388671875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 388580189,
+        "currentSpeed": 58.184059143066406,
+        "targetSpeed": 0,
+        "speedChange": 77.68563842773438,
+        "acceleration": 45.69557571411133,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 6458.90380859375,
+        "stopCountdown": 38.801998138427734,
+        "stoppedTime": 22.22047996520996
+      },
+      "expected": {
+        "currentSpeed": 0.0,
+        "elapsed": 6458.90380859375,
+        "stopCountdown": 38.801998138427734,
+        "stoppedTime": 22.220481872558594
+      }
+    },
+    {
+      "input": {
+        "flags": 17300034,
+        "currentSpeed": 94.9922866821289,
+        "targetSpeed": 37.042144775390625,
+        "speedChange": 99.96357727050781,
+        "acceleration": 9.600749015808105,
+        "delta": 0.0,
+        "elapsed": 8390.9267578125,
+        "stopCountdown": 3.829451084136963,
+        "stoppedTime": 69.9893569946289
+      },
+      "expected": {
+        "currentSpeed": 37.042144775390625,
+        "elapsed": 8390.9267578125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3831548973,
+        "currentSpeed": 64.76497650146484,
+        "targetSpeed": 97.97209930419922,
+        "speedChange": 81.74549865722656,
+        "acceleration": 18.085773468017578,
+        "delta": 0.10000000149011612,
+        "elapsed": 6791.7734375,
+        "stopCountdown": 66.48788452148438,
+        "stoppedTime": 44.04174041748047
+      },
+      "expected": {
+        "currentSpeed": 66.57355499267578,
+        "elapsed": 6791.87353515625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2078365604,
+        "currentSpeed": 79.8272476196289,
+        "targetSpeed": 34.649620056152344,
+        "speedChange": 38.739715576171875,
+        "acceleration": 65.56926727294922,
+        "delta": 0.0,
+        "elapsed": 2141.072998046875,
+        "stopCountdown": 59.756404876708984,
+        "stoppedTime": 22.388025283813477
+      },
+      "expected": {
+        "currentSpeed": 41.08753204345703,
+        "elapsed": 2141.072998046875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 801220677,
+        "currentSpeed": 34.734188079833984,
+        "targetSpeed": 46.45121765136719,
+        "speedChange": 38.94673538208008,
+        "acceleration": 32.49482727050781,
+        "delta": 0.10000000149011612,
+        "elapsed": 6515.45703125,
+        "stopCountdown": 50.17274856567383,
+        "stoppedTime": 9.142389297485352
+      },
+      "expected": {
+        "currentSpeed": 37.98366928100586,
+        "elapsed": 6515.55712890625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 4011099875,
+        "currentSpeed": 0.19149330258369446,
+        "targetSpeed": 92.22598266601562,
+        "speedChange": 5.314376354217529,
+        "acceleration": 35.25543975830078,
+        "delta": 0.0,
+        "elapsed": 8418.6044921875,
+        "stopCountdown": -16.469497680664062,
+        "stoppedTime": 1.2550321817398071
+      },
+      "expected": {
+        "currentSpeed": 0.19149330258369446,
+        "elapsed": 8418.6044921875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 722602633,
+        "currentSpeed": 0,
+        "targetSpeed": 85.72388458251953,
+        "speedChange": 89.62259674072266,
+        "acceleration": 95.70999908447266,
+        "delta": 0.009999999776482582,
+        "elapsed": 1599.9029541015625,
+        "stopCountdown": -12.21188735961914,
+        "stoppedTime": 15.566436767578125
+      },
+      "expected": {
+        "currentSpeed": 0.957099974155426,
+        "elapsed": 1599.9129638671875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 80329300,
+        "currentSpeed": 87.33014678955078,
+        "targetSpeed": 87.33014678955078,
+        "speedChange": 92.3396987915039,
+        "acceleration": 30.853303909301758,
+        "delta": 0.0,
+        "elapsed": 5310.29150390625,
+        "stopCountdown": 33.23326110839844,
+        "stoppedTime": 26.260629653930664
+      },
+      "expected": {
+        "currentSpeed": 87.33014678955078,
+        "elapsed": 5310.29150390625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 4134292277,
+        "currentSpeed": 49.89767837524414,
+        "targetSpeed": 0,
+        "speedChange": 17.808826446533203,
+        "acceleration": 16.035388946533203,
+        "delta": 0.10000000149011612,
+        "elapsed": 5518.92333984375,
+        "stopCountdown": 59.160518646240234,
+        "stoppedTime": 2.489582061767578
+      },
+      "expected": {
+        "currentSpeed": 32.08885192871094,
+        "elapsed": 5519.0234375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 369450143,
+        "currentSpeed": 77.60455322265625,
+        "targetSpeed": 2.4787356853485107,
+        "speedChange": 84.25672912597656,
+        "acceleration": 74.5586166381836,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 3080.359619140625,
+        "stopCountdown": -16.69293212890625,
+        "stoppedTime": 61.82963180541992
+      },
+      "expected": {
+        "currentSpeed": 2.4787356853485107,
+        "elapsed": 3080.359619140625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2259917103,
+        "currentSpeed": 74.57969665527344,
+        "targetSpeed": 73.2127685546875,
+        "speedChange": 79.24835968017578,
+        "acceleration": 69.14469909667969,
+        "delta": 0.10000000149011612,
+        "elapsed": 1763.875732421875,
+        "stopCountdown": -95.72802734375,
+        "stoppedTime": 89.07564544677734
+      },
+      "expected": {
+        "currentSpeed": 73.2127685546875,
+        "elapsed": 1763.9757080078125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 861002218,
+        "currentSpeed": 0.5567397475242615,
+        "targetSpeed": 28.667163848876953,
+        "speedChange": 47.18169403076172,
+        "acceleration": 19.730545043945312,
+        "delta": 0.10000000149011612,
+        "elapsed": 2486.730224609375,
+        "stopCountdown": -16.763389587402344,
+        "stoppedTime": 80.16812896728516
+      },
+      "expected": {
+        "currentSpeed": 2.529794216156006,
+        "elapsed": 2486.830322265625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 882358247,
+        "currentSpeed": 93.69338989257812,
+        "targetSpeed": 43.514225006103516,
+        "speedChange": 51.76753616333008,
+        "acceleration": 41.14223861694336,
+        "delta": 0.0,
+        "elapsed": 1150.797119140625,
+        "stopCountdown": -53.317447662353516,
+        "stoppedTime": 7.5699381828308105
+      },
+      "expected": {
+        "currentSpeed": 43.514225006103516,
+        "elapsed": 1150.797119140625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3183884256,
+        "currentSpeed": 38.18193435668945,
+        "targetSpeed": 6.955287456512451,
+        "speedChange": 59.193077087402344,
+        "acceleration": 8.504889488220215,
+        "delta": 0.10000000149011612,
+        "elapsed": 6047.1337890625,
+        "stopCountdown": 60.22238540649414,
+        "stoppedTime": 66.74968719482422
+      },
+      "expected": {
+        "currentSpeed": 6.955287456512451,
+        "elapsed": 6047.23388671875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 640721637,
+        "currentSpeed": 0,
+        "targetSpeed": 41.9383544921875,
+        "speedChange": 43.713157653808594,
+        "acceleration": 10.119158744812012,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 9049.6865234375,
+        "stopCountdown": -94.11909484863281,
+        "stoppedTime": 23.0855712890625
+      },
+      "expected": {
+        "currentSpeed": 1.0119159014720935e-05,
+        "elapsed": 9049.6865234375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3768193011,
+        "currentSpeed": 27.338237762451172,
+        "targetSpeed": 27.338237762451172,
+        "speedChange": 44.23491668701172,
+        "acceleration": 58.004520416259766,
+        "delta": 0.10000000149011612,
+        "elapsed": 1260.7716064453125,
+        "stopCountdown": -21.485198974609375,
+        "stoppedTime": 83.8023910522461
+      },
+      "expected": {
+        "currentSpeed": 27.338237762451172,
+        "elapsed": 1260.87158203125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1701813220,
+        "currentSpeed": 28.20256233215332,
+        "targetSpeed": 0,
+        "speedChange": 39.524471282958984,
+        "acceleration": 45.13007736206055,
+        "delta": 0.10000000149011612,
+        "elapsed": 3027.0830078125,
+        "stopCountdown": -23.51270866394043,
+        "stoppedTime": 22.371118545532227
+      },
+      "expected": {
+        "currentSpeed": 0.0,
+        "elapsed": 3027.18310546875,
+        "stopCountdown": -23.612709045410156,
+        "stoppedTime": 22.471118927001953
+      }
+    },
+    {
+      "input": {
+        "flags": 1342901293,
+        "currentSpeed": 82.0867691040039,
+        "targetSpeed": 57.0079231262207,
+        "speedChange": 13.988301277160645,
+        "acceleration": 99.0557632446289,
+        "delta": 0.009999999776482582,
+        "elapsed": 4637.75146484375,
+        "stopCountdown": 54.40312194824219,
+        "stoppedTime": 54.63076400756836
+      },
+      "expected": {
+        "currentSpeed": 68.09846496582031,
+        "elapsed": 4637.76123046875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 537348745,
+        "currentSpeed": 5.337907791137695,
+        "targetSpeed": 48.15499496459961,
+        "speedChange": 21.85101890563965,
+        "acceleration": 63.563316345214844,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 5285.0712890625,
+        "stopCountdown": -0.17370173335075378,
+        "stoppedTime": 23.201051712036133
+      },
+      "expected": {
+        "currentSpeed": 5.337971210479736,
+        "elapsed": 5285.0712890625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2467371933,
+        "currentSpeed": 70.06595611572266,
+        "targetSpeed": 48.351829528808594,
+        "speedChange": 20.11570167541504,
+        "acceleration": 70.37007904052734,
+        "delta": 0.10000000149011612,
+        "elapsed": 1112.1422119140625,
+        "stopCountdown": -38.12519073486328,
+        "stoppedTime": 60.521121978759766
+      },
+      "expected": {
+        "currentSpeed": 49.95025634765625,
+        "elapsed": 1112.2421875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 495254013,
+        "currentSpeed": 98.70854187011719,
+        "targetSpeed": 90.45842742919922,
+        "speedChange": 90.09044647216797,
+        "acceleration": 94.95252990722656,
+        "delta": 0.009999999776482582,
+        "elapsed": 7946.66357421875,
+        "stopCountdown": 91.94866943359375,
+        "stoppedTime": 45.27115249633789
+      },
+      "expected": {
+        "currentSpeed": 90.45842742919922,
+        "elapsed": 7946.67333984375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2507617983,
+        "currentSpeed": 65.68192291259766,
+        "targetSpeed": 74.59187316894531,
+        "speedChange": 25.414918899536133,
+        "acceleration": 52.79197311401367,
+        "delta": 0.0,
+        "elapsed": 7323.7568359375,
+        "stopCountdown": -83.45018005371094,
+        "stoppedTime": 0.20774757862091064
+      },
+      "expected": {
+        "currentSpeed": 65.68192291259766,
+        "elapsed": 7323.7568359375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 717666030,
+        "currentSpeed": 0,
+        "targetSpeed": 6.276632308959961,
+        "speedChange": 84.11618041992188,
+        "acceleration": 49.49190902709961,
+        "delta": 0.10000000149011612,
+        "elapsed": 381.4228820800781,
+        "stopCountdown": 88.59551239013672,
+        "stoppedTime": 37.38095474243164
+      },
+      "expected": {
+        "currentSpeed": 4.949191093444824,
+        "elapsed": 381.52288818359375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2342695660,
+        "currentSpeed": 86.53192901611328,
+        "targetSpeed": 86.53192901611328,
+        "speedChange": 2.7717692852020264,
+        "acceleration": 22.860210418701172,
+        "delta": 0.0,
+        "elapsed": 8235.783203125,
+        "stopCountdown": 37.98982620239258,
+        "stoppedTime": 31.62792205810547
+      },
+      "expected": {
+        "currentSpeed": 86.53192901611328,
+        "elapsed": 8235.783203125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2762810091,
+        "currentSpeed": 84.14825439453125,
+        "targetSpeed": 0,
+        "speedChange": 2.868385076522827,
+        "acceleration": 83.58204650878906,
+        "delta": 0.009999999776482582,
+        "elapsed": 4262.5986328125,
+        "stopCountdown": 63.24971389770508,
+        "stoppedTime": 83.9614486694336
+      },
+      "expected": {
+        "currentSpeed": 81.27986907958984,
+        "elapsed": 4262.6083984375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3461974743,
+        "currentSpeed": 13.853487968444824,
+        "targetSpeed": 34.42731475830078,
+        "speedChange": 31.036130905151367,
+        "acceleration": 59.02799987792969,
+        "delta": 0.0,
+        "elapsed": 9520.7763671875,
+        "stopCountdown": -84.06291961669922,
+        "stoppedTime": 10.758208274841309
+      },
+      "expected": {
+        "currentSpeed": 13.853487968444824,
+        "elapsed": 9520.7763671875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 4288291134,
+        "currentSpeed": 26.578338623046875,
+        "targetSpeed": 83.79144287109375,
+        "speedChange": 53.187564849853516,
+        "acceleration": 1.8169482946395874,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 257.7326965332031,
+        "stopCountdown": -65.37491607666016,
+        "stoppedTime": 38.8873176574707
+      },
+      "expected": {
+        "currentSpeed": 26.578340530395508,
+        "elapsed": 257.7326965332031,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1505295279,
+        "currentSpeed": 68.56586456298828,
+        "targetSpeed": 45.61738586425781,
+        "speedChange": 93.24644470214844,
+        "acceleration": 81.80465698242188,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 3076.55126953125,
+        "stopCountdown": 75.1996078491211,
+        "stoppedTime": 89.06110382080078
+      },
+      "expected": {
+        "currentSpeed": 45.61738586425781,
+        "elapsed": 3076.55126953125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2182160291,
+        "currentSpeed": 15.413039207458496,
+        "targetSpeed": 59.70442581176758,
+        "speedChange": 18.481882095336914,
+        "acceleration": 68.27537536621094,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 8374.9765625,
+        "stopCountdown": -34.60282516479492,
+        "stoppedTime": 83.5176773071289
+      },
+      "expected": {
+        "currentSpeed": 15.413107872009277,
+        "elapsed": 8374.9765625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2576324459,
+        "currentSpeed": 29.133424758911133,
+        "targetSpeed": 66.77546691894531,
+        "speedChange": 72.26710510253906,
+        "acceleration": 58.35799789428711,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 458.3128356933594,
+        "stopCountdown": 61.222721099853516,
+        "stoppedTime": 74.60542297363281
+      },
+      "expected": {
+        "currentSpeed": 29.13348388671875,
+        "elapsed": 458.3128356933594,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1185706293,
+        "currentSpeed": 0,
+        "targetSpeed": 42.22574996948242,
+        "speedChange": 3.140902042388916,
+        "acceleration": 60.428627014160156,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 436.27142333984375,
+        "stopCountdown": -94.79136657714844,
+        "stoppedTime": 67.36133575439453
+      },
+      "expected": {
+        "currentSpeed": 6.0428625147324055e-05,
+        "elapsed": 436.27142333984375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2124842048,
+        "currentSpeed": 21.12383270263672,
+        "targetSpeed": 21.12383270263672,
+        "speedChange": 92.18973541259766,
+        "acceleration": 2.8655343055725098,
+        "delta": 0.009999999776482582,
+        "elapsed": 1650.77978515625,
+        "stopCountdown": 95.16842651367188,
+        "stoppedTime": 84.07372283935547
+      },
+      "expected": {
+        "currentSpeed": 21.12383270263672,
+        "elapsed": 1650.789794921875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 771117887,
+        "currentSpeed": 66.66312408447266,
+        "targetSpeed": 0,
+        "speedChange": 73.63094329833984,
+        "acceleration": 41.0867919921875,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 2476.075927734375,
+        "stopCountdown": -93.1784439086914,
+        "stoppedTime": 85.92243957519531
+      },
+      "expected": {
+        "currentSpeed": 0.0,
+        "elapsed": 2476.075927734375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 187599382,
+        "currentSpeed": 27.678125381469727,
+        "targetSpeed": 66.84269714355469,
+        "speedChange": 87.25350189208984,
+        "acceleration": 68.8670883178711,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 9871.7861328125,
+        "stopCountdown": -83.97350311279297,
+        "stoppedTime": 23.851364135742188
+      },
+      "expected": {
+        "currentSpeed": 27.678194046020508,
+        "elapsed": 9871.7861328125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1363908216,
+        "currentSpeed": 69.17525482177734,
+        "targetSpeed": 33.159393310546875,
+        "speedChange": 16.765880584716797,
+        "acceleration": 93.37728118896484,
+        "delta": 0.0,
+        "elapsed": 7708.53564453125,
+        "stopCountdown": 96.49752807617188,
+        "stoppedTime": 53.01872253417969
+      },
+      "expected": {
+        "currentSpeed": 52.40937423706055,
+        "elapsed": 7708.53564453125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3225434031,
+        "currentSpeed": 75.43074035644531,
+        "targetSpeed": 42.440650939941406,
+        "speedChange": 90.52397918701172,
+        "acceleration": 87.65259552001953,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 7851.5517578125,
+        "stopCountdown": -40.642555236816406,
+        "stoppedTime": 69.63291931152344
+      },
+      "expected": {
+        "currentSpeed": 42.440650939941406,
+        "elapsed": 7851.5517578125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 292044615,
+        "currentSpeed": 44.352996826171875,
+        "targetSpeed": 63.765926361083984,
+        "speedChange": 93.47708129882812,
+        "acceleration": 75.21528625488281,
+        "delta": 0.10000000149011612,
+        "elapsed": 6777.90625,
+        "stopCountdown": -67.15139770507812,
+        "stoppedTime": 34.188777923583984
+      },
+      "expected": {
+        "currentSpeed": 51.87452697753906,
+        "elapsed": 6778.00634765625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2806136048,
+        "currentSpeed": 15.750012397766113,
+        "targetSpeed": 15.84798526763916,
+        "speedChange": 26.39900779724121,
+        "acceleration": 52.60663986206055,
+        "delta": 0.10000000149011612,
+        "elapsed": 2391.325927734375,
+        "stopCountdown": -28.69996452331543,
+        "stoppedTime": 23.419309616088867
+      },
+      "expected": {
+        "currentSpeed": 15.84798526763916,
+        "elapsed": 2391.426025390625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2246223565,
+        "currentSpeed": 0,
+        "targetSpeed": 86.78175354003906,
+        "speedChange": 91.22388458251953,
+        "acceleration": 20.30031967163086,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 7845.7099609375,
+        "stopCountdown": -16.359174728393555,
+        "stoppedTime": 18.9239501953125
+      },
+      "expected": {
+        "currentSpeed": 2.0300320102251135e-05,
+        "elapsed": 7845.7099609375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2827205201,
+        "currentSpeed": 13.433051109313965,
+        "targetSpeed": 13.433051109313965,
+        "speedChange": 69.74996948242188,
+        "acceleration": 59.83535385131836,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 2596.50146484375,
+        "stopCountdown": -74.2568130493164,
+        "stoppedTime": 76.03749084472656
+      },
+      "expected": {
+        "currentSpeed": 13.433051109313965,
+        "elapsed": 2596.50146484375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 574519907,
+        "currentSpeed": 32.33205795288086,
+        "targetSpeed": 0,
+        "speedChange": 3.895658016204834,
+        "acceleration": 40.32972717285156,
+        "delta": 0.0,
+        "elapsed": 7980.4951171875,
+        "stopCountdown": -34.215110778808594,
+        "stoppedTime": 52.95469665527344
+      },
+      "expected": {
+        "currentSpeed": 28.436399459838867,
+        "elapsed": 7980.4951171875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2027953638,
+        "currentSpeed": 6.2896342277526855,
+        "targetSpeed": 33.71321487426758,
+        "speedChange": 68.2412109375,
+        "acceleration": 50.85072326660156,
+        "delta": 0.10000000149011612,
+        "elapsed": 611.6434326171875,
+        "stopCountdown": 90.1286849975586,
+        "stoppedTime": 85.58297729492188
+      },
+      "expected": {
+        "currentSpeed": 11.374706268310547,
+        "elapsed": 611.743408203125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 646433392,
+        "currentSpeed": 80.82557678222656,
+        "targetSpeed": 50.947139739990234,
+        "speedChange": 58.60725021362305,
+        "acceleration": 9.71669864654541,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 6743.69287109375,
+        "stopCountdown": -3.2658865451812744,
+        "stoppedTime": 34.347930908203125
+      },
+      "expected": {
+        "currentSpeed": 50.947139739990234,
+        "elapsed": 6743.69287109375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2946052094,
+        "currentSpeed": 92.56941986083984,
+        "targetSpeed": 11.855462074279785,
+        "speedChange": 7.749886512756348,
+        "acceleration": 83.98689270019531,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 8458.8310546875,
+        "stopCountdown": -97.16887664794922,
+        "stoppedTime": 90.00508117675781
+      },
+      "expected": {
+        "currentSpeed": 84.81953430175781,
+        "elapsed": 8458.8310546875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 619523656,
+        "currentSpeed": 7.2563323974609375,
+        "targetSpeed": 64.3446273803711,
+        "speedChange": 57.01813507080078,
+        "acceleration": 37.29901885986328,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 4563.2578125,
+        "stopCountdown": 74.50501251220703,
+        "stoppedTime": 10.207640647888184
+      },
+      "expected": {
+        "currentSpeed": 7.256369590759277,
+        "elapsed": 4563.2578125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 247105362,
+        "currentSpeed": 78.48286437988281,
+        "targetSpeed": 88.05750274658203,
+        "speedChange": 73.58655548095703,
+        "acceleration": 18.75603485107422,
+        "delta": 0.009999999776482582,
+        "elapsed": 9105.552734375,
+        "stopCountdown": -61.42051696777344,
+        "stoppedTime": 73.29278564453125
+      },
+      "expected": {
+        "currentSpeed": 78.67042541503906,
+        "elapsed": 9105.5625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3849555690,
+        "currentSpeed": 0,
+        "targetSpeed": 46.157840728759766,
+        "speedChange": 94.01846313476562,
+        "acceleration": 87.94279479980469,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 6926.3701171875,
+        "stopCountdown": -91.49641418457031,
+        "stoppedTime": 56.003700256347656
+      },
+      "expected": {
+        "currentSpeed": 8.794279710855335e-05,
+        "elapsed": 6926.3701171875,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 1697189539,
+        "currentSpeed": 44.91056823730469,
+        "targetSpeed": 44.91056823730469,
+        "speedChange": 87.18959045410156,
+        "acceleration": 83.54805755615234,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 3028.51806640625,
+        "stopCountdown": -7.796679973602295,
+        "stoppedTime": 51.99706268310547
+      },
+      "expected": {
+        "currentSpeed": 44.91056823730469,
+        "elapsed": 3028.51806640625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2019625713,
+        "currentSpeed": 22.230792999267578,
+        "targetSpeed": 0,
+        "speedChange": 85.41230773925781,
+        "acceleration": 64.47035217285156,
+        "delta": 0.10000000149011612,
+        "elapsed": 5585.1455078125,
+        "stopCountdown": -90.9932632446289,
+        "stoppedTime": 25.168048858642578
+      },
+      "expected": {
+        "currentSpeed": 0.0,
+        "elapsed": 5585.24560546875,
+        "stopCountdown": -91.09326171875,
+        "stoppedTime": 25.268049240112305
+      }
+    },
+    {
+      "input": {
+        "flags": 4178239494,
+        "currentSpeed": 78.01844787597656,
+        "targetSpeed": 93.17778015136719,
+        "speedChange": 9.222647666931152,
+        "acceleration": 21.465179443359375,
+        "delta": 0.0,
+        "elapsed": 7527.06005859375,
+        "stopCountdown": 98.95298767089844,
+        "stoppedTime": 95.39897918701172
+      },
+      "expected": {
+        "currentSpeed": 78.01844787597656,
+        "elapsed": 7527.06005859375,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 2783559980,
+        "currentSpeed": 59.480796813964844,
+        "targetSpeed": 17.629873275756836,
+        "speedChange": 48.348026275634766,
+        "acceleration": 32.33452606201172,
+        "delta": 9.999999974752427e-07,
+        "elapsed": 6497.5400390625,
+        "stopCountdown": 47.954647064208984,
+        "stoppedTime": 15.491705894470215
+      },
+      "expected": {
+        "currentSpeed": 17.629873275756836,
+        "elapsed": 6497.5400390625,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 762534230,
+        "currentSpeed": 83.19412994384766,
+        "targetSpeed": 51.05833053588867,
+        "speedChange": 43.442989349365234,
+        "acceleration": 25.693866729736328,
+        "delta": 0.10000000149011612,
+        "elapsed": 1617.9090576171875,
+        "stopCountdown": -38.483619689941406,
+        "stoppedTime": 86.13143920898438
+      },
+      "expected": {
+        "currentSpeed": 51.05833053588867,
+        "elapsed": 1618.009033203125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3097755754,
+        "currentSpeed": 95.59467315673828,
+        "targetSpeed": 78.006591796875,
+        "speedChange": 39.05807113647461,
+        "acceleration": 77.97711181640625,
+        "delta": 0.10000000149011612,
+        "elapsed": 6104.025390625,
+        "stopCountdown": 13.00382137298584,
+        "stoppedTime": 57.30268859863281
+      },
+      "expected": {
+        "currentSpeed": 78.006591796875,
+        "elapsed": 6104.12548828125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    },
+    {
+      "input": {
+        "flags": 3214183723,
+        "currentSpeed": 21.64949607849121,
+        "targetSpeed": 80.6529541015625,
+        "speedChange": 50.827735900878906,
+        "acceleration": 53.89199447631836,
+        "delta": 0.10000000149011612,
+        "elapsed": 8250.41796875,
+        "stopCountdown": -1.4720581769943237,
+        "stoppedTime": 40.56511688232422
+      },
+      "expected": {
+        "currentSpeed": 27.0386962890625,
+        "elapsed": 8250.517578125,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0
+      }
+    }
+  ]
+}
