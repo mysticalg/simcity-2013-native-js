@@ -1,0 +1,231 @@
+{
+  "format": 1,
+  "package": "SimCity_Audio_Banks.package",
+  "packageSha256": "eb4e4d508ec5dbfe309653c72cc99efcd5d4bf4b8e8cdf6d5b9662635ce7e03f",
+  "bankVersion": 65,
+  "clips": {
+    "select": {
+      "event": 3694329007,
+      "action": 808121670,
+      "sound": 893188998,
+      "media": 402690466,
+      "otherActions": [
+        {
+          "id": 949683784,
+          "scope": 4,
+          "command": 18
+        }
+      ],
+      "mediaBank": [
+        172854537,
+        1078525952,
+        3990626652
+      ],
+      "mediaBytes": 7989,
+      "mediaSha256": "de4cd2323e70b58eaa6a4a11d175435e6f8153a42216c5a0644fcc8cbe970996",
+      "nodes": {
+        "3694329007": {
+          "bank": [
+            172854537,
+            1078525952,
+            2398017653
+          ],
+          "offset": 103561,
+          "bytes": 21,
+          "sha256": "08c17485838e2c3e7f5f93d5090922459fa9a5d3c6bc91e1a2806c4fd59af3d5",
+          "type": 4
+        },
+        "808121670": {
+          "bank": [
+            172854537,
+            1078525952,
+            2398017653
+          ],
+          "offset": 103514,
+          "bytes": 22,
+          "sha256": "059c33bd7b51adf45661e4cbd3f63d0ea8abb6c013551ab17abc7a10a3eee20a",
+          "type": 3
+        },
+        "893188998": {
+          "bank": [
+            172854537,
+            1078525952,
+            2398017653
+          ],
+          "offset": 20676,
+          "bytes": 74,
+          "sha256": "20ba1423bb29240da9350402996a07819549eba049044e9971a359330ee01794",
+          "type": 2
+        },
+        "949683784": {
+          "bank": [
+            172854537,
+            1078525952,
+            2398017653
+          ],
+          "offset": 103536,
+          "bytes": 25,
+          "sha256": "4528bb2c1ed43e32848cecab9a24f841806a86e87e5519991ead33c1e5ff49e6",
+          "type": 3
+        }
+      },
+      "bundledOggSha256": "842cea4f395fb4996d380d0ab89b92fb35674900cabe5e439e11250d76b6ab70"
+    },
+    "alert": {
+      "event": 647012730,
+      "action": 809940087,
+      "sound": 903807385,
+      "media": 61246468,
+      "otherActions": [],
+      "mediaBank": [
+        172854537,
+        1078525952,
+        704821493
+      ],
+      "mediaBytes": 1451,
+      "mediaSha256": "8158f224763e9d406042e83c923dc8624ebb238ee1c476e4e58fd2ca83ef59b2",
+      "nodes": {
+        "647012730": {
+          "bank": [
+            172854537,
+            1078525952,
+            2398017653
+          ],
+          "offset": 86086,
+          "bytes": 17,
+          "sha256": "91e3c900fd38a3772ea765130a6ccf0e20e2e6aa147abc3d5fe6db260c34d803",
+          "type": 4
+        },
+        "809940087": {
+          "bank": [
+            172854537,
+            1078525952,
+            2398017653
+          ],
+          "offset": 86064,
+          "bytes": 22,
+          "sha256": "00b66677b5ca6dfc862621f1170091ae0316a7b19af3d39cf1164fcafb3804cb",
+          "type": 3
+        },
+        "903807385": {
+          "bank": [
+            172854537,
+            1078525952,
+            2398017653
+          ],
+          "offset": 20750,
+          "bytes": 69,
+          "sha256": "7178314e61d5d20d5aad70836c8ecc6f4a5da7dee1c88810dd22fc20961a617e",
+          "type": 2
+        }
+      },
+      "bundledOggSha256": "9c4221d73c3f94379bbc5b85dcd07f20033457b4923e6c018575df81f3ff1aec"
+    },
+    "objective": {
+      "event": 1408650347,
+      "action": 499554689,
+      "sound": 740762537,
+      "media": 583734636,
+      "otherActions": [],
+      "mediaBank": [
+        172854537,
+        1078525952,
+        3990626652
+      ],
+      "mediaBytes": 16751,
+      "mediaSha256": "e45ba9056886c7ba632622e0963f365798362dc93a03f09d8186c7db817f24b3",
+      "nodes": {
+        "1408650347": {
+          "bank": [
+            172854537,
+            1078525952,
+            2398017653
+          ],
+          "offset": 90062,
+          "bytes": 17,
+          "sha256": "4485bd151be8715d7bad26473ace6d3c403492ba892a9419e1089141663828e9",
+          "type": 4
+        },
+        "499554689": {
+          "bank": [
+            172854537,
+            1078525952,
+            2398017653
+          ],
+          "offset": 90035,
+          "bytes": 27,
+          "sha256": "f2c86b270cf25bd78f1abbd0e8ab9a6cfb8e9b27d21b82c16ec53b23355a6836",
+          "type": 3
+        },
+        "740762537": {
+          "bank": [
+            172854537,
+            1078525952,
+            2398017653
+          ],
+          "offset": 19628,
+          "bytes": 69,
+          "sha256": "db61db8b825b8c9e66751af3aa8a8448927f27fee7e64340e502c7a39d2572fe",
+          "type": 2
+        }
+      },
+      "bundledOggSha256": "a27bf326a23ef5035f871500b9ffbe9f6a0407735c654e977da80f42cff1d8c8"
+    },
+    "mission": {
+      "event": 2777328896,
+      "action": 391955680,
+      "sound": 162494799,
+      "media": 246712901,
+      "otherActions": [],
+      "mediaBank": [
+        172854537,
+        1078525952,
+        3990626652
+      ],
+      "mediaBytes": 79161,
+      "mediaSha256": "f4b41bf71ec26fe2fa75addc34d6058702af982b9f24961fd2c664d352db71b9",
+      "nodes": {
+        "2777328896": {
+          "bank": [
+            172854537,
+            1078525952,
+            2398017653
+          ],
+          "offset": 97804,
+          "bytes": 17,
+          "sha256": "4c79269542f3376953f62def00552e318a5d526c07f2dab59e1be4ca6d964daa",
+          "type": 4
+        },
+        "391955680": {
+          "bank": [
+            172854537,
+            1078525952,
+            2398017653
+          ],
+          "offset": 97777,
+          "bytes": 27,
+          "sha256": "f3f427ff0cfc0b97ca273b3003ed5a3c79782769eed930034318764e978c409c",
+          "type": 3
+        },
+        "162494799": {
+          "bank": [
+            172854537,
+            1078525952,
+            2398017653
+          ],
+          "offset": 15002,
+          "bytes": 74,
+          "sha256": "c203f6621cb008696f542eb421e3327c804267f9df9486a5db69151f02e504fd",
+          "type": 2
+        }
+      },
+      "bundledOggSha256": "dcc02138df7ad7563f814caa3e84c028364fa69d061cfeebc6431f43d51111eb"
+    }
+  },
+  "limitations": [
+    "Direct embedded Vorbis clip paths only; not a complete Wwise event interpreter.",
+    "Action properties, delays, envelopes and non-play actions are preserved as source nodes, not reproduced.",
+    "Output Ogg hashes identify bundled files; this check does not compare decoded waveforms.",
+    "Bulldozer event slots are not assigned guessed gameplay meanings."
+  ]
+}

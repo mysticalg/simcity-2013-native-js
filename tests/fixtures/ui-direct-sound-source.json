@@ -1,0 +1,35 @@
+{
+  "description": "Four original HIRC records assembled with their original BKHD into a reduced fixture; no media payload.",
+  "bank": [
+    172854537,
+    1078525952,
+    2398017653
+  ],
+  "nodes": {
+    "3694329007": {
+      "type": 4,
+      "offset": 103561,
+      "sha256": "08c17485838e2c3e7f5f93d5090922459fa9a5d3c6bc91e1a2806c4fd59af3d5",
+      "bytes": 21
+    },
+    "808121670": {
+      "type": 3,
+      "offset": 103514,
+      "sha256": "059c33bd7b51adf45661e4cbd3f63d0ea8abb6c013551ab17abc7a10a3eee20a",
+      "bytes": 22
+    },
+    "893188998": {
+      "type": 2,
+      "offset": 20676,
+      "sha256": "20ba1423bb29240da9350402996a07819549eba049044e9971a359330ee01794",
+      "bytes": 74
+    },
+    "949683784": {
+      "type": 3,
+      "offset": 103536,
+      "sha256": "4528bb2c1ed43e32848cecab9a24f841806a86e87e5519991ead33c1e5ff49e6",
+      "bytes": 25
+    }
+  },
+  "fixtureSha256": "75b773a4ef668b6b0766fc7d0f95c2f0785a35f98ba3525c863bb1b5ea6040f4"
+}
