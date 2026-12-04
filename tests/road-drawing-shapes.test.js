@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {nativeRectangleRoadLines,resolveNativeRoadDrawingBasis,nativeRoadConnectionRing,scoreNativeRoadAlignment,nativeRoadNodeDrawingBasis,nativeRoadAlignmentEndpoint,nativeRoadDrawingHitBasis,nativeDrawingRoadWidthGate,nativeDrawingCurvePoint,nativeRoadSearchCandidates,selectNativeRefinedRoadHit} from '../src/road-drawing-shapes.js';
+import {nativeRectangleRoadLines,resolveNativeRoadDrawingBasis,nativeRoadConnectionRing,scoreNativeRoadAlignment,nativeRoadNodeDrawingBasis,nativeRoadAlignmentEndpoint,nativeRoadDrawingHitBasis,nativeDrawingRoadWidthGate,nativeDrawingCurvePoint,nativeRoadSearchCandidates,selectNativeRefinedRoadHit,nativeRoadDistanceSeed} from '../src/road-drawing-shapes.js';
 const fixture=JSON.parse(readFileSync(new URL('./fixtures/native-road-rectangle.json',import.meta.url),'utf8'));
 
 test('native node adjacency retains endpoint bits and source ordering for closed and terminated rings',()=>{
@@ -136,4 +136,13 @@ test('refined road hits preserve first ties, strict radius and source parameter 
  assert.equal(selectNativeRefinedRoadHit([b,a],3).segmentIndex,2);
  assert.deepEqual(selectNativeRefinedRoadHit([a,{...b,distanceSquared:1}],3),{segmentIndex:2,parameter:.75,distanceSquared:1});
  assert.equal(selectNativeRefinedRoadHit([],3),null);
+});
+
+test('original distance refinement starts with a clamped three-dimensional chord projection',()=>{
+ const curve=[[0,0,0],[0,100,0],[100,100,100],[100,0,100]];
+ assert.equal(nativeRoadDistanceSeed(curve,[50,200,50]),.5);
+ assert.equal(nativeRoadDistanceSeed(curve,[-20,0,-20]),0);
+ assert.equal(nativeRoadDistanceSeed(curve,[120,0,120]),1);
+ assert.equal(nativeRoadDistanceSeed(Array.from({length:4},()=>[1,2,3]),[20,30,40]),0);
+ assert.throws(()=>nativeRoadDistanceSeed(curve,[NaN,0,0]),/Invalid/);
 });

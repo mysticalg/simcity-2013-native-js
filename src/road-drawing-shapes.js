@@ -5,6 +5,18 @@ import {nativeDistanceCurveSample} from './curve-distance.js';
 // This is an internal geometry component, not a replacement road-input tool.
 const f=Math.fround,add=(a,b)=>f(a+b),sub=(a,b)=>f(a-b),mul=(a,b)=>f(a*b);
 const finite=n=>Number.isFinite(n)&&Number.isFinite(f(n));
+// Chord-projection seed passed to 00624d40 by 00626b30. This initializes
+// refinement; it is not the final closest point on a curved road.
+export function nativeRoadDistanceSeed(controls,point){
+  const vector=p=>Array.isArray(p)&&p.length===3&&p.every(finite);
+  if(!Array.isArray(controls)||controls.length!==4||!controls.every(vector)||!vector(point))throw Error('Invalid original curve-distance seed inputs');
+  const d=controls[3].map((n,i)=>sub(f(n),f(controls[0][i]))),v=point.map((n,i)=>sub(f(n),f(controls[0][i])));
+  const projection=add(add(mul(v[0],d[0]),mul(v[1],d[1])),mul(v[2],d[2]));
+  if(projection<=0)return 0;
+  const square=add(add(mul(d[0],d[0]),mul(d[1],d[1])),mul(d[2],d[2]));
+  const result=projection<square?f(projection/square):1;
+  if(!finite(result))throw Error('Nonfinite original curve-distance seed');return result;
+}
 // Final winner selection and local-to-source parameter mapping in 00626b30.
 // Candidate refinement/subdivision must supply these distances and ranges.
 export function selectNativeRefinedRoadHit(candidates,radius){
