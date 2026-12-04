@@ -112,6 +112,7 @@ export class CityView {
     this.assetsReady = false;
     this.models = new Map();
     this.textureCache = new Map();
+    this.buildingNormalBindings=new WeakMap();
     this.ray = new THREE.Raycaster();
     this.pointer = new THREE.Vector2();
     this.plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
@@ -270,6 +271,8 @@ export class CityView {
     const helper = await (await fetch(assetUrl("./assets/"+this.lotDefinitions.shader.file))).text();
     this.lotMaterials = new Map();
     this.lotShader = helper;
+    this.buildingNormalShader=await(await fetch(assetUrl("./assets/materials/building-normal.glsl"))).text();
+    this.zoneMaterials=new Map();
     this.pendingLotMaterials = new Map();
     this.pendingModels = new Map();
     this.pendingAssets = new Map();
@@ -430,11 +433,14 @@ export class CityView {
       side: THREE.DoubleSide,
     });
     const params = slots["0"];
-    const [tint, palette] = await Promise.all([
+    const normalBinding={value:null};this.buildingNormalBindings.set(mat,normalBinding);
+    const [tint, palette, facadeNormal] = await Promise.all([
       this.texture(slots["1"]),
       this.texture(slots["4"]),
+      this.texture(slots["2"]),
     ]);
     if (params?.values && tint && palette) {
+      if(facadeNormal){normalBinding.value=facadeNormal;facadeNormal.colorSpace=THREE.NoColorSpace;mat.normalMap=facadeNormal;mat.userData.nativeBuildingNormals=true;}
       const data = new THREE.DataTexture(
         new Float32Array(params.values),
         params.width,
@@ -452,6 +458,7 @@ export class CityView {
           scTint: { value: tint },
           scPalette: { value: palette },
           scCols: { value: params.width },
+          scBuildingNormalAtlas:normalBinding,
         });
         shader.vertexShader = shader.vertexShader
           .replace(
@@ -465,14 +472,15 @@ export class CityView {
         shader.fragmentShader = shader.fragmentShader
           .replace(
             "#include <common>",
-            `#include <common>\nuniform sampler2D scParams,scTint,scPalette;uniform float scCols;varying vec2 scUv,scTopUv;varying float scCol;\nvec4 sampleRegion(vec2 uv,vec4 r){vec2 sz=vec2(textureSize(scTint,0));vec2 halfPixel=.5/sz;vec2 lo=min(r.zw,r.zw+r.xy)+min(halfPixel,abs(r.xy)*.5);vec2 hi=max(r.zw,r.zw+r.xy)-min(halfPixel,abs(r.xy)*.5);return textureGrad(scTint,clamp(fract(uv)*r.xy+r.zw,lo,hi),dFdx(uv)*r.xy,dFdy(uv)*r.xy);}`,
+            `#include <common>\nuniform sampler2D scBuildingNormalAtlas;${this.buildingNormalShader}\nvec4 sampleNormalRegion(vec2 uv,vec4 r){vec2 sz=vec2(textureSize(scBuildingNormalAtlas,0));vec2 halfPixel=.5/sz;vec2 lo=min(r.zw,r.zw+r.xy)+min(halfPixel,abs(r.xy)*.5);vec2 hi=max(r.zw,r.zw+r.xy)-min(halfPixel,abs(r.xy)*.5);return textureGrad(scBuildingNormalAtlas,clamp(fract(uv)*r.xy+r.zw,lo,hi),dFdx(uv)*r.xy,dFdy(uv)*r.xy);}\nuniform sampler2D scParams,scTint,scPalette;uniform float scCols;varying vec2 scUv,scTopUv;varying float scCol;\nvec4 sampleRegion(vec2 uv,vec4 r){vec2 sz=vec2(textureSize(scTint,0));vec2 halfPixel=.5/sz;vec2 lo=min(r.zw,r.zw+r.xy)+min(halfPixel,abs(r.xy)*.5);vec2 hi=max(r.zw,r.zw+r.xy)-min(halfPixel,abs(r.xy)*.5);return textureGrad(scTint,clamp(fract(uv)*r.xy+r.zw,lo,hi),dFdx(uv)*r.xy,dFdy(uv)*r.xy);}`,
           )
           .replace(
             "#include <map_fragment>",
-            `float col=(floor(scCol+.1)+.5)/scCols;vec4 pal=texture2D(scParams,vec2(col,.125));vec4 base=texture2D(scParams,vec2(col,.375));vec4 top=texture2D(scParams,vec2(col,.625));vec4 room=texture2D(scParams,vec2(col,.875));vec4 b=sampleRegion(scUv,base);if(b.a<.5)discard;vec2 sub=b.rg*vec2(1./512.,1./16.)+vec2(1./1024.,1./32.);vec3 rgb=texture2D(scPalette,vec2(pal.x+sub.x,sub.y)).rgb*b.b*2.;if(abs(top.x)>0.000001&&abs(top.y)>0.000001){vec2 t=fract(scTopUv)*(1.+room.xy)-room.xy*.5;if(all(greaterThanEqual(t,vec2(0)))&&all(lessThanEqual(t,vec2(1)))){vec4 v=textureGrad(scTint,t*top.xy+top.zw,dFdx(scTopUv)*top.xy,dFdy(scTopUv)*top.xy);vec2 s=v.rg*vec2(1./512.,1./16.)+vec2(1./1024.,1./32.);rgb=mix(rgb,texture2D(scPalette,vec2(pal.y+s.x,s.y)).rgb*v.b*2.,v.a);}}diffuseColor.rgb*=rgb;`,
+            `float col=(floor(scCol+.1)+.5)/scCols;vec4 pal=texture2D(scParams,vec2(col,.125));vec4 base=texture2D(scParams,vec2(col,.375));vec4 top=texture2D(scParams,vec2(col,.625));vec4 room=texture2D(scParams,vec2(col,.875));vec4 b=sampleRegion(scUv,base);if(b.a<.5)discard;vec2 sub=b.rg*vec2(1./512.,1./16.)+vec2(1./1024.,1./32.);vec3 rgb=texture2D(scPalette,vec2(pal.x+sub.x,sub.y)).rgb*b.b*2.;float scFacadeBlend=0.0;vec2 scFacadeUv=vec2(0.0);if(abs(top.x)>0.000001&&abs(top.y)>0.000001){vec2 t=fract(scTopUv)*(1.+room.xy)-room.xy*.5;if(all(greaterThanEqual(t,vec2(0)))&&all(lessThanEqual(t,vec2(1)))){vec4 v=textureGrad(scTint,t*top.xy+top.zw,dFdx(scTopUv)*top.xy,dFdy(scTopUv)*top.xy);scFacadeBlend=v.a;scFacadeUv=t;vec2 s=v.rg*vec2(1./512.,1./16.)+vec2(1./1024.,1./32.);rgb=mix(rgb,texture2D(scPalette,vec2(pal.y+s.x,s.y)).rgb*v.b*2.,v.a);}}diffuseColor.rgb*=rgb;`,
           );
+        if(facadeNormal)shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',`vec4 scBaseNormal=sampleNormalRegion(scUv,base);vec2 scTopDdx=dFdx(scTopUv)*top.xy,scTopDdy=dFdy(scTopUv)*top.xy;vec4 scTopNormal=scBaseNormal;if(scFacadeBlend>0.0)scTopNormal=textureGrad(scBuildingNormalAtlas,scFacadeUv*top.xy+top.zw,scTopDdx,scTopDdy);vec3 scDetailNormal=scBuildingNormal(scBaseNormal,scTopNormal,scFacadeBlend);vec3 scDp1=dFdx(-vViewPosition),scDp2=dFdy(-vViewPosition),scP2=cross(scDp2,normal),scP1=cross(normal,scDp1);vec2 scDu1=dFdx(scUv),scDu2=dFdy(scUv);vec3 scT=scP2*scDu1.x+scP1*scDu2.x,scB=scP2*scDu1.y+scP1*scDu2.y;float scFrameLength=max(dot(scT,scT),dot(scB,scB));if(scFrameLength>1e-12)normal=normalize((scT*scDetailNormal.x+scB*scDetailNormal.y)*inversesqrt(scFrameLength)+normal*scDetailNormal.z);`);
       };
-      mat.customProgramCacheKey = () => `sc-building-${params.width}`;
+      mat.customProgramCacheKey = () => `sc-building-${params.width}-original-normals-v2`;
     } else {
       const base = await this.texture(slots["0"]);
       if (base) {
@@ -578,8 +586,9 @@ export class CityView {
     mesh.userData.ephemeral = true;
     return mesh;
   }
-  lotSurface(lot) {
-    const definition=this.lotDefinitions?.assets[lot.asset],material=this.lotMaterials?.get(lot.asset);
+  lotSurface(lot,zone=false) {
+    const definition=this.lotDefinitions?.assets[lot.asset];let material=this.lotMaterials?.get(lot.asset);
+    if(zone&&definition&&material){if(!this.zoneMaterials.has(lot.asset)){const sourceMaterial=material,zoneMaterial=sourceMaterial.clone(),baseHook=sourceMaterial.onBeforeCompile;zoneMaterial.onBeforeCompile=(shader,renderer)=>{baseHook.call(zoneMaterial,shader,renderer);shader.uniforms.scLotZoneColor={value:new THREE.Color(colors[lot.category])};shader.fragmentShader=shader.fragmentShader.replace('uniform float scLotTile;','uniform float scLotTile;uniform vec3 scLotZoneColor;').replace('diffuseColor.rgb=scLotColor.rgb;','scLotColor.rgb=mix(scLotColor.rgb,scLotZoneColor,.30);scLotColor.a=max(scLotColor.a,.32);diffuseColor.rgb=scLotColor.rgb;');};zoneMaterial.customProgramCacheKey=()=>sourceMaterial.customProgramCacheKey()+'-zoned-ground-v1';zoneMaterial.userData.nativeZoneTextures=true;this.zoneMaterials.set(lot.asset,zoneMaterial);}material=this.zoneMaterials.get(lot.asset);}
     if(!definition||!material)throw Error("Missing original lot surface");
     const [width,height]=definition.size,angle=lot.angle||0,c=Math.cos(angle),s=Math.sin(angle);
     const [ox,oy]=definition.offset;
@@ -703,9 +712,8 @@ export class CityView {
           this.lots.add(this.rectangle(l,colors[l.category]??0x9ca9a1,.16));
           continue;
         }
-        this.lots.add(
-          l.grown ? this.lotSurface(l) : this.rectangle(l, colors[l.category], 0.6),
-        );
+        if(!l.grown&&!this.lotMaterials?.has(l.asset)){if(!this.pendingLotMaterials?.has(l.asset))void this.loadLotMaterial(l.asset).then(()=>{this.lastRevision=-1;this.lotKey=null;this.dirty=true;});this.lots.add(this.rectangle(l,colors[l.category],.32));}
+        else this.lots.add(this.lotSurface(l,!l.grown));
         if (!l.grown) continue;
         const template = this.models.get(a.model);
         if (!template) continue;

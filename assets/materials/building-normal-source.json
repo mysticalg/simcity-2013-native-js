@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "source": {
+    "package": "SimCity_App.package",
+    "tgi": "0469a3f7:40212002:00000002",
+    "sha256": "7300404bc278f37468cee8a3a88c207d090812401ad44cde0a2e1a781503f38d"
+  },
+  "sample": {
+    "offset": 802501,
+    "bytes": 633,
+    "sha256": "fc55d627b97b5daceb9c41bc1d58c7cf160b71f9094f3449d21e584eb85d94a8",
+    "text": "float4 normalMapBase = tex2Dgrad( normalMapSampler, baseUv,    uv_ddx1, uv_ddy1 );\nfloat4 normalMapTop  = tex2Dgrad( normalMapSampler, relief_tc, uv_ddx2, uv_ddy2 );\n// Is normal lerp good enough?  Should renormalize?\nfloat4 normalMapSampled = lerp( normalMapBase, normalMapTop, facadeTintValues.a );\n// unpack\nfloat3 normalMap = normalMapSampled.rgb;\nfloat3 nmapNormal = normalMap.rgb * 2 - 0.9985;\nfloat3 bumpNormal = ApplyNormalMap( worldNormal, worldTangent, nmapNormal );\nfloat3 normalOutput = ImpostorPackNormalDepth( bumpNormal, clipPosition.w );\nCurrent.color1.rgba = float4( normalOutput, interiorLighting * poweredState );\n"
+  },
+  "runtime": {
+    "file": "materials/building-normal.glsl",
+    "sha256": "6a251ab2d58d65331bdbf6ba75214eca98269394ba51ba1d9b13175a454eb1bd"
+  },
+  "limitations": [
+    "Authored diffuse/palette selection is retained. Normal blend/decode are original; the Three.js derivative tangent frame and lighting remain browser adaptations.",
+    "Native relief mapping, interior mapping, specular/environment lighting and native material variation are not all implemented."
+  ]
+}

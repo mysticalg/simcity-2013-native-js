@@ -30,6 +30,7 @@ export function encodeSnapshot(state, knownLayout) {
         occupancy: l.occupancy,
         grown: l.grown,
         abandoned: l.abandoned,
+        ...(l.growthProgress!==undefined?{growthProgress:l.growthProgress}:{}),
         ...(l.unitControls ? {unitControls:l.unitControls} : {}),
       })),
     },

@@ -29,6 +29,7 @@
           "./src/region-view.js": "./src/region-view.js?v=__SIMCITY_BUILD__",
           "./src/lot-material.js": "./src/lot-material.js?v=__SIMCITY_BUILD__",
           "./src/sim-clock.js": "./src/sim-clock.js?v=__SIMCITY_BUILD__",
+          "./src/density-development.js": "./src/density-development.js?v=__SIMCITY_BUILD__",
           "./src/render-cadence.js": "./src/render-cadence.js?v=__SIMCITY_BUILD__",
           "./src/construction-grid.js": "./src/construction-grid.js?v=__SIMCITY_BUILD__",
           "./src/road-network.js": "./src/road-network.js?v=__SIMCITY_BUILD__",
@@ -56,7 +57,7 @@
       <header>
         <img src="./assets/ui/logo.png" alt="SimCity" /><span class="city-name"
           >New city</span
-        ><span class="build">Multiplayer development · 0.2.38</span>
+        ><span class="build">Multiplayer development · 0.2.39</span>
         <div class="header-actions">
           <label><input id="autosave" type="checkbox" /> Autosave (5 min)</label
           ><button id="save">Save city</button
@@ -91,6 +92,7 @@
         <div class="hint" id="tool-hint">Drag roads · Click or paint zones</div>
         <div id="auto-demolish-options" hidden><label><input id="construction-grid" type="checkbox" checked /> Snapping grid (G)</label><br /><label class="auto-demolish-option"><input id="auto-demolish" type="checkbox" /> Auto-demolish</label>
         <p class="small">Clear red-highlighted lots or road segments. No refund. Entrance protected.</p></div>
+        <div id="density-info" hidden><p id="density-summary"></p><progress id="density-progress" max="100" value="0" aria-label="Density development progress"></progress></div>
         <button id="unit-toggle" hidden type="button" aria-pressed="false">Shut down</button>
         <small class="unit-toggle-note">Stops utility supply. Maintenance charges currently stay unchanged.</small>
         <div id="road-options" hidden>

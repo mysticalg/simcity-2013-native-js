@@ -1,3 +1,4 @@
+import {advanceDensity,densityDevelopmentPlan,densityOf,DENSITY_WAIT,roadDensity} from "./density-development.js";
 import {constructionFrame,snapInFrame} from "./construction-grid.js";
 import {initializeUnitControls,validateUnitControls,toggleUnitControls,controlsAreOpen} from "./unit-controls.js";
 import { initialCityMinute } from "./sim-clock.js";
@@ -56,6 +57,7 @@ export class City {
     this.economyRules = economyRules;
     this.unitControlRules = site.unitControls;
     this.catalog = catalog;
+    this.developmentPolicy=0;this.densityPlanCache=new WeakMap();this.roadAccessCache=new WeakMap();
     this.assemblyCache = new Map();
     this.terrain = site.terrain;
     this.roadTypes = site.roadTypes;
@@ -240,7 +242,7 @@ export class City {
   }
   parcel(point, category, rotation = 0, assetId,alignRoad=false) {
 
-    const candidates = this.assets(category);
+    const candidates = this.assets(category).filter(asset=>!["r","c","i"].includes(category)||(this.developmentPolicy===1?asset.density===1:asset.addedBy!=="density-growth"));
     if (!candidates.length) return null;
     const low = candidates.filter((a) => !a.name.includes("D2"));
     const chosen = assetId===undefined ? (low.length ? low : candidates)[
@@ -346,7 +348,7 @@ export class City {
     const reason=this.canPlace(lot,{clearedLots,clearedRoads});if(reason)return blocked(reason);
     if(this.lots.length-clearedLots.length>=5000)return blocked('This development city has reached its lot limit.');
     const cost=this.constructionCost(this.asset(lot));if(cost>this.cash)return blocked('Not enough simoleons.');
-    return {ok:true,lot,cost,clearedLots,clearedRoads,message:`${this.asset(lot).name} · §${cost.toLocaleString()}${this.clearanceMessage(clearedLots,clearedRoads)}`};
+    return {ok:true,lot,cost,clearedLots,clearedRoads,message:`${this.asset(lot).displayName||this.asset(lot).name} · §${cost.toLocaleString()}${this.clearanceMessage(clearedLots,clearedRoads)}`};
   }
   plop(point, category, rotation = 0, assetId,autoDemolish=false,alignRoad=false) {
     const lot = this.parcel(point, category, rotation, assetId,alignRoad),plan=this.placementPlan(lot,autoDemolish);
@@ -400,6 +402,11 @@ export class City {
     }
     return { ok: false, message: "Select a lot or a city road to bulldoze." };
   }
+  lotRoad(lot){
+    const previous=this.roadAccessCache.get(lot);
+    if(previous&&previous.roadKey===this.connectionKey&&previous.x===lot.x&&previous.y===lot.y)return previous.near;
+    const near=nearestOnRoad(lot,this.roads);this.roadAccessCache.set(lot,{roadKey:this.connectionKey,x:lot.x,y:lot.y,near});return near;
+  }
   connectedRoads() {
     const key = JSON.stringify(this.roads) + !!this.trafficRules;
     if (this.connectionKey === key) return this.connectionCache;
@@ -416,7 +423,7 @@ export class City {
   recompute() {
     const connected = this.connectedRoads();
     for (const lot of this.lots) {
-      const n = nearestOnRoad(lot, this.roads);
+      const n = this.lotRoad(lot);
       lot.connected =
         !!n &&
         connected.has(n.road.id) &&
@@ -499,11 +506,21 @@ export class City {
       happiness: Math.round(happy),
     };
   }
+  densityStatus(lot){
+    const near=this.lotRoad(lot),density=densityOf(this.asset(lot)),limit=roadDensity(this,near),wait=DENSITY_WAIT[density];
+    if(!wait)return {density,limit,progress:100,reason:'Maximum density'};
+    const progress=Math.min(100,Math.floor((lot.growthProgress||0)/wait*100));
+    let reason=!lot.grown?'Waiting for the first building':!lot.connected?'Needs a connected road':!lot.powered||!lot.watered?'Needs power and water':this.tax>12?'Taxes are limiting growth':lot.occupancy<.9?'Waiting for occupancy':limit<=density?'Upgrade the adjoining road':'Developing';
+    if(reason==='Developing'&&progress>=100)reason=densityDevelopmentPlan(this,lot,near).reason||'Ready to develop';
+    return {density,limit,progress,reason};
+  }
   tick(minutes = 1) {
     for (let n = 0; n < minutes; n++) {
       this.minute++;
       this.recompute();
+      const active=new Set(this.lots);
       for (const l of this.lots) {
+        if(!active.has(l))continue;
         l.age++;
         if (!l.grown && l.connected && l.age >= 10) {
           l.grown = true;
@@ -518,6 +535,7 @@ export class City {
             0,
             Math.min(1, l.occupancy + Math.sign(target - l.occupancy) * 0.012),
           );
+          if(this.developmentPolicy===1&&!l.abandoned){for(const removed of advanceDensity(this,l,this.lotRoad(l),good))active.delete(removed);}
           if (!l.connected && l.age > 240 && l.occupancy === 0) {
             l.abandoned = true;
             this.revision++;
@@ -541,6 +559,7 @@ export class City {
   serialize() {
     return JSON.stringify({
       format: 1,
+      developmentPolicy:this.developmentPolicy,
       minute: this.minute,
       speed: this.speed,
       cash: this.cash,
@@ -582,7 +601,9 @@ export class City {
       )
         throw Error("The save contains an unknown lot.");
     for(const lot of data.lots)if(lot.unitControls)validateUnitControls(this.unitControlRules,lot.asset,lot.unitControls);
+    this.densityPlanCache=new WeakMap();this.roadAccessCache=new WeakMap();
     Object.assign(this, {
+      developmentPolicy:data.developmentPolicy===1?1:0,
       minute: data.minute,
       speed: [0, 1, 3, 10].includes(data.speed) ? data.speed : 1,
       cash: data.cash,

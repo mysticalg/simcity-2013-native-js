@@ -5664,6 +5664,12 @@
       "workers": 4.0,
       "shoppers": 2.0,
       "children": 2.0
+    },
+    "10daf7bf-c551dc34": {
+      "population": 600.0,
+      "workers": 400.0,
+      "shoppers": 200.0,
+      "children": 100.0
     }
   },
   "propertySources": {
@@ -5710,6 +5716,14 @@
     "00b1b104:40e0c000:eb2880be": {
       "package": "SimCity-Scripts_287520926.package",
       "sha256": "9afc0c1f311097b790d1083c0359519373669072cfadf64997bc27af3292575f"
+    },
+    "00b1b104:48e0c000:ebce40eb": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "92c824e3593cc7b5a50b6a9153af2aad3acb6bf52e99a7b4c686f6996c05e7ae"
+    },
+    "00b1b104:40e0c000:10daf7bf": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "625697cdf6693c5c9488bafccf6a471d3909b7cb25ac53cf6099e4049925ab48"
     }
   },
   "limitations": [

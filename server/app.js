@@ -276,6 +276,8 @@ export async function createRegionServer({
         command.id,
         (state) => {
           const city = makeCity(state, uid, regionId);
+          if(command.development!==undefined&&command.development!==1)throw Error("invalid_command");
+          if(command.development===1)city.developmentPolicy=1;
           const actions =
             command.type === "batch" ? command.actions : [command];
           if (

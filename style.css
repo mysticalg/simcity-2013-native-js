@@ -671,3 +671,6 @@ label[for="map-overlay"] { display: block; margin-top: 14px; margin-bottom: 5px;
 }
 
 #road-action { width:100%; padding:6px; margin-bottom:8px; border:1px solid #a8c8d9; border-radius:3px; background:white; color:#245568; }
+
+#density-progress { width:100%; accent-color:#278d62; }
+#density-info p { margin:8px 0; font-size:12px; }

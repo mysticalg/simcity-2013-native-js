@@ -98,6 +98,7 @@ async function refreshCity() {
         unitControls: city.unitControlRules,
       }).serialize(),
     );
+  city.developmentPolicy=1;
   city.terrain = layout.terrain;
   city.roadTypes = view.roadTypes;
   if (terrainSite !== terrainKey) {
@@ -217,6 +218,7 @@ async function saveRegion() {
   if (!mine || !selectedSite || !draft.length) return;
   retryBatch ??= {
     type: "batch",
+    development:1,
     actions: structuredClone(draft),
     id: crypto.randomUUID(),
   };
@@ -471,6 +473,7 @@ function toast(message) {
 }
 function setTool(next) {
   tool = next;
+  $("density-info").hidden=true;
   $("auto-demolish-options").hidden=!["road","r","c","i","power","water","civic"].includes(tool)||(shared&&!mine);
   inspectedLotId = null;
   $("unit-toggle").hidden = true;
@@ -615,10 +618,12 @@ function inspect(point) {
   $("tool-description").textContent = !l.grown
     ? "Zoned land. Waiting for development."
     : `${city.canToggle(l)&&!city.unitIsOpen(l)?"Shut down · ":""}${l.connected ? "Road connected" : "No regional road connection"} · ${l.powered ? "Power supplied" : "No power"} · ${l.watered ? "Water supplied" : "No water"}`;
+  $("density-info").hidden=!["r","c","i"].includes(l.category);
+  updateDensityInfo();
   $("tool-hint").textContent =
     l.category === "r"
       ? `${Math.floor((a.props["0a7917cb"] || 0) * l.occupancy)} / ${a.props["0a7917cb"] || 0} residents · Worker capacity ${residentialRoles(a).workers}`
-      : `${Math.floor(a.props["0a7917c3"] || 0)} jobs · ${a.name.replaceAll("_", " ")}`;
+      : `${Math.floor(a.props["0a7917c3"] || 0)} jobs · ${(a.displayName||a.name).replaceAll("_", " ")}`;
 }
 $("unit-toggle").onclick=()=>{
   const lot=city.lots.find(l=>l.id===inspectedLotId);
@@ -928,7 +933,14 @@ document.addEventListener("visibilitychange", () => {
     else void regionChoices().catch((error) => toast(error.message));
   }
 });
+function updateDensityInfo(){
+  const lot=city?.lots.find(l=>l.id===inspectedLotId);if(!lot||!['r','c','i'].includes(lot.category)){$('density-info').hidden=true;return;}
+  const status=city.densityStatus(lot),names=['No growth','Low','Medium','High'];$('density-info').hidden=false;
+  const text=`${names[status.density]} density · Road allows ${names[status.limit].toLowerCase()} · ${status.density===3?'Maximum density':status.progress+'% toward next stage · '+status.reason}`;
+  if($('density-summary').textContent!==text)$('density-summary').textContent=text;$('density-progress').value=status.progress;
+}
 function updateHud() {
+  updateDensityInfo();
   const s = city.stats;
   $("cash").textContent = `§${Math.floor(city.cash).toLocaleString()}`;
   const net = s.income - s.expenses;
@@ -1070,7 +1082,7 @@ function frame(now) {
       ((keys.has("KeyD") ? 1 : 0) - (keys.has("KeyA") ? 1 : 0)) * dt * 240,
       ((keys.has("KeyW") ? 1 : 0) - (keys.has("KeyS") ? 1 : 0)) * dt * 240,
     );
-    accumulator += dt * city.speed * city.clock.tickRate;
+    if(!shared||mine)accumulator += dt * city.speed * city.clock.tickRate;
     let ticks = 0;
     while (accumulator >= 1 && ticks < 20) {
       const before = city.lots.filter((l) => l.grown).length;
@@ -1156,6 +1168,7 @@ function frame(now) {
     );
     regionDefinitions = definitions;
     city = new City(catalog, economyRules, {clock,unitControls});
+    city.developmentPolicy=1;
     const groups=new Map();
     for(const asset of catalog.filter(asset=>asset.category==='civic')){
       let group=groups.get(asset.buildGroup);
