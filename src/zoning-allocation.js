@@ -12,7 +12,7 @@ const handle=id=>id===null||(typeof id==='string'&&/^[0-9a-f]{16}$/.test(id)&&pa
 function preparedShape(geometry,dimensions,metadata,store){
   const p=geometry?.points;
   if(!Array.isArray(p)||p.length!==4||p.some(v=>!Array.isArray(v)||v.length!==3||!v.every(finite)))throw Error('Invalid native frontage allocation points');
-  if(!Array.isArray(dimensions)||dimensions.length!==2||!dimensions.every(finite)||dimensions.some(n=>n<0)||![geometry.field0,geometry.field4,geometry.field8].every(finite)||!uint32(geometry.color)||!uint32(geometry.field10)||!Number.isInteger(geometry.metaLotIndex)||geometry.metaLotIndex< -1||geometry.metaLotIndex>0x7fffffff||!Number.isInteger(geometry.blockedByte)||geometry.blockedByte<0||geometry.blockedByte>255)throw Error('Invalid native frontage allocation descriptor');
+  if(!Array.isArray(dimensions)||dimensions.length!==2||!dimensions.every(finite)||dimensions.some(n=>n<0)||![geometry.field0,geometry.field4,geometry.field8].every(finite)||!uint32(geometry.color)||!uint32(geometry.field10)||!Number.isInteger(geometry.processorIndex)||geometry.processorIndex< -1||geometry.processorIndex>0x7fffffff||!Number.isInteger(geometry.blockedByte)||geometry.blockedByte<0||geometry.blockedByte>255)throw Error('Invalid native frontage allocation descriptor');
   const bounds=store.bounds;
   if(!Array.isArray(bounds)||bounds.length!==6||!bounds.every(finite)||bounds.some((n,i)=>i<3&&n>bounds[i+3]))throw Error('Invalid native frontage allocation bounds');
   const points=p.map(v=>v.map(f)),corners=[points[1].slice(),points[3].slice(),points[0].slice(),points[2].slice()];
@@ -39,21 +39,21 @@ function preparedShape(geometry,dimensions,metadata,store){
   return result;
 }
 export function allocateNativeZoningFrontage(store,{geometry,dimensions,metadata,previousId=null}){
-  if(!(store?.frontagePool instanceof NativeZoningGenerationPool)||!(store.parcelPool instanceof NativeZoningGenerationPool)||!(store.cornerPool instanceof NativeZoningCornerReferences)||!(store.frontages instanceof Map)||!(store.parcels instanceof Map)||!Array.isArray(store.corners)||!(store.paths instanceof Map)||!(store.metaLots instanceof Map)||typeof store.insertParcel!=='function'||typeof store.sampleTerrain!=='function')throw Error('Invalid native frontage allocation store');
+  if(!(store?.frontagePool instanceof NativeZoningGenerationPool)||!(store.parcelPool instanceof NativeZoningGenerationPool)||!(store.cornerPool instanceof NativeZoningCornerReferences)||!(store.frontages instanceof Map)||!(store.parcels instanceof Map)||!Array.isArray(store.corners)||!(store.paths instanceof Map)||!(store.processorSlots instanceof Map)||typeof store.insertParcel!=='function'||typeof store.sampleTerrain!=='function')throw Error('Invalid native frontage allocation store');
   if(!metadata||!handle(metadata.pathId)||!handle(previousId)||![metadata.side,metadata.distance,metadata.total,metadata.startFraction].every(finite)||f(metadata.total)<=0)throw Error('Invalid road-bound native frontage metadata');
   nativeZoningFrontageRange(metadata);
   if(!Array.isArray(store.pathTypeMask)||store.pathTypeMask.length!==8||!store.pathTypeMask.every(uint32))throw Error('Invalid native frontage allocation path mask');
   for(const key of ['at20','at30'])if(!Array.isArray(store.endpoints?.[key])||store.endpoints[key].length!==2||!store.endpoints[key].every(handle))throw Error('Invalid native frontage allocation endpoints');
   const path=store.paths.get(metadata.pathId);
   if(path&&(!uint32(path.pathType)||path.id!==metadata.pathId))throw Error('Invalid native frontage allocation path');
-  const metaLot=geometry?.metaLotIndex>=0&&!geometry?.blockedByte?store.metaLots.get(geometry.metaLotIndex):null;
-  if(geometry?.metaLotIndex>=0&&!geometry?.blockedByte&&(!metaLot||!uint32(metaLot.field0c)||metaLot.field0c>0xfffffffb||typeof metaLot.dirty!=='boolean'))throw Error('Invalid native frontage MetaLot membership');
+  const processorSlot=geometry?.processorIndex>=0&&!geometry?.blockedByte?store.processorSlots.get(geometry.processorIndex):null;
+  if(geometry?.processorIndex>=0&&!geometry?.blockedByte&&(!processorSlot||!uint32(processorSlot.field0c)||processorSlot.field0c>0xfffffffb||typeof processorSlot.dirty!=='boolean'))throw Error('Invalid native frontage processor membership');
   // Preflight capacity and all finite geometry before assigning persistent IDs.
   store.frontagePool.preflight(1);store.parcelPool.preflight(1);store.cornerPool.preflight(4);
   const shape=preparedShape(geometry,dimensions,metadata,store);
   const cornerIndices=shape.corners.map(point=>{const index=store.cornerPool.allocate();store.corners[index]=point;return index;});
   const id=store.frontagePool.allocate(),parcelId=store.parcelPool.allocate(),parcelIndex=parseInt(parcelId.slice(8),16);
-  const record={id,pathId:null,pathLength:0,pathAllowed:false,zoneId:0xffffffff,zoneMetrics:[-1,Math.max(...shape.edgeSquared),-1,-1,-1,-1],dimensions:shape.dimensions,field40:f(geometry.field0),field44:f(geometry.field8),color:geometry.color,field54:geometry.field10,metaLotIndex:-1,area:shape.area,frontageLength:shape.frontageLength,bounds:shape.bounds,previous:null,next:null,start:0,end:0,edgeSquared:shape.edgeSquared,outward:shape.outward,parcelIndices:[],blockedByte:geometry.blockedByte,center:shape.center};
+  const record={id,pathId:null,pathLength:0,pathAllowed:false,zoneId:0xffffffff,zoneMetrics:[-1,Math.max(...shape.edgeSquared),-1,-1,-1,-1],dimensions:shape.dimensions,field40:f(geometry.field0),field44:f(geometry.field8),color:geometry.color,field54:geometry.field10,processorIndex:-1,groupIndex:-1,area:shape.area,frontageLength:shape.frontageLength,bounds:shape.bounds,previous:null,next:null,start:0,end:0,edgeSquared:shape.edgeSquared,outward:shape.outward,parcelIndices:[],blockedByte:geometry.blockedByte,center:shape.center};
   store.frontages.set(id,record);
   const parcel={id:parcelId,corners:shape.order.map(i=>cornerIndices[i]),owner:id,references:0,mask:1};
   store.parcels.set(parcelId,parcel);
@@ -64,7 +64,7 @@ export function allocateNativeZoningFrontage(store,{geometry,dimensions,metadata
   record.parcelIndices.push(parcelIndex);parcel.references++;
   const previous=previousId!==null&&store.frontagePool.isLive(previousId)?previousId:null;
   bindNativeZoningFrontage({id,previousId:previous,metadata},{frontages:store.frontages,paths:store.paths,endpoints:store.endpoints,pathTypeMask:store.pathTypeMask});
-  if(!geometry.blockedByte){record.metaLotIndex=geometry.metaLotIndex;if(metaLot){metaLot.field0c+=4;metaLot.dirty=true;}}
+  if(!geometry.blockedByte){record.processorIndex=geometry.processorIndex;if(processorSlot){processorSlot.field0c+=4;processorSlot.dirty=true;}}
   for(const index of cornerIndices)store.cornerPool.release(index);
   return record;
 }

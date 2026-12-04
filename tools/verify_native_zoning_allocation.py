@@ -78,7 +78,7 @@ def pool_state(offset):
     return {'values':[r32(a) for a in range(first,last,4)],'free':[r32(a) for a in range(free,free_end,4)]}
 def frontage(id):
     at=r32(GAME+0xe8)+int(id[-8:],16)*0x108
-    return {'id':id,'pathId':rh(at),'pathLength':rf(at+8),'pathAllowed':bool(u.mem_read(at+0xc,1)[0]),'zoneId':r32(at+0x10),'zoneMetrics':fs(at+0x14,6),'dimensions':fs(at+0x34,3),'field40':rf(at+0x40),'field44':rf(at+0x44),'color':r32(at+0x50),'field54':r32(at+0x54),'metaLotIndex':struct.unpack('<i',u.mem_read(at+0x58,4))[0],'area':rf(at+0x64),'frontageLength':rf(at+0x68),'bounds':fs(at+0x6c,6),'previous':rh(at+0x84),'next':rh(at+0x8c),'start':rf(at+0xa0),'end':rf(at+0xa4),'edgeSquared':fs(at+0xa8,2),'outward':fs(at+0xb0,4),'parcelIndices':[r32(a) for a in range(r32(at+0xcc),r32(at+0xd0),4)],'blockedByte':u.mem_read(at+0xe8,1)[0],'center':fs(at+0xec,3)}
+    return {'id':id,'pathId':rh(at),'pathLength':rf(at+8),'pathAllowed':bool(u.mem_read(at+0xc,1)[0]),'zoneId':r32(at+0x10),'zoneMetrics':fs(at+0x14,6),'dimensions':fs(at+0x34,3),'field40':rf(at+0x40),'field44':rf(at+0x44),'color':r32(at+0x50),'field54':r32(at+0x54),'processorIndex':struct.unpack('<i',u.mem_read(at+0x58,4))[0],'groupIndex':struct.unpack('<i',u.mem_read(at+0xc8,4))[0],'area':rf(at+0x64),'frontageLength':rf(at+0x68),'bounds':fs(at+0x6c,6),'previous':rh(at+0x84),'next':rh(at+0x8c),'start':rf(at+0xa0),'end':rf(at+0xa4),'edgeSquared':fs(at+0xa8,2),'outward':fs(at+0xb0,4),'parcelIndices':[r32(a) for a in range(r32(at+0xcc),r32(at+0xd0),4)],'blockedByte':u.mem_read(at+0xe8,1)[0],'center':fs(at+0xec,3)}
 def run(row):
     global heap,active_options
     heap=0x20180000;active_options=row['options'];indexed.clear();terrain.clear();u.mem_write(GAME,bytes(0x200000));u.mem_write(0x10000000,bytes(0x10000))
@@ -92,7 +92,7 @@ def run(row):
     for i in range(4):wh(ENDPOINTS+0x20+i*8,None)
     ids=[];previous=None
     for item in row['allocations']:
-        g=item['geometry'];floats(GEOMETRY,[g['field0'],g['field4'],g['field8']]);w32(GEOMETRY+0xc,g['color']);w32(GEOMETRY+0x10,g['field10']);w32(GEOMETRY+0x14,g['metaLotIndex']);u.mem_write(GEOMETRY+0x48,bytes([g['blockedByte']]))
+        g=item['geometry'];floats(GEOMETRY,[g['field0'],g['field4'],g['field8']]);w32(GEOMETRY+0xc,g['color']);w32(GEOMETRY+0x10,g['field10']);w32(GEOMETRY+0x14,g['processorIndex']);u.mem_write(GEOMETRY+0x48,bytes([g['blockedByte']]))
         for i,v in enumerate(g['points']):floats(GEOMETRY+0x18+12*i,v)
         floats(DIMS,item['dimensions']);metadata=item['metadata'];wh(META,metadata['pathId']);w32(META+8,ENDPOINTS);floats(META+0x10,[metadata['side'],metadata['distance'],metadata['total'],metadata['startFraction']]);wh(PREVIOUS,previous)
         if row.get('driver'):
@@ -104,19 +104,19 @@ def run(row):
     for i,generation in enumerate(pools['parcels']['values']):
         if generation&1:continue
         at=r32(GAME+0x54)+i*0x4c;parcels.append({'id':rh(at+0x10),'corners':[r32(at+j*4) for j in range(4)],'owner':rh(at+0x20),'references':r32(at+0x18),'mask':r32(at+0x1c)})
-    result={'ids':ids,'frontages':[frontage(id) for id in ids],'parcels':parcels,'corners':[fs(r32(GAME+0xa8)+12*i,3) for i in range(len(pools['corners']['values']))],'pools':pools,'endpoints':{key:[rh(ENDPOINTS+offset+8*i) for i in range(2)] for offset,key in [(0x20,'at20'),(0x30,'at30')]},'indexed':list(indexed),'terrainQueries':list(terrain),'metaLots':[{'field0c':r32(0x20160000+i*0x1b4+0xc),'dirty':bool(u.mem_read(0x20160000+i*0x1b4+0x18,1)[0])} for i in range(2)]}
+    result={'ids':ids,'frontages':[frontage(id) for id in ids],'parcels':parcels,'corners':[fs(r32(GAME+0xa8)+12*i,3) for i in range(len(pools['corners']['values']))],'pools':pools,'endpoints':{key:[rh(ENDPOINTS+offset+8*i) for i in range(2)] for offset,key in [(0x20,'at20'),(0x30,'at30')]},'indexed':list(indexed),'terrainQueries':list(terrain),'processorSlots':[{'field0c':r32(0x20160000+i*0x1b4+0xc),'dirty':bool(u.mem_read(0x20160000+i*0x1b4+0x18,1)[0])} for i in range(2)]}
     if row.get('driver'):result['driverState']=driver_state
     return result
 rows=[]
-def add(points,side=1,bounds=None,meta_lot=-1,blocked=0,reuse=False,dimensions=None):
+def add(points,side=1,bounds=None,processor_slot=-1,blocked=0,reuse=False,dimensions=None):
     allocations=[]
-    for i,p in enumerate(points):allocations.append({'geometry':{'points':p,'field0':8,'field4':128,'field8':1024,'color':0xff00ff00,'field10':0xffffffff,'metaLotIndex':meta_lot,'blockedByte':blocked},'dimensions':dimensions or [8,64],'metadata':{'pathId':ident(0),'side':side,'distance':(i+1)*8,'total':100,'startFraction':i*.08}})
+    for i,p in enumerate(points):allocations.append({'geometry':{'points':p,'field0':8,'field4':128,'field8':1024,'color':0xff00ff00,'field10':0xffffffff,'processorIndex':processor_slot,'blockedByte':blocked},'dimensions':dimensions or [8,64],'metadata':{'pathId':ident(0),'side':side,'distance':(i+1)*8,'total':100,'startFraction':i*.08}})
     initial={'corners':{'values':[0]*4,'free':[0,1,2,3]} if reuse else {'values':[],'free':[]},'parcels':{'values':[1],'free':[0]} if reuse else {'values':[],'free':[]},'frontages':{'values':[3],'free':[0]} if reuse else {'values':[],'free':[]}}
     row={'options':{'bounds':bounds or [-1024,-1024,-100,1024,1024,100],'terrainZ':7,'pathType':31,'pathTypeMask':[0x80000000]+[0]*7},'initial':initial,'allocations':allocations};row['expected']=run(row);rows.append(row)
 def strip(x=8):return [[x,0,0],[x-8,0,0],[x,-128,0],[x-8,-128,0]]
 for side in [-1,0,1]:
     for reuse in [False,True]:
-        for meta_lot,blocked in [(-1,0),(0,0),(1,1)]:add([strip(8),strip(16),strip(24)],side,reuse=reuse,meta_lot=meta_lot,blocked=blocked)
+        for processor_slot,blocked in [(-1,0),(0,0),(1,1)]:add([strip(8),strip(16),strip(24)],side,reuse=reuse,processor_slot=processor_slot,blocked=blocked)
 for bounds in [[-1,-32,-10,7,32,10],[-4,-20,-10,4,20,10],[-1024,-1024,-1,1024,1024,1]]:add([[[8,0,12],[0,0,4],[12,-128,-10],[-4,-128,-10]]],bounds=bounds)
 for p in [[[-8,0,0],[0,0,0],[8,-128,0],[-8,-128,0]],[[8,0,0],[0,0,0],[0,-128,0],[8,-128,0]],[[8,0,0],[0,0,0],[8,-128,0],[0,-128,0]]]:add([p])
 rng=random.Random(6_1_70)
@@ -125,6 +125,6 @@ for _ in range(40):
     add([p],side=rng.choice([-1,1]),dimensions=rng.choice([[8,64],[24,576],[128,16384]]))
 for side in [-1,1]:
     for curves in [[[[0,0,0],[100/3,0,0],[200/3,0,0],[100,0,0]]],[[[0,0,0],[65,-25,12],[15,100,24],[100,100,40]]],[[[0,0,0],[10,0,0],[20,0,0],[30,0,0]],[[30,0,0],[40,0,0],[50,10,2],[60,10,2]]]]:
-        add([strip()],side,meta_lot=0);row=rows[-1];row['driver']={'curves':curves,'stride':8,'start':{'piece':0,'parameter':0},'end':{'piece':len(curves)-1,'parameter':1}};row['allocations'][0]['metadata'].update(distance=0,startFraction=0);row['expected']=run(row)
+        add([strip()],side,processor_slot=0);row=rows[-1];row['driver']={'curves':curves,'stride':8,'start':{'piece':0,'parameter':0},'end':{'piece':len(curves)-1,'parameter':1}};row['allocations'][0]['metadata'].update(distance=0,startFraction=0);row['expected']=run(row)
 header={'format':1,'sourceSha256':source_sha,'codeSha256':code_sha,'routine':'006f1f70','scope':'Original frontage allocator, constructors, intersection/clamping, metrics, pool/refcount and binding instructions; six cases also execute original 006f40d0 driver and cursor. Supplied bounded malloc/memcpy, bounds/terrain/transport interfaces and recorded spatial-index callback. Snapshot fields exclude unspecified/uninitialized storage; not a live city trace or full spatial-index simulation.'}
 text=json.dumps(header,indent=2)[:-2]+',\n  "cases": [\n'+',\n'.join('    '+json.dumps(row,separators=(',',':'),allow_nan=False) for row in rows)+'\n  ]\n}\n';args.out.parent.mkdir(parents=True,exist_ok=True);args.out.write_text(text,encoding='utf-8',newline='\n');print(json.dumps({'nativeAllocationCases':len(rows),'fixture':str(args.out)}))
