@@ -5,6 +5,30 @@ import {nativeDistanceCurveSample} from './curve-distance.js';
 // This is an internal geometry component, not a replacement road-input tool.
 const f=Math.fround,add=(a,b)=>f(a+b),sub=(a,b)=>f(a-b),mul=(a,b)=>f(a*b);
 const finite=n=>Number.isFinite(n)&&Number.isFinite(f(n));
+// 00624d40: bounded distance refinement used by the original road search.
+// Preserve float32 evaluation order, including repeated gradient terms.
+export function nativeRoadDistanceRefinement(controls,point,initial,iterations=8){
+  const vector=p=>Array.isArray(p)&&p.length===3&&p.every(finite);
+  if(!Array.isArray(controls)||controls.length!==4||!controls.every(vector)||!vector(point)||!finite(initial)||!Number.isInteger(iterations)||iterations<0||iterations>1024)throw Error('Invalid original curve refinement inputs');
+  const c=controls.map(p=>p.map(f)),target=point.map(f);
+  const weighted=w=>[0,1,2].map(i=>add(add(mul(c[3][i],w[3]),mul(c[2][i],w[2])),add(mul(c[0][i],w[0]),mul(c[1][i],w[1]))));
+  const residual=t=>{const o=sub(1,t),w=[mul(mul(o,o),o),mul(mul(t,mul(o,o)),3),mul(mul(o,mul(t,t)),3),mul(mul(t,t),t)];return weighted(w).map((v,i)=>sub(v,target[i]));};
+  const distance=r=>add(add(mul(r[1],r[1]),mul(r[0],r[0])),mul(r[2],r[2]));
+  let current=f(initial),best=distance(residual(current)),step=.5;
+  for(let n=0;n<iterations;n++){
+    const t=Math.max(f(.001),Math.min(f(.999),current)),r=residual(t);
+    const d=weighted([-3,3,0,0].map((v,i)=>add(mul(add(mul(t,[-3,9,-9,3][i]),[6,-12,6,0][i]),t),v)));
+    const dd=weighted([6,-12,6,0].map((v,i)=>add(mul(t,[-6,18,-18,6][i]),v)));
+    const g=d.map((v,i)=>mul(v,r[i])),h=d.map((v,i)=>add(mul(dd[i],r[i]),mul(v,v)));
+    const numerator=add(add(g[2],g[2]),add(add(g[0],g[0]),add(g[1],g[1])));
+    const denominator=add(add(h[2],h[2]),add(add(h[0],h[0]),add(h[1],h[1])));
+    let candidate=denominator<=0?(numerator===0?current:sub(t,f(add(add(mul(r[2],r[2]),mul(r[0],r[0])),mul(r[1],r[1]))/numerator))):sub(t,f(numerator/denominator));
+    candidate=Math.max(sub(current,step),Math.min(add(step,current),candidate));
+    if(candidate>=0&&candidate<f(.999999)){const square=distance(residual(candidate));if(square<best){current=candidate;best=square;}}
+    step=mul(step,.5);
+  }
+  return current;
+}
 // Chord-projection seed passed to 00624d40 by 00626b30. This initializes
 // refinement; it is not the final closest point on a curved road.
 export function nativeRoadDistanceSeed(controls,point){

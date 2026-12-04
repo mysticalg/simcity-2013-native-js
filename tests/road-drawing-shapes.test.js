@@ -3,6 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {nativeRectangleRoadLines,resolveNativeRoadDrawingBasis,nativeRoadConnectionRing,scoreNativeRoadAlignment,nativeRoadNodeDrawingBasis,nativeRoadAlignmentEndpoint,nativeRoadDrawingHitBasis,nativeDrawingRoadWidthGate,nativeDrawingCurvePoint,nativeRoadSearchCandidates,selectNativeRefinedRoadHit,nativeRoadDistanceSeed} from '../src/road-drawing-shapes.js';
 const fixture=JSON.parse(readFileSync(new URL('./fixtures/native-road-rectangle.json',import.meta.url),'utf8'));
+import {nativeRoadDistanceRefinement} from '../src/road-drawing-shapes.js';
+test('original curve-distance refinement matches all 144 native instruction reference results',()=>{
+  const reference=JSON.parse(readFileSync(new URL('./fixtures/native-curve-refinement.json',import.meta.url),'utf8'));
+  assert.equal(reference.cases.length,144);
+  for(const [index,row] of reference.cases.entries())assert.equal(nativeRoadDistanceRefinement(row.controls,row.point,row.initial,row.iterations),row.expected,`native refinement case ${index}`);
+  assert.throws(()=>nativeRoadDistanceRefinement([],[],0),/Invalid original/);
+  assert.throws(()=>nativeRoadDistanceRefinement(reference.cases[0].controls,[0,0,0],0,-1),/Invalid original/);
+});
 
 test('native node adjacency retains endpoint bits and source ordering for closed and terminated rings',()=>{
   const segments=new Map([[0,{nextConnections:[5,-1]}],[2,{nextConnections:[-1,2]}],[1,{nextConnections:[0,-1]}]]);
