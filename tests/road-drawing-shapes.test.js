@@ -1,8 +1,18 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {nativeRectangleRoadLines} from '../src/road-drawing-shapes.js';
+import {nativeRectangleRoadLines,resolveNativeRoadDrawingBasis} from '../src/road-drawing-shapes.js';
 const fixture=JSON.parse(readFileSync(new URL('./fixtures/native-road-rectangle.json',import.meta.url),'utf8'));
+
+test('committed road alignment takes priority and preview alignment cannot leak committed path identities',()=>{
+  const calls=[],hit={basis:[0,1,0],pathA:42,pathB:81};
+  const options={defaultBasis:[1,0,0],queryCommitted:()=>{calls.push('committed');return hit;},queryPreview:()=>{calls.push('preview');return hit;}};
+  assert.deepEqual(resolveNativeRoadDrawingBasis(options),hit);assert.deepEqual(calls,['committed']);
+  calls.length=0;options.queryCommitted=()=>{calls.push('committed');return null;};
+  assert.deepEqual(resolveNativeRoadDrawingBasis(options),{basis:[0,1,0],pathA:-1,pathB:-1});assert.deepEqual(calls,['committed','preview']);
+  assert.deepEqual(resolveNativeRoadDrawingBasis({...options,allowPreview:false}),{basis:[1,0,0],pathA:-1,pathB:-1});
+  assert.deepEqual(resolveNativeRoadDrawingBasis({...options,queryPreview:()=>null}),{basis:[1,0,0],pathA:-1,pathB:-1});
+});
 
 test('rectangle candidate lines match 192 original executions with supplied road-alignment queries',()=>{
   assert.equal(fixture.cases.length,192);

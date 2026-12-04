@@ -3,6 +3,19 @@
 // This is an internal geometry component, not a replacement road-input tool.
 const f=Math.fround,add=(a,b)=>f(a+b),sub=(a,b)=>f(a-b),mul=(a,b)=>f(a*b);
 const finite=n=>Number.isFinite(n)&&Number.isFinite(f(n));
+// 007ccc00: query committed transport first, then the preview transport when
+// enabled. A preview hit contributes orientation but never committed path IDs.
+export function resolveNativeRoadDrawingBasis({defaultBasis,queryCommitted,queryPreview,allowPreview=true}={}){
+  if(!Array.isArray(defaultBasis)||defaultBasis.length!==3||!defaultBasis.every(finite)||typeof queryCommitted!=='function'||typeof allowPreview!=='boolean'||(allowPreview&&typeof queryPreview!=='function'))throw Error('Invalid original road basis providers');
+  const initial={basis:defaultBasis.map(f),pathA:-1,pathB:-1};
+  for(const [index,query] of [queryCommitted,...(allowPreview?[queryPreview]:[])].entries()){
+    const result=query(structuredClone(initial));
+    if(result==null)continue;
+    if(!Array.isArray(result.basis)||result.basis.length!==3||!result.basis.every(finite)||![result.pathA,result.pathB].every(n=>Number.isInteger(n)&&n>=-1&&n<=0x7fffffff))throw Error('Invalid original road basis query result');
+    return {basis:result.basis.map(f),pathA:index===0?result.pathA:-1,pathB:index===0?result.pathB:-1};
+  }
+  return initial;
+}
 export function nativeRectangleRoadLines(start,end,{basis,minimumExtent,normalizationEpsilon,constrain=false}={}){
   if(![start,end].every(p=>Array.isArray(p)&&p.length===2&&p.every(finite))||
      !Array.isArray(basis)||basis.length!==3||!basis.every(finite)||
