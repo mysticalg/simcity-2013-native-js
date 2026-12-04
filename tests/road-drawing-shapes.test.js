@@ -1,0 +1,34 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {nativeRectangleRoadLines} from '../src/road-drawing-shapes.js';
+const fixture=JSON.parse(readFileSync(new URL('./fixtures/native-road-rectangle.json',import.meta.url),'utf8'));
+
+test('rectangle candidate lines match 192 original executions with supplied road-alignment queries',()=>{
+  assert.equal(fixture.cases.length,192);
+  assert.match(fixture.scope,/supplied boundary hooks/);
+  for(const[i,row]of fixture.cases.entries())assert.deepEqual(nativeRectangleRoadLines(row.start,row.end,row.options),row.expected,'original rectangle '+i);
+});
+
+test('source fixtures cover four sides, a single road and rejected dimensions at the strict size threshold',()=>{
+  const counts=new Set(fixture.cases.map(row=>row.expected.length));assert.deepEqual([...counts].sort(),[0,1,4]);
+  assert.ok(fixture.cases.some(row=>row.start[0]===0&&row.end[0]===8&&row.end[1]===8&&row.expected.length===0));
+  assert.ok(fixture.cases.some(row=>row.options.constrain&&row.end[0]<0&&row.end[1]>0&&row.expected.length===4));
+  assert.ok(fixture.cases.some(row=>row.options.basis[0]!==0&&row.options.basis[1]!==0&&row.expected.length===4));
+});
+
+test('the installed UI defines all five drawing modes, their buttons and the straight default independently of cursor labels',()=>{
+  const profile=JSON.parse(readFileSync(new URL('../assets/rules/construction-ui.json',import.meta.url),'utf8'));
+  assert.equal(profile.command,'RoadDrawType');assert.equal(profile.defaultMode,1);
+  assert.equal(profile.source.tgi,'67771f5c:40464200:7ccc548c');assert.match(profile.source.sha256,/^[a-f0-9]{64}$/);
+  assert.deepEqual(profile.modes.map(row=>[row.name,row.value]),[['Curvy',0],['Straight',1],['Rectangle',2],['Arc',3],['Circle',4]]);
+  assert.equal(new Set(profile.modes.map(row=>row.buttonId)).size,5);
+  assert.equal(new Set(profile.modes.map(row=>row.keyTriggerId)).size,5);
+});
+
+test('rectangle planning preserves inputs and guards invalid or nonfinite geometry',()=>{
+  const row=structuredClone(fixture.cases[0]),before=structuredClone(row);
+  nativeRectangleRoadLines(row.start,row.end,row.options);assert.deepEqual(row,before);
+  for(const patch of[{minimumExtent:-1},{normalizationEpsilon:-1},{basis:[Infinity,1,0]},{constrain:1}])assert.throws(()=>nativeRectangleRoadLines(row.start,row.end,{...row.options,...patch}),/Invalid original/);
+  assert.throws(()=>nativeRectangleRoadLines([0,0],[10,20],{...row.options,basis:[0,0,0],normalizationEpsilon:0}),/Nonfinite/);
+});
