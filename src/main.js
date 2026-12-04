@@ -111,7 +111,7 @@ async function refreshCity() {
   const recovery=regionClient.cache?.pending(region,site);
   if(recovery){
     if(recovery.revision!==snapshot.revision)throw Error('The cached city and pending revision differ. Your recovery data is retained.');
-    draft=structuredClone(recovery.draft);offlinePending=true;
+    draft=structuredClone(recovery.draft);offlinePending=recovery.offlinePending===true||snapshot.offline===true;
     const batch=regionClient.cache.read('batch',region,site);retryBatch=batch?.batch;retryBatchState=batch?.state;
     for(const command of draft)replayCityCommand(city,command);
     recoveryConflict=snapshot.remoteRevision!==undefined&&(snapshot.remoteRevision!==serverRevision||snapshot.remoteEditable===false);
