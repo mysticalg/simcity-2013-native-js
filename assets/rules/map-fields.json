@@ -1,4 +1,8 @@
 {
+  "resources": {
+    "WindDirection": "3136055a",
+    "WindSpeed": "66e9b6bc"
+  },
   "package": "SimCity_Game.package",
   "tgi": [
     "67771f5c",

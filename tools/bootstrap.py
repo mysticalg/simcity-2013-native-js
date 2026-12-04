@@ -26,6 +26,37 @@ class Reader:
         if len(free)!=count or any(i>=n for i in free): raise ValueError('Invalid bootstrap free slots')
         return n,free
 
+def read_global_state(data, prefix_bytes):
+    """Read zones and global amounts after the validated path prefix.
+
+    Capacities are script declarations, not part of this serialized table.
+    Later scheduling/transaction sections remain deliberately unconsumed.
+    """
+    if not isinstance(prefix_bytes, int) or not 0 <= prefix_bytes <= len(data):
+        raise ValueError('Invalid bootstrap prefix offset')
+    r=Reader(data);r.pos=prefix_bytes
+    count,max_slots,version=r.count(1000000),r.count(1000000),r.u()
+    if count>max_slots or version>3:
+        raise ValueError('Unsupported bootstrap zone table')
+    seen=set()
+    for _ in range(count):
+        slot=r.u()
+        if slot>=max_slots or slot in seen:raise ValueError('Invalid bootstrap zone slot')
+        seen.add(slot);r.u() # Zone entry ID, not a resource ID.
+        r.take(r.count(1000000)*12) # Cell spans.
+        r.take(r.count(1000000)*8) # Path slots and first span indices.
+        spans,_=r.slots();r.take(spans*12)
+        if version>1:r.u() # Creation tick.
+        if version==3:r.take(r.count(16383)*8+8) # Zone bins and controls.
+    bins={}
+    for _ in range(r.count(16383)):
+        id=r.u();amount=struct.unpack('>i',r.take(4))[0]
+        if id in bins:raise ValueError('Duplicate bootstrap global resource')
+        bins[id]=amount
+    flags=list(struct.unpack('>2I',r.take(8)))
+    return dict(zoneVersion=version,zoneCount=count,bins=bins,controlWords=flags,
+                consumedBytes=r.pos,remainingBytes=len(data)-r.pos)
+
 def read_state(data):
     r=Reader(data); version=r.u()
     if version not in [17,18,20]: raise ValueError('Unsupported EcoGame bootstrap version')

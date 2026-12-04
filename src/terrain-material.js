@@ -68,6 +68,7 @@ export async function terrainMaterial(layout, renderer) {
     for (const texture of [...details, eco, normals]) texture.dispose();
   });
   material.userData.sourceTextures = manifest.detailTextures;
+  material.userData.initialWind = site.initialWind;
   const overlay = { value: 0 };
   const resourceTexture = { value: eco }, resourceHigh = { value: new THREE.Color() };
   const resourceTextures = new Map();

@@ -18,7 +18,13 @@ def recover(root, output):
         if matches != {str(int(expected, 16)).encode()}:
             raise ValueError('Installed map identity changed: ' + name)
         fields[name] = expected
-    result = dict(package=package.path.name, tgi=[f'{n:08x}' for n in key],
+    resources={}
+    for name,expected in {'WindDirection':'3136055a','WindSpeed':'66e9b6bc'}.items():
+        matches=set(re.findall(rb'kResourceID'+name.encode()+rb'\s*=\s*(\d+)',raw))
+        if matches!={str(int(expected,16)).encode()}:
+            raise ValueError('Installed wind resource identity changed: '+name)
+        resources[name]=expected
+    result = dict(resources=resources,package=package.path.name, tgi=[f'{n:08x}' for n in key],
                   sha256=hashlib.sha256(raw).hexdigest(), fields=fields,
                   limitations=['Map identities are source verified; display palettes and per-city normalization are presentation choices.',
                                'Bootstrap fields are starting conditions. Native field updates and depletion are not implemented.',

@@ -12,6 +12,7 @@ Nine Cape Trinity instances, one original Sunrunner Bay instance and one origina
 
 The SQL-backed hosted server supports public Cape Trinity, Sunrunner Bay and Whitewater Valley guest claims, read-only site previews and city visits and shared server-executed construction. Its cities use original heightfields, avenue curves, ecology fields and recovered ground textures. Fresh isolated browser sessions verified the hosted claim/edit/visit workflow and shared updates. The Pages entry forwards to the shared game. See [server setup and limits](server/README.md) and [terrain recovery](docs/terrain.md).
 
+- Original zone/global state recovery now retains 2,426 resource amounts per unique city layout with source hashes. The wind overlay displays original starting wind values without downloading these full tables. [Recovery boundaries](docs/original-globals.md).
 - Select original water-table, coal, ore, oil and wind starting-field overlays. Each field downloads only on selection; repeated selections use the cache. These fields do not yet simulate depletion or changing weather.
 - Draw roads connected to the regional entrance; paint residential, commercial and industrial lots.
 - Grow original buildings, supply wind power and water, inspect connectivity, collect a budget and bulldoze lots or roads. The two original adjusted-budget resource records now run through native resource-bin arithmetic; their input totals and timing are still provisional.

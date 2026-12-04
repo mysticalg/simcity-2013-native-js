@@ -5,6 +5,7 @@ from pathlib import Path
 from dbpf import Package
 from properties import props
 from bootstrap import read_state
+from recover_globals import global_document, initial_wind
 
 def recover(root, output, config=None):
     config=config or {}
@@ -19,7 +20,7 @@ def recover(root, output, config=None):
     environment=config.get('environment',0xc2a9c48f);region_origin=config.get('origin',[-4096,-4096]);span=config.get('span',8192);spacing=span//512
     if span%4096 or any(v%8 for v in region_origin) or any(v < -16384 or v+span >= 16384 for v in region_origin):raise ValueError('Unsupported source overview bounds')
     manifest=dict(id=config.get('id','cape-trinity'),name=config.get('name','Cape Trinity'),template=config.get('template','CapeTrinity'),environment=f'{environment:08x}',seaZ=-870,
-                  heightScale=1/32,heightBias=-1024,sites=[],files={},limitations=['Bootstrap prefix only; remaining runtime state is not yet decoded.','Original traffic curves are geometry, not an implemented traffic simulation.'])
+                  heightScale=1/32,heightBias=-1024,sites=[],files={},limitations=['Global amounts decoded through zones; native capacities, scheduling and trailing runtime sections remain incomplete.','Original traffic curves are geometry, not an implemented traffic simulation.'])
     def write(name,data,source=None):
         (output/name).write_bytes(data)
         manifest['files'][name]=dict(bytes=len(data),sha256=hashlib.sha256(data).hexdigest(),source=source)
@@ -84,6 +85,9 @@ def recover(root, output, config=None):
         write(prefix+'-paths.json',json.dumps(dict(curves=state['curves'],units=state['units']),separators=(',',':')).encode(),dict(tgi=[f'{v:08x}' for v in (key[1],key[2],key[0])],decompressedSha256=hashlib.sha256(raw).hexdigest(),prefixBytes=state['consumedPrefixBytes'],totalBytes=len(raw)))
         if uid==0:continue
         name,origin,city_environment=sites[uid]
+        global_source=dict(package='SimCityDataEP1.package',tgi=[f'{v:08x}' for v in (key[1],key[2],key[0])],decompressedSha256=hashlib.sha256(raw).hexdigest(),prefixBytes=state['consumedPrefixBytes'],totalBytes=len(raw))
+        globals=global_document(raw,state['consumedPrefixBytes'],global_source)
+        global_file=write(f'{uid}-globals.json',(json.dumps(globals,separators=(',',':'))+'\n').encode(),global_source)
         maps=[]
         for item in state['maps']:
             filename=f'{uid}-{item["id"]:08x}.i32'
@@ -92,7 +96,7 @@ def recover(root, output, config=None):
         filename=write(f'{uid}-height.u16',field((0x03e421f0,city_environment,0x8238c400)))
         eco=b''.join(eco_pixel(origin[0]-1024+x*16,origin[1]-1024+y*16) for y in range(128) for x in range(128))
         ecology=write(f'{uid}-ecology.rgba',eco,dict(package='SimCity_RegionTerrain0.package',regionGroup=f'{environment:08x}',channels=['soil','forest','groundwater','opaque'],origin=[origin[0]-1024,origin[1]-1024],spacing=16))
-        manifest['sites'].append(dict(uid=uid,name=name,initialTicks=state['ticks'],origin=origin,environment=f'{city_environment:08x}',terrain=dict(file=filename,size=256,spacing=8,origin=[-1024,-1024]),ecology=dict(file=ecology,size=128,spacing=16,origin=[-1024,-1024]),maps=maps,paths=prefix+'-paths.json'))
+        manifest['sites'].append(dict(uid=uid,name=name,initialTicks=state['ticks'],initialGlobals=global_file,initialWind=initial_wind(globals),origin=origin,environment=f'{city_environment:08x}',terrain=dict(file=filename,size=256,spacing=8,origin=[-1024,-1024]),ecology=dict(file=ecology,size=128,spacing=16,origin=[-1024,-1024]),maps=maps,paths=prefix+'-paths.json'))
     if config.get('sourceSelection'):manifest['sourceSelection']=config['sourceSelection']
     (output/'region.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')
     return manifest

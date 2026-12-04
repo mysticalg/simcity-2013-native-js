@@ -1,0 +1,15 @@
+{
+  "source": {
+    "tgi": [
+      "08068aed",
+      "dacb5a49",
+      "031bdb87"
+    ],
+    "decompressedSha256": "ecb9d0abcab018594547724a044aa51738847d2f16c7de452c71622d3d07e515",
+    "prefixBytes": 2203232,
+    "totalBytes": 2224636
+  },
+  "offset": 2203232,
+  "bytes": 21404,
+  "sha256": "bbc1d26e0b960b73fe39b592626919c1d14feb0c51d4f482d679eb645e5f643a"
+}

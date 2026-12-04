@@ -201,7 +201,12 @@
           "file": "1026-cc5539cd.i32"
         }
       ],
-      "paths": "1026-paths.json"
+      "paths": "1026-paths.json",
+      "initialGlobals": "1026-globals.json",
+      "initialWind": {
+        "direction": 90,
+        "speed": 5
+      }
     },
     {
       "uid": 1027,
@@ -397,7 +402,12 @@
           "file": "1027-cc5539cd.i32"
         }
       ],
-      "paths": "1027-paths.json"
+      "paths": "1027-paths.json",
+      "initialGlobals": "1027-globals.json",
+      "initialWind": {
+        "direction": 90,
+        "speed": 5
+      }
     },
     {
       "uid": 1028,
@@ -593,7 +603,12 @@
           "file": "1028-cc5539cd.i32"
         }
       ],
-      "paths": "1028-paths.json"
+      "paths": "1028-paths.json",
+      "initialGlobals": "1028-globals.json",
+      "initialWind": {
+        "direction": 90,
+        "speed": 5
+      }
     },
     {
       "uid": 1029,
@@ -789,7 +804,12 @@
           "file": "1029-cc5539cd.i32"
         }
       ],
-      "paths": "1029-paths.json"
+      "paths": "1029-paths.json",
+      "initialGlobals": "1029-globals.json",
+      "initialWind": {
+        "direction": 90,
+        "speed": 5
+      }
     },
     {
       "uid": 1030,
@@ -985,7 +1005,12 @@
           "file": "1030-cc5539cd.i32"
         }
       ],
-      "paths": "1030-paths.json"
+      "paths": "1030-paths.json",
+      "initialGlobals": "1030-globals.json",
+      "initialWind": {
+        "direction": 90,
+        "speed": 5
+      }
     }
   ],
   "files": {
@@ -2036,11 +2061,86 @@
         ],
         "spacing": 16
       }
+    },
+    "1026-globals.json": {
+      "bytes": 31928,
+      "sha256": "b5967342485fe3f8b46d8403397abee3b1663e7483bfcba37f5c0bd6949edff3",
+      "source": {
+        "package": "SimCityDataEP1.package",
+        "tgi": [
+          "08068aed",
+          "ee6d27af",
+          "031bdb87"
+        ],
+        "decompressedSha256": "8919ca57688a55085f5df38497bd207985daf0e96dc4015bbd3f3570f70d74ae",
+        "prefixBytes": 2235728,
+        "totalBytes": 2257132
+      }
+    },
+    "1027-globals.json": {
+      "bytes": 31928,
+      "sha256": "ba751f13c19e2c855885d1b7a487d241e47f85c28fdfee0c75e4948a87ee2fcc",
+      "source": {
+        "package": "SimCityDataEP1.package",
+        "tgi": [
+          "08068aed",
+          "ee6d27af",
+          "031bdb86"
+        ],
+        "decompressedSha256": "27b71ad959942a040f23470df2d9239199d3bcc863d376a334a3f51828d5d930",
+        "prefixBytes": 2235602,
+        "totalBytes": 2257006
+      }
+    },
+    "1028-globals.json": {
+      "bytes": 31928,
+      "sha256": "41dbe006a1be142fd4ffb80f4a6b6b44a4ef2a79acdc22e3b17b875e776c034e",
+      "source": {
+        "package": "SimCityDataEP1.package",
+        "tgi": [
+          "08068aed",
+          "ee6d27af",
+          "031bdb89"
+        ],
+        "decompressedSha256": "e359b118323b884d742d8270303da22c6e2541f0a268619b6802c7fae5bc3c90",
+        "prefixBytes": 2235728,
+        "totalBytes": 2257132
+      }
+    },
+    "1029-globals.json": {
+      "bytes": 31928,
+      "sha256": "0b5d6fc6db8887fcd7b8b194bd944a8c29b8e8d7ac7a73db9ee07cfe8dbf0af2",
+      "source": {
+        "package": "SimCityDataEP1.package",
+        "tgi": [
+          "08068aed",
+          "ee6d27af",
+          "031bdb88"
+        ],
+        "decompressedSha256": "724ee0e09e479d9d78268fb58fdfc2c3511b57dab3b9671843d19a79c7dfbc25",
+        "prefixBytes": 2235528,
+        "totalBytes": 2256932
+      }
+    },
+    "1030-globals.json": {
+      "bytes": 31928,
+      "sha256": "32dd4feeb30613ee89d4113c11ea8c4b22f75bde84a8f5e31816eaa6355a0f04",
+      "source": {
+        "package": "SimCityDataEP1.package",
+        "tgi": [
+          "08068aed",
+          "ee6d27af",
+          "021bda2e"
+        ],
+        "decompressedSha256": "13e37f612eb18104d7e26b044536fbcae1762715466149c09f8c033ce55d6181",
+        "prefixBytes": 2236136,
+        "totalBytes": 2257540
+      }
     }
   },
   "limitations": [
-    "Bootstrap prefix only; remaining runtime state is not yet decoded.",
-    "Original traffic curves are geometry, not an implemented traffic simulation."
+    "Original traffic curves are geometry, not an implemented traffic simulation.",
+    "Global amounts decoded through zones; native capacities, scheduling and trailing runtime sections remain incomplete."
   ],
   "detailTextures": {
     "dirt": "detail-dirt.png",

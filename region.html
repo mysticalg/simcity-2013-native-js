@@ -42,7 +42,7 @@
       <header>
         <img src="./assets/ui/logo.png" alt="SimCity" /><span class="city-name"
           >New city</span
-        ><span class="build">Multiplayer development · 0.2.7</span>
+        ><span class="build">Multiplayer development · 0.2.8</span>
         <div class="header-actions">
           <label><input id="autosave" type="checkbox" /> Autosave (5 min)</label
           ><button id="save">Save city</button
@@ -94,6 +94,7 @@
         <div id="map-legend" hidden role="status">
           <span>Low</span><span class="map-ramp"></span><span>High</span>
           <small>Original starting conditions. Depletion is not yet simulated.</small>
+          <small id="wind-summary" hidden></small>
         </div>
         <label id="tax-label"
           >Tax rate <output id="tax-value">9%</output

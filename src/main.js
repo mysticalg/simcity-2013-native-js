@@ -101,6 +101,7 @@ async function refreshCity() {
     }
     view.setTerrain(layout.terrain, layout.roads, material);
     terrainSite = terrainKey;
+    setMapOverlay(view.overlayMode ?? 0);
   }
   document.querySelector(".city-name").textContent =
     `${snapshot.name} · ${mine ? "Your city" : snapshot.claimed ? "Visiting" : "Unclaimed site"}`;
@@ -425,6 +426,11 @@ $("road-type").onchange = () => { roadEntry = Number($("road-type").value); upda
 function setMapOverlay(mode) {
   view?.setOverlay(mode).catch(error => toast(error.message));
   $("map-overlay").value = String(mode);
+  const wind = view?.ground.material.userData.initialWind;
+  $("wind-summary").hidden = mode !== 8 || !wind;
+  $("wind-summary").textContent = wind
+    ? `Starting wind: ${wind.speed} · Direction: ${wind.direction}°`
+    : "";
   $("map-legend").hidden = mode === 0;
   $("map-legend").querySelector("small").textContent = mode === 8
     ? "Original wind field, not wind speed. Starting conditions only."
