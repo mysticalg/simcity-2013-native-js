@@ -1,3 +1,4 @@
+import {constructionFrame,snapInFrame} from "./construction-grid.js";
 import {initializeUnitControls,validateUnitControls,toggleUnitControls,controlsAreOpen} from "./unit-controls.js";
 import { initialCityMinute } from "./sim-clock.js";
 import { buildRoadNetwork } from "./road-network.js";
@@ -144,7 +145,7 @@ export class City {
     this.events.unshift({ minute: this.minute, text });
     this.events.length = Math.min(this.events.length, 16);
   }
-  road(a, b, sourceEntry) {
+  roadPlan(a, b, sourceEntry,autoDemolish=false) {
     if (sourceEntry !== undefined &&
         (!Number.isInteger(sourceEntry) || !BUILDABLE_ROADS.some(r => r.entry === sourceEntry) ||
          !this.roadTypes?.paths[sourceEntry.toString(16)]?.surfaceWidth ||
@@ -191,21 +192,26 @@ export class City {
     );
     if (this.cash < cost)
       return { ok: false, message: "Not enough simoleons." };
-    for (const lot of this.lots) {
-      const n = nearestOnRoad(lot, [{ a, b }]);
-      if (n.distance < this.roadClearance(lot, { a, b, sourceEntry }))
-        return {
-          ok: false,
-          message: "Bulldoze the lot before laying a road here.",
-        };
-    }
+    const clearedLots=this.lots.filter(lot=>this.roadOverlapsLot({a,b,sourceEntry},lot));
+    if(clearedLots.length&&!autoDemolish)return {ok:false,message:'Bulldoze the lot before laying a road here.'};
+    return {ok:true,a,b,sourceEntry,cost,clearedLots,clearedRoads:[],message:`Road · §${cost.toLocaleString()}${this.clearanceMessage(clearedLots,[])}`};
+  }
+  clearanceMessage(lots,roads){return lots.length||roads.length?` · Clears ${lots.length} lot${lots.length===1?'':'s'} and ${roads.length} road segment${roads.length===1?'':'s'} · no refund`:'';}
+  roadOverlapsLot(road,lot){
+    const length=Math.hypot(road.b.x-road.a.x,road.b.y-road.a.y);
+    return !!length&&lotsOverlap(lot,this.asset(lot)?.size,{x:(road.a.x+road.b.x)/2,y:(road.a.y+road.b.y)/2,angle:Math.atan2(road.b.y-road.a.y,road.b.x-road.a.x)},[length,this.roadWidth(road)],-.5);
+  }
+  road(a,b,sourceEntry,autoDemolish=false){
+    const plan=this.roadPlan(a,b,sourceEntry,autoDemolish);if(!plan.ok)return {ok:false,message:plan.message};
+    ({a,b,sourceEntry}=plan);const {cost}=plan;
+    if(plan.clearedLots.length){const cleared=new Set(plan.clearedLots);this.lots=this.lots.filter(lot=>!cleared.has(lot));}
     this.cash -= cost;
     this.roads.push({ id: this.nextId++, a, b, sourceEntry });
     this.revision++;
     this.recompute();
-    return { ok: true, message: `Road built · §${cost.toLocaleString()}` };
+    return { ok: true, message: `Road built · §${cost.toLocaleString()}${this.clearanceMessage(plan.clearedLots,[])}` };
   }
-  parcel(point, category, rotation = 0, assetId) {
+  parcel(point, category, rotation = 0, assetId,alignRoad=false) {
     const candidates = this.assets(category);
     if (!candidates.length) return null;
     const low = candidates.filter((a) => !a.name.includes("D2"));
@@ -219,6 +225,11 @@ export class City {
       y = snap(point.y),
       angle = rotation;
     const near = nearestOnRoad(point, this.roads);
+    if(alignRoad&&near&&!['r','c','i'].includes(category)){
+      ({x,y}=snapInFrame(point,constructionFrame(near)));
+      const side=(point.x-near.point.x)*-Math.sin(near.angle)+(point.y-near.point.y)*Math.cos(near.angle);
+      angle=near.angle+rotation+(side<0?Math.PI:0);
+    }
     if ("rci".includes(category) && category.length === 1 && near) {
       angle = near.angle;
       const dx = Math.cos(angle),
@@ -264,7 +275,8 @@ export class City {
       watered: false,
     };
   }
-  canPlace(lot) {
+  canPlace(lot,{clearedLots=[],clearedRoads=[]}={}) {
+    const clearedLotSet=new Set(clearedLots),clearedRoadSet=new Set(clearedRoads);
     if (!lot) return "This asset is unavailable.";
     if (this.terrain && !this.terrain.dryFootprint(lot.x, lot.y, lot.w, lot.h))
       return "This lot is in water.";
@@ -275,7 +287,7 @@ export class City {
       return "Outside the city boundary.";
     if (
       this.lots.some(
-        (l) =>
+        (l) => !clearedLotSet.has(l)&&
           Math.abs(l.x - lot.x) < (l.w + lot.w) / 2 - 1 &&
           Math.abs(l.y - lot.y) < (l.h + lot.h) / 2 - 1 &&
           lotsOverlap(l,this.asset(l)?.size,lot,this.asset(lot)?.size),
@@ -284,11 +296,11 @@ export class City {
       return "This lot is occupied.";
     if (
       this.roads.some(
-        (r) => nearestOnRoad(lot, [r]).distance < this.roadClearance(lot, r),
+        (r) => !clearedRoadSet.has(r)&&this.roadOverlapsLot(r,lot),
       )
     )
       return "Keep the building clear of the road.";
-    const near = nearestOnRoad(lot, this.roads);
+    const near = nearestOnRoad(lot, this.roads.filter(r=>!clearedRoadSet.has(r)));
     if (
       !near ||
       near.distance >
@@ -297,19 +309,24 @@ export class City {
       return "Place beside a road.";
     return "";
   }
-  plop(point, category, rotation = 0, assetId) {
-    if (this.lots.length >= 5000)
-      return {
-        ok: false,
-        message: "This development city has reached its lot limit.",
-      };
-    const lot = this.parcel(point, category, rotation, assetId),
-      reason = this.canPlace(lot);
-    if (reason) return { ok: false, message: reason };
-    const cost=this.constructionCost(this.asset(lot));
-    if (cost > this.cash)
-      return { ok: false, message: "Not enough simoleons." };
+  placementPlan(lot,autoDemolish=false){
+    if(!lot)return {ok:false,message:'This asset is unavailable.',clearedLots:[],clearedRoads:[]};
+    const clearedLots=autoDemolish?this.lots.filter(old=>lotsOverlap(old,this.asset(old)?.size,lot,this.asset(lot)?.size)):[],
+      clearedRoads=autoDemolish?this.roads.filter(road=>this.roadOverlapsLot(road,lot)):[];
+    const blocked=message=>({ok:false,lot,message,clearedLots:[],clearedRoads:[]});
+    if(clearedRoads.some(road=>road.gateway))return blocked('The regional entrance cannot be demolished.');
+    const reason=this.canPlace(lot,{clearedLots,clearedRoads});if(reason)return blocked(reason);
+    if(this.lots.length-clearedLots.length>=5000)return blocked('This development city has reached its lot limit.');
+    const cost=this.constructionCost(this.asset(lot));if(cost>this.cash)return blocked('Not enough simoleons.');
+    return {ok:true,lot,cost,clearedLots,clearedRoads,message:`${this.asset(lot).name} · §${cost.toLocaleString()}${this.clearanceMessage(clearedLots,clearedRoads)}`};
+  }
+  plop(point, category, rotation = 0, assetId,autoDemolish=false,alignRoad=false) {
+    const lot = this.parcel(point, category, rotation, assetId,alignRoad),plan=this.placementPlan(lot,autoDemolish);
+    if(!plan.ok)return {ok:false,message:plan.message};
+    const {cost}=plan;
     const unitControls=this.unitControlRules?.assets[lot.asset]?initializeUnitControls(this.unitControlRules,lot.asset):undefined;
+    if(plan.clearedLots.length){const cleared=new Set(plan.clearedLots);this.lots=this.lots.filter(lot=>!cleared.has(lot));}
+    if(plan.clearedRoads.length){const cleared=new Set(plan.clearedRoads);this.roads=this.roads.filter(road=>!cleared.has(road));}
     this.cash -= cost;
     lot.id = this.nextId++;
     if (["power","water","civic"].includes(category)) {
@@ -325,6 +342,7 @@ export class City {
       message: ["power","water","civic"].includes(category)
         ? `${category==='civic'?this.asset(lot).name:category==='power'?'Wind plant':'Water tower'} built · §${cost.toLocaleString()}`
         : "Zone marked. Buildings grow beside connected roads.",
+      clearedLots:plan.clearedLots.length,clearedRoads:plan.clearedRoads.length,
     };
   }
   canToggle(lot){return !!lot&&!!this.unitControlRules?.assets[lot.asset]&&lot.grown&&!lot.abandoned;}

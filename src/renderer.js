@@ -1,3 +1,4 @@
+import {constructionGrid,snapInFrame} from "./construction-grid.js";
 import { RegionalHighways, RegionalPaths } from "./highways.js";
 import { surroundingsGeometry } from "./surroundings.js";
 import { Interchanges } from "./interchanges.js";
@@ -7,7 +8,7 @@ import { LotTrees } from "./lot-trees.js";
 import { secondaryVisuals, unitPlacementMatrix } from "./unit-transforms.js";
 import { MAP_MODE_COUNT } from "./resource-maps.js";
 import { lotMaterial } from "./lot-material.js";
-import { roadSurfaces } from "./road-surfaces.js";
+import { roadSurfaces,roadWidth } from "./road-surfaces.js";
 import { RoadProjection } from "./road-projection.js";
 import { assetUrl } from "./assets.js";
 import * as THREE from "three";
@@ -137,7 +138,7 @@ export class CityView {
   }
   setActive(active) {
     this.cityActive=active;this.lastRevision=-1;
-    if (!active) this.showGhost(null);
+    if (!active){this.showGhost(null);this.showConstructionGrid(null);}
   }
   async setOverlay(mode) {
     if (!Number.isInteger(mode) || mode < 0 || mode >= MAP_MODE_COUNT) throw Error("Unknown terrain overlay");
@@ -158,7 +159,7 @@ export class CityView {
     this.water.scale.set(1.5,1.5,1);this.dirty=true;this.renderer.shadowMap.needsUpdate=true;
   }
   setTerrain(terrain, roads = [], material) {
-    this.terrain = terrain;
+    this.terrain = terrain;this.constructionGridKey=null;
     this.roadProjection = new RoadProjection((x,y)=>terrain.height(x,y));
     this.lotTrees?.invalidate();
     this.windRotors?.invalidate();
@@ -732,14 +733,23 @@ export class CityView {
       }
     }
   }
-  showGhost(lot, valid = true, road = null) {
+  showConstructionGrid(frame,point){
+    if(!frame){if(this.constructionGrid?.visible){this.constructionGrid.visible=false;this.dirty=true;}return;}
+    const centre=snapInFrame(point,frame),key=JSON.stringify([frame,centre]);
+    if(!this.constructionGrid){const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.BufferAttribute(constructionGrid(frame,centre,(x,y)=>this.terrain?.height(x,y)||0),3));this.constructionGrid=new THREE.LineSegments(geometry,new THREE.LineBasicMaterial({color:0xe0f6ee,transparent:true,opacity:.24,depthWrite:false}));this.constructionGrid.name='construction-snapping-grid';this.constructionGrid.frustumCulled=false;this.scene.add(this.constructionGrid);}
+    if(this.constructionGridKey!==key){this.constructionGridKey=key;this.constructionGrid.geometry.attributes.position.array.set(constructionGrid(frame,centre,(x,y)=>this.terrain?.height(x,y)||0));this.constructionGrid.geometry.attributes.position.needsUpdate=true;this.dirty=true;}
+    if(!this.constructionGrid.visible){this.constructionGrid.visible=true;this.dirty=true;}
+  }
+  showGhost(lot, valid = true, road = null,clearance=null) {
     const key = JSON.stringify([lot?.x, lot?.y, lot?.w, lot?.h, lot?.asset, lot?.angle,
-      this.assetsReady, !!this.windRotors.template, valid, road]);
+      this.assetsReady, !!this.windRotors.template, valid, road,clearance?.clearedLots?.map(l=>[l.id,l.x,l.y,l.w,l.h,l.angle]),clearance?.clearedRoads?.map(r=>[r.id,r.a,r.b])]);
     if (this.ghostKey === key) return;
     this.ghostKey = key;
     this.clear(this.ghost);
     this.dirty = true;
     this.placementPreview.group.visible = false;
+    for(const old of clearance?.clearedLots??[]){const mark=this.rectangle(old,0xff593f,.4);mark.name='auto-demolish-lot';mark.material.depthTest=false;mark.renderOrder=100;this.ghost.add(mark);}
+    for(const old of clearance?.clearedRoads??[]){const mark=this.roadMesh(old.a,old.b,roadWidth(this.roadTypes,old),0xff593f,1);mark.name='auto-demolish-road';mark.material.transparent=true;mark.material.opacity=.4;mark.material.depthWrite=false;mark.material.depthTest=false;mark.renderOrder=100;this.ghost.add(mark);}
     if (road) {
       this.ghost.add(
         this.roadMesh(road.a, road.b, road.width ?? 9, valid ? 0x93e8d7 : 0xf27b6b, 1),

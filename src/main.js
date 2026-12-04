@@ -1,7 +1,8 @@
 import { SurroundingsField } from "./surroundings.js";
 import { RESOURCE_MAPS, MAP_MODE_COUNT } from "./resource-maps.js";
 import { assetUrl } from "./assets.js";
-import { City, residentialRoles } from "./simulation.js";
+import {constructionFrame} from "./construction-grid.js";
+import { City, residentialRoles,nearestOnRoad } from "./simulation.js";
 import { laneTable } from "./road-network.js";
 import { roadProfile, BUILDABLE_ROADS, STREET_ENTRY } from "./road-surfaces.js";
 import { CityView } from "./renderer.js";
@@ -10,6 +11,8 @@ import { RegionClient } from "./multiplayer.js";
 import { HeightField, bootstrapRoads } from "./terrain.js";
 import { terrainMaterial } from "./terrain-material.js";
 import { RegionView } from "./region-view.js";
+const $ = (id) => document.getElementById(id),
+  tools = ["inspect", "road", "r", "c", "i", "power", "water", "bulldoze", "civic"];
 let regionView,
   regionDefinitions = [],
   selectedTemplate = "cape-trinity",
@@ -21,6 +24,7 @@ const siteCache = new Map();
 let terrainSite;
 let openingSite = false;
 let previewMode = false;
+let resetTarget=null,regionResetTarget=null,resetFlight=false;
 async function loadTerrainSite(uid, template = selectedTemplate) {
   const key = `${template}:${uid}`;
   if (!siteCache.has(key))
@@ -123,6 +127,7 @@ async function refreshCity() {
   document.querySelector(".city-name").textContent =
     `${snapshot.name} · ${mine ? "Your city" : snapshot.claimed ? "Visiting" : "Unclaimed site"}`;
   $("save").disabled = !mine;
+  $("reset-city").hidden=!mine;
   for (const button of document.querySelectorAll("[data-speed]")) {
     button.disabled = !mine;
     button.classList.toggle(
@@ -131,6 +136,7 @@ async function refreshCity() {
     );
   }
   $("tax").disabled = !mine;
+  $("auto-demolish").disabled=!mine;
   for (const button of document.querySelectorAll("[data-tool]"))
     button.disabled = !mine && button.dataset.tool !== "inspect";
   if (!mine) {
@@ -152,6 +158,8 @@ let draft = [],
   saveFlight,
   retryBatch;
 const AUTOSAVE_MS = 300000;
+let gridEnabled=localStorage.getItem("simcity-construction-grid")!=="false";
+let autoDemolish=localStorage.getItem("simcity-auto-demolish")==="true",constructionPreviewKey="",constructionPreviewPlan=null;
 let autosaveEnabled =
   localStorage.getItem("simcity-region-autosave") === "true";
 function recordDraft(command) {
@@ -166,10 +174,10 @@ function sharedCommand(command) {
   let result;
   switch (command.type) {
     case "road":
-      result = city.road(command.a, command.b, command.sourceEntry);
+      result = city.road(command.a, command.b, command.sourceEntry,command.autoDemolish===true);
       break;
     case "plop":
-      result = city.plop(command.point, command.category, command.rotation, command.asset);
+      result = city.plop(command.point, command.category, command.rotation, command.asset,command.autoDemolish===true,command.alignRoad===true);
       break;
     case "toggle":
       result=city.toggleUnit(command.lotId);
@@ -202,6 +210,7 @@ function sharedCommand(command) {
 }
 async function saveRegion() {
   if (saveFlight) return saveFlight;
+  if(resetFlight||$("reset-dialog").open)return;
   if (!mine || !selectedSite || !draft.length) return;
   retryBatch ??= {
     type: "batch",
@@ -248,6 +257,32 @@ async function saveRegion() {
   })();
   return saveFlight;
 }
+function openCityReset(target){
+  if(!target||openingSite||resetFlight||saveFlight){toast('Wait for the current city operation to finish.');return;}
+  resetTarget={...target,id:crypto.randomUUID()};keys.clear();drag=null;padRoad=null;view?.showGhost(null);
+  $('reset-heading').textContent=`Start ${target.name} over?`;$('reset-status').textContent='';
+  $('reset-cancel').disabled=$('reset-confirm').disabled=false;$('reset-dialog').showModal();$('reset-cancel').focus();
+}
+$('reset-selected').onclick=()=>openCityReset(regionResetTarget);
+$('reset-city').onclick=()=>{if(mine&&started)openCityReset({region:selectedRegion,uid:selectedSite,revision:serverRevision,name:document.querySelector('.city-name').textContent.split(' · ')[0]});};
+$('reset-cancel').onclick=()=>{if(!resetFlight)$('reset-dialog').close();};
+$('reset-dialog').addEventListener('cancel',event=>{if(resetFlight)event.preventDefault();});
+$('reset-confirm').onclick=async()=>{
+  if(!resetTarget||resetFlight)return;const target=resetTarget;let committed=false;resetFlight=true;
+  $('reset-cancel').disabled=$('reset-confirm').disabled=true;$('reset-status').textContent='Resetting city…';
+  try{
+    const result=await regionClient.reset(target.region,target.uid,target.revision,target.id);
+    if(!result.ok)throw Error(result.code==='stale_revision'?'The city changed in another tab. Close this dialog, refresh the region and confirm again.':result.code||'Reset rejected');
+    committed=true;
+    if(selectedRegion===target.region&&selectedSite===target.uid){
+      draft=[];retryBatch=null;serverRevision=result.revision;accumulator=0;inspectedLotId=null;$('save').textContent='Save city';
+      if(started){openingSite=true;try{await refreshCity();setTool('inspect');}finally{openingSite=false;}}
+    }
+    lastSave=performance.now();$('reset-dialog').close();sound('select');toast('City reset. Your claim is kept.');
+    await regionChoices(true);
+  }catch(error){if(committed){$('reset-dialog').close();toast('City reset. Reload if the fresh city did not appear.');}else $('reset-status').textContent=`Not reset: ${error.message}`;}
+  finally{resetFlight=false;$('reset-cancel').disabled=$('reset-confirm').disabled=false;}
+};
 async function regionChoices(fresh = false) {
   const sequence = ++choiceSequence;
   const regions = await regionClient.regions(fresh),
@@ -289,6 +324,9 @@ async function regionChoices(fresh = false) {
     select.value = previous;
   const update = () => {
     const site = active.sites.find((s) => s.uid === Number(select.value));
+    regionResetTarget=site.mine?{region:selectedRegion,uid:site.uid,revision:site.revision,name:site.name}:null;
+    $("reset-selected").hidden=!site.mine;
+    $("reset-selected").disabled=openingSite;
     $("play").textContent = site.mine
       ? "Continue city"
       : site.claimed
@@ -313,8 +351,7 @@ async function regionChoices(fresh = false) {
   update();
 }
 
-const $ = (id) => document.getElementById(id),
-  tools = ["inspect", "road", "r", "c", "i", "power", "water", "bulldoze", "civic"];
+
 const descriptions = {
   inspect: [
     "Welcome, Mayor.",
@@ -428,6 +465,7 @@ function toast(message) {
 }
 function setTool(next) {
   tool = next;
+  $("auto-demolish-options").hidden=!["road","r","c","i","power","water","civic"].includes(tool)||(shared&&!mine);
   inspectedLotId = null;
   $("unit-toggle").hidden = true;
   drag = null;
@@ -443,7 +481,7 @@ function setTool(next) {
   $("tool-hint").textContent = hint;
   if (tool === "road") updateRoadChoice();
   if (tool === "civic") updateCivicChoice();
-  view?.showGhost(null);
+  view?.showGhost(null);view?.showConstructionGrid(null);
   if (started) sound("select");
 }
 function updateRoadChoice() {
@@ -559,6 +597,15 @@ $("unit-toggle").onclick=()=>{
   else{const result=city.toggleUnit(lot.id);toast(result.message);if(result.ok)void utilitySound(city.unitIsOpen(lot));else sound("alert");view.sync(city);updateHud();}
   inspect(lot);
 };
+$('construction-grid').checked=gridEnabled;
+$('construction-grid').onchange=()=>{gridEnabled=$('construction-grid').checked;localStorage.setItem('simcity-construction-grid',String(gridEnabled));if(!gridEnabled)view?.showConstructionGrid(null);};
+$('auto-demolish').checked=autoDemolish;
+$('auto-demolish').onchange=()=>{autoDemolish=$('auto-demolish').checked;localStorage.setItem('simcity-auto-demolish',String(autoDemolish));constructionPreviewKey='';lastPaint='';view?.showGhost(null);};
+function constructionPlan(point){
+ const key=JSON.stringify([point.x.toFixed(2),point.y.toFixed(2),tool,rotation,civicAssetId,roadEntry,drag?.x,drag?.y,city.revision,city.cash,autoDemolish]);
+ if(key!==constructionPreviewKey){constructionPreviewKey=key;constructionPreviewPlan=tool==='road'?city.roadPlan(drag,point,roadEntry,autoDemolish):city.placementPlan(city.parcel(point,tool,rotation,tool==='civic'?civicAssetId:undefined,true),autoDemolish);}
+ return constructionPreviewPlan;
+}
 function act(point) {
   if (!point || !started) return;
   if(tool==='civic'&&!civicReady){toast('Wait for the building to finish loading.');return;}
@@ -570,7 +617,7 @@ function act(point) {
   if (shared) {
     if (tool === "bulldoze") void sharedCommand({ type: "bulldoze", point });
     else if (tool !== "road") {
-      const lot = city.parcel(point, tool, rotation,tool==='civic'?civicAssetId:undefined),
+      const lot = city.parcel(point, tool, rotation,tool==='civic'?civicAssetId:undefined,true),
         token = lot ? `${lot.x},${lot.y},${tool}${tool==='civic'?','+lot.asset:''}` : "";
       if (token === lastPaint) return;
       lastPaint = token;
@@ -578,6 +625,8 @@ function act(point) {
         type: "plop",
         point,
         category: tool,
+        autoDemolish,
+        alignRoad:true,
         ...(tool==='civic'?{asset:civicAssetId}:{}),
         rotation: ((rotation % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2),
       });
@@ -586,11 +635,11 @@ function act(point) {
   }
   if (tool === "bulldoze") result = city.bulldoze(point);
   else if (tool !== "road") {
-    const lot = city.parcel(point, tool, rotation,tool==='civic'?civicAssetId:undefined);
+    const lot = city.parcel(point, tool, rotation,tool==='civic'?civicAssetId:undefined,true);
     const token = lot ? `${lot.x},${lot.y},${tool}${tool==='civic'?','+lot.asset:''}` : "";
     if (token === lastPaint) return;
     lastPaint = token;
-    result = city.plop(point, tool, rotation,tool==='civic'?civicAssetId:undefined);
+    result = city.plop(point, tool, rotation,tool==='civic'?civicAssetId:undefined,autoDemolish,true);
   }
   if (result) {
     toast(result.message);
@@ -605,13 +654,13 @@ function beginRoad(point) {
 function finishRoad(point) {
   if (!drag || !point) return;
   if (shared) {
-    void sharedCommand({ type: "road", a: drag, b: point, sourceEntry: roadEntry });
+    void sharedCommand({ type: "road", a: drag, b: point, sourceEntry: roadEntry,autoDemolish });
     drag = null;
     padRoad = null;
     view.showGhost(null);
     return;
   }
-  const result = city.road(drag, point, roadEntry);
+  const result = city.road(drag, point, roadEntry,autoDemolish);
   toast(result.message);
   sound(result.ok ? "select" : "alert");
   drag = null;
@@ -653,6 +702,7 @@ canvas.addEventListener("pointercancel", () => {
 });
 canvas.addEventListener("contextmenu", (e) => e.preventDefault());
 window.addEventListener("keydown", (e) => {
+  if($("reset-dialog").open)return;
   if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)||
       (e.target.tagName==='BUTTON'&&['Space','Enter'].includes(e.code))) return;
   if (e.code === "Space") {
@@ -666,6 +716,7 @@ window.addEventListener("keydown", (e) => {
   const k = Number(e.key);
   if (e.key.length === 1 && k >= 0 && k < tools.length) setTool(tools[k]);
   if (e.key === "Escape") setTool("inspect");
+  if(e.code==="KeyG"&&!e.repeat&&started&&["road","r","c","i","power","water","civic"].includes(tool))$("construction-grid").click();
   if (e.code === "KeyM") cycleMapOverlay();
   if (e.code === "KeyQ") { if (tool === "road") cycleRoadChoice(); else if(tool==='civic')cycleCivicChoice(-1); else rotation += Math.PI / 2; }
   if (e.code === "KeyE") { if (tool === "road") cycleRoadChoice(-1); else if(tool==='civic')cycleCivicChoice(); else rotation -= Math.PI / 2; }
@@ -874,6 +925,13 @@ function gamepad(dt) {
     return;
   }
   hadPad = true;
+  if($('reset-dialog').open){
+    if(resetFlight)return;
+    if(input.pressed[1])$('reset-cancel').click();
+    else if(input.pressed[14]||input.pressed[15]){$(document.activeElement===$('reset-confirm')?'reset-cancel':'reset-confirm').focus();}
+    else if(input.pressed[0])$(document.activeElement===$('reset-confirm')?'reset-confirm':'reset-cancel').click();
+    return;
+  }
   if (!started) {
     if (openingSite) return;
     if (shared) {
@@ -894,10 +952,13 @@ function gamepad(dt) {
         select.dispatchEvent(new Event("change"));
       }
     }
+    if(input.pressed[3]&&!$("reset-selected").hidden)$("reset-selected").click();
     if (input.pressed[0] && !$("play").disabled) $("play").click();
     if (input.pressed[2] && !$("preview").disabled) $("preview").click();
     return;
   }
+  if(input.pressed[11]&&mine&&['road','r','c','i','power','water','civic'].includes(tool))$('auto-demolish').click();
+  if(input.pressed[10]&&mine){$("reset-city").click();return;}
   const [lx, ly, rx, ry] = input.axes;
   mouse.x = Math.max(12, Math.min(innerWidth - 12, mouse.x + lx * dt * 580));
   mouse.y = Math.max(70, Math.min(innerHeight - 140, mouse.y + ly * dt * 580));
@@ -969,7 +1030,7 @@ function frame(now) {
     view.render();
     return;
   }
-  if (started && !$("help-dialog").open) {
+  if (started && !$("help-dialog").open&&!$("reset-dialog").open&&!resetFlight) {
     view.pan(
       ((keys.has("KeyD") ? 1 : 0) - (keys.has("KeyA") ? 1 : 0)) * dt * 240,
       ((keys.has("KeyW") ? 1 : 0) - (keys.has("KeyS") ? 1 : 0)) * dt * 240,
@@ -985,13 +1046,16 @@ function frame(now) {
       ticks++;
     }
     const point = tool !== "inspect" && (mouseOverCanvas||hadPad) ? view.worldAt(mouse.x, mouse.y) : null;
+    view.showConstructionGrid(point&&gridEnabled&&["road","r","c","i","power","water","civic"].includes(tool)?constructionFrame(tool==='road'?null:nearestOnRoad(point,city.roads)):null,point);
     if (point) {
       if (tool === "road" && drag && !drag.painting) {
-        const endpoints=city.roadEndpoints(drag,point);
-        view.showGhost(null, true, endpoints ? {...endpoints,width:city.roadWidth({sourceEntry:roadEntry})} : null);
+        const plan=constructionPlan(point),endpoints=city.roadEndpoints(drag,point);
+        view.showGhost(null,plan.ok,endpoints?{...endpoints,width:city.roadWidth({sourceEntry:roadEntry})}:null,plan.ok?plan:null);
+        if($('tool-hint').textContent!==plan.message)$('tool-hint').textContent=plan.message;
       } else if (["r", "c", "i", "power", "water", "civic"].includes(tool)) {
-        const lot = city.parcel(point, tool, rotation,tool==='civic'?civicAssetId:undefined);
-        view.showGhost(tool==='civic'&&!civicReady?null:lot, !city.canPlace(lot));
+        const plan=constructionPlan(point),lot=plan.lot;
+        view.showGhost(tool==='civic'&&!civicReady?null:lot,plan.ok,null,plan.ok?plan:null);
+        if($('tool-hint').textContent!==plan.message)$('tool-hint').textContent=plan.message;
       } else view.showGhost(null);
     } else view.showGhost(null);
     if (autosaveEnabled && now - lastSave >= AUTOSAVE_MS) {
@@ -1003,6 +1067,7 @@ function frame(now) {
       lastSave = now;
     }
   }
+  if(!started||$("help-dialog").open||$("reset-dialog").open){view.showConstructionGrid(null);view.showGhost(null);}
   view.sync(city);
   const entrance = view.controls.target
     .clone()

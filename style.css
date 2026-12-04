@@ -656,3 +656,16 @@ label[for="map-overlay"] { display: block; margin-top: 14px; margin-bottom: 5px;
   .toolbar kbd { display:none; }
   #building-thumbnail { width:64px; height:64px; }
 }
+
+.reset-actions { display:flex; gap:12px; flex-wrap:wrap; }
+#reset-confirm { background:#8a302b; color:white; }
+#reset-status { min-height:1.6em; }
+
+#start { z-index:10; }
+@media(max-width:560px){
+  header { height:64px; gap:4px; padding:6px; }
+  header > img { width:72px; flex-shrink:0; }
+  .header-actions { flex:1; min-width:0; margin-left:0; flex-wrap:wrap; justify-content:flex-end; gap:3px; }
+  .header-actions > label { flex-basis:100%; text-align:right; font-size:10px; }
+  .header-actions button { font-size:9px; padding:6px 4px; }
+}

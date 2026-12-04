@@ -29,6 +29,7 @@
           "./src/region-view.js": "./src/region-view.js?v=__SIMCITY_BUILD__",
           "./src/lot-material.js": "./src/lot-material.js?v=__SIMCITY_BUILD__",
           "./src/sim-clock.js": "./src/sim-clock.js?v=__SIMCITY_BUILD__",
+          "./src/construction-grid.js": "./src/construction-grid.js?v=__SIMCITY_BUILD__",
           "./src/road-network.js": "./src/road-network.js?v=__SIMCITY_BUILD__",
           "./src/highways.js": "./src/highways.js?v=__SIMCITY_BUILD__",
           "./src/highway-geometry.js": "./src/highway-geometry.js?v=__SIMCITY_BUILD__",
@@ -54,11 +55,12 @@
       <header>
         <img src="./assets/ui/logo.png" alt="SimCity" /><span class="city-name"
           >New city</span
-        ><span class="build">Multiplayer development · 0.2.34</span>
+        ><span class="build">Multiplayer development · 0.2.35</span>
         <div class="header-actions">
           <label><input id="autosave" type="checkbox" /> Autosave (5 min)</label
           ><button id="save">Save city</button
           ><button id="load">Load city</button
+          ><button id="reset-city" hidden>Reset city</button
           ><button id="help" aria-label="Controls and build information">
             Help</button
           ><button id="mute" aria-pressed="false">Sound on</button>
@@ -86,6 +88,8 @@
           beside it.
         </p>
         <div class="hint" id="tool-hint">Drag roads · Click or paint zones</div>
+        <div id="auto-demolish-options" hidden><label><input id="construction-grid" type="checkbox" checked /> Snapping grid (G)</label><br /><label class="auto-demolish-option"><input id="auto-demolish" type="checkbox" /> Auto-demolish</label>
+        <p class="small">Clear red-highlighted lots or road segments. No refund. Entrance protected.</p></div>
         <button id="unit-toggle" hidden type="button" aria-pressed="false">Shut down</button>
         <small class="unit-toggle-note">Stops utility supply. Maintenance charges currently stay unchanged.</small>
         <div id="road-options" hidden>
@@ -218,6 +222,7 @@
           >
             Preview site
           </button>
+          <button id="reset-selected" hidden type="button">Reset my city</button>
           <p class="small">
             Original sound effects are on. Start unlocks browser audio.<br />No
             emulator or local game files are needed to play.
@@ -225,6 +230,13 @@
           <p id="loading-error" role="alert"></p>
         </section>
       </div>
+      <dialog id="reset-dialog" aria-labelledby="reset-heading" aria-describedby="reset-description">
+        <h2 id="reset-heading">Start this city over?</h2>
+        <p id="reset-description">This permanently removes saved buildings, zones and city roads, and discards unsaved changes. Original terrain, entrance roads and starting funds will be restored. You keep your city claim. Other cities are unaffected.</p>
+        <p id="reset-status" role="status" aria-live="polite"></p>
+        <div class="reset-actions"><button id="reset-cancel" type="button" autofocus>Keep city</button><button id="reset-confirm" type="button">Reset city permanently</button></div>
+        <p class="small">Controller: left/right chooses · A confirms the focused button · B cancels.</p>
+      </dialog>
       <dialog id="help-dialog">
         <h2 id="help-heading" tabindex="-1">Build your city</h2>
         <p>
@@ -236,7 +248,7 @@
           <dt>Mouse</dt>
           <dd>
             Left click / drag: build. Right drag: pan. Middle drag: orbit.
-            Wheel: zoom.
+            Wheel: zoom. G: construction grid. Buildings align to nearby roads; R rotates civic buildings in quarter turns.
           </dd>
           <dt>Keyboard</dt>
           <dd>
@@ -248,8 +260,8 @@
             Left/right D-pad: map view. Left stick: cursor. Right stick: pan.
             A: inspect / place / start road, A again: end road. B: cancel.
             X: road type / rotation; while inspecting a utility, switch it on/off.
-            LB / RB: tools. D-pad up / down: zoom.
-            On the region screen, X previews a site without claiming it. Start:
+            LB / RB: tools. D-pad up / down: zoom. L3: reset your city (confirmation). R3: toggle auto-demolish while constructing.
+            On the region screen, X previews a site without claiming it; Y opens reset for your selected city. Start:
             pause your city. Back: Help. Y: save city. In Help, A / B closes, up
             / down scrolls and left / right adjusts effects volume.
           </dd>

@@ -64,6 +64,11 @@ export class RegionClient extends EventTarget {
   claim(region, uid) {
     return this.request(`${this.path(region, uid)}/claim`, {});
   }
+  async reset(region,uid,revision,id=crypto.randomUUID()){
+    const result=await this.request(`${this.path(region,uid)}/reset`,{revision,id,confirm:true});
+    if(result.ok){const key=this.path(region,uid);this.snapshots.delete(key);this.sequences.set(key,(this.sequences.get(key)||0)+1);this.regionCache=null;}
+    return result;
+  }
   command(region, uid, revision, command, id = crypto.randomUUID()) {
     return this.request(`${this.path(region, uid)}/commands`, {
       ...command,

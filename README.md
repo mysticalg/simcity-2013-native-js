@@ -1,4 +1,5 @@
 # SimCity (2013) â€” native browser reconstruction
+Version 0.2.35 adds owner city reset, optional construction auto-demolish, road-aligned building placement and a bounded snapping grid. Reset is available from the region screen even when a city cannot load. [Controls and limits](docs/construction-tools.md).
 Version 0.2.34 opens street/avenue junctions using the same graph as road connectivity, removing curbs, medians and lane stripes through at-grade joins. Existing city roads benefit on reload. Native turn lanes, signals and grade-separated crossings remain unfinished. [Junction repair and limits](docs/road-junctions.md).
 Version 0.2.33 restores original normal-atlas coverage for lot bases, blending partial coverage over the rendered terrain. Native lawn colouring and SDF-base mode selection remain unfinished. [Source and verification](docs/original-lot-coverage.md).
 Version 0.2.32 executes the original base-game fire-truck create/load pair through an explicit registered-handler handoff. Earlier station gates, actual routing/motion and fire service operation remain unfinished. [Source and limits](docs/original-service-dispatch.md).

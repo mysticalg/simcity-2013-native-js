@@ -214,7 +214,7 @@ export async function createRegionServer({
             ),
         );
       const match = path.match(
-        /^\/api\/regions\/([a-z0-9-]+)\/cities\/(\d+)(?:\/(claim|commands))?$/,
+        /^\/api\/regions\/([a-z0-9-]+)\/cities\/(\d+)(?:\/(claim|commands|reset))?$/,
       );
       if (!match) return send(res, 404, { error: "not_found" });
       const [, regionId, uidString, action] = match,
@@ -253,7 +253,7 @@ export async function createRegionServer({
         }
         return send(res, 200, result);
       }
-      if (action !== "commands") return send(res, 404, { error: "not_found" });
+      if (!["commands","reset"].includes(action)) return send(res, 404, { error: "not_found" });
       let body = "";
       for await (const chunk of req) {
         body += chunk;
@@ -261,6 +261,13 @@ export async function createRegionServer({
           return send(res, 413, { error: "body_too_large" });
       }
       const command = JSON.parse(body);
+      if(action==='reset'){
+        if(command?.confirm!==true||!Number.isSafeInteger(command.revision)||command.revision<0)throw Error('invalid_command');
+        // Do not parse/restore the old save: this route must recover broken cities.
+        const result=store.edit(regionId,uid,session.guest,command.revision,command.id,()=>({state:makeCity(null,uid,regionId).serialize(),result:{ok:true}}));
+        if(result.ok)notify({type:'city_changed',region:regionId,uid,revision:result.revision});
+        return send(res,200,result);
+      }
       const result = store.edit(
         regionId,
         uid,
@@ -280,6 +287,7 @@ export async function createRegionServer({
           let result,
             totalTicks = 0;
           for (const command of actions) {
+            if((command.autoDemolish!==undefined&&typeof command.autoDemolish!=="boolean")||(command.alignRoad!==undefined&&typeof command.alignRoad!=="boolean"))throw Error("invalid_command");
             switch (command.type) {
               case "ticks":
                 if (
@@ -294,7 +302,7 @@ export async function createRegionServer({
               case "road":
                 if (!point(command.a) || !point(command.b))
                   throw Error("invalid_command");
-                result = city.road(command.a, command.b, command.sourceEntry);
+                result = city.road(command.a, command.b, command.sourceEntry,command.autoDemolish===true);
                 break;
               case "plop":
                 if (
@@ -312,6 +320,8 @@ export async function createRegionServer({
                   command.category,
                   command.rotation,
                   command.asset,
+                  command.autoDemolish===true,
+                  command.alignRoad===true,
                 );
                 break;
               case "toggle":
