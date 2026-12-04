@@ -1,0 +1,6921 @@
+{
+  "routine": "00720a60",
+  "cachedPathLookup": "0071e1e0",
+  "sourceExecutableSha256": "4e5f136a7bf58a52c4b97ed9c9a615a118d4a696e13aa8caa6a0a51fd4516d35",
+  "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+  "scope": "Complete original lane-choice routine with actual cached-route lookup, synthetic native road/style/path-state records and no helper hooks. Original route transition byte is preserved without guessing maneuver names.",
+  "cases": [
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 5,
+        "transition": 0,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 0,
+          "flags": 227
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 48
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 127,
+        "routeIndex": 0,
+        "transition": 1,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 3,
+          "flags": 174
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 222
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 5,
+        "transition": 2,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 5,
+          "flags": 192
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 89
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 5,
+        "transition": 3,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 5,
+          "flags": 181
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 120
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -2,
+        "routeIndex": 10,
+        "transition": 0,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 1,
+          "flags": 186
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 151
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 127,
+        "routeIndex": 1,
+        "transition": 1,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 3,
+          "flags": 165
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 197
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 12,
+        "transition": 2,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 3,
+          "flags": 159
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 90
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 5,
+        "transition": 3,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 2,
+          "flags": 0
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 217
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 5,
+        "transition": 0,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 8,
+          "flags": 192
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 102
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 5,
+        "transition": 1,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 5,
+          "flags": 248
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 16
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -2,
+        "routeIndex": 11,
+        "transition": 2,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 5,
+          "flags": 58
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 27
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -128,
+        "routeIndex": 10,
+        "transition": 3,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 0,
+          "flags": 230
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 204
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 10,
+        "transition": 0,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 3,
+          "flags": 18
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 187
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 1,
+        "routeIndex": 12,
+        "transition": 1,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 8,
+          "flags": 91
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 194
+        }
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "lane": 127,
+        "routeIndex": 5,
+        "transition": 2,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 0,
+          "flags": 137
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 217
+        }
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 12,
+        "transition": 3,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 0,
+          "flags": 176
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 81
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -128,
+        "routeIndex": 10,
+        "transition": 0,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 3,
+          "flags": 141
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 32
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 127,
+        "routeIndex": 1,
+        "transition": 1,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 2,
+          "flags": 254
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 106
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 1,
+        "routeIndex": 1,
+        "transition": 2,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 3,
+          "flags": 2
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 179
+        }
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 1,
+        "transition": 3,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 1,
+          "flags": 116
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 12
+        }
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "lane": 6,
+        "routeIndex": 11,
+        "transition": 0,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 4,
+          "flags": 253
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 226
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 127,
+        "routeIndex": 10,
+        "transition": 1,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 2,
+          "flags": 19
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 128
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 11,
+        "transition": 2,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 2,
+          "flags": 91
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 189
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 1,
+        "routeIndex": 0,
+        "transition": 3,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 4,
+          "flags": 125
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 229
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 127,
+        "routeIndex": 1,
+        "transition": 0,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 0,
+          "flags": 194
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 56
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 1,
+        "routeIndex": 1,
+        "transition": 1,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 3,
+          "flags": 215
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 94
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": 6,
+        "routeIndex": 10,
+        "transition": 2,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 1,
+          "flags": 61
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 239
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 11,
+        "transition": 3,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 4,
+          "flags": 83
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 250
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 127,
+        "routeIndex": 11,
+        "transition": 0,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 1,
+          "flags": 116
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 185
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 1,
+        "routeIndex": 1,
+        "transition": 1,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 0,
+          "flags": 88
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 127
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 10,
+        "transition": 2,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 8,
+          "flags": 148
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 141
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 11,
+        "transition": 3,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 3,
+          "flags": 78
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 40
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 127,
+        "routeIndex": 5,
+        "transition": 0,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 4,
+          "flags": 250
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 22
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 1,
+        "transition": 1,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 5,
+          "flags": 91
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 46
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 1,
+        "routeIndex": 1,
+        "transition": 2,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 8,
+          "flags": 132
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 79
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -2,
+        "routeIndex": 11,
+        "transition": 3,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 4,
+          "flags": 242
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 202
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -2,
+        "routeIndex": 11,
+        "transition": 0,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 0,
+          "flags": 209
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 50
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 1,
+        "transition": 1,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 8,
+          "flags": 35
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 230
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 0,
+        "transition": 2,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 8,
+          "flags": 254
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 180
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -2,
+        "routeIndex": 1,
+        "transition": 3,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 4,
+          "flags": 103
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 242
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 1,
+        "transition": 0,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 0,
+          "flags": 47
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 29
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 12,
+        "transition": 1,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 5,
+          "flags": 188
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 14
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": 6,
+        "routeIndex": 10,
+        "transition": 2,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 1,
+          "flags": 133
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 137
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 12,
+        "transition": 3,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 2,
+          "flags": 227
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 205
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 0,
+        "transition": 0,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 0,
+          "flags": 227
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 174
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 0,
+        "transition": 1,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 5,
+          "flags": 120
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 34
+        }
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 10,
+        "transition": 2,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 4,
+          "flags": 227
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 236
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 1,
+        "routeIndex": 10,
+        "transition": 3,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 4,
+          "flags": 71
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 25
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -128,
+        "routeIndex": 12,
+        "transition": 0,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 1,
+          "flags": 102
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 0
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 127,
+        "routeIndex": 11,
+        "transition": 1,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 5,
+          "flags": 240
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 165
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": -2,
+        "routeIndex": 11,
+        "transition": 2,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 8,
+          "flags": 42
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 20
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 6,
+        "routeIndex": 10,
+        "transition": 3,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 2,
+          "flags": 106
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 40
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 12,
+        "transition": 0,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 2,
+          "flags": 4
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 248
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 1,
+        "routeIndex": 1,
+        "transition": 1,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 1,
+          "flags": 135
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 215
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 1,
+        "transition": 2,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 3,
+          "flags": 64
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 5
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 12,
+        "transition": 3,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 0,
+          "flags": 45
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 227
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 1,
+        "routeIndex": 10,
+        "transition": 0,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 1,
+          "flags": 201
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 145
+        }
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 11,
+        "transition": 1,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 3,
+          "flags": 62
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 72
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 1,
+        "transition": 2,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 0,
+          "flags": 96
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 52
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 0,
+        "transition": 3,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 0,
+          "flags": 241
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 95
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 0,
+        "transition": 0,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 3,
+          "flags": 226
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 172
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 5,
+        "transition": 1,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 3,
+          "flags": 112
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 222
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 127,
+        "routeIndex": 10,
+        "transition": 2,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 1,
+          "flags": 228
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 89
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 0,
+        "transition": 3,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 8,
+          "flags": 89
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 34
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 1,
+        "transition": 0,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 5,
+          "flags": 33
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 232
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": -128,
+        "routeIndex": 1,
+        "transition": 1,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 4,
+          "flags": 22
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 6
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 11,
+        "transition": 2,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 3,
+          "flags": 235
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 100
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -128,
+        "routeIndex": 1,
+        "transition": 3,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 0,
+          "flags": 173
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 38
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 0,
+        "transition": 0,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 2,
+          "flags": 121
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 255
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 1,
+        "transition": 1,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 1,
+          "flags": 43
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 114
+        }
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 1,
+        "transition": 2,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 8,
+          "flags": 140
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 43
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 10,
+        "transition": 3,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 5,
+          "flags": 232
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 28
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 12,
+        "transition": 0,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 1,
+          "flags": 221
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 209
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 11,
+        "transition": 1,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 8,
+          "flags": 123
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 113
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 127,
+        "routeIndex": 10,
+        "transition": 2,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 4,
+          "flags": 181
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 245
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": -2,
+        "routeIndex": 5,
+        "transition": 3,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 5,
+          "flags": 86
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 174
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 12,
+        "transition": 0,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 5,
+          "flags": 106
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 63
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": -2,
+        "routeIndex": 1,
+        "transition": 1,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 2,
+          "flags": 238
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 128
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -128,
+        "routeIndex": 1,
+        "transition": 2,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 5,
+          "flags": 174
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 172
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 0,
+        "transition": 3,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 2,
+          "flags": 202
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 111
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 11,
+        "transition": 0,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 5,
+          "flags": 223
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 122
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": -2,
+        "routeIndex": 10,
+        "transition": 1,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 3,
+          "flags": 64
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 134
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 1,
+        "transition": 2,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 1,
+          "flags": 102
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 192
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -128,
+        "routeIndex": 0,
+        "transition": 3,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 2,
+          "flags": 139
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 203
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 10,
+        "transition": 0,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 3,
+          "flags": 35
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 145
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 1,
+        "routeIndex": 1,
+        "transition": 1,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 3,
+          "flags": 171
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 151
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 12,
+        "transition": 2,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 8,
+          "flags": 60
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 11
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 5,
+        "transition": 3,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 3,
+          "flags": 224
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 27
+        }
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "lane": 127,
+        "routeIndex": 1,
+        "transition": 0,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 0,
+          "flags": 168
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 234
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": -2,
+        "routeIndex": 10,
+        "transition": 1,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 2,
+          "flags": 216
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 95
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 10,
+        "transition": 2,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 4,
+          "flags": 216
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 230
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 11,
+        "transition": 3,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 4,
+          "flags": 81
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 221
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 0,
+        "transition": 0,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 8,
+          "flags": 160
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 52
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": -2,
+        "routeIndex": 5,
+        "transition": 1,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 2,
+          "flags": 203
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 232
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 1,
+        "routeIndex": 0,
+        "transition": 2,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 2,
+          "flags": 24
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 68
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -128,
+        "routeIndex": 0,
+        "transition": 3,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 5,
+          "flags": 247
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 38
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 1,
+        "routeIndex": 10,
+        "transition": 0,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 4,
+          "flags": 46
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 135
+        }
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 11,
+        "transition": 1,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 4,
+          "flags": 20
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 71
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 0,
+        "transition": 2,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 5,
+          "flags": 217
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 97
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 12,
+        "transition": 3,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 8,
+          "flags": 68
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 177
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 1,
+        "transition": 0,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 0,
+          "flags": 145
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 45
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 5,
+        "transition": 1,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 4,
+          "flags": 95
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 137
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 10,
+        "transition": 2,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 2,
+          "flags": 38
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 72
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 1,
+        "routeIndex": 11,
+        "transition": 3,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 1,
+          "flags": 48
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 195
+        }
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 10,
+        "transition": 0,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 2,
+          "flags": 16
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 6
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 0,
+        "transition": 1,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 1,
+          "flags": 175
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 189
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 127,
+        "routeIndex": 1,
+        "transition": 2,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 5,
+          "flags": 248
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 192
+        }
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "lane": -2,
+        "routeIndex": 10,
+        "transition": 3,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 1,
+          "flags": 246
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 84
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 10,
+        "transition": 0,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 5,
+          "flags": 102
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 20
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 1,
+        "routeIndex": 5,
+        "transition": 1,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 1,
+          "flags": 202
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 246
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": -128,
+        "routeIndex": 1,
+        "transition": 2,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 2,
+          "flags": 79
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 0
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 12,
+        "transition": 3,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 5,
+          "flags": 150
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 166
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 10,
+        "transition": 0,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 3,
+          "flags": 178
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 145
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": -128,
+        "routeIndex": 5,
+        "transition": 1,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 1,
+          "flags": 126
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 124
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 11,
+        "transition": 2,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 5,
+          "flags": 122
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 220
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 5,
+        "transition": 3,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 8,
+          "flags": 59
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 204
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 10,
+        "transition": 0,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 1,
+          "flags": 208
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 119
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": -2,
+        "routeIndex": 0,
+        "transition": 1,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 8,
+          "flags": 146
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 144
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 10,
+        "transition": 2,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 3,
+          "flags": 18
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 3
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -128,
+        "routeIndex": 12,
+        "transition": 3,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 4,
+          "flags": 187
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 60
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 12,
+        "transition": 0,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 4,
+          "flags": 107
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 187
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": -2,
+        "routeIndex": 5,
+        "transition": 1,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 4,
+          "flags": 185
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 154
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 1,
+        "transition": 2,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 2,
+          "flags": 1
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 78
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 1,
+        "routeIndex": 10,
+        "transition": 3,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 1,
+          "flags": 197
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 17
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 6,
+        "routeIndex": 0,
+        "transition": 0,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 5,
+          "flags": 97
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 218
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": -128,
+        "routeIndex": 10,
+        "transition": 1,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 8,
+          "flags": 155
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 13
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 0,
+        "transition": 2,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 4,
+          "flags": 59
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 225
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 6,
+        "routeIndex": 10,
+        "transition": 3,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 3,
+          "flags": 38
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 93
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 1,
+        "routeIndex": 0,
+        "transition": 0,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 0,
+          "flags": 57
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 231
+        }
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 0,
+        "transition": 1,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 2,
+          "flags": 215
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 55
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 6,
+        "routeIndex": 1,
+        "transition": 2,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 2,
+          "flags": 79
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 117
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 6,
+        "routeIndex": 1,
+        "transition": 3,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 0,
+          "flags": 45
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 151
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": -128,
+        "routeIndex": 11,
+        "transition": 0,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 2,
+          "flags": 234
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 176
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -2,
+        "routeIndex": 1,
+        "transition": 1,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 2,
+          "flags": 146
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 111
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 5,
+        "transition": 2,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 1,
+          "flags": 250
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 126
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 5,
+        "transition": 3,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 5,
+          "flags": 111
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 160
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 11,
+        "transition": 0,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 4,
+          "flags": 47
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 254
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 5,
+        "transition": 1,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 0,
+          "flags": 67
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 51
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 1,
+        "routeIndex": 12,
+        "transition": 2,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 8,
+          "flags": 81
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 254
+        }
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 5,
+        "transition": 3,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 3,
+          "flags": 98
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 1
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 11,
+        "transition": 0,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 2,
+          "flags": 62
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 121
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 1,
+        "transition": 1,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 4,
+          "flags": 2
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 169
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 0,
+        "transition": 2,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 1,
+          "flags": 194
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 170
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": 6,
+        "routeIndex": 12,
+        "transition": 3,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 0,
+          "flags": 142
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 7
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 11,
+        "transition": 0,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 3,
+          "flags": 201
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 96
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 12,
+        "transition": 1,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 4,
+          "flags": 169
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 118
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 10,
+        "transition": 2,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 8,
+          "flags": 169
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 88
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 11,
+        "transition": 3,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 2,
+          "flags": 125
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 244
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 0,
+        "transition": 0,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 8,
+          "flags": 159
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 160
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 12,
+        "transition": 1,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 4,
+          "flags": 160
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 223
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 1,
+        "transition": 2,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 8,
+          "flags": 95
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 187
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 11,
+        "transition": 3,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 0,
+          "flags": 252
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 190
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -2,
+        "routeIndex": 1,
+        "transition": 0,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 8,
+          "flags": 183
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 73
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 10,
+        "transition": 1,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 8,
+          "flags": 103
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 184
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 0,
+        "transition": 2,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 8,
+          "flags": 194
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 1
+        }
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 0,
+        "transition": 3,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 4,
+          "flags": 72
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 69
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 127,
+        "routeIndex": 10,
+        "transition": 0,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 8,
+          "flags": 140
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 82
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 5,
+        "transition": 1,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 4,
+          "flags": 173
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 11
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": 1,
+        "routeIndex": 1,
+        "transition": 2,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 3,
+          "flags": 118
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 96
+        }
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 1,
+        "transition": 3,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 8,
+          "flags": 234
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 119
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 5,
+        "transition": 0,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 1,
+          "flags": 169
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 242
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 11,
+        "transition": 1,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 4,
+          "flags": 29
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 83
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 6,
+        "routeIndex": 1,
+        "transition": 2,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 5,
+          "flags": 219
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 175
+        }
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "lane": -128,
+        "routeIndex": 0,
+        "transition": 3,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 1,
+          "flags": 210
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 124
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 6,
+        "routeIndex": 1,
+        "transition": 0,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 5,
+          "flags": 220
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 127
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 5,
+        "transition": 1,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 5,
+          "flags": 122
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 19
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 1,
+        "routeIndex": 11,
+        "transition": 2,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 8,
+          "flags": 66
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 165
+        }
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "lane": -2,
+        "routeIndex": 5,
+        "transition": 3,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 8,
+          "flags": 246
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 110
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -128,
+        "routeIndex": 5,
+        "transition": 0,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 8,
+          "flags": 28
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 191
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 1,
+        "transition": 1,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 8,
+          "flags": 41
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 139
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 1,
+        "routeIndex": 5,
+        "transition": 2,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 3,
+          "flags": 174
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 93
+        }
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 0,
+        "transition": 3,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 3,
+          "flags": 173
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 185
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 127,
+        "routeIndex": 11,
+        "transition": 0,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 4,
+          "flags": 249
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 166
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 10,
+        "transition": 1,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 1,
+          "flags": 197
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 59
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -128,
+        "routeIndex": 0,
+        "transition": 2,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 3,
+          "flags": 132
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 118
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 6,
+        "routeIndex": 10,
+        "transition": 3,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 3,
+          "flags": 0
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 235
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 1,
+        "transition": 0,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 0,
+          "flags": 13
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 123
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 127,
+        "routeIndex": 1,
+        "transition": 1,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 4,
+          "flags": 113
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 188
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": -128,
+        "routeIndex": 12,
+        "transition": 2,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 0,
+          "flags": 60
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 20
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 11,
+        "transition": 3,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 5,
+          "flags": 201
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 92
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": -2,
+        "routeIndex": 11,
+        "transition": 0,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 5,
+          "flags": 131
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 30
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 12,
+        "transition": 1,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 3,
+          "flags": 245
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 216
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 10,
+        "transition": 2,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 1,
+          "flags": 52
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 186
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 11,
+        "transition": 3,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 2,
+          "flags": 88
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 150
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 1,
+        "transition": 0,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 2,
+          "flags": 65
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 220
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 0,
+        "transition": 1,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 2,
+          "flags": 131
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 130
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -128,
+        "routeIndex": 10,
+        "transition": 2,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 1,
+          "flags": 210
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 112
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -128,
+        "routeIndex": 0,
+        "transition": 3,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 0,
+          "flags": 215
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 208
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 12,
+        "transition": 0,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 8,
+          "flags": 45
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 234
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -2,
+        "routeIndex": 11,
+        "transition": 1,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 1,
+          "flags": 228
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 151
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 1,
+        "transition": 2,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 1,
+          "flags": 249
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 252
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -2,
+        "routeIndex": 11,
+        "transition": 3,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 5,
+          "flags": 20
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 221
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 10,
+        "transition": 0,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 8,
+          "flags": 204
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 211
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 1,
+        "transition": 1,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 0,
+          "flags": 19
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 32
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 10,
+        "transition": 2,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 2,
+          "flags": 235
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 57
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -2,
+        "routeIndex": 10,
+        "transition": 3,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 2,
+          "flags": 191
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 196
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -128,
+        "routeIndex": 1,
+        "transition": 0,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 4,
+          "flags": 17
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 246
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 127,
+        "routeIndex": 10,
+        "transition": 1,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 5,
+          "flags": 151
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 178
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 1,
+        "transition": 2,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 0,
+          "flags": 4
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 102
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 11,
+        "transition": 3,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 0,
+          "flags": 235
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 135
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 127,
+        "routeIndex": 1,
+        "transition": 0,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 4,
+          "flags": 74
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 10
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 5,
+        "transition": 1,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 3,
+          "flags": 142
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 168
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 127,
+        "routeIndex": 11,
+        "transition": 2,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 0,
+          "flags": 85
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 206
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 0,
+        "transition": 3,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 4,
+          "flags": 157
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 115
+        }
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "lane": -128,
+        "routeIndex": 0,
+        "transition": 0,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 5,
+          "flags": 80
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 133
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 11,
+        "transition": 1,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 3,
+          "flags": 81
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 29
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 12,
+        "transition": 2,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 8,
+          "flags": 103
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 60
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": -128,
+        "routeIndex": 1,
+        "transition": 3,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 2,
+          "flags": 212
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 216
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 0,
+        "transition": 0,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 1,
+          "flags": 66
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 199
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 11,
+        "transition": 1,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 4,
+          "flags": 140
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 126
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 12,
+        "transition": 2,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 3,
+          "flags": 85
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 134
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 10,
+        "transition": 3,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 5,
+          "flags": 9
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 164
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 0,
+        "transition": 0,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 5,
+          "flags": 183
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 33
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 1,
+        "routeIndex": 10,
+        "transition": 1,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 0,
+          "flags": 163
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 179
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 10,
+        "transition": 2,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 1,
+          "flags": 181
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 2
+        }
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 5,
+        "transition": 3,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 8,
+          "flags": 57
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 59
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 0,
+        "transition": 0,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 5,
+          "flags": 208
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 161
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 12,
+        "transition": 1,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 4,
+          "flags": 76
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 83
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 12,
+        "transition": 2,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 4,
+          "flags": 155
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 225
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 0,
+        "transition": 3,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 3,
+          "flags": 5
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 108
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 1,
+        "transition": 0,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 5,
+          "flags": 39
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 123
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 12,
+        "transition": 1,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 4,
+          "flags": 133
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 246
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 1,
+        "transition": 2,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 8,
+          "flags": 150
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 232
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 6,
+        "routeIndex": 12,
+        "transition": 3,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 2,
+          "flags": 80
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 76
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": -128,
+        "routeIndex": 1,
+        "transition": 0,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 0,
+          "flags": 97
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 0
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 1,
+        "routeIndex": 1,
+        "transition": 1,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 1,
+          "flags": 189
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 247
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": 1,
+        "routeIndex": 5,
+        "transition": 2,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 5,
+          "flags": 84
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 86
+        }
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "lane": 6,
+        "routeIndex": 12,
+        "transition": 3,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 2,
+          "flags": 210
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 213
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 0,
+        "transition": 0,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 3,
+          "flags": 14
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 92
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -2,
+        "routeIndex": 5,
+        "transition": 1,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 1,
+          "flags": 144
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 97
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 10,
+        "transition": 2,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 8,
+          "flags": 151
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 72
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 5,
+        "transition": 3,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 1,
+          "flags": 253
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 136
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 12,
+        "transition": 0,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 8,
+          "flags": 251
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 236
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 5,
+        "transition": 1,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 0,
+          "flags": 46
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 58
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 1,
+        "transition": 2,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 3,
+          "flags": 127
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 188
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 0,
+        "transition": 3,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 8,
+          "flags": 204
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 168
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 1,
+        "transition": 0,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 2,
+          "flags": 136
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 62
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 6,
+        "routeIndex": 11,
+        "transition": 1,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 8,
+          "flags": 11
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 57
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 1,
+        "transition": 2,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 1,
+          "flags": 23
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 55
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 11,
+        "transition": 3,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 4,
+          "flags": 5
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 144
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -2,
+        "routeIndex": 11,
+        "transition": 0,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 8,
+          "flags": 233
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 255
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 11,
+        "transition": 1,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 8,
+          "flags": 63
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 107
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 10,
+        "transition": 2,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 3,
+          "flags": 20
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 91
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 127,
+        "routeIndex": 12,
+        "transition": 3,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 4,
+          "flags": 191
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 242
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 5,
+        "transition": 0,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 2,
+          "flags": 249
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 199
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -128,
+        "routeIndex": 12,
+        "transition": 1,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 0,
+          "flags": 72
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 228
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 127,
+        "routeIndex": 10,
+        "transition": 2,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 5,
+          "flags": 85
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 24
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 6,
+        "routeIndex": 10,
+        "transition": 3,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 3,
+          "flags": 128
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 52
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": -128,
+        "routeIndex": 5,
+        "transition": 0,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 8,
+          "flags": 184
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 86
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 12,
+        "transition": 1,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 4,
+          "flags": 137
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 14
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 0,
+        "transition": 2,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 3,
+          "flags": 27
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 166
+        }
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 10,
+        "transition": 3,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 1,
+          "flags": 241
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 12
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 11,
+        "transition": 0,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 4,
+          "flags": 193
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 120
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 127,
+        "routeIndex": 11,
+        "transition": 1,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 4,
+          "flags": 78
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 18
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 6,
+        "routeIndex": 0,
+        "transition": 2,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 3,
+          "flags": 165
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 214
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 127,
+        "routeIndex": 10,
+        "transition": 3,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 2,
+          "flags": 229
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 239
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 5,
+        "transition": 140,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 0,
+          "flags": 41
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 25
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 12,
+        "transition": 87,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 5,
+          "flags": 1
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 99
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 6,
+        "routeIndex": 0,
+        "transition": 237,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 4,
+          "flags": 20
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 222
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 1,
+        "transition": 196,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 5,
+          "flags": 149
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 41
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 127,
+        "routeIndex": 0,
+        "transition": 3,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 0,
+          "flags": 146
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 169
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 5,
+        "transition": 209,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 3,
+          "flags": 148
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 229
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 1,
+        "routeIndex": 0,
+        "transition": 133,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 8,
+          "flags": 197
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 161
+        }
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "lane": -2,
+        "routeIndex": 1,
+        "transition": 182,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 5,
+          "flags": 143
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 231
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -128,
+        "routeIndex": 5,
+        "transition": 79,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 3,
+          "flags": 225
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 240
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 5,
+        "transition": 206,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 8,
+          "flags": 90
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 64
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 12,
+        "transition": 96,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 5,
+          "flags": 7
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 86
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 1,
+        "routeIndex": 1,
+        "transition": 89,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 5,
+          "flags": 141
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 252
+        }
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 12,
+        "transition": 121,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 5,
+          "flags": 153
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 101
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 12,
+        "transition": 8,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 1,
+          "flags": 135
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 167
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 10,
+        "transition": 55,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 3,
+          "flags": 152
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 58
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": 127,
+        "routeIndex": 1,
+        "transition": 245,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 8,
+          "flags": 110
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 154
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 1,
+        "routeIndex": 11,
+        "transition": 38,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 5,
+          "flags": 43
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 151
+        }
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "lane": 6,
+        "routeIndex": 12,
+        "transition": 254,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 8,
+          "flags": 232
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 251
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 11,
+        "transition": 174,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 4,
+          "flags": 163
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 45
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 1,
+        "transition": 253,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 0,
+          "flags": 156
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 240
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 12,
+        "transition": 45,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 3,
+          "flags": 39
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 89
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 12,
+        "transition": 27,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 1,
+          "flags": 127
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 225
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 1,
+        "transition": 181,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 0,
+          "flags": 149
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 79
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 6,
+        "routeIndex": 1,
+        "transition": 88,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 0,
+          "flags": 187
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 137
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 1,
+        "transition": 156,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 0,
+          "flags": 41
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 75
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": -2,
+        "routeIndex": 0,
+        "transition": 17,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 2,
+          "flags": 160
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 157
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 12,
+        "transition": 52,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 5,
+          "flags": 144
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 254
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -128,
+        "routeIndex": 1,
+        "transition": 6,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 0,
+          "flags": 137
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 98
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 1,
+        "transition": 167,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 1,
+          "flags": 151
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 49
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 0,
+        "transition": 175,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 3,
+          "flags": 157
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 113
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 5,
+        "transition": 244,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 2,
+          "flags": 182
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 157
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 0,
+        "transition": 125,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 5,
+          "flags": 81
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 119
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 11,
+        "transition": 48,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 5,
+          "flags": 20
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 142
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 6,
+        "routeIndex": 10,
+        "transition": 143,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 2,
+          "flags": 197
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 31
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 127,
+        "routeIndex": 10,
+        "transition": 153,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 4,
+          "flags": 34
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 98
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 12,
+        "transition": 225,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 1,
+          "flags": 209
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 49
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 6,
+        "routeIndex": 5,
+        "transition": 53,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 1,
+          "flags": 152
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 181
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 10,
+        "transition": 114,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 0,
+          "flags": 208
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 140
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 1,
+        "transition": 66,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 5,
+          "flags": 102
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 120
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 6,
+        "routeIndex": 5,
+        "transition": 182,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 3,
+          "flags": 1
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 181
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 6,
+        "routeIndex": 0,
+        "transition": 241,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 8,
+          "flags": 249
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 55
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": -128,
+        "routeIndex": 1,
+        "transition": 244,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 4,
+          "flags": 235
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 240
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -128,
+        "routeIndex": 1,
+        "transition": 7,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 5,
+          "flags": 16
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 8
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 12,
+        "transition": 174,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 2,
+          "flags": 193
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 184
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": -128,
+        "routeIndex": 1,
+        "transition": 13,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 8,
+          "flags": 215
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 254
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 10,
+        "transition": 175,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 0,
+          "flags": 50
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 193
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -128,
+        "routeIndex": 10,
+        "transition": 47,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 5,
+          "flags": 46
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 20
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -2,
+        "routeIndex": 5,
+        "transition": 42,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 5,
+          "flags": 120
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 196
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 11,
+        "transition": 136,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 3,
+          "flags": 247
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 91
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 0,
+        "transition": 209,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 8,
+          "flags": 216
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 121
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": 1,
+        "routeIndex": 12,
+        "transition": 149,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 4,
+          "flags": 195
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 33
+        }
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 5,
+        "transition": 164,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 2,
+          "flags": 243
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 12
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 11,
+        "transition": 19,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 3,
+          "flags": 25
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 145
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 11,
+        "transition": 41,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 8,
+          "flags": 152
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 220
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": -2,
+        "routeIndex": 1,
+        "transition": 214,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 4,
+          "flags": 55
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 51
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 1,
+        "transition": 196,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 2,
+          "flags": 169
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 55
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 5,
+        "transition": 153,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 2,
+          "flags": 114
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 101
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": 6,
+        "routeIndex": 10,
+        "transition": 189,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 4,
+          "flags": 60
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 11
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 6,
+        "routeIndex": 11,
+        "transition": 160,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 1,
+          "flags": 238
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 43
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 10,
+        "transition": 156,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 5,
+          "flags": 39
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 159
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 10,
+        "transition": 65,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 0,
+          "flags": 236
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 250
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": 6,
+        "routeIndex": 5,
+        "transition": 45,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 2,
+          "flags": 12
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 152
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 0,
+        "transition": 59,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 8,
+          "flags": 111
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 166
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -128,
+        "routeIndex": 5,
+        "transition": 109,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 8,
+          "flags": 35
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 162
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 5,
+        "transition": 152,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 3,
+          "flags": 66
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 32
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 0,
+        "transition": 136,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 2,
+          "flags": 79
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 94
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": 127,
+        "routeIndex": 5,
+        "transition": 57,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 2,
+          "flags": 156
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 13
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 1,
+        "transition": 4,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 1,
+          "flags": 185
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 25
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 11,
+        "transition": 174,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 1,
+          "flags": 177
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 174
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 6,
+        "routeIndex": 12,
+        "transition": 219,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 3,
+          "flags": 126
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 102
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 11,
+        "transition": 17,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 5,
+          "flags": 48
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 238
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 6,
+        "routeIndex": 11,
+        "transition": 23,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 1,
+          "flags": 91
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 56
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 10,
+        "transition": 226,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 5,
+          "flags": 234
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 226
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": 1,
+        "routeIndex": 1,
+        "transition": 121,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 0,
+          "flags": 207
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 171
+        }
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "lane": 1,
+        "routeIndex": 12,
+        "transition": 92,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 1,
+          "flags": 201
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 14
+        }
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "lane": 6,
+        "routeIndex": 1,
+        "transition": 241,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 3,
+          "flags": 63
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 166
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 1,
+        "transition": 158,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 3,
+          "flags": 206
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 239
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": 127,
+        "routeIndex": 5,
+        "transition": 192,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 3,
+          "flags": 213
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 38
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 12,
+        "transition": 84,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 0,
+          "flags": 245
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 169
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 1,
+        "transition": 34,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 1,
+          "flags": 227
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 88
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 12,
+        "transition": 35,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 8,
+          "flags": 18
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 201
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 6,
+        "routeIndex": 10,
+        "transition": 109,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 0,
+          "flags": 116
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 53
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 11,
+        "transition": 184,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 4,
+          "flags": 203
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 19
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": -128,
+        "routeIndex": 0,
+        "transition": 141,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 4,
+          "flags": 1
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 13
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 1,
+        "transition": 25,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 1,
+          "flags": 10
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 67
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 11,
+        "transition": 197,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 5,
+          "flags": 112
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 51
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -2,
+        "routeIndex": 12,
+        "transition": 203,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 4,
+          "flags": 213
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 33
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 10,
+        "transition": 252,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 1,
+          "flags": 169
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 40
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 5,
+        "transition": 107,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 2,
+          "flags": 11
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 192
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 12,
+        "transition": 25,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 3,
+          "flags": 91
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 131
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 5,
+        "transition": 35,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 2,
+          "flags": 182
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 145
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 11,
+        "transition": 12,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 1,
+          "flags": 43
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 41
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 0,
+        "transition": 127,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 4,
+          "flags": 89
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 237
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 127,
+        "routeIndex": 0,
+        "transition": 74,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 4,
+          "flags": 37
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 209
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 10,
+        "transition": 122,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 2,
+          "flags": 7
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 112
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 127,
+        "routeIndex": 5,
+        "transition": 185,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 3,
+          "flags": 220
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 45
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 11,
+        "transition": 55,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 4,
+          "flags": 236
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 145
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": -128,
+        "routeIndex": 12,
+        "transition": 58,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 0,
+          "flags": 174
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 64
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 10,
+        "transition": 191,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 3,
+          "flags": 124
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 162
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 10,
+        "transition": 13,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 8,
+          "flags": 4
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 38
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": 1,
+        "routeIndex": 1,
+        "transition": 8,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 4,
+          "flags": 243
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 241
+        }
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 1,
+        "transition": 202,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 1,
+          "flags": 57
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 37
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -2,
+        "routeIndex": 12,
+        "transition": 240,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 3,
+          "flags": 98
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 220
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 5,
+        "transition": 101,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 5,
+          "flags": 217
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 2
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 1,
+        "routeIndex": 12,
+        "transition": 48,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 0,
+          "flags": 172
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 187
+        }
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "lane": 1,
+        "routeIndex": 11,
+        "transition": 247,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 2,
+          "flags": 238
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 71
+        }
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "lane": -1,
+        "routeIndex": 10,
+        "transition": 43,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 8,
+          "flags": 59
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 226
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 6,
+        "routeIndex": 0,
+        "transition": 10,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 8,
+          "flags": 119
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 35
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 12,
+        "transition": 231,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 2,
+          "flags": 117
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 60
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 127,
+        "routeIndex": 1,
+        "transition": 26,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 3,
+          "flags": 165
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 115
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 0,
+        "routeIndex": 0,
+        "transition": 151,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 5,
+          "flags": 92
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 43
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 0,
+        "transition": 91,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 5,
+          "flags": 169
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 161
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": -2,
+        "routeIndex": 12,
+        "transition": 162,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 8,
+          "flags": 225
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 3
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 6,
+        "routeIndex": 1,
+        "transition": 163,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 0,
+          "flags": 129
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 166
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 127,
+        "routeIndex": 0,
+        "transition": 0,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 8,
+          "flags": 160
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 60
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 1,
+        "routeIndex": 11,
+        "transition": 123,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 8,
+          "flags": 194
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 130
+        }
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 10,
+        "transition": 221,
+        "currentDirection": 0,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 3,
+          "flags": 242
+        },
+        "next": {
+          "laneCount": 4,
+          "flags": 204
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": 2,
+        "routeIndex": 11,
+        "transition": 255,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 2,
+          "flags": 227
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 204
+        }
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "lane": 6,
+        "routeIndex": 1,
+        "transition": 210,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 3,
+          "flags": 216
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 200
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 12,
+        "transition": 62,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 5,
+          "flags": 186
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 69
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 1,
+        "transition": 209,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 0,
+          "flags": 0
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 3
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 10,
+        "transition": 230,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 0,
+          "flags": 206
+        },
+        "next": {
+          "laneCount": 2,
+          "flags": 245
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 1,
+        "routeIndex": 0,
+        "transition": 64,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 5,
+          "flags": 68
+        },
+        "next": {
+          "laneCount": 3,
+          "flags": 158
+        }
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "lane": 127,
+        "routeIndex": 11,
+        "transition": 125,
+        "currentDirection": 1,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 1,
+          "flags": 186
+        },
+        "next": {
+          "laneCount": 0,
+          "flags": 0
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": -2,
+        "routeIndex": 0,
+        "transition": 11,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 4,
+          "flags": 216
+        },
+        "next": {
+          "laneCount": 5,
+          "flags": 197
+        }
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "lane": 3,
+        "routeIndex": 5,
+        "transition": 200,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 8,
+          "flags": 203
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 47
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 4,
+        "routeIndex": 5,
+        "transition": 239,
+        "currentDirection": 0,
+        "nextDirection": 1,
+        "current": {
+          "laneCount": 1,
+          "flags": 89
+        },
+        "next": {
+          "laneCount": 1,
+          "flags": 57
+        }
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "lane": 1,
+        "routeIndex": 1,
+        "transition": 217,
+        "currentDirection": 1,
+        "nextDirection": 0,
+        "current": {
+          "laneCount": 4,
+          "flags": 145
+        },
+        "next": {
+          "laneCount": 8,
+          "flags": 243
+        }
+      },
+      "expected": 1
+    }
+  ]
+}
