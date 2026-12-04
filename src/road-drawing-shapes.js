@@ -5,6 +5,22 @@ import {nativeDistanceCurveSample} from './curve-distance.js';
 // This is an internal geometry component, not a replacement road-input tool.
 const f=Math.fround,add=(a,b)=>f(a+b),sub=(a,b)=>f(a-b),mul=(a,b)=>f(a*b);
 const finite=n=>Number.isFinite(n)&&Number.isFinite(f(n));
+// Candidate filtering in 0060d790. An empty 256-bit mask means unrestricted;
+// a populated mask excludes classifications outside its unsigned 0..255 range.
+export function nativeRoadSearchCandidates({generations,segments,paths},mask){
+  const word=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff;
+  if(!Array.isArray(generations)||!generations.every(word)||!(segments instanceof Map)||!(paths instanceof Map)||!Array.isArray(mask)||mask.length!==8||!mask.every(word))throw Error('Invalid original road search state');
+  const unrestricted=mask.every(n=>n===0),result=[];
+  for(let index=0;index<generations.length;index++){
+    if(generations[index]&1)continue;
+    const segment=segments.get(index),classification=paths.get(segment?.pathIndex)?.identity;
+    if(classification===-1||classification===0xffffffff)continue;
+    if(!word(classification))throw Error('Missing original road search classification');
+    if(!unrestricted&&(classification>=256||!(mask[classification>>>5]&(1<<(classification&31)))))continue;
+    result.push(index);
+  }
+  return result;
+}
 // 006243d0 uses factored Bernstein weights, unlike the expanded polynomial
 // evaluator used by zoning. Preserve its multiply and accumulation order.
 export function nativeDrawingCurvePoint(controls,parameter){

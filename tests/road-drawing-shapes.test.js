@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {nativeRectangleRoadLines,resolveNativeRoadDrawingBasis,nativeRoadConnectionRing,scoreNativeRoadAlignment,nativeRoadNodeDrawingBasis,nativeRoadAlignmentEndpoint,nativeRoadDrawingHitBasis,nativeDrawingRoadWidthGate,nativeDrawingCurvePoint} from '../src/road-drawing-shapes.js';
+import {nativeRectangleRoadLines,resolveNativeRoadDrawingBasis,nativeRoadConnectionRing,scoreNativeRoadAlignment,nativeRoadNodeDrawingBasis,nativeRoadAlignmentEndpoint,nativeRoadDrawingHitBasis,nativeDrawingRoadWidthGate,nativeDrawingCurvePoint,nativeRoadSearchCandidates} from '../src/road-drawing-shapes.js';
 const fixture=JSON.parse(readFileSync(new URL('./fixtures/native-road-rectangle.json',import.meta.url),'utf8'));
 
 test('native node adjacency retains endpoint bits and source ordering for closed and terminated rings',()=>{
@@ -111,4 +111,12 @@ test('drawing query evaluates factored cubic weights in three dimensions without
 test('factored road-query curve evaluation matches 144 original executions',()=>{
  const reference=JSON.parse(readFileSync(new URL('./fixtures/native-drawing-curve-points.json',import.meta.url),'utf8'));assert.equal(reference.cases.length,144);
  for(const [i,row]of reference.cases.entries())assert.deepEqual(nativeDrawingCurvePoint(row.controls,row.parameter),row.expected,'original drawing point '+i);
+});
+
+test('native road search filters active generations and all eight classification mask words in source order',()=>{
+ const identities=[0,31,32,127,128,255,256,-1],segments=new Map(identities.map((_,i)=>[i,{pathIndex:i}])),paths=new Map(identities.map((identity,i)=>[i,{identity}])),state={generations:identities.map(()=>2),segments,paths};
+ assert.deepEqual(nativeRoadSearchCandidates(state,Array(8).fill(0)),[0,1,2,3,4,5,6]);
+ const mask=Array(8).fill(0);for(const value of [31,32,127,128,255])mask[value>>>5]=(mask[value>>>5]|(1<<(value&31)))>>>0;
+ assert.deepEqual(nativeRoadSearchCandidates(state,mask),[1,2,3,4,5]);state.generations[2]=3;
+ assert.deepEqual(nativeRoadSearchCandidates(state,mask),[1,3,4,5]);
 });
