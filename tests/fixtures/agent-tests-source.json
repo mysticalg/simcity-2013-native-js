@@ -1,0 +1,27 @@
+{
+  "source": {
+    "package": "SimCity-Scripts_287520926.package",
+    "tgi": [
+      "08068aeb",
+      "40800200",
+      "622b9cd7"
+    ],
+    "sha256": "a388e3c15080a4721e7d0047da180f6ee9f38292060c67892fa34b952564c381"
+  },
+  "records": {
+    "03d4180a": {
+      "recordOffset": 3372857,
+      "recordSha256": "0e23c8c0a07061b954daf39bd53af1230524f1814d4de1542abe3a55490147a1",
+      "poolOffset": 1198200,
+      "count": 1,
+      "testBytesSha256": "b36b2e222b060cd62c1d2d84e82e2a4edc75914405a764030ffbbb9c2d5de6d1"
+    },
+    "751b1a2c": {
+      "recordOffset": 289409,
+      "recordSha256": "3b2b578857d30b02a91f26ea597d250ca24dace8d488c62432a3ac6ba1bd915f",
+      "poolOffset": 130252,
+      "count": 1,
+      "testBytesSha256": "923f2befac2d656db7934e113ce56e6cc47dea3e2e450d2420cbde8825a4c2f0"
+    }
+  }
+}

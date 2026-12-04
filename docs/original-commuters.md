@@ -45,6 +45,16 @@ The current installed executable SHA-256 is `4e5f136a7bf58a52c4b97ed9c9a615a118d
 
 This recovery is development evidence, not yet part of the running city simulation. Ordinary play does not fetch the arrival graph. Native agent tests, transaction binding and amount specialization must be resolved before dispatching these chains automatically. No additional sync requests, periodic writes or decorative commuter motion were introduced.
 
+## Native agent-test tables
+
+The original ERZ 5/2/14 unit header stores the agent-test pool offset in word 31 and count in word 32. Each pool row is a little-endian type ID followed by two Float32 range values. `tools/erz.py` now decodes this table with count, byte-boundary, finite-value and ordered-range checks. Original Float32 bit patterns are retained alongside decoded values: `7f7ffffe` is not `FLT_MAX` (`7f7fffff`), and the reference describes a different native path-check branch for that distinction.
+
+All 28,441 installed unit rules were decoded through this reader. There are 2,527 rules with agent tests and 2,747 test rows: 2,396 rules have one test, 52 have two, 69 have three and 10 have four. No referenced test table exceeded the original data pool. This establishes table layout and stored requirements, not runtime eligibility.
+
+The worker launch `751b1a2c` has a test for destination type `1bb6f93b` with raw range `(400, 3.4028232635611926e38)` and upper bits `7f7ffffe`. The independent bus redirection sample `03d4180a`, original record offset 3,372,857, tests type `377aa3b3` with lower value zero and the same upper bits, matching the available OpenSCP bus-loop reference. Both original records and their exact table bytes have hashed fixtures. The recovered 46-record departure graph now includes these explicit tables.
+
+The range values are not converted into a guessed maximum travel distance. The native reference requires destination-pool availability/capacity and, for these samples, path attachment and endpoint distance checks. Their complete runtime semantics, transaction context and routing behavior are still missing. The executor continues to reject agent-test-bearing rules before any resource or flag writes; decoding a table does not make commuter dispatch operational. Normal gameplay does not fetch this forensic graph.
+
 
 ## Dynamic bin quantities
 

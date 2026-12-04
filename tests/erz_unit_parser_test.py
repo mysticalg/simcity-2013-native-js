@@ -22,6 +22,39 @@ class UnitRecords(unittest.TestCase):
         data=(Path(__file__).parent/'fixtures/751b1a2c.bin').read_bytes()
         with self.assertRaises(ValueError):Erz(container([data[:-3]]))
 
+class AgentTests(unittest.TestCase):
+    def reader(self, id):
+        import json
+        folder=Path(__file__).parent/'fixtures'
+        source=json.loads((folder/'agent-tests-source.json').read_text(encoding='utf-8'))['records'][id]
+        result=Erz(container([(folder/(id+'.bin')).read_bytes()]))
+        result.pool=bytes(source['poolOffset'])+(folder/(id+'-agent-tests.bin')).read_bytes()
+        return result
+
+    def test_original_worker_and_bus_require_specific_destination_types_and_ranges(self):
+        worker=self.reader('751b1a2c').unit_rule(0x751b1a2c)['agentTests']
+        bus=self.reader('03d4180a').unit_rule(0x03d4180a)['agentTests']
+        self.assertEqual(len(worker),1)
+        self.assertEqual(worker[0]['typeId'],0x1bb6f93b)
+        self.assertEqual(worker[0]['range'][0],400)
+        self.assertEqual(worker[0]['rangeBits'],[0x43c80000,0x7f7ffffe])
+        self.assertEqual(bus[0]['typeId'],0x377aa3b3)
+        self.assertEqual(bus[0]['range'][0],0)
+        self.assertEqual(bus[0]['rangeBits'],[0,0x7f7ffffe])
+        # FLT_MAX and the immediately preceding float are different native cases.
+        self.assertNotEqual(worker[0]['range'][1],struct.unpack('<f',struct.pack('<I',0x7f7fffff))[0])
+
+    def test_unknown_truncated_and_nonfinite_agent_tables_fail(self):
+        for offset,count in [(0xffffffff,1),(0,100001)]:
+            reader=self.reader('751b1a2c');reader.units[0x751b1a2c]['raw'][31:33]=[offset,count]
+            with self.assertRaises(ValueError):reader.unit_rule(0x751b1a2c)
+        reader=self.reader('751b1a2c');reader.pool=reader.pool[:-1]
+        with self.assertRaises(ValueError):reader.unit_rule(0x751b1a2c)
+        for low,high in [(float('nan'),1),(0,float('inf')),(2,1)]:
+            reader=self.reader('751b1a2c');at=reader.units[0x751b1a2c]['raw'][31]
+            reader.pool=reader.pool[:at]+struct.pack('<Iff',0x1bb6f93b,low,high)
+            with self.assertRaises(ValueError):reader.unit_rule(0x751b1a2c)
+
 class DynamicBins(unittest.TestCase):
     def test_installed_water_dynamic_row_decodes_and_checks_pool_bounds(self):
         import json

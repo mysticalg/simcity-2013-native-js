@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { residentialRoles, City } from "../src/simulation.js";
 const json = (p) =>
   JSON.parse(readFileSync(new URL("../assets/" + p, import.meta.url)));
@@ -24,7 +25,25 @@ test("recovered worker departure records preserve source identity and real car t
   assert.equal(launch.transportId, 0x66b91bdf);
   assert.equal(launch.transports.length, 4);
   assert.equal(launch.transports[0].sink, 464976187);
+  assert.deepEqual(launch.agentTests.map(t => [t.typeId, t.range[0], t.rangeBits[1]]),
+    [[0x1bb6f93b, 400, 0x7f7ffffe]]);
   assert.equal(recovered.rules["07a49947"].schedule.rate, 30);
+});
+
+test("original worker and bus agent fixtures retain their exact source bytes and offsets", () => {
+  const folder = new URL("./fixtures/", import.meta.url);
+  const source = JSON.parse(readFileSync(new URL("agent-tests-source.json", folder)));
+  assert.equal(source.source.sha256, json("rules/commuters.json").source.sha256);
+  assert.equal(source.records["03d4180a"].recordOffset, 3372857);
+  for (const [id, record] of Object.entries(source.records)) {
+    const header = readFileSync(new URL(`${id}.bin`, folder));
+    const tests = readFileSync(new URL(`${id}-agent-tests.bin`, folder));
+    assert.equal(createHash("sha256").update(header).digest("hex"), record.recordSha256);
+    assert.equal(createHash("sha256").update(tests).digest("hex"), record.testBytesSha256);
+    assert.equal(header.readUInt32BE(31 * 4), record.poolOffset);
+    assert.equal(header.readUInt32BE(32 * 4), record.count);
+    assert.equal(tests.length, record.count * 12);
+  }
 });
 test("residential labour uses original role capacities instead of a fixed population fraction", () => {
   const catalog = json("catalog.json"),

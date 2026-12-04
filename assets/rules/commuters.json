@@ -117,6 +117,7 @@
       "transports": [],
       "transportId": 0,
       "handlerId": 0,
+      "agentTests": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -252,6 +253,7 @@
       "transports": [],
       "transportId": 0,
       "handlerId": 0,
+      "agentTests": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -345,6 +347,7 @@
       "transports": [],
       "transportId": 0,
       "handlerId": 0,
+      "agentTests": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -412,6 +415,7 @@
       "transports": [],
       "transportId": 0,
       "handlerId": 0,
+      "agentTests": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -479,6 +483,7 @@
       "transports": [],
       "transportId": 0,
       "handlerId": 0,
+      "agentTests": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -617,6 +622,20 @@
       ],
       "transportId": 1723407325,
       "handlerId": 1420550028,
+      "agentTests": [
+        {
+          "typeId": 3260253353,
+          "range": [
+            400.0,
+            3.4028232635611926e+38
+          ],
+          "rangeBits": [
+            1137180672,
+            2139095038
+          ],
+          "poolOffset": 131484
+        }
+      ],
       "propertyOperations": [
         {
           "byteOffset": 4375180,
@@ -766,6 +785,20 @@
       ],
       "transportId": 1723407325,
       "handlerId": 1420550028,
+      "agentTests": [
+        {
+          "typeId": 3260253353,
+          "range": [
+            400.0,
+            3.4028232635611926e+38
+          ],
+          "rangeBits": [
+            1137180672,
+            2139095038
+          ],
+          "poolOffset": 131340
+        }
+      ],
       "propertyOperations": [
         {
           "byteOffset": 4375156,
@@ -915,6 +948,20 @@
       ],
       "transportId": 1723407325,
       "handlerId": 1420550028,
+      "agentTests": [
+        {
+          "typeId": 3260253353,
+          "range": [
+            400.0,
+            3.4028232635611926e+38
+          ],
+          "rangeBits": [
+            1137180672,
+            2139095038
+          ],
+          "poolOffset": 131196
+        }
+      ],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -982,6 +1029,7 @@
       "transports": [],
       "transportId": 0,
       "handlerId": 0,
+      "agentTests": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -1049,6 +1097,7 @@
       "transports": [],
       "transportId": 0,
       "handlerId": 0,
+      "agentTests": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -1116,6 +1165,7 @@
       "transports": [],
       "transportId": 0,
       "handlerId": 0,
+      "agentTests": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -1253,6 +1303,20 @@
       ],
       "transportId": 2385992990,
       "handlerId": 3881194501,
+      "agentTests": [
+        {
+          "typeId": 1237765709,
+          "range": [
+            0.0,
+            400.0
+          ],
+          "rangeBits": [
+            0,
+            1137180672
+          ],
+          "poolOffset": 127504
+        }
+      ],
       "propertyOperations": [
         {
           "byteOffset": 4374892,
@@ -1401,6 +1465,20 @@
       ],
       "transportId": 2385992990,
       "handlerId": 3881194501,
+      "agentTests": [
+        {
+          "typeId": 1237765709,
+          "range": [
+            0.0,
+            400.0
+          ],
+          "rangeBits": [
+            0,
+            1137180672
+          ],
+          "poolOffset": 127396
+        }
+      ],
       "propertyOperations": [
         {
           "byteOffset": 4374868,
@@ -1549,6 +1627,20 @@
       ],
       "transportId": 2385992990,
       "handlerId": 3881194501,
+      "agentTests": [
+        {
+          "typeId": 1237765709,
+          "range": [
+            0.0,
+            400.0
+          ],
+          "rangeBits": [
+            0,
+            1137180672
+          ],
+          "poolOffset": 127288
+        }
+      ],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -1653,6 +1745,7 @@
       "transports": [],
       "transportId": 0,
       "handlerId": 0,
+      "agentTests": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -1788,6 +1881,7 @@
       "transports": [],
       "transportId": 0,
       "handlerId": 0,
+      "agentTests": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -1881,6 +1975,7 @@
       "transports": [],
       "transportId": 0,
       "handlerId": 0,
+      "agentTests": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -1948,6 +2043,7 @@
       "transports": [],
       "transportId": 0,
       "handlerId": 0,
+      "agentTests": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -2015,6 +2111,7 @@
       "transports": [],
       "transportId": 0,
       "handlerId": 0,
+      "agentTests": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -2153,6 +2250,20 @@
       ],
       "transportId": 1723407324,
       "handlerId": 1420550028,
+      "agentTests": [
+        {
+          "typeId": 2252223822,
+          "range": [
+            400.0,
+            3.4028232635611926e+38
+          ],
+          "rangeBits": [
+            1137180672,
+            2139095038
+          ],
+          "poolOffset": 130868
+        }
+      ],
       "propertyOperations": [
         {
           "byteOffset": 4375132,
@@ -2302,6 +2413,20 @@
       ],
       "transportId": 1723407324,
       "handlerId": 1420550028,
+      "agentTests": [
+        {
+          "typeId": 2252223822,
+          "range": [
+            400.0,
+            3.4028232635611926e+38
+          ],
+          "rangeBits": [
+            1137180672,
+            2139095038
+          ],
+          "poolOffset": 130724
+        }
+      ],
       "propertyOperations": [
         {
           "byteOffset": 4375108,
@@ -2451,6 +2576,20 @@
       ],
       "transportId": 1723407324,
       "handlerId": 1420550028,
+      "agentTests": [
+        {
+          "typeId": 2252223822,
+          "range": [
+            400.0,
+            3.4028232635611926e+38
+          ],
+          "rangeBits": [
+            1137180672,
+            2139095038
+          ],
+          "poolOffset": 130580
+        }
+      ],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -2518,6 +2657,7 @@
       "transports": [],
       "transportId": 0,
       "handlerId": 0,
+      "agentTests": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -2585,6 +2725,7 @@
       "transports": [],
       "transportId": 0,
       "handlerId": 0,
+      "agentTests": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -2652,6 +2793,7 @@
       "transports": [],
       "transportId": 0,
       "handlerId": 0,
+      "agentTests": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -2789,6 +2931,20 @@
       ],
       "transportId": 2385992991,
       "handlerId": 3881194501,
+      "agentTests": [
+        {
+          "typeId": 1009078262,
+          "range": [
+            0.0,
+            400.0
+          ],
+          "rangeBits": [
+            0,
+            1137180672
+          ],
+          "poolOffset": 127008
+        }
+      ],
       "propertyOperations": [
         {
           "byteOffset": 4374844,
@@ -2937,6 +3093,20 @@
       ],
       "transportId": 2385992991,
       "handlerId": 3881194501,
+      "agentTests": [
+        {
+          "typeId": 1009078262,
+          "range": [
+            0.0,
+            400.0
+          ],
+          "rangeBits": [
+            0,
+            1137180672
+          ],
+          "poolOffset": 126900
+        }
+      ],
       "propertyOperations": [
         {
           "byteOffset": 4374820,
@@ -3085,6 +3255,20 @@
       ],
       "transportId": 2385992991,
       "handlerId": 3881194501,
+      "agentTests": [
+        {
+          "typeId": 1009078262,
+          "range": [
+            0.0,
+            400.0
+          ],
+          "rangeBits": [
+            0,
+            1137180672
+          ],
+          "poolOffset": 126792
+        }
+      ],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -3189,6 +3373,7 @@
       "transports": [],
       "transportId": 0,
       "handlerId": 0,
+      "agentTests": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -3324,6 +3509,7 @@
       "transports": [],
       "transportId": 0,
       "handlerId": 0,
+      "agentTests": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -3417,6 +3603,7 @@
       "transports": [],
       "transportId": 0,
       "handlerId": 0,
+      "agentTests": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -3484,6 +3671,7 @@
       "transports": [],
       "transportId": 0,
       "handlerId": 0,
+      "agentTests": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -3551,6 +3739,7 @@
       "transports": [],
       "transportId": 0,
       "handlerId": 0,
+      "agentTests": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -3689,6 +3878,20 @@
       ],
       "transportId": 1723407327,
       "handlerId": 1420550028,
+      "agentTests": [
+        {
+          "typeId": 464976187,
+          "range": [
+            400.0,
+            3.4028232635611926e+38
+          ],
+          "rangeBits": [
+            1137180672,
+            2139095038
+          ],
+          "poolOffset": 130252
+        }
+      ],
       "propertyOperations": [
         {
           "byteOffset": 4375084,
@@ -3838,6 +4041,20 @@
       ],
       "transportId": 1723407327,
       "handlerId": 1420550028,
+      "agentTests": [
+        {
+          "typeId": 464976187,
+          "range": [
+            400.0,
+            3.4028232635611926e+38
+          ],
+          "rangeBits": [
+            1137180672,
+            2139095038
+          ],
+          "poolOffset": 130108
+        }
+      ],
       "propertyOperations": [
         {
           "byteOffset": 4375060,
@@ -3987,6 +4204,20 @@
       ],
       "transportId": 1723407327,
       "handlerId": 1420550028,
+      "agentTests": [
+        {
+          "typeId": 464976187,
+          "range": [
+            400.0,
+            3.4028232635611926e+38
+          ],
+          "rangeBits": [
+            1137180672,
+            2139095038
+          ],
+          "poolOffset": 129964
+        }
+      ],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -4054,6 +4285,7 @@
       "transports": [],
       "transportId": 0,
       "handlerId": 0,
+      "agentTests": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -4121,6 +4353,7 @@
       "transports": [],
       "transportId": 0,
       "handlerId": 0,
+      "agentTests": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -4188,6 +4421,7 @@
       "transports": [],
       "transportId": 0,
       "handlerId": 0,
+      "agentTests": [],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -4325,6 +4559,20 @@
       ],
       "transportId": 2385992988,
       "handlerId": 3881194501,
+      "agentTests": [
+        {
+          "typeId": 1472034979,
+          "range": [
+            0.0,
+            400.0
+          ],
+          "rangeBits": [
+            0,
+            1137180672
+          ],
+          "poolOffset": 126512
+        }
+      ],
       "propertyOperations": [
         {
           "byteOffset": 4374796,
@@ -4473,6 +4721,20 @@
       ],
       "transportId": 2385992988,
       "handlerId": 3881194501,
+      "agentTests": [
+        {
+          "typeId": 1472034979,
+          "range": [
+            0.0,
+            400.0
+          ],
+          "rangeBits": [
+            0,
+            1137180672
+          ],
+          "poolOffset": 126404
+        }
+      ],
       "propertyOperations": [
         {
           "byteOffset": 4374772,
@@ -4621,6 +4883,20 @@
       ],
       "transportId": 2385992988,
       "handlerId": 3881194501,
+      "agentTests": [
+        {
+          "typeId": 1472034979,
+          "range": [
+            0.0,
+            400.0
+          ],
+          "rangeBits": [
+            0,
+            1137180672
+          ],
+          "poolOffset": 126296
+        }
+      ],
       "propertyOperations": [],
       "fromBinCount": 0,
       "fromBinOperations": [],
@@ -4708,6 +4984,7 @@
       "transports": [],
       "transportId": 0,
       "handlerId": 0,
+      "agentTests": [],
       "propertyOperations": [
         {
           "byteOffset": 4370700,
@@ -4832,6 +5109,7 @@
       "transports": [],
       "transportId": 0,
       "handlerId": 0,
+      "agentTests": [],
       "propertyOperations": [
         {
           "byteOffset": 4370724,
@@ -4956,6 +5234,7 @@
       "transports": [],
       "transportId": 0,
       "handlerId": 0,
+      "agentTests": [],
       "propertyOperations": [
         {
           "byteOffset": 4370748,
@@ -5080,6 +5359,7 @@
       "transports": [],
       "transportId": 0,
       "handlerId": 0,
+      "agentTests": [],
       "propertyOperations": [
         {
           "byteOffset": 4370772,

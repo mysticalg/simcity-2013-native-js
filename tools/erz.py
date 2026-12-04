@@ -4,7 +4,7 @@ Format reference: OpenSCP crates/dbpf/src/erz.rs and rule-definition-fields note
 This decodes records; it does not implement the complete GlassBox scheduler.
 """
 from pathlib import Path
-import struct
+import struct, math
 
 class Erz:
     def __init__(self, data):
@@ -119,6 +119,17 @@ class Erz:
             words=struct.unpack_from('<16I',self.pool,raw[13])
             local_control=dict(testMask=list(words[0:2]),testValue=list(words[2:4]),setMask=list(words[4:6]),setValue=list(words[6:8]))
             control_tail=list(words[8:16])
+        offset,count=raw[31:33]
+        if count>100000 or (count and offset+count*12>len(self.pool)):
+            raise ValueError('Unit agent tests exceed pool bounds')
+        agent_tests=[]
+        for j in range(count):
+            at=offset+j*12
+            type_id,low,high=struct.unpack_from('<Iff',self.pool,at)
+            bits=list(struct.unpack_from('<2I',self.pool,at+4))
+            if not math.isfinite(low) or not math.isfinite(high) or low>high:
+                raise ValueError('Invalid native agent-test range')
+            agent_tests.append(dict(typeId=type_id,range=[low,high],rangeBits=bits,poolOffset=at))
         return dict(id=f'{rule_id:08x}',byteOffset=record['offset'],raw=raw,scopes=scopes,schedule=schedule,
                     minApply=raw[15],maxApply=raw[16],onSuccessRule=f'{raw[19]:08x}',onFailRule=f'{raw[23]:08x}',
-                    transports=record['transports'],transportId=raw[34],handlerId=raw[35],propertyOperations=self.unit_prop_sets[self.unit_prop_map[rule_id]] if rule_id in self.unit_prop_map else [],fromBinCount=raw[12],fromBinOperations=from_bins,localControl=local_control,controlTailWords=control_tail)
+                    transports=record['transports'],transportId=raw[34],handlerId=raw[35],agentTests=agent_tests,propertyOperations=self.unit_prop_sets[self.unit_prop_map[rule_id]] if rule_id in self.unit_prop_map else [],fromBinCount=raw[12],fromBinOperations=from_bins,localControl=local_control,controlTailWords=control_tail)
