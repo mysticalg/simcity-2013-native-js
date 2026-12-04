@@ -80,9 +80,9 @@ export function allocateNativeZoningFrontageChain(store,curves,{geometry,dimensi
   }
   return {ids,distance:walk.distance,startFraction:walk.startFraction,cursorDistance:walk.cursorDistance,marker:walk.marker};
 }
-export function allocateNativeZoningRoadRange(store,transport,pathIndex,{geometry,dimensions,metadata,width,requestedStart,requestedEnd,previousId=null}={}){
+export function allocateNativeZoningRoadRange(store,transport,pathIndex,{geometry,dimensions,metadata,width,requestedStart,requestedEnd,junctions=null,roadKey=pathIndex,previousId=null}={}){
   if(!geometry||!metadata||!handle(metadata.pathId)||metadata.pathId===null||parseInt(metadata.pathId.slice(8),16)!==pathIndex)throw Error('Invalid native collected frontage path metadata');
-  const result=nativeZoningRoadRangeFrontage(transport,pathIndex,{width,side:metadata.side,requestedStart,requestedEnd,bounds:store.bounds,stride:geometry.field0,depth:geometry.field4});
+  const result=nativeZoningRoadRangeFrontage(transport,pathIndex,{width,side:metadata.side,requestedStart,requestedEnd,junctions,roadKey,bounds:store.bounds,stride:geometry.field0,depth:geometry.field4});
   const ids=[];
   for(const segment of result.records){
     const record=allocateNativeZoningFrontage(store,{geometry:{...geometry,points:segment.points},dimensions,metadata:{...metadata,total:result.edge.rangeTotal,distance:segment.distance,startFraction:segment.startFraction},previousId});

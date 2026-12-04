@@ -3,7 +3,7 @@ import argparse,hashlib,json,random,struct,math
 from pathlib import Path
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE
 from unicorn.x86_const import UC_X86_REG_EAX,UC_X86_REG_EBX,UC_X86_REG_ECX,UC_X86_REG_ESP,UC_X86_REG_EIP
-p=argparse.ArgumentParser(description=__doc__);p.add_argument('--receipt',type=Path,required=True);p.add_argument('--dump',type=Path);p.add_argument('--out',type=Path,default=Path(__file__).resolve().parents[1]/'tests/fixtures/native-road-collection.json');p.add_argument('--ranges-out',type=Path,default=Path(__file__).resolve().parents[1]/'tests/fixtures/native-road-ranges.json');args=p.parse_args()
+p=argparse.ArgumentParser(description=__doc__);p.add_argument('--receipt',type=Path,required=True);p.add_argument('--dump',type=Path);p.add_argument('--out',type=Path,default=Path(__file__).resolve().parents[1]/'tests/fixtures/native-road-collection.json');p.add_argument('--ranges-out',type=Path,default=Path(__file__).resolve().parents[1]/'tests/fixtures/native-road-ranges.json');p.add_argument('--junctions-out',type=Path,default=Path(__file__).resolve().parents[1]/'tests/fixtures/native-junction-limits.json');args=p.parse_args()
 receipt=json.loads(args.receipt.read_text(encoding='utf-8'));dump=args.dump or Path(receipt['dump'])
 if not dump.exists() and not args.dump:dump=args.receipt.parent/dump.name
 code=dump.read_bytes();raw=Path(receipt['module']).read_bytes()
@@ -14,6 +14,7 @@ for base,size in [(0x400000,0xd00000),(0x10000000,0x10000),(0x20000000,0x20000),
 u.mem_write(0x401000,code);u.mem_write(0xcee000,raw[9356800:9356800+973891])
 TRANSPORT,NODES,TANGENTS,SEGMENTS,PATHS,CURSOR,CURVES,LENGTHS,DISTANCES,METRICS,META=0x20000000,0x20001000,0x20002000,0x20004000,0x20006000,0x20008000,0x20009000,0x2000c000,0x2000d000,0x2000f000,0x20014000
 WORLD,VTBL,BOX,GEOMETRY,WALKER,START,END,LAST,DIMS=0x20015000,0x20015100,0x20015200,0x20015300,0x20015400,0x20015500,0x20015520,0x20015540,0x20015560
+ROAD=0x20016000
 STOP=0x30000000
 u.mem_write(STOP+0x100,b'\xd9\xee\xc3') # x87 fldz; ret, supplied joint-angle metric.
 def w32(at,n):u.mem_write(at,struct.pack('<I',n&0xffffffff))
@@ -25,7 +26,7 @@ def write_marker(at,m):w32(at,m['piece']);floats(at+4,[m['parameter']])
 def cubic(at):return [[rf(at+axis*16+i*4) for axis in range(3)] for i in range(4)]
 def ret(value=0,pop=0):
  sp=u.reg_read(UC_X86_REG_ESP);u.reg_write(UC_X86_REG_EAX,value);u.reg_write(UC_X86_REG_EIP,r32(sp));u.reg_write(UC_X86_REG_ESP,sp+4+pop)
-segments={};visited=[];queries=[];records=[];walk_intervals=[]
+segments={};visited=[];queries=[];records=[];walk_intervals=[];junction_nodes=[0,0]
 def hook(uc,at,size,data):
  sp=uc.reg_read(UC_X86_REG_ESP);this=uc.reg_read(UC_X86_REG_ECX)
  if at==0x60d400:
@@ -38,11 +39,12 @@ def hook(uc,at,size,data):
  elif at==0x51f0f0:u.reg_write(UC_X86_REG_EIP,STOP+0x100)
  elif at==STOP+0x200:ret(BOX)
  elif at==0x6f40d0:walk_intervals.append({'start':marker(r32(sp+24)),'end':marker(r32(sp+28)),'firstRecord':len(records)})
+ elif at==0x801010:ret(junction_nodes[r32(sp+4)],4) # Supplied road-end node resolution.
  elif at==0x6f1f70:
   output,geometry,dimensions,metadata,previous=[r32(sp+4+4*i) for i in range(5)]
   records.append({'points':[[rf(geometry+off+4*axis) for axis in range(3)] for off in [0x18,0x24,0x30,0x3c]],'distance':rf(metadata+0x14),'startFraction':rf(metadata+0x1c)})
   w32(output,len(records)-1);w32(output+4,0);ret(output,20)
-for at in [0x60d400,0x4535f0,0x60a0e0,0x60a370,0x51f0f0,STOP+0x200,0x6f1f70,0x6f40d0]:u.hook_add(UC_HOOK_CODE,hook,begin=at,end=at)
+for at in [0x60d400,0x4535f0,0x60a0e0,0x60a370,0x51f0f0,STOP+0x200,0x6f1f70,0x6f40d0,0x801010]:u.hook_add(UC_HOOK_CODE,hook,begin=at,end=at)
 def call(at,this,*values):
  sp=0x1000f000;w32(sp,STOP)
  for i,v in enumerate(values):w32(sp+4+4*i,v)
@@ -143,3 +145,40 @@ for prior in [r for r in cases if r['expected'].get('frontage') and len(r['trans
  row=json.loads(json.dumps({k:v for k,v in prior.items() if k!='expected'}));count=len(row['transport']['segments']);row['requestedStart']={'piece':0,'parameter':.23};row['requestedEnd']={'piece':count-1,'parameter':.77};row['expectedEdge']=prior['expected']['edge'];setup(row);call(0x8691b0,CURSOR,TRANSPORT,META);row['expected']=range_block({'piece':0,'parameter':0},{'piece':count-1,'parameter':1},row['requestedStart'],row['requestedEnd'],True);combined.append(row)
 range_header={'format':1,'sourceSha256':source_sha,'codeSha256':code_sha,'routines':['006f4ed7..006f5127','00868840','00868880','0048d9b0','006f40d0'],'scope':'Original caller range normalization and section scheduling, with combined collector/classification/driver cases. Junction-derived requested markers supplied instead of 00868f40. Original marker comparisons, clamp, walker construction and all scheduled driver calls execute; connection-query, bounded storage, Z-up/bounds and allocation callbacks supplied as for collection fixture. No live input, junction producer or persistent lifecycle.'}
 text=json.dumps(range_header,indent=2)[:-2]+',\n  "cases": [\n'+',\n'.join('    '+json.dumps(row,separators=(',',':'),allow_nan=False) for row in range_cases)+'\n  ],\n  "combined": [\n'+',\n'.join('    '+json.dumps(row,separators=(',',':'),allow_nan=False) for row in combined)+'\n  ]\n}\n';args.ranges_out.parent.mkdir(parents=True,exist_ok=True);args.ranges_out.write_text(text,encoding='utf-8',newline='\n');print(json.dumps({'nativeRangeCases':len(range_cases),'combinedRangeCases':len(combined),'fixture':str(args.ranges_out)}))
+
+def junction_case(row):
+ global junction_nodes
+ setup(row);call(0x8691b0,CURSOR,TRANSPORT,META);junction_nodes=[0,0];w32(ROAD+0x3a4,row['roadKey'])
+ for endpoint,node in enumerate(row['junctions']):
+  if node is None:continue
+  at=0x20018000+endpoint*0x3000;points=0x20017000+endpoint*0x400;tags=0x20017800+endpoint*0x400;junction_nodes[endpoint]=at
+  w32(at+0x2944,points);w32(at+0x2948,points+12*len(node['points']));w32(at+0x2a3c,tags)
+  for i,p in enumerate(node['points']):floats(points+12*i,p)
+  for i,key in enumerate(node['edgeRoadKeys']):w32(tags+8*i,key)
+ full_start={'piece':r32(CURSOR+0x28),'parameter':0};full_end={'piece':r32(CURSOR+0x24),'parameter':1};write_marker(START,full_start);write_marker(END,full_end)
+ side=struct.unpack('<I',struct.pack('<f',row['options']['side']))[0];call(0x868f40,CURSOR,ROAD,START,END,side)
+ requested={'start':marker(START),'end':marker(END)};result=range_block(full_start,full_end,requested['start'],requested['end'],True)
+ return {'requested':requested,'rangeWalk':result}
+def nodes_for(length,key=0):return [{'points':[[-12,-21,3],[20,-9,40],[7,18,5],[-9,26,-40]],'edgeRoadKeys':[99,key,99,99]},{'points':[[length-9,-17,100],[length+16,-7,-20],[length+23,11,200],[length-4,29,0]],'edgeRoadKeys':[99,key,99,99]}]
+junction_cases=[]
+for count in [1,2]:
+ for side in [-1,0,1]:
+  for mode in ['both','start','end','none','nomatch','multi','wrap','empty']:
+   row=base(count);row['options']['side']=side;row['roadKey']=0;row['junctions']=nodes_for(count*100)
+   if mode=='start':row['junctions'][1]=None
+   elif mode=='end':row['junctions'][0]=None
+   elif mode=='none':row['junctions']=[None,None]
+   elif mode=='nomatch':
+    for node in row['junctions']:node['edgeRoadKeys']=[99]*4
+   elif mode=='multi':
+    for node in row['junctions']:node['edgeRoadKeys']=[0]*4
+   elif mode=='wrap':
+    for node in row['junctions']:node['edgeRoadKeys']=[0,99,99,99]
+   elif mode=='empty':row['junctions']=[{'points':[],'edgeRoadKeys':[]},None]
+   row['expectedEdge']=run(row)['edge'];row['expected']=junction_case(row);junction_cases.append(row)
+for key in [37,0xffffffff]:
+ row=base();row['roadKey']=key;row['junctions']=nodes_for(100,key);row['expectedEdge']=run(row)['edge'];row['expected']=junction_case(row);junction_cases.append(row)
+for prior in [r for r in cases if r['expected'].get('frontage') and len(r['transport']['segments'])>1][-8:]:
+ row=json.loads(json.dumps({k:v for k,v in prior.items() if k!='expected'}));row['roadKey']=0;row['junctions']=nodes_for(100);row['expectedEdge']=prior['expected']['edge'];row['expected']=junction_case(row);junction_cases.append(row)
+junction_header={'format':1,'sourceSha256':source_sha,'codeSha256':code_sha,'routines':['00868f40','00624b10','008b90e0','006f4ed7..006f5127','006f40d0'],'scope':'Original junction polygon/tag traversal, side/endpoint vertex selection, planar inset and arc lookup, then caller normalization/section scheduling and drivers. Collector inputs/interfaces as before; original road-end node resolver supplied as two explicit junction records. Junction polygon production/road-node resolution, persistent allocation and live input are not executed here.'}
+text=json.dumps(junction_header,indent=2)[:-2]+',\n  "cases": [\n'+',\n'.join('    '+json.dumps(row,separators=(',',':'),allow_nan=False) for row in junction_cases)+'\n  ]\n}\n';args.junctions_out.parent.mkdir(parents=True,exist_ok=True);args.junctions_out.write_text(text,encoding='utf-8',newline='\n');print(json.dumps({'nativeJunctionCases':len(junction_cases),'fixture':str(args.junctions_out)}))

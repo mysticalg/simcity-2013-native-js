@@ -2,6 +2,7 @@ import {offsetNativeZoningCurve,nativeZoningCurveLength} from './zoning-curves.j
 import {nativeCurveArcSamples} from './curve-distance.js';
 import {nativeZoningFrontage} from './zoning-frontage-geometry.js';
 import {classifyNativeZoningRoadRange} from './zoning-road-ranges.js';
+import {nativeZoningJunctionMarkers} from './zoning-junction-limits.js';
 // 0060a370 segment cubic, 0060d640 road-part chain, 008691b0 offset collection.
 // Connectivity is the explicit result of the original 0060a0e0 query with
 // flags (1,1,1), not geometric proximity or a replacement road graph search.
@@ -78,10 +79,14 @@ export function nativeZoningRoadFrontage(s,pathIndex,{width,side,...walkOptions}
   const edge=collectNativeZoningRoadEdge(s,pathIndex,{width,side});
   return {edge,frontage:edge.accepted?nativeZoningFrontage(edge.curves,{...walkOptions,side,rangeTotal:edge.rangeTotal,arcDistances:edge.distances}):null};
 }
-export function nativeZoningRoadRangeFrontage(s,pathIndex,{width,side,requestedStart,requestedEnd,...walkOptions}={}){
+export function nativeZoningRoadRangeFrontage(s,pathIndex,{width,side,requestedStart,requestedEnd,junctions=null,roadKey=pathIndex,...walkOptions}={}){
   const edge=collectNativeZoningRoadEdge(s,pathIndex,{width,side});
   if(!edge.accepted)return {edge,range:null,sections:[],records:[],distance:0,startFraction:0,cursorDistance:null,marker:null};
   const fullStart={piece:edge.firstPiece,parameter:0},fullEnd={piece:edge.curves.length-1,parameter:1};
+  if(junctions!==null){
+    if(requestedStart!==undefined||requestedEnd!==undefined)throw Error('Ambiguous native junction and explicit range inputs');
+    const markers=nativeZoningJunctionMarkers(edge,{roadKey,side,junctions});requestedStart=markers.start;requestedEnd=markers.end;
+  }
   const range=classifyNativeZoningRoadRange({fullStart,fullEnd,requestedStart:requestedStart??fullStart,requestedEnd:requestedEnd??fullEnd});
   const sections=[],records=[];let distance=0,startFraction=0,last;
   for(const interval of range.sections){
