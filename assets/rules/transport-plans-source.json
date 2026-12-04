@@ -1,0 +1,1805 @@
+{
+  "format": 1,
+  "source": {
+    "package": "SimCity-Scripts_287520926.package",
+    "tgi": "08068aeb:40800200:622b9cd7",
+    "sha256": "a388e3c15080a4721e7d0047da180f6ee9f38292060c67892fa34b952564c381"
+  },
+  "rules": {
+    "4c1b0c89": {
+      "id": "4c1b0c89",
+      "byteOffset": 3156389,
+      "raw": [
+        1276841097,
+        41943040,
+        1102156,
+        1102224,
+        3,
+        1102260,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1102272,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1102336,
+        1,
+        4,
+        3750291139,
+        1420550028
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 3750291139,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 714721605,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 2263299914,
+            "input": 0,
+            "output": 1
+          }
+        ],
+        "nearby": [
+          {
+            "resource": 3750291139,
+            "input": 0,
+            "output": 1
+          }
+        ],
+        "map": [],
+        "global": []
+      },
+      "schedule": {
+        "priority": 0,
+        "rate": 30,
+        "counterOffset": 0,
+        "windows": [
+          {
+            "period": 311764537,
+            "start": 0.25,
+            "end": 0.8333333134651184
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          }
+        ],
+        "triggerTime": -1.0,
+        "triggerPeriod": 0,
+        "triggerCount": 0,
+        "triggerVariance": 0.0,
+        "chance": 1.0
+      },
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "00000000",
+      "onFailRule": "00000000",
+      "transports": [
+        {
+          "sink": 4119006971,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 3002883071,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 930784179,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 2648380840,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        }
+      ],
+      "transportId": 3750291139,
+      "handlerId": 1420550028,
+      "agentTests": [
+        {
+          "typeId": 930784179,
+          "range": [
+            0.0,
+            3.4028232635611926e+38
+          ],
+          "rangeBits": [
+            0,
+            2139095038
+          ],
+          "poolOffset": 1102336
+        }
+      ],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": {
+        "testMask": [
+          536870976,
+          0
+        ],
+        "testValue": [
+          536870976,
+          0
+        ],
+        "setMask": [
+          0,
+          0
+        ],
+        "setValue": [
+          0,
+          0
+        ]
+      },
+      "controlTailWords": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "f9542a40": {
+      "id": "f9542a40",
+      "byteOffset": 3156581,
+      "raw": [
+        4183042624,
+        41943040,
+        1102348,
+        1102416,
+        3,
+        1102452,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1102464,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        1,
+        2055783658,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1102528,
+        1,
+        4,
+        3750291139,
+        1420550028
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 3750291139,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 714721605,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 2263299914,
+            "input": 0,
+            "output": 1
+          }
+        ],
+        "nearby": [
+          {
+            "resource": 3750291139,
+            "input": 0,
+            "output": 1
+          }
+        ],
+        "map": [],
+        "global": []
+      },
+      "schedule": {
+        "priority": 0,
+        "rate": 20,
+        "counterOffset": 0,
+        "windows": [
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          }
+        ],
+        "triggerTime": -1.0,
+        "triggerPeriod": 0,
+        "triggerCount": 0,
+        "triggerVariance": 0.0,
+        "chance": 1.0
+      },
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "00000000",
+      "onFailRule": "7a88c4ea",
+      "transports": [
+        {
+          "sink": 4119006971,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 3002883071,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 930784179,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 2648380840,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        }
+      ],
+      "transportId": 3750291139,
+      "handlerId": 1420550028,
+      "agentTests": [
+        {
+          "typeId": 4119006971,
+          "range": [
+            0.0,
+            3.4028232635611926e+38
+          ],
+          "rangeBits": [
+            0,
+            2139095038
+          ],
+          "poolOffset": 1102528
+        }
+      ],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": {
+        "testMask": [
+          536870912,
+          0
+        ],
+        "testValue": [
+          536870912,
+          0
+        ],
+        "setMask": [
+          0,
+          0
+        ],
+        "setValue": [
+          0,
+          0
+        ]
+      },
+      "controlTailWords": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "7a88c4ea": {
+      "id": "7a88c4ea",
+      "byteOffset": 3156773,
+      "raw": [
+        2055783658,
+        41943040,
+        4294967295,
+        1102540,
+        3,
+        1102576,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1102592,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1102656,
+        1,
+        4,
+        3750291139,
+        1420550028
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 3750291139,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 714721605,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 2263299914,
+            "input": 0,
+            "output": 1
+          }
+        ],
+        "nearby": [
+          {
+            "resource": 3750291139,
+            "input": 0,
+            "output": 1
+          }
+        ],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "00000000",
+      "onFailRule": "00000000",
+      "transports": [
+        {
+          "sink": 4119006971,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 3002883071,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 930784179,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 2648380840,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        }
+      ],
+      "transportId": 3750291139,
+      "handlerId": 1420550028,
+      "agentTests": [
+        {
+          "typeId": 3002883071,
+          "range": [
+            0.0,
+            3.4028232635611926e+38
+          ],
+          "rangeBits": [
+            0,
+            2139095038
+          ],
+          "poolOffset": 1102656
+        }
+      ],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": {
+        "testMask": [
+          536870912,
+          0
+        ],
+        "testValue": [
+          536870912,
+          0
+        ],
+        "setMask": [
+          0,
+          0
+        ],
+        "setValue": [
+          0,
+          0
+        ]
+      },
+      "controlTailWords": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "03d4180a": {
+      "id": "03d4180a",
+      "byteOffset": 3372857,
+      "raw": [
+        64231434,
+        50331648,
+        4294967295,
+        4294967295,
+        0,
+        1198188,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2112102159,
+        4294967295,
+        0,
+        1,
+        3976406281,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1198200,
+        1,
+        6,
+        0,
+        1420550028
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [
+          {
+            "resource": 3750291139,
+            "input": 1,
+            "output": -2
+          }
+        ],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "7de41f0f",
+      "onFailRule": "ed032509",
+      "transports": [
+        {
+          "sink": 930784179,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 4119006971,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 3002883071,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 930784179,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 2648380840,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 2508500518,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        }
+      ],
+      "transportId": 0,
+      "handlerId": 1420550028,
+      "agentTests": [
+        {
+          "typeId": 930784179,
+          "range": [
+            0.0,
+            3.4028232635611926e+38
+          ],
+          "rangeBits": [
+            0,
+            2139095038
+          ],
+          "poolOffset": 1198200
+        }
+      ],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "ed032509": {
+      "id": "ed032509",
+      "byteOffset": 3373073,
+      "raw": [
+        3976406281,
+        50331648,
+        4294967295,
+        4294967295,
+        0,
+        1198212,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2112102159,
+        4294967295,
+        0,
+        1,
+        2112102159,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        2,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [
+          {
+            "resource": 3750291139,
+            "input": 1,
+            "output": -2
+          }
+        ],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "7de41f0f",
+      "onFailRule": "7de41f0f",
+      "transports": [
+        {
+          "sink": 2648380840,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 2508500518,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        }
+      ],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "8fbe0801": {
+      "id": "8fbe0801",
+      "byteOffset": 3371777,
+      "raw": [
+        2411595777,
+        50331648,
+        4294967295,
+        1197896,
+        1,
+        1197908,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2112102159,
+        4294967295,
+        0,
+        1,
+        3832221953,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        2,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 4267116117,
+            "input": 1,
+            "output": 1
+          }
+        ],
+        "nearby": [
+          {
+            "resource": 4189067127,
+            "input": -1,
+            "output": 0
+          }
+        ],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "7de41f0f",
+      "onFailRule": "e46b1101",
+      "transports": [
+        {
+          "sink": 2648380840,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 2508500518,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        }
+      ],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "978b279d": {
+      "id": "978b279d",
+      "byteOffset": 281501,
+      "raw": [
+        2542479261,
+        42008576,
+        4294967295,
+        126212,
+        4,
+        126260,
+        1,
+        4294967295,
+        0,
+        126272,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3369201386,
+        126284,
+        1,
+        1,
+        1634724518,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        126296,
+        1,
+        6,
+        2385992988,
+        3881194501
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 3276597375,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 58797235,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 4087619696,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 70888836,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "nearby": [
+          {
+            "resource": 3362141940,
+            "input": 0,
+            "output": 1
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 2977109590,
+            "input": 1,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 0,
+      "maxApply": 0,
+      "onSuccessRule": "c8d1eeea",
+      "onFailRule": "616feaa6",
+      "transports": [
+        {
+          "sink": 1472034979,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 4227589823,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 4169183147,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 439546173,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 4169183147,
+          "life": [
+            30.0,
+            30.0
+          ]
+        },
+        {
+          "sink": 439546173,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        }
+      ],
+      "transportId": 2385992988,
+      "handlerId": 3881194501,
+      "agentTests": [
+        {
+          "typeId": 1472034979,
+          "range": [
+            0.0,
+            400.0
+          ],
+          "rangeBits": [
+            0,
+            1137180672
+          ],
+          "poolOffset": 126296
+        }
+      ],
+      "successEvents": [
+        {
+          "type": 132,
+          "flags": 1,
+          "value": 1745734369,
+          "parameter": 4294967295,
+          "poolOffset": 126284
+        }
+      ],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "978b279e": {
+      "id": "978b279e",
+      "byteOffset": 281861,
+      "raw": [
+        2542479262,
+        42008576,
+        4294967295,
+        126320,
+        4,
+        126368,
+        1,
+        4294967295,
+        0,
+        126380,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        5,
+        0,
+        1,
+        3369201386,
+        126392,
+        1,
+        1,
+        1634724518,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        126404,
+        1,
+        6,
+        2385992988,
+        3881194501
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 3276597375,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 58797235,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 4087619696,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 70888836,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "nearby": [
+          {
+            "resource": 3362141940,
+            "input": 0,
+            "output": 1
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 2977109590,
+            "input": 1,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 5,
+      "onSuccessRule": "c8d1eeea",
+      "onFailRule": "616feaa6",
+      "transports": [
+        {
+          "sink": 1472034979,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 4227589823,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 4169183147,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 439546173,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 4169183147,
+          "life": [
+            30.0,
+            30.0
+          ]
+        },
+        {
+          "sink": 439546173,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        }
+      ],
+      "transportId": 2385992988,
+      "handlerId": 3881194501,
+      "agentTests": [
+        {
+          "typeId": 1472034979,
+          "range": [
+            0.0,
+            400.0
+          ],
+          "rangeBits": [
+            0,
+            1137180672
+          ],
+          "poolOffset": 126404
+        }
+      ],
+      "successEvents": [
+        {
+          "type": 132,
+          "flags": 1,
+          "value": 1745734369,
+          "parameter": 4294967295,
+          "poolOffset": 126392
+        }
+      ],
+      "failureEvents": [],
+      "propertyOperations": [
+        {
+          "byteOffset": 4374772,
+          "property": 238243886,
+          "multiplier": 0.5,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 0,
+          "data8": 0,
+          "opId": 6
+        }
+      ],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "978b279f": {
+      "id": "978b279f",
+      "byteOffset": 282221,
+      "raw": [
+        2542479263,
+        42008576,
+        4294967295,
+        126428,
+        4,
+        126476,
+        1,
+        4294967295,
+        0,
+        126488,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        25,
+        0,
+        1,
+        3369201386,
+        126500,
+        1,
+        1,
+        1634724518,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        126512,
+        1,
+        6,
+        2385992988,
+        3881194501
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 3276597375,
+            "input": 1,
+            "output": 0
+          },
+          {
+            "resource": 58797235,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 4087619696,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 70888836,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "nearby": [
+          {
+            "resource": 3362141940,
+            "input": 0,
+            "output": 1
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 2977109590,
+            "input": 1,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 25,
+      "onSuccessRule": "c8d1eeea",
+      "onFailRule": "616feaa6",
+      "transports": [
+        {
+          "sink": 1472034979,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 4227589823,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 4169183147,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 439546173,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 4169183147,
+          "life": [
+            30.0,
+            30.0
+          ]
+        },
+        {
+          "sink": 439546173,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        }
+      ],
+      "transportId": 2385992988,
+      "handlerId": 3881194501,
+      "agentTests": [
+        {
+          "typeId": 1472034979,
+          "range": [
+            0.0,
+            400.0
+          ],
+          "rangeBits": [
+            0,
+            1137180672
+          ],
+          "poolOffset": 126512
+        }
+      ],
+      "successEvents": [
+        {
+          "type": 132,
+          "flags": 1,
+          "value": 1745734369,
+          "parameter": 4294967295,
+          "poolOffset": 126500
+        }
+      ],
+      "failureEvents": [],
+      "propertyOperations": [
+        {
+          "byteOffset": 4374796,
+          "property": 238243886,
+          "multiplier": 0.25,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 0,
+          "data8": 0,
+          "opId": 6
+        }
+      ],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    }
+  },
+  "literalMatches": [
+    {
+      "name": "VillainBase_DrVu_Patrol",
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:573ad901",
+        "sha256": "3a6af1a45ab8ef57e63a03de0f3562baad7dad866e55fade89063c229ce8d6c7"
+      },
+      "sourceLine": 279,
+      "command": "options -sendTo DrVu_HighTechTarget -or DrVuReturn_SuperCar -or DrVuReturn_RegularCar -or HeroVillain_VillainLeave",
+      "sinkNames": [
+        "DrVu_HighTechTarget",
+        "DrVuReturn_SuperCar",
+        "DrVuReturn_RegularCar",
+        "HeroVillain_VillainLeave"
+      ],
+      "compiledSource": {
+        "package": "HeroesAndVillains-Scripts_277156632.package",
+        "tgi": "08068aeb:40800201:8a65f150",
+        "sha256": "1ade27c70f180eb29dc5361ae859794b49c6bc77c9b4d185a498431023e3302e"
+      },
+      "rule": {
+        "id": "a2916fc2",
+        "byteOffset": 36989,
+        "raw": [
+          2727440322,
+          41943040,
+          11852,
+          11920,
+          2,
+          11944,
+          1,
+          4294967295,
+          0,
+          11956,
+          2,
+          4294967295,
+          0,
+          11984,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          4294967295,
+          0,
+          0,
+          0,
+          4294967295,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          12048,
+          1,
+          4,
+          1088575461,
+          1420550028
+        ],
+        "scopes": {
+          "local": [
+            {
+              "resource": 512934171,
+              "input": 0,
+              "output": -1
+            },
+            {
+              "resource": 2298126840,
+              "input": 1,
+              "output": 0
+            }
+          ],
+          "nearby": [
+            {
+              "resource": 2298126840,
+              "input": 0,
+              "output": 1
+            }
+          ],
+          "map": [],
+          "global": [
+            {
+              "resource": 1274093458,
+              "input": 0,
+              "output": -1
+            },
+            {
+              "resource": 2129882965,
+              "input": 0,
+              "output": 1
+            }
+          ]
+        },
+        "schedule": {
+          "priority": 0,
+          "rate": 16,
+          "counterOffset": 0,
+          "windows": [
+            {
+              "period": 0,
+              "start": 0.0,
+              "end": 0.0
+            },
+            {
+              "period": 0,
+              "start": 0.0,
+              "end": 0.0
+            },
+            {
+              "period": 0,
+              "start": 0.0,
+              "end": 0.0
+            }
+          ],
+          "triggerTime": 0.3333333432674408,
+          "triggerPeriod": 311764537,
+          "triggerCount": 0,
+          "triggerVariance": 0.0,
+          "chance": 1.0
+        },
+        "minApply": 1,
+        "maxApply": 1,
+        "onSuccessRule": "00000000",
+        "onFailRule": "00000000",
+        "transports": [
+          {
+            "sink": 3670813332,
+            "life": [
+              -1.0,
+              -1.0
+            ]
+          },
+          {
+            "sink": 4006952448,
+            "life": [
+              -1.0,
+              -1.0
+            ]
+          },
+          {
+            "sink": 3854823323,
+            "life": [
+              -1.0,
+              -1.0
+            ]
+          },
+          {
+            "sink": 827305879,
+            "life": [
+              -1.0,
+              -1.0
+            ]
+          }
+        ],
+        "transportId": 1088575461,
+        "handlerId": 1420550028,
+        "agentTests": [
+          {
+            "typeId": 3670813332,
+            "range": [
+              0.0,
+              3.4028232635611926e+38
+            ],
+            "rangeBits": [
+              0,
+              2139095038
+            ],
+            "poolOffset": 12048
+          }
+        ],
+        "successEvents": [],
+        "failureEvents": [],
+        "propertyOperations": [],
+        "fromBinCount": 0,
+        "fromBinOperations": [],
+        "localControl": {
+          "testMask": [
+            537395200,
+            0
+          ],
+          "testValue": [
+            537395200,
+            0
+          ],
+          "setMask": [
+            0,
+            0
+          ],
+          "setValue": [
+            0,
+            0
+          ]
+        },
+        "controlTailWords": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "VillainGarage_DrVu_Patrol_Send",
+      "source": {
+        "package": "HeroesAndVillains-Scripts_257365692.package",
+        "tgi": "08068aec:40800201:3ef3df2d",
+        "sha256": "717679457362f390d3ba7b8f5c0f7d09e84a4e3b87fc53f32d1c217b2f0e713e"
+      },
+      "sourceLine": 55,
+      "command": "options -sendTo DrVu_HighTechTarget -or DrVuReturn_SuperCar -or DrVuReturn_RegularCar -or HeroVillain_VillainLeave",
+      "sinkNames": [
+        "DrVu_HighTechTarget",
+        "DrVuReturn_SuperCar",
+        "DrVuReturn_RegularCar",
+        "HeroVillain_VillainLeave"
+      ],
+      "compiledSource": {
+        "package": "HeroesAndVillains-Scripts_277156632.package",
+        "tgi": "08068aeb:40800201:8a65f150",
+        "sha256": "1ade27c70f180eb29dc5361ae859794b49c6bc77c9b4d185a498431023e3302e"
+      },
+      "rule": {
+        "id": "ecde97c3",
+        "byteOffset": 42113,
+        "raw": [
+          3974010819,
+          41943040,
+          4294967295,
+          4294967295,
+          0,
+          13816,
+          1,
+          4294967295,
+          0,
+          4294967295,
+          0,
+          4294967295,
+          0,
+          4294967295,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          4294967295,
+          0,
+          0,
+          0,
+          4294967295,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4294967295,
+          0,
+          4,
+          2722417150,
+          0
+        ],
+        "scopes": {
+          "local": [],
+          "nearby": [
+            {
+              "resource": 2298126840,
+              "input": 0,
+              "output": 1
+            }
+          ],
+          "map": [],
+          "global": []
+        },
+        "schedule": null,
+        "minApply": 1,
+        "maxApply": 1,
+        "onSuccessRule": "00000000",
+        "onFailRule": "00000000",
+        "transports": [
+          {
+            "sink": 3670813332,
+            "life": [
+              -1.0,
+              -1.0
+            ]
+          },
+          {
+            "sink": 4006952448,
+            "life": [
+              -1.0,
+              -1.0
+            ]
+          },
+          {
+            "sink": 3854823323,
+            "life": [
+              -1.0,
+              -1.0
+            ]
+          },
+          {
+            "sink": 827305879,
+            "life": [
+              -1.0,
+              -1.0
+            ]
+          }
+        ],
+        "transportId": 2722417150,
+        "handlerId": 0,
+        "agentTests": [],
+        "successEvents": [],
+        "failureEvents": [],
+        "propertyOperations": [],
+        "fromBinCount": 0,
+        "fromBinOperations": [],
+        "localControl": null,
+        "controlTailWords": []
+      }
+    }
+  ],
+  "timedSwitch": {
+    "rule": {
+      "id": "45c15d55",
+      "byteOffset": 7865,
+      "raw": [
+        1170300245,
+        41943040,
+        4294967295,
+        2820,
+        1,
+        2832,
+        3,
+        4294967295,
+        0,
+        2868,
+        2,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        5,
+        3611009260,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 629268551,
+            "input": 1,
+            "output": 0
+          }
+        ],
+        "nearby": [
+          {
+            "resource": 629268551,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 2358228096,
+            "input": 0,
+            "output": 25
+          },
+          {
+            "resource": 3877225638,
+            "input": 0,
+            "output": 6
+          }
+        ],
+        "map": [],
+        "global": [
+          {
+            "resource": 3275203686,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 4147144774,
+            "input": 0,
+            "output": 1
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "00000000",
+      "onFailRule": "00000000",
+      "transports": [
+        {
+          "sink": 1040953399,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 1040953399,
+          "life": [
+            30.0,
+            30.0
+          ]
+        },
+        {
+          "sink": 1245912089,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 4108274246,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "sink": 434179378,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        }
+      ],
+      "transportId": 3611009260,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "source": {
+      "package": "HeroesAndVillains-Scripts_277156632.package",
+      "tgi": "08068aeb:40800201:8a65f150",
+      "sha256": "1ade27c70f180eb29dc5361ae859794b49c6bc77c9b4d185a498431023e3302e"
+    }
+  },
+  "limitations": [
+    "Candidate group semantics follow available engine-reference excerpts, not a new current-executable trace.",
+    "Groups preserve sink types and lifetime ranges, not nearest-unit selection, path direction, reservations, dispatch, movement or delivery.",
+    "Explicit path pools must already reflect actual sink admission; missing pool tables are not interpreted as empty known state."
+  ]
+}

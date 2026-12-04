@@ -1,4 +1,5 @@
 # SimCity (2013) â€” native browser reconstruction
+Version 0.2.31 recovers original bus/commuter destination groups and implements the explicit departure-capacity preflight. This is traffic-engine groundwork; moving vehicles and automatic trips remain unfinished. [Evidence and limits](docs/original-transport-plans.md).
 Version 0.2.30 fixes rotated lot selection/overlap and construction outlines, and allows demolition across the full visible road width. [Building-tool fixes](docs/building-tool-footprints.md).
 Version 0.2.29 adds the original High Density Streetcar Avenue, including its authored rail ribbons, construction cost and separate tram lane declaration. Streetcar vehicles and service operation remain unfinished. [Recovery and limits](docs/streetcar-avenue.md).
 
