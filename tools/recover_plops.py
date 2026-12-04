@@ -9,6 +9,11 @@ from rw4 import model
 import textures
 
 MENUS={
+    0x164c80e7: 'Power',
+    0x1a90129d: 'Power',
+    0x546e7ea4: 'Power',
+    0xb7cbfc10: 'Power',
+    0x8c4a3cd5: 'Water',
     0x20fd2e32: 'Health',
     0xaf3eaa80: 'Education',
     0xb01cede4: 'Education',
@@ -104,12 +109,14 @@ def recover(root,assets):
         # Full declarations live in the internal recovery profile. Keep only
         # the original fields consumed by this construction/statistics adapter
         # in the startup catalog, rather than shipping every unused Unit field.
-        runtime_fields=['0a8a41da','09ae19d7','0a7917c3','0a7917cb','0b88904e','0afb9882','0c09da65','0c09da6a']
+        runtime_fields=['0a8a41da','09ae19d7','0a7917c3','0a7917cb','0b88904e','0afb9882','0c09da65','0c09da6a','0bc4ff33','0afb9881','0afb9883','0cd9c693','0c09da83']
         relevant={k:unit[k] for k in runtime_fields if k in unit}
-        record=dict(id=f'{identity:08x}-{model_id:08x}',unitId=f'{identity:08x}',name=name,category='civic' if menu else 'module',
+        record=dict(id=f'{identity:08x}-{model_id:08x}',unitId=f'{identity:08x}',name=name,category=({'Power':'power','Water':'water'}.get(group,'civic') if menu else 'module'),
             model=filename,modelId=f'{model_id:08x}',size=visual['0ccb7fc8'],props=relevant,propertyNames={},
             placement=visual.get('0db7fb17'),lazy=True,addedBy='civic-plops',buildGroup=group,attachments=[])
         if menu:record['thumbnail']=icon(menu,identity)
+        enabled={ref[0] for field in range(0x0a0209a2,0x0a0209a6) for ref in unit.get(f'{field:08x}',[])}-{ref[0] for ref in unit.get('0a0209b2',[])}
+        if group=='Water':record['waterProducer']=0xa8d0e850 in enabled
         children=unit.get('07e0ad0a',[]);chances=unit.get('08635e13',[1]*len(children))
         if len(chances)!=len(children) or any(chance!=1 for chance in chances):raise ValueError('Non-deterministic original plop attachment')
         for child in children:
@@ -131,7 +138,7 @@ def recover(root,assets):
         if menu_id==0x8251cb11:(assets/'ui/civic.png').write_bytes((assets/asset['thumbnail']).read_bytes())
     (assets/'catalog.json').write_text(json.dumps(catalog,indent=2)+'\n',encoding='utf-8',newline='\n')
     result=dict(format=1,unitReferenceProperty='0975695f',titleProperty='0a09f5fa',sources=sources,receipts=receipts+list(texture_receipts.values()),
-        selectable=[a['id'] for a in catalog if a.get('addedBy')=='civic-plops' and a['category']=='civic'],
+        selectable=[a['id'] for a in catalog if a.get('addedBy')=='civic-plops' and a['category'] in ['civic','power','water']],
         limitations=['Original menu identities, models, material inputs, lots and declared prices are recovered.',
             'Service dispatch/coverage, school transport, park visitors and their full original simulation are not implemented by asset recovery.',
             'New geometry and material files are intended for lazy browser loading, not a larger startup download.'])

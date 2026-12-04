@@ -1,6 +1,8 @@
 # SimCity (2013) â€” native browser reconstruction
 
-Version 0.2.54 adds the original Hospital, High School (including its bus-lot attachment), Community College and University to the Health/Education inventories, with recovered models, textures, lots, prices and upkeep. Placement and save identity work; health coverage, teaching, students and service traffic remain unfinished. Additional power/water facilities and road shapes are still pending.
+Version 0.2.55 adds selectable original Solar, Coal, Oil and Nuclear Power Plants and the Water Pumping Station, including their starter modules, textures, lot surfaces and prices. Power and Water now have visible inventories, loading/preview, rotation and item navigation. Original on/off and maintenance bindings cover these assemblies. Supply totals remain provisional; full fuel, pollution, groundwater and distribution behavior is unfinished. Moving Sims/traffic and native road-shape tools remain unfinished. See [utility details](docs/expanded-utilities.md).
+
+Version 0.2.54 adds the original Hospital, High School (including its bus-lot attachment), Community College and University to the Health/Education inventories, with recovered models, textures, lots, prices and upkeep. Placement and save identity work; health coverage, teaching, students and service traffic remain unfinished. The later utility expansion is described above; road shapes are still pending.
 
 Version 0.2.53 added directly accessible construction categories and selectable original building thumbnails with prices. Road-shape construction and moving Sims/traffic remain unfinished.
 

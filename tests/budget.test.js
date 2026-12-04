@@ -25,7 +25,8 @@ test('maintenance recovery preserves inherited category keys and additional comm
   assert.equal(Object.keys(evidence.rules).length,11);
   for(const rule of Object.values(evidence.rules))for(const field of ['onSuccessRule','onFailRule'])
     assert.ok(rule[field]==='00000000'||evidence.rules[rule[field]],'original branch closure must be complete');
-  const assets=Object.values(evidence.assets);
+  assert.equal(Object.keys(evidence.assets).length,13);
+  const assets=['b5923139-a8a8d19e','d552c1f3-5dc95780','bbf240b9-bbf240b9'].map(id=>evidence.assets[id]);
   assert.deepEqual(assets.map(a=>a.playerProviders.length),[6,8,7]);
   assert.deepEqual(assets.map(a=>a.properties['09ae19d7'].value),[40,40,100]);
   assert.deepEqual(assets.map(a=>a.properties['0ad65f07'].value[0]),[0x0f8cfc8e,0x0f8cfc8e,0x60f5c80c]);

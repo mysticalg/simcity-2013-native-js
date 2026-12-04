@@ -16,9 +16,9 @@ test('eighteen original civic/park choices retain menu references, source prices
  assert.equal(civic.length,18);
  assert.deepEqual(Object.fromEntries(['Government','Health','Fire','Police','Education','Mass Transit','Parks'].map(g=>[g,civic.filter(a=>a.buildGroup===g).length])),{Government:1,Health:2,Fire:1,Police:1,Education:4,'Mass Transit':1,Parks:8});
  for(const asset of civic)assert.equal(asset.buildGroup,provenance.categoryClassification.menus[asset.nativeMenu]);
- assert.equal(catalog.filter(a=>a.category==='module').length,3);
+ assert.equal(catalog.filter(a=>a.category==='module').length,8);
  assert.equal(provenance.unitReferenceProperty,'0975695f');
- assert.deepEqual(provenance.selectable,civic.map(a=>a.id));
+ assert.deepEqual(provenance.selectable,catalog.filter(a=>a.addedBy==='civic-plops'&&a.category!=='module').map(a=>a.id));
  for(const asset of catalog.filter(a=>a.addedBy==='civic-plops')){
   assert.equal(asset.lazy,true);
   for(const [key,value]of Object.entries(asset.props))assert.equal(definitions.assets[asset.id].floatProperties[key],value);

@@ -8,7 +8,8 @@ const id='b5923139-a8a8d19e',bit=1n<<19n;
 
 test('all six original workforce entries require OpenForBusiness; visitor entry is excluded',()=>{
  assert.equal(source.source.sha256,'a388e3c15080a4721e7d0047da180f6ee9f38292060c67892fa34b952564c381');
- assert.deepEqual(controls.workforce.profiles,source.profiles);assert.deepEqual(Object.keys(source.profiles),[id]);
+ assert.deepEqual(controls.workforce.profiles,source.profiles);assert.equal(Object.keys(source.profiles).length,6);
+ for(const profile of Object.values(source.profiles))assert.ok(profile.commonFlags.some(t=>t.bit===controls.flags.OpenForBusiness&&t.value));
  const {bindings,sinks}=source.evidence[id];assert.equal(bindings.length,6);assert.equal(new Set(bindings.map(b=>b.sink)).size,6);
  for(const binding of bindings){assert.equal(binding.bundle,'30645625');assert.ok(sinks[binding.sink].flagTests.some(t=>t.bit===19&&t.value));}
  assert.ok(!bindings.some(b=>b.sink==='1a32f13d'));assert.ok(source.profiles[id].commonFlags.some(t=>t.bit===controls.flags.OpenForBusiness&&t.value));

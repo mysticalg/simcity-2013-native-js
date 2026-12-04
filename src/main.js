@@ -532,14 +532,14 @@ function setTool(next) {
     b.classList.toggle("active", b.dataset.tool === tool);
   for(const b of document.querySelectorAll('[data-construction-tool]'))b.setAttribute('aria-pressed',String(b.dataset.constructionTool===tool&&(tool!=='civic'||b.dataset.category===civicCategory)));
   $("road-options").hidden = tool !== "road" || (shared && !mine);
-  $("building-options").hidden = tool !== "civic" || (shared && !mine);
+  $("building-options").hidden = !["power","water","civic"].includes(tool) || (shared && !mine);
   updateRotationControls();
   const [title, description, hint] = descriptions[tool];
   $("tool-title").textContent = title;
   $("tool-description").textContent = description;
   $("tool-hint").textContent = hint;
   if (tool === "road") updateRoadChoice();
-  if (tool === "civic") updateCivicChoice();
+  if (["power","water","civic"].includes(tool)) {populateCivicInventory();updateCivicChoice();}
   view?.showGhost(null);view?.showConstructionGrid(null);
   if (started) sound("select");
 }
@@ -591,11 +591,14 @@ $("road-type").onchange = () => { roadEntry = Number($("road-type").value); upda
 const civicCategoryChoices=['Government','Health','Fire','Police','Education','Mass Transit','Parks'];
 const civicCategoryMemory=new Map();
 let civicCategory='Government';
+function constructionChoices(){return ['power','water'].includes(tool)?city?.assets(tool)??[]:city?.assets('civic').filter(asset=>asset.buildGroup===civicCategory)??[];}
+function constructionMemoryKey(){return ['power','water'].includes(tool)?tool:civicCategory;}
 function populateCivicInventory(){
-  const choices=city.assets('civic').filter(asset=>asset.buildGroup===civicCategory);
+  const choices=constructionChoices();
+  $('building-category-controls').hidden=tool!=='civic';
   const selector=$('building-type');selector.replaceChildren();
   for(const asset of choices){const option=document.createElement('option');option.value=asset.id;option.textContent=asset.name+' · §'+city.constructionCost(asset).toLocaleString();selector.append(option);}
-  if(!choices.some(asset=>asset.id===civicAssetId))civicAssetId=choices.find(asset=>asset.id===civicCategoryMemory.get(civicCategory))?.id??choices[0]?.id;
+  if(!choices.some(asset=>asset.id===civicAssetId))civicAssetId=choices.find(asset=>asset.id===civicCategoryMemory.get(constructionMemoryKey()))?.id??choices[0]?.id;
   selector.value=civicAssetId??'';$('building-category').value=civicCategory;
   $('building-previous').disabled=$('building-next').disabled=choices.length<2;
   const inventory=$('building-inventory');inventory.replaceChildren();
@@ -622,7 +625,7 @@ for(const button of document.querySelectorAll('[data-density-road]'))button.oncl
 function openRoadUpgrade(){setTool('road');setRoadAction('upgrade');}
 $('zone-upgrade-road').onclick=openRoadUpgrade;
 $('density-upgrade-road').onclick=openRoadUpgrade;
-function civicAsset(){return city?.catalog.find(asset=>asset.id===civicAssetId&&asset.category==='civic');}
+function civicAsset(){return constructionChoices().find(asset=>asset.id===civicAssetId);}
 function updateRotationControls(){
   $("placement-rotation").hidden=!["power","water","civic"].includes(tool)||(shared&&!mine);
   const degrees=((Math.round(rotation/(Math.PI/2))%4+4)%4)*90;
@@ -638,14 +641,16 @@ $("rotate-right").onclick=()=>rotatePlacement(-1);
 $("rotate-reset").onclick=()=>setPlacementRotation(0);
 $("building-previous").onclick=()=>cycleCivicChoice(-1);
 $("building-next").onclick=()=>cycleCivicChoice(1);
-function civicHint(asset){return `§${city.constructionCost(asset).toLocaleString()} construction · §${asset.upkeep.toLocaleString()} / hour`;}
+function civicHint(asset){return `§${city.constructionCost(asset).toLocaleString()} construction · §${city.constructionUnits(asset).reduce((sum,unit)=>sum+(unit.props['09ae19d7']??0),0).toLocaleString()} / hour`;}
 function updateCivicChoice(){
   for(const button of document.querySelectorAll('#building-inventory [data-asset]'))button.setAttribute('aria-pressed',String(button.dataset.asset===civicAssetId));
   const asset=civicAsset();if(!asset)return;
   $("building-type").value=asset.id;
-  civicCategoryMemory.set(civicCategory,asset.id);
+  civicCategoryMemory.set(constructionMemoryKey(),asset.id);
   $("tool-title").textContent=asset.name;
-  $("tool-description").textContent=asset.buildGroup==='Parks'
+  $("tool-description").textContent=tool==='power'||tool==='water'
+    ? 'Connect to a road. Includes its original starter module. Supply totals are provisional; fuel and distribution are still in development.'
+    : asset.buildGroup==='Parks'
     ? 'Place this original park beside a road. Visitor and land-value effects are still in development.'
     : 'Place this original civic building beside a road. Service vehicles, coverage and progression are still in development.';
   const thumbnail=$("building-thumbnail");thumbnail.hidden=!asset.thumbnail;
@@ -654,12 +659,12 @@ function updateCivicChoice(){
   $("tool-hint").textContent='Loading building…';
   if(!view?.assetsReady)return;
   void view.prepareAsset(asset).then(()=>{
-    if(sequence!==civicChoiceSequence||tool!=='civic')return;
+    if(sequence!==civicChoiceSequence||!['power','water','civic'].includes(tool))return;
     civicReady=true;$("tool-hint").textContent=civicHint(asset);
   }).catch(error=>{if(sequence===civicChoiceSequence){$("tool-hint").textContent='This building could not load.';toast(error.message);}});
 }
 function cycleCivicChoice(direction=1){
-  const choices=city?.assets('civic').filter(asset=>asset.buildGroup===civicCategory)??[];if(!choices.length)return;
+  const choices=constructionChoices();if(!choices.length)return;
   const index=choices.findIndex(asset=>asset.id===civicAssetId);
   civicAssetId=choices[(index+direction+choices.length)%choices.length].id;
   lastPaint='';updateCivicChoice();view?.showGhost(null);if(started)sound('select');
@@ -714,8 +719,6 @@ function inspect(point) {
     r: "Residential building",
     c: "Commercial building",
     i: "Industrial building",
-    power: "Wind power plant",
-    water: "Water tower",
   }[l.category]??a.name;
   $("tool-description").textContent = !l.grown
     ? "Zoned land. Waiting for development."
@@ -740,12 +743,12 @@ $('auto-demolish').checked=autoDemolish;
 $('auto-demolish').onchange=()=>{autoDemolish=$('auto-demolish').checked;localStorage.setItem('simcity-auto-demolish',String(autoDemolish));constructionPreviewKey='';lastPaint='';view?.showGhost(null);};
 function constructionPlan(point){
  const key=JSON.stringify([point.x.toFixed(2),point.y.toFixed(2),tool,rotation,civicAssetId,roadEntry,drag?.x,drag?.y,city.revision,city.cash,autoDemolish]);
- if(key!==constructionPreviewKey){constructionPreviewKey=key;constructionPreviewPlan=tool==='road'?city.roadPlan(drag,point,roadEntry,autoDemolish):city.placementPlan(city.parcel(point,tool,rotation,tool==='civic'?civicAssetId:undefined,true),autoDemolish);}
+ if(key!==constructionPreviewKey){constructionPreviewKey=key;constructionPreviewPlan=tool==='road'?city.roadPlan(drag,point,roadEntry,autoDemolish):city.placementPlan(city.parcel(point,tool,rotation,['power','water','civic'].includes(tool)?civicAssetId:undefined,true),autoDemolish);}
  return constructionPreviewPlan;
 }
 function act(point) {
   if (!point || !started) return;
-  if(tool==='civic'&&!civicReady){toast('Wait for the building to finish loading.');return;}
+  if(['power','water','civic'].includes(tool)&&!civicReady){toast('Wait for the building to finish loading.');return;}
   let result;
   if (tool === "inspect") {
     inspect(point);
@@ -754,7 +757,7 @@ function act(point) {
   if (shared) {
     if (tool === "bulldoze") void sharedCommand({ type: "bulldoze", point });
     else if (tool !== "road") {
-      const lot = city.parcel(point, tool, rotation,tool==='civic'?civicAssetId:undefined,true),
+      const lot = city.parcel(point, tool, rotation,['power','water','civic'].includes(tool)?civicAssetId:undefined,true),
         token = lot ? `${lot.x},${lot.y},${tool}${tool==='civic'?','+lot.asset:''}` : "";
       if (token === lastPaint) return;
       lastPaint = token;
@@ -764,7 +767,7 @@ function act(point) {
         category: tool,
         autoDemolish,
         alignRoad:true,
-        ...(tool==='civic'?{asset:civicAssetId}:{}),
+        ...(['power','water','civic'].includes(tool)?{asset:civicAssetId}:{}),
         rotation: ((rotation % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2),
       });
     }
@@ -772,11 +775,11 @@ function act(point) {
   }
   if (tool === "bulldoze") result = city.bulldoze(point);
   else if (tool !== "road") {
-    const lot = city.parcel(point, tool, rotation,tool==='civic'?civicAssetId:undefined,true);
+    const lot = city.parcel(point, tool, rotation,['power','water','civic'].includes(tool)?civicAssetId:undefined,true);
     const token = lot ? `${lot.x},${lot.y},${tool}${tool==='civic'?','+lot.asset:''}` : "";
     if (token === lastPaint) return;
     lastPaint = token;
-    result = city.plop(point, tool, rotation,tool==='civic'?civicAssetId:undefined,autoDemolish,true);
+    result = city.plop(point, tool, rotation,['power','water','civic'].includes(tool)?civicAssetId:undefined,autoDemolish,true);
   }
   if (result) {
     toast(result.message);
@@ -867,8 +870,8 @@ window.addEventListener("keydown", (e) => {
   if (e.key === "Escape") setTool("inspect");
   if(e.code==="KeyG"&&!e.repeat&&started&&["road","r","c","i","power","water","civic"].includes(tool))$("construction-grid").click();
   if (e.code === "KeyM") cycleMapOverlay();
-  if (e.code === "KeyQ") { if (tool === "road") cycleRoadChoice(); else if(tool==='civic')cycleCivicChoice(-1); else rotatePlacement(1); }
-  if (e.code === "KeyE") { if (tool === "road") cycleRoadChoice(-1); else if(tool==='civic')cycleCivicChoice(); else rotatePlacement(-1); }
+  if (e.code === "KeyQ") { if (tool === "road") cycleRoadChoice(); else if(['power','water','civic'].includes(tool))cycleCivicChoice(-1); else rotatePlacement(1); }
+  if (e.code === "KeyE") { if (tool === "road") cycleRoadChoice(-1); else if(['power','water','civic'].includes(tool))cycleCivicChoice(); else rotatePlacement(-1); }
   if (e.code === "KeyR"&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
     if(tool==='civic')rotatePlacement(1);
     else{const next=e.shiftKey?'downgrade':tool==='road'&&roadAction!=='build'?'build':'upgrade';setTool('road');setRoadAction(next);}
@@ -1277,7 +1280,7 @@ function gamepad(dt) {
     padRoad = null;
     setTool("inspect");
   }
-  if (input.pressed[2]) { if (tool === "road") cycleRoadChoice(); else if(tool==='civic')cycleCivicChoice(); else if(tool==="inspect"&&!$("unit-toggle").hidden&&!$("unit-toggle").disabled)$("unit-toggle").click(); else rotatePlacement(1); }
+  if (input.pressed[2]) { if (tool === "road") cycleRoadChoice(); else if(['power','water','civic'].includes(tool))cycleCivicChoice(); else if(tool==="inspect"&&!$("unit-toggle").hidden&&!$("unit-toggle").disabled)$("unit-toggle").click(); else rotatePlacement(1); }
   if(tool==='civic'&&(input.pressed[6]||input.pressed[7]))rotatePlacement(input.pressed[7]?1:-1);
   if(tool==='road'&&(input.pressed[6]||input.pressed[7]))cycleRoadAction(input.pressed[7]?1:-1);
   if (input.pressed[0]) {
@@ -1336,7 +1339,7 @@ function frame(now) {
 
       } else if (["r", "c", "i", "power", "water", "civic"].includes(tool)) {
         const plan=constructionPlan(point),lot=plan.lot;
-        view.showGhost(tool==='civic'&&!civicReady?null:lot,plan.ok,null,plan.ok?plan:null);
+        view.showGhost(['power','water','civic'].includes(tool)&&!civicReady?null:lot,plan.ok,null,plan.ok?plan:null);
         if($('tool-hint').textContent!==plan.message)$('tool-hint').textContent=plan.message;
       } else view.showGhost(null);
     } else view.showGhost(null);

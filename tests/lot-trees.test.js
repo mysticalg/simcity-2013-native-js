@@ -12,8 +12,8 @@ test("original utility tree slots retain full native bins and fixed impostor sou
  const init=readFileSync("assets/rules/resource-init.json");
  assert.equal(definitions.resourceInitSha256,createHash("sha256").update(init).digest("hex"));
  const resourceDefinitions=JSON.parse(init);
- const expected={"14984c68":[3,"89d658df"],"14984c69":[2,"1113b131"],"14984c6b":[0,"4df43690"]};
- assert.equal(Object.keys(runtime.assets).length,2);
+ const expected={"14984c68":[3,"89d658df"],"14984c69":[2,"1113b131"],"14984c6a":[1,"c2fbd178"],"14984c6b":[0,"4df43690"]};
+ assert.equal(Object.keys(runtime.assets).length,7);
  for(const [id,groups] of Object.entries(runtime.assets)){
   const {bins}=initializeResourceBins(resourceDefinitions.assets[id]);
   for(const group of groups){

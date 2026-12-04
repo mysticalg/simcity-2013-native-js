@@ -1902,15 +1902,15 @@
     "files": [
       {
         "file": "assets/rules/wind.json",
-        "sha256": "60e9798aeace462577633fdd7bd2d8760b6717a63996063116752b0576577497"
+        "sha256": "b9489b634cd042e41db621ec097f556fff0fa0da8d99bd0644f22cd103bd7a0e"
       },
       {
         "file": "assets/rules/secondary-units.json",
-        "sha256": "8a5a5f3b050c58f2911962aef4c0e665b93da2e2c4889848aa0c68157d82e71b"
+        "sha256": "1595fa8c8ef800962868f972549ee65b00cf816dcc63ca4cec2f73a49e844a87"
       },
       {
         "file": "assets/rules/resource-init.json",
-        "sha256": "9c75096478491bc3f6e80e811ba5a02466733f25b601a57cf03847576343aee5"
+        "sha256": "8ca1a06b6b0ffa31a8bbd197f81e5f2677d29f5b30f1377678e407c34febf009"
       }
     ]
   },

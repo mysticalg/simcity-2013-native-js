@@ -5055,6 +5055,519 @@
     "displayName": "High density industry"
   },
   {
+    "id": "a230f2dc-a230f2dc",
+    "unitId": "a230f2dc",
+    "name": "Solar Power Plant attached unit",
+    "category": "module",
+    "model": "models/a230f2dc.json",
+    "modelId": "a230f2dc",
+    "size": [
+      104.0,
+      104.0
+    ],
+    "props": {
+      "0a8a41da": 16000.0,
+      "09ae19d7": 105.0,
+      "0a7917c3": 2.0,
+      "0a7917cb": 2.0,
+      "0b88904e": 12.0,
+      "0afb9882": 72.0,
+      "0c09da65": 16.0,
+      "0c09da6a": 72.0,
+      "0afb9881": 402.0,
+      "0afb9883": 2.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Power",
+    "attachments": [],
+    "buildCost": 16000.0,
+    "upkeep": 105.0
+  },
+  {
+    "id": "9122c84d-9453a5dd",
+    "unitId": "9122c84d",
+    "name": "Solar Power Plant",
+    "category": "power",
+    "model": "models/9453a5dd.json",
+    "modelId": "9453a5dd",
+    "size": [
+      104.0,
+      104.0
+    ],
+    "props": {
+      "0a8a41da": 17000.0,
+      "09ae19d7": 40.0,
+      "0a7917c3": 12.0,
+      "0a7917cb": 10.0,
+      "0b88904e": 12.0,
+      "0afb9882": 72.0,
+      "0c09da65": 10.0,
+      "0c09da6a": 72.0,
+      "0bc4ff33": 10000.0,
+      "0afb9883": 2.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          -8.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Power",
+    "attachments": [
+      "a230f2dc-a230f2dc"
+    ],
+    "thumbnail": "ui/plops/9122c84d.png",
+    "buildCost": 33000.0,
+    "upkeep": 145.0,
+    "nativeMenu": "164c80e7"
+  },
+  {
+    "id": "2efe7959-2efe7959",
+    "unitId": "2efe7959",
+    "name": "Coal Power Plant attached unit",
+    "category": "module",
+    "model": "models/2efe7959.json",
+    "modelId": "2efe7959",
+    "size": [
+      48.0,
+      48.0
+    ],
+    "props": {
+      "0a8a41da": 5000.0,
+      "09ae19d7": 425.0,
+      "0a7917c3": 0.0,
+      "0a7917cb": 0.0,
+      "0b88904e": 12.0,
+      "0afb9882": 72.0,
+      "0c09da65": 40.0,
+      "0c09da6a": 72.0,
+      "0afb9881": 2500.0,
+      "0afb9883": 2.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Power",
+    "attachments": [],
+    "buildCost": 5000.0,
+    "upkeep": 425.0
+  },
+  {
+    "id": "94c243eb-94c243eb",
+    "unitId": "94c243eb",
+    "name": "Coal Power Plant",
+    "category": "power",
+    "model": "models/94c243eb.json",
+    "modelId": "94c243eb",
+    "size": [
+      105.0,
+      105.0
+    ],
+    "props": {
+      "0a8a41da": 12000.0,
+      "09ae19d7": 25.0,
+      "0a7917c3": 13.0,
+      "0a7917cb": 13.0,
+      "0b88904e": 12.0,
+      "0afb9882": 72.0,
+      "0c09da65": 414.0,
+      "0c09da6a": 72.0,
+      "0afb9881": 0.0,
+      "0afb9883": 2.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          12.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Power",
+    "attachments": [
+      "2efe7959-2efe7959"
+    ],
+    "thumbnail": "ui/plops/94c243eb.png",
+    "buildCost": 17000.0,
+    "upkeep": 450.0,
+    "nativeMenu": "1a90129d"
+  },
+  {
+    "id": "51201103-51201103",
+    "unitId": "51201103",
+    "name": "Nuclear Power Plant attached unit",
+    "category": "module",
+    "model": "models/51201103.json",
+    "modelId": "51201103",
+    "size": [
+      192.0,
+      192.0
+    ],
+    "props": {
+      "0a8a41da": 45000.0,
+      "09ae19d7": 1200.0,
+      "0a7917c3": 52.0,
+      "0a7917cb": 52.0,
+      "0b88904e": 12.0,
+      "0afb9882": 72.0,
+      "0c09da65": 108000.0,
+      "0c09da6a": 72.0,
+      "0afb9881": 6667.0,
+      "0afb9883": 2.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Power",
+    "attachments": [],
+    "buildCost": 45000.0,
+    "upkeep": 1200.0
+  },
+  {
+    "id": "da87b792-da87b792",
+    "unitId": "da87b792",
+    "name": "Nuclear Power Plant",
+    "category": "power",
+    "model": "models/da87b792.json",
+    "modelId": "da87b792",
+    "size": [
+      192.0,
+      192.0
+    ],
+    "props": {
+      "0a8a41da": 100000.0,
+      "09ae19d7": 100.0,
+      "0a7917c3": 520.0,
+      "0a7917cb": 520.0,
+      "0b88904e": 12.0,
+      "0afb9882": 72.0,
+      "0c09da65": 13500.0,
+      "0c09da6a": 72.0,
+      "0afb9881": 300000.0,
+      "0afb9883": 2.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          -0.0,
+          1.0,
+          0.0,
+          0.0,
+          -0.0,
+          1.0,
+          52.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Power",
+    "attachments": [
+      "51201103-51201103"
+    ],
+    "thumbnail": "ui/plops/da87b792.png",
+    "buildCost": 145000.0,
+    "upkeep": 1300.0,
+    "nativeMenu": "546e7ea4"
+  },
+  {
+    "id": "3a2900b1-3a2900b1",
+    "unitId": "3a2900b1",
+    "name": "Oil Power Plant attached unit",
+    "category": "module",
+    "model": "models/3a2900b1.json",
+    "modelId": "3a2900b1",
+    "size": [
+      56.0,
+      56.0
+    ],
+    "props": {
+      "0a8a41da": 7500.0,
+      "09ae19d7": 756.0,
+      "0a7917c3": 0.0,
+      "0a7917cb": 0.0,
+      "0b88904e": 12.0,
+      "0afb9882": 72.0,
+      "0c09da65": 40.0,
+      "0c09da6a": 72.0,
+      "0afb9881": 5000.0,
+      "0afb9883": 2.0
+    },
+    "propertyNames": {},
+    "placement": null,
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Power",
+    "attachments": [],
+    "buildCost": 7500.0,
+    "upkeep": 756.0
+  },
+  {
+    "id": "6e296726-6e296726",
+    "unitId": "6e296726",
+    "name": "Oil Power Plant",
+    "category": "power",
+    "model": "models/6e296726.json",
+    "modelId": "6e296726",
+    "size": [
+      96.0,
+      96.0
+    ],
+    "props": {
+      "0a8a41da": 20000.0,
+      "09ae19d7": 100.0,
+      "0a7917c3": 28.0,
+      "0a7917cb": 28.0,
+      "0b88904e": 12.0,
+      "0afb9882": 72.0,
+      "0c09da65": 414.0,
+      "0c09da6a": 72.0,
+      "0afb9881": 0.0,
+      "0afb9883": 2.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          12.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Power",
+    "attachments": [
+      "3a2900b1-3a2900b1"
+    ],
+    "thumbnail": "ui/plops/6e296726.png",
+    "buildCost": 27500.0,
+    "upkeep": 856.0,
+    "nativeMenu": "b7cbfc10"
+  },
+  {
+    "id": "ceaa14ae-ceaa14ae",
+    "unitId": "ceaa14ae",
+    "name": "Water Pumping Station attached unit",
+    "category": "module",
+    "model": "models/ceaa14ae.json",
+    "modelId": "ceaa14ae",
+    "size": [
+      80.0,
+      80.0
+    ],
+    "props": {
+      "0a8a41da": 30000.0,
+      "09ae19d7": 200.0,
+      "0a7917c3": 6.0,
+      "0a7917cb": 6.0,
+      "0b88904e": 211.0,
+      "0afb9882": 72.0,
+      "0c09da65": 16.0,
+      "0c09da6a": 72.0,
+      "0cd9c693": 1000.0,
+      "0c09da83": 2.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Water",
+    "attachments": [],
+    "waterProducer": true,
+    "buildCost": 30000.0,
+    "upkeep": 200.0
+  },
+  {
+    "id": "244f51db-244f51db",
+    "unitId": "244f51db",
+    "name": "Water Pumping Station",
+    "category": "water",
+    "model": "models/244f51db.json",
+    "modelId": "244f51db",
+    "size": [
+      192.0,
+      96.0
+    ],
+    "props": {
+      "0a8a41da": 14000.0,
+      "09ae19d7": 200.0,
+      "0a7917c3": 66.0,
+      "0a7917cb": 66.0,
+      "0b88904e": 633.0,
+      "0afb9882": 72.0,
+      "0c09da65": 10.0,
+      "0c09da6a": 72.0,
+      "0cd9c693": 1000.0,
+      "0c09da83": 2.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          32.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Water",
+    "attachments": [
+      "ceaa14ae-ceaa14ae"
+    ],
+    "thumbnail": "ui/plops/244f51db.png",
+    "waterProducer": false,
+    "buildCost": 44000.0,
+    "upkeep": 400.0,
+    "nativeMenu": "8c4a3cd5"
+  },
+  {
     "id": "e02667a4-5133206f",
     "unitId": "e02667a4",
     "name": "Hospital",
