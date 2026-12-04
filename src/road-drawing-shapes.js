@@ -9,7 +9,7 @@ const finite=n=>Number.isFinite(n)&&Number.isFinite(f(n));
 // evaluator used by zoning. Preserve its multiply and accumulation order.
 export function nativeDrawingCurvePoint(controls,parameter){
   if(!Array.isArray(controls)||controls.length!==4||controls.some(p=>!Array.isArray(p)||p.length!==3||!p.every(finite))||!finite(parameter))throw Error('Invalid original drawing cubic');
-  const t=f(parameter),opposite=sub(1,t),w1=mul(mul(mul(opposite,opposite),t),3),w0=mul(mul(opposite,opposite),opposite),w3=mul(mul(t,t),t),w2=mul(mul(mul(opposite,t),t),3);
+  const t=f(parameter),opposite=sub(1,t),w1=mul(mul(mul(opposite,opposite),t),3),w0=mul(mul(opposite,opposite),opposite),w3=mul(mul(t,t),t),w2=mul(mul(opposite,mul(t,t)),3);
   const result=[0,1,2].map(axis=>add(add(add(mul(f(controls[1][axis]),w1),mul(f(controls[3][axis]),w3)),mul(f(controls[2][axis]),w2)),mul(f(controls[0][axis]),w0)));
   if(!result.every(finite))throw Error('Nonfinite original drawing cubic point');return result;
 }
