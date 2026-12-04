@@ -1062,7 +1062,7 @@ function frame(now) {
   lastTime = now;
   gamepad(dt);
   if (!started) {
-    view.render();
+    view.render(now);
     return;
   }
   if (started && !$("help-dialog").open&&!$("reset-dialog").open&&!resetFlight) {
@@ -1133,7 +1133,7 @@ function frame(now) {
     `${((entrance.x + 1) * canvas.clientWidth) / 2 + 12}px`;
   $("entrance").style.top =
     `${((1 - entrance.y) * canvas.clientHeight) / 2 - 34}px`;
-  view.render();
+  view.render(now);
   if (now - lastHud > 250) {
     updateHud();
     lastHud = now;

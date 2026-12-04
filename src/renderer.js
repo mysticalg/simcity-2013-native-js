@@ -1,3 +1,4 @@
+import {RenderCadence} from "./render-cadence.js";
 import {constructionGrid,snapInFrame} from "./construction-grid.js";
 import { RegionalHighways, RegionalPaths } from "./highways.js";
 import { surroundingsGeometry } from "./surroundings.js";
@@ -33,7 +34,7 @@ export class CityView {
     this.renderer.shadowMap.autoUpdate = false;
     this.renderer.shadowMap.needsUpdate = true;
     this.dirty = true;
-    this.lastDraw = 0;
+    this.drawCadence=new RenderCadence(60);
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -789,12 +790,10 @@ export class CityView {
       1050,
     );
   }
-  render() {
+  render(now=performance.now()) {
     this.controls.update();
-    const now = performance.now();
-    if (!this.dirty || now - this.lastDraw < 1000 / 30) return;
+    if (!this.drawCadence.due(now,this.dirty)) return;
     this.renderer.render(this.scene, this.camera);
     this.dirty = false;
-    this.lastDraw = now;
   }
 }

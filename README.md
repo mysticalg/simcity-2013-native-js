@@ -1,4 +1,5 @@
 # SimCity (2013) â€” native browser reconstruction
+Version 0.2.37 replaces the 30 FPS draw gate with a drift-resistant 60 FPS active-render target, preserving idle redraw suppression. A controlled RX 580 / Chrome 1600×1000 test increased camera-motion rendering from about 23 to 60 FPS with the same scene. [Measurement and limits](docs/frame-rate.md).
 Version 0.2.36 adds road upgrade/downgrade tools using the original type links, preserving existing junctions and nearby lots. Upgrade pricing remains provisional. [Road actions and source evidence](docs/road-upgrades.md).
 Version 0.2.35 adds owner city reset, optional construction auto-demolish, road-aligned building placement and a bounded snapping grid. Reset is available from the region screen even when a city cannot load. [Controls and limits](docs/construction-tools.md).
 Version 0.2.34 opens street/avenue junctions using the same graph as road connectivity, removing curbs, medians and lane stripes through at-grade joins. Existing city roads benefit on reload. Native turn lanes, signals and grade-separated crossings remain unfinished. [Junction repair and limits](docs/road-junctions.md).
