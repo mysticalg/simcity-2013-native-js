@@ -1,0 +1,15 @@
+{
+  "sourceSha256": "a388e3c15080a4721e7d0047da180f6ee9f38292060c67892fa34b952564c381",
+  "ruleOffset": 4294829,
+  "poolOffset": 361744,
+  "files": {
+    "830e6e83.bin": {
+      "bytes": 104,
+      "sha256": "076fdc53262d817fc2ec439e2a360afa4fe8815127b5fbc6bccfd0bdd9301004"
+    },
+    "830e6e83-pool.bin": {
+      "bytes": 116,
+      "sha256": "2cc0864f004c9dea32ae0626ccb14843bf8a542f47e0b86b43cb26500b9d00af"
+    }
+  }
+}

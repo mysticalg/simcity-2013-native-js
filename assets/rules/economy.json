@@ -79,6 +79,38 @@
         "output": 0
       }
     ],
+    "raw": [
+      3379871372,
+      0,
+      4294967295,
+      461840,
+      2,
+      4294967295,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      3369121148,
+      4294967295,
+      0,
+      0,
+      0,
+      4294967295,
+      0
+    ],
+    "flags": 0,
+    "schedule": null,
+    "fromBinOperations": [],
+    "globalPropertySetsPresent": false,
     "minApply": 0,
     "maxApply": 0,
     "applyResource": 0,
@@ -99,7 +131,8 @@
       0,
       0
     ],
-    "onSuccessRule": "c8d0b57c"
+    "onSuccessRule": "c8d0b57c",
+    "onFailRule": "00000000"
   },
   "credit": {
     "id": "c8d0b57c",
@@ -116,6 +149,38 @@
         "output": 1
       }
     ],
+    "raw": [
+      3369121148,
+      0,
+      4294967295,
+      461864,
+      2,
+      4294967295,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4294967295,
+      0,
+      0,
+      0,
+      4294967295,
+      0
+    ],
+    "flags": 0,
+    "schedule": null,
+    "fromBinOperations": [],
+    "globalPropertySetsPresent": false,
     "minApply": 0,
     "maxApply": 0,
     "applyResource": 0,
@@ -136,6 +201,7 @@
       0,
       0
     ],
-    "onSuccessRule": "00000000"
+    "onSuccessRule": "00000000",
+    "onFailRule": "00000000"
   }
 }

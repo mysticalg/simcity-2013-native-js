@@ -1,0 +1,822 @@
+{
+  "format": 1,
+  "source": {
+    "package": "SimCity-Scripts_287520926.package",
+    "tgi": "08068aeb:40800200:622b9cd7",
+    "sha256": "a388e3c15080a4721e7d0047da180f6ee9f38292060c67892fa34b952564c381"
+  },
+  "bundle": {
+    "tgi": "00b1b104:40e0c700:1978ff2c",
+    "sha256": "cd0a472e249782863c3b2a936bfb2262641683a355a4afe347117f72bbd995fc",
+    "registrationColumn": "0a989afa",
+    "rules": [
+      "830e6e83",
+      "dde88ed2",
+      "b520ab37",
+      "220a93bd",
+      "919e7435",
+      "d13305c5",
+      "0fa9eb85"
+    ]
+  },
+  "identities": {
+    "package": "SimCity_Game.package",
+    "tgi": "67771f5c:40464200:7ccc548c",
+    "sha256": "64663354fabd086c7dd8e02cc2f9ad317f0a1de5332ec0fddd173bf283771f37",
+    "names": {
+      "kResourceIDWindSpeed": "66e9b6bc",
+      "kResourceIDWindDirection": "3136055a",
+      "kResourceIDEnvTemperature": "35a123f9",
+      "kResourceIDEnvNumActiveRainStorm": "005f13b8",
+      "kResourceIDEnvNumClouds": "ce7bff0f",
+      "kResourceIDEnvAirPollutionPerHour": "11a2434e",
+      "kResourceIDAccessToOutside": "ff885c09",
+      "kResourceIDAccessToOutsideCapacity": "b6be3685"
+    }
+  },
+  "rules": {
+    "830e6e83": {
+      "id": "830e6e83",
+      "byteOffset": 4294829,
+      "operations": [
+        {
+          "resource": 295846734,
+          "input": 999999,
+          "output": 999999
+        },
+        {
+          "resource": 2384844795,
+          "input": 999999,
+          "output": 0
+        }
+      ],
+      "raw": [
+        2198761091,
+        0,
+        361744,
+        361812,
+        2,
+        361836,
+        3,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0
+      ],
+      "flags": 0,
+      "schedule": {
+        "priority": 2,
+        "rate": 16,
+        "counterOffset": 0,
+        "windows": [
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          }
+        ],
+        "triggerTime": 0.0,
+        "triggerPeriod": 3584069523,
+        "triggerCount": 0,
+        "triggerVariance": 0.0,
+        "chance": 1.0
+      },
+      "fromBinOperations": [
+        {
+          "sourceScopeIndex": 0,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 0,
+          "writeMode": 0,
+          "targetOperationIndex": 0,
+          "sourceResource": 295846734,
+          "rawSourceFlags": 0,
+          "rawTargetFlags": 0
+        },
+        {
+          "sourceScopeIndex": 0,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 0,
+          "writeMode": 2,
+          "targetOperationIndex": 0,
+          "sourceResource": 2384844795,
+          "rawSourceFlags": 0,
+          "rawTargetFlags": 32
+        },
+        {
+          "sourceScopeIndex": 0,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 0,
+          "writeMode": 0,
+          "targetOperationIndex": 1,
+          "sourceResource": 2384844795,
+          "rawSourceFlags": 0,
+          "rawTargetFlags": 0
+        }
+      ],
+      "globalPropertySetsPresent": false,
+      "minApply": 0,
+      "maxApply": 1,
+      "applyResource": 0,
+      "fromBinCount": 3,
+      "testMask": [
+        0,
+        0
+      ],
+      "testValue": [
+        0,
+        0
+      ],
+      "setMask": [
+        0,
+        0
+      ],
+      "setValue": [
+        0,
+        0
+      ],
+      "onSuccessRule": "00000000",
+      "onFailRule": "00000000"
+    },
+    "dde88ed2": {
+      "id": "dde88ed2",
+      "byteOffset": 4294933,
+      "operations": [
+        {
+          "resource": 4093723865,
+          "input": 999999,
+          "output": 999999
+        },
+        {
+          "resource": 3460390506,
+          "input": 999999,
+          "output": 0
+        }
+      ],
+      "raw": [
+        3723005650,
+        0,
+        362168,
+        362236,
+        2,
+        362260,
+        3,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0
+      ],
+      "flags": 0,
+      "schedule": {
+        "priority": 2,
+        "rate": 16,
+        "counterOffset": 0,
+        "windows": [
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          }
+        ],
+        "triggerTime": 0.0,
+        "triggerPeriod": 3584069523,
+        "triggerCount": 0,
+        "triggerVariance": 0.0,
+        "chance": 1.0
+      },
+      "fromBinOperations": [
+        {
+          "sourceScopeIndex": 0,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 0,
+          "writeMode": 0,
+          "targetOperationIndex": 0,
+          "sourceResource": 4093723865,
+          "rawSourceFlags": 0,
+          "rawTargetFlags": 0
+        },
+        {
+          "sourceScopeIndex": 0,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 0,
+          "writeMode": 2,
+          "targetOperationIndex": 0,
+          "sourceResource": 3460390506,
+          "rawSourceFlags": 0,
+          "rawTargetFlags": 32
+        },
+        {
+          "sourceScopeIndex": 0,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 0,
+          "writeMode": 0,
+          "targetOperationIndex": 1,
+          "sourceResource": 3460390506,
+          "rawSourceFlags": 0,
+          "rawTargetFlags": 0
+        }
+      ],
+      "globalPropertySetsPresent": false,
+      "minApply": 0,
+      "maxApply": 1,
+      "applyResource": 0,
+      "fromBinCount": 3,
+      "testMask": [
+        0,
+        0
+      ],
+      "testValue": [
+        0,
+        0
+      ],
+      "setMask": [
+        0,
+        0
+      ],
+      "setValue": [
+        0,
+        0
+      ],
+      "onSuccessRule": "00000000",
+      "onFailRule": "00000000"
+    },
+    "b520ab37": {
+      "id": "b520ab37",
+      "byteOffset": 4294309,
+      "operations": [
+        {
+          "resource": 6230968,
+          "input": 0,
+          "output": 1
+        }
+      ],
+      "raw": [
+        3038817079,
+        0,
+        358056,
+        358124,
+        1,
+        4294967295,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0
+      ],
+      "flags": 0,
+      "schedule": {
+        "priority": 0,
+        "rate": 60,
+        "counterOffset": 0,
+        "windows": [
+          {
+            "period": 311764537,
+            "start": 0.5833333134651184,
+            "end": 0.0833333358168602
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          }
+        ],
+        "triggerTime": -1.0,
+        "triggerPeriod": 0,
+        "triggerCount": 0,
+        "triggerVariance": 0.0,
+        "chance": 0.5
+      },
+      "fromBinOperations": [],
+      "globalPropertySetsPresent": false,
+      "minApply": 0,
+      "maxApply": 1,
+      "applyResource": 0,
+      "fromBinCount": 0,
+      "testMask": [
+        0,
+        0
+      ],
+      "testValue": [
+        0,
+        0
+      ],
+      "setMask": [
+        0,
+        0
+      ],
+      "setValue": [
+        0,
+        0
+      ],
+      "onSuccessRule": "00000000",
+      "onFailRule": "00000000"
+    },
+    "220a93bd": {
+      "id": "220a93bd",
+      "byteOffset": 4294413,
+      "operations": [
+        {
+          "resource": 6230968,
+          "input": 1,
+          "output": 0
+        },
+        {
+          "resource": 3464232719,
+          "input": 999999,
+          "output": 0
+        }
+      ],
+      "raw": [
+        571118525,
+        0,
+        358136,
+        358204,
+        2,
+        358228,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0
+      ],
+      "flags": 0,
+      "schedule": {
+        "priority": 0,
+        "rate": 240,
+        "counterOffset": 0,
+        "windows": [
+          {
+            "period": 311764537,
+            "start": 0.25,
+            "end": 0.75
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          }
+        ],
+        "triggerTime": -1.0,
+        "triggerPeriod": 0,
+        "triggerCount": 0,
+        "triggerVariance": 0.0,
+        "chance": 0.5
+      },
+      "fromBinOperations": [
+        {
+          "sourceScopeIndex": 3,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 0,
+          "writeMode": 0,
+          "targetOperationIndex": 1,
+          "sourceResource": 3464232719,
+          "rawSourceFlags": 3,
+          "rawTargetFlags": 0
+        }
+      ],
+      "globalPropertySetsPresent": false,
+      "minApply": 0,
+      "maxApply": 1,
+      "applyResource": 0,
+      "fromBinCount": 1,
+      "testMask": [
+        0,
+        0
+      ],
+      "testValue": [
+        0,
+        0
+      ],
+      "setMask": [
+        0,
+        0
+      ],
+      "setValue": [
+        0,
+        0
+      ],
+      "onSuccessRule": "00000000",
+      "onFailRule": "00000000"
+    },
+    "919e7435": {
+      "id": "919e7435",
+      "byteOffset": 4294517,
+      "operations": [
+        {
+          "resource": 6230968,
+          "input": 1,
+          "output": 0
+        },
+        {
+          "resource": 3464232719,
+          "input": 999999,
+          "output": 0
+        }
+      ],
+      "raw": [
+        2443080757,
+        0,
+        358236,
+        358304,
+        2,
+        358328,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0
+      ],
+      "flags": 0,
+      "schedule": {
+        "priority": 0,
+        "rate": 240,
+        "counterOffset": 0,
+        "windows": [
+          {
+            "period": 311764537,
+            "start": 0.25,
+            "end": 0.75
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          }
+        ],
+        "triggerTime": -1.0,
+        "triggerPeriod": 0,
+        "triggerCount": 0,
+        "triggerVariance": 0.0,
+        "chance": 0.5
+      },
+      "fromBinOperations": [
+        {
+          "sourceScopeIndex": 3,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 0,
+          "writeMode": 0,
+          "targetOperationIndex": 1,
+          "sourceResource": 3464232719,
+          "rawSourceFlags": 3,
+          "rawTargetFlags": 0
+        }
+      ],
+      "globalPropertySetsPresent": false,
+      "minApply": 0,
+      "maxApply": 1,
+      "applyResource": 0,
+      "fromBinCount": 1,
+      "testMask": [
+        0,
+        0
+      ],
+      "testValue": [
+        0,
+        0
+      ],
+      "setMask": [
+        0,
+        0
+      ],
+      "setValue": [
+        0,
+        0
+      ],
+      "onSuccessRule": "00000000",
+      "onFailRule": "00000000"
+    },
+    "d13305c5": {
+      "id": "d13305c5",
+      "byteOffset": 4294621,
+      "operations": [
+        {
+          "resource": 6230968,
+          "input": 1,
+          "output": 0
+        },
+        {
+          "resource": 3464232719,
+          "input": 999999,
+          "output": 0
+        }
+      ],
+      "raw": [
+        3509781957,
+        0,
+        358336,
+        358404,
+        2,
+        358428,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0
+      ],
+      "flags": 0,
+      "schedule": {
+        "priority": 0,
+        "rate": 240,
+        "counterOffset": 0,
+        "windows": [
+          {
+            "period": 311764537,
+            "start": 0.25,
+            "end": 0.75
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          }
+        ],
+        "triggerTime": -1.0,
+        "triggerPeriod": 0,
+        "triggerCount": 0,
+        "triggerVariance": 0.0,
+        "chance": 0.5
+      },
+      "fromBinOperations": [
+        {
+          "sourceScopeIndex": 3,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 0,
+          "writeMode": 0,
+          "targetOperationIndex": 1,
+          "sourceResource": 3464232719,
+          "rawSourceFlags": 3,
+          "rawTargetFlags": 0
+        }
+      ],
+      "globalPropertySetsPresent": false,
+      "minApply": 0,
+      "maxApply": 1,
+      "applyResource": 0,
+      "fromBinCount": 1,
+      "testMask": [
+        0,
+        0
+      ],
+      "testValue": [
+        0,
+        0
+      ],
+      "setMask": [
+        0,
+        0
+      ],
+      "setValue": [
+        0,
+        0
+      ],
+      "onSuccessRule": "00000000",
+      "onFailRule": "00000000"
+    },
+    "0fa9eb85": {
+      "id": "0fa9eb85",
+      "byteOffset": 4294725,
+      "operations": [
+        {
+          "resource": 6230968,
+          "input": 1,
+          "output": 0
+        },
+        {
+          "resource": 3464232719,
+          "input": 999999,
+          "output": 0
+        }
+      ],
+      "raw": [
+        262794117,
+        0,
+        358436,
+        358504,
+        2,
+        358528,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0
+      ],
+      "flags": 0,
+      "schedule": {
+        "priority": 0,
+        "rate": 240,
+        "counterOffset": 0,
+        "windows": [
+          {
+            "period": 311764537,
+            "start": 0.25,
+            "end": 0.75
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          }
+        ],
+        "triggerTime": -1.0,
+        "triggerPeriod": 0,
+        "triggerCount": 0,
+        "triggerVariance": 0.0,
+        "chance": 0.5
+      },
+      "fromBinOperations": [
+        {
+          "sourceScopeIndex": 3,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 0,
+          "writeMode": 0,
+          "targetOperationIndex": 1,
+          "sourceResource": 3464232719,
+          "rawSourceFlags": 3,
+          "rawTargetFlags": 0
+        }
+      ],
+      "globalPropertySetsPresent": false,
+      "minApply": 0,
+      "maxApply": 1,
+      "applyResource": 0,
+      "fromBinCount": 1,
+      "testMask": [
+        0,
+        0
+      ],
+      "testValue": [
+        0,
+        0
+      ],
+      "setMask": [
+        0,
+        0
+      ],
+      "setValue": [
+        0,
+        0
+      ],
+      "onSuccessRule": "00000000",
+      "onFailRule": "00000000"
+    }
+  },
+  "globalRuleWindOperationScan": {
+    "records": 573,
+    "rules": []
+  },
+  "limitations": [
+    "Registered global resource rules only; no invented periodic phase, RNG or weather rendering.",
+    "Original windows, trigger periods, variance and chance are retained without automatically dispatching rules.",
+    "The wind-operation scan covers direct global resource operations, not every possible engine or map update.",
+    "Native map effects, storm visuals, global controls and complete environment simulation remain incomplete."
+  ]
+}

@@ -27,7 +27,7 @@ def recover(package_path, output):
     for rule, signature in zip([debit, credit], expected):
         if [(op['resource'], op['input'], op['output']) for op in rule['operations']] != signature:
             raise ValueError('Adjusted-budget rule signature changed; inspect the new source')
-        if rule['fromBinCount'] or rule['applyResource'] or any(rule['testMask'] + rule['setMask']):
+        if rule['flags'] or rule['globalPropertySetsPresent'] or rule['raw'][21] or rule['raw'][25] or rule['fromBinCount'] or rule['applyResource'] or any(rule['testMask'] + rule['setMask']):
             raise ValueError('Budget rule needs unsupported dynamic/flag behavior')
     ids = dict(money=MONEY, adjustedExpenses=EXPENSES, adjustedIncome=INCOME)
     declarations = {name: [] for name in ids}

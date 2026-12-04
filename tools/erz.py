@@ -60,8 +60,9 @@ class Erz:
             self.unit_prop_sets.append(operations)
         if any(index>=len(self.unit_prop_sets) for index in self.unit_prop_map.values()):
             raise ValueError('UnitRule property mapping exceeds set bounds')
+        self.global_prop_sets = []
         for _ in range(self.u32()):
-            self.take(self.u32()*20)
+            self.global_prop_sets.append(self.take(self.u32()*20).hex())
         self.pool = self.take(self.u32())
         if self.pos != len(data):
             raise ValueError('Unconsumed ERZ bytes')
@@ -86,10 +87,31 @@ class Erz:
         if count > 100000 or (count and offset + count * 12 > len(self.pool)):
             raise ValueError('Global resource operations exceed pool bounds')
         ops = [dict(zip(('resource', 'input', 'output'), struct.unpack_from('<Iii', self.pool, offset + j * 12))) for j in range(count)]
+        offset, count = raw[5:7]
+        if count > 100000 or (count and offset + count * 8 > len(self.pool)):
+            raise ValueError('Global dynamic bin operations exceed pool bounds')
+        rows = []
+        for j in range(count):
+            source, target, slot, resource = struct.unpack_from('<BBHI', self.pool, offset+j*8)
+            rows.append(dict(sourceScopeIndex=source&15,readRemainingCapacity=bool(source&16),
+                             targetScopeIndex=target&15,writeMode=target>>4,targetOperationIndex=slot,
+                             sourceResource=resource,rawSourceFlags=source,rawTargetFlags=target))
+        schedule = None
+        if raw[2] != 0xffffffff:
+            if raw[2]+68 > len(self.pool):raise ValueError('Global schedule exceeds pool bounds')
+            v=struct.unpack_from('<3i3I6ffIiff',self.pool,raw[2])
+            if not all(math.isfinite(n) for n in [*v[6:13],*v[15:17]]):
+                raise ValueError('Invalid global schedule values')
+            schedule=dict(priority=v[0],rate=v[1],counterOffset=v[2],
+                          windows=[dict(period=v[3+i],start=v[6+2*i],end=v[7+2*i]) for i in range(3)],
+                          triggerTime=v[12],triggerPeriod=v[13],triggerCount=v[14],triggerVariance=v[15],chance=v[16])
         return dict(id=f'{rule_id:08x}', byteOffset=record['offset'], operations=ops,
+                    raw=raw, flags=raw[1], schedule=schedule, fromBinOperations=rows,
+                    globalPropertySetsPresent=any(self.global_prop_sets),
                     minApply=raw[7], maxApply=raw[8], applyResource=raw[9],
                     fromBinCount=raw[6], testMask=raw[10:12], testValue=raw[12:14],
-                    setMask=raw[14:16], setValue=raw[16:18], onSuccessRule=f'{raw[19]:08x}')
+                    setMask=raw[14:16], setValue=raw[16:18], onSuccessRule=f'{raw[19]:08x}',
+                    onFailRule=f'{raw[23]:08x}')
 
     def unit_rule(self, rule_id):
         record = self.units[rule_id]
