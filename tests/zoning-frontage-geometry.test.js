@@ -5,7 +5,7 @@ import {nativeZoningFrontage} from '../src/zoning-frontage-geometry.js';
 const source=JSON.parse(readFileSync(new URL('./fixtures/native-zoning-frontage.json',import.meta.url),'utf8'));
 
 test('frontage driver matches original instructions across road ends, curves, bounds and multi-part ranges',()=>{
-  assert.equal(source.cases.length,68);
+  assert.equal(source.cases.length,70);
   for(const [index,row] of source.cases.entries())assert.deepEqual(nativeZoningFrontage(row.curves,row.options),row.expected,'native frontage '+index);
 });
 

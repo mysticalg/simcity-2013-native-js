@@ -50,7 +50,7 @@ def run(curves,options):
     w32(CURSOR,CURVE);w32(CURSOR+4,CURVE+48*len(curves));w32(CURSOR+8,CURVE+48*len(curves));w32(CURSOR+0x10,LENGTHS);floats(CURSOR+0x34,[total]);w32(CURSOR+0x38,DISTANCES);w32(CURSOR+0x3c,DISTANCES+32*len(curves));w32(CURSOR+0x40,DISTANCES+32*len(curves))
     w32(WALKER,WORLD);w32(WALKER+4,CURSOR);w32(WALKER+8,META);w32(WALKER+0xc,GEOMETRY);floats(WALKER+0x10,[options['stride']])
     w32(WORLD,VTBL);w32(VTBL+0xac,0x30000100);floats(BOX,options['bounds']);floats(GEOMETRY,[options['stride'],options['depth'],1024]);floats(DIMS,[options['depth'],options['depth']**2])
-    floats(META+0x10,[options['side'],options['distance'],total,options['startFraction']])
+    floats(META+0x10,[options['side'],options['distance'],options.get('rangeTotal',total),options['startFraction']])
     for at,key in [(START,'start'),(END,'end')]:w32(at,options[key]['piece']);floats(at+4,[options[key]['parameter']])
     w32(LAST,-1);w32(LAST+4,-1)
     call(0x6f40d0,[GEOMETRY,DIMS,META,WALKER,CURSOR,START,END,LAST],WORLD)
@@ -68,6 +68,7 @@ for bounds in [[20,-500,-100,70,500,100],[-500,20,-100,500,70,100],[200,-500,-10
 for start,end in [(.2,.8),(.8,.2),(0,0),(1,1),(.5,1),(-.1,1),(0,1.1)]:add([straight()],start={'piece':0,'parameter':start},end={'piece':0,'parameter':end},distance=20,startFraction=.2)
 for count in [2,3,5]:
     curves=[straight(30,x=i*30,z=i) for i in range(count)];add(curves);add(curves,start={'piece':1,'parameter':.2},end={'piece':count-1,'parameter':.8},distance=36,startFraction=.25)
+for total in [50,400]:add([straight()],rangeTotal=total)
 rng=random.Random(86_50_40)
 for _ in range(24):
     controls=[[rng.uniform(-100,100),rng.uniform(-100,100),rng.uniform(-10,50)] for _ in range(4)]

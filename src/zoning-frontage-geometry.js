@@ -9,10 +9,10 @@ const f=Math.fround,add=(a,b)=>f(a+b),sub=(a,b)=>f(a-b),mul=(a,b)=>f(a*b);
 const EPS=f(1/65536),finite=n=>Number.isFinite(n)&&Number.isFinite(f(n));
 function before(a,b){return a.piece<b.piece||(a.piece===b.piece&&sub(b.parameter,a.parameter)>EPS);}
 function inside(point,bounds){return point.every((n,i)=>n>=bounds[i]&&n<=bounds[i+3]);}
-export function nativeZoningFrontage(curves,{bounds,stride=8,depth=128,side=1,start={piece:0,parameter:0},end={piece:curves?.length-1,parameter:1},distance=0,startFraction=0}={}){
+export function nativeZoningFrontage(curves,{bounds,stride=8,depth=128,side=1,start={piece:0,parameter:0},end={piece:curves?.length-1,parameter:1},distance=0,startFraction=0,rangeTotal=null}={}){
   if(!Array.isArray(curves)||!curves.length||curves.length>1024)throw Error('Invalid native frontage curve chain');
   if(!Array.isArray(bounds)||bounds.length!==6||!bounds.every(finite)||bounds.some((n,i)=>i<3&&n>bounds[i+3]))throw Error('Invalid native frontage bounds');
-  if(![stride,depth,side,distance,startFraction].every(finite)||f(stride)<=0||depth<0)throw Error('Invalid native frontage dimensions or metadata');
+  if(![stride,depth,side,distance,startFraction].every(finite)||f(stride)<=0||depth<0||(rangeTotal!==null&&(!finite(rangeTotal)||f(rangeTotal)<=0)))throw Error('Invalid native frontage dimensions or metadata');
   for(const marker of [start,end])if(!marker||!Number.isInteger(marker.piece)||marker.piece<0||marker.piece>=curves.length||!finite(marker.parameter))throw Error('Invalid native frontage marker');
   stride=f(stride);depth=f(depth);side=f(side);distance=f(distance);startFraction=f(startFraction);bounds=bounds.map(f);
   start={piece:start.piece,parameter:f(start.parameter)};end={piece:end.piece,parameter:f(end.parameter)};
@@ -25,6 +25,9 @@ export function nativeZoningFrontage(curves,{bounds,stride=8,depth=128,side=1,st
   }
   const lookup=createNativeArcLookup(samples),total=samples.at(-1),halfStride=mul(stride,.5);
   if(!total||!Number.isFinite(total))throw Error('Invalid native frontage total distance');
+  // The original cursor total and caller metadata +18 are separate fields.
+  // Callers collecting a road edge must supply its range normalization total.
+  const rangeLength=rangeTotal===null?total:f(rangeTotal);
   let cursorDistance=0,marker,steps=0;
   const budget=()=>{if(++steps>65535)throw Error('Native frontage walk did not converge');};
   const refresh=()=>{
@@ -46,7 +49,7 @@ export function nativeZoningFrontage(curves,{bounds,stride=8,depth=128,side=1,st
   while(true){
     budget();const {point}=sample(),inBounds=inside(point,bounds);
     if(inBounds)break;
-    startFraction=f(distance/total);advance();
+    startFraction=f(distance/rangeLength);advance();
     if(!(cursorDistance<total)||!beforeOrEqualEnd(marker,end))break;
   }
   function points(){
@@ -75,7 +78,7 @@ export function nativeZoningFrontage(curves,{bounds,stride=8,depth=128,side=1,st
     const vertices=[current.front,previous.front,current.back,previous.back];
     if(vertices.some(p=>!p.every(Number.isFinite)))throw Error('Nonfinite native frontage geometry');
     records.push({points:vertices,distance,startFraction});previous=current;
-    startFraction=f(distance/total);
+    startFraction=f(distance/rangeLength);
   }
   return {records,distance,startFraction,cursorDistance,marker};
 }

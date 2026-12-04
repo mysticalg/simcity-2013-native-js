@@ -11,10 +11,17 @@ function validateRecord(record,id){
   if(!record||record.id!==id||![record.start,record.end,record.pathLength].every(finite)||typeof record.pathAllowed!=='boolean')throw Error('Invalid native frontage binding record');
   handle(record.pathId,true);handle(record.previous,true);handle(record.next,true);
 }
+export function nativeZoningFrontageRange(metadata){
+  if(!metadata||![metadata.side,metadata.distance,metadata.total,metadata.startFraction].every(finite)||f(metadata.total)<=0)throw Error('Invalid native frontage binding metadata');
+  const side=f(metadata.side),fraction=f(f(metadata.distance)/f(metadata.total));
+  const end=f((fraction>1?1:fraction)*side),start=f(f(metadata.startFraction)*side);
+  if(![start,end].every(Number.isFinite))throw Error('Nonfinite native frontage binding range');
+  return {side,start:start>end?end:start,end:end>start?end:start,pathLength:f(metadata.total)};
+}
 export function bindNativeZoningFrontage({id,previousId,metadata},{frontages,paths,endpoints,pathTypeMask}){
   handle(id);handle(previousId,true);handle(metadata?.pathId,true);
   if(!(frontages instanceof Map)||!(paths instanceof Map)||!Array.isArray(pathTypeMask)||pathTypeMask.length!==8||!pathTypeMask.every(uint32))throw Error('Invalid native frontage binding pools or mask');
-  if(![metadata.side,metadata.distance,metadata.total,metadata.startFraction].every(finite)||f(metadata.total)<=0)throw Error('Invalid native frontage binding metadata');
+  const range=nativeZoningFrontageRange(metadata);
   for(const key of ['at20','at30']){
     if(!Array.isArray(endpoints?.[key])||endpoints[key].length!==2)throw Error('Invalid native frontage path endpoints');
     endpoints[key].forEach(id=>handle(id,true));
@@ -24,16 +31,13 @@ export function bindNativeZoningFrontage({id,previousId,metadata},{frontages,pat
   if(previous)validateRecord(previous,previousId);
   const path=paths.get(metadata.pathId);
   if(path&&(!uint32(path.pathType)||path.id!==metadata.pathId))throw Error('Invalid native frontage path type');
-  const side=f(metadata.side),fraction=f(f(metadata.distance)/f(metadata.total));
-  const end=f((fraction>1?1:fraction)*side),start=f(f(metadata.startFraction)*side);
-  if(![start,end].every(Number.isFinite))throw Error('Nonfinite native frontage binding range');
   // Resolve/validate all inputs before mutating either record or its path.
-  record.start=start>end?end:start;record.end=end>start?end:start;
-  record.pathLength=f(metadata.total);record.pathId=metadata.pathId;
+  record.start=range.start;record.end=range.end;
+  record.pathLength=range.pathLength;record.pathId=metadata.pathId;
   if(previous){
-    if(side<0){record.next=previousId;previous.previous=id;}
+    if(range.side<0){record.next=previousId;previous.previous=id;}
     else{record.previous=previousId;previous.next=id;}
-  }else if(side>0)endpoints.at30[0]=id;
+  }else if(range.side>0)endpoints.at30[0]=id;
   else endpoints.at20[1]=id;
   // A stale/missing path leaves the existing byte unchanged in the native
   // routine; an out-of-range resolved type explicitly clears it.

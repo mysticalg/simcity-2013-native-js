@@ -18,6 +18,10 @@ function decode(id){
 export class NativeZoningGenerationPool{
   #values;#free;
   constructor(state={values:[],free:[]}){const s=snapshot(state,v=>(v&1)!==0);this.#values=s.values;this.#free=s.free;}
+  preflight(count){
+    if(!Number.isInteger(count)||count<0||this.#values.length+Math.max(0,count-this.#free.length)>LIMIT)throw Error('Native zoning pool capacity exceeded');
+    for(let i=0;i<Math.min(count,this.#free.length);i++)if(this.#values[this.#free[this.#free.length-1-i]]===0xffffffff)throw Error('Native zoning generation exhausted');
+  }
   allocate(){
     let index;
     if(this.#free.length){
@@ -42,6 +46,7 @@ export class NativeZoningGenerationPool{
 export class NativeZoningCornerReferences{
   #values;#free;
   constructor(state={values:[],free:[]}){const s=snapshot(state,v=>v===0);this.#values=s.values;this.#free=s.free;}
+  preflight(count){if(!Number.isInteger(count)||count<0||this.#values.length+Math.max(0,count-this.#free.length)>LIMIT)throw Error('Native zoning corner capacity exceeded');}
   allocate(){
     if(this.#free.length){const index=this.#free.pop();this.#values[index]=1;return index;}
     if(this.#values.length>=LIMIT)throw Error('Native zoning corner capacity exceeded');
