@@ -1,5 +1,8 @@
 import{test}from'node:test';import assert from'node:assert/strict';import{readFileSync}from'node:fs';
 const json=path=>JSON.parse(readFileSync(new URL(path,import.meta.url))),handler=json('../assets/rules/vehicle-handler-source.json');
+test('endpoint admission retains actual point queries, projection, creation, split and manager dispatch bindings',()=>{
+ const source=handler.roadEndpointAdmission,fixture=json('./fixtures/native-road-endpoint-admission.json');assert.equal(fixture.sourceCodeSha256,handler.sourceCodeSha256);for(const key of['routine','projection','nearestPoint','addPoints','split'])assert.equal(source[key],fixture[key]);assert.equal(source.projection,handler.roadEndpointProjection.routine);assert.equal(source.nearestPoint,handler.routeGraphNearestPoint.routine);assert.equal(source.addPoints,handler.routeGraphPointCreation.untyped);assert.equal(source.callSites['00849811'],source.nearestPoint);assert.equal(source.callSites['008498c2'],source.nearestPoint);assert.equal(source.callSites['008498eb'],source.split);assert.equal(source.managerGraphMethodOffset,0x17c);assert.equal(source.managerAddPointsMethodOffset,0x184);assert.deepEqual(source.sharedCellScratchOffsets,handler.routeGraphNearestPoint.scratchOffsets);assert.equal(source.suppressionMask,255);
+});
 test('road endpoint projection retains source query, geometry, typed Key and explicit world-provider bindings',()=>{
  const source=handler.roadEndpointProjection,fixture=json('./fixtures/native-road-endpoint-projection.json'),helpers=json('./fixtures/native-road-projection-helpers.json');
  for(const row of[fixture,helpers]){assert.equal(row.sourceCodeSha256,handler.sourceCodeSha256);assert.equal(row.sourceExecutableSha256,handler.sourceExecutableSha256);}

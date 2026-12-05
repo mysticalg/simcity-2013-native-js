@@ -1695,5 +1695,36 @@
       "Canonical angle values, host CRT/libm and preallocated native vectors remain reference boundaries. Optional outputs are normalized to a result object; invalid/nonfinite browser inputs are guarded.",
       "Curve splitting, physical road admission, world notifications, live road tools and genuine city actors remain unfinished. No save/network timer or visible traffic is introduced."
     ]
+  },
+  "roadEndpointAdmission": {
+    "routine": "008497d0",
+    "projection": "00824580",
+    "nearestPoint": "006100c0",
+    "addPoints": "006113f0",
+    "split": "00824080",
+    "managerGraphMethodOffset": 380,
+    "managerAddPointsMethodOffset": 388,
+    "managerGraphCallSite": "008497ee",
+    "managerAddPointsCallSite": "0084993a",
+    "indexFlag": 1,
+    "rawQueryArgument": 0,
+    "suppressionMask": 255,
+    "sharedCellScratchOffsets": [
+      4136,
+      4140,
+      4144
+    ],
+    "callSites": {
+      "00849811": "006100c0",
+      "00849899": "00824580",
+      "008498c2": "006100c0",
+      "008498eb": "00824080",
+      "00849916": "006113f0"
+    },
+    "limitations": [
+      "Complete admission control, both nearest-point queries, projection and explicit-graph point creation execute unchanged against original-produced synthetic graph inputs.",
+      "Manager graph access is explicit. Reference manager point creation delegates to unchanged native graph creation. Splitting remains a supplied synthetic-output transaction and is not claimed to mutate topology.",
+      "Settings, runtime kind registration, native split/merge lifecycle and world notifications remain separate dependencies. No live road-tool integration or traffic readiness is claimed."
+    ]
   }
 }
