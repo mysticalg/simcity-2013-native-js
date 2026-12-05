@@ -1640,6 +1640,54 @@
     "00b1b104:40e0c700:e8e286d6": {
       "package": "SimCity-Scripts_287520926.package",
       "sha256": "a4233c6d47847364d50862481acc7c045d2981ee0ba88639bdc82bf778476a40"
+    },
+    "00b1b104:40e0c000:e608d9da": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "ca6156f6fd5df3bc4864f5215b6624a67db82e576f282c11aad4dd3fed791499"
+    },
+    "00b1b104:40e0c700:9ddb15a8": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "77ad70bb0c209f5a877e96d673f737943b17ed168c7ed2d5ecd8830f68560d86"
+    },
+    "00b1b104:40e0c000:4722ab8d": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "3ce740ff3639414ce72e12f37b6e954929bdde56a53653483e0e0f24c51fc5f7"
+    },
+    "00b1b104:40e0c700:990c53c8": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "9822f15b1ead011ab56ed44af346d7cf017e90e5ea1c8fb84fa2e5313246e847"
+    },
+    "00b1b104:40e0c700:98a3f491": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "591dbd97d86bf4ba1f743476670c42fbcdd866c4012abbbfb595764aaaee8e16"
+    },
+    "00b1b104:40e0c700:377aa3b3": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "0312d2b0e2d80aeb39a71ed2056b83bfa925e9ec1db0421311ccf11c79eac54f"
+    },
+    "00b1b104:40e0c700:42f3ad5e": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "11f38fa8bcf2ec5ac68619c45fc4d90674050239be9408fb951261906010bbf3"
+    },
+    "00b1b104:40e0c700:4b8d7a2f": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "a05420f4904b2466ac330c64bb0144d0feea698f142a6ad144284bba707ede43"
+    },
+    "00b1b104:40e0c700:e3364cbd": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "1587d119c21247805f94cc27539f7bc7b3567b7da8995f469b6e68e920f5bd0b"
+    },
+    "00b1b104:40e0c700:0e4ddac7": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "62be9f6a52db21e0e69b4f1c88b179b764ae7af36c7bb30616bd6d706bd9c5ee"
+    },
+    "00b1b104:40e0c700:67731342": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "51ac606892d8dc84d0bd23c48700a65444206c64526b6005ea1fb395c667fcae"
+    },
+    "00b1b104:40e0c000:919d2e2c": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "56563ecb1a76d474f84b393f553b4be79240e2055a80f5f21db6587ea43e036e"
     }
   },
   "rules": {
@@ -2667,6 +2715,59 @@
     "b40cd52c-b40cd52c": {
       "unit": "b40cd52c",
       "cost": 95000.0,
+      "canCreateProvider": "406ccc43",
+      "createProvider": null,
+      "gateRegistrations": [
+        [
+          1828583190,
+          0,
+          0
+        ]
+      ],
+      "debitRegistrations": []
+    },
+    "e608d9da-e608d9da": {
+      "unit": "e608d9da",
+      "cost": 15000.0,
+      "canCreateProvider": "24d06689",
+      "createProvider": "d98ace6f",
+      "gateRegistrations": [
+        [
+          1828583190,
+          0,
+          0
+        ]
+      ],
+      "debitRegistrations": [
+        [
+          2285615403,
+          0,
+          0
+        ],
+        [
+          3617478565,
+          0,
+          0
+        ]
+      ]
+    },
+    "4722ab8d-4722ab8d": {
+      "unit": "4722ab8d",
+      "cost": 30000.0,
+      "canCreateProvider": "406ccc43",
+      "createProvider": null,
+      "gateRegistrations": [
+        [
+          1828583190,
+          0,
+          0
+        ]
+      ],
+      "debitRegistrations": []
+    },
+    "919d2e2c-fc2ae414": {
+      "unit": "919d2e2c",
+      "cost": 400.0,
       "canCreateProvider": "406ccc43",
       "createProvider": null,
       "gateRegistrations": [

@@ -927,6 +927,46 @@
       "package": "SimCity_Game.package",
       "tgi": "00b1b104:40e1c000:b40cd52c",
       "sha256": "de83ca6e581e981aa57d3960f320a522602b9244f71952f5d2f10f4e03a1e64c"
+    },
+    "00b1b104:09878a01:55b4df4f": {
+      "package": "SimCity_Game.package",
+      "tgi": "00b1b104:09878a01:55b4df4f",
+      "sha256": "dc95aa8fbbfcbd18dea7dca13ce86609afb3ef2ea41b086159da92cfbd3fb5ea"
+    },
+    "00b1b104:40e0c000:4722ab8d": {
+      "package": "SimCity-Scripts_287520926.package",
+      "tgi": "00b1b104:40e0c000:4722ab8d",
+      "sha256": "3ce740ff3639414ce72e12f37b6e954929bdde56a53653483e0e0f24c51fc5f7"
+    },
+    "00b1b104:40e1c000:4722ab8d": {
+      "package": "SimCity_Game.package",
+      "tgi": "00b1b104:40e1c000:4722ab8d",
+      "sha256": "494928c0d5428853d1b999137a149ba63018dcf0f4e226804b3cf5cd668d419a"
+    },
+    "00b1b104:40e0c000:e608d9da": {
+      "package": "SimCity-Scripts_287520926.package",
+      "tgi": "00b1b104:40e0c000:e608d9da",
+      "sha256": "ca6156f6fd5df3bc4864f5215b6624a67db82e576f282c11aad4dd3fed791499"
+    },
+    "00b1b104:40e1c000:e608d9da": {
+      "package": "SimCity_Game.package",
+      "tgi": "00b1b104:40e1c000:e608d9da",
+      "sha256": "621503eaa96d09d968cf008e5f726b02eb3ba9ee800a85bb54ec21a732cae108"
+    },
+    "00b1b104:09878a01:83c19cd6": {
+      "package": "SimCity_Game.package",
+      "tgi": "00b1b104:09878a01:83c19cd6",
+      "sha256": "4a6df24fdee95b53204e5580af5143019d574b57728806d813a5215b641aba4b"
+    },
+    "00b1b104:40e0c000:919d2e2c": {
+      "package": "SimCity-Scripts_287520926.package",
+      "tgi": "00b1b104:40e0c000:919d2e2c",
+      "sha256": "56563ecb1a76d474f84b393f553b4be79240e2055a80f5f21db6587ea43e036e"
+    },
+    "00b1b104:40e1c000:919d2e2c": {
+      "package": "SimCity_Game.package",
+      "tgi": "00b1b104:40e1c000:919d2e2c",
+      "sha256": "87eb1b7566069ffc3495fd1285ecab8a5eb12e965fefc6f3a4330ea20633e82b"
     }
   },
   "receipts": [
@@ -1718,6 +1758,60 @@
       },
       "convertedSha256": "38dca430747518f00626428f1cc19e0f46261468d57bb3937181ed3de1ef11dc",
       "triangles": 4754
+    },
+    {
+      "kind": "icon",
+      "file": "ui/plops/4722ab8d.png",
+      "source": {
+        "package": "SimCity_Game.package",
+        "tgi": "2f7d0004:40e02400:4722ab8d",
+        "sha256": "f17513e693dcabaf60f67251f22fc72acb3779db0fd3030ae40d6142c3365545"
+      }
+    },
+    {
+      "kind": "model",
+      "asset": "e608d9da-e608d9da",
+      "file": "models/e608d9da.json",
+      "source": {
+        "package": "SimCity_Game.package",
+        "tgi": "2f4e681b:00000000:e608d9da",
+        "sha256": "dbf3cebdbc759b9d3a72b6729bf6c55e45d596f97c76226acc3ebf69b6073896"
+      },
+      "convertedSha256": "bb9807f8d81291d86988efd4058f33c3bedc8c32974084014846683443c7e2dc",
+      "triangles": 193
+    },
+    {
+      "kind": "model",
+      "asset": "4722ab8d-4722ab8d",
+      "file": "models/4722ab8d.json",
+      "source": {
+        "package": "SimCity_Game.package",
+        "tgi": "2f4e681b:00000000:4722ab8d",
+        "sha256": "d44c69ca1156f28979927dbe7ee5e9fe3e77034ce8a6bed813ca74c516e403b7"
+      },
+      "convertedSha256": "1782836a7bc7ae95a6dc34a9f7b6e0991b46c5b94bf8b88e169bc065c21bbf9b",
+      "triangles": 2996
+    },
+    {
+      "kind": "icon",
+      "file": "ui/plops/919d2e2c.png",
+      "source": {
+        "package": "SimCity_Game.package",
+        "tgi": "2f7d0004:40e02400:fc2ae414",
+        "sha256": "9304db4568f23d9e2e436ac85df72a53eb614adddc6d9aab06cdf01c431a41c1"
+      }
+    },
+    {
+      "kind": "model",
+      "asset": "919d2e2c-fc2ae414",
+      "file": "models/fc2ae414.json",
+      "source": {
+        "package": "SimCity_Game.package",
+        "tgi": "2f4e681b:00000000:fc2ae414",
+        "sha256": "fd73c2385ae3ec9f3168a0b0b6023e68cc368e39b5099df0ada789cb149c34c4"
+      },
+      "convertedSha256": "9272a89a1199de7ecf4f2a95c99ce6b17da47441e45a4a4bfe74093e6e53ff00",
+      "triangles": 562
     },
     {
       "kind": "texture",
@@ -2818,6 +2912,33 @@
       },
       "file": "textures/17ae4f05.png",
       "convertedSha256": "b3cae69b9d7d2fd3e695db41c6e4fa0f9f76c0e3c5f3a9285b972a9ff589e000"
+    },
+    {
+      "kind": "texture",
+      "identity": "8a43deb6",
+      "source": {
+        "package": "SimCity_Game.package",
+        "tgi": "2f4e681b:00000000:8a43deb6",
+        "sha256": "4d11b69148ca188d1fa7589290bf9a3f7de8e28b194d9e54d8b561b9c50525d5"
+      }
+    },
+    {
+      "kind": "texture",
+      "identity": "922e1d29",
+      "source": {
+        "package": "SimCity_Game.package",
+        "tgi": "2f4e681b:00000000:922e1d29",
+        "sha256": "21f288fbb25911c973884b49b60446b62880d30511e882d34ea7b4c9d8b29a1d"
+      }
+    },
+    {
+      "kind": "texture",
+      "identity": "40d0966b",
+      "source": {
+        "package": "SimCity_Game.package",
+        "tgi": "2f4e681b:00000000:40d0966b",
+        "sha256": "e11617ec0eaffa90b81486a0b85025d1b1b35bc2d8a6de62cb25552bab61e6c4"
+      }
     }
   ],
   "selectable": [
@@ -2849,7 +2970,9 @@
     "5244a0a5-04e0ea56",
     "a16fc27f-a16fc27f",
     "a6b04f92-8b551044",
-    "b40cd52c-b40cd52c"
+    "b40cd52c-b40cd52c",
+    "4722ab8d-4722ab8d",
+    "919d2e2c-fc2ae414"
   ],
   "limitations": [
     "Original menu identities, models, material inputs, lots and declared prices are recovered.",
@@ -2888,7 +3011,9 @@
       "33fae703": "Waste Disposal",
       "a0eed2d1": "Waste Disposal",
       "9efae1f4": "Fire",
-      "8577904a": "Police"
+      "8577904a": "Police",
+      "55b4df4f": "Mass Transit",
+      "83c19cd6": "Mass Transit"
     }
   }
 }

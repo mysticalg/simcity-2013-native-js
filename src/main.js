@@ -531,6 +531,7 @@ function setTool(next) {
   for (const b of document.querySelectorAll("[data-tool]"))
     b.classList.toggle("active", b.dataset.tool === tool);
   for(const b of document.querySelectorAll('[data-construction-tool]'))b.setAttribute('aria-pressed',String(b.dataset.constructionTool===tool&&(tool!=='civic'||b.dataset.category===civicCategory)));
+  revealSelectedConstructionCategory();
   $("road-options").hidden = tool !== "road" || (shared && !mine);
   $("building-options").hidden = !["power","water","civic"].includes(tool) || (shared && !mine);
   updateRotationControls();
@@ -591,6 +592,13 @@ $("road-type").onchange = () => { roadEntry = Number($("road-type").value); upda
 const civicCategoryChoices=['Government','Health','Fire','Police','Education','Sewage','Waste Disposal','Mass Transit','Parks'];
 const civicCategoryMemory=new Map();
 let civicCategory='Government';
+function revealSelectedConstructionCategory(){
+  const menu=$('construction-menu'),selected=menu.querySelector('[aria-pressed="true"]');
+  if(!selected||menu.scrollWidth<=menu.clientWidth)return;
+  const bounds=menu.getBoundingClientRect(),button=selected.getBoundingClientRect();
+  if(button.left<bounds.left)menu.scrollLeft-=bounds.left-button.left+4;
+  else if(button.right>bounds.right)menu.scrollLeft+=button.right-bounds.right+4;
+}
 function constructionChoices(){return ['power','water'].includes(tool)?city?.assets(tool)??[]:city?.assets('civic').filter(asset=>asset.buildGroup===civicCategory)??[];}
 function constructionMemoryKey(){return ['power','water'].includes(tool)?tool:civicCategory;}
 function populateCivicInventory(){
@@ -600,6 +608,7 @@ function populateCivicInventory(){
   for(const asset of choices){const option=document.createElement('option');option.value=asset.id;option.textContent=asset.name+' · §'+city.constructionCost(asset).toLocaleString();selector.append(option);}
   if(!choices.some(asset=>asset.id===civicAssetId))civicAssetId=choices.find(asset=>asset.id===civicCategoryMemory.get(constructionMemoryKey()))?.id??choices[0]?.id;
   selector.value=civicAssetId??'';$('building-category').value=civicCategory;
+  $('tool-panel').scrollTop=0;
   $('building-previous').disabled=$('building-next').disabled=choices.length<2;
   const inventory=$('building-inventory');inventory.replaceChildren();
   for(const asset of choices){
@@ -615,6 +624,7 @@ function setCivicCategory(category){
   civicCategoryMemory.set(civicCategory,civicAssetId);civicCategory=category;
   populateCivicInventory();lastPaint='';updateCivicChoice();view?.showGhost(null);if(started)sound('select');
   for(const button of document.querySelectorAll('[data-category]'))button.setAttribute('aria-pressed',String(button.dataset.category===category&&tool==='civic'));
+  revealSelectedConstructionCategory();
 }
 function cycleCivicCategory(direction=1){setCivicCategory(civicCategoryChoices[(civicCategoryChoices.indexOf(civicCategory)+direction+civicCategoryChoices.length)%civicCategoryChoices.length]);}
 $('building-category').onchange=()=>setCivicCategory($('building-category').value);
@@ -654,6 +664,8 @@ function updateCivicChoice(){
     ? 'Place beside a road. Original starter modules are included. Sewage treatment and waste collection simulation are still in development.'
     : asset.buildGroup==='Parks'
     ? 'Place this original park beside a road. Visitor and land-value effects are still in development.'
+    : asset.buildGroup==='Mass Transit'
+    ? 'Place beside a road. Original starter modules are included. Bus dispatch, passenger journeys and moving traffic are still in development.'
     : 'Place this original civic building beside a road. Service vehicles, coverage and progression are still in development.';
   const thumbnail=$("building-thumbnail");thumbnail.hidden=!asset.thumbnail;
   if(asset.thumbnail)thumbnail.src=assetUrl('./assets/'+asset.thumbnail);
