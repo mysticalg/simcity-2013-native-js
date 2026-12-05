@@ -11,12 +11,13 @@ const catalog=json('catalog.json'),economy=json('rules/economy.json'),roadTypes=
 const civic=catalog.filter(a=>a.category==='civic'),provenance=json('plops/provenance.json'),definitions=json('rules/resource-init.json');
 const make=()=>new City(catalog,economy,{roadTypes,trafficRules});
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+test('adding waste services preserves existing implicit civic selection for queued legacy commands',()=>{assert.equal(make().assets('civic')[0].unitId,'e02667a4');});
 
-test('eighteen original civic/park choices retain menu references, source prices and recoverable model/texture receipts',()=>{
- assert.equal(civic.length,18);
- assert.deepEqual(Object.fromEntries(['Government','Health','Fire','Police','Education','Mass Transit','Parks'].map(g=>[g,civic.filter(a=>a.buildGroup===g).length])),{Government:1,Health:2,Fire:1,Police:1,Education:4,'Mass Transit':1,Parks:8});
+test('twenty-two original civic/park choices retain menu references, source prices and recoverable model/texture receipts',()=>{
+ assert.equal(civic.length,22);
+ assert.deepEqual(Object.fromEntries(['Government','Health','Fire','Police','Education','Sewage','Waste Disposal','Mass Transit','Parks'].map(g=>[g,civic.filter(a=>a.buildGroup===g).length])),{Government:1,Health:2,Fire:1,Police:1,Education:4,Sewage:2,'Waste Disposal':2,'Mass Transit':1,Parks:8});
  for(const asset of civic)assert.equal(asset.buildGroup,provenance.categoryClassification.menus[asset.nativeMenu]);
- assert.equal(catalog.filter(a=>a.category==='module').length,8);
+ assert.equal(catalog.filter(a=>a.category==='module').length,14);
  assert.equal(provenance.unitReferenceProperty,'0975695f');
  assert.deepEqual(provenance.selectable,catalog.filter(a=>a.addedBy==='civic-plops'&&a.category!=='module').map(a=>a.id));
  for(const asset of catalog.filter(a=>a.addedBy==='civic-plops')){
@@ -30,6 +31,17 @@ test('eighteen original civic/park choices retain menu references, source prices
   if(record.file)assert.equal(hash(readFileSync('assets/'+record.file)),record.convertedSha256??record.source.sha256);
  }
  assert.deepEqual(readFileSync('assets/ui/civic.png'),readFileSync('assets/ui/plops/2d8850b8.png'));
+});
+
+test('manual sewage and waste construction replays once with original assembly prices and durable asset identities',async()=>{
+ const city=make();city.cash=1000000;city.roads=[{id:0,a:{x:0,y:-1024},b:{x:0,y:1024},gateway:true}];const app=await createRegionServer();await new Promise(resolve=>app.server.listen(0,'127.0.0.1',resolve));
+ try{
+  const session=app.store.createSession();assert.equal(app.store.claim('cape-trinity',1027,session.guest,city.serialize()).ok,true);
+  const expected=[['4510d0e3',3500,0],['dca517f2',64000,1],['5244a0a5',9000,2],['a16fc27f',111000,3]],actions=expected.map(([unit,cost,children],i)=>{const asset=civic.find(a=>a.unitId===unit);assert.equal(asset.buildCost,cost);assert.equal(asset.attachments.length,children);return {type:'plop',point:{x:asset.size[0]/2+16,y:-800+i*400},category:'civic',rotation:0,asset:asset.id};});
+  const base='http://127.0.0.1:'+app.server.address().port,endpoint=base+'/api/regions/cape-trinity/cities/1027/commands',body={id:'original_waste_inventory',revision:0,type:'batch',actions},request=()=>fetch(endpoint,{method:'POST',headers:{Origin:base,Cookie:'simcity_session='+session.secret,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const result=await(await request()).json();assert.equal(result.ok,true,JSON.stringify(result));const saved=app.store.city('cape-trinity',1027).state,state=JSON.parse(saved),restored=make();restored.restore(state);
+  assert.deepEqual(restored.lots.map(l=>l.asset),actions.map(a=>a.asset));assert.equal(restored.cash,812500);assert.equal(restored.stats.expenses,1500);assert.equal((await(await request()).json()).revision,result.revision);assert.equal(app.store.city('cape-trinity',1027).state,saved);
+ }finally{await app.close();}
 });
 
 test('each selected building plops its own original identity and footprint, with declared construction and upkeep',()=>{

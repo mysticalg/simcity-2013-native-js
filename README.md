@@ -1,5 +1,7 @@
 # SimCity (2013) â€” native browser reconstruction
 
+Version 0.2.56 adds the original Sewage Outflow Pipe, Sewage Treatment Plant, Garbage Dump and Recycling Center, with starter assemblies, textures, lot surfaces and source prices. Open **Sewage** or **Waste Disposal** in the construction menu, or select those categories under Plops. Construction and saved identities work; sewage processing, waste collection vehicles and recycling dynamics remain unfinished. [Details and limits](docs/waste-services.md).
+
 Version 0.2.55 adds selectable original Solar, Coal, Oil and Nuclear Power Plants and the Water Pumping Station, including their starter modules, textures, lot surfaces and prices. Power and Water now have visible inventories, loading/preview, rotation and item navigation. Original on/off and maintenance bindings cover these assemblies. Supply totals remain provisional; full fuel, pollution, groundwater and distribution behavior is unfinished. Moving Sims/traffic and native road-shape tools remain unfinished. See [utility details](docs/expanded-utilities.md).
 
 Version 0.2.54 adds the original Hospital, High School (including its bus-lot attachment), Community College and University to the Health/Education inventories, with recovered models, textures, lots, prices and upkeep. Placement and save identity work; health coverage, teaching, students and service traffic remain unfinished. The later utility expansion is described above; road shapes are still pending.

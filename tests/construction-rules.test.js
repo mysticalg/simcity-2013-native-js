@@ -1,18 +1,23 @@
 import{test}from'node:test';import assert from'node:assert/strict';import{readFileSync}from'node:fs';import{createHash}from'node:crypto';import{ResourceBins}from'../src/bin-rules.js';import{specializeResourceProperties}from'../src/resource-properties.js';import{runUnitRule}from'../src/unit-rules.js';import{stageConstruction}from'../src/budget.js';import{City}from'../src/simulation.js';import{createRegionServer}from'../server/app.js';
 const json=p=>JSON.parse(readFileSync('assets/'+p)),catalog=json('catalog.json'),program=json('rules/economy.json'),source=json('rules/construction-source.json'),init=json('rules/resource-init.json');
 test('original creation-bound debit and preflight retain raw property bytes and typed costs for expanded utility assemblies',()=>{
- assert.equal(Object.keys(source.bindings).length,34);assert.equal(Object.values(source.bindings).filter(b=>b.createProvider).length,12);assert.equal(source.source.sha256,program.source.sha256);
+ assert.equal(Object.keys(source.bindings).length,44);assert.equal(Object.values(source.bindings).filter(b=>b.createProvider).length,18);assert.equal(source.source.sha256,program.source.sha256);
  for(const[name,mode]of[['gate',2],['debit',0]]){
   const rule=program.construction[name];assert.deepEqual(rule,source.rules[name]);const op=rule.propertyOperations[0],bytes=Buffer.alloc(20);bytes.writeUInt32BE(op.property,0);bytes.writeFloatBE(op.multiplier,4);bytes.writeFloatBE(op.addend,8);bytes.writeUInt32BE(op.data32,12);bytes.writeUInt16BE(op.data16,16);bytes[18]=op.data8;bytes[19]=op.opId;assert.equal(op.data8,mode);assert.equal(createHash('sha256').update(bytes).digest('hex'),source.instructionHashes[name]);
  }
  for(const[id,binding]of Object.entries(source.bindings)){
-  assert.equal(init.assets[id].floatProperties['0a8a41da'],binding.cost);const layers=init.assets[id].layers;assert.ok(layers.find(l=>l.bundle===binding.canCreateProvider).ruleRegistrations['08327d48'].some(r=>r[0]===0x6cfdf716));if(binding.createProvider)assert.ok(layers.find(l=>l.bundle===binding.createProvider).ruleRegistrations['08327d49'].some(r=>r[0]===0xd79e57a5));
+  if(binding.cost===null)assert.equal(Object.hasOwn(init.assets[id].floatProperties,'0a8a41da'),false);else assert.equal(init.assets[id].floatProperties['0a8a41da'],binding.cost);const layers=init.assets[id].layers;assert.ok(layers.find(l=>l.bundle===binding.canCreateProvider).ruleRegistrations['08327d48'].some(r=>r[0]===0x6cfdf716));if(binding.createProvider)assert.ok(layers.find(l=>l.bundle===binding.createProvider).ruleRegistrations['08327d49'].some(r=>r[0]===0xd79e57a5));
  }
 });
 test('input property specialization consumes its original cost while retaining the source and unrelated operands',()=>{
  const rule=program.construction.debit,original=structuredClone(rule),global=new ResourceBins([[0x37964372,5000,2147483647]]),context={global,floatProperties:{'0a8a41da':5000},completeFloatProperties:true};
  const specialized=specializeResourceProperties(rule,context.floatProperties);assert.deepEqual(specialized.scopes.global,[{resource:0x37964372,input:5000,output:0}]);assert.equal(runUnitRule(rule,context).ok,true);assert.equal(global.get(0x37964372).amount,0);assert.equal(runUnitRule(rule,context).ok,false);assert.deepEqual(rule,original);
  const input=structuredClone(rule);input.scopes.global[0].output=7;assert.equal(specializeResourceProperties(input,context.floatProperties).scopes.global[0].output,7);
+});
+test('the dump starter collection lot retains the original zero operand when its Float cost is absent',()=>{
+ const asset=catalog.find(a=>a.unitId==='d7b3d048');assert.ok(asset);assert.equal(source.bindings[asset.id].cost,null);assert.equal(Object.hasOwn(init.assets[asset.id].floatProperties,'0a8a41da'),false);
+ const global=new ResourceBins([[0x37964372,9000,2147483647]]),result=runUnitRule(program.construction.debit,{global,floatProperties:asset.props,completeFloatProperties:true});assert.equal(result.ok,true);assert.equal(global.get(0x37964372).amount,9000);
+ const dump=catalog.find(a=>a.unitId==='5244a0a5'),city=new City(catalog,program),staged=stageConstruction(program,9000,city.constructionUnits(dump));assert.equal(staged.ok,true);assert.equal(staged.cash,0);
 });
 test('wind assembly uses a native turbine debit and explicit base adapter without double charging; failures are staged',()=>{
  const base=catalog.find(a=>a.category==='power'),turbine=catalog.find(a=>a.category==='turbine'),units=[base,turbine],before=structuredClone(program),result=stageConstruction(program,8000,units);assert.equal(result.ok,true);assert.equal(result.cash,0);assert.equal(result.adapterDebit,3000);assert.equal(result.trace.filter(t=>t.rule==='d79e57a5').length,1);assert.equal(result.trace.at(-1).result.changes[0].before,5000);assert.equal(stageConstruction(program,7999,units).ok,false);assert.deepEqual(program,before);

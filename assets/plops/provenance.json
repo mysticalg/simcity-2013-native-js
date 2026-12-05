@@ -8,10 +8,10 @@
       "tgi": "00b1b104:48e1eb00:af042e9a",
       "sha256": "85db858a95b6abe0c2e87d0443c4182bb0f9393196feb5885b31ec8a3081fdd5"
     },
-    "00b1b104:09878a01:164c80e7": {
+    "00b1b104:09878a01:be957f21": {
       "package": "SimCity_Game.package",
-      "tgi": "00b1b104:09878a01:164c80e7",
-      "sha256": "3b1e67fdb81c975417e8f338f9c7d2356e6ff98d7dfba7699c89ceb19002a851"
+      "tgi": "00b1b104:09878a01:be957f21",
+      "sha256": "8de51cbb24234e2d4547ae7572bdfb4d174ad8ad4b09a8ea5a1b4df4941c71bb"
     },
     "0a98eaf0:02fabf01:6c969dee": {
       "package": "Data.package",
@@ -38,15 +38,15 @@
       "tgi": "00b1b104:48e0c000:2a25cf66",
       "sha256": "56da5daf4744f3ba608f0e3997c65320c38ffb48b562d0550f7ef00b17cef23d"
     },
-    "00b1b104:48e0c000:6d766518": {
+    "00b1b104:48e0c000:eb6b535d": {
       "package": "SimCity-Scripts_287520926.package",
-      "tgi": "00b1b104:48e0c000:6d766518",
-      "sha256": "fa20a0a38a00b699256721d2621e8a89050ba3f7ff256af9ed7afb112e5da419"
+      "tgi": "00b1b104:48e0c000:eb6b535d",
+      "sha256": "1a9f0061e62c2201a2a2c357e6101b91fa571972105001ae180a14d39035c620"
     },
-    "00b1b104:40e0c000:9122c84d": {
+    "00b1b104:40e0c000:4510d0e3": {
       "package": "SimCity-Scripts_287520926.package",
-      "tgi": "00b1b104:40e0c000:9122c84d",
-      "sha256": "b0745a3827f20cc8ec539145a0a0b8fa4fc234af5e8ef1e37dfe2ba0e11476b8"
+      "tgi": "00b1b104:40e0c000:4510d0e3",
+      "sha256": "ae29338f379bd7a5d10b254fe7734624611adf0fbcb270b8816685d946a1a0ee"
     },
     "00b1b104:40e1c000:593b61d2": {
       "package": "SimCity_Game.package",
@@ -68,6 +68,176 @@
       "tgi": "00b1b104:40e1c000:2a25cf66",
       "sha256": "4652f5e6149206d2a39edbe966e8ac12a9b20e7b60eda78e3a131326356ae94b"
     },
+    "00b1b104:40e1c000:eb6b535d": {
+      "package": "SimCity_Game.package",
+      "tgi": "00b1b104:40e1c000:eb6b535d",
+      "sha256": "11bc93d0f24d72ed7e18a3c7d741e49fadec8d9544072ac21b2a83100a202dbd"
+    },
+    "00b1b104:40e1c000:4510d0e3": {
+      "package": "SimCity_Game.package",
+      "tgi": "00b1b104:40e1c000:4510d0e3",
+      "sha256": "6aa4612dc4338df7165e84736e4e979fd65d129bd6a0fe0edeb53c7887766d67"
+    },
+    "00b1b104:09878a01:47190ad4": {
+      "package": "SimCity_Game.package",
+      "tgi": "00b1b104:09878a01:47190ad4",
+      "sha256": "3e74799dab94eca0bc4bc2945fd7f83498cff732a4714f0f3a7f21c30e42ca61"
+    },
+    "00b1b104:40e0c000:dca517f2": {
+      "package": "SimCity-Scripts_287520926.package",
+      "tgi": "00b1b104:40e0c000:dca517f2",
+      "sha256": "eca9af889d857cb2d7d7f9bd5842b5656c5891dfd00adf7dfa4711351f47739b"
+    },
+    "00b1b104:40e1c000:dca517f2": {
+      "package": "SimCity_Game.package",
+      "tgi": "00b1b104:40e1c000:dca517f2",
+      "sha256": "74c90447a1cc5317665f75e09f0f638a8d2e8dec228cb57e0fac26678189afc8"
+    },
+    "00b1b104:48e0c000:c34674d9": {
+      "package": "SimCity-Scripts_287520926.package",
+      "tgi": "00b1b104:48e0c000:c34674d9",
+      "sha256": "259ee3daf4db8313e22af4593562ba56a23a993c41da104c81bd72e2c0edc8aa"
+    },
+    "00b1b104:48e0c000:07482bac": {
+      "package": "SimCity-Scripts_287520926.package",
+      "tgi": "00b1b104:48e0c000:07482bac",
+      "sha256": "e12597824f0b45ae22b17367becf6426ee4850a8edfc050e21a41baf966a3f41"
+    },
+    "00b1b104:40e0c000:99e2a4bd": {
+      "package": "SimCity-Scripts_287520926.package",
+      "tgi": "00b1b104:40e0c000:99e2a4bd",
+      "sha256": "2bf3b1fb266fdbd179dc262222c45a6bb287dfeb6375746d8d83bf0e03df814a"
+    },
+    "00b1b104:40e1c000:c34674d9": {
+      "package": "SimCity_Game.package",
+      "tgi": "00b1b104:40e1c000:c34674d9",
+      "sha256": "754130b4b97f7434c789826d372f07eef48b24c275490d2184529938ef82f806"
+    },
+    "00b1b104:40e1c000:07482bac": {
+      "package": "SimCity_Game.package",
+      "tgi": "00b1b104:40e1c000:07482bac",
+      "sha256": "f5ac484777ed4961bf70b5293a23156ce11bff251e8c41ca3517daf9c3058893"
+    },
+    "00b1b104:40e1c000:99e2a4bd": {
+      "package": "SimCity_Game.package",
+      "tgi": "00b1b104:40e1c000:99e2a4bd",
+      "sha256": "2feecccd1d93a1afb8c0d868550fd56d65c743c08ca6bb6fda2a8ba88a743c50"
+    },
+    "00b1b104:09878a01:33fae703": {
+      "package": "SimCity_Game.package",
+      "tgi": "00b1b104:09878a01:33fae703",
+      "sha256": "4f26de519195fe7dc9d39e28a25afed017d01571f4621bb7e9d9799c9d1b2fb2"
+    },
+    "00b1b104:48e0c000:871590e6": {
+      "package": "SimCity-Scripts_287520926.package",
+      "tgi": "00b1b104:48e0c000:871590e6",
+      "sha256": "a9eb5f2e6aaf303b0b313d72fe172b2b79f57ca6144763a722be02f32008ca70"
+    },
+    "00b1b104:40e0c000:5244a0a5": {
+      "package": "SimCity-Scripts_287520926.package",
+      "tgi": "00b1b104:40e0c000:5244a0a5",
+      "sha256": "6a22aba2b3d11edc76ca4126333e899f3c025668c2f2b526a3e91e656851dcb1"
+    },
+    "00b1b104:40e1c000:871590e6": {
+      "package": "SimCity_Game.package",
+      "tgi": "00b1b104:40e1c000:871590e6",
+      "sha256": "5d15a06ba5095d2bfab3764f7c080d856b07f6be7639f21a5f09a7a5f99dfa65"
+    },
+    "00b1b104:40e1c000:5244a0a5": {
+      "package": "SimCity_Game.package",
+      "tgi": "00b1b104:40e1c000:5244a0a5",
+      "sha256": "e08caac2fccb4f38273dff508d5dfc6e6ad4fa7129d605b1e50dbfd9d80beafb"
+    },
+    "00b1b104:48e0c000:7a5a0c75": {
+      "package": "SimCity-Scripts_287520926.package",
+      "tgi": "00b1b104:48e0c000:7a5a0c75",
+      "sha256": "9a6c709c2f15aaae2a406b2d411c7ae5abe0267eb7167c3d2794bfb85fcdad38"
+    },
+    "00b1b104:40e0c000:d7b3d048": {
+      "package": "SimCity-Scripts_287520926.package",
+      "tgi": "00b1b104:40e0c000:d7b3d048",
+      "sha256": "2dd7b823ce00e79ea8642a58783ee9695ce70c597ee5af04ca553f5b603e546c"
+    },
+    "00b1b104:40e1c000:7a5a0c75": {
+      "package": "SimCity_Game.package",
+      "tgi": "00b1b104:40e1c000:7a5a0c75",
+      "sha256": "203da8a22b5c842491d5d2d62fdca52d4c540893f669b38d9aab4f178cfe93d3"
+    },
+    "00b1b104:40e1c000:d7b3d048": {
+      "package": "SimCity_Game.package",
+      "tgi": "00b1b104:40e1c000:d7b3d048",
+      "sha256": "db862dc15f8fc16fbb51e1e04ce47c373b1bb4fd8d9ad8bee730919b7683979b"
+    },
+    "00b1b104:40e0c000:1ef3b551": {
+      "package": "SimCity-Scripts_287520926.package",
+      "tgi": "00b1b104:40e0c000:1ef3b551",
+      "sha256": "2b50f4b1c47dd91e95a4f18febd806c60cbcd44710e7e305fc74dc11e301139e"
+    },
+    "00b1b104:40e1c000:1ef3b551": {
+      "package": "SimCity_Game.package",
+      "tgi": "00b1b104:40e1c000:1ef3b551",
+      "sha256": "93650650721dd48c2d279b48bc7ef49abe0ffc468fd44333e171677b7a7fd525"
+    },
+    "00b1b104:09878a01:a0eed2d1": {
+      "package": "SimCity_Game.package",
+      "tgi": "00b1b104:09878a01:a0eed2d1",
+      "sha256": "283c005dfbe2d9ef455ed7eec28418f37817ed14dc07efa10e6218812762cf42"
+    },
+    "00b1b104:40e0c000:a16fc27f": {
+      "package": "SimCity-Scripts_287520926.package",
+      "tgi": "00b1b104:40e0c000:a16fc27f",
+      "sha256": "4bc6ea68bf93fa31b1ec7923a624439c4d0f82a471ee6c215cf20640a1797676"
+    },
+    "00b1b104:40e1c000:a16fc27f": {
+      "package": "SimCity_Game.package",
+      "tgi": "00b1b104:40e1c000:a16fc27f",
+      "sha256": "172ff0836a3810609557a3e10aef0c33e3803880b22759e72e70b1c5ff3a24ef"
+    },
+    "00b1b104:40e0c000:df4e42e2": {
+      "package": "SimCity-Scripts_287520926.package",
+      "tgi": "00b1b104:40e0c000:df4e42e2",
+      "sha256": "c1f7bd2f85c4f19c49b8f39165ae90a7009c4955967ddb3968302dca6f5bb178"
+    },
+    "00b1b104:40e1c000:df4e42e2": {
+      "package": "SimCity_Game.package",
+      "tgi": "00b1b104:40e1c000:df4e42e2",
+      "sha256": "3fcd71975e977d328736308ae0afd1c42c731fac6d003f4c0f35919504957b63"
+    },
+    "00b1b104:40e0c000:3c1924ff": {
+      "package": "SimCity-Scripts_287520926.package",
+      "tgi": "00b1b104:40e0c000:3c1924ff",
+      "sha256": "8384ba6399483ecce11b73df65d93ada46b05ab70ce5c38fba104437018f4024"
+    },
+    "00b1b104:40e1c000:3c1924ff": {
+      "package": "SimCity_Game.package",
+      "tgi": "00b1b104:40e1c000:3c1924ff",
+      "sha256": "53e23d61586349f9837b8fd3109a437444681223602b186f17113c3966137d13"
+    },
+    "00b1b104:40e0c000:bc20173d": {
+      "package": "SimCity-Scripts_287520926.package",
+      "tgi": "00b1b104:40e0c000:bc20173d",
+      "sha256": "c2343b428ee23b35f32361beda5e591babbf6ae5051aa74a75b06e1f20be5086"
+    },
+    "00b1b104:40e1c000:bc20173d": {
+      "package": "SimCity_Game.package",
+      "tgi": "00b1b104:40e1c000:bc20173d",
+      "sha256": "860c24cc77d5bd82918aa468469bb34a42b0fa3106559c20d2ab4611507e020e"
+    },
+    "00b1b104:09878a01:164c80e7": {
+      "package": "SimCity_Game.package",
+      "tgi": "00b1b104:09878a01:164c80e7",
+      "sha256": "3b1e67fdb81c975417e8f338f9c7d2356e6ff98d7dfba7699c89ceb19002a851"
+    },
+    "00b1b104:48e0c000:6d766518": {
+      "package": "SimCity-Scripts_287520926.package",
+      "tgi": "00b1b104:48e0c000:6d766518",
+      "sha256": "fa20a0a38a00b699256721d2621e8a89050ba3f7ff256af9ed7afb112e5da419"
+    },
+    "00b1b104:40e0c000:9122c84d": {
+      "package": "SimCity-Scripts_287520926.package",
+      "tgi": "00b1b104:40e0c000:9122c84d",
+      "sha256": "b0745a3827f20cc8ec539145a0a0b8fa4fc234af5e8ef1e37dfe2ba0e11476b8"
+    },
     "00b1b104:40e1c000:6d766518": {
       "package": "SimCity_Game.package",
       "tgi": "00b1b104:40e1c000:6d766518",
@@ -78,11 +248,6 @@
       "tgi": "00b1b104:40e1c000:9122c84d",
       "sha256": "74ee23f0d0fba617176c8994c4d7dd2cb28a90d3e66e85ab4567831e98dc71d5"
     },
-    "00b1b104:48e0c000:c34674d9": {
-      "package": "SimCity-Scripts_287520926.package",
-      "tgi": "00b1b104:48e0c000:c34674d9",
-      "sha256": "259ee3daf4db8313e22af4593562ba56a23a993c41da104c81bd72e2c0edc8aa"
-    },
     "00b1b104:48e0c000:0e82c8d7": {
       "package": "SimCity-Scripts_287520926.package",
       "tgi": "00b1b104:48e0c000:0e82c8d7",
@@ -92,11 +257,6 @@
       "package": "SimCity-Scripts_287520926.package",
       "tgi": "00b1b104:40e0c000:a230f2dc",
       "sha256": "64bd7eb50351b7155067bde2385caa131397ed8c82a3e78ff76dd6aa4d1cfc0f"
-    },
-    "00b1b104:40e1c000:c34674d9": {
-      "package": "SimCity_Game.package",
-      "tgi": "00b1b104:40e1c000:c34674d9",
-      "sha256": "754130b4b97f7434c789826d372f07eef48b24c275490d2184529938ef82f806"
     },
     "00b1b104:40e1c000:0e82c8d7": {
       "package": "SimCity_Game.package",
@@ -722,6 +882,162 @@
   "receipts": [
     {
       "kind": "icon",
+      "file": "ui/plops/4510d0e3.png",
+      "source": {
+        "package": "SimCity_Game.package",
+        "tgi": "2f7d0004:40e02400:4510d0e3",
+        "sha256": "b4a7a6ff7ce98da29b8229d59fca82535ff87d1b4f14089a2d5b7c1d2f93c27c"
+      }
+    },
+    {
+      "kind": "model",
+      "asset": "4510d0e3-4510d0e3",
+      "file": "models/4510d0e3.json",
+      "source": {
+        "package": "SimCity_Game.package",
+        "tgi": "2f4e681b:00000000:4510d0e3",
+        "sha256": "2316846960ad2367ad39f715b341c3b9b3c194da54dd67b62686962c181b7639"
+      },
+      "convertedSha256": "1b027ec7d4c034debe4c38dfb778e4667d051bb5b7a3ed1dcee7a43b19b56033",
+      "triangles": 1201
+    },
+    {
+      "kind": "icon",
+      "file": "ui/plops/dca517f2.png",
+      "source": {
+        "package": "SimCity_Game.package",
+        "tgi": "2f7d0004:40e02400:dca517f2",
+        "sha256": "79a48f8d9e2e88b5306425ca9f57dbfd22b3fc7ad3f9e969c8c633b845141056"
+      }
+    },
+    {
+      "kind": "model",
+      "asset": "99e2a4bd-99e2a4bd",
+      "file": "models/99e2a4bd.json",
+      "source": {
+        "package": "SimCity_Game.package",
+        "tgi": "2f4e681b:00000000:99e2a4bd",
+        "sha256": "7b458e6b9807f704224c67a66f1cd04fca779dadc3787d43d3023aec180d81eb"
+      },
+      "convertedSha256": "f6ef2b90ba2b076160298c5e5c64012f3342d2be29b5c42c8e8fe4c54a47ab28",
+      "triangles": 1380
+    },
+    {
+      "kind": "model",
+      "asset": "dca517f2-dca517f2",
+      "file": "models/dca517f2.json",
+      "source": {
+        "package": "SimCity_Game.package",
+        "tgi": "2f4e681b:00000000:dca517f2",
+        "sha256": "4fdd96b0b07567e5c13d5f2e6f3b27909c61bf7de91656999f2210125681fc9f"
+      },
+      "convertedSha256": "c0a846ff7d52301881716e6f82fb00058a56b9f6bc9c6057004287ab10f6f511",
+      "triangles": 4255
+    },
+    {
+      "kind": "icon",
+      "file": "ui/plops/5244a0a5.png",
+      "source": {
+        "package": "SimCity_Game.package",
+        "tgi": "2f7d0004:40e02400:04e0ea56",
+        "sha256": "cca4c7e5db2ed6a255c8550c0a47da8037d71a8c0fedb320ee1f2ed4655b2c4c"
+      }
+    },
+    {
+      "kind": "model",
+      "asset": "d7b3d048-4cd67b41",
+      "file": "models/4cd67b41.json",
+      "source": {
+        "package": "SimCity_Game.package",
+        "tgi": "2f4e681b:00000000:4cd67b41",
+        "sha256": "1a358f368733a4922908d4994d53f69a8c3940ab1965467ae1ba28940b1c0ff6"
+      },
+      "convertedSha256": "fa139e6dfe9a1ec3483caa01adc23f4cd767c8c7b2c114faa4502b68c49e07b1",
+      "triangles": 630
+    },
+    {
+      "kind": "model",
+      "asset": "1ef3b551-aa922942",
+      "file": "models/aa922942.json",
+      "source": {
+        "package": "SimCity_Game.package",
+        "tgi": "2f4e681b:00000000:aa922942",
+        "sha256": "1cee9effd6ad57e731e9a7d9bbd9a3e67c39a161c94310a168d2b1c0cd5b00cc"
+      },
+      "convertedSha256": "9fbfe4be23bf3640c63939d528e96d7cefd6e6a348595731f4d5ed80a457bd00",
+      "triangles": 262
+    },
+    {
+      "kind": "model",
+      "asset": "5244a0a5-04e0ea56",
+      "file": "models/04e0ea56.json",
+      "source": {
+        "package": "SimCity_Game.package",
+        "tgi": "2f4e681b:00000000:04e0ea56",
+        "sha256": "6109b884828ea99ed13ceabcedfee9ba413968dba7f06110c6829f6a028bec89"
+      },
+      "convertedSha256": "08a60d2d964898df41a1bb37443284be095021dc44a8dc0bd2d3df7076cff730",
+      "triangles": 1144
+    },
+    {
+      "kind": "icon",
+      "file": "ui/plops/a16fc27f.png",
+      "source": {
+        "package": "SimCity_Game.package",
+        "tgi": "2f7d0004:40e02400:a16fc27f",
+        "sha256": "9953e97690c36c42a3598be1ff88c4f8edfecb74bd9d4b65f708c1e7867b6794"
+      }
+    },
+    {
+      "kind": "model",
+      "asset": "df4e42e2-df4e42e2",
+      "file": "models/df4e42e2.json",
+      "source": {
+        "package": "SimCity_Game.package",
+        "tgi": "2f4e681b:00000000:df4e42e2",
+        "sha256": "356e3027f44b5ed47e4f0867a16450d009b1cfedd79eeb7aa18b4caeeb6a4962"
+      },
+      "convertedSha256": "6a471066d714ee9e83564a662c1bff1b41901e606dcde3a1cd28ea1130e6a4fa",
+      "triangles": 2818
+    },
+    {
+      "kind": "model",
+      "asset": "3c1924ff-3c1924ff",
+      "file": "models/3c1924ff.json",
+      "source": {
+        "package": "SimCity_Game.package",
+        "tgi": "2f4e681b:00000000:3c1924ff",
+        "sha256": "e2a80c6acd9ec786de736cd727ce8cafccef1dd10f5d9da7a998eb5bf0bf7d30"
+      },
+      "convertedSha256": "3604eaf92228ae10506ebd52614368cb7b0725c00de6046578ce6b807bf43a13",
+      "triangles": 340
+    },
+    {
+      "kind": "model",
+      "asset": "bc20173d-bc20173d",
+      "file": "models/bc20173d.json",
+      "source": {
+        "package": "SimCity_Game.package",
+        "tgi": "2f4e681b:00000000:bc20173d",
+        "sha256": "c18957941fa0d4d40b3047b35e4e00d47e76c0b1b339035b4d25cc4cec286ba5"
+      },
+      "convertedSha256": "041f2a6f703958cdac7bb766952ec302f5605320d58e56cb625163566d3029d2",
+      "triangles": 342
+    },
+    {
+      "kind": "model",
+      "asset": "a16fc27f-a16fc27f",
+      "file": "models/a16fc27f.json",
+      "source": {
+        "package": "SimCity_Game.package",
+        "tgi": "2f4e681b:00000000:a16fc27f",
+        "sha256": "3e2e428b6bf2fefa2b0726159e7c70388699b66ca3f58a19bc8659d1eec40dd1"
+      },
+      "convertedSha256": "0f0fb24227d35b3f122114d433cdceb1debfa5317f1ff51df12fae72dbd10e1a",
+      "triangles": 5651
+    },
+    {
+      "kind": "icon",
       "file": "ui/plops/9122c84d.png",
       "source": {
         "package": "SimCity_Game.package",
@@ -1301,6 +1617,239 @@
     },
     {
       "kind": "texture",
+      "identity": "9cc3c324",
+      "source": {
+        "package": "SimCity_Game.package",
+        "tgi": "2f4e681b:00000000:9cc3c324",
+        "sha256": "0e21871c8666733932d0d5b47a6eaa621738daf78f6184603d6334884d550c2c"
+      }
+    },
+    {
+      "kind": "texture",
+      "identity": "3aeb8416",
+      "source": {
+        "package": "SimCity_Graphics.package",
+        "tgi": "2f4e681c:00000000:3aeb8416",
+        "sha256": "b46ae33445550ed96f3110b0880c5108a3428e336530c8db739b7d6062d24f05"
+      },
+      "file": "textures/3aeb8416.png",
+      "convertedSha256": "ab5cdc827f44d3e545192a0f221cda0366594c557449fdd2391df1f388a0834a"
+    },
+    {
+      "kind": "texture",
+      "identity": "cee9c2d4",
+      "source": {
+        "package": "SimCity_Graphics.package",
+        "tgi": "2f4e681c:00000000:cee9c2d4",
+        "sha256": "2e90b503977226f8d5e20e03bd02ce212f3c0b72bfe59d8ce1717806c1c828f8"
+      },
+      "file": "textures/cee9c2d4.png",
+      "convertedSha256": "e18d6cc758da087dd83ca366e2ebb37132c95110b97523945bcc0d874ec9e4ae"
+    },
+    {
+      "kind": "texture",
+      "identity": "e9916b6a",
+      "source": {
+        "package": "SimCity_Graphics.package",
+        "tgi": "2f4e681c:00000000:e9916b6a",
+        "sha256": "ddd2debef72728b39206daac0c83de9929a56f1727ae4e96a9d8ff4b7c1e32af"
+      },
+      "file": "textures/e9916b6a.png",
+      "convertedSha256": "e43f0a98d534fdad2e73a9208d9ddcb151e440efbb1438f89a6b56f99cee4924"
+    },
+    {
+      "kind": "texture",
+      "identity": "e3fa0101",
+      "source": {
+        "package": "SimCity_Graphics.package",
+        "tgi": "2f4e681b:00000000:e3fa0101",
+        "sha256": "c5036d84935e5113e97ecc4e24d72194f095536ab2c8dea014ee70cc45d582bd"
+      },
+      "file": "textures/e3fa0101.png",
+      "convertedSha256": "6792cf120e8ef846c5641c3937fdc3b0c4ed1e39a439f640e3c7162937006c09"
+    },
+    {
+      "kind": "texture",
+      "identity": "ffb0c0c3",
+      "source": {
+        "package": "SimCity_Graphics.package",
+        "tgi": "2f4e681b:00000000:ffb0c0c3",
+        "sha256": "91bd9c1ddd75c7bcf9c90c6a1a1a94a90715e984b50fe15943af10afbdc5cee4"
+      },
+      "file": "textures/ffb0c0c3.png",
+      "convertedSha256": "df37f310dbe76dba4133c201f275b718812abd19f14ab441841515ae17d966fa"
+    },
+    {
+      "kind": "texture",
+      "identity": "54a95971",
+      "source": {
+        "package": "SimCity_Game.package",
+        "tgi": "2f4e681b:00000000:54a95971",
+        "sha256": "56ad5545fa39feed9592da0f5c33231d18f4a0ad4f0964ff73be1c754e356b6e"
+      }
+    },
+    {
+      "kind": "texture",
+      "identity": "fc0a0926",
+      "source": {
+        "package": "SimCity_Game.package",
+        "tgi": "2f4e681b:00000000:fc0a0926",
+        "sha256": "ba4d8040096711c32577dc70a25b6c030838cc445f8c9bfcdeb8d0ff3886bd6c"
+      }
+    },
+    {
+      "kind": "texture",
+      "identity": "b0498d05",
+      "source": {
+        "package": "SimCity_Game.package",
+        "tgi": "2f4e681b:00000000:b0498d05",
+        "sha256": "b1bcc56f229d03b897aa1c46034359fdc3732006c48bc21837a1d932a9d605c7"
+      }
+    },
+    {
+      "kind": "texture",
+      "identity": "7500ff08",
+      "source": {
+        "package": "SimCity_Graphics.package",
+        "tgi": "2f4e681c:00000000:7500ff08",
+        "sha256": "14d51f6f3ed551174bfcac0a3320a56e8736119bd0a361eedbc26209117fbe53"
+      },
+      "file": "textures/7500ff08.png",
+      "convertedSha256": "619be4c511bb81daa538f63c96f3e257399e37e4dc0aa85c5b157a7079470870"
+    },
+    {
+      "kind": "texture",
+      "identity": "e0696db6",
+      "source": {
+        "package": "SimCity_Graphics.package",
+        "tgi": "2f4e681c:00000000:e0696db6",
+        "sha256": "28ddab7ab8b076d879597efda534921219b427dd62157af1acc762dbd031c608"
+      },
+      "file": "textures/e0696db6.png",
+      "convertedSha256": "9c9275afbb0f51ce2cfe4ff3ed38d5a7f584728110525157f24ab3cec1a5b28a"
+    },
+    {
+      "kind": "texture",
+      "identity": "ae832a28",
+      "source": {
+        "package": "SimCity_Graphics.package",
+        "tgi": "2f4e681c:00000000:ae832a28",
+        "sha256": "0f2c28f0418658ff20d44fb86f95ac1fd2e333c358bd60b70602970cacbee062"
+      },
+      "file": "textures/ae832a28.png",
+      "convertedSha256": "b1b2d7dfcdc3a9b229eddbdfaa3df1d4fa6708ba7bbd87effb751687157a85ec"
+    },
+    {
+      "kind": "texture",
+      "identity": "482e263b",
+      "source": {
+        "package": "SimCity_Graphics.package",
+        "tgi": "2f4e681b:00000000:482e263b",
+        "sha256": "966ce4722e438f8a09069785e7f1729d8858c34e1d8b414b20c0c1e95c33b7b3"
+      },
+      "file": "textures/482e263b.png",
+      "convertedSha256": "0c1bab60ee819689ed560b641a66b0e61af9110acc9b027aded3ab71eff18e53"
+    },
+    {
+      "kind": "texture",
+      "identity": "01a64a4a",
+      "source": {
+        "package": "SimCity_Game.package",
+        "tgi": "2f4e681b:00000000:01a64a4a",
+        "sha256": "96afff4d1ae7e0db1eec0d166a71c3695232c62eca20022b3330b9f810281a63"
+      }
+    },
+    {
+      "kind": "texture",
+      "identity": "59c1da81",
+      "source": {
+        "package": "SimCity_Game.package",
+        "tgi": "2f4e681b:00000000:59c1da81",
+        "sha256": "ed1eb2df823d7f3a42a3d57553fc2df9c4b2b66cef0665d9474d78b2d06e3992"
+      }
+    },
+    {
+      "kind": "texture",
+      "identity": "9dbaeb20",
+      "source": {
+        "package": "SimCity_Game.package",
+        "tgi": "2f4e681b:00000000:9dbaeb20",
+        "sha256": "58fae153127524ccba77147fe957fa1750f32e62ee24934963a70fd9900a02e0"
+      }
+    },
+    {
+      "kind": "texture",
+      "identity": "d3758231",
+      "source": {
+        "package": "SimCity_Graphics.package",
+        "tgi": "2f4e681c:00000000:d3758231",
+        "sha256": "045c228ea70764c113eddf8a5397da4384ea2494740e1551aa5551b309e119c1"
+      },
+      "file": "textures/d3758231.png",
+      "convertedSha256": "d12cb264786044c86ecf364b7fa54a4f6279b1e0a85c89f5dd8711a72e539e2f"
+    },
+    {
+      "kind": "texture",
+      "identity": "a57febc3",
+      "source": {
+        "package": "SimCity_Graphics.package",
+        "tgi": "2f4e681c:00000000:a57febc3",
+        "sha256": "f59a17013771906b9a6e92ec0ccd78bdef4ff57d0a5e9137b57e4d557a90d90c"
+      },
+      "file": "textures/a57febc3.png",
+      "convertedSha256": "92f7abf0a0e058e225d988f60f0024bf9ba6b0d9ecbdf576e5719427ac452f09"
+    },
+    {
+      "kind": "texture",
+      "identity": "71b12391",
+      "source": {
+        "package": "SimCity_Graphics.package",
+        "tgi": "2f4e681c:00000000:71b12391",
+        "sha256": "b4e159ab575a44b7ebb72aca534b6b7f71cf78a0d56f278a6e89def587e2e1b1"
+      },
+      "file": "textures/71b12391.png",
+      "convertedSha256": "53269fb908931ca18281ba85f75ef900dc7e709ede8d98b7625e2dfbd1fa3b80"
+    },
+    {
+      "kind": "texture",
+      "identity": "e618d9b8",
+      "source": {
+        "package": "SimCity_Graphics.package",
+        "tgi": "2f4e681b:00000000:e618d9b8",
+        "sha256": "b7e3a9faa3b6985784fccce8be4e1fc2eafc6e19590359aa0f0e0583a8794d67"
+      },
+      "file": "textures/e618d9b8.png",
+      "convertedSha256": "8f2a4e515bcd668d632854e4e874ea9783eb47109088c2c61e8c76d3282fe80b"
+    },
+    {
+      "kind": "texture",
+      "identity": "2e3bc2e1",
+      "source": {
+        "package": "SimCity_Game.package",
+        "tgi": "2f4e681b:00000000:2e3bc2e1",
+        "sha256": "584e99b738ae7bf33cd0f03a8ed2df74bca1b326cb10f220706aa73fc5e60663"
+      }
+    },
+    {
+      "kind": "texture",
+      "identity": "3b9e1da0",
+      "source": {
+        "package": "SimCity_Game.package",
+        "tgi": "2f4e681b:00000000:3b9e1da0",
+        "sha256": "f8ae38735a89d481f38a8be6f5fc8c7fd5103f6513f2cfa23adf618a898bd18f"
+      }
+    },
+    {
+      "kind": "texture",
+      "identity": "15f34ba6",
+      "source": {
+        "package": "SimCity_Game.package",
+        "tgi": "2f4e681b:00000000:15f34ba6",
+        "sha256": "a0e264cf786517154eea350c3848a562aa2bc1c22d8de9af8938694a5746883f"
+      }
+    },
+    {
+      "kind": "texture",
       "identity": "7913ce86",
       "source": {
         "package": "SimCity_Game.package",
@@ -1351,17 +1900,6 @@
       },
       "file": "textures/eff13b3f.png",
       "convertedSha256": "7ef35146712db5fd6b278be2b9276fc8a97889882f94a1827fe1930145e7072b"
-    },
-    {
-      "kind": "texture",
-      "identity": "ffb0c0c3",
-      "source": {
-        "package": "SimCity_Graphics.package",
-        "tgi": "2f4e681b:00000000:ffb0c0c3",
-        "sha256": "91bd9c1ddd75c7bcf9c90c6a1a1a94a90715e984b50fe15943af10afbdc5cee4"
-      },
-      "file": "textures/ffb0c0c3.png",
-      "convertedSha256": "df37f310dbe76dba4133c201f275b718812abd19f14ab441841515ae17d966fa"
     },
     {
       "kind": "texture",
@@ -1522,50 +2060,6 @@
         "tgi": "2f4e681b:00000000:b89603ac",
         "sha256": "16602f60379966f3fd355c9aae1ac4cfebde4701b10147e0ac7c281986293dc9"
       }
-    },
-    {
-      "kind": "texture",
-      "identity": "3aeb8416",
-      "source": {
-        "package": "SimCity_Graphics.package",
-        "tgi": "2f4e681c:00000000:3aeb8416",
-        "sha256": "b46ae33445550ed96f3110b0880c5108a3428e336530c8db739b7d6062d24f05"
-      },
-      "file": "textures/3aeb8416.png",
-      "convertedSha256": "ab5cdc827f44d3e545192a0f221cda0366594c557449fdd2391df1f388a0834a"
-    },
-    {
-      "kind": "texture",
-      "identity": "cee9c2d4",
-      "source": {
-        "package": "SimCity_Graphics.package",
-        "tgi": "2f4e681c:00000000:cee9c2d4",
-        "sha256": "2e90b503977226f8d5e20e03bd02ce212f3c0b72bfe59d8ce1717806c1c828f8"
-      },
-      "file": "textures/cee9c2d4.png",
-      "convertedSha256": "e18d6cc758da087dd83ca366e2ebb37132c95110b97523945bcc0d874ec9e4ae"
-    },
-    {
-      "kind": "texture",
-      "identity": "e9916b6a",
-      "source": {
-        "package": "SimCity_Graphics.package",
-        "tgi": "2f4e681c:00000000:e9916b6a",
-        "sha256": "ddd2debef72728b39206daac0c83de9929a56f1727ae4e96a9d8ff4b7c1e32af"
-      },
-      "file": "textures/e9916b6a.png",
-      "convertedSha256": "e43f0a98d534fdad2e73a9208d9ddcb151e440efbb1438f89a6b56f99cee4924"
-    },
-    {
-      "kind": "texture",
-      "identity": "e3fa0101",
-      "source": {
-        "package": "SimCity_Graphics.package",
-        "tgi": "2f4e681b:00000000:e3fa0101",
-        "sha256": "c5036d84935e5113e97ecc4e24d72194f095536ab2c8dea014ee70cc45d582bd"
-      },
-      "file": "textures/e3fa0101.png",
-      "convertedSha256": "6792cf120e8ef846c5641c3937fdc3b0c4ed1e39a439f640e3c7162937006c09"
     },
     {
       "kind": "texture",
@@ -2174,7 +2668,11 @@
     "5421719e-69f4e9f1",
     "6514772e-6514772e",
     "412b4b21-412b4b21",
-    "86442b54-fd446873"
+    "86442b54-fd446873",
+    "4510d0e3-4510d0e3",
+    "dca517f2-dca517f2",
+    "5244a0a5-04e0ea56",
+    "a16fc27f-a16fc27f"
   ],
   "limitations": [
     "Original menu identities, models, material inputs, lots and declared prices are recovered.",
@@ -2185,6 +2683,10 @@
     "basis": "Official manual service categories and recovered localized menu identities. Category container membership has not been recovered from the original menu graph.",
     "manual": "https://eaassets-a.akamaihd.net/eahelp/manuals/simcity-manuals_PC.pdf",
     "menus": {
+      "be957f21": "Sewage",
+      "47190ad4": "Sewage",
+      "33fae703": "Waste Disposal",
+      "a0eed2d1": "Waste Disposal",
       "164c80e7": "Power",
       "1a90129d": "Power",
       "546e7ea4": "Power",

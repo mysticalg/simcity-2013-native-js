@@ -32,6 +32,10 @@ MENUS={
     0x2af606c8:'Parks',
     0x22404df3:'Parks',
     0x8c673576:'Parks',
+    0xbe957f21: 'Sewage',
+    0x47190ad4: 'Sewage',
+    0x33fae703: 'Waste Disposal',
+    0xa0eed2d1: 'Waste Disposal',
 }
 
 
