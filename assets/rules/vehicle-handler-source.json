@@ -1360,5 +1360,78 @@
       "Returned JavaScript ID arrays normalize caller output buffers; native allocation growth is not ported.",
       "Point/group creation is separate from spatial admission, existing-node selection, metadata/polyline creation, runtime registration and live road/agent integration."
     ]
+  },
+  "routeGraphPolylineCreation": {
+    "create": "00613560",
+    "initialize": "00612ac0",
+    "allocateTangent": "00623280",
+    "attachGroup": "0060b310",
+    "finalize": "00611050",
+    "metadataPoolOffset": 176,
+    "metadataSlotOffsets": [
+      192,
+      196
+    ],
+    "metadataTableOffset": 208,
+    "metadataStride": 24,
+    "metadataFirstLastOffsets": [
+      4,
+      8
+    ],
+    "metadataPathCountOffset": 12,
+    "metadataGroupLinkOffsets": [
+      16,
+      20
+    ],
+    "groupMetadataHeadWord": 0,
+    "groupMemberCountWord": 3,
+    "tangentFreeOffsets": [
+      52,
+      56
+    ],
+    "tangentCountOffset": 68,
+    "tangentTableOffset": 72,
+    "tangentChangeOffset": 88,
+    "tangentLinkOffsets": [
+      320,
+      324
+    ],
+    "recentPathOffsets": [
+      4052,
+      4056
+    ],
+    "smoothingScale": {
+      "address": "00d077a8",
+      "value": 1.5
+    },
+    "callSites": {
+      "0061356d": "006234b0",
+      "00613581": "0060d1a0",
+      "006135ae": "00612ac0",
+      "00612af4": "0060b310",
+      "00612b50": "00610a90",
+      "00612c00": "00623280",
+      "00612c0e": "005de220",
+      "00612c67": "004ad050",
+      "00612cb1": "00623280",
+      "00612cfd": "005da250",
+      "00612d10": "00a72290",
+      "00612d43": "004ad050",
+      "00612f3c": "00611050"
+    },
+    "providerBoundaries": [
+      "CRT:memmove",
+      "CRT:ceil",
+      "libm:pow",
+      "libm:acos",
+      "libm:cos",
+      "input:anglePi",
+      "input:orientedFullTurn"
+    ],
+    "limitations": [
+      "Complete point creation, metadata/polyline initialization, shared tangent allocation/smoothing, group linkage and indexed/unindexed finalization execute unchanged over synthetic preallocated state.",
+      "Kind and point identities are explicit; spatial admission, existing-node selection, group creation, native allocation growth and runtime kind registration are not supplied.",
+      "Canonical angle inputs and standard CRT/libm interfaces are explicit reference boundaries. No normal-city actor or visible traffic is established."
+    ]
   }
 }
