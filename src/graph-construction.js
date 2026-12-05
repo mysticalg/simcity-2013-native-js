@@ -3,7 +3,7 @@ import{validateNativeGraphSpatialIndex,nativeGraphSpatialCellRange,nativeGraphIn
 const integer=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max,f=Math.fround,MAX=f(3.4028234663852886e38);
 // Recovered logical fields of 0060c540. Native allocation, spatial indexing
 // and unrelated inherited/storage fields are outside this representation.
-export function nativeGraphConstruct(){return{freePaths:[],pathSlots:[],paths:[],pathLengths:[],nodePositions:[],nodeFirstEncoded:[],nodeSlots:[],nodeKinds:[],nodePathCounts:[],tangentCount:0,tangents:[],pathChangeCount:0,metadataChangeCount:0,changeCount:0,kindLengths:[],totalLength:0,spatialXRange:[MAX,-MAX],spatialBounds:[MAX,MAX,MAX,-MAX,-MAX,-MAX]};}
+export function nativeGraphConstruct(){return{freePaths:[],pathSlots:[],paths:[],pathLengths:[],freePoints:[],pointSlots:[],pointRecords:[],nodePositions:[],nodeFirstEncoded:[],nodeSlots:[],nodeKinds:[],nodePathCounts:[],groupStack:[],groups:[],tangentCount:0,tangents:[],pointChangeCount:0,groupChangeCount:0,pathChangeCount:0,metadataChangeCount:0,changeCount:0,kindLengths:[],totalLength:0,spatialXRange:[MAX,-MAX],spatialBounds:[MAX,MAX,MAX,-MAX,-MAX,-MAX]};}
 // 006234b0, with JS arrays replacing preallocated native vector storage.
 export function nativeIndexPoolAllocate(freeIndices,slots){
  if(!Array.isArray(freeIndices)||!Array.isArray(slots)||slots.length>=100000)throw Error('Original index-pool storage exceeds browser guard');

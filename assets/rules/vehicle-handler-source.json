@@ -1295,5 +1295,70 @@
       "Compatibility comparisons explicitly disable the browser overflow repair. The repair is verified by independent index-coverage and unchanged-geometry/length checks.",
       "Original caller world-bounds/cell-size production, node/metadata admission, runtime registration and live road/agent integration remain unfinished."
     ]
+  },
+  "routeGraphPointCreation": {
+    "untyped": "006113f0",
+    "typed": "00611580",
+    "allocateIndex": "006234b0",
+    "attachGroup": "0060b3a0",
+    "reservePointRecords": "0060b7e0",
+    "resizePointRecords": "0060d110",
+    "pointPoolOffset": 0,
+    "pointSlotOffsets": [
+      16,
+      20
+    ],
+    "positionTableOffset": 32,
+    "positionStride": 12,
+    "pointRecordOffsets": [
+      160,
+      164
+    ],
+    "pointRecordStride": 12,
+    "pointKindWord": 0,
+    "pointGroupWord": 1,
+    "pointGroupNextWord": 2,
+    "groupTableOffsets": [
+      260,
+      264
+    ],
+    "groupRecordStride": 24,
+    "groupPointHeadWord": 2,
+    "groupMemberCountWord": 3,
+    "activeGroupOffsets": [
+      336,
+      340
+    ],
+    "firstEndpointOffsets": [
+      304,
+      308
+    ],
+    "pointChangeOffset": 48,
+    "groupChangeOffset": 276,
+    "changeOffset": 300,
+    "providerBoundaries": [
+      "CRT:memmove"
+    ],
+    "callSites": {
+      "00611422": "0060b7e0",
+      "00611443": "006234b0",
+      "00611491": "005da250",
+      "006114a7": "00a72290",
+      "006114e0": "0060d110",
+      "006114e8": "0060b3a0",
+      "0061153c": "004ad050",
+      "006115b2": "0060b7e0",
+      "006115d7": "006234b0",
+      "00611626": "005da250",
+      "0061163a": "00a72290",
+      "0061167b": "0060d110",
+      "00611683": "0060b3a0",
+      "006116e6": "004ad050"
+    },
+    "limitations": [
+      "Complete original point batches, pool allocation, vector resize, group linkage and counters execute with preallocated storage and a supplied CRT copy import. Initial point/group state and kind indices are synthetic explicit inputs.",
+      "Returned JavaScript ID arrays normalize caller output buffers; native allocation growth is not ported.",
+      "Point/group creation is separate from spatial admission, existing-node selection, metadata/polyline creation, runtime registration and live road/agent integration."
+    ]
   }
 }
