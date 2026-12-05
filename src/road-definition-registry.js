@@ -96,7 +96,7 @@ export function nativeRoadDefinitionPropertyContainer(catalog, resource) {
       Object.hasOwn(catalog.unresolved ?? {}, resource))
     throw Error('Recovered original logical transport definition required');
   const definition = catalog.definitions[resource];
-  return {get(identity) {
+  return {identity: Number.parseInt(resource.split(':')[2], 16), get(identity) {
     if (!word(identity)) throw Error('Original logical property identity required');
     const name = identity.toString(16).padStart(8, '0');
     if (!fields.includes(name)) throw Error('Logical transport property has not been recovered');

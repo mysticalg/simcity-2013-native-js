@@ -2103,5 +2103,51 @@
       "Indices at or above 256 still create family records but add no mask bits. Existing masks are retained, duplicate declarations still notify, and the source raw lookup flag does not alter unsigned lower-bound ordering.",
       "This module does not enable live road tooling, traffic or new save/sync writes. One referenced family without declarations in the selected logical namespace is not proof of missing installed components."
     ]
+  },
+  "roadDefinitionRecord": {
+    "constructor": "00609bb0",
+    "finalizer": "00609be0",
+    "floatValue": "0040c4e0",
+    "referenceKeyGetter": "00432130",
+    "referenceKeyValue": "00428c20",
+    "referenceLookup": "005f8060",
+    "identityOffset": 8,
+    "widthOffset": 12,
+    "rawFloatOffset": 16,
+    "rawIndexOffset": 20,
+    "widthProperty": "09e6794c",
+    "rawFloatProperty": "0e76a7e2",
+    "rawIndexKeyProperty": "0e76a7e3",
+    "floatType": 13,
+    "keyType": 32,
+    "arrayFlagMask": 48,
+    "defaultWidth": 1,
+    "positiveThreshold": 0,
+    "referenceMethodOffset": 88,
+    "registryVirtualTable": "00d20ca0",
+    "referenceIndexOffsets": [
+      144,
+      148
+    ],
+    "referenceRawFlagOffset": 160,
+    "referenceCallSite": "00609cb6",
+    "finalizerArgumentBytes": 4,
+    "providerBoundaries": [
+      "interface:typed-property@28"
+    ],
+    "callSites": {
+      "00609c12": "0040c4e0",
+      "00609c60": "0040c4e0",
+      "00609c9c": "00432130",
+      "00432158": "00428c20",
+      "005f807f": "004a9d20",
+      "005f92e5": "00609be0"
+    },
+    "limitations": [
+      "Complete constructor, finalizer, typed Float/Key accessors and actual primary-registry reference lookup execute unchanged. Property reads and explicit sorted reference-map contents remain inputs.",
+      "The finalizer has an explicit registry stack argument. Its +58 receiver is not the third Key word; only the first Key word selects the reference lookup.",
+      "All 154 installed logical widths are compared; raw reference result words come from supplied map state, not inferred native registration order. The two unlabelled record fields remain raw10/raw14.",
+      "Finalized records compose with original family construction. Resource loading/pairing, junction geometry, road-tool transactions and genuine city traffic remain unfinished. No new startup fetch, network write or timer is added."
+    ]
   }
 }

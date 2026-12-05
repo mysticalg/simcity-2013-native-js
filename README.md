@@ -82,7 +82,7 @@ Original single-link resource rules now execute against explicit reciprocal unit
 
 ## Recovered evidence and remaining limits
 
-The original transport registry now builds compatibility masks from 154 inherited logical definitions, with 129 original-code construction comparisons and 111 installed visual-mask compositions through actual registry methods. This remains internal road/traffic infrastructure; native resource ordering, road tools and moving agents are unfinished. [Registry evidence and limits](docs/original-transport-registry.md).
+The original transport registry now builds compatibility masks from 154 inherited logical definitions, with 129 original-code construction comparisons and 111 installed visual-mask compositions through actual registry methods. Their authored logical widths and complete record finalization also match original executions. This remains internal road/traffic infrastructure; native resource ordering, road tools and moving agents are unfinished. [Registry evidence and limits](docs/original-transport-registry.md).
 
 The source is the installed **PC SimCity / SimCity (2013)** executable with file/product version **10.3.4.0**. The current version file records build `672506761`, changelist `997255`, April 24, 2026. A read-only recheck on December 4 found no changes in the 15 tracked extraction inputs or either located SimCity executable. This does not establish that every component or DLC is installed. Cities of Tomorrow data is present. This is separate from SimCity SNES and SimCity 4 projects.
 
