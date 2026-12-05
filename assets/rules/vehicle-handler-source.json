@@ -1135,7 +1135,7 @@
     "limitations": [
       "Complete original path allocation, record resize, endpoint-ring insertion, connected-path traversal, curve construction and lane sampling execute without replacements over explicit synthetic node/metadata/tangent/free-slot inputs.",
       "Only recovered logical constructor fields are represented. Native vector growth and spatial index construction are not ported by these functions.",
-      "Path creation leaves the separate declared-length table untouched; length finalization, geometry/node/metadata creation and normal-city integration remain unfinished."
+      "Path creation leaves the separate declared-length table untouched; length and spatial finalization are recovered separately. Node/metadata admission and normal-city integration remain unfinished."
     ]
   },
   "routeGraphFinalization": {
@@ -1172,9 +1172,80 @@
       "00611165": "0060d350"
     },
     "limitations": [
-      "Complete original finalization is compared with its constructor-default spatial index disabled. Enabled spatial-index updates are not ported and are rejected before browser mutation.",
-      "Actual native vector resize, graph curve, recursive length and aggregates execute with preallocated storage and a supplied bounded CRT memmove import.",
-      "Metadata/node creation, spatial indexing, allocation growth, invalidation/removal lifecycle and normal-city integration remain unfinished."
+      "Complete original control is compared with both disabled and enabled spatial indices. Indexed finalization requires explicit original grid and cubic angle bindings.",
+      "Actual vector resize, graph curve, recursive length and aggregate routines execute on preallocated storage, with supplied CRT/libm boundaries during spatial updates.",
+      "Native grid initialization, node/metadata admission, allocation growth, full lifecycle scheduling and normal-city integration remain unfinished."
+    ]
+  },
+  "routeGraphSpatial": {
+    "range": "0060ac70",
+    "hull": "00625b70",
+    "insert": "00610f00",
+    "wideInsert": "0060db70",
+    "curveCrossings": "00626e50",
+    "lowerBound": "0084c250",
+    "vectorInsert": "0060b9c0",
+    "packedRangeResize": "0060d350",
+    "finalize": "00611050",
+    "remove": "0060ce00",
+    "boundsMinimumOffsets": [
+      4072,
+      4076
+    ],
+    "boundsMaximumOffsets": [
+      4084,
+      4088
+    ],
+    "dimensionOffsets": [
+      4096,
+      4100
+    ],
+    "cellTableOffsets": [
+      4104,
+      4108
+    ],
+    "cellStride": 20,
+    "packedRangeOffsets": [
+      4120,
+      4124
+    ],
+    "packedRangeBytes": [
+      "minimumX",
+      "exclusiveMaximumX",
+      "minimumY",
+      "exclusiveMaximumY"
+    ],
+    "epsilon": {
+      "address": "00d024d4",
+      "value": 9.999999974752427e-07
+    },
+    "callSites": {
+      "0060ac87": "00625b70",
+      "00610f38": "0060db70",
+      "0060dce4": "0084c250",
+      "0060de29": "0084c250",
+      "0060dfa7": "00626e50",
+      "0060e21b": "00626e50",
+      "0060dd18": "0060b9c0",
+      "0060de5d": "0060b9c0",
+      "0060e0b1": "0060b9c0",
+      "0060e130": "0060b9c0",
+      "0060e320": "0060b9c0",
+      "0060e394": "0060b9c0"
+    },
+    "providerBoundaries": [
+      "CRT:memmove",
+      "CRT:ceil",
+      "libm:pow",
+      "libm:acos",
+      "libm:cos",
+      "input:anglePi",
+      "input:orientedFullTurn"
+    ],
+    "limitations": [
+      "Complete native range, cell insertion, indexed finalization/contribution removal and root/vector helpers execute on preallocated synthetic grids. Standard-library interfaces are supplied explicitly.",
+      "Angle globals are explicit canonical fixture inputs, not recovered runtime defaults. Geometry edits are supplied fields, not a recovered node-edit producer.",
+      "Native spatial initialization/allocation, node and metadata admission, runtime kind registration and normal-city traffic integration remain unfinished."
     ]
   }
 }

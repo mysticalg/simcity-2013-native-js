@@ -23,10 +23,10 @@ export function nativeCurveIsFlat(controls,tolerance){
   const squared=expected.map((p,i)=>{const d=controls[i+1].map((n,axis)=>sub(n,p[axis]));return add(add(mul(d[2],d[2]),mul(d[1],d[1])),mul(d[0],d[0]));});
   return mul(f(tolerance),f(tolerance))>add(squared[1],squared[0]);
 }
-export function nativeSegmentCurveIntersections(start,end,controls,options={}){
+export function nativeDirectedSegmentCurveIntersections(start,direction,controls,options={}){
   controls=curve(controls);
-  if(![start,end].every(p=>Array.isArray(p)&&p.length===3&&p.every(finite)))throw Error('Invalid native curve segment');
-  start=start.map(f);end=end.map(f);const dx=sub(end[0],start[0]),dy=sub(end[1],start[1]);
+  if(![start,direction].every(p=>Array.isArray(p)&&p.length===3&&p.every(finite)))throw Error('Invalid native curve segment');
+  start=start.map(f);direction=direction.map(f);const dx=direction[0],dy=direction[1];
   const x=power(controls.map(p=>p[0])),y=power(controls.map(p=>p[1]));
   const coefficients=[add(sub(mul(dx,start[1]),mul(dy,start[0])),sub(mul(dy,x[0]),mul(dx,y[0]))),...Array.from({length:3},(_,i)=>sub(mul(dy,x[i+1]),mul(dx,y[i+1])))];
   const roots=nativeCubicRoots(coefficients,options),result=[];
@@ -39,9 +39,13 @@ export function nativeSegmentCurveIntersections(start,end,controls,options={}){
       if(lineT<0&&lineT>f(-.0001))lineT=0;
       else if(lineT>1&&lineT<f(1.0001))lineT=1;
     }
-    if(lineT>=0&&lineT<=1)result.push({lineT,curveT:t});
+    result.push({lineT,curveT:t});
   }
   return result;
+}
+export function nativeSegmentCurveIntersections(start,end,controls,options={}){
+  if(![start,end].every(p=>Array.isArray(p)&&p.length===3&&p.every(finite)))throw Error('Invalid native curve segment');
+  start=start.map(f);end=end.map(f);return nativeDirectedSegmentCurveIntersections(start,end.map((n,axis)=>sub(n,start[axis])),controls,options).filter(hit=>hit.lineT>=0&&hit.lineT<=1);
 }
 export function nativePlanarCurveIntersections(a,b,{tolerance=.1,maxResults=3,workLimit=1000000,...options}={}){
   a=curve(a);b=curve(b);

@@ -1,4 +1,5 @@
 import{nativeZoningCurveLength}from'./zoning-curves.js';
+import{validateNativeGraphSpatialIndex,nativeGraphSpatialCellRange,nativeGraphInsertSpatialPath,nativeGraphPackSpatialRange,nativeGraphRemoveSpatialPath}from'./graph-spatial-index.js';
 const integer=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max,f=Math.fround,MAX=f(3.4028234663852886e38);
 // Recovered logical fields of 0060c540. Native allocation, spatial indexing
 // and unrelated inherited/storage fields are outside this representation.
@@ -35,16 +36,41 @@ export function nativeGraphPathCurve(graph,path){
  const controls=[points[0],points[0].map((n,axis)=>f(n+f(tangents[0][axis]*scale))),points[1].map((n,axis)=>f(n-f(tangents[1][axis]*scale))),points[1]];
  if(controls.some(point=>!vector(point)))throw Error('Original graph curve exceeds verified finite Float range');return controls;
 }
-// 00611050 with the original constructor's spatial index still disabled.
-// Indexed finalization requires its original spatial updates; it is rejected
-// rather than silently leaving an enabled query index stale.
-export function nativeGraphFinalizeUnindexedPath(graph,path){
+// Shared 00611050 declared-length and aggregate stage. Both entry points
+// preserve its separate logical table resize and incremental contribution.
+function finalizeLengths(graph,path){
  if(!graph||!Array.isArray(graph.pathSlots)||!Array.isArray(graph.pathLengths)||!Array.isArray(graph.kindLengths)||!Array.isArray(graph.nodeKinds)||!integer(path,0,graph.pathSlots.length-1)||!Array.isArray(graph.spatialXRange)||graph.spatialXRange.length!==2||graph.spatialXRange.some(n=>!Number.isFinite(n))||!Number.isFinite(graph.totalLength))throw Error('Original graph finalization state required');
- if(graph.spatialXRange[0]<=graph.spatialXRange[1])throw Error('Original spatial-index finalization is required for this graph');
  const node=graph.paths?.[path]?.nodeRecord;if(!integer(node,0,graph.nodeKinds.length-1)||!integer(graph.nodeKinds[node],0,0xffffffff))throw Error('Original path metadata is required before finalization');const kind=graph.nodeKinds[node]|0;if(kind>=100000)throw Error('Original graph kind-length table exceeds browser guard');
  while(graph.pathLengths.length<graph.pathSlots.length)graph.pathLengths.push(0);graph.pathLengths.length=graph.pathSlots.length;
- const length=nativeZoningCurveLength(nativeGraphPathCurve(graph,path),f(.001));graph.pathLengths[path]=length;
+ const controls=nativeGraphPathCurve(graph,path),length=nativeZoningCurveLength(controls,f(.001));graph.pathLengths[path]=length;
  if(kind>=0){while(graph.kindLengths.length<=kind)graph.kindLengths.push(0);if(!Number.isFinite(graph.kindLengths[kind]))throw Error('Invalid original graph kind length');graph.kindLengths[kind]=f(f(graph.kindLengths[kind])+length);}
  graph.totalLength=f(f(graph.totalLength)+length);
  if(!Number.isFinite(graph.totalLength)||(kind>=0&&!Number.isFinite(graph.kindLengths[kind])))throw Error('Original graph aggregate length exceeds verified finite Float range');
+ return controls;
+}
+// The narrow pre-index entry point keeps its original explicit contract.
+export function nativeGraphFinalizeUnindexedPath(graph,path){
+ if(graph?.spatialXRange?.[0]<=graph?.spatialXRange?.[1])throw Error('Original spatial-index finalization is required for this graph');finalizeLengths(graph,path);
+}
+function indexedGraph(graph){
+ const index=validateNativeGraphSpatialIndex(graph.spatial);if(!Array.isArray(index.pathRanges)||f(index.bounds[0])!==f(graph.spatialXRange[0])||f(index.bounds[2])!==f(graph.spatialXRange[1]))throw Error('Original graph spatial bindings do not match');return index;
+}
+// Complete 00611050, including indexed insertion and saved packed ranges.
+// The configured original grid and cubic angle inputs are explicit bindings.
+export function nativeGraphFinalizePath(graph,path,options={}){
+ const enabled=graph?.spatialXRange?.[0]<=graph?.spatialXRange?.[1],index=enabled?indexedGraph(graph):null;
+ if(enabled&&(![options.anglePi,options.orientedFullTurn].every(n=>Number.isFinite(n)&&n>0)||!['undefined','boolean'].includes(typeof options.repairKnownDefects)))throw Error('Original spatial cubic angle inputs required');
+ const controls=finalizeLengths(graph,path);if(!enabled)return;
+ const range=nativeGraphSpatialCellRange(index,controls);nativeGraphInsertSpatialPath(index,path,controls,range,options);
+ while(index.pathRanges.length<graph.pathSlots.length)index.pathRanges.push(0);index.pathRanges.length=graph.pathSlots.length;index.pathRanges[path]=nativeGraphPackSpatialRange(range);
+}
+// Complete 0060ce00: withdraw this path's length and spatial contribution.
+// Path identity, topology, metadata counts and saved packed word remain.
+export function nativeGraphRemovePathContribution(graph,path){
+ if(!graph||!Array.isArray(graph.pathLengths)||!Array.isArray(graph.kindLengths)||!Array.isArray(graph.nodeKinds)||!integer(path,0,graph.pathLengths.length-1)||!Number.isFinite(graph.pathLengths[path])||!Number.isFinite(graph.totalLength)||!Array.isArray(graph.spatialXRange)||graph.spatialXRange.length!==2||graph.spatialXRange.some(n=>!Number.isFinite(n)))throw Error('Original graph path contribution state required');
+ const node=graph.paths?.[path]?.nodeRecord;if(!integer(node,0,graph.nodeKinds.length-1)||!integer(graph.nodeKinds[node],0,0xffffffff))throw Error('Original path metadata required');const kind=graph.nodeKinds[node]|0;
+ if(kind>=0&&!Number.isFinite(graph.kindLengths[kind]))throw Error('Original graph kind aggregate required');const enabled=graph.spatialXRange[0]<=graph.spatialXRange[1],index=enabled?indexedGraph(graph):null;
+ if(enabled&&!integer(index.pathRanges[path],0,0xffffffff))throw Error('Original saved spatial range required');const length=f(graph.pathLengths[path]);graph.pathLengths[path]=0;
+ if(kind>=0)graph.kindLengths[kind]=f(f(graph.kindLengths[kind])-length);graph.totalLength=f(f(graph.totalLength)-length);
+ if(enabled)nativeGraphRemoveSpatialPath(index,path,index.pathRanges[path]);
 }
