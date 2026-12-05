@@ -2329,5 +2329,60 @@
       "The supplied first-class enumeration is deliberately reversed; that stage preserves it even with a nonzero path sort byte. Native process enumeration, other record classes and full live integration remain unfinished.",
       "The browser reference lookup validates map invariants at initialization and uses binary search thereafter. This is an optimization preserving source results, not evidence of full-city frame rate. No startup consumer, new save/sync timer or playable deployment is added."
     ]
+  },
+  "roadPropertyArrays": {
+    "routine": "00431fa0",
+    "propertyMethodOffset": 40,
+    "descriptorBytes": 12,
+    "optionalTypeMask": 2147483648,
+    "requiredArrayFlag": 16,
+    "maximumProcessedDescriptors": 255,
+    "providerBoundaries": [
+      "interface:owner-returning-property@28"
+    ],
+    "limitations": [
+      "Complete helper executes with explicit owner-returning property interfaces. First success changes the current container; subsequent successful reads must return that same owner.",
+      "Type/flag/count failures return zero while retaining earlier output writes; optional absence clears its output. A null output pointer does not skip validation. Native property-storage inheritance itself is not inferred."
+    ]
+  },
+  "sinkDefinition": {
+    "constructor": "00623c40",
+    "finalizer": "00623ca0",
+    "arrayReader": "00431fa0",
+    "shiftHelper": "00a96c60",
+    "referenceLookup": "005f8060",
+    "recordBytes": 104,
+    "fields": [
+      "0a810f28",
+      "0a810f29",
+      "0a810f2a",
+      "0d539515",
+      "0d539516",
+      "0b555629",
+      "0da7921b",
+      "0e7a94ff",
+      "0d6727d0",
+      "0d6727d1",
+      "0e31ba40"
+    ],
+    "providerBoundaries": [
+      "interface:owner-returning-property@28"
+    ],
+    "callSites": {
+      "00623cbf": "00432180",
+      "00623d43": "00431fa0",
+      "00623d70": "00a96c60",
+      "00623d93": "00a96c60",
+      "00623ded": "00431fa0",
+      "00623e1b": "00a96c60",
+      "00623e3e": "00a96c60",
+      "00623f7b": "00431fa0"
+    },
+    "limitations": [
+      "Complete constructor/finalizer, actual property-array and Key readers, 64-bit shift helper and primary registry reference lookup execute unchanged over explicit owner/property/reference inputs.",
+      "Both mask pairs, retained absent key index, reset fields and reference check byte pairs match. Native CL shift semantics are retained; authored out-of-range bit IDs are not silently clamped.",
+      "Reference check storage is preallocated and normalized to consumed index/two-byte fields. Padding, allocator policy and uninitialized trailing bytes are excluded.",
+      "Full installed sink registration/property-container storage, sink admission/dispatch, journeys, live animations and city actors remain unfinished. No new startup fetch/save/sync timer is added."
+    ]
   }
 }
