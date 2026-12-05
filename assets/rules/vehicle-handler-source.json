@@ -1897,5 +1897,104 @@
       "Original graph edits survive journal write failure. Browser adapter exposes a sticky failure flag without claiming rollback; JavaScript exception-safe listener guard restoration is an adaptation.",
       "Original manager construction, journal consumers/replay, notification consumers, world defaults, runtime kind registration and playable road/traffic integration remain unfinished. Serialization here does not create network writes or save/sync timers."
     ]
+  },
+  "roadEndpointSettings": {
+    "constructor": "007d6150",
+    "constructorZeroSite": "007d61b0",
+    "constructorSections": [
+      [
+        "007d654e",
+        "007d6871"
+      ]
+    ],
+    "configurationFunction": "007d0820",
+    "configurationSections": [
+      [
+        "007d13a6",
+        "007d16bc"
+      ],
+      [
+        "007d2048",
+        "007d20e5"
+      ]
+    ],
+    "recordOffsets": [
+      8312,
+      8368,
+      8424,
+      8480,
+      8536,
+      8592,
+      8648
+    ],
+    "recordBytes": 56,
+    "constants": {
+      "planarRadius": {
+        "address": "00d22f74",
+        "bits": "3e4ccccd",
+        "value": 0.20000000298023224
+      },
+      "coldSquaredThreshold": {
+        "address": "00d22f18",
+        "bits": "45800000",
+        "value": 4096.0
+      },
+      "coldHeight": {
+        "address": "00d29d64",
+        "bits": "40200000",
+        "value": 2.5
+      },
+      "endRadius": {
+        "address": "00cf8d58",
+        "bits": "40800000",
+        "value": 4.0
+      },
+      "height": {
+        "address": "00cfd2c8",
+        "bits": "41000000",
+        "value": 8.0
+      },
+      "radius2120": {
+        "address": "00d29de0",
+        "bits": "3e75c290",
+        "value": 0.24000000953674316
+      },
+      "square2120": {
+        "address": "00d29ddc",
+        "bits": "3d6bedfb",
+        "value": 0.057600002735853195
+      }
+    },
+    "properties": {
+      "profile": [
+        "0ddee949",
+        "0ddee941",
+        "0fe3c19e",
+        "0e028a11"
+      ],
+      "secondary": [
+        "0eb861de",
+        "0eb86175"
+      ],
+      "tool": [
+        "0dd1bbb6",
+        "0dca1538"
+      ]
+    },
+    "propertyType": 13,
+    "arrayFlagMask": 48,
+    "maskProducer": "00826f70",
+    "maskProducerCallSite": "007d13c5",
+    "maskWords": 8,
+    "providerBoundaries": [
+      "interface:typed-property@28",
+      "mask-producer:00826f70"
+    ],
+    "limitations": [
+      "Unmodified original constructor/configuration instruction sections produce the seven endpoint-setting records. Entire tool construction/configuration and unrelated field effects are not claimed.",
+      "Constructor zero-register state is backed by its prefix; normalized records exclude unconsumed padding. Exact read-only Float words retain neighboring-value differences from rounded decimal literals.",
+      "Typed property containers and the mask producer are explicit interfaces. Installed declarations/inheritance are recovered separately; no runtime kind order or actual tool-mode selection is inferred.",
+      "Reference compositions cover configuration, full admission, actual manager graph mutation, journal and listeners on explicit synthetic road/definition inputs. Live road tools, genuine actors and complete city integration remain unfinished."
+    ]
   }
 }
