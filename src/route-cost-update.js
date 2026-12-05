@@ -61,6 +61,15 @@ function updateNode(state,node,providers){
 export function nativeRouteCostUpdateNode(state,node,providers){fields(state,providers);updateNode(state,node,providers);}
 // 0089f300 updates both directions using their original opposite endpoints.
 export function nativeRouteCostRefreshPath(state,path,providers){fields(state,providers);pathState(state,path);relax(state,endpoint(state,path,1),path,0,providers,0);relax(state,endpoint(state,path,0),path,1,providers,0);}
+// Complete 0089f410. Clamp the signed delta against the original wrapped
+// negation, update both raw counts with int32 wrap, then relax that direction.
+export function nativeRouteCostChangeCount(state,path,direction,delta,providers){
+ fields(state,providers);pathState(state,path);if(![0,1].includes(direction)||!integer(delta,-0x80000000,0x7fffffff)||!integer(state.totalCount,-0x80000000,0x7fffffff))throw Error('Invalid original route-count change');
+ recordAt(state,path,direction);const node=endpoint(state,path,direction^1),current=state.continuationCounts[direction]?.[path];if(!integer(current,-0x80000000,0x7fffffff))throw Error('Missing original route count');
+ const minimum=-current|0,applied=delta<minimum?minimum:delta;
+ state.continuationCounts[direction][path]=current+applied|0;state.totalCount=state.totalCount+applied|0;
+ relax(state,node,path,direction,providers,0);
+}
 // Complete 0089f480 queue processing, including native pop/requeue order and
 // active-slot checks. Its caller supplies the update budget, not the render loop.
 export function nativeRouteCostProcess(state,maximumPops,providers){

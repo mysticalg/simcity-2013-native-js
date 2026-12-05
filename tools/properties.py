@@ -1,7 +1,7 @@
 from pathlib import Path
 import struct,sqlite3,json
 
-def props(b):
+def props(b, metadata=False):
  p=4;out={}
  def read(fmt):
   nonlocal p
@@ -20,6 +20,6 @@ def props(b):
   elif f&64:v=None
   else:
    count=read('I');stride=read('I');assert count<100000;v=[value(t,0) for _ in range(count)]
-  out[f'{h:08x}']=v
+  out[f'{h:08x}']={'type':t,'flags':f,'value':v} if metadata else v
  assert p==len(b),(p,len(b))
  return out

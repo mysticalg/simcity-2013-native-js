@@ -859,5 +859,37 @@
       "Graph/context initialization, external weights, lengths, path flags and destination/count production are inputs, not invented by these modules.",
       "No normal-city traffic consumer, synthetic trips, new save writes or extra synchronization timers are registered."
     ]
+  },
+  "routeContextInputs": {
+    "pathFlags": "0089f340",
+    "changeCount": "0089f410",
+    "booleanGetter": "0040b9c0",
+    "booleanValue": "0040b990",
+    "flagProperty": "0db62aad",
+    "directionProperty": "0f9b2e0f",
+    "definitionInterfaceOffset": 252,
+    "definitionCountMethodOffset": 148,
+    "definitionMethodOffset": 152,
+    "propertyMethodOffset": 40,
+    "flagBytesOffset": 236,
+    "flagByteStride": 2,
+    "totalCountOffset": 48,
+    "countTableOffsets": [
+      172,
+      188
+    ],
+    "countRecordStride": 20,
+    "recoveredPropertyNamespace": "40e1c400",
+    "callSites": {
+      "0089f3d0": "0040b9c0",
+      "0089f3e3": "0040b9c0",
+      "0040b9e8": "0040b990",
+      "0089f469": "0089f020"
+    },
+    "limitations": [
+      "Path flag reads and signed count mutation are compared in complete original routing compositions. Definition/property interfaces and manager predicates remain explicit providers.",
+      "Installed path visual property hashes and inheritance are recovered separately; native runtime kind-index registration order is not inferred.",
+      "Context initialization, graph construction, external weights, actual trip creation and normal-city integration remain unfinished."
+    ]
   }
 }
