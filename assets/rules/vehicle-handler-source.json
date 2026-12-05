@@ -1137,5 +1137,44 @@
       "Only recovered logical constructor fields are represented. Native vector growth and spatial index construction are not ported by these functions.",
       "Path creation leaves the separate declared-length table untouched; length finalization, geometry/node/metadata creation and normal-city integration remain unfinished."
     ]
+  },
+  "routeGraphFinalization": {
+    "function": "00611050",
+    "resizeLengths": "0050a360",
+    "resizeKindLengths": "004535f0",
+    "curve": "0060a370",
+    "curveLength": "00625e90",
+    "tolerance": {
+      "address": "00d2ac64",
+      "value": 0.0010000000474974513
+    },
+    "lengthTableOffset": 144,
+    "kindLengthTableOffset": 280,
+    "totalLengthOffset": 296,
+    "spatialXOffsets": [
+      4072,
+      4084
+    ],
+    "constructorSpatialXRange": [
+      3.4028234663852886e+38,
+      -3.4028234663852886e+38
+    ],
+    "spatialCurveBounds": "0060ac70",
+    "spatialInsert": "00610f00",
+    "spatialTableResize": "0060d350",
+    "callSites": {
+      "00611078": "0050a360",
+      "00611089": "0060a370",
+      "0061109d": "00625e90",
+      "006110ee": "004535f0",
+      "0061113c": "0060ac70",
+      "0061114e": "00610f00",
+      "00611165": "0060d350"
+    },
+    "limitations": [
+      "Complete original finalization is compared with its constructor-default spatial index disabled. Enabled spatial-index updates are not ported and are rejected before browser mutation.",
+      "Actual native vector resize, graph curve, recursive length and aggregates execute with preallocated storage and a supplied bounded CRT memmove import.",
+      "Metadata/node creation, spatial indexing, allocation growth, invalidation/removal lifecycle and normal-city integration remain unfinished."
+    ]
   }
 }
