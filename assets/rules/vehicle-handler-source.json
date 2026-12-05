@@ -644,5 +644,77 @@
       "Complete shift/refill and extension control are translated and compared against original instructions on synthetic state.",
       "Route selection, path classification/entry, definition properties, context construction and route initialization are supplied provider boundaries; no live agent or journey is claimed."
     ]
+  },
+  "routeSelection": {
+    "function": "0089c110",
+    "queryMethodOffset": 28,
+    "queryCallSites": [
+      "0089c152",
+      "0089c6ae"
+    ],
+    "maximumCandidates": 8,
+    "pathStateOffset": 236,
+    "pathStateStride": 2,
+    "pathStateByteOffset": 1,
+    "continuationBaseOffset": 172,
+    "continuationDirectionStride": 16,
+    "continuationRecordStride": 20,
+    "graphPathNodesOffset": 124,
+    "graphPathRecordStride": 28,
+    "nodeRecordPredicate": "006c79b0",
+    "nodePathPredicate": "006c79e0",
+    "specialPathPredicate": "006cb190",
+    "constants": {
+      "blockedCost": {
+        "address": "00d2cc08",
+        "value": 3.4028234663852886e+38
+      },
+      "unusedWeight": {
+        "address": "00d2cc1c",
+        "value": 999999.0
+      },
+      "weightScale": {
+        "address": "00d041f0",
+        "value": 100.0
+      },
+      "randomScale": {
+        "address": "00d0c3d0",
+        "value": 100.0
+      },
+      "tieThreshold": {
+        "address": "00d851ac",
+        "value": 50.0
+      },
+      "zeroCostWeight": {
+        "address": "00d84cdc",
+        "value": 1.0
+      }
+    },
+    "random": {
+      "fraction": "00929010",
+      "integer": "00928fe0",
+      "sharedStateAddress": "00e7ad80",
+      "fractionMultiplier": 663608941,
+      "integerMultiplier": 1103515245,
+      "integerAddend": 12345,
+      "fractionSignedScale": 2.3283064365386963e-10,
+      "fractionBias": 0.5,
+      "fractionExclusiveUpperBound": 1.0
+    },
+    "callSites": {
+      "0089c1de": "00638300",
+      "0089c1e5": "006c79b0",
+      "0089c259": "00638300",
+      "0089c260": "006c79e0",
+      "0089c271": "00638300",
+      "0089c278": "006cb190",
+      "0089c36c": "00929010",
+      "0089c647": "00929010",
+      "0089c7f8": "00928fe0"
+    },
+    "limitations": [
+      "Complete selector control over supplied finite-cost candidate vectors, at most eight choices and explicitly initialized random state. Original zero-state RDTSC fraction seeding remains a boundary.",
+      "Candidate/continuation field production, manager predicates and route-context creation remain required original-state providers; no live route solver or trip is implied."
+    ]
   }
 }
