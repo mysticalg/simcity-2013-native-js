@@ -926,5 +926,69 @@
       "Every retained path is refreshed, even when size is unchanged. Shrinking with queued removed records is rejected by a browser guard rather than silently retaining dangling references.",
       "Cold table defaults are composed with actual count changes, propagation and selection on synthetic graph/provider state; original graph registration, live weights and actual journeys remain unfinished."
     ]
+  },
+  "routeContextSetup": {
+    "constructor": "0089fb30",
+    "baseConstructor": "0070ef90",
+    "rootConstructor": "00c2cfc0",
+    "vectorConstructor": "00a96f21",
+    "configure": "0089fe20",
+    "integerValue": "00410890",
+    "floatValue": "0040c4e0",
+    "configurationProperties": {
+      "0a45647e": {
+        "type": 9,
+        "offset": 108
+      },
+      "0a45647f": {
+        "type": 13,
+        "offset": 112
+      },
+      "0a456480": {
+        "type": 13,
+        "offset": 116
+      },
+      "0a456481": {
+        "type": 13,
+        "offset": 120
+      }
+    },
+    "defaultWord6c": 10,
+    "defaultFloats": {
+      "float70": {
+        "address": "00d29da0",
+        "value": 10.0
+      },
+      "float74": {
+        "address": "00d84cdc",
+        "value": 1.0
+      },
+      "float78": {
+        "address": "00cf850c",
+        "value": 2.0
+      }
+    },
+    "reserveCapacity": 2048,
+    "callSites": {
+      "0089fb4e": "0070ef90",
+      "0070efa9": "00c2cfc0",
+      "00c2d002": "00562100",
+      "0089fb74": "00a96f21",
+      "0089fb93": "00a96f21",
+      "0089feab": "00410890",
+      "0089fed7": "0040c4e0",
+      "0089ff03": "0040c4e0",
+      "0089ff2f": "0040c4e0",
+      "0089ff44": "0089fd90",
+      "0089ff54": "0089fd90",
+      "0089ff64": "007405d0",
+      "0089ff74": "007405d0",
+      "0089ff84": "0089f750"
+    },
+    "limitations": [
+      "Original constructors and complete configuration execute unchanged in routing compositions; the model includes only recovered logical fields and leaves setup-only fields absent until configured.",
+      "Reserve helpers execute with sufficient preallocated capacity. JavaScript storage replaces native allocation; no native allocation-growth policy is claimed.",
+      "Graph, definition registration, external weight containers, mask and raw mode/direction arguments must be supplied explicitly. No live graph, departure, scene or pose is fabricated."
+    ]
   }
 }
