@@ -1803,5 +1803,99 @@
       "Private removal logic covers paths with replacements already attached; it is not a general isolated-point destruction API. Degenerate endpoint splits are rejected by an explicit browser guard.",
       "Manager notification dispatch, original settings/kind registration, live road tools and actual city traffic remain unfinished. No new save/sync timers or playable deployment is implied."
     ]
+  },
+  "roadWorld": {
+    "routine": "00824080 manager branch",
+    "managerVirtualTable": "00d20888",
+    "vtableAssignmentImmediates": [
+      "005e3bfd",
+      "005e4bf6"
+    ],
+    "graphMemberOffset": 1476,
+    "definitionMemberOffset": 16,
+    "guardByteOffset": 1030,
+    "streamMemberOffset": 6392,
+    "rawWordOffsets": [
+      6048,
+      6404
+    ],
+    "listenerVectorOffsets": [
+      436,
+      440
+    ],
+    "listenerMethodOffset": 124,
+    "listenerCallSite": "005d487f",
+    "streamWriteMethodOffset": 56,
+    "graphGetter": "005e43e0",
+    "definitionGetter": "0064b130",
+    "addPoints": "005d36d0",
+    "splitTopology": "005d47a0",
+    "separateTangents": "005d4980",
+    "setTangents": "005d4af0",
+    "methodOffsets": {
+      "graphGetter": 380,
+      "definitionGetter": 52,
+      "addPoints": 388,
+      "splitTopology": 432,
+      "separateTangents": 440,
+      "setTangents": 448
+    },
+    "recordCommand": "005d0740",
+    "recordHeader": "005cce20",
+    "writeWord": "008f1980",
+    "writeUnsignedWord": "008f1890",
+    "writeArray": "008f19d0",
+    "writeArrayImplementation": "008f18e0",
+    "commandIds": {
+      "addPoints": 15,
+      "separateTangents": 16,
+      "setTangents": 18,
+      "splitTopology": 30
+    },
+    "providerBoundaries": [
+      "CRT:memmove",
+      "libm:pow",
+      "libm:acos",
+      "libm:cos",
+      "input:anglePi",
+      "input:orientedFullTurn",
+      "input:initialTangent@00df8bf4",
+      "input:retiredTangent@00fde540",
+      "interface:stream-write@38",
+      "interface:split-listener@7c"
+    ],
+    "callSites": {
+      "005d36f4": "006113f0",
+      "005d3700": "005d0740",
+      "005d3710": "008f1890",
+      "005d3720": "008f19d0",
+      "005d3733": "008f19d0",
+      "005d47ec": "00613670",
+      "005d4801": "005d0740",
+      "005d4810": "008f1980",
+      "005d481f": "008f1980",
+      "005d482e": "008f1980",
+      "005d4841": "008f1980",
+      "005d49bf": "00612050",
+      "005d49eb": "005cce20",
+      "005d4a0f": "005cce20",
+      "005d4a1e": "008f1980",
+      "005d4a32": "008f19d0",
+      "005d4b14": "00612360",
+      "005d4b20": "005d0740",
+      "005d4b30": "008f19d0",
+      "005d4b43": "008f19d0",
+      "005d0761": "005cce20",
+      "005d078b": "005cce20",
+      "005cce7d": "008f1890",
+      "005cce91": "008f1980",
+      "005ccea5": "008f1980"
+    },
+    "limitations": [
+      "Complete actual manager-branch split references dispatch through the installed vtable and execute graph mutations, original command serializers and guarded listener notifications. Stream and listener implementations are explicit interfaces.",
+      "Protected tangent vectors and raw words at 17a0/1904 are supplied fixture inputs, not guessed live defaults, clocks or revisions. Native preallocation and standard CRT/libm remain boundaries.",
+      "Original graph edits survive journal write failure. Browser adapter exposes a sticky failure flag without claiming rollback; JavaScript exception-safe listener guard restoration is an adaptation.",
+      "Original manager construction, journal consumers/replay, notification consumers, world defaults, runtime kind registration and playable road/traffic integration remain unfinished. Serialization here does not create network writes or save/sync timers."
+    ]
   }
 }
