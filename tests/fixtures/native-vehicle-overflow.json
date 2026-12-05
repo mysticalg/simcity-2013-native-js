@@ -1,0 +1,1388 @@
+{
+  "routine": "007339e0",
+  "sourceExecutableSha256": "4e5f136a7bf58a52c4b97ed9c9a615a118d4a696e13aa8caa6a0a51fd4516d35",
+  "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+  "providerBoundaries": [
+    "00728e30",
+    "0072acd0"
+  ],
+  "scope": "Complete ordinary lane update through overflow continuation call. Continuation is observed and returns without mutations; this verifies caller arguments and cursor/timer writes, not route transition effects.",
+  "cases": [
+    {
+      "input": {
+        "samples": [
+          3.0,
+          6.0,
+          9.0,
+          12.000000953674316,
+          15.0,
+          18.0,
+          21.000001907348633,
+          24.000001907348633,
+          27.000003814697266,
+          30.0
+        ],
+        "parameter": 0.9900000095367432,
+        "direction": 0,
+        "flags": 0,
+        "currentSpeed": 1000000,
+        "targetSpeed": 1000000,
+        "speedChange": 0,
+        "acceleration": 0,
+        "delta": 0.10000000149011612,
+        "elapsed": 0,
+        "stopCountdown": 10,
+        "stoppedTime": 0,
+        "lifetime": 1000000
+      },
+      "expected": {
+        "flags": 0,
+        "currentSpeed": 1000000.0,
+        "elapsed": 0.10000000149011612,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "nextParameter": 1.0
+      },
+      "continuation": [
+        {
+          "path": 0,
+          "direction": 0,
+          "overflow": 99999.703125
+        }
+      ]
+    },
+    {
+      "input": {
+        "samples": [
+          27.144794464111328,
+          49.47772979736328,
+          68.19776916503906,
+          84.50605010986328,
+          99.60704040527344,
+          114.70803833007812,
+          131.01632690429688,
+          149.7363739013672,
+          172.06932067871094,
+          199.21409606933594
+        ],
+        "parameter": 0.009999999776482582,
+        "direction": 1,
+        "flags": 1,
+        "currentSpeed": 1000000,
+        "targetSpeed": 1000000,
+        "speedChange": 0,
+        "acceleration": 0,
+        "delta": 0.10000000149011612,
+        "elapsed": 0,
+        "stopCountdown": 10,
+        "stoppedTime": 0,
+        "lifetime": 1000000
+      },
+      "expected": {
+        "flags": 1,
+        "currentSpeed": 1000000.0,
+        "elapsed": 0.10000000149011612,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "nextParameter": 0.0
+      },
+      "continuation": [
+        {
+          "path": 0,
+          "direction": 1,
+          "overflow": 99997.2890625
+        }
+      ]
+    },
+    {
+      "input": {
+        "samples": [
+          34.576866149902344,
+          56.77687072753906,
+          72.20281982421875,
+          86.26126861572266,
+          100.97045135498047,
+          115.67962646484375,
+          129.7380828857422,
+          145.16403198242188,
+          167.36404418945312,
+          201.94088745117188
+        ],
+        "parameter": 0.9900000095367432,
+        "direction": 0,
+        "flags": 2,
+        "currentSpeed": 1000000,
+        "targetSpeed": 1000000,
+        "speedChange": 0,
+        "acceleration": 0,
+        "delta": 0.10000000149011612,
+        "elapsed": 0,
+        "stopCountdown": 10,
+        "stoppedTime": 0,
+        "lifetime": 1000000
+      },
+      "expected": {
+        "flags": 2,
+        "currentSpeed": 1000000.0,
+        "elapsed": 0.10000000149011612,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "nextParameter": 1.0
+      },
+      "continuation": [
+        {
+          "path": 0,
+          "direction": 0,
+          "overflow": 99996.546875
+        }
+      ]
+    },
+    {
+      "input": {
+        "samples": [
+          328.47088623046875,
+          580.4362182617188,
+          780.3529052734375,
+          950.22265625,
+          1104.7037353515625,
+          1249.2431640625,
+          1383.500244140625,
+          1508.1605224609375,
+          1634.2618408203125,
+          1788.4095458984375
+        ],
+        "parameter": 0.009999999776482582,
+        "direction": 1,
+        "flags": 3,
+        "currentSpeed": 1000000,
+        "targetSpeed": 1000000,
+        "speedChange": 0,
+        "acceleration": 0,
+        "delta": 0.10000000149011612,
+        "elapsed": 0,
+        "stopCountdown": 10,
+        "stoppedTime": 0,
+        "lifetime": 1000000
+      },
+      "expected": {
+        "flags": 3,
+        "currentSpeed": 1000000.0,
+        "elapsed": 0.10000000149011612,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "nextParameter": 0.0
+      },
+      "continuation": [
+        {
+          "path": 0,
+          "direction": 1,
+          "overflow": 99967.15625
+        }
+      ]
+    },
+    {
+      "input": {
+        "samples": [
+          374.9316711425781,
+          632.1275634765625,
+          782.8753051757812,
+          840.5623168945312,
+          889.5203247070312,
+          1015.140869140625,
+          1216.9747314453125,
+          1492.536376953125,
+          1841.0335693359375,
+          2263.848876953125
+        ],
+        "parameter": 0.9900000095367432,
+        "direction": 0,
+        "flags": 0,
+        "currentSpeed": 1000000,
+        "targetSpeed": 1000000,
+        "speedChange": 0,
+        "acceleration": 0,
+        "delta": 0.10000000149011612,
+        "elapsed": 0,
+        "stopCountdown": 10,
+        "stoppedTime": 0,
+        "lifetime": 1000000
+      },
+      "expected": {
+        "flags": 0,
+        "currentSpeed": 1000000.0,
+        "elapsed": 0.10000000149011612,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "nextParameter": 1.0
+      },
+      "continuation": [
+        {
+          "path": 0,
+          "direction": 0,
+          "overflow": 99957.71875
+        }
+      ]
+    },
+    {
+      "input": {
+        "samples": [
+          91.61898040771484,
+          110.0031967163086,
+          149.40634155273438,
+          220.08070373535156,
+          302.535400390625,
+          381.7519226074219,
+          458.64373779296875,
+          565.2977905273438,
+          742.7957763671875,
+          1022.6573486328125
+        ],
+        "parameter": 0.009999999776482582,
+        "direction": 1,
+        "flags": 1,
+        "currentSpeed": 1000000,
+        "targetSpeed": 1000000,
+        "speedChange": 0,
+        "acceleration": 0,
+        "delta": 0.10000000149011612,
+        "elapsed": 0,
+        "stopCountdown": 10,
+        "stoppedTime": 0,
+        "lifetime": 1000000
+      },
+      "expected": {
+        "flags": 1,
+        "currentSpeed": 1000000.0,
+        "elapsed": 0.10000000149011612,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "nextParameter": 0.0
+      },
+      "continuation": [
+        {
+          "path": 0,
+          "direction": 1,
+          "overflow": 99990.8359375
+        }
+      ]
+    },
+    {
+      "input": {
+        "samples": [
+          287.0898742675781,
+          502.129638671875,
+          678.0864868164062,
+          832.228515625,
+          963.0894165039062,
+          1057.12841796875,
+          1101.92333984375,
+          1172.686279296875,
+          1350.28515625,
+          1667.469970703125
+        ],
+        "parameter": 0.9900000095367432,
+        "direction": 0,
+        "flags": 2,
+        "currentSpeed": 1000000,
+        "targetSpeed": 1000000,
+        "speedChange": 0,
+        "acceleration": 0,
+        "delta": 0.10000000149011612,
+        "elapsed": 0,
+        "stopCountdown": 10,
+        "stoppedTime": 0,
+        "lifetime": 1000000
+      },
+      "expected": {
+        "flags": 2,
+        "currentSpeed": 1000000.0,
+        "elapsed": 0.10000000149011612,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "nextParameter": 1.0
+      },
+      "continuation": [
+        {
+          "path": 0,
+          "direction": 0,
+          "overflow": 99968.28125
+        }
+      ]
+    },
+    {
+      "input": {
+        "samples": [
+          283.4451599121094,
+          441.90887451171875,
+          542.28369140625,
+          661.5454711914062,
+          813.2862548828125,
+          981.90087890625,
+          1151.8153076171875,
+          1322.85986328125,
+          1525.291259765625,
+          1811.4893798828125
+        ],
+        "parameter": 0.009999999776482582,
+        "direction": 1,
+        "flags": 3,
+        "currentSpeed": 1000000,
+        "targetSpeed": 1000000,
+        "speedChange": 0,
+        "acceleration": 0,
+        "delta": 0.10000000149011612,
+        "elapsed": 0,
+        "stopCountdown": 10,
+        "stoppedTime": 0,
+        "lifetime": 1000000
+      },
+      "expected": {
+        "flags": 3,
+        "currentSpeed": 1000000.0,
+        "elapsed": 0.10000000149011612,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "nextParameter": 0.0
+      },
+      "continuation": [
+        {
+          "path": 0,
+          "direction": 1,
+          "overflow": 99971.65625
+        }
+      ]
+    },
+    {
+      "input": {
+        "samples": [
+          319.50665283203125,
+          512.0013427734375,
+          601.641845703125,
+          667.4456787109375,
+          797.201171875,
+          992.2611694335938,
+          1241.371337890625,
+          1532.13720703125,
+          1852.75732421875,
+          2192.890625
+        ],
+        "parameter": 0.9900000095367432,
+        "direction": 0,
+        "flags": 0,
+        "currentSpeed": 1000000,
+        "targetSpeed": 1000000,
+        "speedChange": 0,
+        "acceleration": 0,
+        "delta": 0.10000000149011612,
+        "elapsed": 0,
+        "stopCountdown": 10,
+        "stoppedTime": 0,
+        "lifetime": 1000000
+      },
+      "expected": {
+        "flags": 0,
+        "currentSpeed": 1000000.0,
+        "elapsed": 0.10000000149011612,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "nextParameter": 1.0
+      },
+      "continuation": [
+        {
+          "path": 0,
+          "direction": 0,
+          "overflow": 99965.984375
+        }
+      ]
+    },
+    {
+      "input": {
+        "samples": [
+          180.34793090820312,
+          285.44952392578125,
+          334.65753173828125,
+          366.76043701171875,
+          426.906494140625,
+          523.2883911132812,
+          662.9922485351562,
+          858.2740478515625,
+          1125.3709716796875,
+          1482.7164306640625
+        ],
+        "parameter": 0.009999999776482582,
+        "direction": 1,
+        "flags": 1,
+        "currentSpeed": 1000000,
+        "targetSpeed": 1000000,
+        "speedChange": 0,
+        "acceleration": 0,
+        "delta": 0.10000000149011612,
+        "elapsed": 0,
+        "stopCountdown": 10,
+        "stoppedTime": 0,
+        "lifetime": 1000000
+      },
+      "expected": {
+        "flags": 1,
+        "currentSpeed": 1000000.0,
+        "elapsed": 0.10000000149011612,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "nextParameter": 0.0
+      },
+      "continuation": [
+        {
+          "path": 0,
+          "direction": 1,
+          "overflow": 99981.9609375
+        }
+      ]
+    },
+    {
+      "input": {
+        "samples": [
+          179.52792358398438,
+          405.654541015625,
+          662.196533203125,
+          932.8964233398438,
+          1201.7154541015625,
+          1453.180908203125,
+          1673.1513671875,
+          1851.03955078125,
+          1987.6409912109375,
+          2117.321533203125
+        ],
+        "parameter": 0.9900000095367432,
+        "direction": 0,
+        "flags": 2,
+        "currentSpeed": 1000000,
+        "targetSpeed": 1000000,
+        "speedChange": 0,
+        "acceleration": 0,
+        "delta": 0.10000000149011612,
+        "elapsed": 0,
+        "stopCountdown": 10,
+        "stoppedTime": 0,
+        "lifetime": 1000000
+      },
+      "expected": {
+        "flags": 2,
+        "currentSpeed": 1000000.0,
+        "elapsed": 0.10000000149011612,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "nextParameter": 1.0
+      },
+      "continuation": [
+        {
+          "path": 0,
+          "direction": 0,
+          "overflow": 99987.03125
+        }
+      ]
+    },
+    {
+      "input": {
+        "samples": [
+          211.8218231201172,
+          387.572021484375,
+          527.123779296875,
+          629.3387451171875,
+          692.8558959960938,
+          722.3126220703125,
+          766.898681640625,
+          860.9310913085938,
+          1013.5220947265625,
+          1231.6370849609375
+        ],
+        "parameter": 0.009999999776482582,
+        "direction": 1,
+        "flags": 3,
+        "currentSpeed": 1000000,
+        "targetSpeed": 1000000,
+        "speedChange": 0,
+        "acceleration": 0,
+        "delta": 0.10000000149011612,
+        "elapsed": 0,
+        "stopCountdown": 10,
+        "stoppedTime": 0,
+        "lifetime": 1000000
+      },
+      "expected": {
+        "flags": 3,
+        "currentSpeed": 1000000.0,
+        "elapsed": 0.10000000149011612,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "nextParameter": 0.0
+      },
+      "continuation": [
+        {
+          "path": 0,
+          "direction": 1,
+          "overflow": 99978.8125
+        }
+      ]
+    },
+    {
+      "input": {
+        "samples": [
+          442.6322937011719,
+          769.2486572265625,
+          1013.6959228515625,
+          1211.9990234375,
+          1393.3165283203125,
+          1569.99658203125,
+          1738.7152099609375,
+          1887.2598876953125,
+          2000.2667236328125,
+          2068.484375
+        ],
+        "parameter": 0.9900000095367432,
+        "direction": 0,
+        "flags": 0,
+        "currentSpeed": 1000000,
+        "targetSpeed": 1000000,
+        "speedChange": 0,
+        "acceleration": 0,
+        "delta": 0.10000000149011612,
+        "elapsed": 0,
+        "stopCountdown": 10,
+        "stoppedTime": 0,
+        "lifetime": 1000000
+      },
+      "expected": {
+        "flags": 0,
+        "currentSpeed": 1000000.0,
+        "elapsed": 0.10000000149011612,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "nextParameter": 1.0
+      },
+      "continuation": [
+        {
+          "path": 0,
+          "direction": 0,
+          "overflow": 99993.1796875
+        }
+      ]
+    },
+    {
+      "input": {
+        "samples": [
+          227.86480712890625,
+          411.4498291015625,
+          564.1845703125,
+          700.966796875,
+          835.6300048828125,
+          977.9700317382812,
+          1133.2747802734375,
+          1303.9022216796875,
+          1491.0341796875,
+          1695.9266357421875
+        ],
+        "parameter": 0.009999999776482582,
+        "direction": 1,
+        "flags": 1,
+        "currentSpeed": 1000000,
+        "targetSpeed": 1000000,
+        "speedChange": 0,
+        "acceleration": 0,
+        "delta": 0.10000000149011612,
+        "elapsed": 0,
+        "stopCountdown": 10,
+        "stoppedTime": 0,
+        "lifetime": 1000000
+      },
+      "expected": {
+        "flags": 1,
+        "currentSpeed": 1000000.0,
+        "elapsed": 0.10000000149011612,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "nextParameter": 0.0
+      },
+      "continuation": [
+        {
+          "path": 0,
+          "direction": 1,
+          "overflow": 99977.2109375
+        }
+      ]
+    },
+    {
+      "input": {
+        "samples": [
+          64.70108795166016,
+          112.22420501708984,
+          182.1810302734375,
+          272.66015625,
+          371.22314453125,
+          463.64697265625,
+          535.8792724609375,
+          578.0008544921875,
+          619.603759765625,
+          720.0557861328125
+        ],
+        "parameter": 0.9900000095367432,
+        "direction": 0,
+        "flags": 2,
+        "currentSpeed": 1000000,
+        "targetSpeed": 1000000,
+        "speedChange": 0,
+        "acceleration": 0,
+        "delta": 0.10000000149011612,
+        "elapsed": 0,
+        "stopCountdown": 10,
+        "stoppedTime": 0,
+        "lifetime": 1000000
+      },
+      "expected": {
+        "flags": 2,
+        "currentSpeed": 1000000.0,
+        "elapsed": 0.10000000149011612,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "nextParameter": 1.0
+      },
+      "continuation": [
+        {
+          "path": 0,
+          "direction": 0,
+          "overflow": 99989.953125
+        }
+      ]
+    },
+    {
+      "input": {
+        "samples": [
+          134.82049560546875,
+          287.4398193359375,
+          444.28741455078125,
+          586.244873046875,
+          692.5820922851562,
+          744.9568481445312,
+          794.4135131835938,
+          941.7774658203125,
+          1215.94189453125,
+          1641.053955078125
+        ],
+        "parameter": 0.009999999776482582,
+        "direction": 1,
+        "flags": 3,
+        "currentSpeed": 1000000,
+        "targetSpeed": 1000000,
+        "speedChange": 0,
+        "acceleration": 0,
+        "delta": 0.10000000149011612,
+        "elapsed": 0,
+        "stopCountdown": 10,
+        "stoppedTime": 0,
+        "lifetime": 1000000
+      },
+      "expected": {
+        "flags": 3,
+        "currentSpeed": 1000000.0,
+        "elapsed": 0.10000000149011612,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "nextParameter": 0.0
+      },
+      "continuation": [
+        {
+          "path": 0,
+          "direction": 1,
+          "overflow": 99986.515625
+        }
+      ]
+    },
+    {
+      "input": {
+        "samples": [
+          47.172264099121094,
+          76.14179229736328,
+          159.8221435546875,
+          278.0983581542969,
+          411.17193603515625,
+          540.4142456054688,
+          650.6488647460938,
+          739.3314208984375,
+          840.7635498046875,
+          1009.5938110351562
+        ],
+        "parameter": 0.9900000095367432,
+        "direction": 0,
+        "flags": 0,
+        "currentSpeed": 1000000,
+        "targetSpeed": 1000000,
+        "speedChange": 0,
+        "acceleration": 0,
+        "delta": 0.10000000149011612,
+        "elapsed": 0,
+        "stopCountdown": 10,
+        "stoppedTime": 0,
+        "lifetime": 1000000
+      },
+      "expected": {
+        "flags": 0,
+        "currentSpeed": 1000000.0,
+        "elapsed": 0.10000000149011612,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "nextParameter": 1.0
+      },
+      "continuation": [
+        {
+          "path": 0,
+          "direction": 0,
+          "overflow": 99983.1171875
+        }
+      ]
+    },
+    {
+      "input": {
+        "samples": [
+          183.17279052734375,
+          350.32281494140625,
+          532.6530151367188,
+          721.9802856445312,
+          893.8400268554688,
+          1018.4574584960938,
+          1068.0184326171875,
+          1147.79248046875,
+          1372.9986572265625,
+          1780.921142578125
+        ],
+        "parameter": 0.009999999776482582,
+        "direction": 1,
+        "flags": 1,
+        "currentSpeed": 1000000,
+        "targetSpeed": 1000000,
+        "speedChange": 0,
+        "acceleration": 0,
+        "delta": 0.10000000149011612,
+        "elapsed": 0,
+        "stopCountdown": 10,
+        "stoppedTime": 0,
+        "lifetime": 1000000
+      },
+      "expected": {
+        "flags": 1,
+        "currentSpeed": 1000000.0,
+        "elapsed": 0.10000000149011612,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "nextParameter": 0.0
+      },
+      "continuation": [
+        {
+          "path": 0,
+          "direction": 1,
+          "overflow": 99981.6796875
+        }
+      ]
+    },
+    {
+      "input": {
+        "samples": [
+          300.3450927734375,
+          548.2288208007812,
+          752.96435546875,
+          919.755615234375,
+          1053.18701171875,
+          1167.0643310546875,
+          1296.90087890625,
+          1485.2255859375,
+          1763.139404296875,
+          2154.364501953125
+        ],
+        "parameter": 0.9900000095367432,
+        "direction": 0,
+        "flags": 2,
+        "currentSpeed": 1000000,
+        "targetSpeed": 1000000,
+        "speedChange": 0,
+        "acceleration": 0,
+        "delta": 0.10000000149011612,
+        "elapsed": 0,
+        "stopCountdown": 10,
+        "stoppedTime": 0,
+        "lifetime": 1000000
+      },
+      "expected": {
+        "flags": 2,
+        "currentSpeed": 1000000.0,
+        "elapsed": 0.10000000149011612,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "nextParameter": 1.0
+      },
+      "continuation": [
+        {
+          "path": 0,
+          "direction": 0,
+          "overflow": 99960.875
+        }
+      ]
+    },
+    {
+      "input": {
+        "samples": [
+          233.5229034423828,
+          383.13494873046875,
+          458.71270751953125,
+          491.51812744140625,
+          564.8675537109375,
+          690.85498046875,
+          864.4882202148438,
+          1079.3056640625,
+          1328.6080322265625,
+          1605.724609375
+        ],
+        "parameter": 0.009999999776482582,
+        "direction": 1,
+        "flags": 3,
+        "currentSpeed": 1000000,
+        "targetSpeed": 1000000,
+        "speedChange": 0,
+        "acceleration": 0,
+        "delta": 0.10000000149011612,
+        "elapsed": 0,
+        "stopCountdown": 10,
+        "stoppedTime": 0,
+        "lifetime": 1000000
+      },
+      "expected": {
+        "flags": 3,
+        "currentSpeed": 1000000.0,
+        "elapsed": 0.10000000149011612,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "nextParameter": 0.0
+      },
+      "continuation": [
+        {
+          "path": 0,
+          "direction": 1,
+          "overflow": 99976.6484375
+        }
+      ]
+    },
+    {
+      "input": {
+        "samples": [
+          39.3578987121582,
+          112.23568725585938,
+          221.75918579101562,
+          360.8254699707031,
+          521.174560546875,
+          694.701416015625,
+          874.056884765625,
+          1053.34033203125,
+          1229.195556640625,
+          1402.5084228515625
+        ],
+        "parameter": 0.9900000095367432,
+        "direction": 0,
+        "flags": 0,
+        "currentSpeed": 1000000,
+        "targetSpeed": 1000000,
+        "speedChange": 0,
+        "acceleration": 0,
+        "delta": 0.10000000149011612,
+        "elapsed": 0,
+        "stopCountdown": 10,
+        "stoppedTime": 0,
+        "lifetime": 1000000
+      },
+      "expected": {
+        "flags": 0,
+        "currentSpeed": 1000000.0,
+        "elapsed": 0.10000000149011612,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "nextParameter": 1.0
+      },
+      "continuation": [
+        {
+          "path": 0,
+          "direction": 0,
+          "overflow": 99982.671875
+        }
+      ]
+    },
+    {
+      "input": {
+        "samples": [
+          175.0699462890625,
+          329.29736328125,
+          471.3014831542969,
+          610.0741577148438,
+          755.1981201171875,
+          916.7413940429688,
+          1104.918701171875,
+          1329.811279296875,
+          1601.2730712890625,
+          1928.9583740234375
+        ],
+        "parameter": 0.009999999776482582,
+        "direction": 1,
+        "flags": 1,
+        "currentSpeed": 1000000,
+        "targetSpeed": 1000000,
+        "speedChange": 0,
+        "acceleration": 0,
+        "delta": 0.10000000149011612,
+        "elapsed": 0,
+        "stopCountdown": 10,
+        "stoppedTime": 0,
+        "lifetime": 1000000
+      },
+      "expected": {
+        "flags": 1,
+        "currentSpeed": 1000000.0,
+        "elapsed": 0.10000000149011612,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "nextParameter": 0.0
+      },
+      "continuation": [
+        {
+          "path": 0,
+          "direction": 1,
+          "overflow": 99982.4921875
+        }
+      ]
+    },
+    {
+      "input": {
+        "samples": [
+          229.37574768066406,
+          444.15631103515625,
+          636.6766967773438,
+          794.4595947265625,
+          904.34423828125,
+          967.7383422851562,
+          1063.1988525390625,
+          1259.943603515625,
+          1587.244384765625,
+          2068.546142578125
+        ],
+        "parameter": 0.9900000095367432,
+        "direction": 0,
+        "flags": 2,
+        "currentSpeed": 1000000,
+        "targetSpeed": 1000000,
+        "speedChange": 0,
+        "acceleration": 0,
+        "delta": 0.10000000149011612,
+        "elapsed": 0,
+        "stopCountdown": 10,
+        "stoppedTime": 0,
+        "lifetime": 1000000
+      },
+      "expected": {
+        "flags": 2,
+        "currentSpeed": 1000000.0,
+        "elapsed": 0.10000000149011612,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "nextParameter": 1.0
+      },
+      "continuation": [
+        {
+          "path": 0,
+          "direction": 0,
+          "overflow": 99951.8671875
+        }
+      ]
+    },
+    {
+      "input": {
+        "samples": [
+          374.5846862792969,
+          594.2085571289062,
+          692.2923583984375,
+          731.8876342773438,
+          814.82958984375,
+          933.420166015625,
+          1065.083740234375,
+          1193.9805908203125,
+          1326.370849609375,
+          1503.5875244140625
+        ],
+        "parameter": 0.009999999776482582,
+        "direction": 1,
+        "flags": 3,
+        "currentSpeed": 1000000,
+        "targetSpeed": 1000000,
+        "speedChange": 0,
+        "acceleration": 0,
+        "delta": 0.10000000149011612,
+        "elapsed": 0,
+        "stopCountdown": 10,
+        "stoppedTime": 0,
+        "lifetime": 1000000
+      },
+      "expected": {
+        "flags": 3,
+        "currentSpeed": 1000000.0,
+        "elapsed": 0.10000000149011612,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "nextParameter": 0.0
+      },
+      "continuation": [
+        {
+          "path": 0,
+          "direction": 1,
+          "overflow": 99962.546875
+        }
+      ]
+    },
+    {
+      "input": {
+        "samples": [
+          332.182861328125,
+          500.23565673828125,
+          555.9755249023438,
+          600.917724609375,
+          668.8621215820312,
+          724.452392578125,
+          771.2724609375,
+          909.9451904296875,
+          1199.8931884765625,
+          1688.9058837890625
+        ],
+        "parameter": 0.9900000095367432,
+        "direction": 0,
+        "flags": 0,
+        "currentSpeed": 1000000,
+        "targetSpeed": 1000000,
+        "speedChange": 0,
+        "acceleration": 0,
+        "delta": 0.10000000149011612,
+        "elapsed": 0,
+        "stopCountdown": 10,
+        "stoppedTime": 0,
+        "lifetime": 1000000
+      },
+      "expected": {
+        "flags": 0,
+        "currentSpeed": 1000000.0,
+        "elapsed": 0.10000000149011612,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "nextParameter": 1.0
+      },
+      "continuation": [
+        {
+          "path": 0,
+          "direction": 0,
+          "overflow": 99951.1015625
+        }
+      ]
+    },
+    {
+      "input": {
+        "samples": [
+          201.1884002685547,
+          424.6205139160156,
+          654.0819091796875,
+          872.2103271484375,
+          1061.143798828125,
+          1202.8153076171875,
+          1279.33642578125,
+          1296.069091796875,
+          1408.5596923828125,
+          1641.7274169921875
+        ],
+        "parameter": 0.009999999776482582,
+        "direction": 1,
+        "flags": 1,
+        "currentSpeed": 1000000,
+        "targetSpeed": 1000000,
+        "speedChange": 0,
+        "acceleration": 0,
+        "delta": 0.10000000149011612,
+        "elapsed": 0,
+        "stopCountdown": 10,
+        "stoppedTime": 0,
+        "lifetime": 1000000
+      },
+      "expected": {
+        "flags": 1,
+        "currentSpeed": 1000000.0,
+        "elapsed": 0.10000000149011612,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "nextParameter": 0.0
+      },
+      "continuation": [
+        {
+          "path": 0,
+          "direction": 1,
+          "overflow": 99979.8828125
+        }
+      ]
+    },
+    {
+      "input": {
+        "samples": [
+          159.88221740722656,
+          284.1378173828125,
+          376.40576171875,
+          439.9181823730469,
+          477.543701171875,
+          492.99871826171875,
+          508.75787353515625,
+          545.5574951171875,
+          605.8201293945312,
+          691.3807373046875
+        ],
+        "parameter": 0.9900000095367432,
+        "direction": 0,
+        "flags": 2,
+        "currentSpeed": 1000000,
+        "targetSpeed": 1000000,
+        "speedChange": 0,
+        "acceleration": 0,
+        "delta": 0.10000000149011612,
+        "elapsed": 0,
+        "stopCountdown": 10,
+        "stoppedTime": 0,
+        "lifetime": 1000000
+      },
+      "expected": {
+        "flags": 2,
+        "currentSpeed": 1000000.0,
+        "elapsed": 0.10000000149011612,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "nextParameter": 1.0
+      },
+      "continuation": [
+        {
+          "path": 0,
+          "direction": 0,
+          "overflow": 99991.4453125
+        }
+      ]
+    },
+    {
+      "input": {
+        "samples": [
+          318.16259765625,
+          558.76708984375,
+          741.3902587890625,
+          883.1774291992188,
+          996.5068359375,
+          1088.531005859375,
+          1166.4869384765625,
+          1249.9736328125,
+          1371.007080078125,
+          1557.602294921875
+        ],
+        "parameter": 0.009999999776482582,
+        "direction": 1,
+        "flags": 3,
+        "currentSpeed": 1000000,
+        "targetSpeed": 1000000,
+        "speedChange": 0,
+        "acceleration": 0,
+        "delta": 0.10000000149011612,
+        "elapsed": 0,
+        "stopCountdown": 10,
+        "stoppedTime": 0,
+        "lifetime": 1000000
+      },
+      "expected": {
+        "flags": 3,
+        "currentSpeed": 1000000.0,
+        "elapsed": 0.10000000149011612,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "nextParameter": 0.0
+      },
+      "continuation": [
+        {
+          "path": 0,
+          "direction": 1,
+          "overflow": 99968.1875
+        }
+      ]
+    },
+    {
+      "input": {
+        "samples": [
+          70.36573028564453,
+          130.6041717529297,
+          183.4513702392578,
+          231.001708984375,
+          274.4783935546875,
+          314.1904602050781,
+          349.65771484375,
+          379.806640625,
+          403.17333984375,
+          418.161376953125
+        ],
+        "parameter": 0.9900000095367432,
+        "direction": 0,
+        "flags": 0,
+        "currentSpeed": 1000000,
+        "targetSpeed": 1000000,
+        "speedChange": 0,
+        "acceleration": 0,
+        "delta": 0.10000000149011612,
+        "elapsed": 0,
+        "stopCountdown": 10,
+        "stoppedTime": 0,
+        "lifetime": 1000000
+      },
+      "expected": {
+        "flags": 0,
+        "currentSpeed": 1000000.0,
+        "elapsed": 0.10000000149011612,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "nextParameter": 1.0
+      },
+      "continuation": [
+        {
+          "path": 0,
+          "direction": 0,
+          "overflow": 99998.5
+        }
+      ]
+    },
+    {
+      "input": {
+        "samples": [
+          280.7388000488281,
+          528.3794555664062,
+          734.8834228515625,
+          893.2803955078125,
+          1000.4027099609375,
+          1071.84423828125,
+          1170.6861572265625,
+          1343.1903076171875,
+          1607.469970703125,
+          1975.293701171875
+        ],
+        "parameter": 0.009999999776482582,
+        "direction": 1,
+        "flags": 1,
+        "currentSpeed": 1000000,
+        "targetSpeed": 1000000,
+        "speedChange": 0,
+        "acceleration": 0,
+        "delta": 0.10000000149011612,
+        "elapsed": 0,
+        "stopCountdown": 10,
+        "stoppedTime": 0,
+        "lifetime": 1000000
+      },
+      "expected": {
+        "flags": 1,
+        "currentSpeed": 1000000.0,
+        "elapsed": 0.10000000149011612,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "nextParameter": 0.0
+      },
+      "continuation": [
+        {
+          "path": 0,
+          "direction": 1,
+          "overflow": 99971.921875
+        }
+      ]
+    },
+    {
+      "input": {
+        "samples": [
+          163.55821228027344,
+          271.7920837402344,
+          353.08209228515625,
+          433.89813232421875,
+          524.2938842773438,
+          623.3067016601562,
+          729.563232421875,
+          848.2335815429688,
+          993.8989868164062,
+          1187.09228515625
+        ],
+        "parameter": 0.9900000095367432,
+        "direction": 0,
+        "flags": 2,
+        "currentSpeed": 1000000,
+        "targetSpeed": 1000000,
+        "speedChange": 0,
+        "acceleration": 0,
+        "delta": 0.10000000149011612,
+        "elapsed": 0,
+        "stopCountdown": 10,
+        "stoppedTime": 0,
+        "lifetime": 1000000
+      },
+      "expected": {
+        "flags": 2,
+        "currentSpeed": 1000000.0,
+        "elapsed": 0.10000000149011612,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "nextParameter": 1.0
+      },
+      "continuation": [
+        {
+          "path": 0,
+          "direction": 0,
+          "overflow": 99980.6796875
+        }
+      ]
+    },
+    {
+      "input": {
+        "samples": [
+          267.8522033691406,
+          535.1345825195312,
+          788.660888671875,
+          1015.3072509765625,
+          1202.3614501953125,
+          1338.6021728515625,
+          1420.228759765625,
+          1491.1114501953125,
+          1634.396240234375,
+          1881.8216552734375
+        ],
+        "parameter": 0.009999999776482582,
+        "direction": 1,
+        "flags": 3,
+        "currentSpeed": 1000000,
+        "targetSpeed": 1000000,
+        "speedChange": 0,
+        "acceleration": 0,
+        "delta": 0.10000000149011612,
+        "elapsed": 0,
+        "stopCountdown": 10,
+        "stoppedTime": 0,
+        "lifetime": 1000000
+      },
+      "expected": {
+        "flags": 3,
+        "currentSpeed": 1000000.0,
+        "elapsed": 0.10000000149011612,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "nextParameter": 0.0
+      },
+      "continuation": [
+        {
+          "path": 0,
+          "direction": 1,
+          "overflow": 99973.21875
+        }
+      ]
+    }
+  ]
+}
