@@ -606,5 +606,43 @@
       "Route refresh/extension, scene-context lookup/update and special curve entry require explicit native-compatible providers; no live traffic readiness is implied.",
       "Queue fixture vectors are preallocated; original heap-growth policy is not claimed as ported."
     ]
+  },
+  "routeCache": {
+    "shift": "007295e0",
+    "extension": "007289f0",
+    "initialization": "007294b0",
+    "routeContextMethodOffset": 244,
+    "routeContext": "00733760",
+    "routeContextCallSite": "007297c0",
+    "selector": "0089c110",
+    "classification": "006c7940",
+    "entryState": "00727b80",
+    "transitionByte": "006cbe20",
+    "variantValue": "0040b990",
+    "continuationProperty": "0db613dd",
+    "controlByteOffset": 468,
+    "firstSearchRow": 1,
+    "rows": 12,
+    "pathWordBytes": 2,
+    "classificationByteOffset": 2,
+    "transitionByteOffset": 3,
+    "callSites": {
+      "0072979b": "007294b0",
+      "00729840": "007289f0",
+      "00728a65": "0040b990",
+      "00728aef": "0089c110",
+      "00728b3b": "0089c110",
+      "00728bb1": "006c7940",
+      "00728c18": "00727b80",
+      "00728c39": "006cb190",
+      "00728ca1": "0089c110",
+      "00728cec": "0089c110",
+      "00728d31": "006c7940",
+      "00728d55": "006cbe20"
+    },
+    "limitations": [
+      "Complete shift/refill and extension control are translated and compared against original instructions on synthetic state.",
+      "Route selection, path classification/entry, definition properties, context construction and route initialization are supplied provider boundaries; no live agent or journey is claimed."
+    ]
   }
 }
