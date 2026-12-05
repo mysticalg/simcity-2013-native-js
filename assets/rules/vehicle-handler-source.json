@@ -1082,5 +1082,60 @@
       "finishLastOffset": 528,
       "finishBlockOffset": 532
     }
+  },
+  "routeGraphConstruction": {
+    "constructor": "0060c540",
+    "addPath": "00610a90",
+    "allocateIndex": "006234b0",
+    "resizePathRecords": "0060d070",
+    "curve": "0060a370",
+    "curveSamples": "006c68e0",
+    "curvePoint": "006243d0",
+    "pathPoolOffset": 92,
+    "pathSlotOffsets": [
+      108,
+      112
+    ],
+    "pathTableOffset": 124,
+    "pathRecordStride": 28,
+    "endpointOffsets": [
+      0,
+      4
+    ],
+    "tangentOffsets": [
+      8,
+      12
+    ],
+    "ringOffsets": [
+      16,
+      20
+    ],
+    "metadataOffset": 24,
+    "metadataTableOffset": 208,
+    "metadataStride": 24,
+    "metadataPathCountOffset": 12,
+    "firstEndpointTableOffset": 304,
+    "positionTableOffset": 32,
+    "tangentCountOffset": 68,
+    "tangentTableOffset": 72,
+    "pathChangeOffset": 140,
+    "metadataChangeOffset": 224,
+    "changeOffset": 300,
+    "tangentScale": {
+      "address": "00d03068",
+      "value": 0.3333333432674408
+    },
+    "callSites": {
+      "0060c6e3": "00626030",
+      "0060c7b7": "00626030",
+      "00610a9e": "006234b0",
+      "00610ab6": "0060d070",
+      "00610ad7": "008f1c70"
+    },
+    "limitations": [
+      "Complete original path allocation, record resize, endpoint-ring insertion, connected-path traversal, curve construction and lane sampling execute without replacements over explicit synthetic node/metadata/tangent/free-slot inputs.",
+      "Only recovered logical constructor fields are represented. Native vector growth and spatial index construction are not ported by these functions.",
+      "Path creation leaves the separate declared-length table untouched; length finalization, geometry/node/metadata creation and normal-city integration remain unfinished."
+    ]
   }
 }
