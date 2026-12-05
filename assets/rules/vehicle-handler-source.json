@@ -1566,5 +1566,134 @@
       "JavaScript normalizes optional output pointers to a hit object and uses per-graph scratch storage; source kind masks and identities remain explicit. The already documented equal-cell-distance browser correction is separately switchable.",
       "Original world admission tolerances, projection/splitting transactions, kind registration, live road binding, agents and moving city traffic remain unfinished."
     ]
+  },
+  "roadEndpointProjection": {
+    "routine": "00824580",
+    "query": "00610040",
+    "pointContinuation": "0060a1a0",
+    "pointJunction": "0060a220",
+    "junctionCandidate": "0084a2d0",
+    "junctionClearance": "0084a540",
+    "planarProjection": "00847990",
+    "lineParameter": "0051ec40",
+    "curveIntersections": "006273c0",
+    "curvePoint": "006243d0",
+    "keyGetter": "00432180",
+    "keyValue": "00428c20",
+    "junctionPoint": "006d0550",
+    "property": "0ea241ea",
+    "propertyType": 32,
+    "keyWordsConsumed": 1,
+    "settingsOffsets": {
+      "distance0": 0,
+      "flag4": 4,
+      "flag5": 5,
+      "radius8": 8,
+      "square12": 12,
+      "radius16": 16,
+      "height20": 20,
+      "mask": 24
+    },
+    "maskWords": 8,
+    "basisGlobals": {
+      "flag": "00ff0cf0",
+      "vectors": "00ff0cd8"
+    },
+    "literalProjectionAxes": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "constants": {
+      "queryRadius": {
+        "address": "00d02458",
+        "value": 64.0
+      },
+      "planarProbe": {
+        "address": "00d851a8",
+        "value": 0.10000000149011612
+      },
+      "nearStraightCross": {
+        "address": "00d29d9c",
+        "value": 0.03500000014901161
+      },
+      "normalizationEpsilon": {
+        "address": "00cf8cd0",
+        "value": 9.99999993922529e-09
+      },
+      "junctionRangeSquared": {
+        "address": "00d2af40",
+        "value": 4096.0
+      },
+      "clearanceThresholdSquared": {
+        "address": "00d2af4c",
+        "value": 144.0
+      },
+      "minimumJunctionDot": {
+        "address": "00d2b838",
+        "value": -0.9959999918937683
+      },
+      "maximumJunctionDot": {
+        "address": "00d23328",
+        "value": 0.9959999918937683
+      },
+      "clearanceBias": {
+        "address": "00cf8aa0",
+        "value": 3.0
+      },
+      "halfWidthScale": {
+        "address": "00d852bc",
+        "value": 0.5
+      }
+    },
+    "providerBoundaries": [
+      "interface:definition-registry",
+      "interface:kind-definition",
+      "interface:typed-property",
+      "world:00638300",
+      "junctionPoint:006d0550",
+      "CRT:memmove",
+      "libm:pow",
+      "libm:acos",
+      "libm:cos",
+      "input:anglePi",
+      "input:orientedFullTurn"
+    ],
+    "callSites": {
+      "00847a94": "006273c0",
+      "00847aae": "006243d0",
+      "008245c4": "00610040",
+      "008245fa": "0060a1a0",
+      "008246c6": "0084a2d0",
+      "0082474f": "0084a540",
+      "0082480c": "0060a370",
+      "00824823": "006243d0",
+      "0082487e": "00847990",
+      "008248a0": "006243d0",
+      "00824a4c": "0051ec40",
+      "00824a65": "006243d0",
+      "0084a2e0": "0060a220",
+      "0084a2f9": "0060a2a0",
+      "0084a3ae": "00432180",
+      "0084a3c8": "00432180",
+      "0084a4b0": "0041d620",
+      "0084a4df": "0041d620",
+      "0084a55a": "00638300",
+      "0084a561": "006d0550",
+      "004321a8": "00428c20"
+    },
+    "limitations": [
+      "Complete selector, query, ring predicates, two-axis/chord projection, typed Key getter, junction candidate and clearance arithmetic execute unchanged over original-produced synthetic graphs.",
+      "Definition/property interfaces and unported junction-position producer receive explicit synthetic provider data. Runtime kind registration, source settings defaults and native junction geometry are not inferred.",
+      "Canonical angle values, host CRT/libm and preallocated native vectors remain reference boundaries. Optional outputs are normalized to a result object; invalid/nonfinite browser inputs are guarded.",
+      "Curve splitting, physical road admission, world notifications, live road tools and genuine city actors remain unfinished. No save/network timer or visible traffic is introduced."
+    ]
   }
 }
