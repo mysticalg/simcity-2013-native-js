@@ -891,5 +891,40 @@
       "Installed path visual property hashes and inheritance are recovered separately; native runtime kind-index registration order is not inferred.",
       "Context initialization, graph construction, external weights, actual trip creation and normal-city integration remain unfinished."
     ]
+  },
+  "routeContextTables": {
+    "resize": "0089ffb0",
+    "countResize": "00713700",
+    "costResize": "0089fd20",
+    "flagGrow": "0089f7f0",
+    "flagShrink": "0089f7b0",
+    "refreshFlags": "0089f340",
+    "newCountPrefixWords": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "newCountUnwrittenWordOffset": 16,
+    "newCostRecord": {
+      "priority": 0,
+      "index": -1,
+      "value": 3.4028234663852886e+38,
+      "desired": 3.4028234663852886e+38
+    },
+    "callSites": {
+      "0089ffc1": "00713700",
+      "0089ffcd": "00713700",
+      "0089ffd9": "0089fd20",
+      "0089ffe5": "0089fd20",
+      "008a0021": "0089f7f0",
+      "008a002d": "0089f7b0",
+      "008a0039": "0089f340"
+    },
+    "limitations": [
+      "Complete resize control and original vector helpers execute with preallocated native storage and empty auxiliary count vectors. Scalar count/cost/flag fields are compared; auxiliary-vector lifetime and allocation growth are not ported.",
+      "Every retained path is refreshed, even when size is unchanged. Shrinking with queued removed records is rejected by a browser guard rather than silently retaining dangling references.",
+      "Cold table defaults are composed with actual count changes, propagation and selection on synthetic graph/provider state; original graph registration, live weights and actual journeys remain unfinished."
+    ]
   }
 }

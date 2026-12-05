@@ -1,5 +1,8 @@
 import{test}from'node:test';import assert from'node:assert/strict';import{readFileSync}from'node:fs';
 const json=path=>JSON.parse(readFileSync(new URL(path,import.meta.url))),handler=json('../assets/rules/vehicle-handler-source.json');
+test('route table initialization retains original vector and metadata refresh bindings',()=>{
+ const table=handler.routeContextTables,fixture=json('./fixtures/native-route-context-tables.json');assert.equal(fixture.sourceCodeSha256,handler.sourceCodeSha256);assert.equal(table.resize,fixture.routine);assert.deepEqual(table.newCountPrefixWords,fixture.newCountPrefixWords);assert.equal(table.newCountUnwrittenWordOffset,16);assert.equal(table.callSites['0089ffc1'],table.countResize);assert.equal(table.callSites['0089ffe5'],table.costResize);assert.equal(table.callSites['008a0021'],table.flagGrow);assert.equal(table.callSites['008a002d'],table.flagShrink);assert.equal(table.callSites['008a0039'],handler.routeContextInputs.pathFlags);assert.deepEqual(table.newCostRecord,{priority:0,index:-1,value:handler.routeCostUpdate.maximumCost.value,desired:handler.routeCostUpdate.maximumCost.value});
+});
 test('lane selection, queue insertion and composed multi-road handoff retain the verified original call bindings',()=>{
  const handoff=handler.roadHandoff;
  for(const[file,key]of[['native-vehicle-lane-choice.json','laneChoice'],['native-vehicle-queue-insert.json','queueInsertion'],['native-vehicle-road-handoff.json','function'],['native-vehicle-multi-road-handoff.json','function']]){const fixture=json('./fixtures/'+file);assert.equal(fixture.sourceCodeSha256,handler.sourceCodeSha256);assert.equal(fixture.routine,handoff[key]);}
