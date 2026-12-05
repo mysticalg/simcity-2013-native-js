@@ -3,7 +3,8 @@ import argparse,hashlib,json
 from pathlib import Path
 from dbpf import Package
 from properties import props
-FIELDS=['0d6498e8','09e6794c','0e76a7e2','0e76a7e3']
+from recover_road_endpoint_properties import FIELDS as ENDPOINT_FIELDS
+FIELDS=['0d6498e8','09e6794c','0e76a7e2','0e76a7e3',*ENDPOINT_FIELDS]
 GROUP=0x40e0c400
 
 def recover(root,out):
@@ -28,7 +29,7 @@ def recover(root,out):
   except LookupError as error:unresolved[label(key)]=str(error);continue
   definitions[label(key)]=value;evidence[label(key)]={'origins':origins[key]}
  runtime=dict(format=1,fields=FIELDS,namespace=f'{GROUP:08x}',definitions=definitions,unresolved=unresolved);out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(runtime,separators=(',',':'))+'\n',encoding='utf-8',newline='\n')
- receipt=dict(**runtime,definitionEvidence=evidence,sources=sources,limitations=['Only the four listed logical properties are recovered. Unsupported queries are not absence.','Original typed values, override precedence and inherited origins are retained. Missing parents remain explicit.','Resource-key sorting is only stable serialization, not native runtime registration order or logical/visual pairing. Runtime indices must be supplied explicitly.'])
+ receipt=dict(**runtime,definitionEvidence=evidence,sources=sources,limitations=['Only the listed logical/fallback endpoint properties are recovered. Unsupported queries are not absence.','Original typed values, override precedence and inherited origins are retained. Missing parents remain explicit.','Resource-key sorting is only stable serialization, not native runtime registration order or logical/visual pairing. Runtime indices must be supplied explicitly.'])
  out.with_name('road-definition-properties-source.json').write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8',newline='\n');return receipt
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--game-root',required=True,type=Path);p.add_argument('--output',type=Path,default=Path(__file__).resolve().parents[1]/'assets/rules/road-definition-properties.json');a=p.parse_args();r=recover(a.game_root,a.output);print('Recovered',len(r['definitions']),'logical transport definitions;',len(r['unresolved']),'unresolved parents;',len(r['sources']),'source records')

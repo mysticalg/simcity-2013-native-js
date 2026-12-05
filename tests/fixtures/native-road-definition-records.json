@@ -20,7 +20,7 @@
   "referenceMethodOffset": 88,
   "sourceExecutableSha256": "4e5f136a7bf58a52c4b97ed9c9a615a118d4a696e13aa8caa6a0a51fd4516d35",
   "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
-  "logicalCatalogSha256": "839da7df44c4d08b6bc863cdef21bfb34c369729f5dbd16d66cd351fc4b70488",
+  "logicalCatalogSha256": "09ff53d0d85e34afbe0aae58662aa8535994ac628751608d7599feb0c44b4b83",
   "providerBoundaries": [
     "interface:typed-property@28"
   ],

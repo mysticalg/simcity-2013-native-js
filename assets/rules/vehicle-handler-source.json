@@ -2149,5 +2149,80 @@
       "All 154 installed logical widths are compared; raw reference result words come from supplied map state, not inferred native registration order. The two unlabelled record fields remain raw10/raw14.",
       "Finalized records compose with original family construction. Resource loading/pairing, junction geometry, road-tool transactions and genuine city traffic remain unfinished. No new startup fetch, network write or timer is added."
     ]
+  },
+  "roadDefinitionLoading": {
+    "routine": "005f8d30",
+    "declarationPrelude": [
+      "005f8d30",
+      "005f8e58"
+    ],
+    "loadingSection": [
+      "005f908e",
+      "005f934a"
+    ],
+    "pathGroupsProperty": "09138114",
+    "allGroupProperties": [
+      "07e0ac01",
+      "0a30a557",
+      "09138114",
+      "09138115"
+    ],
+    "sort": "005f6080",
+    "sortNonzero": true,
+    "enumerationMethodOffset": 48,
+    "loadMethodOffset": 44,
+    "definitionIndexInsert": "005de290",
+    "definitionAppend": "005f4440",
+    "constructor": "00609bb0",
+    "finalizer": "00609be0",
+    "familySection": [
+      "005f95d7",
+      "005f983f"
+    ],
+    "groupKeyWordOffset": 8,
+    "definitionIndexOffsets": [
+      680,
+      684,
+      688
+    ],
+    "sameRootLeavesVisualGroupsEmpty": true,
+    "visualLookupUsesLogicalContainerIdentity": true,
+    "visualFailureFallsBackToLogical": true,
+    "providerBoundaries": [
+      "service:resources@00405da0",
+      "interface:enumerate@30",
+      "interface:load@2c",
+      "interface:typed-property@28",
+      "interface:addref@0",
+      "interface:release@4",
+      "service:host-context@00405c70",
+      "interface:host-notify@c4",
+      "CRT:memmove",
+      "allocator:bounded-fresh-blocks"
+    ],
+    "callSites": {
+      "005f8d73": "00431bf0",
+      "005f8d8b": "00431bf0",
+      "005f8da3": "00431bf0",
+      "005f8dbe": "00431bf0",
+      "005f8df4": "00431bf0",
+      "005f8e0c": "00431bf0",
+      "005f8e27": "00431bf0",
+      "005f8e42": "00431bf0",
+      "005f908e": "00405da0",
+      "005f90ee": "005f6080",
+      "005f91d6": "005de290",
+      "005f91ef": "00609bb0",
+      "005f91fd": "00609bb0",
+      "005f9205": "005f4440",
+      "005f92e5": "00609be0"
+    },
+    "limitations": [
+      "Full original executions use path-only declarations: other registry loading phases are absent, and the reference map is explicitly empty. Their behavior is not silently supplied by the browser path loader.",
+      "Sorting, native identity-index updates, deque append, record construction/finalization, logical/visual pairing/fallback and family building execute unchanged. Resource enumeration/loading, typed properties, reference lifetimes, host service, bounded allocation and CRT are boundaries.",
+      "64 synthetic sequences compare retained state and provider order, including unsigned sorting, absent groups/loads, aliases, duplicate identities and repeated appends. JS uses garbage collection; retained logical/visual ownership matches native final reference counts, not release timing.",
+      "154 installed definitions yield 108 distinct visual bindings and 46 logical fallbacks. All 154 connection masks compose through actual original registry methods, using recovered endpoint fields in both namespaces.",
+      "Explicit enumeration order and the original nonzero sort option are preserved; native process enumeration, actual caller flag policy, other registry classes and full city integration remain unfinished. No live traffic, road tool, save write or timer is enabled."
+    ]
   }
 }

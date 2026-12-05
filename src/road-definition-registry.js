@@ -1,4 +1,5 @@
 import {nativeRoadKeyArray} from './road-connection-mask.js';
+import {nativeRoadDefinitionReferenceIndex} from './road-definition-record.js';
 
 const word = n => Number.isInteger(n) && n >= 0 && n <= 0xffffffff;
 const indexIn = (n, rows) => Number.isInteger(n) && n >= 0 && n < rows.length;
@@ -8,7 +9,7 @@ const maskValid = mask => Array.isArray(mask) && mask.length === 8 && mask.every
 // records and 36-byte family records use separate deques. JS arrays replace
 // their storage; no native allocation policy or resource ordering is inferred.
 export class NativeRoadDefinitionRegistry {
-  constructor({definitions, families = [], rawFlag = 0}) {
+  constructor({definitions, families = [], rawFlag = 0, definitionIndex = [], definitionFlag = 0, referenceEntries = [], referenceFlag = 0}) {
     if (!Array.isArray(definitions) || definitions.length > 100000 ||
         !definitions.every(row => row && (row.logicalProperties === null ||
           typeof row.logicalProperties?.get === 'function')))
@@ -24,6 +25,16 @@ export class NativeRoadDefinitionRegistry {
     this.familyIndex = this.families.map((row, index) => [row.identity, index])
       .sort((a, b) => a[0] - b[0]);
     this.rawFlag = rawFlag;
+    nativeRoadDefinitionReferenceIndex(definitionIndex, definitionFlag, 0);
+    nativeRoadDefinitionReferenceIndex(referenceEntries, referenceFlag, 0);
+    this.definitionIndex = definitionIndex.map(row => [...row]);
+    this.definitionFlag = definitionFlag;
+    this.referenceEntries = referenceEntries.map(row => [...row]);
+    this.referenceFlag = referenceFlag;
+  }
+
+  findReference(identity) { // 005f8060, +58
+    return nativeRoadDefinitionReferenceIndex(this.referenceEntries, this.referenceFlag, identity);
   }
 
   getDefinitionCount() { return this.definitions.length; } // 005f7c00
@@ -89,7 +100,9 @@ export function nativeBuildRoadFamilyMembership(registry, getHostContext) {
 // A narrow bridge: unsupported fields throw, rather than pretending a complete
 // original property container was recovered. Resource identity is not a kind ID.
 export function nativeRoadDefinitionPropertyContainer(catalog, resource) {
-  const fields = ['0d6498e8', '09e6794c', '0e76a7e2', '0e76a7e3'];
+  const fields = ['0d6498e8', '09e6794c', '0e76a7e2', '0e76a7e3',
+    '0ddee949','0ddee941','0fe3c19e','0e028a11','0eb861de','0eb86175',
+    '0dd1bbb6','0dca1538','0e712cf4','105bd71c'];
   if (catalog?.format !== 1 || catalog.namespace !== '40e0c400' ||
       !fields.every(field => catalog.fields?.includes(field)) ||
       !Object.hasOwn(catalog.definitions ?? {}, resource) ||
@@ -99,7 +112,7 @@ export function nativeRoadDefinitionPropertyContainer(catalog, resource) {
   return {identity: Number.parseInt(resource.split(':')[2], 16), get(identity) {
     if (!word(identity)) throw Error('Original logical property identity required');
     const name = identity.toString(16).padStart(8, '0');
-    if (!fields.includes(name)) throw Error('Logical transport property has not been recovered');
+    if (!fields.includes(name) || !catalog.fields.includes(name)) throw Error('Logical transport property has not been recovered');
     return definition[name] ?? null;
   }};
 }

@@ -4,7 +4,17 @@
     "0d6498e8",
     "09e6794c",
     "0e76a7e2",
-    "0e76a7e3"
+    "0e76a7e3",
+    "0ddee949",
+    "0ddee941",
+    "0fe3c19e",
+    "0e028a11",
+    "0eb861de",
+    "0eb86175",
+    "0dd1bbb6",
+    "0dca1538",
+    "0e712cf4",
+    "105bd71c"
   ],
   "namespace": "40e0c400",
   "definitions": {
@@ -10503,7 +10513,7 @@
     }
   },
   "limitations": [
-    "Only the four listed logical properties are recovered. Unsupported queries are not absence.",
+    "Only the listed logical/fallback endpoint properties are recovered. Unsupported queries are not absence.",
     "Original typed values, override precedence and inherited origins are retained. Missing parents remain explicit.",
     "Resource-key sorting is only stable serialization, not native runtime registration order or logical/visual pairing. Runtime indices must be supplied explicitly."
   ]
