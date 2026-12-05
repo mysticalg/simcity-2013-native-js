@@ -716,5 +716,58 @@
       "Complete selector control over supplied finite-cost candidate vectors, at most eight choices and explicitly initialized random state. Original zero-state RDTSC fraction seeding remains a boundary.",
       "Candidate/continuation field production, manager predicates and route-context creation remain required original-state providers; no live route solver or trip is implied."
     ]
+  },
+  "routeQuery": {
+    "function": "0089eed0",
+    "contextConstructor": "0089fb30",
+    "contextVirtualTable": "00d26b3c",
+    "methodOffset": 28,
+    "connectedPaths": "0060a2a0",
+    "pathRing": "0060a0e0",
+    "localCandidateCapacity": 4,
+    "graph": {
+      "pathsOffset": 124,
+      "pathRecordStride": 28,
+      "pathEndpointOffsets": [
+        0,
+        4
+      ],
+      "pathRingOffsets": [
+        16,
+        20
+      ],
+      "pathNodeRecordOffset": 24,
+      "firstEncodedOffset": 304,
+      "nodeSlotsOffset": 192,
+      "nodeSlotsEndOffset": 196,
+      "nodeRecordsOffset": 208,
+      "nodeRecordStride": 24,
+      "nodeKindOffset": 0,
+      "nodeFreeMask": 1
+    },
+    "context": {
+      "graphOffset": 4,
+      "allowedKindMaskOffset": 56,
+      "allowedKindWords": 8,
+      "kindLimit": 256,
+      "pathStateOffset": 236,
+      "pathStateStride": 2,
+      "pathStateByteOffset": 1,
+      "directionFlagOffset": 256,
+      "costTablesOffset": 204,
+      "costDirectionStride": 16,
+      "costRecordStride": 16,
+      "costValueOffset": 8
+    },
+    "callSites": {
+      "00733126": "0089fb30",
+      "0089eefd": "0060a2a0",
+      "0060a2d1": "0060a0e0"
+    },
+    "limitations": [
+      "Complete query and both graph walks execute unchanged in synthetic reference comparisons, with no helper replacements.",
+      "Graph/context allocation, ring construction, path-state and cost-field production are not supplied by these translations.",
+      "Broken-ring and over-capacity checks are explicit browser guards, not claims that the native implementation performs these checks."
+    ]
   }
 }
