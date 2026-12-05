@@ -12,6 +12,8 @@ function insertCell(scratch,key,cell,repair){let lo=0,hi=scratch.length;while(lo
 // suppression is preserved in compatibility mode; the default repair keeps
 // those distinct cells, with the original first candidate processed first.
 function addRing(index,frame,ring,scratch,repair){let found=false;for(let dy=Math.max(-ring,-frame[1]),lastY=Math.min(ring,index.height-1-frame[1]);dy<=lastY;dy++){const y=frame[1]+dy,step=ring===0?1:Math.abs(dy)===ring?1:ring*2,start=step===1?Math.max(-ring,-frame[0]):-ring,lastX=step===1?Math.min(ring,index.width-1-frame[0]):ring;for(let dx=start;dx<=lastX;dx+=step){const x=frame[0]+dx;if(x<0||x>=index.width)continue;const cell=y*index.width+x,paths=index.cells[cell];if(!Array.isArray(paths))throw Error('Original query cell vector required');if(paths.length){insertCell(scratch,ring===0?0:f(-cellDistance(frame,dx,dy)),cell,repair);found=true;}}}return found;}
+// Shared original cell helpers also used by 0060e560's nearest-curve path.
+export{frameFor as nativeGraphQueryCellFrame,addRing as nativeGraphQueryCellRing};
 function pointAt(graph,id){const point=graph.nodePositions[id];if(!integer(id,0,graph.nodePositions.length-1)||!vector(point))throw Error('Original query point position required');return point;}
 // Complete 006100c0 -> 0060e8b0. The original unused argument has no added
 // meaning here. Optional scratch/trace arrays expose reference state for

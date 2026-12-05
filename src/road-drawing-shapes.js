@@ -11,6 +11,13 @@ export const NATIVE_ROAD_ALIGNMENT_CONSTANTS=Object.freeze({minimumParameter:f(.
 // Candidate preparation from 006291f0 and its gather/cull/subdivide helpers.
 // Spatial pool enumeration and accelerated lookup remain separate.
 export function nativePrepareRoadSearch(controls,point,segmentIndices,tolerance,radius){
+  const {records,lowerSquared,upperSquared}=nativePrepareRoadSearchState(controls,point,segmentIndices,tolerance,radius);
+  return{records,lowerSquared,upperSquared};
+}
+// Complete logical search state retains the separate lower-bound vector.
+// 00628b30 leaves unused entries after pruning. Indexed merging consumes
+// that vector's declared size, so those entries cannot be discarded here.
+export function nativePrepareRoadSearchState(controls,point,segmentIndices,tolerance,radius){
   if(!Array.isArray(controls)||!Array.isArray(point)||point.length!==3||!point.every(finite)||!Array.isArray(segmentIndices)||controls.length!==segmentIndices.length||!finite(tolerance)||tolerance<=0||!finite(radius)||radius<0)throw Error('Invalid original road preparation inputs');
   const maximum=3.4028234663852886e38;
   let lowerSquared=f(radius)>=maximum?maximum:mul(f(radius),f(radius)),upperSquared=lowerSquared,records=[];
@@ -21,18 +28,42 @@ export function nativePrepareRoadSearch(controls,point,segmentIndices,tolerance,
     const bounds=nativeRoadSearchBounds(record.controls,point);
     if(bounds.lowerSquared<upperSquared){lowerSquared=Math.min(lowerSquared,bounds.lowerSquared);upperSquared=Math.min(upperSquared,bounds.upperSquared);records.push({...structuredClone(record),lowerSquared:bounds.lowerSquared});}
   }
-  records=records.filter(row=>row.lowerSquared<upperSquared);
-  let iterations=0;
-  while(records.length&&f(tolerance)<sub(f(Math.sqrt(upperSquared)),f(Math.sqrt(lowerSquared)))){
-    if(++iterations>64||records.length>100000)throw Error('Original road preparation exceeded verified resource bounds');
-    const oldCount=records.length,split=records.flatMap(nativeSplitRoadSearchRecord);lowerSquared=maximum;
-    records=split.map(record=>{const bounds=nativeRoadSearchBounds(record.controls,point);lowerSquared=Math.min(lowerSquared,bounds.lowerSquared);upperSquared=Math.min(upperSquared,bounds.upperSquared);return {...record,lowerSquared:bounds.lowerSquared};});
-    records=records.filter(row=>row.lowerSquared<upperSquared);
-    if(records.length>oldCount&&records.length>100)break;
-  }
+  const state={records,lowerSquared,upperSquared,lowerBounds:records.map(row=>row.lowerSquared)};
+  nativeCullRoadSearch(state);nativeRefineRoadSearch(state,point,tolerance);
   // The original performs three backward bubble passes, not a complete sort.
-  for(let pass=0;pass<3;pass++)for(let i=records.length-2;i>=pass;i--)if(records[i+1].lowerSquared<records[i].lowerSquared)[records[i],records[i+1]]=[records[i+1],records[i]];
-  return {records,lowerSquared,upperSquared};
+  for(let pass=0;pass<3;pass++)for(let i=state.records.length-2;i>=pass;i--)if(state.lowerBounds[i+1]<state.lowerBounds[i]){[state.records[i],state.records[i+1]]=[state.records[i+1],state.records[i]];[state.lowerBounds[i],state.lowerBounds[i+1]]=[state.lowerBounds[i+1],state.lowerBounds[i]];}
+  return state;
+}
+// Complete 00628a50. Unlike refinement's inline pruning, this routine also
+// shrinks the lower-bound vector to the retained record count.
+export function nativeCullRoadSearch(state){
+  if(!state||!Array.isArray(state.records)||!Array.isArray(state.lowerBounds)||state.lowerBounds.length<state.records.length||!finite(state.lowerSquared)||!finite(state.upperSquared))throw Error('Original curve-search state required');
+  let retained=0;for(let i=0;i<state.records.length;i++)if(state.lowerBounds[i]<state.upperSquared){const record=state.records[i];record.lowerSquared=state.lowerBounds[i];state.records[retained]=record;state.lowerBounds[retained++]=state.lowerBounds[i];}
+  state.records.length=retained;state.lowerBounds.length=retained;return state;
+}
+// Complete refinement control in 00628b30. The trailing lower-bound values
+// are original retained scratch, not bounds invented for extra curves.
+export function nativeRefineRoadSearch(state,point,tolerance){
+  if(!state||!Array.isArray(state.records)||!Array.isArray(state.lowerBounds)||state.lowerBounds.length<state.records.length||!finite(state.lowerSquared)||!finite(state.upperSquared)||!Array.isArray(point)||point.length!==3||!point.every(finite)||!finite(tolerance)||tolerance<=0)throw Error('Original curve-search refinement state required');
+  const maximum=3.4028234663852886e38;
+  let iterations=0;
+  while(state.records.length&&f(tolerance)<sub(f(Math.sqrt(state.upperSquared)),f(Math.sqrt(state.lowerSquared)))){
+    if(++iterations>64||state.records.length>100000)throw Error('Original road preparation exceeded verified resource bounds');
+    const oldCount=state.records.length,split=state.records.flatMap(nativeSplitRoadSearchRecord);state.lowerSquared=maximum;
+    while(state.lowerBounds.length<split.length)state.lowerBounds.push(0);state.lowerBounds.length=split.length;
+    for(let i=0;i<split.length;i++){const record=split[i],bounds=nativeRoadSearchBounds(record.controls,point);state.lowerSquared=Math.min(state.lowerSquared,bounds.lowerSquared);state.upperSquared=Math.min(state.upperSquared,bounds.upperSquared);state.lowerBounds[i]=bounds.lowerSquared;record.lowerSquared=bounds.lowerSquared;}
+    let retained=0;for(let i=0;i<split.length;i++)if(state.lowerBounds[i]<state.upperSquared){split[retained]=split[i];state.lowerBounds[retained++]=state.lowerBounds[i];}split.length=retained;state.records=split;
+    if(state.records.length>oldCount&&state.records.length>100)break;
+  }
+  return state;
+}
+// Complete 00629180's observable merge/cull state. The original copies the
+// full declared lower-bound vector. Only its prefix before the new record
+// count can survive the following cull, so omit copies of that dead tail.
+// Existing destination surplus still participates exactly as in the source.
+export function nativeMergeRoadSearch(source,target){
+  if(!source||!target||source===target||!Array.isArray(source.records)||!Array.isArray(source.lowerBounds)||!Array.isArray(target.records)||!Array.isArray(target.lowerBounds)||source.records===target.records||source.lowerBounds===target.lowerBounds||source.lowerBounds.length<source.records.length||target.lowerBounds.length<target.records.length)throw Error('Original curve-search merge state required');
+  for(const record of source.records)target.records.push(structuredClone(record));const needed=Math.max(0,target.records.length-target.lowerBounds.length);for(let i=0;i<needed;i++)target.lowerBounds.push(source.lowerBounds[i]);target.lowerSquared=Math.min(target.lowerSquared,source.lowerSquared);target.upperSquared=Math.min(target.upperSquared,source.upperSquared);return nativeCullRoadSearch(target);
 }
 // Brute-search geometry path after source pool filtering. The original caller
 // supplies tolerance/radius and eligible curve identities; no spatial shortcuts.

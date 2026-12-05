@@ -1502,5 +1502,69 @@
       "Native query thresholds and admission tolerances are not inferred from these helpers. Full endpoint admission, curve splitting, junction transactions, runtime kind binding and live city integration remain unfinished.",
       "JavaScript storage, bounded invalid-input checks, clipped out-of-grid loop spans and the explicit equal-distance repair are browser adaptations. No new city traffic or deployment is implied."
     ]
+  },
+  "routeGraphNearestCurve": {
+    "routine": "00610040",
+    "indexed": "0060e560",
+    "scan": "0060d790",
+    "prepare": "006291f0",
+    "merge": "00629180",
+    "refine": "00628b30",
+    "select": "00626b30",
+    "constructor": "00626030",
+    "cull": "00628a50",
+    "curve": "0060a370",
+    "curveScratchOffsets": [
+      352,
+      356,
+      360
+    ],
+    "curveRecordStride": 48,
+    "curveIdScratchOffsets": [
+      3444,
+      3448,
+      3452
+    ],
+    "primarySearchOffset": 3720,
+    "secondarySearchOffset": 4176,
+    "searchRecordStride": 64,
+    "searchBoundsOffsets": [
+      32,
+      36
+    ],
+    "constructorSearchBounds": [
+      0,
+      0
+    ],
+    "tolerance": {
+      "address": "00d29da0",
+      "value": 10.0
+    },
+    "providerBoundaries": [
+      "CRT:memmove"
+    ],
+    "callSites": {
+      "0061007b": "0060e560",
+      "006100a9": "0060d790",
+      "0060d89a": "0060a370",
+      "0060d915": "006291f0",
+      "0060d939": "00626b30",
+      "0060e5ee": "00609ce0",
+      "0060e69b": "0060e3d0",
+      "0060e7a7": "0060a370",
+      "0060e832": "006291f0",
+      "0060e83d": "00629180",
+      "0060e858": "00628b30",
+      "0060e895": "00626b30",
+      "0062919c": "006283d0",
+      "006291b5": "00628590",
+      "006291e3": "00628a50"
+    },
+    "limitations": [
+      "Complete dispatch, active-pool/kind filtering, graph curves, indexed cells, preparation, vector merge, refinement and winner selection execute unchanged over original-produced synthetic graph snapshots.",
+      "Native writable vectors have sufficient preallocated capacity and a supplied CRT copy import. Allocation growth and reserved/padding bytes are not ported. Digests include all logical lower-bound entries, including unused retained values.",
+      "JavaScript normalizes optional output pointers to a hit object and uses per-graph scratch storage; source kind masks and identities remain explicit. The already documented equal-cell-distance browser correction is separately switchable.",
+      "Original world admission tolerances, projection/splitting transactions, kind registration, live road binding, agents and moving city traffic remain unfinished."
+    ]
   }
 }
