@@ -64,7 +64,7 @@
       <header>
         <img src="./assets/ui/logo.png" alt="SimCity" /><span class="city-name"
           >New city</span
-        ><small id="creator-name"></small><span class="build">Multiplayer development · 0.2.57</span>
+        ><small id="creator-name"></small><span class="build">Multiplayer development · 0.2.58</span>
         <div class="header-actions">
           <label><input id="autosave" type="checkbox" /> Autosave (5 min)</label
           ><button id="save">Save city</button
@@ -93,6 +93,16 @@
       <aside id="tool-panel">
         <nav id="construction-menu" aria-label="Construction categories"></nav>
         <h1 id="tool-title">Welcome, Mayor.</h1>
+        <div id="building-options" hidden>
+          <details id="building-category-controls"><summary>Change service category</summary><label for="building-category">Service category</label>
+          <select id="building-category" aria-label="Service category"></select>
+          <div class="tool-choice-actions"><button id="category-previous" type="button" aria-label="Previous service category">← Category</button><button id="category-next" type="button" aria-label="Next service category">Category →</button></div></details><div id="building-inventory" aria-label="Available buildings"></div>
+          <label for="building-type">Choose a building or park</label>
+          <select id="building-type" aria-label="Building or park"></select>
+          <div class="tool-choice-actions"><button id="building-previous" type="button" aria-label="Previous building or park">← Previous</button><button id="building-next" type="button" aria-label="Next building or park">Next →</button></div>
+          <img id="building-thumbnail" alt="Selected original building" hidden />
+          <p class="small">Q / E or controller X: change building. [ / ] or D-pad left / right: category. R or controller triggers: rotate.</p>
+        </div>
         <p id="tool-description">
           Connect a road to the regional entrance, then zone homes and jobs
           beside it.
@@ -119,16 +129,6 @@
           <p id="road-density" class="small" aria-live="polite"></p>
             </div>
             <p class="small">Q / E or controller X: cycle. R: build/upgrade · Shift+R: downgrade. Controller triggers: road action.</p>
-        </div>
-        <div id="building-options" hidden>
-          <div id="building-category-controls"><label for="building-category">Service category</label>
-          <select id="building-category" aria-label="Service category"></select>
-          <div class="tool-choice-actions"><button id="category-previous" type="button" aria-label="Previous service category">← Category</button><button id="category-next" type="button" aria-label="Next service category">Category →</button></div></div><div id="building-inventory" aria-label="Available buildings"></div>
-          <label for="building-type">Choose a building or park</label>
-          <select id="building-type" aria-label="Building or park"></select>
-          <div class="tool-choice-actions"><button id="building-previous" type="button" aria-label="Previous building or park">← Previous</button><button id="building-next" type="button" aria-label="Next building or park">Next →</button></div>
-          <img id="building-thumbnail" alt="Selected original building" hidden />
-          <p class="small">Q / E or controller X: change building. [ / ] or D-pad left / right: category. R or controller triggers: rotate.</p>
         </div>
         <div id="placement-rotation" hidden>
           <label for="rotation-value">Placement rotation <output id="rotation-value" aria-live="polite">+0°</output></label>

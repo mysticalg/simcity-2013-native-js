@@ -12166,11 +12166,11 @@
     "files": [
       {
         "file": "assets/rules/wind.json",
-        "sha256": "4ff5762162aab8b1c959117f76ccef7f91846752ce866d32b2289f9801f35e0f"
+        "sha256": "3db1484227abd384a1d509bc2f6c51741c8054ef4c4fc562fbc48980f6c3d5be"
       },
       {
         "file": "assets/rules/resource-init.json",
-        "sha256": "57c74a13cb65950a9cdbdf252894d5b4be8bd25a74c079be88d6ce30c680a898"
+        "sha256": "5048044992ffad52bf4918b715fa09502174e503d73452e9ee07ffc5918ed511"
       },
       {
         "file": "assets/rules/global-bins.json",

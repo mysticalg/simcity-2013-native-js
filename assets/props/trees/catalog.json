@@ -1177,7 +1177,7 @@
     ],
     "presentInCheckedPackages": false
   },
-  "resourceInitSha256": "57c74a13cb65950a9cdbdf252894d5b4be8bd25a74c079be88d6ce30c680a898",
+  "resourceInitSha256": "5048044992ffad52bf4918b715fa09502174e503d73452e9ee07ffc5918ed511",
   "limitations": [
     "Original full initial tree bins and authored slots only; runtime bin updates are not yet projected.",
     "Original impostor source meshes are rendered as 3D instances. Lighting/alpha cutoff are browser presentation adaptations.",

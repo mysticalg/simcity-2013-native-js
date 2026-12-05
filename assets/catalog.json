@@ -7253,5 +7253,157 @@
     "buildCost": 95000.0,
     "upkeep": 1700.0,
     "nativeMenu": "8577904a"
+  },
+  {
+    "id": "e608d9da-e608d9da",
+    "unitId": "e608d9da",
+    "name": "Bus Terminal attached unit",
+    "category": "module",
+    "model": "models/e608d9da.json",
+    "modelId": "e608d9da",
+    "size": [
+      24.200000762939453,
+      24.200000762939453
+    ],
+    "props": {
+      "0a8a41da": 15000.0,
+      "09ae19d7": 250.0,
+      "0a7917c3": 2.0,
+      "0a7917cb": 2.0,
+      "0b88904e": 80.0,
+      "0afb9882": 72.0,
+      "0c09da65": 16.0,
+      "0c09da6a": 72.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Mass Transit",
+    "attachments": [],
+    "buildCost": 15000.0,
+    "upkeep": 250.0
+  },
+  {
+    "id": "4722ab8d-4722ab8d",
+    "unitId": "4722ab8d",
+    "name": "Bus Terminal",
+    "category": "civic",
+    "model": "models/4722ab8d.json",
+    "modelId": "4722ab8d",
+    "size": [
+      192.0,
+      192.0
+    ],
+    "props": {
+      "0a8a41da": 30000.0,
+      "09ae19d7": 500.0,
+      "0a7917c3": 38.0,
+      "0a7917cb": 38.0,
+      "0b88904e": 90.0,
+      "0afb9882": 72.0,
+      "0c09da65": 90.0,
+      "0c09da6a": 72.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          -6.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Mass Transit",
+    "attachments": [
+      "e608d9da-e608d9da"
+    ],
+    "thumbnail": "ui/plops/4722ab8d.png",
+    "buildCost": 45000.0,
+    "upkeep": 750.0,
+    "nativeMenu": "55b4df4f"
+  },
+  {
+    "id": "919d2e2c-fc2ae414",
+    "unitId": "919d2e2c",
+    "name": "Park and Ride",
+    "category": "civic",
+    "model": "models/fc2ae414.json",
+    "modelId": "fc2ae414",
+    "size": [
+      48.0,
+      48.0
+    ],
+    "props": {
+      "0a8a41da": 400.0,
+      "09ae19d7": 30.0,
+      "0a7917cb": 0.0,
+      "0b88904e": 80.0,
+      "0afb9882": 72.0,
+      "0c09da65": 10.0,
+      "0c09da6a": 72.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          -14.0,
+          9.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Mass Transit",
+    "attachments": [],
+    "thumbnail": "ui/plops/919d2e2c.png",
+    "buildCost": 400.0,
+    "upkeep": 30.0,
+    "nativeMenu": "83c19cd6"
   }
 ]

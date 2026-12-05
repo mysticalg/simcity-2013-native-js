@@ -38,6 +38,8 @@ MENUS={
     0xa0eed2d1: 'Waste Disposal',
     0x9efae1f4: 'Fire',
     0x8577904a: 'Police',
+    0x55b4df4f: 'Mass Transit',
+    0x83c19cd6: 'Mass Transit',
 }
 
 

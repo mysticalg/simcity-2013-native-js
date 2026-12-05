@@ -686,6 +686,11 @@ label[for="map-overlay"] { display: block; margin-top: 14px; margin-bottom: 5px;
 }
 
 #building-category { width:100%; padding:7px; margin-top:5px; border:1px solid #a8c8d9; border-radius:3px; color:#245568; background:white; }
+#building-category-controls summary { cursor:pointer; color:#245568; font-size:12px; padding:5px 0; }
+@media (max-width:600px) {
+  #tool-panel #construction-menu { flex-wrap:nowrap; overflow-x:auto; padding-bottom:8px; }
+  #construction-menu button { flex:0 0 auto; }
+}
 .density-road-actions { display:flex; gap:6px; margin:8px 0; }
 .density-road-actions button { flex:1; min-width:0; padding:8px 4px; font-size:12px; }
 #zoning-options label { display:block; margin-top:10px; font-size:12px; }
