@@ -588,7 +588,7 @@ for (const choice of BUILDABLE_ROADS) {
   $("road-type").append(option);
 }
 $("road-type").onchange = () => { roadEntry = Number($("road-type").value); updateRoadChoice(); };
-const civicCategoryChoices=['Government','Health','Fire','Police','Education','Mass Transit','Parks'];
+const civicCategoryChoices=['Government','Health','Fire','Police','Education','Sewage','Waste Disposal','Mass Transit','Parks'];
 const civicCategoryMemory=new Map();
 let civicCategory='Government';
 function constructionChoices(){return ['power','water'].includes(tool)?city?.assets(tool)??[]:city?.assets('civic').filter(asset=>asset.buildGroup===civicCategory)??[];}
@@ -650,6 +650,8 @@ function updateCivicChoice(){
   $("tool-title").textContent=asset.name;
   $("tool-description").textContent=tool==='power'||tool==='water'
     ? 'Connect to a road. Includes its original starter module. Supply totals are provisional; fuel and distribution are still in development.'
+    : ['Sewage','Waste Disposal'].includes(asset.buildGroup)
+    ? 'Place beside a road. Original starter modules are included. Sewage treatment and waste collection simulation are still in development.'
     : asset.buildGroup==='Parks'
     ? 'Place this original park beside a road. Visitor and land-value effects are still in development.'
     : 'Place this original civic building beside a road. Service vehicles, coverage and progression are still in development.';

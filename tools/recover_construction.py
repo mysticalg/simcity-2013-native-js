@@ -25,9 +25,11 @@ def attach_construction(program,package,engine,root):
         gates=[layer for layer in asset['layers'] if any(ref[0]==GATE for ref in layer['ruleRegistrations'].get('08327d48',[]))]
         debits=[layer for layer in asset['layers'] if any(ref[0]==DEBIT for ref in layer['ruleRegistrations'].get('08327d49',[]))]
         if not gates and not debits:continue
-        if len(gates)!=1 or len(debits)>1 or COST not in asset['floatProperties']:raise ValueError('Unsupported construction binding')
+        if len(gates)!=1 or len(debits)>1:raise ValueError('Unsupported construction binding')
         bindings[identity]={'debitOnCreate':bool(debits)}
-        evidence[identity]={'unit':asset['unit'],'cost':asset['floatProperties'][COST], 'canCreateProvider':gates[0]['bundle'],'createProvider':debits[0]['bundle'] if debits else None,'gateRegistrations':gates[0]['ruleRegistrations']['08327d48'],'debitRegistrations':debits[0]['ruleRegistrations']['08327d49'] if debits else []}
+        # A known-absent Float property leaves the verified zero base operand
+        # unchanged; null is absence evidence, not an invented declared price.
+        evidence[identity]={'unit':asset['unit'],'cost':asset['floatProperties'].get(COST), 'canCreateProvider':gates[0]['bundle'],'createProvider':debits[0]['bundle'] if debits else None,'gateRegistrations':gates[0]['ruleRegistrations']['08327d48'],'debitRegistrations':debits[0]['ruleRegistrations']['08327d49'] if debits else []}
     program['construction']={**rules,'bindings':bindings}
     receipt={'format':1,'source':program['source'],'propertySources':definitions['sources'],'rules':rules,'instructionHashes':{name:hashlib.sha256(engine.data[rule['propertyOperations'][0]['byteOffset']:rule['propertyOperations'][0]['byteOffset']+20]).hexdigest() for name,rule in rules.items()},'bindings':evidence,'limitations':['Input-only mode 0 is inferred from matching original construction-cost property, simoleon operand and event binding, contrasted with the nonconsuming affordability rule.','This is not a current-executable transaction/timing trace.','Only the explicitly bound debit runs natively; base-tool charging and aggregate assembly preflight remain browser adapters.','Other creation events, native complete lifecycle, maintenance category keys and utility transport/map gates are not bypassed.']}
     target=Path(__file__).resolve().parents[1]/'assets/rules/construction-source.json'

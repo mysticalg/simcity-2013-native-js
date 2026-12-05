@@ -6634,5 +6634,471 @@
     "buildCost": 1200.0,
     "upkeep": 120.0,
     "nativeMenu": "8c673576"
+  },
+  {
+    "id": "4510d0e3-4510d0e3",
+    "unitId": "4510d0e3",
+    "name": "Sewage Outflow Pipe",
+    "category": "civic",
+    "model": "models/4510d0e3.json",
+    "modelId": "4510d0e3",
+    "size": [
+      48.0,
+      96.0
+    ],
+    "props": {
+      "0a8a41da": 3500.0,
+      "09ae19d7": 100.0,
+      "0a7917c3": 0.0,
+      "0a7917cb": 0.0,
+      "0b88904e": 12.0,
+      "0afb9882": 72.0,
+      "0c09da65": 10.0,
+      "0c09da6a": 72.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          4.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Sewage",
+    "attachments": [],
+    "thumbnail": "ui/plops/4510d0e3.png",
+    "buildCost": 3500.0,
+    "upkeep": 100.0,
+    "nativeMenu": "be957f21"
+  },
+  {
+    "id": "99e2a4bd-99e2a4bd",
+    "unitId": "99e2a4bd",
+    "name": "Sewage Treatment Plant attached unit",
+    "category": "module",
+    "model": "models/99e2a4bd.json",
+    "modelId": "99e2a4bd",
+    "size": [
+      56.0,
+      56.0
+    ],
+    "props": {
+      "0a8a41da": 40000.0,
+      "09ae19d7": 200.0,
+      "0a7917c3": 12.0,
+      "0a7917cb": 12.0,
+      "0b88904e": 106.0,
+      "0afb9882": 72.0,
+      "0c09da65": 16.0,
+      "0c09da6a": 72.0
+    },
+    "propertyNames": {},
+    "placement": null,
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Sewage",
+    "attachments": [],
+    "buildCost": 40000.0,
+    "upkeep": 200.0
+  },
+  {
+    "id": "dca517f2-dca517f2",
+    "unitId": "dca517f2",
+    "name": "Sewage Treatment Plant",
+    "category": "civic",
+    "model": "models/dca517f2.json",
+    "modelId": "dca517f2",
+    "size": [
+      192.0,
+      96.0
+    ],
+    "props": {
+      "0a8a41da": 24000.0,
+      "09ae19d7": 200.0,
+      "0a7917c3": 86.0,
+      "0a7917cb": 86.0,
+      "0b88904e": 414.0,
+      "0afb9882": 72.0,
+      "0c09da65": 10.0,
+      "0c09da6a": 72.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          28.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Sewage",
+    "attachments": [
+      "99e2a4bd-99e2a4bd"
+    ],
+    "thumbnail": "ui/plops/dca517f2.png",
+    "buildCost": 64000.0,
+    "upkeep": 400.0,
+    "nativeMenu": "47190ad4"
+  },
+  {
+    "id": "d7b3d048-4cd67b41",
+    "unitId": "d7b3d048",
+    "name": "Garbage Dump attached unit",
+    "category": "module",
+    "model": "models/4cd67b41.json",
+    "modelId": "4cd67b41",
+    "size": [
+      96.0,
+      96.0
+    ],
+    "props": {
+      "0a7917cb": 0.0,
+      "0b88904e": 80.0,
+      "0afb9882": 72.0,
+      "0c09da65": 16.0,
+      "0c09da6a": 72.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Waste Disposal",
+    "attachments": [],
+    "buildCost": 0.0,
+    "upkeep": 0.0
+  },
+  {
+    "id": "1ef3b551-aa922942",
+    "unitId": "1ef3b551",
+    "name": "Garbage Dump attached unit",
+    "category": "module",
+    "model": "models/aa922942.json",
+    "modelId": "aa922942",
+    "size": [
+      32.0,
+      32.0
+    ],
+    "props": {
+      "0a8a41da": 5000.0,
+      "09ae19d7": 100.0,
+      "0a7917c3": 1.0,
+      "0a7917cb": 1.0,
+      "0b88904e": 5.0,
+      "0afb9882": 72.0,
+      "0c09da65": 16.0,
+      "0c09da6a": 72.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          -4.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Waste Disposal",
+    "attachments": [],
+    "buildCost": 5000.0,
+    "upkeep": 100.0
+  },
+  {
+    "id": "5244a0a5-04e0ea56",
+    "unitId": "5244a0a5",
+    "name": "Garbage Dump",
+    "category": "civic",
+    "model": "models/04e0ea56.json",
+    "modelId": "04e0ea56",
+    "size": [
+      105.0,
+      105.0
+    ],
+    "props": {
+      "0a8a41da": 4000.0,
+      "09ae19d7": 200.0,
+      "0a7917c3": 13.0,
+      "0a7917cb": 13.0,
+      "0b88904e": 15.0,
+      "0afb9882": 72.0,
+      "0c09da65": 10.0,
+      "0c09da6a": 72.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          25.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Waste Disposal",
+    "attachments": [
+      "d7b3d048-4cd67b41",
+      "1ef3b551-aa922942"
+    ],
+    "thumbnail": "ui/plops/5244a0a5.png",
+    "buildCost": 9000.0,
+    "upkeep": 300.0,
+    "nativeMenu": "33fae703"
+  },
+  {
+    "id": "df4e42e2-df4e42e2",
+    "unitId": "df4e42e2",
+    "name": "Recycling Center attached unit",
+    "category": "module",
+    "model": "models/df4e42e2.json",
+    "modelId": "df4e42e2",
+    "size": [
+      192.0,
+      48.0
+    ],
+    "props": {
+      "0a8a41da": 25000.0,
+      "09ae19d7": 400.0,
+      "0a7917c3": 13.0,
+      "0a7917cb": 13.0,
+      "0b88904e": 211.0,
+      "0afb9882": 72.0,
+      "0c09da65": 16.0,
+      "0c09da6a": 72.0
+    },
+    "propertyNames": {},
+    "placement": null,
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Waste Disposal",
+    "attachments": [],
+    "buildCost": 25000.0,
+    "upkeep": 400.0
+  },
+  {
+    "id": "3c1924ff-3c1924ff",
+    "unitId": "3c1924ff",
+    "name": "Recycling Center attached unit",
+    "category": "module",
+    "model": "models/3c1924ff.json",
+    "modelId": "3c1924ff",
+    "size": [
+      32.0,
+      32.0
+    ],
+    "props": {
+      "0a8a41da": 3000.0,
+      "09ae19d7": 100.0,
+      "0a7917c3": 2.0,
+      "0a7917cb": 0.0,
+      "0b88904e": 80.0,
+      "0afb9882": 72.0,
+      "0c09da65": 16.0,
+      "0c09da6a": 72.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Waste Disposal",
+    "attachments": [],
+    "buildCost": 3000.0,
+    "upkeep": 100.0
+  },
+  {
+    "id": "bc20173d-bc20173d",
+    "unitId": "bc20173d",
+    "name": "Recycling Center attached unit",
+    "category": "module",
+    "model": "models/bc20173d.json",
+    "modelId": "bc20173d",
+    "size": [
+      40.0,
+      40.0
+    ],
+    "props": {
+      "0a8a41da": 3000.0,
+      "09ae19d7": 100.0,
+      "0a7917c3": 2.0,
+      "0a7917cb": 0.0,
+      "0b88904e": 80.0,
+      "0afb9882": 72.0,
+      "0c09da65": 16.0,
+      "0c09da6a": 72.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          -5.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Waste Disposal",
+    "attachments": [],
+    "buildCost": 3000.0,
+    "upkeep": 100.0
+  },
+  {
+    "id": "a16fc27f-a16fc27f",
+    "unitId": "a16fc27f",
+    "name": "Recycling Center",
+    "category": "civic",
+    "model": "models/a16fc27f.json",
+    "modelId": "a16fc27f",
+    "size": [
+      160.0,
+      80.0
+    ],
+    "props": {
+      "0a8a41da": 80000.0,
+      "09ae19d7": 100.0,
+      "0a7917c3": 66.0,
+      "0a7917cb": 66.0,
+      "0b88904e": 633.0,
+      "0afb9882": 72.0,
+      "0c09da65": 10.0,
+      "0c09da6a": 72.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          12.0,
+          4.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Waste Disposal",
+    "attachments": [
+      "df4e42e2-df4e42e2",
+      "3c1924ff-3c1924ff",
+      "bc20173d-bc20173d"
+    ],
+    "thumbnail": "ui/plops/a16fc27f.png",
+    "buildCost": 111000.0,
+    "upkeep": 700.0,
+    "nativeMenu": "a0eed2d1"
   }
 ]

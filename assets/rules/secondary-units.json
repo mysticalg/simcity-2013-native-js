@@ -346,6 +346,151 @@
     "86442b54-fd446873": {
       "unitId": "86442b54",
       "secondary": []
+    },
+    "4510d0e3-4510d0e3": {
+      "unitId": "4510d0e3",
+      "secondary": []
+    },
+    "99e2a4bd-99e2a4bd": {
+      "unitId": "99e2a4bd",
+      "secondary": []
+    },
+    "dca517f2-dca517f2": {
+      "unitId": "dca517f2",
+      "secondary": [
+        {
+          "unitId": "99e2a4bd",
+          "key": [
+            2581767357,
+            0,
+            0
+          ],
+          "offset": [
+            -56.0,
+            20.0,
+            0.0
+          ],
+          "angle": 0.0,
+          "rotation": null,
+          "chance": 1.0,
+          "connected": true
+        }
+      ]
+    },
+    "d7b3d048-4cd67b41": {
+      "unitId": "d7b3d048",
+      "secondary": []
+    },
+    "1ef3b551-aa922942": {
+      "unitId": "1ef3b551",
+      "secondary": []
+    },
+    "5244a0a5-04e0ea56": {
+      "unitId": "5244a0a5",
+      "secondary": [
+        {
+          "unitId": "d7b3d048",
+          "key": [
+            3618885704,
+            0,
+            0
+          ],
+          "offset": [
+            5.960000038146973,
+            -69.80999755859375,
+            0.0
+          ],
+          "angle": 90.0,
+          "rotation": null,
+          "chance": 1.0,
+          "connected": true
+        },
+        {
+          "unitId": "1ef3b551",
+          "key": [
+            519288145,
+            0,
+            0
+          ],
+          "offset": [
+            30.0,
+            30.0,
+            0.0
+          ],
+          "angle": 0.0,
+          "rotation": null,
+          "chance": 1.0,
+          "connected": true
+        }
+      ]
+    },
+    "df4e42e2-df4e42e2": {
+      "unitId": "df4e42e2",
+      "secondary": []
+    },
+    "3c1924ff-3c1924ff": {
+      "unitId": "3c1924ff",
+      "secondary": []
+    },
+    "bc20173d-bc20173d": {
+      "unitId": "bc20173d",
+      "secondary": []
+    },
+    "a16fc27f-a16fc27f": {
+      "unitId": "a16fc27f",
+      "secondary": [
+        {
+          "unitId": "df4e42e2",
+          "key": [
+            3746448098,
+            0,
+            0
+          ],
+          "offset": [
+            0.0,
+            -80.0,
+            0.0
+          ],
+          "angle": 270.0,
+          "rotation": null,
+          "chance": 1.0,
+          "connected": true
+        },
+        {
+          "unitId": "3c1924ff",
+          "key": [
+            1008280831,
+            0,
+            0
+          ],
+          "offset": [
+            -96.41999816894531,
+            -49.5,
+            0.0
+          ],
+          "angle": 0.0,
+          "rotation": null,
+          "chance": 1.0,
+          "connected": true
+        },
+        {
+          "unitId": "bc20173d",
+          "key": [
+            3156219709,
+            0,
+            0
+          ],
+          "offset": [
+            -81.62999725341797,
+            10.789999961853027,
+            0.0
+          ],
+          "angle": 0.0,
+          "rotation": null,
+          "chance": 1.0,
+          "connected": true
+        }
+      ]
     }
   },
   "sources": {
@@ -732,6 +877,62 @@
     "00b1b104:40e0c000:86442b54": {
       "package": "SimCity-Scripts_287520926.package",
       "sha256": "a8df8a80d5d63e07dfaab9f056b497fc3e95c8702b5736780133b65a3a594613"
+    },
+    "00b1b104:48e0c000:eb6b535d": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "1a9f0061e62c2201a2a2c357e6101b91fa571972105001ae180a14d39035c620"
+    },
+    "00b1b104:40e0c000:4510d0e3": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "ae29338f379bd7a5d10b254fe7734624611adf0fbcb270b8816685d946a1a0ee"
+    },
+    "00b1b104:48e0c000:07482bac": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "e12597824f0b45ae22b17367becf6426ee4850a8edfc050e21a41baf966a3f41"
+    },
+    "00b1b104:40e0c000:99e2a4bd": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "2bf3b1fb266fdbd179dc262222c45a6bb287dfeb6375746d8d83bf0e03df814a"
+    },
+    "00b1b104:40e0c000:dca517f2": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "eca9af889d857cb2d7d7f9bd5842b5656c5891dfd00adf7dfa4711351f47739b"
+    },
+    "00b1b104:48e0c000:7a5a0c75": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "9a6c709c2f15aaae2a406b2d411c7ae5abe0267eb7167c3d2794bfb85fcdad38"
+    },
+    "00b1b104:40e0c000:d7b3d048": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "2dd7b823ce00e79ea8642a58783ee9695ce70c597ee5af04ca553f5b603e546c"
+    },
+    "00b1b104:40e0c000:1ef3b551": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "2b50f4b1c47dd91e95a4f18febd806c60cbcd44710e7e305fc74dc11e301139e"
+    },
+    "00b1b104:48e0c000:871590e6": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "a9eb5f2e6aaf303b0b313d72fe172b2b79f57ca6144763a722be02f32008ca70"
+    },
+    "00b1b104:40e0c000:5244a0a5": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "6a22aba2b3d11edc76ca4126333e899f3c025668c2f2b526a3e91e656851dcb1"
+    },
+    "00b1b104:40e0c000:df4e42e2": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "c1f7bd2f85c4f19c49b8f39165ae90a7009c4955967ddb3968302dca6f5bb178"
+    },
+    "00b1b104:40e0c000:3c1924ff": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "8384ba6399483ecce11b73df65d93ada46b05ab70ce5c38fba104437018f4024"
+    },
+    "00b1b104:40e0c000:bc20173d": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "c2343b428ee23b35f32361beda5e591babbf6ae5051aa74a75b06e1f20be5086"
+    },
+    "00b1b104:40e0c000:a16fc27f": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "4bc6ea68bf93fa31b1ec7923a624439c4d0f82a471ee6c215cf20640a1797676"
     }
   },
   "limitations": [
