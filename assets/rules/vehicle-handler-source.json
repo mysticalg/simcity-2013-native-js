@@ -1996,5 +1996,39 @@
       "Typed property containers and the mask producer are explicit interfaces. Installed declarations/inheritance are recovered separately; no runtime kind order or actual tool-mode selection is inferred.",
       "Reference compositions cover configuration, full admission, actual manager graph mutation, journal and listeners on explicit synthetic road/definition inputs. Live road tools, genuine actors and complete city integration remain unfinished."
     ]
+  },
+  "roadConnectionMask": {
+    "routine": "00826f70",
+    "keyArrayGetter": "00431bf0",
+    "familyMaskLookup": "005cc560",
+    "includeProperty": "0e712cf4",
+    "excludeProperty": "105bd71c",
+    "keyType": 32,
+    "requiredArrayFlag": 16,
+    "keyStride": 12,
+    "variantCountOffset": 8,
+    "maskWords": 8,
+    "familyIndexMethodOffset": 180,
+    "familyRecordMethodOffset": 176,
+    "familyMaskRecordOffset": 4,
+    "propertyCallSite": "00431c07",
+    "familyIndexCallSite": "005cc574",
+    "familyRecordCallSite": "005cc586",
+    "providerBoundaries": [
+      "interface:typed-property@28",
+      "interface:family-index@b4",
+      "interface:family-record@b0"
+    ],
+    "callSites": {
+      "00826fe0": "00431bf0",
+      "00827012": "005cc560",
+      "00827075": "00431bf0"
+    },
+    "limitations": [
+      "Complete original mask production, typed Key-array lookup and family-mask copying execute unchanged with explicit property/index/record virtual interfaces; no mask helper is replaced.",
+      "Only type-32 properties with flag 10 participate; lookup consumes the first word of each 12-byte Key. A supplied registry reporting -1 produces zero words; unavailable browser bindings throw.",
+      "Installed family declarations are recovered with inheritance and exercised against explicit synthetic family-record masks. Native family registration, actual record membership and live kind indices are not inferred.",
+      "The original graph query treats an all-zero mask as unrestricted. No new empty-mask policy, live road binding, genuine traffic or save/network timer is introduced."
+    ]
   }
 }

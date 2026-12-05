@@ -3,7 +3,7 @@ import argparse,hashlib,json
 from pathlib import Path
 from dbpf import Package
 from properties import props
-FIELDS=['0ddee949','0ddee941','0fe3c19e','0e028a11','0eb861de','0eb86175','0dd1bbb6','0dca1538']
+FIELDS=['0ddee949','0ddee941','0fe3c19e','0e028a11','0eb861de','0eb86175','0dd1bbb6','0dca1538','0e712cf4','105bd71c']
 GROUPS=[0x40e1c400,0x48e1c400,0x09878a01]
 def recover(root,out):
  latest=max((root/'SimCityUserData/EcoGame').glob('SimCity-Scripts_*.package'),key=lambda p:int(p.stem.rsplit('_',1)[1]));packs=[Package(latest),*[Package(root/'SimCityData'/name)for name in ['SimCity_Game.package','SimCity_Graphics.package','SimCity_App.package']]];owners={};cache={};origins={};sources={}
@@ -27,7 +27,7 @@ def recover(root,out):
   except LookupError as error:unresolved[label(key)]=str(error);continue
   definitions[label(key)]=value;evidence[label(key)]={'origins':origins[key]}
  runtime=dict(format=1,fields=FIELDS,namespaces=[f'{group:08x}'for group in GROUPS],definitions=definitions,unresolved=unresolved);out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(runtime,separators=(',',':'))+'\n',encoding='utf-8',newline='\n')
- receipt=dict(**runtime,definitionEvidence=evidence,sources=sources,limitations=['Only the eight fields consumed by the recovered endpoint-setting sections are exposed; other property lookups must not be reported absent.','Original typed values, source override precedence and cross-group parent inheritance are retained. Missing parents remain unresolved.','Resource keys identify definitions; native runtime kind-index registration, mask production and actual tool selection bindings are not inferred.'])
+ receipt=dict(**runtime,definitionEvidence=evidence,sources=sources,limitations=['Only the listed fields consumed by recovered endpoint-setting and connection-mask code are exposed; other property lookups must not be reported absent.','Original typed values, source override precedence and cross-group parent inheritance are retained. Missing parents remain unresolved.','Resource keys identify definitions; native runtime kind-index registration, mask production and actual tool selection bindings are not inferred.'])
  out.with_name('road-endpoint-properties-source.json').write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8',newline='\n');return receipt
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--game-root',required=True,type=Path);p.add_argument('--output',type=Path,default=Path(__file__).resolve().parents[1]/'assets/rules/road-endpoint-properties.json');a=p.parse_args();r=recover(a.game_root,a.output);print('Recovered',len(r['definitions']),'endpoint-property definitions;',len(r['unresolved']),'unresolved parents;',len(r['sources']),'source records')

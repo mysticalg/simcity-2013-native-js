@@ -4,7 +4,7 @@ export const NATIVE_ENDPOINT_SETTING_RECORDS=Object.freeze(['2078','20b0','20e8'
 // inline records. Unconsumed padding has no browser field. This is not the
 // full tool constructor and assigns no gesture names to the raw offsets.
 export function nativeRoadEndpointSettings(){return Object.fromEntries(NATIVE_ENDPOINT_SETTING_RECORDS.map(key=>[key,{distance0:0,flag4:0,flag5:1,radius8:0,square12:4096,radius16:0,height20:2.5,mask:Array(8).fill(0)}]));}
-// A limited bridge for these eight proven lookups over recovered installed
+// A limited bridge for recovered endpoint/family lookups over recovered installed
 // definitions. It does not fabricate missing definitions or answer other
 // property queries with false absence, nor assign native kind indices.
 export function nativeRoadEndpointPropertyContainer(catalog,resource){if(!catalog||!Array.isArray(catalog.fields)||!catalog.definitions||catalog.unresolved?.[resource]||!Object.hasOwn(catalog.definitions,resource))throw Error('Resolved original endpoint-property definition required');const values=catalog.definitions[resource];return{get(identity){if(!integer(identity,0,0xffffffff))throw Error('Original endpoint property identity required');const key=identity.toString(16).padStart(8,'0');if(!catalog.fields.includes(key))throw Error('Endpoint property lookup outside recovered fields');return values[key]??null;}};}
