@@ -32,10 +32,10 @@ export function nativeRoutePathFlags(state,path,providers){
 // The caller supplies original runtime registration order explicitly. Hash
 // sorting or catalog order is not substituted for the native kind-index table.
 export function nativeRoutePathPropertyProviders(source,unitIds){
- if(source?.format!==1||source.namespace!=='40e1c400'||!Array.isArray(unitIds)||unitIds.some(id=>typeof id!=='string'||!Object.hasOwn(source.definitions??{},id)))throw Error('Original resolved path definitions and registration order required');
+ if(source?.format!==1||source.namespace!=='40e1c400'||!Array.isArray(source.fields)||!Array.isArray(unitIds)||unitIds.some(id=>typeof id!=='string'||!Object.hasOwn(source.definitions??{},id)))throw Error('Original resolved path definitions and registration order required');
  return {
   definitionCount:()=>unitIds.length,
   getDefinition(kind){if(!integer(kind,0,unitIds.length-1))throw Error('Unknown original path-definition index');return {properties:source.definitions[unitIds[kind]]};},
-  getProperty(properties,key){const value=properties[key.toString(16).padStart(8,'0')];return value??null;}
+  getProperty(properties,key){const field=key.toString(16).padStart(8,'0');if(!source.fields.includes(field))throw Error('Original path property was not recovered');const value=properties[field];return value??null;}
  };
 }

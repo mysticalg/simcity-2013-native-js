@@ -9,4 +9,5 @@ test('actual installed street and connector declarations feed original path-flag
  for(const path of[0,1])nativeRoutePathFlags(state,path,providers);
  assert.deepEqual(state.pathFlags,ids.map(id=>runtime.definitions[id]['0db62aad']?.value??0));assert.deepEqual(state.pathStates,ids.map(id=>runtime.definitions[id]['0f9b2e0f']?.value??0));assert.equal(state.pathFlags[0],1);assert.equal(providers.getProperty(providers.getDefinition(1).properties,0x0db613dd).value,0);
  assert.throws(()=>nativeRoutePathPropertyProviders(runtime,['ffffffff']),/resolved path definitions/);
+ assert.throws(()=>providers.getProperty(providers.getDefinition(0).properties,0x0a8a41da),/not recovered/,'The specialized provider cannot claim an unrecovered property is absent');
 });
