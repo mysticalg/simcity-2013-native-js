@@ -2030,5 +2030,78 @@
       "Installed family declarations are recovered with inheritance and exercised against explicit synthetic family-record masks. Native family registration, actual record membership and live kind indices are not inferred.",
       "The original graph query treats an all-zero mask as unrestricted. No new empty-mask policy, live road binding, genuine traffic or save/network timer is introduced."
     ]
+  },
+  "roadFamilyMembership": {
+    "routine": "005f8d30",
+    "section": [
+      "005f95d7",
+      "005f983f"
+    ],
+    "registryVirtualTable": "00d20ca0",
+    "registryConstructor": "005f7130",
+    "registryAssignmentImmediate": "005f7149",
+    "definitionCount": "005f7c00",
+    "definitionGet": "005f7f50",
+    "familyCount": "005f7cc0",
+    "familyGet": "005f7fd0",
+    "familyLookup": "005f82e0",
+    "keyArrayGetter": "00431bf0",
+    "property": "0d6498e8",
+    "keyType": 32,
+    "requiredArrayFlag": 16,
+    "keyStride": 12,
+    "maskWords": 8,
+    "maskKindLimit": 256,
+    "definitionStride": 24,
+    "definitionRecordsPerBlock": 8,
+    "familyStride": 36,
+    "familyRecordsPerBlock": 4,
+    "definitionMethodOffsets": [
+      148,
+      152
+    ],
+    "familyMethodOffsets": [
+      172,
+      176,
+      180
+    ],
+    "definitionDequeBeginOffset": 708,
+    "familyDequeBeginOffset": 836,
+    "familyIndexOffsets": [
+      808,
+      812,
+      816
+    ],
+    "rawFlagOffset": 824,
+    "familyConstructor": "0060b0a0",
+    "familyAppend": "005f4640",
+    "familyIndexInsert": "0060c1d0",
+    "unsignedLowerBound": "004a9d20",
+    "hostContext": "00405c70",
+    "hostNotifyMethodOffset": 196,
+    "hostNotifyCallSite": "005f9812",
+    "providerBoundaries": [
+      "interface:typed-property@28",
+      "service:host-context@00405c70",
+      "interface:host-notify@c4",
+      "CRT:memmove",
+      "allocator:bounded-fresh-blocks"
+    ],
+    "callSites": {
+      "005f961a": "00431bf0",
+      "005f96ed": "0060c1d0",
+      "005f9764": "0060b0a0",
+      "005f9772": "0060b0a0",
+      "005f977a": "005f4640",
+      "005f97fa": "00405c70",
+      "005f9803": "00405c70"
+    },
+    "limitations": [
+      "The full original routine executes with absent resource-loading declarations and explicitly preloaded definition records; its family-building phase, all registry methods, unsigned map insertion, record construction and deque append execute unchanged.",
+      "JavaScript arrays replace deque/map storage. Runtime resource enumeration, logical/visual pairing, full registry construction/loading and actual city kind IDs remain separate dependencies.",
+      "154 inherited logical declarations are compared in explicit resource-key order; 111 installed visual declarations then use those actual original-built masks and original registry lookup/get methods. The supplied order is not claimed as the native process order.",
+      "Indices at or above 256 still create family records but add no mask bits. Existing masks are retained, duplicate declarations still notify, and the source raw lookup flag does not alter unsigned lower-bound ordering.",
+      "This module does not enable live road tooling, traffic or new save/sync writes. One referenced family without declarations in the selected logical namespace is not proof of missing installed components."
+    ]
   }
 }

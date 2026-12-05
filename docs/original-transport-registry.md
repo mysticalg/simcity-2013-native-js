@@ -1,0 +1,17 @@
+# Original transport definition registry
+
+This is internal engine work. The playable release remains 0.2.57; this change does not advertise working native road shapes or moving traffic.
+
+`src/road-definition-registry.js` translates the family-building phase `005f95d7..005f983f` of the original `005f8d30`. The primary registry is the constructor-assigned vtable `00d20ca0`. Its definition records are 24 bytes (eight per deque block); its mask-family records are 36 bytes (four per block). A secondary interface at object +8 has different methods and record layouts and must not be substituted.
+
+The routine reads logical property `0d6498e8` through the original type-32, flag-0x10 Key-array getter. Each first Key word identifies a family. Families retain first-encounter record indices, while a separate unsigned ascending map resolves their identities. Definition index `n` sets bit `n` in an eight-word family mask. Indices at or above 256 still create family records and issue host notifications but add no bits. Existing masks are retained and ORed, including on repeated calls. Duplicate declarations still perform the original notification. The source fetches its optional host context once, then again before calling virtual +c4 when present.
+
+The narrow logical-property catalog contains 154 installed definitions from namespace `40e0c400`, with inherited membership, width `09e6794c` and two additional raw properties consumed by the original record finalizer. All selected parents resolve. Source receipts retain inherited origins and 159 resource hashes. The additional fields are recovered data, not a claim that the complete record finalizer or its referenced-resource interface has been ported.
+
+The reference executes the complete original `005f8d30` with null resource-loading declarations and explicitly populated definition records. All registry methods, lower-bound search, insertion, zero-record construction and deque appends execute original instructions. Only property reads, optional host services, bounded fresh allocation and CRT memory copying are boundaries. JavaScript arrays replace native storage; allocation and destructor policies are not reproduced.
+
+129 synthetic constructions compare all family words, record order, sorted index entries, lookups, retained masks and callback order. These include 257/270 definitions, unsigned identities, wrong property types/flags, repeated builds, nonempty initial registries and varied deque start slots. A further native execution builds all 154 installed logical definitions, producing 97 families. 111 installed visual include/exclude declarations then execute the original mask producer through the actual primary registry lookup/get methods. The JavaScript composition matches every result.
+
+The installed comparison supplies resource-key order consistently for all definition indices and masks. That order is a reproducible fixture input, **not evidence of the native process's resource-enumeration order**. Native loading, logical/visual pairing, actual city kind IDs, junction geometry, full construction transactions and agent creation remain necessary integration work. One visual reference (`fdb341d7`) has no membership in this selected logical catalog; that alone does not establish missing installation files.
+
+No extra startup fetch, save, synchronization timer or actor is registered by this component. Saves remain explicit or opt-in every five minutes, and region refresh remains five minutes.
