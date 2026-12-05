@@ -1608,6 +1608,38 @@
     "00b1b104:40e0c700:cf71df81": {
       "package": "SimCity-Scripts_287520926.package",
       "sha256": "fedeccbb78ea7dee2e68de6c52b81d087d375e67bb02dc5d1fd7a98d496e7981"
+    },
+    "00b1b104:48e0c000:500dfac0": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "3ce7401744c27ccb05e9f05b9bdf2a766be79dc9d3a1042fa2f9ca98e009d0c8"
+    },
+    "00b1b104:40e0c000:1d98bf36": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "e3af35d3207e956a78d503518befd65c6c52148d9bdbe072d53fbada74ce8a5a"
+    },
+    "00b1b104:40e0c700:8b7b1fcb": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "39beea4d634652c8ef3055bcfceafd8a8916b63dc99f0821a6a64d0871a9403a"
+    },
+    "00b1b104:40e0c000:a6b04f92": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "c271fef3f0e6dc7282c3a7ffa1c017df79b2dbf005b72e3a9023db61540d3ec8"
+    },
+    "00b1b104:40e0c700:f9acfdfd": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "8b3850d36866272a5e91c0cc22833469657659e3de97112f8f8c43628ec8f148"
+    },
+    "00b1b104:40e0c000:b40cd52c": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "51b20619f7880a354ea11864fe2120030a1293c8860c286d3e4948725f4b7c9e"
+    },
+    "00b1b104:40e0c700:101106e6": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "5d35ea48a614569ddd8a02aaff6e2ccfa24884a4960ba73d57bcf5f9c8d83279"
+    },
+    "00b1b104:40e0c700:e8e286d6": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "a4233c6d47847364d50862481acc7c045d2981ee0ba88639bdc82bf778476a40"
     }
   },
   "rules": {
@@ -2582,6 +2614,59 @@
     "a16fc27f-a16fc27f": {
       "unit": "a16fc27f",
       "cost": 80000.0,
+      "canCreateProvider": "406ccc43",
+      "createProvider": null,
+      "gateRegistrations": [
+        [
+          1828583190,
+          0,
+          0
+        ]
+      ],
+      "debitRegistrations": []
+    },
+    "1d98bf36-1d98bf36": {
+      "unit": "1d98bf36",
+      "cost": 15000.0,
+      "canCreateProvider": "24d06689",
+      "createProvider": "d98ace6f",
+      "gateRegistrations": [
+        [
+          1828583190,
+          0,
+          0
+        ]
+      ],
+      "debitRegistrations": [
+        [
+          2285615403,
+          0,
+          0
+        ],
+        [
+          3617478565,
+          0,
+          0
+        ]
+      ]
+    },
+    "a6b04f92-8b551044": {
+      "unit": "a6b04f92",
+      "cost": 70000.0,
+      "canCreateProvider": "406ccc43",
+      "createProvider": null,
+      "gateRegistrations": [
+        [
+          1828583190,
+          0,
+          0
+        ]
+      ],
+      "debitRegistrations": []
+    },
+    "b40cd52c-b40cd52c": {
+      "unit": "b40cd52c",
+      "cost": 95000.0,
       "canCreateProvider": "406ccc43",
       "createProvider": null,
       "gateRegistrations": [

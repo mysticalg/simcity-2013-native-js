@@ -7,7 +7,7 @@ const lots=json('lots/catalog.json'),catalog=json('catalog.json');
 test('all bundled buildings retain original lot palettes, dimensions and source image receipts',()=>{
  assert.deepEqual(Object.keys(lots.assets).sort(),catalog.map(a=>a.id).sort());
  for(const asset of catalog){const lot=lots.assets[asset.id];assert.deepEqual(lot.size,asset.size);assert.equal(lot.colors.length,4);assert.equal(lot.borders.length,4);assert.equal(lot.borderWidths.length,4);assert.ok(lot.period.every(n=>n>0));assert.ok(Number.isInteger(lot.baseTile)&&lot.baseTile>=0&&lot.baseTile<=15);assert.ok(lots.images[lot.mask]);assert.ok(lots.images[lot.atlas]);}
- assert.equal(Object.keys(lots.images).length,55);
+ assert.equal(Object.keys(lots.images).length,58);
  for(const image of Object.values(lots.images)){const bytes=readFileSync(new URL(image.file,root));assert.equal(createHash('sha256').update(bytes).digest('hex'),image.sha256);assert.equal(bytes.readUInt32BE(16),image.width);assert.equal(bytes.readUInt32BE(20),image.height);assert.ok(image.source.sha256.match(/^[a-f0-9]{64}$/));}
  const shader=readFileSync(new URL(lots.shader.file,root));assert.equal(createHash('sha256').update(shader).digest('hex'),lots.shader.glslSha256);
 });

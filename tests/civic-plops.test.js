@@ -13,11 +13,11 @@ const make=()=>new City(catalog,economy,{roadTypes,trafficRules});
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 test('adding waste services preserves existing implicit civic selection for queued legacy commands',()=>{assert.equal(make().assets('civic')[0].unitId,'e02667a4');});
 
-test('twenty-two original civic/park choices retain menu references, source prices and recoverable model/texture receipts',()=>{
- assert.equal(civic.length,22);
- assert.deepEqual(Object.fromEntries(['Government','Health','Fire','Police','Education','Sewage','Waste Disposal','Mass Transit','Parks'].map(g=>[g,civic.filter(a=>a.buildGroup===g).length])),{Government:1,Health:2,Fire:1,Police:1,Education:4,Sewage:2,'Waste Disposal':2,'Mass Transit':1,Parks:8});
+test('twenty-four original civic/park choices retain menu references, source prices and recoverable model/texture receipts',()=>{
+ assert.equal(civic.length,24);
+ assert.deepEqual(Object.fromEntries(['Government','Health','Fire','Police','Education','Sewage','Waste Disposal','Mass Transit','Parks'].map(g=>[g,civic.filter(a=>a.buildGroup===g).length])),{Government:1,Health:2,Fire:2,Police:2,Education:4,Sewage:2,'Waste Disposal':2,'Mass Transit':1,Parks:8});
  for(const asset of civic)assert.equal(asset.buildGroup,provenance.categoryClassification.menus[asset.nativeMenu]);
- assert.equal(catalog.filter(a=>a.category==='module').length,14);
+ assert.equal(catalog.filter(a=>a.category==='module').length,15);
  assert.equal(provenance.unitReferenceProperty,'0975695f');
  assert.deepEqual(provenance.selectable,catalog.filter(a=>a.addedBy==='civic-plops'&&a.category!=='module').map(a=>a.id));
  for(const asset of catalog.filter(a=>a.addedBy==='civic-plops')){
