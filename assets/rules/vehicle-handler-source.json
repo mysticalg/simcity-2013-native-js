@@ -1174,7 +1174,7 @@
     "limitations": [
       "Complete original control is compared with both disabled and enabled spatial indices. Indexed finalization requires explicit original grid and cubic angle bindings.",
       "Actual vector resize, graph curve, recursive length and aggregate routines execute on preallocated storage, with supplied CRT/libm boundaries during spatial updates.",
-      "Native grid initialization, node/metadata admission, allocation growth, full lifecycle scheduling and normal-city integration remain unfinished."
+      "Original caller grid bindings, node/metadata admission, native allocation growth, full lifecycle scheduling and normal-city integration remain unfinished."
     ]
   },
   "routeGraphSpatial": {
@@ -1245,7 +1245,55 @@
     "limitations": [
       "Complete native range, cell insertion, indexed finalization/contribution removal and root/vector helpers execute on preallocated synthetic grids. Standard-library interfaces are supplied explicitly.",
       "Angle globals are explicit canonical fixture inputs, not recovered runtime defaults. Geometry edits are supplied fields, not a recovered node-edit producer.",
-      "Native spatial initialization/allocation, node and metadata admission, runtime kind registration and normal-city traffic integration remain unfinished."
+      "Original caller world-bounds/cell-size production, native allocation growth, node/metadata admission, runtime registration and live road/agent integration remain unfinished."
+    ]
+  },
+  "routeGraphGridConfiguration": {
+    "routine": "00613e40",
+    "clearCells": "0060b860",
+    "resizeCells": "00613dc0",
+    "boundsOffsets": [
+      4072,
+      4076,
+      4080,
+      4084,
+      4088,
+      4092
+    ],
+    "dimensionOffsets": [
+      4096,
+      4100
+    ],
+    "cellTableOffsets": [
+      4104,
+      4108,
+      4112
+    ],
+    "packedRangeOffsets": [
+      4120,
+      4124
+    ],
+    "callerCallSite": "005e9261",
+    "callerGraphMemberOffset": 1476,
+    "callSites": {
+      "00613e4f": "0060b860",
+      "00613f99": "00613dc0",
+      "005e9261": "00613e40"
+    },
+    "browserRepair": {
+      "option": "repairPackedRangeOverflow",
+      "default": true,
+      "maximumPackedDimension": 255,
+      "basis": "Original configure/create/finalize compositions permit 256/257 columns, then exclusive-end byte wrap loses full-span road membership. Coarsening the acceleration grid preserves world bounds, geometry and declared lengths."
+    },
+    "providerBoundaries": [
+      "CRT:memmove",
+      "CRT:ceil"
+    ],
+    "limitations": [
+      "Complete configuration, clearing and logical vector resizing execute with preallocated native storage and externally owned buffers. Native allocation-growth policy is not ported.",
+      "Compatibility comparisons explicitly disable the browser overflow repair. The repair is verified by independent index-coverage and unchanged-geometry/length checks.",
+      "Original caller world-bounds/cell-size production, node/metadata admission, runtime registration and live road/agent integration remain unfinished."
     ]
   }
 }

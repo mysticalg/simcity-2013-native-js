@@ -1,7 +1,25 @@
 import{nativeDirectedSegmentCurveIntersections}from'./curve-intersections.js';
 const f=Math.fround,add=(a,b)=>f(a+b),sub=(a,b)=>f(a-b),mul=(a,b)=>f(a*b),div=(a,b)=>f(a/b),integer=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max,finite=n=>Number.isFinite(n)&&Number.isFinite(f(n)),clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+// 00613e40. Compatibility mode preserves original dimensions. The browser
+// default coarsens dimensions beyond 255 so exclusive ends fit saved bytes.
+export function nativeGraphConfigureSpatialIndex(graph,bounds,cellSize,{repairPackedRangeOverflow=true}={}){
+ if(!graph||!Array.isArray(graph.spatialXRange)||graph.spatialXRange.length!==2||!finite(cellSize)||typeof repairPackedRangeOverflow!=='boolean')throw Error('Original graph spatial configuration required');cellSize=f(cellSize);
+ let dimensions=[0,0],storedBounds;const maximum=f(3.4028234663852886e38);
+ if(cellSize<=0)storedBounds=[maximum,maximum,maximum,-maximum,-maximum,-maximum];
+ else{
+  if(!Array.isArray(bounds)||bounds.length!==6||!bounds.every(finite))throw Error('Original six-value graph bounds required');storedBounds=bounds.map(f);const inverse=div(1,cellSize),x=sub(storedBounds[3],storedBounds[0]),y=sub(storedBounds[4],storedBounds[1]);
+  if(!finite(x)||!finite(y)||x<=0||y<=0)throw Error('Original graph spatial extent must be positive finite Float');dimensions=[Math.ceil(mul(x,inverse)),Math.ceil(mul(y,inverse))];
+  if(dimensions.some(n=>!integer(n,1,1000000)))throw Error('Original graph spatial dimensions exceed browser guard');if(repairPackedRangeOverflow)dimensions=dimensions.map(n=>Math.min(255,n));
+  if(dimensions[0]*dimensions[1]>1000000)throw Error('Original graph spatial cell count exceeds browser guard');
+ }
+ const index=graph.spatial??{bounds:[],width:0,height:0,cells:[],pathRanges:[]};if(!Array.isArray(index.bounds)||!Array.isArray(index.cells)||!Array.isArray(index.pathRanges))throw Error('Original graph spatial vector storage required');
+ index.cells.length=0;for(let i=0;i<dimensions[0]*dimensions[1];i++)index.cells.push([]);index.width=dimensions[0];index.height=dimensions[1];index.bounds.length=4;
+ for(const[i,value]of[storedBounds[0],storedBounds[1],storedBounds[3],storedBounds[4]].entries())index.bounds[i]=value;
+ if(cellSize<=0)index.pathRanges.length=0;graph.spatial=index;graph.spatialXRange[0]=storedBounds[0];graph.spatialXRange[1]=storedBounds[3];
+ if(!Array.isArray(graph.spatialBounds))graph.spatialBounds=[];graph.spatialBounds.length=6;for(let i=0;i<6;i++)graph.spatialBounds[i]=storedBounds[i];
+}
 export function validateNativeGraphSpatialIndex(index){
- if(!index||!integer(index.width,1,256)||!integer(index.height,1,256)||!Array.isArray(index.bounds)||index.bounds.length!==4||!index.bounds.every(finite)||index.bounds[0]>=index.bounds[2]||index.bounds[1]>=index.bounds[3]||!Array.isArray(index.cells)||index.cells.length!==index.width*index.height)throw Error('Original graph spatial grid required');
+ if(!index||!integer(index.width,1,1000000)||!integer(index.height,1,1000000)||index.width*index.height>1000000||!Array.isArray(index.bounds)||index.bounds.length!==4||!index.bounds.every(finite)||index.bounds[0]>=index.bounds[2]||index.bounds[1]>=index.bounds[3]||!Array.isArray(index.cells)||index.cells.length!==index.width*index.height)throw Error('Original graph spatial grid required');
  const extentX=sub(f(index.bounds[2]),f(index.bounds[0])),extentY=sub(f(index.bounds[3]),f(index.bounds[1]));if(!finite(extentX)||!finite(extentY)||extentX<=0||extentY<=0)throw Error('Original graph spatial extent must be positive finite Float');
  return index;
 }
