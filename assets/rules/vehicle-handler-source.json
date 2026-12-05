@@ -2154,7 +2154,7 @@
     "routine": "005f8d30",
     "declarationPrelude": [
       "005f8d30",
-      "005f8e58"
+      "005f8e4a"
     ],
     "loadingSection": [
       "005f908e",
@@ -2268,6 +2268,66 @@
       "The second finalizer getter retains the existing raw word on absence or wrong type. Partial resource groups inherit only the source-selected bit fields in original order; other group classes remain unchanged.",
       "An explicit visual override wins over group defaults. Override load failure falls directly back to the logical container, without retrying the default group. JavaScript retains the resulting object; native addref/release timing is not emulated.",
       "These fixtures do not yet establish full reference-class loading or native installed enumeration. Other registry classes, live construction and genuine city actors remain unfinished. No new save write, timer or deployment is introduced."
+    ]
+  },
+  "roadReferenceLoading": {
+    "routine": "005f8d30",
+    "referenceSection": [
+      "005f8e4a",
+      "005f908e"
+    ],
+    "referenceGroupsProperty": "07e0ac01",
+    "referenceCount": "005f7520",
+    "referenceGet": "005f7540",
+    "referenceLookup": "005f8060",
+    "referenceMethodOffsets": [
+      80,
+      84,
+      88
+    ],
+    "referenceVectorOffsets": [
+      164,
+      168,
+      172
+    ],
+    "referenceIndexOffsets": [
+      144,
+      148,
+      152
+    ],
+    "referenceReserve": "005f51f0",
+    "referenceConstructor": "00606f30",
+    "referenceFinalizer": "00606f50",
+    "visualBinding": "005f2650",
+    "referenceEnumerationSorted": false,
+    "referenceZeroGroupSkipped": false,
+    "providerBoundaries": [
+      "service:resources@00405da0",
+      "interface:enumerate@30",
+      "interface:load@2c",
+      "interface:typed-property@28",
+      "interface:addref@0",
+      "interface:release@4",
+      "service:host-context@00405c70",
+      "interface:host-notify@c4",
+      "CRT:memmove",
+      "allocator:bounded-fresh-blocks"
+    ],
+    "callSites": {
+      "005f8ed9": "005f51f0",
+      "005f8f65": "005de290",
+      "005f8f7e": "00606f30",
+      "005f8f8c": "00606f30",
+      "005f8f98": "005f6360",
+      "005f902b": "005f2650",
+      "005f9035": "00606f50"
+    },
+    "limitations": [
+      "Full original first-reference and path loading executes with other class declarations absent. Reserve/reallocation, record construction/finalization, resolved visual bindings, both identity-index maps and all path/family/mask code execute unchanged.",
+      "64 synthetic sequences compare records, provider order, retained ownership, duplicates, zero namespaces and repeated appends. JavaScript arrays/garbage collection replace native allocation/refcount timing.",
+      "5799 installed first-class records and 154 paths compose with the source-produced reference map; path raw14 is resolved by actual original +58 lookup, not an empty/supplied result map. All path connection masks match.",
+      "The supplied first-class enumeration is deliberately reversed; that stage preserves it even with a nonzero path sort byte. Native process enumeration, other record classes and full live integration remain unfinished.",
+      "The browser reference lookup validates map invariants at initialization and uses binary search thereafter. This is an optimization preserving source results, not evidence of full-city frame rate. No startup consumer, new save/sync timer or playable deployment is added."
     ]
   }
 }

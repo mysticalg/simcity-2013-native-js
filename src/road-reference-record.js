@@ -75,3 +75,21 @@ export function nativeBindRoadReferenceVisual(logical, groupIndex, visualGroups,
   if (typeof properties?.get !== 'function') throw Error('Original loaded reference visual required');
   return {properties, loaded: true};
 }
+
+// Limited original property bridge for both sides of the reference class.
+// No unit simulation, graphics payload or unsupported field is implied.
+export function nativeRoadReferencePropertyContainer(catalog, resource) {
+  const fields = ['08ec6e64', '08a16042', '08e17ed7'];
+  if (catalog?.format !== 1 || !fields.every(field => catalog.fields?.includes(field)) ||
+      !Object.hasOwn(catalog.definitions ?? {}, resource) || Object.hasOwn(catalog.unresolved ?? {}, resource))
+    throw Error('Recovered original reference property definition required');
+  const parts = resource.split(':'), group = Number.parseInt(parts[1], 16), identity = Number.parseInt(parts[2], 16);
+  if (!word(group) || !word(identity) || !catalog.namespaces?.includes(parts[1]))
+    throw Error('Recovered original reference property namespace required');
+  return {identity, group, get(property) {
+    if (!word(property)) throw Error('Original reference property identity required');
+    const name = property.toString(16).padStart(8, '0');
+    if (!fields.includes(name)) throw Error('Reference property has not been recovered');
+    return catalog.definitions[resource][name] ?? null;
+  }};
+}

@@ -1,6 +1,7 @@
 import {nativeRoadKeyArray} from './road-connection-mask.js';
 import {NativeRoadDefinitionRegistry} from './road-definition-registry.js';
 import {nativeRoadDefinitionRecord, nativeFinalizeRoadDefinitionRecord} from './road-definition-record.js';
+import {nativeRoadReferenceRecord, nativeFinalizeRoadReferenceRecord, nativeBindRoadReferenceVisual} from './road-reference-record.js';
 
 const groups = ['07e0ac01', '0a30a557', '09138114', '09138115'];
 const word = n => Number.isInteger(n) && n >= 0 && n <= 0xffffffff;
@@ -26,6 +27,47 @@ function notify(getHostContext) {
 function validateGroups(value) {
   // Reuse the exact consumed Key-array validation without another service read.
   nativeRoadKeyArray({get: () => ({type: 32, flags: 0x10, value})}, 0);
+}
+function writeIndex(entries, identity, index) { // 005de290 consumed map result
+  let low = 0, high = entries.length;
+  while (low < high) {
+    const middle = (low + high) >>> 1;
+    if (entries[middle][0] < identity) low = middle + 1;
+    else high = middle;
+  }
+  if (low < entries.length && entries[low][0] === identity) entries[low][1] = index;
+  else entries.splice(low, 0, [identity, index]);
+}
+
+// First registry-class phase 005f8e4a..005f908e. Enumeration order is kept;
+// unlike the path phase, this phase has no sort-byte option or zero-group skip.
+export function nativeLoadRoadReferenceGroups(registry, logicalGroups, visualGroups, service, getHostContext) {
+  if (!(registry instanceof NativeRoadDefinitionRegistry) || typeof service?.enumerate !== 'function' ||
+      typeof service?.load !== 'function' || typeof getHostContext !== 'function')
+    throw Error('Original reference registry, resource service and host context required');
+  validateGroups(logicalGroups);
+  validateGroups(visualGroups);
+  for (let groupIndex = 0; groupIndex < logicalGroups.length; groupIndex++) {
+    const group = logicalGroups[groupIndex][2], identities = service.enumerate(group);
+    if (identities === null) continue;
+    if (!Array.isArray(identities) || identities.length > 100000 || !identities.every(word))
+      throw Error('Original enumerated reference identities required');
+    for (const identity of identities) {
+      const logical = service.load(identity, group);
+      if (logical === null) continue;
+      if (!word(logical?.identity) || typeof logical.get !== 'function')
+        throw Error('Original loaded reference container and identity required');
+      if (registry.references.length >= 100000) throw Error('Browser reference record capacity exceeded');
+      writeIndex(registry.referenceEntries, identity, registry.references.length);
+      const record = nativeRoadReferenceRecord();
+      registry.references.push(record);
+      record.logicalProperties = logical;
+      record.properties = nativeBindRoadReferenceVisual(logical, groupIndex, visualGroups, service).properties;
+      nativeFinalizeRoadReferenceRecord(record);
+      notify(getHostContext);
+    }
+  }
+  return registry;
 }
 
 // Path-definition loading phase 005f908e..005f934a. Other registry resource
@@ -55,15 +97,7 @@ export function nativeLoadRoadDefinitionGroups(registry, logicalGroups, visualGr
         throw Error('Original loaded logical container and identity required');
       if (registry.definitions.length >= 100000) throw Error('Browser road definition capacity exceeded');
       const index = registry.definitions.length;
-      let low = 0, high = registry.definitionIndex.length;
-      while (low < high) {
-        const middle = (low + high) >>> 1;
-        if (registry.definitionIndex[middle][0] < identity) low = middle + 1;
-        else high = middle;
-      }
-      if (low < registry.definitionIndex.length && registry.definitionIndex[low][0] === identity)
-        registry.definitionIndex[low][1] = index;
-      else registry.definitionIndex.splice(low, 0, [identity, index]);
+      writeIndex(registry.definitionIndex, identity, index);
       const record = nativeRoadDefinitionRecord();
       registry.definitions.push(record);
       record.logicalProperties = logical;

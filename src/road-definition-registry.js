@@ -9,7 +9,7 @@ const maskValid = mask => Array.isArray(mask) && mask.length === 8 && mask.every
 // records and 36-byte family records use separate deques. JS arrays replace
 // their storage; no native allocation policy or resource ordering is inferred.
 export class NativeRoadDefinitionRegistry {
-  constructor({definitions, families = [], rawFlag = 0, definitionIndex = [], definitionFlag = 0, referenceEntries = [], referenceFlag = 0}) {
+  constructor({definitions, families = [], rawFlag = 0, definitionIndex = [], definitionFlag = 0, references = [], referenceEntries = [], referenceFlag = 0}) {
     if (!Array.isArray(definitions) || definitions.length > 100000 ||
         !definitions.every(row => row && (row.logicalProperties === null ||
           typeof row.logicalProperties?.get === 'function')))
@@ -20,6 +20,10 @@ export class NativeRoadDefinitionRegistry {
       throw Error('Unique original road families and eight-word masks required');
     if (!Number.isInteger(rawFlag) || rawFlag < 0 || rawFlag > 255)
       throw Error('Original registry byte required');
+    if (!Array.isArray(references) || references.length > 100000 ||
+        !references.every(row => row && (row.logicalProperties === null ||
+          typeof row.logicalProperties?.get === 'function')))
+      throw Error('Explicit original reference records required');
     this.definitions = [...definitions];
     this.families = families.map(row => ({identity: row.identity, mask: [...row.mask]}));
     this.familyIndex = this.families.map((row, index) => [row.identity, index])
@@ -31,10 +35,26 @@ export class NativeRoadDefinitionRegistry {
     this.definitionFlag = definitionFlag;
     this.referenceEntries = referenceEntries.map(row => [...row]);
     this.referenceFlag = referenceFlag;
+    this.references = [...references];
   }
 
   findReference(identity) { // 005f8060, +58
-    return nativeRoadDefinitionReferenceIndex(this.referenceEntries, this.referenceFlag, identity);
+    // The constructor validates this map once; original loader mutations retain
+    // its sorted/unique invariant. Do not rescan all records for each lookup.
+    if (!word(identity)) throw Error('Original reference identity required');
+    let first = 0, count = this.referenceEntries.length;
+    while (count > 0) {
+      const half = count >>> 1, middle = first + half;
+      if (this.referenceEntries[middle][0] < identity) {first = middle + 1; count -= half + 1;}
+      else count = half;
+    }
+    return first < this.referenceEntries.length && this.referenceEntries[first][0] === identity
+      ? this.referenceEntries[first][1] : -1;
+  }
+  getReferenceCount() { return this.references.length; } // 005f7520, +50
+  getReference(index) { // 005f7540, +54
+    if (!indexIn(index, this.references)) throw Error('Original reference record index out of range');
+    return this.references[index];
   }
 
   getDefinitionCount() { return this.definitions.length; } // 005f7c00
