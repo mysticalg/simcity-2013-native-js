@@ -2224,5 +2224,50 @@
       "154 installed definitions yield 108 distinct visual bindings and 46 logical fallbacks. All 154 connection masks compose through actual original registry methods, using recovered endpoint fields in both namespaces.",
       "Explicit enumeration order and the original nonzero sort option are preserved; native process enumeration, actual caller flag policy, other registry classes and full city integration remain unfinished. No live traffic, road tool, save write or timer is enabled."
     ]
+  },
+  "roadReferenceRecord": {
+    "constructor": "00606f30",
+    "finalizer": "00606f50",
+    "visualBinding": "005f2650",
+    "rawKeyGetter": "00432130",
+    "firstKeyWordGetter": "00432180",
+    "resolvedKeyGetter": "00432200",
+    "namespaceResolver": "00431780",
+    "namespaceContainerOffset": 16,
+    "rawGroupProperty": "08ec6e64",
+    "rawIdentityProperty": "08a16042",
+    "visualOverrideProperty": "08e17ed7",
+    "keyType": 32,
+    "arrayFlagMask": 48,
+    "recordBytes": 20,
+    "logicalOffset": 0,
+    "visualOffset": 4,
+    "identityOffset": 8,
+    "rawGroupOffset": 12,
+    "rawIdentityOffset": 16,
+    "loadMethodOffset": 44,
+    "sourceFallbackAddrefCallSite": "005f26e5",
+    "providerBoundaries": [
+      "interface:typed-property@28",
+      "service:resources@00405da0",
+      "interface:load@2c",
+      "interface:addref@0"
+    ],
+    "callSites": {
+      "00606f77": "00432130",
+      "00606f96": "00432180",
+      "004321a8": "00428c20",
+      "0043222b": "00428c20",
+      "00432247": "00431780",
+      "005f267d": "00432200",
+      "005f268d": "00405da0",
+      "005f26cf": "00405da0"
+    },
+    "limitations": [
+      "Complete 20-byte constructor/finalizer, raw/first-word/resolved Key getters, namespace resolver and visual-binding helper execute unchanged. Typed properties and resource load/lifetime interfaces remain explicit inputs.",
+      "The second finalizer getter retains the existing raw word on absence or wrong type. Partial resource groups inherit only the source-selected bit fields in original order; other group classes remain unchanged.",
+      "An explicit visual override wins over group defaults. Override load failure falls directly back to the logical container, without retrying the default group. JavaScript retains the resulting object; native addref/release timing is not emulated.",
+      "These fixtures do not yet establish full reference-class loading or native installed enumeration. Other registry classes, live construction and genuine city actors remain unfinished. No new save write, timer or deployment is introduced."
+    ]
   }
 }
