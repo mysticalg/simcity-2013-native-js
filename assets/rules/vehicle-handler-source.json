@@ -1066,9 +1066,21 @@
       "0072119b": "0040c4e0"
     },
     "limitations": [
-      "Complete preparation and subsequent original routing compositions use synthetic queue/style/congestion/graph state. Configuration interfaces, context rotation and manager predicates remain explicit providers.",
-      "Original context pool rotation, graph creation, physical queue/agent creation, scheduling and normal-city integration remain unfinished.",
+      "Complete preparation and subsequent original routing compositions use synthetic queue/style/congestion/graph state. Additional compositions run the actual context-rotation virtual method; configuration interfaces and routing manager predicates remain supplied.",
+      "Context rotation control is translated over explicit logical order; original pool allocation/registration, graph and physical queue/agent creation, scheduling and normal-city integration remain unfinished.",
       "The processing budget is a raw original field, not a guessed rendering rate or network interval."
-    ]
+    ],
+    "contextPoolLayout": {
+      "recordBytes": 264,
+      "recordsPerBlock": 4,
+      "startCursorOffset": 504,
+      "startFirstOffset": 508,
+      "startLastOffset": 512,
+      "startBlockOffset": 516,
+      "finishCursorOffset": 520,
+      "finishFirstOffset": 524,
+      "finishLastOffset": 528,
+      "finishBlockOffset": 532
+    }
   }
 }

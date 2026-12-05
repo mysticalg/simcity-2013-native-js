@@ -1,5 +1,12 @@
 const f=Math.fround,integer=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max,list=value=>Array.isArray(value)||(ArrayBuffer.isView(value)&&Number.isInteger(value.length));
 const SCALE=f(.1);
+// 00721f40 over the original context pool's explicit logical order. A JS array
+// replaces native four-record deque blocks; registration order is not guessed.
+export function nativeVehicleRotateContext(contexts,cursor){
+ if(!Array.isArray(contexts)||contexts.length>100000||!integer(cursor,0,0x7ffffffe))throw Error('Original ordered route context pool and cursor required');
+ cursor++;if(cursor>=contexts.length)cursor=0;
+ return {cursor,context:contexts.length===0?null:contexts[cursor]};
+}
 // Complete 007210b0 over explicit original profile, queue and congestion fields.
 // Context rotation and configuration interfaces remain required providers.
 export function nativeVehiclePrepareRouting(state,providers){
