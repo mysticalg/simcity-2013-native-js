@@ -990,5 +990,85 @@
       "Reserve helpers execute with sufficient preallocated capacity. JavaScript storage replaces native allocation; no native allocation-growth policy is claimed.",
       "Graph, definition registration, external weight containers, mask and raw mode/direction arguments must be supplied explicitly. No live graph, departure, scene or pose is fabricated."
     ]
+  },
+  "vehicleRoutingPreparation": {
+    "function": "007210b0",
+    "methodOffset": 252,
+    "nextContextMethodOffset": 184,
+    "nextContext": "00721f40",
+    "floatValue": "0040c4e0",
+    "configurationProperties": [
+      "0f068668",
+      "0f068704",
+      "0f068708"
+    ],
+    "profileOffset": 272,
+    "profileStride": 56,
+    "profileStyleOffset": 20,
+    "styleOffset": 168,
+    "styleStride": 32,
+    "laneCountOffset": 4,
+    "directionQueueOffsets": [
+      24,
+      40
+    ],
+    "queueRecordStride": 20,
+    "weightOffsets": [
+      132,
+      148
+    ],
+    "congestionOffsets": [
+      392,
+      408
+    ],
+    "congestionStride": 12,
+    "ratioOffset": 0,
+    "contextIndexOffset": 4,
+    "dirtyOffset": 8,
+    "excludedKindMaskOffset": 604,
+    "contextCursorOffset": 304,
+    "budgetOffset": 684,
+    "fallbackBudgetOffset": 688,
+    "minimumCalculatedBudget": 500,
+    "constants": {
+      "lowThreshold": {
+        "address": "00d03044",
+        "value": 0.25
+      },
+      "middleThreshold": {
+        "address": "00d852bc",
+        "value": 0.5
+      },
+      "highThreshold": {
+        "address": "00d84cd8",
+        "value": 0.75
+      },
+      "capacityScale": {
+        "address": "00d851a8",
+        "value": 0.10000000149011612
+      },
+      "defaultLowWeight": {
+        "address": "00d84cdc",
+        "value": 1.0
+      },
+      "defaultMiddleWeight": {
+        "address": "00cf850c",
+        "value": 2.0
+      },
+      "defaultHighWeight": {
+        "address": "00cf8aa0",
+        "value": 3.0
+      }
+    },
+    "callSites": {
+      "0072111f": "0040c4e0",
+      "0072115d": "0040c4e0",
+      "0072119b": "0040c4e0"
+    },
+    "limitations": [
+      "Complete preparation and subsequent original routing compositions use synthetic queue/style/congestion/graph state. Configuration interfaces, context rotation and manager predicates remain explicit providers.",
+      "Original context pool rotation, graph creation, physical queue/agent creation, scheduling and normal-city integration remain unfinished.",
+      "The processing budget is a raw original field, not a guessed rendering rate or network interval."
+    ]
   }
 }
