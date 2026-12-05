@@ -2384,5 +2384,55 @@
       "Reference check storage is preallocated and normalized to consumed index/two-byte fields. Padding, allocator policy and uninitialized trailing bytes are excluded.",
       "Full installed sink registration/property-container storage, sink admission/dispatch, journeys, live animations and city actors remain unfinished. No new startup fetch/save/sync timer is added."
     ]
+  },
+  "vehiclePoseCommit": {
+    "routine": "0072ae80",
+    "curveSample": "00624b10",
+    "agentLookup": "00728e30",
+    "queueRecordBytes": 20,
+    "commonRecordBytes": 92,
+    "commonPositionOffset": 60,
+    "commonDirectionOffset": 72,
+    "caller": "00736080",
+    "lanePhase": "007339e0",
+    "pendingParameterOffset": 4,
+    "currentParameterOffset": 0,
+    "pendingLaneOffset": 12,
+    "currentLaneOffset": 8,
+    "agentAngleOffset": 404,
+    "agentAuxAngleOffset": 420,
+    "ordinaryExcludedBits": [
+      10,
+      17,
+      22
+    ],
+    "orientationReferenceAddress": "00e01000",
+    "verticalFallbackAddress": "00e00fe8",
+    "rawThresholdOffset": 680,
+    "thresholdComparison": "agent.stoppedTime < handler.rawThreshold and flag bit1 clear resets result byte; this does not skip pose output",
+    "normalizationEpsilon": {
+      "address": "00cf8cd0",
+      "value": 9.99999993922529e-09
+    },
+    "providerBoundaries": [
+      "agent-pool:00728e30",
+      "input:orientation-reference@00e01000",
+      "input:vertical-fallback@00e00fe8"
+    ],
+    "callSites": {
+      "0072af0a": "00728e30",
+      "0072af70": "00624b10",
+      "00736381": "007339e0",
+      "00736406": "007339e0",
+      "00736641": "0072ae80",
+      "00736711": "0072ae80"
+    },
+    "limitations": [
+      "Complete original pose routine executes on non-drone ordinary-road flags with zero angle194; all cubic position/tangent, lateral offsets, direction/traffic side and cursor/pose writes execute unchanged.",
+      "264 queue cases and 128 four-frame lane/pose compositions compare persistent state. Source lane movement and pose phases execute unchanged with only agent-pool lookup supplied.",
+      "Protected orientation and fallback vectors are explicit fixture inputs, not asserted live defaults. Boolean result is retained without guessing its lifecycle meaning.",
+      "Runtime road-queue composition requires original planning/agent/common inputs and rejects unsupported lifecycle/overflow/flag states. It neither creates trips nor supplies routes.",
+      "Special curves, nonzero angular offsets, drones, actor creation, pedestrian animation and live-city integration remain unfinished. No new polling or save/network timer is added."
+    ]
   }
 }
