@@ -769,5 +769,95 @@
       "Graph/context allocation, ring construction, path-state and cost-field production are not supplied by these translations.",
       "Broken-ring and over-capacity checks are explicit browser guards, not claims that the native implementation performs these checks."
     ]
+  },
+  "routeCostHeap": {
+    "siftDown": "00562030",
+    "siftUp": "005620b0",
+    "pop": "00562110",
+    "remove": "00562150",
+    "changePriority": "00562190",
+    "insert": "005621e0",
+    "allocationGrowth": "004acc40",
+    "recordStride": 16,
+    "priorityOffset": 0,
+    "indexOffset": 4,
+    "callSites": {
+      "00562141": "00562030",
+      "0056217b": "00562030",
+      "005621ca": "005620b0",
+      "005621d3": "00562030",
+      "00562227": "005620b0",
+      "00562205": "004acc40"
+    },
+    "limitations": [
+      "Logical operations, ordering and index writes are compared against unchanged original helpers with preallocated vectors.",
+      "JavaScript dynamic-array allocation is an adaptation; native allocation-growth policy is not claimed."
+    ]
+  },
+  "routeCostUpdate": {
+    "relax": "0089f020",
+    "process": "0089f480",
+    "refreshPath": "0089f300",
+    "updateNode": "0089f5e0",
+    "direction": "0089ee20",
+    "processMethodOffset": 8,
+    "updateNodeMethodOffset": 12,
+    "refreshPathMethodOffset": 20,
+    "directionMethodOffset": 24,
+    "recordStride": 16,
+    "priorityOffset": 0,
+    "heapIndexOffset": 4,
+    "valueOffset": 8,
+    "desiredOffset": 12,
+    "costTableOffsets": [
+      204,
+      220
+    ],
+    "costTableEndOffsets": [
+      208,
+      224
+    ],
+    "continuationTableOffsets": [
+      172,
+      188
+    ],
+    "continuationRecordStride": 20,
+    "externalWeightContainersOffset": 8,
+    "externalWeightDirectionStride": 4,
+    "graphLengthsOffset": 144,
+    "graphPathSlotsOffset": 108,
+    "graphPathSlotsEndOffset": 112,
+    "pathFlagByteOffset": 0,
+    "directionFlagByteOffset": 1,
+    "modeByteOffset": 260,
+    "epsilon": {
+      "address": "00d024d4",
+      "value": 9.999999974752427e-07
+    },
+    "maximumCost": {
+      "address": "00d2cd58",
+      "value": 3.4028234663852886e+38
+    },
+    "callSites": {
+      "0089f0d5": "0060a2a0",
+      "0089f0ec": "00638300",
+      "0089f0f3": "006c79b0",
+      "0089f25b": "0089f020",
+      "0089f2ba": "00562190",
+      "0089f2cd": "00562150",
+      "0089f2ec": "005621e0",
+      "0089f325": "0089f020",
+      "0089f332": "0089f020",
+      "0089f4b7": "00562110",
+      "0089f55a": "005621e0",
+      "0089f5b3": "0089f020",
+      "0089f5f6": "0060a2a0",
+      "0089f69c": "0089f020"
+    },
+    "limitations": [
+      "Complete cost relaxation, queue propagation, graph walks, heap operations, queries and selection execute in the reference compositions. Manager predicates remain explicit boundaries.",
+      "Graph/context initialization, external weights, lengths, path flags and destination/count production are inputs, not invented by these modules.",
+      "No normal-city traffic consumer, synthetic trips, new save writes or extra synchronization timers are registered."
+    ]
   }
 }

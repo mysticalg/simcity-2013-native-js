@@ -6,7 +6,7 @@ const list=value=>Array.isArray(value)||(ArrayBuffer.isView(value)&&Number.isInt
 // and graph construction are inputs; this query does not invent either one.
 export function nativeVehicleRouteQuery(context,path,direction){
  const graph=context?.graph;
- if(!graph||!Array.isArray(graph.paths)||!integer(path,0,graph.paths.length-1)||![0,1].includes(direction)||!list(context.pathStates)||![0,1].includes(context.directionFlag)||!list(context.allowedKinds)||context.allowedKinds.length!==8||!Array.from(context.allowedKinds).every(n=>integer(n,0,0xffffffff))||!list(graph.nodeSlots)||!list(graph.nodeKinds)||!Array.isArray(context.costs)||context.costs.length!==2||!context.costs.every(list))throw Error('Invalid original route-query state');
+ if(!graph||!Array.isArray(graph.paths)||!integer(path,0,graph.paths.length-1)||![0,1].includes(direction)||!list(context.pathStates)||![0,1].includes(context.directionFlag)||!list(context.allowedKinds)||context.allowedKinds.length!==8||!Array.from(context.allowedKinds).every(n=>integer(n,0,0xffffffff))||!list(graph.nodeSlots)||!list(graph.nodeKinds)||!Array.isArray(context.costRecords)||context.costRecords.length!==2||!context.costRecords.every(list))throw Error('Invalid original route-query state');
  const nodes=graph.paths[path]?.nodes;if(!list(nodes)||nodes.length!==2||!integer(nodes[direction^1],0,graph.nodeFirstEncoded?.length-1))throw Error('Missing original path endpoint node');
  const adjacent=nativeGraphConnectedPaths(graph,nodes[direction^1],4);
  if(adjacent.count>4)throw Error('Original route-query node exceeds its four-entry local buffer');
@@ -19,7 +19,7 @@ export function nativeVehicleRouteQuery(context,path,direction){
   if(nodeRecord<0||nodeRecord>=graph.nodeSlots.length)continue;
   const slot=graph.nodeSlots[nodeRecord];if(!integer(slot,0,0xffffffff))throw Error('Invalid original node-pool slot');if(slot&1)continue;
   const kind=graph.nodeKinds[nodeRecord];if(!integer(kind,0,0xffffffff))throw Error('Missing original node kind');if(kind>=256||!(context.allowedKinds[kind>>>5]&(1<<(kind&31))))continue;
-  const cost=context.costs[candidateDirection][candidatePath];if(!Number.isFinite(cost)||!Number.isFinite(Math.fround(cost)))throw Error('Missing original candidate route cost');
+  const cost=context.costRecords[candidateDirection][candidatePath]?.value;if(!Number.isFinite(cost)||!Number.isFinite(Math.fround(cost)))throw Error('Missing original candidate route cost');
   result.push({encoded,cost:Math.fround(cost)});
  }
  return result;

@@ -1,7 +1,7 @@
 import{test}from'node:test';import assert from'node:assert/strict';import{readFileSync}from'node:fs';import{nativeVehicleRouteQuery,nativeVehicleSelectQueriedRoute}from'../src/vehicle-route-query.js';import{nativeVehicleSelectRoute}from'../src/vehicle-route-selection.js';
 const source=JSON.parse(readFileSync(new URL('./fixtures/native-vehicle-queried-selection.json',import.meta.url)));
 function execute(input,adapter=false){
- const events=[],randomState={word:input.seed},before=structuredClone(input),routeState=input.context;
+ const events=[],randomState={word:input.seed},before=structuredClone(input),routeState={...input.context,costRecords:input.context.costs.map(rows=>rows.map(value=>({value})))};
  const predicates={
   hasNodeRecord(node){events.push({method:'hasNodeRecord',node});return input.hasNodeRecord;},
   nodePathPredicate(node,path){events.push({method:'nodePathPredicate',node,path});return input.nodePathPredicate;},
