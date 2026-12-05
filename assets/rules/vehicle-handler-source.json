@@ -1433,5 +1433,74 @@
       "Kind and point identities are explicit; spatial admission, existing-node selection, group creation, native allocation growth and runtime kind registration are not supplied.",
       "Canonical angle inputs and standard CRT/libm interfaces are explicit reference boundaries. No normal-city actor or visible traffic is established."
     ]
+  },
+  "routeGraphNearestPoint": {
+    "routine": "006100c0",
+    "indexed": "0060e8b0",
+    "cellFrame": "00609ce0",
+    "cellRing": "0060e3d0",
+    "cellDistance": "00609a10",
+    "sortedInsert": "0060d3a0",
+    "lowerBound": "00c2cf80",
+    "pointSlotOffsets": [
+      16,
+      20
+    ],
+    "positionTableOffset": 32,
+    "pathTableOffset": 124,
+    "cellTableOffsets": [
+      4104,
+      4108
+    ],
+    "scratchOffsets": [
+      4136,
+      4140,
+      4144
+    ],
+    "scratchRecordStride": 8,
+    "rounding": {
+      "roundingMagic": {
+        "address": "00cf8cb0",
+        "bits": "4b000000",
+        "value": 8388608.0
+      },
+      "roundingSign": {
+        "address": "00cf8cb4",
+        "bits": "80000000",
+        "value": -0.0
+      },
+      "negateSign": {
+        "address": "00cf8cc0",
+        "bits": "80000000",
+        "value": -0.0
+      },
+      "integerMagic": {
+        "address": "00d20f28",
+        "bits": "4b400000",
+        "value": 12582912.0
+      }
+    },
+    "indexFlagMask": 255,
+    "callSites": {
+      "006100e7": "0060e8b0",
+      "0060e8e9": "00609ce0",
+      "0060e98b": "0060e3d0",
+      "0060e444": "0060d3a0",
+      "0060e4f6": "00609a10",
+      "0060e51c": "0060d3a0",
+      "0060d3b6": "00c2cf80",
+      "0060d3e1": "0060cbc0"
+    },
+    "browserRepair": {
+      "name": "retain distinct cells with equal lower-bound distances",
+      "default": true,
+      "compatibilityOption": "repairEqualCellDistances=false",
+      "evidence": "Original construction/query fixture has two occupied cells with equal distance keys. Original indexed search selects point 1 and skips closer point 2; original full scan selects point 2."
+    },
+    "limitations": [
+      "Complete original query and all cell selection/sorted-vector helpers execute unchanged after point/polyline construction with preallocated native storage. Synthetic inputs, standard CRT/libm interfaces and canonical angle globals are explicit.",
+      "Native query thresholds and admission tolerances are not inferred from these helpers. Full endpoint admission, curve splitting, junction transactions, runtime kind binding and live city integration remain unfinished.",
+      "JavaScript storage, bounded invalid-input checks, clipped out-of-grid loop spans and the explicit equal-distance repair are browser adaptations. No new city traffic or deployment is implied."
+    ]
   }
 }
