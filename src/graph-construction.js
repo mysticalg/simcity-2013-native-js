@@ -1,4 +1,4 @@
-import{nativeZoningCurveLength}from'./zoning-curves.js';
+import{nativeZoningCurveLength,nativeZoningCurveLengthReturn}from'./zoning-curves.js';
 import{validateNativeGraphSpatialIndex,nativeGraphSpatialCellRange,nativeGraphInsertSpatialPath,nativeGraphPackSpatialRange,nativeGraphRemoveSpatialPath}from'./graph-spatial-index.js';
 const integer=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max,f=Math.fround,MAX=f(3.4028234663852886e38);
 // Recovered logical fields of 0060c540. Native allocation, spatial indexing
@@ -73,4 +73,14 @@ export function nativeGraphRemovePathContribution(graph,path){
  if(enabled&&!integer(index.pathRanges[path],0,0xffffffff))throw Error('Original saved spatial range required');const length=f(graph.pathLengths[path]);graph.pathLengths[path]=0;
  if(kind>=0)graph.kindLengths[kind]=f(f(graph.kindLengths[kind])-length);graph.totalLength=f(f(graph.totalLength)-length);
  if(enabled)nativeGraphRemoveSpatialPath(index,path,index.pathRanges[path]);
+}
+// Complete 00611180 for supplied path identities. Length replacement uses
+// one Float delta; withdrawing then adding would change rounding. Spatial
+// membership is removed from the saved range before the new curve is added.
+export function nativeGraphRefreshPaths(graph,paths,options={}){
+ if(!Array.isArray(paths)||paths.length>100000||!Array.isArray(graph?.pathLengths))throw Error('Original path refresh inputs required');const enabled=graph?.spatialXRange?.[0]<=graph?.spatialXRange?.[1],index=enabled?indexedGraph(graph):null;
+ if(enabled&&![options.anglePi,options.orientedFullTurn].every(n=>Number.isFinite(n)&&n>0))throw Error('Original refresh spatial cubic angles required');
+ for(const path of paths){if(!integer(path,0,graph.pathLengths.length-1)||!Number.isFinite(graph.pathLengths[path]))throw Error('Original refresh path length required');const controls=nativeGraphPathCurve(graph,path),returned=nativeZoningCurveLengthReturn(controls,f(.001)),length=f(returned),delta=f(returned-f(graph.pathLengths[path])),kind=graph.nodeKinds[graph.paths[path].nodeRecord]|0;graph.pathLengths[path]=length;if(kind>=0){if(!Number.isFinite(graph.kindLengths[kind]))throw Error('Original refresh kind aggregate required');graph.kindLengths[kind]=f(f(graph.kindLengths[kind])+delta);}graph.totalLength=f(f(graph.totalLength)+delta);
+  if(enabled){nativeGraphRemoveSpatialPath(index,path,index.pathRanges[path]);const range=nativeGraphSpatialCellRange(index,controls);nativeGraphInsertSpatialPath(index,path,controls,range,options);index.pathRanges[path]=nativeGraphPackSpatialRange(range);}
+ }
 }

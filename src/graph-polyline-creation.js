@@ -13,6 +13,7 @@ function allocateTangent(graph){
  while(graph.tangents.length<graph.tangentCount)graph.tangents.push(null);graph.tangents.length=graph.tangentCount;
  while(graph.tangentLinks.length<graph.tangentCount)graph.tangentLinks.push(0);graph.tangentLinks.length=graph.tangentCount;return id;
 }
+export{allocateTangent as nativeGraphAllocateTangent};
 const delta=(a,b)=>b.map((value,axis)=>sub(f(value),f(a[axis])));
 function smooth(current,next){
  const a=f(Math.sqrt(add(add(mul(current[0],current[0]),mul(current[1],current[1])),mul(current[2],current[2])))),b=f(Math.sqrt(add(add(mul(next[0],next[0]),mul(next[2],next[2])),mul(next[1],next[1])))),average=current.map((value,axis)=>mul(add(next[axis],value),.5)),size=f(Math.sqrt(add(add(mul(average[2],average[2]),mul(average[1],average[1])),mul(average[0],average[0]))));

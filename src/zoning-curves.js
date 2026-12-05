@@ -30,7 +30,9 @@ function bounds(controls){
 }
 export function splitNativeZoningCurve(controls){return half(curve(controls));}
 export function nativeZoningCurveBounds(controls){return bounds(curve(controls));}
-export function nativeZoningCurveLength(controls,tolerance=.001){
+// Preserve the arithmetic return before an enclosing native caller stores
+// it as Float. 00611180 subtracts the old Float length before that store.
+export function nativeZoningCurveLengthReturn(controls,tolerance=.001){
   if(!finite(tolerance)||f(tolerance)<=0)throw Error('Invalid native zoning curve tolerance');
   tolerance=f(tolerance);let visited=0;
   const length=(controls,depth)=>{
@@ -43,8 +45,9 @@ export function nativeZoningCurveLength(controls,tolerance=.001){
     // remains in the x87 return stack until added to that saved value.
     return f(length(right,depth+1))+length(left,depth+1);
   };
-  return f(length(curve(controls),0));
+  return length(curve(controls),0);
 }
+export function nativeZoningCurveLength(controls,tolerance=.001){return f(nativeZoningCurveLengthReturn(controls,tolerance));}
 export function offsetNativeZoningCurve(controls,distance){
   const source=curve(controls);
   if(!finite(distance))throw Error('Invalid native zoning curve offset');
