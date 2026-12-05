@@ -36,6 +36,8 @@ MENUS={
     0x47190ad4: 'Sewage',
     0x33fae703: 'Waste Disposal',
     0xa0eed2d1: 'Waste Disposal',
+    0x9efae1f4: 'Fire',
+    0x8577904a: 'Police',
 }
 
 

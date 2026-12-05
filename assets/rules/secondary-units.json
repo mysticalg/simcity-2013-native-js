@@ -491,6 +491,36 @@
           "connected": true
         }
       ]
+    },
+    "1d98bf36-1d98bf36": {
+      "unitId": "1d98bf36",
+      "secondary": []
+    },
+    "a6b04f92-8b551044": {
+      "unitId": "a6b04f92",
+      "secondary": [
+        {
+          "unitId": "1d98bf36",
+          "key": [
+            496549686,
+            0,
+            0
+          ],
+          "offset": [
+            65.0,
+            14.0,
+            0.0
+          ],
+          "angle": 0.0,
+          "rotation": null,
+          "chance": 1.0,
+          "connected": true
+        }
+      ]
+    },
+    "b40cd52c-b40cd52c": {
+      "unitId": "b40cd52c",
+      "secondary": []
     }
   },
   "sources": {
@@ -933,6 +963,22 @@
     "00b1b104:40e0c000:a16fc27f": {
       "package": "SimCity-Scripts_287520926.package",
       "sha256": "4bc6ea68bf93fa31b1ec7923a624439c4d0f82a471ee6c215cf20640a1797676"
+    },
+    "00b1b104:48e0c000:500dfac0": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "3ce7401744c27ccb05e9f05b9bdf2a766be79dc9d3a1042fa2f9ca98e009d0c8"
+    },
+    "00b1b104:40e0c000:1d98bf36": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "e3af35d3207e956a78d503518befd65c6c52148d9bdbe072d53fbada74ce8a5a"
+    },
+    "00b1b104:40e0c000:a6b04f92": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "c271fef3f0e6dc7282c3a7ffa1c017df79b2dbf005b72e3a9023db61540d3ec8"
+    },
+    "00b1b104:40e0c000:b40cd52c": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "51b20619f7880a354ea11864fe2120030a1293c8860c286d3e4948725f4b7c9e"
     }
   },
   "limitations": [

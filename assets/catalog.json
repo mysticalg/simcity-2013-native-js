@@ -7100,5 +7100,158 @@
     "buildCost": 111000.0,
     "upkeep": 700.0,
     "nativeMenu": "a0eed2d1"
+  },
+  {
+    "id": "1d98bf36-1d98bf36",
+    "unitId": "1d98bf36",
+    "name": "Large Fire Station attached unit",
+    "category": "module",
+    "model": "models/1d98bf36.json",
+    "modelId": "1d98bf36",
+    "size": [
+      16.0,
+      64.0
+    ],
+    "props": {
+      "0a8a41da": 15000.0,
+      "09ae19d7": 400.0,
+      "0a7917c3": 6.0,
+      "0a7917cb": 6.0,
+      "0b88904e": 5.0,
+      "0afb9882": 72.0,
+      "0c09da65": 5.0,
+      "0c09da6a": 72.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          -10.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Fire",
+    "attachments": [],
+    "buildCost": 15000.0,
+    "upkeep": 400.0
+  },
+  {
+    "id": "a6b04f92-8b551044",
+    "unitId": "a6b04f92",
+    "name": "Large Fire Station",
+    "category": "civic",
+    "model": "models/8b551044.json",
+    "modelId": "8b551044",
+    "size": [
+      192.0,
+      96.0
+    ],
+    "props": {
+      "0a8a41da": 70000.0,
+      "09ae19d7": 1300.0,
+      "0a7917c3": 86.0,
+      "0a7917cb": 86.0,
+      "0b88904e": 414.0,
+      "0afb9882": 72.0,
+      "0c09da65": 414.0,
+      "0c09da6a": 72.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          -8.0,
+          -4.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Fire",
+    "attachments": [
+      "1d98bf36-1d98bf36"
+    ],
+    "thumbnail": "ui/plops/a6b04f92.png",
+    "buildCost": 85000.0,
+    "upkeep": 1700.0,
+    "nativeMenu": "9efae1f4"
+  },
+  {
+    "id": "b40cd52c-b40cd52c",
+    "unitId": "b40cd52c",
+    "name": "Police Precinct",
+    "category": "civic",
+    "model": "models/b40cd52c.json",
+    "modelId": "b40cd52c",
+    "size": [
+      192.0,
+      96.0
+    ],
+    "props": {
+      "0a8a41da": 95000.0,
+      "09ae19d7": 1700.0,
+      "0a7917c3": 38.0,
+      "0a7917cb": 55.0,
+      "0b88904e": 1704.0,
+      "0afb9882": 72.0,
+      "0c09da65": 90.0,
+      "0c09da6a": 72.0
+    },
+    "propertyNames": {},
+    "placement": [
+      {
+        "flags": 14,
+        "unknown": null,
+        "matrix": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          10.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "lazy": true,
+    "addedBy": "civic-plops",
+    "buildGroup": "Police",
+    "attachments": [],
+    "thumbnail": "ui/plops/b40cd52c.png",
+    "buildCost": 95000.0,
+    "upkeep": 1700.0,
+    "nativeMenu": "8577904a"
   }
 ]

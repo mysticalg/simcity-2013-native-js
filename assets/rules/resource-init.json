@@ -152398,6 +152398,7081 @@
         "0ec733af": 1.0,
         "0ec733b1": 1.0
       }
+    },
+    "1d98bf36-1d98bf36": {
+      "unit": "1d98bf36",
+      "excludedBundles": [],
+      "layers": [
+        {
+          "bundle": null,
+          "core": true,
+          "declarations": [],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {}
+        },
+        {
+          "bundle": "1b26b735",
+          "core": false,
+          "declarations": [],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                541000581,
+                0,
+                0
+              ],
+              [
+                1793457204,
+                0,
+                0
+              ],
+              [
+                1810234788,
+                0,
+                0
+              ],
+              [
+                1843789967,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "a6fd95ee",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 3953979238,
+              "capacity": 100000,
+              "amount": 0
+            },
+            {
+              "resource": 1160234136,
+              "capacity": 100000,
+              "amount": 1
+            },
+            {
+              "resource": 4050174720,
+              "capacity": 100000,
+              "amount": 0
+            },
+            {
+              "resource": 737755855,
+              "capacity": 100000,
+              "amount": 0
+            },
+            {
+              "resource": 286660663,
+              "capacity": 100000,
+              "amount": 0
+            },
+            {
+              "resource": 569614675,
+              "capacity": 100000,
+              "amount": 0
+            },
+            {
+              "resource": 4010051515,
+              "capacity": 100000,
+              "amount": 0
+            },
+            {
+              "resource": 2233931319,
+              "capacity": 100000,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08327d52": [
+              [
+                128468587,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "44f5cf6c",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 1156960108,
+              "capacity": 1,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08327d49": [
+              [
+                1676012136,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "77612fd4",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 276811212,
+              "capacity": 1000000000,
+              "amount": 0
+            },
+            {
+              "resource": 815204315,
+              "capacity": 1,
+              "amount": 1
+            },
+            {
+              "resource": 3572642349,
+              "capacity": 1,
+              "amount": 1
+            },
+            {
+              "resource": 4227066323,
+              "capacity": 0,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [
+              {
+                "resource": 4227066323,
+                "property": 162404823,
+                "unitValue": 400.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              }
+            ],
+            "amount": [
+              {
+                "resource": 4227066323,
+                "property": 162404823,
+                "unitValue": 400.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              }
+            ]
+          },
+          "ruleRegistrations": {
+            "08080d58": [],
+            "08327d49": [
+              [
+                1536090292,
+                0,
+                0
+              ],
+              [
+                3574530744,
+                0,
+                0
+              ]
+            ],
+            "08327d4d": [
+              [
+                4198929331,
+                0,
+                0
+              ]
+            ],
+            "08327d52": [
+              [
+                3329163713,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "3575bfd4",
+          "core": false,
+          "declarations": [],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08327d49": [
+              [
+                3931011308,
+                0,
+                0
+              ]
+            ],
+            "08327d4d": [
+              [
+                4122753816,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "8086d38a",
+          "core": false,
+          "declarations": [],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {}
+        },
+        {
+          "bundle": "8ba6d35d",
+          "core": false,
+          "declarations": [],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08327d49": [
+              [
+                1750112685,
+                0,
+                0
+              ],
+              [
+                1750112684,
+                0,
+                0
+              ],
+              [
+                159505153,
+                0,
+                0
+              ],
+              [
+                159505152,
+                0,
+                0
+              ],
+              [
+                4288819149,
+                0,
+                0
+              ],
+              [
+                4288819148,
+                0,
+                0
+              ],
+              [
+                218685785,
+                0,
+                0
+              ],
+              [
+                218685784,
+                0,
+                0
+              ]
+            ],
+            "08327d4d": [
+              [
+                3776951206,
+                0,
+                0
+              ],
+              [
+                3776951207,
+                0,
+                0
+              ],
+              [
+                1418576714,
+                0,
+                0
+              ],
+              [
+                1418576715,
+                0,
+                0
+              ],
+              [
+                2372649856,
+                0,
+                0
+              ],
+              [
+                2372649857,
+                0,
+                0
+              ],
+              [
+                1856138108,
+                0,
+                0
+              ],
+              [
+                1856138109,
+                0,
+                0
+              ],
+              [
+                267231198,
+                0,
+                0
+              ],
+              [
+                267231199,
+                0,
+                0
+              ]
+            ],
+            "08327d52": [
+              [
+                2540346940,
+                0,
+                0
+              ],
+              [
+                3646487225,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "a6367625",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 2788587045,
+              "capacity": 1,
+              "amount": 1
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [
+              {
+                "resource": 2788587045,
+                "property": 213980357,
+                "unitValue": null,
+                "unitValueIsFloat": false,
+                "multiplier": 1.0
+              }
+            ],
+            "amount": [
+              {
+                "resource": 2788587045,
+                "property": 213980357,
+                "unitValue": null,
+                "unitValueIsFloat": false,
+                "multiplier": 1.0
+              }
+            ]
+          },
+          "ruleRegistrations": {}
+        },
+        {
+          "bundle": "4a42f50e",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 4093739037,
+              "capacity": 3,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {}
+        },
+        {
+          "bundle": "e7690450",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 345525355,
+              "capacity": 10,
+              "amount": 0
+            },
+            {
+              "resource": 345525354,
+              "capacity": 10,
+              "amount": 0
+            },
+            {
+              "resource": 345525353,
+              "capacity": 10,
+              "amount": 0
+            },
+            {
+              "resource": 345525352,
+              "capacity": 10,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [
+              {
+                "resource": 345525355,
+                "property": 246117808,
+                "unitValue": null,
+                "unitValueIsFloat": false,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 345525354,
+                "property": 246117809,
+                "unitValue": null,
+                "unitValueIsFloat": false,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 345525353,
+                "property": 246117810,
+                "unitValue": null,
+                "unitValueIsFloat": false,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 345525352,
+                "property": 246117811,
+                "unitValue": null,
+                "unitValueIsFloat": false,
+                "multiplier": 1.0
+              }
+            ],
+            "amount": [
+              {
+                "resource": 345525355,
+                "property": 231847136,
+                "unitValue": 10.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 345525354,
+                "property": 231847137,
+                "unitValue": 10.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 345525353,
+                "property": 231847138,
+                "unitValue": 10.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 345525352,
+                "property": 231847139,
+                "unitValue": 10.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              }
+            ]
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                651465774,
+                0,
+                0
+              ],
+              [
+                651465775,
+                0,
+                0
+              ],
+              [
+                651465772,
+                0,
+                0
+              ],
+              [
+                651465773,
+                0,
+                0
+              ]
+            ],
+            "08327d49": [
+              [
+                3686246587,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "ff3a51ed",
+          "core": false,
+          "declarations": [],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08327d48": [
+              [
+                2017718488,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "ea2b32bb",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 1158355401,
+              "capacity": 5,
+              "amount": 5
+            },
+            {
+              "resource": 1935265893,
+              "capacity": 1,
+              "amount": 1
+            },
+            {
+              "resource": 2391494160,
+              "capacity": 10,
+              "amount": 0
+            },
+            {
+              "resource": 2364168533,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 2285470215,
+              "capacity": 0,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [
+              {
+                "resource": 2391494160,
+                "property": 201972384,
+                "unitValue": 15.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 1158355401,
+                "property": 201972402,
+                "unitValue": 15.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 1935265893,
+                "property": 193499214,
+                "unitValue": 5.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2285470215,
+                "property": 193499214,
+                "unitValue": 5.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              }
+            ],
+            "amount": [
+              {
+                "resource": 2391494160,
+                "property": 201972384,
+                "unitValue": 15.0,
+                "unitValueIsFloat": true,
+                "multiplier": 0.0
+              },
+              {
+                "resource": 1158355401,
+                "property": 201972402,
+                "unitValue": 15.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 1935265893,
+                "property": 193499214,
+                "unitValue": 5.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2285470215,
+                "property": 193499214,
+                "unitValue": 5.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              }
+            ]
+          },
+          "ruleRegistrations": {
+            "08080d58": [],
+            "08327d49": [
+              [
+                276896371,
+                0,
+                0
+              ]
+            ],
+            "08327d4c": [
+              [
+                2214421250,
+                0,
+                0
+              ]
+            ],
+            "08327d4d": [
+              [
+                2214421250,
+                0,
+                0
+              ]
+            ],
+            "08327d52": [
+              [
+                93210613,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "4922a3a5",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 3144304719,
+              "capacity": 3,
+              "amount": 3
+            },
+            {
+              "resource": 336686831,
+              "capacity": 1,
+              "amount": 1
+            },
+            {
+              "resource": 2654748154,
+              "capacity": 10,
+              "amount": 0
+            },
+            {
+              "resource": 760220921,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 3460700677,
+              "capacity": 0,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [
+              {
+                "resource": 2654748154,
+                "property": 201972314,
+                "unitValue": 15.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 3144304719,
+                "property": 201972334,
+                "unitValue": 15.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 336686831,
+                "property": 201972325,
+                "unitValue": 5.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 3460700677,
+                "property": 201972325,
+                "unitValue": 5.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              }
+            ],
+            "amount": [
+              {
+                "resource": 2654748154,
+                "property": 201972314,
+                "unitValue": 15.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 3144304719,
+                "property": 201972334,
+                "unitValue": 15.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 336686831,
+                "property": 201972325,
+                "unitValue": 5.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 3460700677,
+                "property": 201972325,
+                "unitValue": 5.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              }
+            ]
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                193584594,
+                0,
+                0
+              ]
+            ],
+            "08327d49": [
+              [
+                1105358163,
+                0,
+                0
+              ]
+            ],
+            "08327d4c": [
+              [
+                4235491930,
+                0,
+                0
+              ]
+            ],
+            "08327d4d": [
+              [
+                4235491930,
+                0,
+                0
+              ]
+            ],
+            "08327d52": [
+              [
+                4035709311,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "93074bca",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 2244186168,
+              "capacity": 1,
+              "amount": 1
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [
+              {
+                "resource": 2244186168,
+                "property": 198000198,
+                "unitValue": 5.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              }
+            ],
+            "amount": [
+              {
+                "resource": 2244186168,
+                "property": 198000198,
+                "unitValue": 5.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              }
+            ]
+          },
+          "ruleRegistrations": {}
+        },
+        {
+          "bundle": "2a2459b7",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 3880439877,
+              "capacity": 1,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08327d4d": [
+              [
+                832659678,
+                0,
+                0
+              ]
+            ],
+            "08327d53": [
+              [
+                3159861098,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "24d06689",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 928475780,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 2986189685,
+              "capacity": 1,
+              "amount": 1
+            },
+            {
+              "resource": 3561148385,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 2848601477,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 4119953992,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 4209529462,
+              "capacity": 1,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                3535853817,
+                0,
+                0
+              ],
+              [
+                3327091740,
+                0,
+                0
+              ],
+              [
+                3066406610,
+                0,
+                0
+              ],
+              [
+                3622639294,
+                0,
+                0
+              ],
+              [
+                1918783452,
+                0,
+                0
+              ],
+              [
+                3338690004,
+                0,
+                0
+              ],
+              [
+                1591034519,
+                0,
+                0
+              ],
+              [
+                1302350910,
+                0,
+                0
+              ],
+              [
+                16912449,
+                0,
+                0
+              ]
+            ],
+            "08327d48": [
+              [
+                1828583190,
+                0,
+                0
+              ]
+            ],
+            "08327d4d": [
+              [
+                3798971449,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "d98ace6f",
+          "core": false,
+          "declarations": [],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08327d49": [
+              [
+                2285615403,
+                0,
+                0
+              ],
+              [
+                3617478565,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "e3391e19",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 2048500291,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 3550749881,
+              "capacity": 10000,
+              "amount": 0
+            },
+            {
+              "resource": 3550749882,
+              "capacity": 10000,
+              "amount": 0
+            },
+            {
+              "resource": 3550749883,
+              "capacity": 10000,
+              "amount": 0
+            },
+            {
+              "resource": 133441365,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 133441366,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 133441367,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 606764013,
+              "capacity": 1,
+              "amount": 1
+            },
+            {
+              "resource": 533812918,
+              "capacity": 0,
+              "amount": 0
+            },
+            {
+              "resource": 2189352272,
+              "capacity": 80000,
+              "amount": 0
+            },
+            {
+              "resource": 1259784509,
+              "capacity": 3,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [
+              {
+                "resource": 533812918,
+                "property": 175708099,
+                "unitValue": 6.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 3550749881,
+                "property": 175708101,
+                "unitValue": 4.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 3550749882,
+                "property": 175708102,
+                "unitValue": 2.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 3550749883,
+                "property": 175708103,
+                "unitValue": 0.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 133441365,
+                "property": 239035817,
+                "unitValue": 2.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 133441366,
+                "property": 239035827,
+                "unitValue": 1.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 133441367,
+                "property": 239035828,
+                "unitValue": 0.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 606764013,
+                "property": 175708099,
+                "unitValue": 6.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              }
+            ],
+            "amount": [
+              {
+                "resource": 3550749881,
+                "property": 175708101,
+                "unitValue": 4.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 3550749882,
+                "property": 175708102,
+                "unitValue": 2.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 3550749883,
+                "property": 175708103,
+                "unitValue": 0.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 133441365,
+                "property": 239035817,
+                "unitValue": 2.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 133441366,
+                "property": 239035827,
+                "unitValue": 1.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 133441367,
+                "property": 239035828,
+                "unitValue": 0.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 606764013,
+                "property": 175708099,
+                "unitValue": 6.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              }
+            ]
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                1293989029,
+                0,
+                0
+              ],
+              [
+                4006907643,
+                0,
+                0
+              ],
+              [
+                1734949214,
+                0,
+                0
+              ],
+              [
+                99837369,
+                0,
+                0
+              ],
+              [
+                3980730362,
+                0,
+                0
+              ],
+              [
+                4001255807,
+                0,
+                0
+              ]
+            ],
+            "08327d49": [],
+            "08327d4b": [],
+            "08327d4c": [],
+            "08327d4d": [
+              [
+                3810302972,
+                0,
+                0
+              ],
+              [
+                4254306081,
+                0,
+                0
+              ],
+              [
+                2818440686,
+                0,
+                0
+              ]
+            ],
+            "08327d51": []
+          }
+        },
+        {
+          "bundle": "cb7cea90",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 3967031134,
+              "capacity": 5,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [
+              {
+                "resource": 3967031134,
+                "property": 218563373,
+                "unitValue": null,
+                "unitValueIsFloat": false,
+                "multiplier": 1.0
+              }
+            ],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                1984048383,
+                0,
+                0
+              ]
+            ],
+            "08327d4b": [],
+            "08327d4c": [],
+            "08327d4d": [],
+            "08327d52": []
+          }
+        },
+        {
+          "bundle": "9ddabab2",
+          "core": false,
+          "declarations": [],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {}
+        },
+        {
+          "bundle": "472644e9",
+          "core": false,
+          "declarations": [],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                248309534,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "8b7b1fcb",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 2461985119,
+              "capacity": 0,
+              "amount": 0
+            },
+            {
+              "resource": 2461985116,
+              "capacity": 1,
+              "amount": 1
+            },
+            {
+              "resource": 1664109457,
+              "capacity": 0,
+              "amount": 0
+            },
+            {
+              "resource": 941615453,
+              "capacity": 1,
+              "amount": 1
+            },
+            {
+              "resource": 96453849,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 2870658112,
+              "capacity": 6,
+              "amount": 6
+            },
+            {
+              "resource": 2692266120,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 2019336640,
+              "capacity": 100,
+              "amount": 100
+            },
+            {
+              "resource": 3560249318,
+              "capacity": 10000000,
+              "amount": 0
+            },
+            {
+              "resource": 4249512003,
+              "capacity": 10000000,
+              "amount": 0
+            },
+            {
+              "resource": 3888681899,
+              "capacity": 10000000,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                2357744235,
+                0,
+                0
+              ]
+            ],
+            "08327d49": [
+              [
+                58423429,
+                0,
+                0
+              ],
+              [
+                2419316291,
+                0,
+                0
+              ],
+              [
+                2624147369,
+                0,
+                0
+              ]
+            ],
+            "08327d4d": [
+              [
+                3221773308,
+                0,
+                0
+              ],
+              [
+                3345253622,
+                0,
+                0
+              ],
+              [
+                2776535837,
+                0,
+                0
+              ]
+            ],
+            "08327d51": [
+              [
+                3786977903,
+                0,
+                0
+              ],
+              [
+                755178238,
+                0,
+                0
+              ],
+              [
+                2439245370,
+                0,
+                0
+              ]
+            ],
+            "08327d52": [
+              [
+                2697672755,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "9a1bfb2f",
+          "core": false,
+          "declarations": [],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {}
+        }
+      ],
+      "floatProperties": {
+        "07e0ad20": 1.0,
+        "07e0ad21": 1.0,
+        "09486fc0": 2.0,
+        "09486fc1": 4.0,
+        "09486fc2": 8.0,
+        "09486fc3": 32.0,
+        "0a7917c8": 1.0,
+        "0a7917cb": 6.0,
+        "0a7917cd": 1.0,
+        "0a7bb620": 999.0,
+        "0a7bb621": 9999.0,
+        "0b4f8ecc": 1.0,
+        "0b4f8ed1": 9.0,
+        "0b4f8ed2": 999.0,
+        "0b4f8ed4": 1.0,
+        "0b70c8c1": 1.0,
+        "0b70caa2": 10.0,
+        "0be225a0": 1000.0,
+        "0be3ad6a": 0.0,
+        "0c10838c": 90.0,
+        "0c10838e": 0.5,
+        "0c12c537": 0.20000000298023224,
+        "0c3e9e9d": 1.0,
+        "0c3e9e9e": 1.0,
+        "0c413532": 5.0,
+        "0c413533": 1.0,
+        "0c450089": 5.0,
+        "0c45008a": 5.0,
+        "0c46924b": 5.0,
+        "0cc8be20": 20.0,
+        "0cc8be66": 1.0,
+        "0cd8b8cd": 3.0,
+        "0da789fb": 20.0,
+        "0e127533": 0.20000000298023224,
+        "0e3f65a9": 2.0,
+        "0e3f65b3": 1.0,
+        "0e3f65b4": 0.0,
+        "0ebdb883": 1.0,
+        "0afb9882": 72.0,
+        "0afb9886": 50.0,
+        "0b88904e": 5.0,
+        "0bb42829": 1.0,
+        "0bcd3e46": 5.0,
+        "0be225a2": 99.0,
+        "0be225a3": 99.0,
+        "0be225a4": 99.0,
+        "0bf46dd7": 15.0,
+        "0c09da5a": 15.0,
+        "0c09da61": 0.0,
+        "0c09da65": 5.0,
+        "0c09da6a": 72.0,
+        "0c09da6e": 15.0,
+        "0c09daa0": 15.0,
+        "0c09daa6": 0.0,
+        "0c09dab2": 15.0,
+        "0c216562": 5.0,
+        "0c579cfa": 139.0,
+        "0d9bdb7f": 0.009999999776482582,
+        "0dd1b4e0": 10.0,
+        "0dd1b4e1": 10.0,
+        "0dd1b4e2": 10.0,
+        "0dd1b4e3": 10.0,
+        "0c817b98": 0.0,
+        "09ae19d7": 400.0,
+        "0a7917c3": 6.0,
+        "0a7917c5": 4.0,
+        "0a7917c6": 2.0,
+        "0a7917c7": 0.0,
+        "0a7bb62c": 1.0,
+        "0a8a41da": 15000.0,
+        "0e7c01a7": 2.0,
+        "0e7c01c3": 1.0,
+        "0e7c01c6": 0.0,
+        "0ecaeed4": 70.0
+      }
+    },
+    "a6b04f92-8b551044": {
+      "unit": "a6b04f92",
+      "excludedBundles": [
+        "f90c8a94"
+      ],
+      "layers": [
+        {
+          "bundle": null,
+          "core": true,
+          "declarations": [],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {}
+        },
+        {
+          "bundle": "1b26b735",
+          "core": false,
+          "declarations": [],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                541000581,
+                0,
+                0
+              ],
+              [
+                1793457204,
+                0,
+                0
+              ],
+              [
+                1810234788,
+                0,
+                0
+              ],
+              [
+                1843789967,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "a6fd95ee",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 3953979238,
+              "capacity": 100000,
+              "amount": 0
+            },
+            {
+              "resource": 1160234136,
+              "capacity": 100000,
+              "amount": 1
+            },
+            {
+              "resource": 4050174720,
+              "capacity": 100000,
+              "amount": 0
+            },
+            {
+              "resource": 737755855,
+              "capacity": 100000,
+              "amount": 0
+            },
+            {
+              "resource": 286660663,
+              "capacity": 100000,
+              "amount": 0
+            },
+            {
+              "resource": 569614675,
+              "capacity": 100000,
+              "amount": 0
+            },
+            {
+              "resource": 4010051515,
+              "capacity": 100000,
+              "amount": 0
+            },
+            {
+              "resource": 2233931319,
+              "capacity": 100000,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08327d52": [
+              [
+                128468587,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "44f5cf6c",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 1156960108,
+              "capacity": 1,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08327d49": [
+              [
+                1676012136,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "77612fd4",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 276811212,
+              "capacity": 1000000000,
+              "amount": 0
+            },
+            {
+              "resource": 815204315,
+              "capacity": 1,
+              "amount": 1
+            },
+            {
+              "resource": 3572642349,
+              "capacity": 1,
+              "amount": 1
+            },
+            {
+              "resource": 4227066323,
+              "capacity": 0,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [
+              {
+                "resource": 4227066323,
+                "property": 162404823,
+                "unitValue": 1300.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              }
+            ],
+            "amount": [
+              {
+                "resource": 4227066323,
+                "property": 162404823,
+                "unitValue": 1300.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              }
+            ]
+          },
+          "ruleRegistrations": {
+            "08080d58": [],
+            "08327d49": [
+              [
+                1536090292,
+                0,
+                0
+              ],
+              [
+                3574530744,
+                0,
+                0
+              ]
+            ],
+            "08327d4d": [
+              [
+                4198929331,
+                0,
+                0
+              ]
+            ],
+            "08327d52": [
+              [
+                3329163713,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "3575bfd4",
+          "core": false,
+          "declarations": [],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08327d49": [
+              [
+                3931011308,
+                0,
+                0
+              ]
+            ],
+            "08327d4d": [
+              [
+                4122753816,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "8086d38a",
+          "core": false,
+          "declarations": [],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {}
+        },
+        {
+          "bundle": "8ba6d35d",
+          "core": false,
+          "declarations": [],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08327d49": [
+              [
+                1750112685,
+                0,
+                0
+              ],
+              [
+                1750112684,
+                0,
+                0
+              ],
+              [
+                159505153,
+                0,
+                0
+              ],
+              [
+                159505152,
+                0,
+                0
+              ],
+              [
+                4288819149,
+                0,
+                0
+              ],
+              [
+                4288819148,
+                0,
+                0
+              ],
+              [
+                218685785,
+                0,
+                0
+              ],
+              [
+                218685784,
+                0,
+                0
+              ]
+            ],
+            "08327d4d": [
+              [
+                3776951206,
+                0,
+                0
+              ],
+              [
+                3776951207,
+                0,
+                0
+              ],
+              [
+                1418576714,
+                0,
+                0
+              ],
+              [
+                1418576715,
+                0,
+                0
+              ],
+              [
+                2372649856,
+                0,
+                0
+              ],
+              [
+                2372649857,
+                0,
+                0
+              ],
+              [
+                1856138108,
+                0,
+                0
+              ],
+              [
+                1856138109,
+                0,
+                0
+              ],
+              [
+                267231198,
+                0,
+                0
+              ],
+              [
+                267231199,
+                0,
+                0
+              ]
+            ],
+            "08327d52": [
+              [
+                2540346940,
+                0,
+                0
+              ],
+              [
+                3646487225,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "a6367625",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 2788587045,
+              "capacity": 1,
+              "amount": 1
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [
+              {
+                "resource": 2788587045,
+                "property": 213980357,
+                "unitValue": null,
+                "unitValueIsFloat": false,
+                "multiplier": 1.0
+              }
+            ],
+            "amount": [
+              {
+                "resource": 2788587045,
+                "property": 213980357,
+                "unitValue": null,
+                "unitValueIsFloat": false,
+                "multiplier": 1.0
+              }
+            ]
+          },
+          "ruleRegistrations": {}
+        },
+        {
+          "bundle": "4a42f50e",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 4093739037,
+              "capacity": 3,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {}
+        },
+        {
+          "bundle": "e7690450",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 345525355,
+              "capacity": 10,
+              "amount": 0
+            },
+            {
+              "resource": 345525354,
+              "capacity": 10,
+              "amount": 0
+            },
+            {
+              "resource": 345525353,
+              "capacity": 10,
+              "amount": 0
+            },
+            {
+              "resource": 345525352,
+              "capacity": 10,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [
+              {
+                "resource": 345525355,
+                "property": 246117808,
+                "unitValue": null,
+                "unitValueIsFloat": false,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 345525354,
+                "property": 246117809,
+                "unitValue": null,
+                "unitValueIsFloat": false,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 345525353,
+                "property": 246117810,
+                "unitValue": null,
+                "unitValueIsFloat": false,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 345525352,
+                "property": 246117811,
+                "unitValue": null,
+                "unitValueIsFloat": false,
+                "multiplier": 1.0
+              }
+            ],
+            "amount": [
+              {
+                "resource": 345525355,
+                "property": 231847136,
+                "unitValue": 10.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 345525354,
+                "property": 231847137,
+                "unitValue": 10.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 345525353,
+                "property": 231847138,
+                "unitValue": 10.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 345525352,
+                "property": 231847139,
+                "unitValue": 10.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              }
+            ]
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                651465774,
+                0,
+                0
+              ],
+              [
+                651465775,
+                0,
+                0
+              ],
+              [
+                651465772,
+                0,
+                0
+              ],
+              [
+                651465773,
+                0,
+                0
+              ]
+            ],
+            "08327d49": [
+              [
+                3686246587,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "ff3a51ed",
+          "core": false,
+          "declarations": [],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08327d48": [
+              [
+                2017718488,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "4cf9b596",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 928475780,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 754824877,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 2986189685,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 2874828799,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 2098293146,
+              "capacity": 100,
+              "amount": 100
+            },
+            {
+              "resource": 2098293145,
+              "capacity": 100,
+              "amount": 100
+            },
+            {
+              "resource": 2098293144,
+              "capacity": 100,
+              "amount": 100
+            },
+            {
+              "resource": 2098293151,
+              "capacity": 100,
+              "amount": 100
+            },
+            {
+              "resource": 2098293150,
+              "capacity": 100,
+              "amount": 100
+            },
+            {
+              "resource": 2098293149,
+              "capacity": 100,
+              "amount": 100
+            },
+            {
+              "resource": 2098293148,
+              "capacity": 100,
+              "amount": 100
+            },
+            {
+              "resource": 2098293139,
+              "capacity": 100,
+              "amount": 100
+            },
+            {
+              "resource": 2098293138,
+              "capacity": 100,
+              "amount": 100
+            },
+            {
+              "resource": 2087271774,
+              "capacity": 100,
+              "amount": 100
+            },
+            {
+              "resource": 2087271775,
+              "capacity": 100,
+              "amount": 100
+            },
+            {
+              "resource": 2087271772,
+              "capacity": 100,
+              "amount": 100
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [
+              {
+                "resource": 928475780,
+                "property": 214482464,
+                "unitValue": 20.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2874828799,
+                "property": 214482464,
+                "unitValue": 20.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 754824877,
+                "property": 214482464,
+                "unitValue": 20.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2098293146,
+                "property": 214482513,
+                "unitValue": 4.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2098293145,
+                "property": 214482514,
+                "unitValue": 1.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2098293144,
+                "property": 214482515,
+                "unitValue": 1.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2098293151,
+                "property": 214482516,
+                "unitValue": 4.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2098293150,
+                "property": 214482517,
+                "unitValue": 4.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2098293149,
+                "property": 214482518,
+                "unitValue": 4.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2098293148,
+                "property": 214482519,
+                "unitValue": 2.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2098293139,
+                "property": 214482520,
+                "unitValue": 1.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2098293138,
+                "property": 214482521,
+                "unitValue": 1.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2087271774,
+                "property": 214482522,
+                "unitValue": null,
+                "unitValueIsFloat": false,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2087271775,
+                "property": 214482523,
+                "unitValue": null,
+                "unitValueIsFloat": false,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2087271772,
+                "property": 214482524,
+                "unitValue": null,
+                "unitValueIsFloat": false,
+                "multiplier": 1.0
+              }
+            ],
+            "amount": [
+              {
+                "resource": 928475780,
+                "property": 214482464,
+                "unitValue": 20.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2874828799,
+                "property": 214482464,
+                "unitValue": 20.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2098293146,
+                "property": 214482513,
+                "unitValue": 4.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2098293145,
+                "property": 214482514,
+                "unitValue": 1.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2098293144,
+                "property": 214482515,
+                "unitValue": 1.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2098293151,
+                "property": 214482516,
+                "unitValue": 4.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2098293150,
+                "property": 214482517,
+                "unitValue": 4.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2098293149,
+                "property": 214482518,
+                "unitValue": 4.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2098293148,
+                "property": 214482519,
+                "unitValue": 2.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2098293139,
+                "property": 214482520,
+                "unitValue": 1.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2098293138,
+                "property": 214482521,
+                "unitValue": 1.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2087271774,
+                "property": 214482522,
+                "unitValue": null,
+                "unitValueIsFloat": false,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2087271775,
+                "property": 214482523,
+                "unitValue": null,
+                "unitValueIsFloat": false,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2087271772,
+                "property": 214482524,
+                "unitValue": null,
+                "unitValueIsFloat": false,
+                "multiplier": 1.0
+              }
+            ]
+          },
+          "ruleRegistrations": {
+            "08080d58": [],
+            "08327d48": [],
+            "08327d49": [
+              [
+                2285615403,
+                0,
+                0
+              ],
+              [
+                2108300358,
+                0,
+                0
+              ]
+            ],
+            "08327d4d": [],
+            "08327d51": []
+          }
+        },
+        {
+          "bundle": "d7c62954",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 2092055118,
+              "capacity": 20,
+              "amount": 0
+            },
+            {
+              "resource": 551108766,
+              "capacity": 20,
+              "amount": 0
+            },
+            {
+              "resource": 1422559728,
+              "capacity": 3,
+              "amount": 0
+            },
+            {
+              "resource": 1191146176,
+              "capacity": 3,
+              "amount": 0
+            },
+            {
+              "resource": 790658411,
+              "capacity": 3,
+              "amount": 0
+            },
+            {
+              "resource": 3512626263,
+              "capacity": 3,
+              "amount": 0
+            },
+            {
+              "resource": 1106931561,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 4008069733,
+              "capacity": 10,
+              "amount": 0
+            },
+            {
+              "resource": 3504198833,
+              "capacity": 10,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [
+              {
+                "resource": 2092055118,
+                "property": 200568279,
+                "unitValue": 600.0,
+                "unitValueIsFloat": true,
+                "multiplier": 10.0
+              },
+              {
+                "resource": 551108766,
+                "property": 200568279,
+                "unitValue": 600.0,
+                "unitValueIsFloat": true,
+                "multiplier": 10.0
+              },
+              {
+                "resource": 4008069733,
+                "property": 203515234,
+                "unitValue": 100.0,
+                "unitValueIsFloat": true,
+                "multiplier": 10.0
+              }
+            ],
+            "amount": [
+              {
+                "resource": 4008069733,
+                "property": 203515234,
+                "unitValue": 100.0,
+                "unitValueIsFloat": true,
+                "multiplier": 10.0
+              },
+              {
+                "resource": 3504198833,
+                "property": 203515237,
+                "unitValue": null,
+                "unitValueIsFloat": false,
+                "multiplier": 1.0
+              }
+            ]
+          },
+          "ruleRegistrations": {
+            "08327d4d": [
+              [
+                3267816679,
+                0,
+                0
+              ]
+            ],
+            "08327d52": [
+              [
+                1021762458,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "54ab8b16",
+          "core": false,
+          "declarations": [],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                2449799596,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "48939d96",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 2391494160,
+              "capacity": 10,
+              "amount": 0
+            },
+            {
+              "resource": 2285470215,
+              "capacity": 5,
+              "amount": 0
+            },
+            {
+              "resource": 2364168533,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 3073328857,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 1158355401,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 1935265893,
+              "capacity": 2147483647,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [
+              {
+                "resource": 2391494160,
+                "property": 201972384,
+                "unitValue": 1242.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2285470215,
+                "property": 193499214,
+                "unitValue": 414.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              }
+            ],
+            "amount": [
+              {
+                "resource": 2391494160,
+                "property": 201972384,
+                "unitValue": 1242.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2285470215,
+                "property": 193499214,
+                "unitValue": 414.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              }
+            ]
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                3575429452,
+                0,
+                0
+              ]
+            ],
+            "08327d49": [
+              [
+                3529738726,
+                0,
+                0
+              ]
+            ],
+            "08327d4d": [
+              [
+                130310938,
+                0,
+                0
+              ]
+            ],
+            "08327d52": [
+              [
+                450358682,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "825b4ca4",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 3144304719,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 336686831,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 2654748154,
+              "capacity": 10,
+              "amount": 0
+            },
+            {
+              "resource": 3460700677,
+              "capacity": 5,
+              "amount": 0
+            },
+            {
+              "resource": 760220921,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 4014979477,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 3310423430,
+              "capacity": 100,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [
+              {
+                "resource": 2654748154,
+                "property": 201972314,
+                "unitValue": 1242.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 3460700677,
+                "property": 201972325,
+                "unitValue": 414.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              }
+            ],
+            "amount": [
+              {
+                "resource": 2654748154,
+                "property": 201972314,
+                "unitValue": 1242.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 3460700677,
+                "property": 201972325,
+                "unitValue": 414.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              }
+            ]
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                3578759960,
+                0,
+                0
+              ]
+            ],
+            "08327d49": [
+              [
+                3494630902,
+                0,
+                0
+              ]
+            ],
+            "08327d4d": [
+              [
+                4289320326,
+                0,
+                0
+              ]
+            ],
+            "08327d52": [
+              [
+                3618432508,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "1b946073",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 3441286197,
+              "capacity": 10,
+              "amount": 0
+            },
+            {
+              "resource": 2244186168,
+              "capacity": 100000,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [
+              {
+                "resource": 3441286197,
+                "property": 184260742,
+                "unitValue": 4140.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              }
+            ],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                1269085637,
+                0,
+                0
+              ],
+              [
+                3681834515,
+                0,
+                0
+              ],
+              [
+                1972007705,
+                0,
+                0
+              ]
+            ],
+            "08327d51": [
+              [
+                4246070125,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "e447343a",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 4287126537,
+              "capacity": 1,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                1042494811,
+                0,
+                0
+              ]
+            ],
+            "08327d49": [
+              [
+                826771214,
+                0,
+                0
+              ],
+              [
+                2047238522,
+                0,
+                0
+              ],
+              [
+                1193497672,
+                0,
+                0
+              ]
+            ],
+            "08327d4d": [
+              [
+                800779460,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "dffa74fc",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 3416150199,
+              "capacity": 10000000,
+              "amount": 0
+            },
+            {
+              "resource": 3416150196,
+              "capacity": 10000000,
+              "amount": 0
+            },
+            {
+              "resource": 3416150197,
+              "capacity": 10000000,
+              "amount": 0
+            },
+            {
+              "resource": 721332855,
+              "capacity": 10000000,
+              "amount": 0
+            },
+            {
+              "resource": 2069247941,
+              "capacity": 100,
+              "amount": 0
+            },
+            {
+              "resource": 1731478930,
+              "capacity": 1000,
+              "amount": 0
+            },
+            {
+              "resource": 1832500170,
+              "capacity": 65535,
+              "amount": 0
+            },
+            {
+              "resource": 1639713344,
+              "capacity": 32768,
+              "amount": 0
+            },
+            {
+              "resource": 1390367256,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 3877225638,
+              "capacity": 100,
+              "amount": 0
+            },
+            {
+              "resource": 3439906669,
+              "capacity": 1,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                311213893,
+                0,
+                0
+              ],
+              [
+                2810653742,
+                0,
+                0
+              ],
+              [
+                1659033719,
+                0,
+                0
+              ],
+              [
+                2229325451,
+                0,
+                0
+              ],
+              [
+                2415023411,
+                0,
+                0
+              ],
+              [
+                1385965810,
+                0,
+                0
+              ],
+              [
+                3819760924,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "cde7d1e2",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 3004983673,
+              "capacity": 48,
+              "amount": 0
+            },
+            {
+              "resource": 1590521032,
+              "capacity": 1,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                991800414,
+                0,
+                0
+              ],
+              [
+                2557248933,
+                0,
+                0
+              ],
+              [
+                380989739,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "d0e7979f",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 3880439877,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 4182034904,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 2117976370,
+              "capacity": 1,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08327d4d": [
+              [
+                832659678,
+                0,
+                0
+              ],
+              [
+                2010535138,
+                0,
+                0
+              ]
+            ],
+            "08327d53": [
+              [
+                3159861098,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "406ccc43",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 4209529462,
+              "capacity": 1,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08327d48": [
+              [
+                1828583190,
+                0,
+                0
+              ]
+            ],
+            "08327d49": [
+              [
+                3933438717,
+                0,
+                0
+              ],
+              [
+                2698655736,
+                0,
+                0
+              ],
+              [
+                4059914991,
+                0,
+                0
+              ]
+            ],
+            "08327d4d": [
+              [
+                2459354761,
+                0,
+                0
+              ]
+            ],
+            "08327d53": [
+              [
+                2462782992,
+                0,
+                0
+              ],
+              [
+                2173291832,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "e0c02e1f",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 779278001,
+              "capacity": 2147483647,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08327d4d": [
+              [
+                4082292743,
+                0,
+                0
+              ]
+            ],
+            "08327d52": [
+              [
+                2260916335,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "30645625",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 2048500291,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 522146567,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 3756748107,
+              "capacity": 2,
+              "amount": 0
+            },
+            {
+              "resource": 4227153767,
+              "capacity": 10,
+              "amount": 1
+            },
+            {
+              "resource": 2662648619,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 599347003,
+              "capacity": 10,
+              "amount": 0
+            },
+            {
+              "resource": 3888252341,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 412728886,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 3862700019,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 3191055608,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 3320944259,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 1406504774,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 1825323535,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 1825323532,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 1825323533,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 2932523739,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 2932523736,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 2932523737,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 1627828683,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 1627828680,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 1627828681,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 3372671557,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 2320734974,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 897663655,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 2977109590,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 2977109589,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 2977109588,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 533812918,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 179625953,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 179625954,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 179625955,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 1521264844,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 1400428281,
+              "capacity": 10,
+              "amount": 0
+            },
+            {
+              "resource": 2110665105,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 2110665106,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 2110665107,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 3550749881,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 3550749882,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 3550749883,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 133441365,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 133441366,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 133441367,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 1824309080,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 1203691403,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 1203691400,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 1203691401,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 1421190854,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 4037890957,
+              "capacity": 0,
+              "amount": 0
+            },
+            {
+              "resource": 1259784509,
+              "capacity": 3,
+              "amount": 3
+            },
+            {
+              "resource": 3587072504,
+              "capacity": 0,
+              "amount": 1
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [
+              {
+                "resource": 1400428281,
+                "property": 175708104,
+                "unitValue": 18.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 1421190854,
+                "property": 175708104,
+                "unitValue": 18.0,
+                "unitValueIsFloat": true,
+                "multiplier": 3.0
+              },
+              {
+                "resource": 1203691403,
+                "property": 175708101,
+                "unitValue": 70.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 1203691400,
+                "property": 175708101,
+                "unitValue": 70.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 1203691401,
+                "property": 175708101,
+                "unitValue": 70.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              }
+            ],
+            "amount": [
+              {
+                "resource": 3550749881,
+                "property": 175708101,
+                "unitValue": 70.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 3550749882,
+                "property": 175708102,
+                "unitValue": 10.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 3550749883,
+                "property": 175708103,
+                "unitValue": 6.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 133441365,
+                "property": 239035817,
+                "unitValue": 20.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 133441366,
+                "property": 239035827,
+                "unitValue": 0.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 133441367,
+                "property": 239035828,
+                "unitValue": 0.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              }
+            ]
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                3939357491,
+                0,
+                0
+              ],
+              [
+                4145544527,
+                0,
+                0
+              ],
+              [
+                4066893082,
+                0,
+                0
+              ],
+              [
+                464208598,
+                0,
+                0
+              ],
+              [
+                4006907643,
+                0,
+                0
+              ],
+              [
+                1734949214,
+                0,
+                0
+              ]
+            ],
+            "08327d49": [
+              [
+                2285615403,
+                0,
+                0
+              ],
+              [
+                2118068536,
+                0,
+                0
+              ],
+              [
+                1475446533,
+                0,
+                0
+              ],
+              [
+                290540452,
+                0,
+                0
+              ],
+              [
+                509814237,
+                0,
+                0
+              ],
+              [
+                894819825,
+                0,
+                0
+              ]
+            ],
+            "08327d4d": [
+              [
+                1030338544,
+                0,
+                0
+              ],
+              [
+                2620509060,
+                0,
+                0
+              ]
+            ],
+            "08327d51": [
+              [
+                2134600913,
+                0,
+                0
+              ],
+              [
+                2134600914,
+                0,
+                0
+              ],
+              [
+                2134600915,
+                0,
+                0
+              ]
+            ],
+            "08327d52": [
+              [
+                3090941776,
+                0,
+                0
+              ],
+              [
+                3815917130,
+                0,
+                0
+              ],
+              [
+                89602902,
+                0,
+                0
+              ],
+              [
+                3369201386,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "b741fa37",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 2929271559,
+              "capacity": 1,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                1590182306,
+                0,
+                0
+              ],
+              [
+                1058792352,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "f236bb93",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 2798810003,
+              "capacity": 1,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                324193438,
+                0,
+                0
+              ],
+              [
+                4288816980,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "11d271cd",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 3967031134,
+              "capacity": 5,
+              "amount": 0
+            },
+            {
+              "resource": 504673986,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 1965608153,
+              "capacity": 3,
+              "amount": 0
+            },
+            {
+              "resource": 472412220,
+              "capacity": 3,
+              "amount": 0
+            },
+            {
+              "resource": 656078922,
+              "capacity": 10,
+              "amount": 0
+            },
+            {
+              "resource": 474313196,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 474313199,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 474313198,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 3812422354,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 247414773,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 2666610113,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 121739472,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 3679800745,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 1479544721,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 291106007,
+              "capacity": 3,
+              "amount": 0
+            },
+            {
+              "resource": 4123827660,
+              "capacity": 3,
+              "amount": 0
+            },
+            {
+              "resource": 576777595,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 3173879384,
+              "capacity": 20,
+              "amount": 0
+            },
+            {
+              "resource": 1792517440,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 121380966,
+              "capacity": 1,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [
+              {
+                "resource": 3967031134,
+                "property": 218563373,
+                "unitValue": null,
+                "unitValueIsFloat": false,
+                "multiplier": 1.0
+              }
+            ],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                1984048383,
+                0,
+                0
+              ],
+              [
+                1652072664,
+                0,
+                0
+              ],
+              [
+                3385613979,
+                0,
+                0
+              ],
+              [
+                2305130649,
+                0,
+                0
+              ],
+              [
+                143380794,
+                0,
+                0
+              ]
+            ],
+            "08327d4b": [],
+            "08327d4c": [],
+            "08327d4d": [
+              [
+                4125138917,
+                0,
+                0
+              ],
+              [
+                3277781621,
+                0,
+                0
+              ]
+            ],
+            "08327d52": [
+              [
+                2741073967,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "18ca40a1",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 3793237216,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 878884418,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 3771148900,
+              "capacity": 1,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                821031695,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "ee31e6b8",
+          "core": false,
+          "declarations": [],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08080d58": []
+          }
+        },
+        {
+          "bundle": "d9ea45d4",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 2161612526,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 2729153143,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 1875938919,
+              "capacity": 999999,
+              "amount": 0
+            },
+            {
+              "resource": 985751167,
+              "capacity": 300,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                16655892,
+                0,
+                0
+              ],
+              [
+                2102465889,
+                0,
+                0
+              ]
+            ],
+            "08327d52": [
+              [
+                3090941776,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "2b1e8f1d",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 1939332885,
+              "capacity": 1,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {}
+        },
+        {
+          "bundle": "8272746d",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 1721775719,
+              "capacity": 10000,
+              "amount": 0
+            },
+            {
+              "resource": 270930616,
+              "capacity": 6,
+              "amount": 0
+            },
+            {
+              "resource": 3502347711,
+              "capacity": 1,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [
+              {
+                "resource": 270930616,
+                "property": 234954041,
+                "unitValue": null,
+                "unitValueIsFloat": false,
+                "multiplier": 1.0
+              }
+            ],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                1907007803,
+                0,
+                0
+              ]
+            ],
+            "08327d52": [
+              [
+                110532893,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "6404fa6e",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 2850876900,
+              "capacity": 1,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {}
+        },
+        {
+          "bundle": "16761677",
+          "core": false,
+          "declarations": [],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {}
+        },
+        {
+          "bundle": "cc153ace",
+          "core": false,
+          "declarations": [],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {}
+        },
+        {
+          "bundle": "f9acfdfd",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 1349067133,
+              "capacity": 10000000,
+              "amount": 0
+            },
+            {
+              "resource": 3125239420,
+              "capacity": 10000000,
+              "amount": 0
+            },
+            {
+              "resource": 4224550078,
+              "capacity": 10000000,
+              "amount": 0
+            },
+            {
+              "resource": 3560249318,
+              "capacity": 10000000,
+              "amount": 0
+            },
+            {
+              "resource": 4249512003,
+              "capacity": 10000000,
+              "amount": 0
+            },
+            {
+              "resource": 3888681899,
+              "capacity": 10000000,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                1614522187,
+                0,
+                0
+              ]
+            ],
+            "08327d49": [
+              [
+                2271238740,
+                0,
+                0
+              ],
+              [
+                158683286,
+                0,
+                0
+              ],
+              [
+                2624147369,
+                0,
+                0
+              ]
+            ],
+            "08327d4d": [
+              [
+                280254925,
+                0,
+                0
+              ],
+              [
+                4037304295,
+                0,
+                0
+              ],
+              [
+                2776535837,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "472644e9",
+          "core": false,
+          "declarations": [],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                248309534,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "95573b5d",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 3207335970,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 306804435,
+              "capacity": 10000,
+              "amount": 0
+            },
+            {
+              "resource": 1939332885,
+              "capacity": 1,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {}
+        },
+        {
+          "bundle": "9a1bfb2f",
+          "core": false,
+          "declarations": [],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {}
+        }
+      ],
+      "floatProperties": {
+        "07e0ad20": 1.0,
+        "07e0ad21": 1.0,
+        "09486fc0": 2.0,
+        "09486fc1": 4.0,
+        "09486fc2": 8.0,
+        "09486fc3": 16.0,
+        "0a7917c8": 18.0,
+        "0a7917cb": 86.0,
+        "0a7917cd": 1.0,
+        "0a7bb620": 999.0,
+        "0a7bb621": 9999.0,
+        "0b4f8ecc": 1.0,
+        "0b4f8ed1": 9.0,
+        "0b4f8ed2": 999.0,
+        "0b4f8ed4": 1.0,
+        "0b70c8c1": 1.0,
+        "0b70caa2": 10.0,
+        "0be225a0": 1000.0,
+        "0be3ad6a": 0.0,
+        "0c10838c": 90.0,
+        "0c10838e": 0.5,
+        "0c12c537": 0.20000000298023224,
+        "0c3e9e9d": 1.0,
+        "0c3e9e9e": 1.0,
+        "0c413532": 5.0,
+        "0c413533": 1.0,
+        "0c450089": 5.0,
+        "0c45008a": 5.0,
+        "0c46924b": 5.0,
+        "0cc8be20": 20.0,
+        "0cc8be66": 0.0,
+        "0cd8b8cd": 3.0,
+        "0da789fb": 20.0,
+        "0e127533": 0.20000000298023224,
+        "0e3f65a9": 20.0,
+        "0e3f65b3": 0.0,
+        "0e3f65b4": 0.0,
+        "0ebdb883": 1.0,
+        "0afb9882": 72.0,
+        "0afb9886": 4140.0,
+        "0b88904e": 414.0,
+        "0bb42829": 1.0,
+        "0bcd3e46": 414.0,
+        "0be225a2": 99.0,
+        "0be225a3": 99.0,
+        "0be225a4": 99.0,
+        "0bf46dd7": 600.0,
+        "0c09da5a": 1242.0,
+        "0c09da61": 0.0,
+        "0c09da65": 414.0,
+        "0c09da6a": 72.0,
+        "0c09da6e": 1242.0,
+        "0c09daa0": 1242.0,
+        "0c09daa6": 0.0,
+        "0c09dab2": 1242.0,
+        "0c216562": 100.0,
+        "0c579cfa": 624000.0,
+        "0d9bdb7f": 0.02500000037252903,
+        "0dd1b4e0": 10.0,
+        "0dd1b4e1": 10.0,
+        "0dd1b4e2": 10.0,
+        "0dd1b4e3": 10.0,
+        "0bd28085": 72.0,
+        "0e0c1481": 13000.0,
+        "0c817b98": 0.0,
+        "09ae19d7": 1300.0,
+        "0a7917c3": 86.0,
+        "0a7917c5": 70.0,
+        "0a7917c6": 10.0,
+        "0a7917c7": 6.0,
+        "0a7bb62c": 1.0,
+        "0a8a41da": 70000.0,
+        "0bf5d2e4": 1.0,
+        "0cc8be51": 4.0,
+        "0cc8be52": 1.0,
+        "0cc8be53": 1.0,
+        "0cc8be54": 4.0,
+        "0cc8be55": 4.0,
+        "0cc8be56": 4.0,
+        "0cc8be57": 2.0,
+        "0cc8be58": 1.0,
+        "0cc8be59": 1.0,
+        "0d7b1448": 0.11999999731779099,
+        "0d7b1449": 0.30000001192092896,
+        "0d7b144a": 0.5,
+        "0d7b144b": 1.0,
+        "0dc1db43": 10.0,
+        "0dc1db45": 6.0,
+        "0dc1db5b": 50.0,
+        "0dc1db5c": 10.0,
+        "0dc1db5d": 64.0,
+        "0e585ae0": 500.0,
+        "0e585b00": 500.0,
+        "0ecaeb00": 6.0,
+        "b0221d00": 50.0,
+        "b7760e4c": 5.0
+      }
+    },
+    "b40cd52c-b40cd52c": {
+      "unit": "b40cd52c",
+      "excludedBundles": [
+        "11d271cd",
+        "18ca40a1",
+        "8272746d",
+        "f90c8a94"
+      ],
+      "layers": [
+        {
+          "bundle": null,
+          "core": true,
+          "declarations": [],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {}
+        },
+        {
+          "bundle": "1b26b735",
+          "core": false,
+          "declarations": [],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                541000581,
+                0,
+                0
+              ],
+              [
+                1793457204,
+                0,
+                0
+              ],
+              [
+                1810234788,
+                0,
+                0
+              ],
+              [
+                1843789967,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "a6fd95ee",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 3953979238,
+              "capacity": 100000,
+              "amount": 0
+            },
+            {
+              "resource": 1160234136,
+              "capacity": 100000,
+              "amount": 1
+            },
+            {
+              "resource": 4050174720,
+              "capacity": 100000,
+              "amount": 0
+            },
+            {
+              "resource": 737755855,
+              "capacity": 100000,
+              "amount": 0
+            },
+            {
+              "resource": 286660663,
+              "capacity": 100000,
+              "amount": 0
+            },
+            {
+              "resource": 569614675,
+              "capacity": 100000,
+              "amount": 0
+            },
+            {
+              "resource": 4010051515,
+              "capacity": 100000,
+              "amount": 0
+            },
+            {
+              "resource": 2233931319,
+              "capacity": 100000,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08327d52": [
+              [
+                128468587,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "44f5cf6c",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 1156960108,
+              "capacity": 1,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08327d49": [
+              [
+                1676012136,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "77612fd4",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 276811212,
+              "capacity": 1000000000,
+              "amount": 0
+            },
+            {
+              "resource": 815204315,
+              "capacity": 1,
+              "amount": 1
+            },
+            {
+              "resource": 3572642349,
+              "capacity": 1,
+              "amount": 1
+            },
+            {
+              "resource": 4227066323,
+              "capacity": 0,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [
+              {
+                "resource": 4227066323,
+                "property": 162404823,
+                "unitValue": 1700.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              }
+            ],
+            "amount": [
+              {
+                "resource": 4227066323,
+                "property": 162404823,
+                "unitValue": 1700.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              }
+            ]
+          },
+          "ruleRegistrations": {
+            "08080d58": [],
+            "08327d49": [
+              [
+                1536090292,
+                0,
+                0
+              ],
+              [
+                3574530744,
+                0,
+                0
+              ]
+            ],
+            "08327d4d": [
+              [
+                4198929331,
+                0,
+                0
+              ]
+            ],
+            "08327d52": [
+              [
+                3329163713,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "3575bfd4",
+          "core": false,
+          "declarations": [],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08327d49": [
+              [
+                3931011308,
+                0,
+                0
+              ]
+            ],
+            "08327d4d": [
+              [
+                4122753816,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "8086d38a",
+          "core": false,
+          "declarations": [],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {}
+        },
+        {
+          "bundle": "8ba6d35d",
+          "core": false,
+          "declarations": [],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08327d49": [
+              [
+                1750112685,
+                0,
+                0
+              ],
+              [
+                1750112684,
+                0,
+                0
+              ],
+              [
+                159505153,
+                0,
+                0
+              ],
+              [
+                159505152,
+                0,
+                0
+              ],
+              [
+                4288819149,
+                0,
+                0
+              ],
+              [
+                4288819148,
+                0,
+                0
+              ],
+              [
+                218685785,
+                0,
+                0
+              ],
+              [
+                218685784,
+                0,
+                0
+              ]
+            ],
+            "08327d4d": [
+              [
+                3776951206,
+                0,
+                0
+              ],
+              [
+                3776951207,
+                0,
+                0
+              ],
+              [
+                1418576714,
+                0,
+                0
+              ],
+              [
+                1418576715,
+                0,
+                0
+              ],
+              [
+                2372649856,
+                0,
+                0
+              ],
+              [
+                2372649857,
+                0,
+                0
+              ],
+              [
+                1856138108,
+                0,
+                0
+              ],
+              [
+                1856138109,
+                0,
+                0
+              ],
+              [
+                267231198,
+                0,
+                0
+              ],
+              [
+                267231199,
+                0,
+                0
+              ]
+            ],
+            "08327d52": [
+              [
+                2540346940,
+                0,
+                0
+              ],
+              [
+                3646487225,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "a6367625",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 2788587045,
+              "capacity": 1,
+              "amount": 1
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [
+              {
+                "resource": 2788587045,
+                "property": 213980357,
+                "unitValue": 2.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              }
+            ],
+            "amount": [
+              {
+                "resource": 2788587045,
+                "property": 213980357,
+                "unitValue": 2.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              }
+            ]
+          },
+          "ruleRegistrations": {}
+        },
+        {
+          "bundle": "4a42f50e",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 4093739037,
+              "capacity": 3,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {}
+        },
+        {
+          "bundle": "e7690450",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 345525355,
+              "capacity": 10,
+              "amount": 0
+            },
+            {
+              "resource": 345525354,
+              "capacity": 10,
+              "amount": 0
+            },
+            {
+              "resource": 345525353,
+              "capacity": 10,
+              "amount": 0
+            },
+            {
+              "resource": 345525352,
+              "capacity": 10,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [
+              {
+                "resource": 345525355,
+                "property": 246117808,
+                "unitValue": null,
+                "unitValueIsFloat": false,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 345525354,
+                "property": 246117809,
+                "unitValue": null,
+                "unitValueIsFloat": false,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 345525353,
+                "property": 246117810,
+                "unitValue": null,
+                "unitValueIsFloat": false,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 345525352,
+                "property": 246117811,
+                "unitValue": null,
+                "unitValueIsFloat": false,
+                "multiplier": 1.0
+              }
+            ],
+            "amount": [
+              {
+                "resource": 345525355,
+                "property": 231847136,
+                "unitValue": 10.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 345525354,
+                "property": 231847137,
+                "unitValue": 10.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 345525353,
+                "property": 231847138,
+                "unitValue": 10.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 345525352,
+                "property": 231847139,
+                "unitValue": 10.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              }
+            ]
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                651465774,
+                0,
+                0
+              ],
+              [
+                651465775,
+                0,
+                0
+              ],
+              [
+                651465772,
+                0,
+                0
+              ],
+              [
+                651465773,
+                0,
+                0
+              ]
+            ],
+            "08327d49": [
+              [
+                3686246587,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "ff3a51ed",
+          "core": false,
+          "declarations": [],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08327d48": [
+              [
+                2017718488,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "4cf9b596",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 928475780,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 754824877,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 2986189685,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 2874828799,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 2098293146,
+              "capacity": 100,
+              "amount": 100
+            },
+            {
+              "resource": 2098293145,
+              "capacity": 100,
+              "amount": 100
+            },
+            {
+              "resource": 2098293144,
+              "capacity": 100,
+              "amount": 100
+            },
+            {
+              "resource": 2098293151,
+              "capacity": 100,
+              "amount": 100
+            },
+            {
+              "resource": 2098293150,
+              "capacity": 100,
+              "amount": 100
+            },
+            {
+              "resource": 2098293149,
+              "capacity": 100,
+              "amount": 100
+            },
+            {
+              "resource": 2098293148,
+              "capacity": 100,
+              "amount": 100
+            },
+            {
+              "resource": 2098293139,
+              "capacity": 100,
+              "amount": 100
+            },
+            {
+              "resource": 2098293138,
+              "capacity": 100,
+              "amount": 100
+            },
+            {
+              "resource": 2087271774,
+              "capacity": 100,
+              "amount": 100
+            },
+            {
+              "resource": 2087271775,
+              "capacity": 100,
+              "amount": 100
+            },
+            {
+              "resource": 2087271772,
+              "capacity": 100,
+              "amount": 100
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [
+              {
+                "resource": 928475780,
+                "property": 214482464,
+                "unitValue": 20.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2874828799,
+                "property": 214482464,
+                "unitValue": 20.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 754824877,
+                "property": 214482464,
+                "unitValue": 20.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2098293146,
+                "property": 214482513,
+                "unitValue": 4.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2098293145,
+                "property": 214482514,
+                "unitValue": 4.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2098293144,
+                "property": 214482515,
+                "unitValue": 1.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2098293151,
+                "property": 214482516,
+                "unitValue": 4.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2098293150,
+                "property": 214482517,
+                "unitValue": 4.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2098293149,
+                "property": 214482518,
+                "unitValue": 1.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2098293148,
+                "property": 214482519,
+                "unitValue": 1.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2098293139,
+                "property": 214482520,
+                "unitValue": 2.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2098293138,
+                "property": 214482521,
+                "unitValue": null,
+                "unitValueIsFloat": false,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2087271774,
+                "property": 214482522,
+                "unitValue": null,
+                "unitValueIsFloat": false,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2087271775,
+                "property": 214482523,
+                "unitValue": null,
+                "unitValueIsFloat": false,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2087271772,
+                "property": 214482524,
+                "unitValue": null,
+                "unitValueIsFloat": false,
+                "multiplier": 1.0
+              }
+            ],
+            "amount": [
+              {
+                "resource": 928475780,
+                "property": 214482464,
+                "unitValue": 20.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2874828799,
+                "property": 214482464,
+                "unitValue": 20.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2098293146,
+                "property": 214482513,
+                "unitValue": 4.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2098293145,
+                "property": 214482514,
+                "unitValue": 4.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2098293144,
+                "property": 214482515,
+                "unitValue": 1.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2098293151,
+                "property": 214482516,
+                "unitValue": 4.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2098293150,
+                "property": 214482517,
+                "unitValue": 4.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2098293149,
+                "property": 214482518,
+                "unitValue": 1.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2098293148,
+                "property": 214482519,
+                "unitValue": 1.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2098293139,
+                "property": 214482520,
+                "unitValue": 2.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2098293138,
+                "property": 214482521,
+                "unitValue": null,
+                "unitValueIsFloat": false,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2087271774,
+                "property": 214482522,
+                "unitValue": null,
+                "unitValueIsFloat": false,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2087271775,
+                "property": 214482523,
+                "unitValue": null,
+                "unitValueIsFloat": false,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2087271772,
+                "property": 214482524,
+                "unitValue": null,
+                "unitValueIsFloat": false,
+                "multiplier": 1.0
+              }
+            ]
+          },
+          "ruleRegistrations": {
+            "08080d58": [],
+            "08327d48": [],
+            "08327d49": [
+              [
+                2285615403,
+                0,
+                0
+              ],
+              [
+                2108300358,
+                0,
+                0
+              ]
+            ],
+            "08327d4d": [],
+            "08327d51": []
+          }
+        },
+        {
+          "bundle": "d7c62954",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 2092055118,
+              "capacity": 20,
+              "amount": 0
+            },
+            {
+              "resource": 551108766,
+              "capacity": 20,
+              "amount": 0
+            },
+            {
+              "resource": 1422559728,
+              "capacity": 3,
+              "amount": 0
+            },
+            {
+              "resource": 1191146176,
+              "capacity": 3,
+              "amount": 0
+            },
+            {
+              "resource": 790658411,
+              "capacity": 3,
+              "amount": 0
+            },
+            {
+              "resource": 3512626263,
+              "capacity": 3,
+              "amount": 0
+            },
+            {
+              "resource": 1106931561,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 4008069733,
+              "capacity": 10,
+              "amount": 0
+            },
+            {
+              "resource": 3504198833,
+              "capacity": 10,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [
+              {
+                "resource": 2092055118,
+                "property": 200568279,
+                "unitValue": 600.0,
+                "unitValueIsFloat": true,
+                "multiplier": 10.0
+              },
+              {
+                "resource": 551108766,
+                "property": 200568279,
+                "unitValue": 600.0,
+                "unitValueIsFloat": true,
+                "multiplier": 10.0
+              },
+              {
+                "resource": 4008069733,
+                "property": 203515234,
+                "unitValue": 100.0,
+                "unitValueIsFloat": true,
+                "multiplier": 10.0
+              }
+            ],
+            "amount": [
+              {
+                "resource": 4008069733,
+                "property": 203515234,
+                "unitValue": 100.0,
+                "unitValueIsFloat": true,
+                "multiplier": 10.0
+              },
+              {
+                "resource": 3504198833,
+                "property": 203515237,
+                "unitValue": null,
+                "unitValueIsFloat": false,
+                "multiplier": 1.0
+              }
+            ]
+          },
+          "ruleRegistrations": {
+            "08327d4d": [
+              [
+                3267816679,
+                0,
+                0
+              ]
+            ],
+            "08327d52": [
+              [
+                1021762458,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "54ab8b16",
+          "core": false,
+          "declarations": [],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                2449799596,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "48939d96",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 2391494160,
+              "capacity": 10,
+              "amount": 0
+            },
+            {
+              "resource": 2285470215,
+              "capacity": 5,
+              "amount": 0
+            },
+            {
+              "resource": 2364168533,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 3073328857,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 1158355401,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 1935265893,
+              "capacity": 2147483647,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [
+              {
+                "resource": 2391494160,
+                "property": 201972384,
+                "unitValue": 5112.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2285470215,
+                "property": 193499214,
+                "unitValue": 1704.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              }
+            ],
+            "amount": [
+              {
+                "resource": 2391494160,
+                "property": 201972384,
+                "unitValue": 5112.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2285470215,
+                "property": 193499214,
+                "unitValue": 1704.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              }
+            ]
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                3575429452,
+                0,
+                0
+              ]
+            ],
+            "08327d49": [
+              [
+                3529738726,
+                0,
+                0
+              ]
+            ],
+            "08327d4d": [
+              [
+                130310938,
+                0,
+                0
+              ]
+            ],
+            "08327d52": [
+              [
+                450358682,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "825b4ca4",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 3144304719,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 336686831,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 2654748154,
+              "capacity": 10,
+              "amount": 0
+            },
+            {
+              "resource": 3460700677,
+              "capacity": 5,
+              "amount": 0
+            },
+            {
+              "resource": 760220921,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 4014979477,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 3310423430,
+              "capacity": 100,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [
+              {
+                "resource": 2654748154,
+                "property": 201972314,
+                "unitValue": 270.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 3460700677,
+                "property": 201972325,
+                "unitValue": 90.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              }
+            ],
+            "amount": [
+              {
+                "resource": 2654748154,
+                "property": 201972314,
+                "unitValue": 270.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 3460700677,
+                "property": 201972325,
+                "unitValue": 90.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              }
+            ]
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                3578759960,
+                0,
+                0
+              ]
+            ],
+            "08327d49": [
+              [
+                3494630902,
+                0,
+                0
+              ]
+            ],
+            "08327d4d": [
+              [
+                4289320326,
+                0,
+                0
+              ]
+            ],
+            "08327d52": [
+              [
+                3618432508,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "1b946073",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 3441286197,
+              "capacity": 10,
+              "amount": 0
+            },
+            {
+              "resource": 2244186168,
+              "capacity": 100000,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [
+              {
+                "resource": 3441286197,
+                "property": 184260742,
+                "unitValue": 900.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              }
+            ],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                1269085637,
+                0,
+                0
+              ],
+              [
+                3681834515,
+                0,
+                0
+              ],
+              [
+                1972007705,
+                0,
+                0
+              ]
+            ],
+            "08327d51": [
+              [
+                4246070125,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "e447343a",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 4287126537,
+              "capacity": 1,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                1042494811,
+                0,
+                0
+              ]
+            ],
+            "08327d49": [
+              [
+                826771214,
+                0,
+                0
+              ],
+              [
+                2047238522,
+                0,
+                0
+              ],
+              [
+                1193497672,
+                0,
+                0
+              ]
+            ],
+            "08327d4d": [
+              [
+                800779460,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "dffa74fc",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 3416150199,
+              "capacity": 10000000,
+              "amount": 0
+            },
+            {
+              "resource": 3416150196,
+              "capacity": 10000000,
+              "amount": 0
+            },
+            {
+              "resource": 3416150197,
+              "capacity": 10000000,
+              "amount": 0
+            },
+            {
+              "resource": 721332855,
+              "capacity": 10000000,
+              "amount": 0
+            },
+            {
+              "resource": 2069247941,
+              "capacity": 100,
+              "amount": 0
+            },
+            {
+              "resource": 1731478930,
+              "capacity": 1000,
+              "amount": 0
+            },
+            {
+              "resource": 1832500170,
+              "capacity": 65535,
+              "amount": 0
+            },
+            {
+              "resource": 1639713344,
+              "capacity": 32768,
+              "amount": 0
+            },
+            {
+              "resource": 1390367256,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 3877225638,
+              "capacity": 100,
+              "amount": 0
+            },
+            {
+              "resource": 3439906669,
+              "capacity": 1,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                311213893,
+                0,
+                0
+              ],
+              [
+                2810653742,
+                0,
+                0
+              ],
+              [
+                1659033719,
+                0,
+                0
+              ],
+              [
+                2229325451,
+                0,
+                0
+              ],
+              [
+                2415023411,
+                0,
+                0
+              ],
+              [
+                1385965810,
+                0,
+                0
+              ],
+              [
+                3819760924,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "cde7d1e2",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 3004983673,
+              "capacity": 48,
+              "amount": 0
+            },
+            {
+              "resource": 1590521032,
+              "capacity": 1,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                991800414,
+                0,
+                0
+              ],
+              [
+                2557248933,
+                0,
+                0
+              ],
+              [
+                380989739,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "d0e7979f",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 3880439877,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 4182034904,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 2117976370,
+              "capacity": 1,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08327d4d": [
+              [
+                832659678,
+                0,
+                0
+              ],
+              [
+                2010535138,
+                0,
+                0
+              ]
+            ],
+            "08327d53": [
+              [
+                3159861098,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "406ccc43",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 4209529462,
+              "capacity": 1,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08327d48": [
+              [
+                1828583190,
+                0,
+                0
+              ]
+            ],
+            "08327d49": [
+              [
+                3933438717,
+                0,
+                0
+              ],
+              [
+                2698655736,
+                0,
+                0
+              ],
+              [
+                4059914991,
+                0,
+                0
+              ]
+            ],
+            "08327d4d": [
+              [
+                2459354761,
+                0,
+                0
+              ]
+            ],
+            "08327d53": [
+              [
+                2462782992,
+                0,
+                0
+              ],
+              [
+                2173291832,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "e0c02e1f",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 779278001,
+              "capacity": 2147483647,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08327d4d": [
+              [
+                4082292743,
+                0,
+                0
+              ]
+            ],
+            "08327d52": [
+              [
+                2260916335,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "30645625",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 2048500291,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 522146567,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 3756748107,
+              "capacity": 2,
+              "amount": 0
+            },
+            {
+              "resource": 4227153767,
+              "capacity": 10,
+              "amount": 1
+            },
+            {
+              "resource": 2662648619,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 599347003,
+              "capacity": 10,
+              "amount": 0
+            },
+            {
+              "resource": 3888252341,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 412728886,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 3862700019,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 3191055608,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 3320944259,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 1406504774,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 1825323535,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 1825323532,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 1825323533,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 2932523739,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 2932523736,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 2932523737,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 1627828683,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 1627828680,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 1627828681,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 3372671557,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 2320734974,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 897663655,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 2977109590,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 2977109589,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 2977109588,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 533812918,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 179625953,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 179625954,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 179625955,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 1521264844,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 1400428281,
+              "capacity": 10,
+              "amount": 0
+            },
+            {
+              "resource": 2110665105,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 2110665106,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 2110665107,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 3550749881,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 3550749882,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 3550749883,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 133441365,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 133441366,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 133441367,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 1824309080,
+              "capacity": 2147483647,
+              "amount": 0
+            },
+            {
+              "resource": 1203691403,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 1203691400,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 1203691401,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 1421190854,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 4037890957,
+              "capacity": 0,
+              "amount": 0
+            },
+            {
+              "resource": 1259784509,
+              "capacity": 3,
+              "amount": 3
+            },
+            {
+              "resource": 3587072504,
+              "capacity": 0,
+              "amount": 1
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [
+              {
+                "resource": 1400428281,
+                "property": 175708104,
+                "unitValue": 7.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 1421190854,
+                "property": 175708104,
+                "unitValue": 7.0,
+                "unitValueIsFloat": true,
+                "multiplier": 3.0
+              },
+              {
+                "resource": 1203691403,
+                "property": 175708101,
+                "unitValue": 30.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 1203691400,
+                "property": 175708101,
+                "unitValue": 30.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 1203691401,
+                "property": 175708101,
+                "unitValue": 30.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              }
+            ],
+            "amount": [
+              {
+                "resource": 3550749881,
+                "property": 175708101,
+                "unitValue": 30.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 3550749882,
+                "property": 175708102,
+                "unitValue": 8.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 3550749883,
+                "property": 175708103,
+                "unitValue": 0.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 133441365,
+                "property": 239035817,
+                "unitValue": 8.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 133441366,
+                "property": 239035827,
+                "unitValue": 0.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 133441367,
+                "property": 239035828,
+                "unitValue": 0.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              }
+            ]
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                3939357491,
+                0,
+                0
+              ],
+              [
+                4145544527,
+                0,
+                0
+              ],
+              [
+                4066893082,
+                0,
+                0
+              ],
+              [
+                464208598,
+                0,
+                0
+              ],
+              [
+                4006907643,
+                0,
+                0
+              ],
+              [
+                1734949214,
+                0,
+                0
+              ]
+            ],
+            "08327d49": [
+              [
+                2285615403,
+                0,
+                0
+              ],
+              [
+                2118068536,
+                0,
+                0
+              ],
+              [
+                1475446533,
+                0,
+                0
+              ],
+              [
+                290540452,
+                0,
+                0
+              ],
+              [
+                509814237,
+                0,
+                0
+              ],
+              [
+                894819825,
+                0,
+                0
+              ]
+            ],
+            "08327d4d": [
+              [
+                1030338544,
+                0,
+                0
+              ],
+              [
+                2620509060,
+                0,
+                0
+              ]
+            ],
+            "08327d51": [
+              [
+                2134600913,
+                0,
+                0
+              ],
+              [
+                2134600914,
+                0,
+                0
+              ],
+              [
+                2134600915,
+                0,
+                0
+              ]
+            ],
+            "08327d52": [
+              [
+                3090941776,
+                0,
+                0
+              ],
+              [
+                3815917130,
+                0,
+                0
+              ],
+              [
+                89602902,
+                0,
+                0
+              ],
+              [
+                3369201386,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "b741fa37",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 2929271559,
+              "capacity": 1,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                1590182306,
+                0,
+                0
+              ],
+              [
+                1058792352,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "f236bb93",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 2798810003,
+              "capacity": 1,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                324193438,
+                0,
+                0
+              ],
+              [
+                4288816980,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "ee31e6b8",
+          "core": false,
+          "declarations": [],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08080d58": []
+          }
+        },
+        {
+          "bundle": "d9ea45d4",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 2161612526,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 2729153143,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 1875938919,
+              "capacity": 999999,
+              "amount": 0
+            },
+            {
+              "resource": 985751167,
+              "capacity": 300,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                16655892,
+                0,
+                0
+              ],
+              [
+                2102465889,
+                0,
+                0
+              ]
+            ],
+            "08327d52": [
+              [
+                3090941776,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "2b1e8f1d",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 1939332885,
+              "capacity": 1,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {}
+        },
+        {
+          "bundle": "6404fa6e",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 2850876900,
+              "capacity": 1,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {}
+        },
+        {
+          "bundle": "16761677",
+          "core": false,
+          "declarations": [],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {}
+        },
+        {
+          "bundle": "cc153ace",
+          "core": false,
+          "declarations": [],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {}
+        },
+        {
+          "bundle": "dd91e549",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 1721775719,
+              "capacity": 10000,
+              "amount": 0
+            },
+            {
+              "resource": 270930616,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 3502347711,
+              "capacity": 1,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [
+              {
+                "resource": 270930616,
+                "property": 234954041,
+                "unitValue": null,
+                "unitValueIsFloat": false,
+                "multiplier": 1.0
+              }
+            ],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                1907007803,
+                0,
+                0
+              ]
+            ],
+            "08327d52": [
+              [
+                110532893,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "472644e9",
+          "core": false,
+          "declarations": [],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                248309534,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "101106e6",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 1293645856,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 3753961513,
+              "capacity": 1,
+              "amount": 1
+            },
+            {
+              "resource": 3969035757,
+              "capacity": 1000000,
+              "amount": 0
+            },
+            {
+              "resource": 2344037413,
+              "capacity": 1000000,
+              "amount": 0
+            },
+            {
+              "resource": 1304762412,
+              "capacity": 1000000,
+              "amount": 0
+            },
+            {
+              "resource": 29568491,
+              "capacity": 3,
+              "amount": 3
+            },
+            {
+              "resource": 557542385,
+              "capacity": 1,
+              "amount": 1
+            },
+            {
+              "resource": 185632852,
+              "capacity": 1,
+              "amount": 1
+            },
+            {
+              "resource": 83836181,
+              "capacity": 1,
+              "amount": 1
+            },
+            {
+              "resource": 2245387781,
+              "capacity": 4,
+              "amount": 4
+            },
+            {
+              "resource": 2017795159,
+              "capacity": 4,
+              "amount": 0
+            },
+            {
+              "resource": 2838765911,
+              "capacity": 4,
+              "amount": 0
+            },
+            {
+              "resource": 2772202942,
+              "capacity": 4,
+              "amount": 0
+            },
+            {
+              "resource": 2162739333,
+              "capacity": 4,
+              "amount": 0
+            },
+            {
+              "resource": 2216652585,
+              "capacity": 4,
+              "amount": 0
+            },
+            {
+              "resource": 280243312,
+              "capacity": 4,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                3457729237,
+                0,
+                0
+              ],
+              [
+                2288651117,
+                0,
+                0
+              ],
+              [
+                2361266533,
+                0,
+                0
+              ],
+              [
+                882988597,
+                0,
+                0
+              ]
+            ],
+            "08327d49": [
+              [
+                3518713362,
+                0,
+                0
+              ],
+              [
+                2934175167,
+                0,
+                0
+              ],
+              [
+                2026532159,
+                0,
+                0
+              ]
+            ],
+            "08327d4d": [
+              [
+                4255274097,
+                0,
+                0
+              ],
+              [
+                3435029426,
+                0,
+                0
+              ],
+              [
+                870236907,
+                0,
+                0
+              ]
+            ],
+            "08327d51": [
+              [
+                1696205354,
+                0,
+                0
+              ],
+              [
+                3684033502,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "e8e286d6",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 1800712589,
+              "capacity": 2,
+              "amount": 2
+            },
+            {
+              "resource": 291106007,
+              "capacity": 2,
+              "amount": 2
+            },
+            {
+              "resource": 17295845,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 1875029739,
+              "capacity": 1,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [
+              {
+                "resource": 1800712589,
+                "property": 212493790,
+                "unitValue": 4.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 291106007,
+                "property": 212493790,
+                "unitValue": 4.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              }
+            ],
+            "amount": [
+              {
+                "resource": 1800712589,
+                "property": 212493790,
+                "unitValue": 4.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 291106007,
+                "property": 212493790,
+                "unitValue": 4.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              }
+            ]
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                847176121,
+                0,
+                0
+              ]
+            ],
+            "08327d49": [
+              [
+                3024840143,
+                0,
+                0
+              ],
+              [
+                2641487512,
+                0,
+                0
+              ],
+              [
+                2808385604,
+                0,
+                0
+              ],
+              [
+                3757002295,
+                0,
+                0
+              ],
+              [
+                2026532159,
+                0,
+                0
+              ]
+            ],
+            "08327d4d": [
+              [
+                1880387070,
+                0,
+                0
+              ],
+              [
+                1305849705,
+                0,
+                0
+              ],
+              [
+                3274823069,
+                0,
+                0
+              ],
+              [
+                870236907,
+                0,
+                0
+              ]
+            ],
+            "08327d51": [
+              [
+                412436886,
+                0,
+                0
+              ]
+            ],
+            "08327d52": [
+              [
+                1036368533,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "e062c5f5",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 504673986,
+              "capacity": 100000,
+              "amount": 0
+            },
+            {
+              "resource": 3435527912,
+              "capacity": 100000,
+              "amount": 0
+            },
+            {
+              "resource": 3276593342,
+              "capacity": 100000,
+              "amount": 0
+            },
+            {
+              "resource": 2029987498,
+              "capacity": 100000,
+              "amount": 0
+            },
+            {
+              "resource": 1510611353,
+              "capacity": 100000,
+              "amount": 0
+            },
+            {
+              "resource": 674399099,
+              "capacity": 100000,
+              "amount": 0
+            },
+            {
+              "resource": 1362123317,
+              "capacity": 100000,
+              "amount": 0
+            },
+            {
+              "resource": 1756729649,
+              "capacity": 100000,
+              "amount": 0
+            },
+            {
+              "resource": 468129883,
+              "capacity": 100000,
+              "amount": 0
+            },
+            {
+              "resource": 346657110,
+              "capacity": 1000,
+              "amount": 0
+            },
+            {
+              "resource": 3130193432,
+              "capacity": 1000,
+              "amount": 1
+            },
+            {
+              "resource": 2801080940,
+              "capacity": 1000,
+              "amount": 1
+            },
+            {
+              "resource": 3791228315,
+              "capacity": 1000000,
+              "amount": 0
+            },
+            {
+              "resource": 3791228316,
+              "capacity": 1000000,
+              "amount": 0
+            },
+            {
+              "resource": 3791228317,
+              "capacity": 1000000,
+              "amount": 0
+            },
+            {
+              "resource": 3791228318,
+              "capacity": 1000000,
+              "amount": 0
+            },
+            {
+              "resource": 3151006626,
+              "capacity": 1000000,
+              "amount": 0
+            },
+            {
+              "resource": 2960242855,
+              "capacity": 1000000,
+              "amount": 0
+            },
+            {
+              "resource": 1663983338,
+              "capacity": 1000000,
+              "amount": 0
+            },
+            {
+              "resource": 1984162026,
+              "capacity": 1000000,
+              "amount": 0
+            },
+            {
+              "resource": 122084851,
+              "capacity": 1000000,
+              "amount": 0
+            },
+            {
+              "resource": 3695701462,
+              "capacity": 1000000,
+              "amount": 0
+            },
+            {
+              "resource": 204908534,
+              "capacity": 1000000,
+              "amount": 0
+            },
+            {
+              "resource": 323121511,
+              "capacity": 1000,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": [
+              {
+                "resource": 3130193432,
+                "property": 202572521,
+                "unitValue": 50.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              },
+              {
+                "resource": 2801080940,
+                "property": 202572521,
+                "unitValue": 50.0,
+                "unitValueIsFloat": true,
+                "multiplier": 1.0
+              }
+            ]
+          },
+          "ruleRegistrations": {
+            "08080d58": [
+              [
+                278753262,
+                0,
+                0
+              ],
+              [
+                3296617607,
+                0,
+                0
+              ],
+              [
+                3910112876,
+                0,
+                0
+              ]
+            ],
+            "08327d49": [
+              [
+                1287128347,
+                0,
+                0
+              ]
+            ],
+            "08327d4d": [
+              [
+                4242790369,
+                0,
+                0
+              ],
+              [
+                3617256114,
+                0,
+                0
+              ]
+            ],
+            "08327d52": [
+              [
+                1900740623,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "bundle": "95573b5d",
+          "core": false,
+          "declarations": [
+            {
+              "resource": 3207335970,
+              "capacity": 1,
+              "amount": 0
+            },
+            {
+              "resource": 306804435,
+              "capacity": 10000,
+              "amount": 0
+            },
+            {
+              "resource": 1939332885,
+              "capacity": 1,
+              "amount": 0
+            }
+          ],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {}
+        },
+        {
+          "bundle": "9a1bfb2f",
+          "core": false,
+          "declarations": [],
+          "propertyMappings": {
+            "capacity": [],
+            "amount": []
+          },
+          "ruleRegistrations": {}
+        }
+      ],
+      "floatProperties": {
+        "07e0ad20": 1.0,
+        "07e0ad21": 1.0,
+        "09486fc0": 2.0,
+        "09486fc1": 4.0,
+        "09486fc2": 8.0,
+        "09486fc3": 16.0,
+        "0a7917c8": 7.0,
+        "0a7917cb": 55.0,
+        "0a7917cd": 1.0,
+        "0a7bb620": 999.0,
+        "0a7bb621": 9999.0,
+        "0b4f8ecc": 1.0,
+        "0b4f8ed1": 9.0,
+        "0b4f8ed2": 999.0,
+        "0b4f8ed4": 1.0,
+        "0b70c8c1": 1.0,
+        "0b70caa2": 1.0,
+        "0be225a0": 1000.0,
+        "0be3ad6a": 0.0,
+        "0c10838c": 90.0,
+        "0c10838e": 0.5,
+        "0c12c537": 0.20000000298023224,
+        "0c3e9e9d": 1.0,
+        "0c3e9e9e": 1.0,
+        "0c413532": 5.0,
+        "0c413533": 1.0,
+        "0c450089": 5.0,
+        "0c45008a": 5.0,
+        "0c46924b": 5.0,
+        "0cc8be20": 20.0,
+        "0cc8be66": 0.0,
+        "0cd8b8cd": 3.0,
+        "0da789fb": 20.0,
+        "0e127533": 0.20000000298023224,
+        "0e3f65a9": 8.0,
+        "0e3f65b3": 0.0,
+        "0e3f65b4": 0.0,
+        "0ebdb883": 1.0,
+        "0afb9882": 72.0,
+        "0afb9886": 900.0,
+        "0b88904e": 1704.0,
+        "0bb42829": 1.0,
+        "0bcd3e46": 90.0,
+        "0be225a2": 99.0,
+        "0be225a3": 99.0,
+        "0be225a4": 99.0,
+        "0bf46dd7": 600.0,
+        "0c09da5a": 270.0,
+        "0c09da61": 0.0,
+        "0c09da65": 90.0,
+        "0c09da6a": 72.0,
+        "0c09da6e": 270.0,
+        "0c09daa0": 5112.0,
+        "0c09daa6": 0.0,
+        "0c09dab2": 5112.0,
+        "0c216562": 100.0,
+        "0c579cfa": 624000.0,
+        "0d9bdb7f": 0.019999999552965164,
+        "0dd1b4e0": 10.0,
+        "0dd1b4e1": 10.0,
+        "0dd1b4e2": 10.0,
+        "0dd1b4e3": 10.0,
+        "0bd28085": 72.0,
+        "0e0c1481": 13000.0,
+        "0c817b98": 0.0,
+        "09ae19d7": 1700.0,
+        "0a7917c3": 38.0,
+        "0a7917c5": 30.0,
+        "0a7917c6": 8.0,
+        "0a7917c7": 0.0,
+        "0a8a41da": 95000.0,
+        "0bf5d2e4": 1.0,
+        "0c10838d": 144.0,
+        "0c1302e9": 50.0,
+        "0caa65de": 4.0,
+        "0cc114c5": 2.0,
+        "0cc8be51": 4.0,
+        "0cc8be52": 4.0,
+        "0cc8be53": 1.0,
+        "0cc8be54": 4.0,
+        "0cc8be55": 4.0,
+        "0cc8be56": 1.0,
+        "0cc8be57": 1.0,
+        "0cc8be58": 2.0,
+        "0d7b1448": 0.11999999731779099,
+        "0d7b1449": 0.30000001192092896,
+        "0d7b144a": 0.5,
+        "0d7b144b": 1.0,
+        "0d8bddc2": 30.0,
+        "0dc1db39": 22.0,
+        "0dc1db43": 8.0,
+        "0dc1db45": 0.0,
+        "0dc1db5b": 22.0,
+        "0dc1db5c": 8.0,
+        "0dc1db5d": 0.0,
+        "0e585ae0": 500.0,
+        "0e585ae6": 500.0,
+        "0e585b00": 500.0,
+        "0f30dabe": 4.0,
+        "b0221d00": 60.0,
+        "b7760e4c": 6.0
+      }
     }
   },
   "sources": {
@@ -153992,6 +161067,38 @@
     "00b1b104:40e0c700:cf71df81": {
       "package": "SimCity-Scripts_287520926.package",
       "sha256": "fedeccbb78ea7dee2e68de6c52b81d087d375e67bb02dc5d1fd7a98d496e7981"
+    },
+    "00b1b104:48e0c000:500dfac0": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "3ce7401744c27ccb05e9f05b9bdf2a766be79dc9d3a1042fa2f9ca98e009d0c8"
+    },
+    "00b1b104:40e0c000:1d98bf36": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "e3af35d3207e956a78d503518befd65c6c52148d9bdbe072d53fbada74ce8a5a"
+    },
+    "00b1b104:40e0c700:8b7b1fcb": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "39beea4d634652c8ef3055bcfceafd8a8916b63dc99f0821a6a64d0871a9403a"
+    },
+    "00b1b104:40e0c000:a6b04f92": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "c271fef3f0e6dc7282c3a7ffa1c017df79b2dbf005b72e3a9023db61540d3ec8"
+    },
+    "00b1b104:40e0c700:f9acfdfd": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "8b3850d36866272a5e91c0cc22833469657659e3de97112f8f8c43628ec8f148"
+    },
+    "00b1b104:40e0c000:b40cd52c": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "51b20619f7880a354ea11864fe2120030a1293c8860c286d3e4948725f4b7c9e"
+    },
+    "00b1b104:40e0c700:101106e6": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "5d35ea48a614569ddd8a02aaff6e2ccfa24884a4960ba73d57bcf5f9c8d83279"
+    },
+    "00b1b104:40e0c700:e8e286d6": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "a4233c6d47847364d50862481acc7c045d2981ee0ba88639bdc82bf778476a40"
     }
   },
   "limitations": [

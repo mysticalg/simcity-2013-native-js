@@ -1671,6 +1671,162 @@
     "00b1b104:40e0c700:7cc534eb": {
       "package": "SimCity-Scripts_287520926.package",
       "sha256": "f53fbc76b688bb85cf52ea9b723f8caa782c1de1abb91d18194cc0778a2b3eac"
+    },
+    "00b1b104:48e0c000:eb6b535d": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "1a9f0061e62c2201a2a2c357e6101b91fa571972105001ae180a14d39035c620"
+    },
+    "00b1b104:40e0c000:4510d0e3": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "ae29338f379bd7a5d10b254fe7734624611adf0fbcb270b8816685d946a1a0ee"
+    },
+    "00b1b104:40e0c700:8dd57e9d": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "01768bc2a415a0322a8a1d47764e6c50457e8ad2872d670543bba7b371a7b74b"
+    },
+    "00b1b104:40e0c700:df31ea5e": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "b00fc4674474a5fc371a9ecea9b4c040ec178ef6e8f7b1f73d090c8e25e7e98a"
+    },
+    "00b1b104:48e0c000:07482bac": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "e12597824f0b45ae22b17367becf6426ee4850a8edfc050e21a41baf966a3f41"
+    },
+    "00b1b104:40e0c000:99e2a4bd": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "2bf3b1fb266fdbd179dc262222c45a6bb287dfeb6375746d8d83bf0e03df814a"
+    },
+    "00b1b104:40e0c700:61345300": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "cb50ed465259261521c6811a2996b800001ce3efcead624fdc73ac66e9d296ad"
+    },
+    "00b1b104:40e0c000:dca517f2": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "eca9af889d857cb2d7d7f9bd5842b5656c5891dfd00adf7dfa4711351f47739b"
+    },
+    "00b1b104:40e0c700:9e9a0fb3": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "5a72d8531c5c7b8b6071a1703dbdde150ef2775f6758f7f0ed5ed9e8d8916298"
+    },
+    "00b1b104:48e0c000:7a5a0c75": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "9a6c709c2f15aaae2a406b2d411c7ae5abe0267eb7167c3d2794bfb85fcdad38"
+    },
+    "00b1b104:40e0c000:d7b3d048": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "2dd7b823ce00e79ea8642a58783ee9695ce70c597ee5af04ca553f5b603e546c"
+    },
+    "00b1b104:40e0c700:58a15110": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "485592581a6ff21ed523af3dd2361d1f281f5a48ef81101ab7fb03cce6642ca6"
+    },
+    "00b1b104:40e0c700:52693eb4": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "682f21a1b830fd811100c4f4e389b39c061df5f9dd286230da0259c2f356360a"
+    },
+    "00b1b104:40e0c000:1ef3b551": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "2b50f4b1c47dd91e95a4f18febd806c60cbcd44710e7e305fc74dc11e301139e"
+    },
+    "00b1b104:40e0c700:863e2b94": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "174366b94f1a7ec385a7568bd339d94cde482911471e2b7cd976e6a24f0bedfc"
+    },
+    "00b1b104:48e0c000:871590e6": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "a9eb5f2e6aaf303b0b313d72fe172b2b79f57ca6144763a722be02f32008ca70"
+    },
+    "00b1b104:40e0c000:5244a0a5": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "6a22aba2b3d11edc76ca4126333e899f3c025668c2f2b526a3e91e656851dcb1"
+    },
+    "00b1b104:40e0c700:c2a99083": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "e849a790e707d44ef985dfdce12153cba92954edd85ddd86a988e70dff012c62"
+    },
+    "00b1b104:40e0c000:df4e42e2": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "c1f7bd2f85c4f19c49b8f39165ae90a7009c4955967ddb3968302dca6f5bb178"
+    },
+    "00b1b104:40e0c700:ce155c7a": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "b437162b5067eb29eb6348dce2424e8b65e29771b0936244a5109a66661559d3"
+    },
+    "00b1b104:40e0c000:3c1924ff": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "8384ba6399483ecce11b73df65d93ada46b05ab70ce5c38fba104437018f4024"
+    },
+    "00b1b104:40e0c700:1b4f250a": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "cf1fb31f4d6ab0a64c7d45e68a2cc24dcf0987f7f296907c8a68307139703d72"
+    },
+    "00b1b104:40e0c700:448b814d": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "eaf70c34fbf911d6d624ea499c780087782853cb19a525ac405a32bdd8c65210"
+    },
+    "00b1b104:40e0c700:6eb3c268": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "458e67c022971208e2c19c23fd4e7f212d88d90414c22112fe238f87e5369741"
+    },
+    "00b1b104:40e0c000:bc20173d": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "c2343b428ee23b35f32361beda5e591babbf6ae5051aa74a75b06e1f20be5086"
+    },
+    "00b1b104:40e0c700:749e9e45": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "8773ac26a7be73f527cbd6ae1ca8b5d73d519b516c693001318c88a29b2b2d9f"
+    },
+    "00b1b104:40e0c000:a16fc27f": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "4bc6ea68bf93fa31b1ec7923a624439c4d0f82a471ee6c215cf20640a1797676"
+    },
+    "00b1b104:40e0c700:a0067cb2": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "11f2817b08557c07e05dbc1a1bdaf16675a7c385c2db66a4bcaf4c25a9c7c8d0"
+    },
+    "00b1b104:40e0c700:e365109c": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "03f2a567e0f6a219ad58360ef211de5e9ba0097abb5533e3bd5a7c6973c57b26"
+    },
+    "00b1b104:40e0c700:48960264": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "423dc8dc6f45733595b37118e9a0a447450b747e4796e0dbe9ac57defa6a371f"
+    },
+    "00b1b104:40e0c700:cf71df81": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "fedeccbb78ea7dee2e68de6c52b81d087d375e67bb02dc5d1fd7a98d496e7981"
+    },
+    "00b1b104:48e0c000:500dfac0": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "3ce7401744c27ccb05e9f05b9bdf2a766be79dc9d3a1042fa2f9ca98e009d0c8"
+    },
+    "00b1b104:40e0c000:1d98bf36": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "e3af35d3207e956a78d503518befd65c6c52148d9bdbe072d53fbada74ce8a5a"
+    },
+    "00b1b104:40e0c700:8b7b1fcb": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "39beea4d634652c8ef3055bcfceafd8a8916b63dc99f0821a6a64d0871a9403a"
+    },
+    "00b1b104:40e0c000:a6b04f92": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "c271fef3f0e6dc7282c3a7ffa1c017df79b2dbf005b72e3a9023db61540d3ec8"
+    },
+    "00b1b104:40e0c700:f9acfdfd": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "8b3850d36866272a5e91c0cc22833469657659e3de97112f8f8c43628ec8f148"
+    },
+    "00b1b104:40e0c000:b40cd52c": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "51b20619f7880a354ea11864fe2120030a1293c8860c286d3e4948725f4b7c9e"
+    },
+    "00b1b104:40e0c700:101106e6": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "5d35ea48a614569ddd8a02aaff6e2ccfa24884a4960ba73d57bcf5f9c8d83279"
+    },
+    "00b1b104:40e0c700:e8e286d6": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "a4233c6d47847364d50862481acc7c045d2981ee0ba88639bdc82bf778476a40"
     }
   },
   "rules": {
