@@ -67,6 +67,7 @@
     "./src/lane-distance.js": "./src/lane-distance.js?v=__SIMCITY_BUILD__",
     "./src/lot-footprint.js": "./src/lot-footprint.js?v=__SIMCITY_BUILD__",
     "./src/lot-trees.js": "./src/lot-trees.js?v=__SIMCITY_BUILD__",
+
     "./src/main.js": "./src/main.js?v=__SIMCITY_BUILD__",
     "./src/native-palettes.js": "./src/native-palettes.js?v=__SIMCITY_BUILD__",
     "./src/native-runtime-constants.js": "./src/native-runtime-constants.js?v=__SIMCITY_BUILD__",
@@ -74,7 +75,9 @@
     "./src/placement-preview.js": "./src/placement-preview.js?v=__SIMCITY_BUILD__",
     "./src/resource-maps.js": "./src/resource-maps.js?v=__SIMCITY_BUILD__",
     "./src/road-arc-frame.js": "./src/road-arc-frame.js?v=__SIMCITY_BUILD__",
-    "./src/road-quarter-ellipse.js":"./src/road-quarter-ellipse.js?v=__SIMCITY_BUILD__",
+    "./src/native-shortcuts.js":"./src/native-shortcuts.js?v=__SIMCITY_BUILD__",
+    "./src/road-freeform-fit.js":"./src/road-freeform-fit.js?v=__SIMCITY_BUILD__",
+      "./src/road-quarter-ellipse.js":"./src/road-quarter-ellipse.js?v=__SIMCITY_BUILD__",
       "./src/road-circle-requests.js": "./src/road-circle-requests.js?v=__SIMCITY_BUILD__",
     "./src/road-circular-arc.js": "./src/road-circular-arc.js?v=__SIMCITY_BUILD__",
     "./src/road-connection-mask.js": "./src/road-connection-mask.js?v=__SIMCITY_BUILD__",
@@ -160,7 +163,7 @@
       <header>
         <img src="./assets/ui/logo.png" alt="SimCity" /><span class="city-name"
           >New city</span
-        ><small id="creator-name"></small><span class="build">Multiplayer development · 0.2.64</span>
+        ><small id="creator-name"></small><span class="build">Multiplayer development · 0.2.65</span>
         <div class="header-actions">
           <label><input id="autosave" type="checkbox" /> Autosave (5 min)</label
           ><button id="save">Save city</button
@@ -213,7 +216,7 @@
           <label for="road-type">Road type</label>
           <select id="road-type" aria-label="Road type"></select>
           <label for="road-shape">Road shape</label>
-          <select id="road-shape"><option value="straight">Straight</option><option value="arc">Circular arc</option><option value="rectangle">Rectangle</option><option value="square">Square</option><option value="circle">Circle</option><option value="ellipse">Ellipse</option></select>
+          <select id="road-shape"><option value="straight">Straight</option><option value="curvy">Curvy</option><option value="arc">Circular arc</option><option value="rectangle">Rectangle</option><option value="square">Square</option><option value="circle">Circle</option><option value="ellipse">Ellipse</option></select>
           <p class="small">V: switch shape. Arc: drag the starting direction, release, then click the endpoint. Controller A: start, direction, endpoint.</p>
           <p id="road-density" class="small" aria-live="polite"></p>
             </div>
@@ -381,12 +384,12 @@
           <dt>Mouse</dt>
           <dd>
             Left click / drag: build. Right drag: pan. Middle drag: orbit.
-            Wheel: zoom. G: construction grid. Buildings align to nearby roads; R rotates civic buildings in quarter turns. In Roads, R switches build/upgrade; Shift+R selects downgrade.
+            Wheel: zoom. G: construction grid. Buildings align to nearby roads; R rotates civic buildings in quarter turns. In Roads, R switches build/upgrade. Shift+R opens Roads. Hold Shift to constrain a rectangle to a square or an ellipse to a circle.
           </dd>
           <dt>Keyboard</dt>
           <dd>
-            0–8: tools. Ctrl+R / C / I: residential / commercial / industrial zoning. WASD: pan. Q / E: road type, civic choice or utility rotation. [ / ]: service category. Shift+G/H/F/C/E/T/U: Government/Health/Fire/Police/Education/Mass Transit/Parks. R: rotate civic plops. Placement rotation buttons rotate utilities and plops; Previous / Next changes the selected plop. Space:
-            pause your city. M: map view. Escape: inspect. O: switch the selected utility.
+            1 / 2 / 3: simulation speed; ~: pause. Ctrl+R / C / I: residential / commercial / industrial zoning. WASD: pan. Q / E: road type, civic choice or utility rotation. [ / ]: service category. Shift+R/P/W/S/D: Roads/Power/Water/Sewage/Waste. Shift+G/H/F/C/E/T/U: Government/Health/Fire/Police/Education/Mass Transit/Parks. R: rotate civic plops. Placement rotation buttons rotate utilities and plops; Previous / Next changes the selected plop. Space:
+            pause your city. F3: budget. In Roads, I/O/U/H/J select straight/ellipse/curvy/rectangle/arc. M: map view. Escape: cancel. O while inspecting: switch the selected utility.
           </dd>
           <dt>Control pad</dt>
           <dd>

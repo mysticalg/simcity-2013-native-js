@@ -259,6 +259,7 @@ export class CityView {
     this.roadTypes = await (
       await fetch(assetUrl("./assets/roads/catalog.json"))
     ).json();
+    this.drawingRules=await (await fetch(assetUrl("./assets/roads/drawing-runtime.json"))).json();
     this.trafficRules = await (
       await fetch(assetUrl("./assets/roads/traffic-runtime.json"))
     ).json();

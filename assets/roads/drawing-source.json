@@ -1,0 +1,182 @@
+{
+  "format": 1,
+  "paths": {
+    "0984f4ed": {
+      "freeform": {
+        "inputTolerance": 0.10000000149011612,
+        "outputTolerance": 1.0,
+        "iterations": 40,
+        "ratio": 0.10000000149011612,
+        "relaxation": 0.8999999761581421
+      },
+      "circle": {
+        "minimumExtent": 24.0,
+        "minimumAspectRatio": 0.20000000298023224
+      }
+    },
+    "6fb8287e": {
+      "freeform": {
+        "inputTolerance": 0.10000000149011612,
+        "outputTolerance": 1.0,
+        "iterations": 40,
+        "ratio": 0.10000000149011612,
+        "relaxation": 0.8999999761581421
+      },
+      "circle": {
+        "minimumExtent": 24.0,
+        "minimumAspectRatio": 0.20000000298023224
+      }
+    },
+    "f8900236": {
+      "freeform": {
+        "inputTolerance": 0.10000000149011612,
+        "outputTolerance": 1.0,
+        "iterations": 40,
+        "ratio": 0.10000000149011612,
+        "relaxation": 0.8999999761581421
+      },
+      "circle": {
+        "minimumExtent": 24.0,
+        "minimumAspectRatio": 0.20000000298023224
+      }
+    },
+    "82e62ca6": {
+      "freeform": {
+        "inputTolerance": 0.10000000149011612,
+        "outputTolerance": 1.0,
+        "iterations": 40,
+        "ratio": 0.10000000149011612,
+        "relaxation": 0.8999999761581421
+      },
+      "circle": {
+        "minimumExtent": 24.0,
+        "minimumAspectRatio": 0.20000000298023224
+      }
+    },
+    "22a85851": {
+      "freeform": {
+        "inputTolerance": 0.10000000149011612,
+        "outputTolerance": 1.0,
+        "iterations": 40,
+        "ratio": 0.10000000149011612,
+        "relaxation": 0.8999999761581421
+      },
+      "circle": {
+        "minimumExtent": 24.0,
+        "minimumAspectRatio": 0.20000000298023224
+      }
+    },
+    "13e5fc33": {
+      "freeform": {
+        "inputTolerance": 0.10000000149011612,
+        "outputTolerance": 1.0,
+        "iterations": 40,
+        "ratio": 0.10000000149011612,
+        "relaxation": 0.8999999761581421
+      },
+      "circle": {
+        "minimumExtent": 24.0,
+        "minimumAspectRatio": 0.20000000298023224
+      }
+    },
+    "e5ce83a6": {
+      "freeform": {
+        "inputTolerance": 0.10000000149011612,
+        "outputTolerance": 1.0,
+        "iterations": 40,
+        "ratio": 0.10000000149011612,
+        "relaxation": 0.8999999761581421
+      },
+      "circle": {
+        "minimumExtent": 24.0,
+        "minimumAspectRatio": 0.20000000298023224
+      }
+    }
+  },
+  "fields": {
+    "inputTolerance": "0ddee953",
+    "outputTolerance": "0ec5f200",
+    "iterations": "0ec5bbcb",
+    "ratio": "0ec5c547",
+    "relaxation": "0ec5baf1"
+  },
+  "sources": {
+    "00b1b104:48e1c400:2443b013": {
+      "package": "SimCity_Game.package",
+      "sha256": "e19ba26a543ee8f362dbb3b55376d6d8f1e1b06d73fa1fc32b172f84f5e85a37"
+    },
+    "00b1b104:48e1c400:5caaf58d": {
+      "package": "SimCity_Game.package",
+      "sha256": "e724e88fd2e869d1b6570102793d5e4f9671ee5c9a79db3dcca62ce94e6bdddb"
+    },
+    "00b1b104:40e1c400:0984f4ed": {
+      "package": "SimCity_Game.package",
+      "sha256": "7396b9badebc749491765f5e30ef24adf6d913d287f4aa35d669ba4555b7c4f8"
+    },
+    "00b1b104:09878a01:12e3214b": {
+      "package": "SimCity_Game.package",
+      "sha256": "021e99e04d2902ea3f1b78423e3d64ce8c4732f8d177f9a8a791d9d8035ce268"
+    },
+    "00b1b104:09878a01:7dd8a627": {
+      "package": "SimCity_Game.package",
+      "sha256": "4841b73c2a2d686eec4c6b929ddba0aaa3b7c75ae025fcbfc001b7c8a4970686"
+    },
+    "00b1b104:40e1c400:6fb8287e": {
+      "package": "SimCity_Game.package",
+      "sha256": "161d0c8495ec9381afba116586f13d6dac64f9c06cc1d555758ccdd153c1db45"
+    },
+    "00b1b104:09878a01:976868c6": {
+      "package": "SimCity_Game.package",
+      "sha256": "6307354e54f054b1d407cb7c0c2eb6d5a07dd4a520e6fee9f7f1cc1931efa164"
+    },
+    "00b1b104:09878a01:1055f94b": {
+      "package": "SimCity_Game.package",
+      "sha256": "4b1da9de46828e397d2716624e66bb40a70616b8060b62339e785806980fa517"
+    },
+    "00b1b104:40e1c400:f8900236": {
+      "package": "SimCity_Game.package",
+      "sha256": "00d1f447632f839b310c6cfb31cbbfa47a534616e1062f5d0c2c3afe3cb90c9b"
+    },
+    "00b1b104:09878a01:41158fe5": {
+      "package": "SimCity_Game.package",
+      "sha256": "d0f56438ed770790ba7fd01f6d2fc17d36c299ce17aa0bf85aa888d4212f824a"
+    },
+    "00b1b104:40e1c400:82e62ca6": {
+      "package": "SimCity_Game.package",
+      "sha256": "4e2ae1df148433496417f739109ea91f28f762ac0e290f0b235ac869408819e1"
+    },
+    "00b1b104:09878a01:2cd130d3": {
+      "package": "SimCity_Game.package",
+      "sha256": "5d45c75c777df2c9af35b042a45fa7e6eb2bff88fbcdbebd2db2d29241e0ba42"
+    },
+    "00b1b104:40e1c400:22a85851": {
+      "package": "SimCity_Game.package",
+      "sha256": "cfde1665158bcd4fb5e3e7decc29e8d1909a87cebd639b6d5d6096d052299e58"
+    },
+    "00b1b104:09878a01:795f7036": {
+      "package": "SimCity_Game.package",
+      "sha256": "522523cc6d8f5f92aafcf36a554deeda82cfb81ca3781878cbe4cce65844b54a"
+    },
+    "00b1b104:40e1c400:13e5fc33": {
+      "package": "SimCity_Game.package",
+      "sha256": "89eb0714cd4af3868eb3d342c7b45e9ba837f495da525709a667fdc8cf5b7db5"
+    },
+    "00b1b104:09878a01:b7d3f194": {
+      "package": "SimCity_Game.package",
+      "sha256": "bb6ed8a3e7abd4c5d0ad88528e11a4034ea836ea368868affaba6a838878b565"
+    },
+    "00b1b104:40e1c400:e5ce83a6": {
+      "package": "SimCity_Game.package",
+      "sha256": "52788fb05ac4d1cb8f0e6e72f5e9d516f32f71e64d176893c1f933b5f61d1e6e"
+    },
+    "00b1b104:09878a01:676804d7": {
+      "package": "SimCity_Game.package",
+      "sha256": "80245de76311081c0cecead2fd6850c5fb46a627d068aded0f5b46b571cae2ea"
+    },
+    "00b1b104:09878a01:25a24807": {
+      "package": "SimCity_Game.package",
+      "sha256": "d84c9448edaf45fae29b7ef1f6f9fe4321c0e17356ef38ff8cecc3acf0d86bbf"
+    }
+  },
+  "scope": "Selected road visual-path fitter properties and menu loop limits, inherited from original installed assets. No input, terrain grading or native world-query behavior is implied."
+}

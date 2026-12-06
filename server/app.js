@@ -45,6 +45,7 @@ export async function createRegionServer({
   );
   const roadTypes = await jsonFile("assets/roads/catalog.json");
   const trafficRules = await jsonFile("assets/roads/traffic-runtime.json");
+  const drawingRules = await jsonFile("assets/roads/drawing-runtime.json");
   const store = new RegionStore(database),
     layouts = new Map(),
     regionTemplates = new Map();
@@ -94,6 +95,7 @@ export async function createRegionServer({
       clock,
       roadTypes,
       trafficRules,
+      drawingRules,
       unitControls,
     });
     if (state) city.restore(state);
@@ -344,9 +346,13 @@ export async function createRegionServer({
                   throw Error("invalid_command");
                 result = city.road(command.a, command.b, command.sourceEntry,command.autoDemolish===true);
                 break;
+              case "road-freeform":
+                if(!Array.isArray(command.anchors)||command.anchors.length<2||command.anchors.length>1024||!command.anchors.every(point))throw Error("invalid_command");
+                result=city.roadFreeform(command.anchors,command.sourceEntry,command.autoDemolish===true);
+                break;
               case "road-circle":
-                if(!point(command.a)||!point(command.b)||(command.constrain!==undefined&&typeof command.constrain!=="boolean"))throw Error("invalid_command");
-                result=city.roadCircle(command.a,command.b,command.sourceEntry,command.autoDemolish===true,command.constrain!==false);
+                if(!point(command.a)||!point(command.b)||(command.constrain!==undefined&&typeof command.constrain!=="boolean")||(command.drawingPolicy!==undefined&&command.drawingPolicy!==1))throw Error("invalid_command");
+                result=city.roadCircle(command.a,command.b,command.sourceEntry,command.autoDemolish===true,command.constrain!==false,command.drawingPolicy??0);
                 break;
               case "road-rectangle":
                 if(!point(command.a)||!point(command.b)||(command.square!==undefined&&typeof command.square!=="boolean"))throw Error("invalid_command");

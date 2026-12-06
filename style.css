@@ -733,7 +733,7 @@ label[for="map-overlay"] { display: block; margin-top: 14px; margin-bottom: 5px;
 .native-palette #auto-demolish-options{grid-column:3;grid-row:2;font-size:10px;line-height:1.2}.native-interface .native-palette #auto-demolish-options p{font-size:9px;line-height:1.2;margin:4px 0}
 .native-palette #placement-rotation{grid-column:3;grid-row:3;display:flex;align-items:center;gap:3px}.native-palette #placement-rotation[hidden]{display:none}.native-palette #placement-rotation>label{font-size:10px;white-space:nowrap}.native-palette .rotation-actions{display:flex;gap:2px}.native-palette .rotation-actions button{font-size:9px;padding:3px 4px}.native-palette #placement-rotation p{display:none}
 #native-road-actions{display:flex;gap:3px;height:24px}#native-road-actions button{font-size:10px;padding:3px 8px}#native-road-actions button[aria-pressed=true]{background:#70cbe7;color:#173f55}
-#native-road-inventory{height:91px}#native-road-inventory button{flex-basis:91px}#native-road-inventory button img{width:73px;height:60px;flex-basis:60px}
+#native-road-inventory{height:96px}#native-road-inventory button{flex-basis:108px}#native-road-inventory span{line-height:1.05}#native-road-inventory button img{width:73px;height:60px;flex-basis:60px}
 #native-road-shapes{position:absolute;left:16px;bottom:9px;display:flex;gap:2px}#native-road-shapes button{padding:1px;width:32px;height:24px;border:1px solid #a2b6c2;background:#edf3f6}#native-road-shapes img{width:25px;height:18px;object-fit:contain}#native-road-shapes button[aria-pressed=true]{background:#5fd3f3;border-color:#1b91b9}#native-road-shapes button:disabled{opacity:.35;cursor:default}
 #native-city-options{display:none}.native-palette[data-view=city] #native-city-options{display:flex;grid-column:2 / 4;grid-row:1 / 4;gap:16px;align-items:center;flex-wrap:wrap}.native-palette #native-city-options label{font-size:12px}.native-palette #native-city-options select{max-width:230px}.native-palette #native-city-options #tax-label{width:220px;margin:0}
 .native-palette #density-info{grid-column:2;grid-row:1 / 3}.native-palette #density-info p{font-size:12px;line-height:1.4}.native-palette #unit-toggle{grid-column:3;grid-row:2;font-size:11px}.native-palette .unit-toggle-note{grid-column:3;grid-row:3;font-size:9px}.native-palette #zoning-options{grid-column:2;grid-row:1 / 3;font-size:12px}.native-palette #zoning-options p{font-size:11px;margin:4px 0;line-height:1.3}.native-palette #zoning-options button{padding:5px 8px;font-size:11px}
@@ -757,3 +757,7 @@ label[for="map-overlay"] { display: block; margin-top: 14px; margin-bottom: 5px;
 @media(max-width:650px){.native-service-glyph{width:27px;height:27px}}
 
 .native-interface .native-palette[data-tool="road"] #tool-hint{padding-left:18px}
+
+@font-face{font-family:'Original SimCity';font-style:normal;font-weight:400;font-display:swap;src:url('./assets/ui/fonts/ea-simcity-400-f45ad498e99c.ttf') format('truetype')}
+@font-face{font-family:'Original SimCity';font-style:normal;font-weight:700;font-display:swap;src:url('./assets/ui/fonts/ea-simcity-700-b4b223ddd487.ttf') format('truetype')}
+body.native-interface,.native-interface button,.native-interface input,.native-interface select,.native-interface textarea{font-family:'Original SimCity',Arial,sans-serif}

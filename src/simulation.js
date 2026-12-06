@@ -1,3 +1,4 @@
+import {nativeFreeformFit} from './road-freeform-fit.js';
 import {nativeCircleArcRequests} from './road-circle-requests.js';
 import {nativeQuarterEllipseSamples} from './road-quarter-ellipse.js';
 import {areaZonePlan} from './area-zoning.js';
@@ -74,6 +75,7 @@ export class City {
     this.authoredRoadCurves=site.authoredRoadCurves;
     this.roadTypes = site.roadTypes;
     this.trafficRules = site.trafficRules;
+    this.drawingRules = site.drawingRules;
     this.clock = site.clock;
     this.minute = site.clock ? initialCityMinute(site.clock, site.initialTicks ?? 0) : 480;
     this.cash = initialBudgetCash(economyRules);
@@ -259,21 +261,52 @@ export class City {
     for(let i=1;i<plan.points.length;i++)this.roads.push({id:this.nextId++,a:plan.points[i-1],b:plan.points[i],sourceEntry:plan.sourceEntry,curveSample:true});
     this.revision++;this.recompute();return {ok:true,message:`Curved road built · §${plan.cost.toLocaleString()}${this.clearanceMessage(plan.clearedLots,[])}`};
   }
-  roadCirclePlan(a,b,sourceEntry,autoDemolish=false,constrain=true){
+  roadFreeformPlan(anchors,sourceEntry,autoDemolish=false){
     const blocked=(message,points=[])=>({ok:false,message,points});
-    if(typeof constrain!=='boolean'||![a,b].every(p=>[p?.x,p?.y].every(n=>Number.isFinite(n)&&Math.abs(n)<=CITY_HALF)))return blocked('Choose valid loop anchors inside the city.');
+    if(!Array.isArray(anchors)||anchors.length<2||anchors.length>1024||anchors.some(p=>![p?.x,p?.y].every(n=>Number.isFinite(n)&&Math.abs(n)<=CITY_HALF)))return blocked('Draw a winding road inside the city boundary (at most 1,024 anchors).');
+    sourceEntry??=STREET_ENTRY;
+    const settings=this.drawingRules?.paths[sourceEntry.toString(16).padStart(8,'0')]?.freeform;
+    if(!settings)return blocked('Original freeform settings are unavailable.');
+    const endpoints=this.roadEndpoints(anchors[0],anchors.at(-1)),input=anchors.map(p=>({...p}));
+    input[0]=endpoints.a;input[input.length-1]=endpoints.b;
+    let points;
+    try{points=nativeFreeformFit(input.map(p=>[p.x,p.y,this.terrain?.height(p.x,p.y)??0]),settings).points.map(p=>({x:p[0],y:p[1]}));}
+    catch{return blocked('This winding road exceeds the supported geometry range.');}
+    if(points.length<2||points.length>512||this.roads.length+points.length-1>5000)return blocked('This winding road exceeds the city road limit.',points);
+    const cleared=new Set();let length=0;
+    for(let i=1;i<points.length;i++){
+      const plan=this.roadPlan(points[i-1],points[i],sourceEntry,autoDemolish,true);
+      if(!plan.ok)return blocked(plan.message,points);
+      for(const lot of plan.clearedLots)cleared.add(lot);length+=Math.hypot(points[i].x-points[i-1].x,points[i].y-points[i-1].y);
+    }
+    const cost=Math.ceil(length*this.trafficRules.paths[sourceEntry.toString(16)].unitCost);
+    if(!Number.isSafeInteger(cost)||cost>this.cash)return blocked('Not enough simoleons for the whole winding road.',points);
+    const clearedLots=[...cleared];return {ok:true,points,sourceEntry,cost,clearedLots,clearedRoads:[],message:`Winding road · §${cost.toLocaleString()}${this.clearanceMessage(clearedLots,[])}`};
+  }
+  roadFreeform(anchors,sourceEntry,autoDemolish=false){
+    const plan=this.roadFreeformPlan(anchors,sourceEntry,autoDemolish);if(!plan.ok)return {ok:false,message:plan.message};
+    const cleared=new Set(plan.clearedLots);this.lots=this.lots.filter(lot=>!cleared.has(lot));this.cash-=plan.cost;
+    for(let i=1;i<plan.points.length;i++)this.roads.push({id:this.nextId++,a:plan.points[i-1],b:plan.points[i],sourceEntry:plan.sourceEntry,curveSample:true});
+    this.revision++;this.recompute();return {ok:true,message:`Winding road built · §${plan.cost.toLocaleString()}${this.clearanceMessage(plan.clearedLots,[])}`};
+  }
+  roadCirclePlan(a,b,sourceEntry,autoDemolish=false,constrain=true,drawingPolicy=0){
+    const blocked=(message,points=[])=>({ok:false,message,points});
+    if(![0,1].includes(drawingPolicy)||typeof constrain!=='boolean'||![a,b].every(p=>[p?.x,p?.y].every(n=>Number.isFinite(n)&&Math.abs(n)<=CITY_HALF)))return blocked('Choose valid loop anchors inside the city.');
     sourceEntry??=STREET_ENTRY;
     const definition=this.trafficRules?.paths[sourceEntry.toString(16).padStart(8,'0')],width=definition?.definitionWidth;
     if(!Number.isFinite(width)||width<=0)return blocked('Original road width is unavailable.');
+    const limits=drawingPolicy===1?this.drawingRules?.paths[sourceEntry.toString(16).padStart(8,'0')]?.circle:{minimumExtent:.5,minimumAspectRatio:Math.fround(.15)};
+    if(!limits)return blocked('Original loop settings are unavailable.');
     const endpoints=this.roadEndpoints(a,b);if(!endpoints)return blocked('Choose valid loop anchors.');
     const near=nearestOnRoad(endpoints.a,this.roads),basis=near&&near.distance<=this.roadWidth(near.road)/2?[near.road.b.x-near.road.a.x,near.road.b.y-near.road.a.y,0]:roadDefaultBasis;
     const project=p=>[p[0],p[1],this.terrain?.height(p[0],p[1])??0],start=project([endpoints.a.x,endpoints.a.y]),end=project([endpoints.b.x,endpoints.b.y]);
     let points=[];
     try{
-      // Defaults in 007d0820: minimum extent .5, minimum aspect .15.
+      // Old pending commands retain the 007d0820 defaults. New commands use
+      // the selected menu's inherited limits, without changing old saves.
       // Quadrants derive from the captured full-turn Float; protected quarter/
       // half constants have not been independently captured yet.
-      const request=nativeCircleArcRequests(start,end,{basis:[...basis],normalizationEpsilon:Math.fround(1e-8),minimumExtent:.5,radiusPadding:Math.fround(width*.5),minimumAspectRatio:Math.fround(.15),constrain,valid:true,reasonCode:0},xy=>project(xy));
+      const request=nativeCircleArcRequests(start,end,{basis:[...basis],normalizationEpsilon:Math.fround(1e-8),...limits,radiusPadding:Math.fround(width*.5),constrain,valid:true,reasonCode:0},xy=>project(xy));
       if(!request.valid||request.arcs.length!==4)return blocked('Drag a loop wider than the selected road.');
       const angles={quarter:Math.fround(roadAnglePeriod/4),half:Math.fround(roadAnglePeriod/2)};
       for(const arc of request.arcs){const sampled=nativeQuarterEllipseSamples(arc.start,arc.tangent,arc.end,angles,project);if(sampled.length<2)return blocked('This loop cannot form four valid arcs.');points.push(...(points.length?sampled.slice(1):sampled));}
@@ -289,8 +322,8 @@ export class City {
     if(!Number.isSafeInteger(cost)||cost>this.cash)return blocked('Not enough simoleons for the whole loop.',points);
     const clearedLots=[...cleared];return {ok:true,points,sourceEntry,cost,clearedLots,clearedRoads:[],message:`${constrain?'Circle':'Ellipse'} road · §${cost.toLocaleString()}${this.clearanceMessage(clearedLots,[])}`};
   }
-  roadCircle(a,b,sourceEntry,autoDemolish=false,constrain=true){
-    const plan=this.roadCirclePlan(a,b,sourceEntry,autoDemolish,constrain);if(!plan.ok)return {ok:false,message:plan.message};
+  roadCircle(a,b,sourceEntry,autoDemolish=false,constrain=true,drawingPolicy=0){
+    const plan=this.roadCirclePlan(a,b,sourceEntry,autoDemolish,constrain,drawingPolicy);if(!plan.ok)return {ok:false,message:plan.message};
     const cleared=new Set(plan.clearedLots);this.lots=this.lots.filter(lot=>!cleared.has(lot));this.cash-=plan.cost;
     for(let i=1;i<plan.points.length;i++)this.roads.push({id:this.nextId++,a:plan.points[i-1],b:plan.points[i],sourceEntry:plan.sourceEntry,curveSample:true});
     this.revision++;this.recompute();return {ok:true,message:`${constrain?'Circle':'Ellipse'} road built · §${plan.cost.toLocaleString()}${this.clearanceMessage(plan.clearedLots,[])}`};
