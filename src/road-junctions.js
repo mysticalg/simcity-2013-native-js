@@ -24,7 +24,7 @@ export function roadJunctionPatches(roads,network,profileFor){
   }
   if(arms.length<2)continue;
   if(arms.length===2&&arms[0].x*arms[1].x+arms[0].y*arms[1].y<-.92&&Math.abs(arms[0].width-arms[1].width)<.01)continue;
-  const points=[[node.x,node.y]],fullPoints=[[node.x,node.y]];
+  const points=[[node.x,node.y]],fullPoints=[[node.x,node.y]],coveragePolygons=[],corePoints=[];
   for(const arm of arms){
    let distance=arm.width/2+2;
    for(const other of arms){const sine=Math.abs(arm.x*other.y-arm.y*other.x);if(sine<.05)continue;
@@ -45,13 +45,19 @@ export function roadJunctionPatches(roads,network,profileFor){
     if(!nextLength||dx*(end.x-to.x)/nextLength+dy*(end.y-to.y)/nextLength<.92)break;
     current=nextId;edgeId=nextEdge;
    }
+   for(let i=1;i<stations.length;i++){
+    const a=stations[i-1],b=stations[i],w=arm.carriageHalf,polygon=hull([[a.x-a.dy*w,a.y+a.dx*w],[a.x+a.dy*w,a.y-a.dx*w],[b.x-b.dy*w,b.y+b.dx*w],[b.x+b.dy*w,b.y-b.dx*w]]);
+    if(polygon.length>=3)coveragePolygons.push(polygon);
+   }
+   for(const side of [-1,1])corePoints.push([node.x-arm.y*arm.carriageHalf*side,node.y+arm.x*arm.carriageHalf*side]);
    for(const station of stations)for(const side of [-1,1]){
     points.push([station.x-station.dy*arm.carriageHalf*side,station.y+station.dx*arm.carriageHalf*side]);
     fullPoints.push([station.x-station.dy*arm.width/2*side,station.y+station.dx*arm.width/2*side]);
    }
   }
   const polygon=hull(points);if(polygon.length<3)continue;
-  patches.push({polygon,fullPolygon:hull(fullPoints),roads:[...new Set(node.edges.map(id=>network.edges[id].road))],bounds:bounds(polygon),key:JSON.stringify(polygon)});
+  const core=hull(corePoints);if(core.length>=3)coveragePolygons.unshift(core);
+  patches.push({polygon,coveragePolygons,fullPolygon:hull(fullPoints),roads:[...new Set(node.edges.map(id=>network.edges[id].road))],bounds:bounds(polygon),key:JSON.stringify([polygon,coveragePolygons])});
  }
  return patches;
 }
@@ -104,6 +110,17 @@ export function cutJunctions(batch,patches,height){
  return out;
 }
 export function junctionSurface(patch,height,period){
+ // A convex envelope is useful for cutting lane ribbons, but must not fill
+ // empty wedges between nearly parallel branches or curved continuations.
+ // Build the union of the actual carriageway strips, with one face owner.
+ if(patch.coveragePolygons){
+  const out={positions:[],uv:[],indices:[]},earlier=[];
+  for(const polygon of patch.coveragePolygons){
+   const batch=cutJunctions(junctionSurface({polygon},height,period),earlier,height),offset=out.positions.length/3;
+   out.positions.push(...batch.positions);out.uv.push(...batch.uv);out.indices.push(...batch.indices.map(i=>i+offset));earlier.push({polygon,bounds:bounds(polygon)});
+  }
+  return out;
+ }
  const out={positions:[],uv:[],indices:[]},centre=patch.polygon.reduce((a,p)=>[a[0]+p[0]/patch.polygon.length,a[1]+p[1]/patch.polygon.length],[0,0]);
  const vertices=new Map(),add=p=>{const key=p.map(v=>v.toFixed(8)).join(':');if(!vertices.has(key)){vertices.set(key,out.positions.length/3);out.positions.push(p[0],p[1],height(p[0],p[1])+.16);out.uv.push(p[0]/period[0],p[1]/period[1])}return vertices.get(key)};
  const pending=patch.polygon.map((p,i)=>[centre,p,patch.polygon[(i+1)%patch.polygon.length]]);

@@ -218,6 +218,9 @@ function sharedCommand(command) {
     case "road-arc":
       result=city.roadArc(command.a,command.handle,command.b,command.sourceEntry,command.autoDemolish===true);
       break;
+    case "road-rectangle":
+      result=city.roadRectangle(command.a,command.b,command.sourceEntry,command.autoDemolish===true,command.square===true);
+      break;
     case "road-change":
       result=city.changeRoad(command.roadId,command.direction);
       break;
@@ -574,7 +577,7 @@ function updateRoadChoice() {
       return;
     }
     $("tool-title").textContent = choice.name;
-    $("tool-description").textContent = (roadShape==='arc'?'Drag to set the starting direction, release, then move and click the endpoint. Join more arcs to make a winding road. Escape or right-click cancels.':descriptions.road[1]) + (roadEntry===0x6fb8287e?' Original tram tracks are included; streetcar operation is still in development.':'');
+    $("tool-description").textContent = (['rectangle','square'].includes(roadShape)?'Drag between opposite corners. The whole outline is previewed and charged together. Escape or right-click cancels.':roadShape==='arc'?'Drag to set the starting direction, release, then move and click the endpoint. Join more arcs to make a winding road. Escape or right-click cancels.':descriptions.road[1]) + (roadEntry===0x6fb8287e?' Original tram tracks are included; streetcar operation is still in development.':'');
     $("tool-hint").textContent = `§${city.trafficRules.paths[roadEntry.toString(16)].unitCost} / metre · ${city.roadWidth({sourceEntry: roadEntry})} m wide`;
   }
 }
@@ -590,7 +593,7 @@ function setRoadAction(next){
 }
 function cycleRoadAction(direction=1){const modes=['build','upgrade','downgrade'];setRoadAction(modes[(modes.indexOf(roadAction)+direction+modes.length)%modes.length]);}
 $("road-action").onchange=()=>{setRoadAction($("road-action").value);if(started)sound('select');};
-function setRoadShape(next){if(!['straight','arc'].includes(next))return;roadShape=next;drag=null;padRoad=null;constructionPreviewKey='';view?.showGhost(null);updateRoadChoice();}
+function setRoadShape(next){if(!['straight','arc','rectangle','square'].includes(next))return;roadShape=next;drag=null;padRoad=null;constructionPreviewKey='';view?.showGhost(null);updateRoadChoice();}
 $('road-shape').onchange=()=>{setRoadShape($('road-shape').value);if(started)sound('select');};
 function changeRoadAt(point){
   if(shared&&!mine){toast('Claim this city before changing roads.');return;}
@@ -776,7 +779,7 @@ $('auto-demolish').checked=autoDemolish;
 $('auto-demolish').onchange=()=>{autoDemolish=$('auto-demolish').checked;localStorage.setItem('simcity-auto-demolish',String(autoDemolish));constructionPreviewKey='';lastPaint='';view?.showGhost(null);};
 function constructionPlan(point){
  const key=JSON.stringify([point.x.toFixed(2),point.y.toFixed(2),tool,rotation,civicAssetId,roadEntry,roadShape,drag?.x,drag?.y,drag?.handle,city.revision,city.cash,autoDemolish]);
- if(key!==constructionPreviewKey){constructionPreviewKey=key;constructionPreviewPlan=tool==='road'?(roadShape==='arc'&&drag?.handle?city.roadArcPlan(drag,drag.handle,point,roadEntry,autoDemolish):city.roadPlan(drag,point,roadEntry,autoDemolish)):city.placementPlan(city.parcel(point,tool,rotation,['power','water','civic'].includes(tool)?civicAssetId:undefined,true,['r','c','i'].includes(tool)?1:city.varietyPolicy),autoDemolish);}
+ if(key!==constructionPreviewKey){constructionPreviewKey=key;constructionPreviewPlan=tool==='road'?(['rectangle','square'].includes(roadShape)?city.roadRectanglePlan(drag,point,roadEntry,autoDemolish,roadShape==='square'):roadShape==='arc'&&drag?.handle?city.roadArcPlan(drag,drag.handle,point,roadEntry,autoDemolish):city.roadPlan(drag,point,roadEntry,autoDemolish)):city.placementPlan(city.parcel(point,tool,rotation,['power','water','civic'].includes(tool)?civicAssetId:undefined,true,['r','c','i'].includes(tool)?1:city.varietyPolicy),autoDemolish);}
  return constructionPreviewPlan;
 }
 function act(point) {
@@ -832,13 +835,13 @@ function finishRoad(point) {
     drag.handle={x:point.x,y:point.y};constructionPreviewKey='';toast('Move to shape the arc, then click its endpoint.');return true;
   }
   if (shared) {
-    void sharedCommand({ type: roadShape==='arc'?'road-arc':'road', a: {x:drag.x,y:drag.y}, b: {x:point.x,y:point.y}, ...(roadShape==='arc'?{handle:drag.handle}:{}),sourceEntry: roadEntry,autoDemolish });
+    void sharedCommand({ type: ['rectangle','square'].includes(roadShape)?'road-rectangle':roadShape==='arc'?'road-arc':'road', a: {x:drag.x,y:drag.y}, b: {x:point.x,y:point.y}, ...(roadShape==='arc'?{handle:drag.handle}:{}),...(['rectangle','square'].includes(roadShape)?{square:roadShape==='square'}:{}),sourceEntry: roadEntry,autoDemolish });
     drag = null;
     padRoad = null;
     view.showGhost(null);
     return;
   }
-  const result = roadShape==='arc'?city.roadArc(drag,drag.handle,point,roadEntry,autoDemolish):city.road(drag, point, roadEntry,autoDemolish);
+  const result = ['rectangle','square'].includes(roadShape)?city.roadRectangle(drag,point,roadEntry,autoDemolish,roadShape==='square'):roadShape==='arc'?city.roadArc(drag,drag.handle,point,roadEntry,autoDemolish):city.road(drag, point, roadEntry,autoDemolish);
   toast(result.message);
   sound(result.ok ? "select" : "alert");
   drag = null;
@@ -906,7 +909,7 @@ window.addEventListener("keydown", (e) => {
   const k = Number(e.key);
   if (e.key.length === 1 && k >= 0 && k < tools.length) setTool(tools[k]);
   if (e.key === "Escape") setTool("inspect");
-  if(e.code==='KeyV'&&!e.repeat&&started&&tool==='road')setRoadShape(roadShape==='straight'?'arc':'straight');
+  if(e.code==='KeyV'&&!e.repeat&&started&&tool==='road')setRoadShape(['straight','arc','rectangle','square'][(['straight','arc','rectangle','square'].indexOf(roadShape)+1)%4]);
   if(e.code==="KeyG"&&!e.repeat&&started&&["road","r","c","i","power","water","civic"].includes(tool))$("construction-grid").click();
   if (e.code === "KeyM") cycleMapOverlay();
   if (e.code === "KeyQ") { if (tool === "road") cycleRoadChoice(); else if(['power','water','civic'].includes(tool))cycleCivicChoice(-1); else rotatePlacement(1); }
@@ -993,7 +996,7 @@ $("play").onclick = async (event) => {
   toast(
     shared && !mine
       ? "Visiting city. Return to Region to claim an available site."
-      : "Draw your first road from the regional entrance.",
+      : city.roads.some(road=>!road.gateway)?"City ready.":"Draw your first road from the regional entrance.",
   );
   if (!shared) void unlockAudio().then(() => sound("select"));
 };
@@ -1375,7 +1378,7 @@ function frame(now) {
         if($("tool-hint").textContent!==plan.message)$("tool-hint").textContent=plan.message;
       } else if (tool === "road" && drag && !drag.painting) {
         const plan=constructionPlan(point),endpoints=city.roadEndpoints(drag,point);
-        view.showGhost(null,plan.ok,roadShape==='arc'&&drag.handle?{points:plan.points??[],width:city.roadWidth({sourceEntry:roadEntry})}:endpoints?{...endpoints,width:city.roadWidth({sourceEntry:roadEntry})}:null,plan.ok?plan:null);
+        view.showGhost(null,plan.ok,['rectangle','square'].includes(roadShape)?{segments:plan.segments??[],width:city.roadWidth({sourceEntry:roadEntry})}:roadShape==='arc'&&drag.handle?{points:plan.points??[],width:city.roadWidth({sourceEntry:roadEntry})}:endpoints?{...endpoints,width:city.roadWidth({sourceEntry:roadEntry})}:null,plan.ok?plan:null);
         if($('tool-hint').textContent!==plan.message)$('tool-hint').textContent=plan.message;
 
       } else if (["r", "c", "i", "power", "water", "civic"].includes(tool)) {

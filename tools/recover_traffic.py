@@ -37,7 +37,7 @@ def recover(root, output):
             rows.append(dict(handler=handler[0],lanesPerDirection=count,width=width,offset=offset,unknown_0bd81a30=unknown))
         cost=value['0e76a7e2'];resource=value['0e76a7e3'][0]
         if cost<0 or not math.isfinite(cost) or resource!=0x37964372:raise ValueError('Unexpected road construction budget')
-        paths[f'{instance:08x}']=dict(rows=rows,unitCost=cost,costResource=resource,filters=[k[0] for k in value.get('0d6498e8',[])],upgrade=value.get('0da7c920',[0])[0],downgrade=value.get('0ec1e846',[0])[0])
+        paths[f'{instance:08x}']=dict(rows=rows,definitionWidth=value['09e6794c'],unitCost=cost,costResource=resource,filters=[k[0] for k in value.get('0d6498e8',[])],upgrade=value.get('0da7c920',[0])[0],downgrade=value.get('0ec1e846',[0])[0])
     agents={}
     for t,g,i in package.index:
         if t!=0xb1b104 or g not in [0x40e0c600,0x48e0c600]:continue

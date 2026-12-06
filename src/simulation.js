@@ -1,6 +1,7 @@
 import {areaZonePlan} from './area-zoning.js';
 import {nativeCircularRoadArc,nativeCircularRoadSamples} from './road-circular-arc.js';
-import {roadAnglePeriod} from './native-runtime-constants.js';
+import {nativeRectangleRoadLines} from './road-drawing-shapes.js';
+import {roadDefaultBasis,roadAnglePeriod} from './native-runtime-constants.js';
 import {initialZoneVariants} from './building-variety.js';
 import {resolveAuthoredRoadCurve} from './terrain.js';
 import {knownSinkFlags} from "./sink-admission.js";
@@ -255,6 +256,32 @@ export class City {
     const cleared=new Set(plan.clearedLots);this.lots=this.lots.filter(lot=>!cleared.has(lot));this.cash-=plan.cost;
     for(let i=1;i<plan.points.length;i++)this.roads.push({id:this.nextId++,a:plan.points[i-1],b:plan.points[i],sourceEntry:plan.sourceEntry,curveSample:true});
     this.revision++;this.recompute();return {ok:true,message:`Curved road built · §${plan.cost.toLocaleString()}${this.clearanceMessage(plan.clearedLots,[])}`};
+  }
+  roadRectanglePlan(a,b,sourceEntry,autoDemolish=false,square=false){
+    const blocked=(message,segments=[])=>({ok:false,message,segments});
+    if(typeof square!=='boolean'||![a,b].every(p=>[p?.x,p?.y].every(n=>Number.isFinite(n)&&Math.abs(n)<=CITY_HALF)))return blocked('Choose valid rectangle anchors inside the city.');
+    sourceEntry??=STREET_ENTRY;
+    const width=this.trafficRules?.paths[sourceEntry.toString(16)]?.definitionWidth;
+    if(!Number.isFinite(width)||width<=0)return blocked('Original road width is unavailable.');
+    const endpoints=this.roadEndpoints(a,b);if(!endpoints)return blocked('Choose valid road endpoints.');
+    const near=nearestOnRoad(endpoints.a,this.roads);
+    const basis=near&&near.distance<=this.roadWidth(near.road)/2?[near.road.b.x-near.road.a.x,near.road.b.y-near.road.a.y,0]:roadDefaultBasis;
+    let segments;
+    try{segments=nativeRectangleRoadLines([endpoints.a.x,endpoints.a.y],[endpoints.b.x,endpoints.b.y],{basis:[...basis],minimumExtent:Math.fround(width*.5),normalizationEpsilon:Math.fround(1e-8),constrain:square}).map(line=>({a:{x:line.from[0],y:line.from[1]},b:{x:line.to[0],y:line.to[1]}}));}
+    catch{return blocked('This rectangle is outside the supported road geometry range.');}
+    if(!segments.length)return blocked('Drag beyond half the selected road width.');
+    if(this.roads.length+segments.length>5000)return blocked('This rectangle exceeds the city road limit.',segments);
+    const cleared=new Set();let length=0;
+    for(const segment of segments){const plan=this.roadPlan(segment.a,segment.b,sourceEntry,autoDemolish,true);if(!plan.ok)return blocked(plan.message,segments);for(const lot of plan.clearedLots)cleared.add(lot);length+=Math.hypot(segment.b.x-segment.a.x,segment.b.y-segment.a.y);}
+    const cost=Math.ceil(length*this.trafficRules.paths[sourceEntry.toString(16)].unitCost);
+    if(!Number.isSafeInteger(cost)||cost>this.cash)return blocked('Not enough simoleons for the whole rectangle.',segments);
+    const clearedLots=[...cleared];return {ok:true,segments,sourceEntry,cost,clearedLots,clearedRoads:[],message:`${square?'Square':'Rectangle'} road · §${cost.toLocaleString()}${this.clearanceMessage(clearedLots,[])}`};
+  }
+  roadRectangle(a,b,sourceEntry,autoDemolish=false,square=false){
+    const plan=this.roadRectanglePlan(a,b,sourceEntry,autoDemolish,square);if(!plan.ok)return {ok:false,message:plan.message};
+    const cleared=new Set(plan.clearedLots);this.lots=this.lots.filter(lot=>!cleared.has(lot));this.cash-=plan.cost;
+    for(const segment of plan.segments)this.roads.push({id:this.nextId++,...segment,sourceEntry:plan.sourceEntry});
+    this.revision++;this.recompute();return {ok:true,message:`${square?'Square':'Rectangle'} road built · §${plan.cost.toLocaleString()}${this.clearanceMessage(plan.clearedLots,[])}`};
   }
   roadChangePlan(id,direction='upgrade'){
     if(!['upgrade','downgrade'].includes(direction))return {ok:false,message:'Choose upgrade or downgrade.'};

@@ -113,7 +113,8 @@ export function roadSurfaces(roads, catalog, height = () => 0, projection = null
     const earlier=previous.query(patch.bounds),key='junction:'+texture+':'+patch.key+':'+earlier.map(p=>p.key).join('|');activeKeys.add(key);
     let cached=projection?.get(key);
     if(!cached){const surface=cutJunctions(junctionSurface(patch,height,junction.period),earlier,height),local=new Map(surface.indices.length?[[texture,surface]]:[]);cached=projection?projection.set(key,local):local}
-    append(cached);previous.add(patch);
+    append(cached);
+    if(patch.coveragePolygons)for(const polygon of patch.coveragePolygons)previous.add({polygon,bounds:{minX:Math.min(...polygon.map(p=>p[0])),maxX:Math.max(...polygon.map(p=>p[0])),minY:Math.min(...polygon.map(p=>p[1])),maxY:Math.max(...polygon.map(p=>p[1]))},key:JSON.stringify(polygon)});else previous.add(patch);
   }
   projection?.prune(activeKeys);
   return { batches, fallback };

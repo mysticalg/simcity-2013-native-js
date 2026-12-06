@@ -20,7 +20,7 @@ export function mountOriginalPalettes({assetUrl,roads,onRoadType,onRoadAction,on
   const text=document.createElement('span');text.textContent=road.name;button.append(text);button.onclick=()=>onRoadType(road.entry);inventory.append(button);
  }$('road-build-options').prepend(inventory);
  const shapes=document.createElement('div');shapes.id='native-road-shapes';shapes.setAttribute('aria-label','Road drawing shapes');
- for(const [mode,label,icon,supported]of [['straight','Straight','straight',true],['curvy','Curvy','curvy',false],['rectangle','Rectangle','grid',false],['arc','Arc','arc',true],['circle','Circle','circle',false]]){
+ for(const [mode,label,icon,supported]of [['straight','Straight','straight',true],['curvy','Curvy','curvy',false],['rectangle','Rectangle','grid',true],['square','Square','grid',true],['arc','Arc','arc',true],['circle','Circle','circle',false]]){
   const button=document.createElement('button');button.type='button';button.dataset.roadShape=mode;button.disabled=!supported;button.title=label+(supported?'':' — reconstruction unfinished');button.setAttribute('aria-label',label+(supported?' road':' road — not available yet'));
   const image=document.createElement('img');image.src=assetUrl('./assets/ui/native-toolbar/icn-roads-draw-'+icon+'.png');image.alt='';button.append(image);button.onclick=()=>onRoadShape(mode);shapes.append(button);
  }roadOptions.append(shapes);
