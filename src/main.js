@@ -1192,7 +1192,7 @@ $('connect-online').onclick=()=>{
 function updateDensityInfo(){
   const lot=city?.lots.find(l=>l.id===inspectedLotId);if(!lot||!['r','c','i'].includes(lot.category)){$('density-info').hidden=true;return;}
   const status=city.densityStatus(lot),names=['No growth','Low','Medium','High'];$('density-info').hidden=false;
-  const text=`${names[status.density]} density · Road allows ${names[status.limit].toLowerCase()} · ${status.density===3?'Maximum density':status.progress+'% toward next stage · '+status.reason}`;
+  const text=`${names[status.density]} density · Road allows ${names[status.limit].toLowerCase()} · ${status.density===3?'Maximum density':(status.paused?'Growth paused · '+status.reason:status.progress+'% toward next stage · '+status.reason)}`;
   if($('density-summary').textContent!==text)$('density-summary').textContent=text;$('density-progress').value=status.progress;
   $('density-upgrade-road').hidden=(shared&&!mine)||status.limit>=3;
 }

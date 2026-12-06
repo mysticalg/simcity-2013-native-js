@@ -5,7 +5,7 @@ import {initialZoneVariants} from './building-variety.js';
 import {resolveAuthoredRoadCurve} from './terrain.js';
 import {knownSinkFlags} from "./sink-admission.js";
 import {utilityMaintenanceTotal} from "./utility-maintenance.js";
-import {advanceDensity,densityDevelopmentPlan,densityOf,DENSITY_WAIT,roadDensity} from "./density-development.js";
+import {advanceDensity,cachedDensityDevelopmentPlan,densityOf,DENSITY_WAIT,roadDensity} from "./density-development.js";
 import {constructionFrame,snapInFrame} from "./construction-grid.js";
 import {initializeUnitControls,validateUnitControls,toggleUnitControls,controlsAreOpen} from "./unit-controls.js";
 import { initialCityMinute } from "./sim-clock.js";
@@ -64,6 +64,7 @@ export class City {
     this.economyRules = economyRules;
     this.unitControlRules = site.unitControls;
     this.catalog = catalog;
+    this.assetsById = new Map(catalog.map(asset=>[asset.id,asset]));
     this.maintenancePolicy=0;this.developmentPolicy=0;this.varietyPolicy=0;this.densityPlanCache=new WeakMap();this.roadAccessCache=new WeakMap();
     this.assemblyCache = new Map();
     this.terrain = site.terrain;
@@ -104,7 +105,7 @@ export class City {
     return this.catalog.filter((a) => a.category === category);
   }
   asset(lot) {
-    return this.catalog.find((a) => a.id === lot.asset);
+    return this.assetsById.get(lot.asset);
   }
   lotAt(point){return this.lots.find(lot=>containsLot(point,lot,this.asset(lot)?.size));}
   roadAt(point,tolerance=0){
@@ -578,8 +579,8 @@ export class City {
     if(!wait)return {density,limit,progress:100,reason:'Maximum density'};
     const progress=Math.min(100,Math.floor((lot.growthProgress||0)/wait*100));
     let reason=!lot.grown?'Waiting for the first building':!lot.connected?'Needs a connected road':!lot.powered||!lot.watered?'Needs power and water':this.tax>12?'Taxes are limiting growth':lot.occupancy<.9?'Waiting for occupancy':limit<=density?'Upgrade the adjoining road':'Developing';
-    if(reason==='Developing'&&progress>=100)reason=densityDevelopmentPlan(this,lot,near).reason||'Ready to develop';
-    return {density,limit,progress,reason};
+    if(reason==='Developing'&&progress>=100)reason=cachedDensityDevelopmentPlan(this,lot,near).reason||'Ready for the next simulation step';
+    return {density,limit,progress,reason,paused:reason!=='Developing'&&reason!=='Ready for the next simulation step'};
   }
   tick(minutes = 1) {
     for (let n = 0; n < minutes; n++) {
@@ -603,7 +604,7 @@ export class City {
             Math.min(1, l.occupancy + Math.sign(target - l.occupancy) * 0.012),
           );
           if(this.developmentPolicy===1&&!l.abandoned){for(const removed of advanceDensity(this,l,this.lotRoad(l),good))active.delete(removed);}
-          if (!l.connected && l.age > 240 && l.occupancy === 0) {
+          if (!l.abandoned && !l.connected && l.age > 240 && l.occupancy === 0) {
             l.abandoned = true;
             this.revision++;
           }
