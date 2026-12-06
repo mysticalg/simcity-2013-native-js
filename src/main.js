@@ -1,3 +1,4 @@
+import {mountOriginalToolbar} from './native-toolbar.js';
 import { SurroundingsField } from "./surroundings.js";
 import { RESOURCE_MAPS, MAP_MODE_COUNT } from "./resource-maps.js";
 import { assetUrl } from "./assets.js";
@@ -169,7 +170,7 @@ async function refreshCity() {
   }
   $("tax").disabled = !mine;
   $("auto-demolish").disabled=!mine;
-  for (const button of document.querySelectorAll("[data-tool]"))
+  for (const button of document.querySelectorAll("[data-tool], [data-zone-toggle]"))
     button.disabled = !mine && button.dataset.tool !== "inspect";
   if (!mine) {
     setTool("inspect");
@@ -535,8 +536,9 @@ function setTool(next) {
   padRoad = null;
   lastPaint = "";
   for (const b of document.querySelectorAll("[data-tool]"))
-    b.classList.toggle("active", b.dataset.tool === tool);
+    b.classList.toggle("active", b.dataset.tool === tool && (!b.dataset.category || b.dataset.category===civicCategory));
   for(const b of document.querySelectorAll('[data-construction-tool]'))b.setAttribute('aria-pressed',String(b.dataset.constructionTool===tool&&(tool!=='civic'||b.dataset.category===civicCategory)));
+  $("construction-menu").syncZones?.(tool);
   revealSelectedConstructionCategory();
   $("road-options").hidden = tool !== "road" || (shared && !mine);
   $("building-options").hidden = !["power","water","civic"].includes(tool) || (shared && !mine);
@@ -632,7 +634,7 @@ function setCivicCategory(category){
   if(!civicCategoryChoices.includes(category)||(shared&&!mine))return;
   civicCategoryMemory.set(civicCategory,civicAssetId);civicCategory=category;
   populateCivicInventory();lastPaint='';updateCivicChoice();view?.showGhost(null);if(started)sound('select');
-  for(const button of document.querySelectorAll('[data-category]'))button.setAttribute('aria-pressed',String(button.dataset.category===category&&tool==='civic'));
+  for(const button of document.querySelectorAll('[data-category]')){const active=button.dataset.category===category&&tool==='civic';button.setAttribute('aria-pressed',String(active));button.classList.toggle('active',active);}
   revealSelectedConstructionCategory();
 }
 function cycleCivicCategory(direction=1){setCivicCategory(civicCategoryChoices[(civicCategoryChoices.indexOf(civicCategory)+direction+civicCategoryChoices.length)%civicCategoryChoices.length]);}
@@ -1431,10 +1433,9 @@ function frame(now) {
     city.developmentPolicy=1;city.maintenancePolicy=1;
     for(const category of civicCategoryChoices){const option=document.createElement('option');option.value=category;option.textContent=category;$('building-category').append(option);}
     populateCivicInventory();
-    for(const [label,target,category] of [['Roads','road'],['Homes','r'],['Shops','c'],['Industry','i'],['Power','power'],['Water','water'],...civicCategoryChoices.map(category=>[category,'civic',category])]){
-      const button=document.createElement('button');button.type='button';button.textContent=label;button.dataset.constructionTool=target;if(category)button.dataset.category=category;button.setAttribute('aria-pressed','false');
-      button.onclick=()=>{if(shared&&!mine){toast('Open an editable city to build.');return;}setTool(target);if(category)setCivicCategory(category);};$('construction-menu').append(button);
-    }
+    mountOriginalToolbar($('construction-menu'),{assetUrl,editable:()=>!shared||mine,select:(target,category)=>{setTool(target);if(category)setCivicCategory(category);}});
+    $('game').append($('construction-menu'));
+    setTool(tool);
     view = new CityView(canvas, catalog);
     if (!shared) await (modelsReady = view.load());
     view.sync(city);
