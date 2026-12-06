@@ -761,3 +761,29 @@ label[for="map-overlay"] { display: block; margin-top: 14px; margin-bottom: 5px;
 @font-face{font-family:'Original SimCity';font-style:normal;font-weight:400;font-display:swap;src:url('./assets/ui/fonts/ea-simcity-400-f45ad498e99c.ttf') format('truetype')}
 @font-face{font-family:'Original SimCity';font-style:normal;font-weight:700;font-display:swap;src:url('./assets/ui/fonts/ea-simcity-700-b4b223ddd487.ttf') format('truetype')}
 body.native-interface,.native-interface button,.native-interface input,.native-interface select,.native-interface textarea{font-family:'Original SimCity',Arial,sans-serif}
+
+/* Native root icons use their original normal/selected artwork, not a tint mask. */
+.native-service-toolbar button.active>.native-icon-normal:has(+.native-icon-selected),.native-service-toolbar button[aria-expanded=true]>.native-icon-normal:has(+.native-icon-selected){display:none}
+.native-service-toolbar button.active>.native-icon-selected,.native-service-toolbar button[aria-expanded=true]>.native-icon-selected{display:block}
+#native-road-shapes .native-shape-selected{display:none}#native-road-shapes button[aria-pressed=true] .native-shape-normal{display:none}#native-road-shapes button[aria-pressed=true] .native-shape-selected{display:block}
+#native-service-submenus{display:flex;gap:4px;overflow-x:auto;overflow-y:hidden;min-width:0;align-items:stretch}
+#native-service-submenus button{flex:0 0 auto;padding:2px 9px;font-size:11px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:#24495c;white-space:nowrap}
+#native-service-submenus button:hover{background:#c2e5f18a}#native-service-submenus button[aria-pressed=true]{background:#9dd9ed75;border-color:#1bb7e9}
+.native-palette #building-options.has-native-submenus{display:grid;grid-template-rows:25px minmax(0,1fr);gap:2px}
+.native-interface #tool-panel.native-palette:has(#building-options.has-native-submenus:not([hidden])){height:204px}
+.native-palette .has-native-submenus #building-inventory{height:112px}.native-palette .has-native-submenus #building-inventory button img{height:53px;flex-basis:53px}
+.native-palette #building-inventory button:disabled{opacity:.5;cursor:default;filter:grayscale(1)}
+
+#game>.native-service-toolbar.native-layout-category-buttons button{position:relative;isolation:isolate;background:none;border:0;box-shadow:none;background-blend-mode:normal;width:38px;height:38px;flex-basis:38px;margin:0 2px}
+#game>.native-layout-category-buttons button::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--native-category-normal) center/100% 100% no-repeat}
+#game>.native-layout-category-buttons button:hover::before{background-image:var(--native-category-hover)}
+#game>.native-layout-category-buttons button:active::before{background-image:var(--native-category-pressed)}
+#game>.native-layout-category-buttons button[aria-pressed=true]::before,#game>.native-layout-category-buttons button.active::before,#game>.native-layout-category-buttons button[aria-expanded=true]::before{inset:-3px -5px -6px -4px;background-image:var(--native-category-selected)}
+#game>.native-layout-category-buttons button[aria-pressed=true]:hover::before,#game>.native-layout-category-buttons button.active:hover::before{background-image:var(--native-category-selectedHover)}
+#game>.native-layout-category-buttons button:disabled::before{background-image:var(--native-category-disabled)}
+#game>.native-service-toolbar.native-layout-category-buttons{height:48px}
+#game>.native-layout-category-buttons #native-zone-palette button::before{display:none}
+#game>.native-layout-category-buttons #native-zone-palette button[data-tool=r]{background:linear-gradient(#b5ee87,#4e9a30)}
+#game>.native-layout-category-buttons #native-zone-palette button[data-tool=c]{background:linear-gradient(#81d6f4,#2889bf)}
+#game>.native-layout-category-buttons #native-zone-palette button[data-tool=i]{background:linear-gradient(#f4df7e,#bf9b25)}
+@media(max-width:650px){#game>.native-service-toolbar.native-layout-category-buttons button{width:31px;height:31px;flex-basis:31px;margin:0 1px}}

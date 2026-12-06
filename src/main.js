@@ -1,3 +1,4 @@
+import {nativeServiceCategory,nativeCategoryItems,nativeCategoryAssets} from './native-menu-navigation.js';
 import {appendFreeformAnchor} from './road-freeform-fit.js';
 import {nativeShortcut,constrainedRoadShape} from './native-shortcuts.js';
 import {mountOriginalPalettes} from './native-palettes.js';
@@ -19,7 +20,7 @@ import { terrainMaterial } from "./terrain-material.js";
 import { RegionView } from "./region-view.js";
 const $ = (id) => document.getElementById(id),
   tools = ["inspect", "road", "r", "c", "i", "power", "water", "bulldoze", "civic"];
-let nativePalettes;
+let nativePalettes,nativeMenus;
 let regionView,
   regionDefinitions = [],
   selectedTemplate = "cape-trinity",
@@ -177,7 +178,7 @@ async function refreshCity() {
   $("tax").disabled = !mine;
   $("auto-demolish").disabled=!mine;
   for (const button of document.querySelectorAll("[data-tool], [data-zone-toggle]"))
-    button.disabled = !mine && button.dataset.tool !== "inspect";
+    button.disabled = button.dataset.nativeUnavailable==='true'||(!mine && button.dataset.tool !== "inspect");
   if (!mine) {
     setTool("inspect");
     $("tool-title").textContent = previewMode
@@ -624,6 +625,7 @@ for (const choice of BUILDABLE_ROADS) {
 $("road-type").onchange = () => { roadEntry = Number($("road-type").value); updateRoadChoice(); };
 const civicCategoryChoices=['Government','Health','Fire','Police','Education','Sewage','Waste Disposal','Mass Transit','Parks'];
 const civicCategoryMemory=new Map();
+const nativeSubcategoryMemory=new Map();
 let civicCategory='Government';
 function revealSelectedConstructionCategory(){
   const menu=$('construction-menu'),selected=menu.querySelector('[aria-pressed="true"]');
@@ -632,10 +634,18 @@ function revealSelectedConstructionCategory(){
   if(button.left<bounds.left)menu.scrollLeft-=bounds.left-button.left+4;
   else if(button.right>bounds.right)menu.scrollLeft+=button.right-bounds.right+4;
 }
-function constructionChoices(){const choices=['power','water'].includes(tool)?city?.assets(tool)??[]:city?.assets('civic').filter(asset=>asset.buildGroup===civicCategory)??[];return [...choices].sort((a,b)=>(a.nativeMenuOrder??Number.MAX_SAFE_INTEGER)-(b.nativeMenuOrder??Number.MAX_SAFE_INTEGER));}
-function constructionMemoryKey(){return ['power','water'].includes(tool)?tool:civicCategory;}
+function constructionService(){return {power:'Power',water:'Water'}[tool]??civicCategory;}
+function currentNativeCategory(){const service=constructionService();return nativeServiceCategory(nativeMenus,service,nativeSubcategoryMemory.get(service));}
+function constructionChoices(){const category=currentNativeCategory();if(category)return nativeCategoryAssets(nativeMenus,category,city?.catalog??[]);const choices=['power','water'].includes(tool)?city?.assets(tool)??[]:city?.assets('civic').filter(asset=>asset.buildGroup===civicCategory)??[];return [...choices].sort((a,b)=>(a.nativeMenuOrder??Number.MAX_SAFE_INTEGER)-(b.nativeMenuOrder??Number.MAX_SAFE_INTEGER));}
+function constructionMemoryKey(){return constructionService()+':'+(currentNativeCategory()?.id??'');}
 function populateCivicInventory(){
   const choices=constructionChoices();
+  const category=currentNativeCategory(),service=constructionService();
+  let submenus=$('native-service-submenus');
+  if(!submenus){submenus=document.createElement('div');submenus.id='native-service-submenus';submenus.setAttribute('role','group');$('building-options').prepend(submenus);}
+  submenus.setAttribute('aria-label',service+' categories');submenus.replaceChildren();
+  for(const id of nativeMenus?.services[service]??[]){const row=nativeMenus.categories[id],button=document.createElement('button');button.type='button';button.dataset.nativeSubcategory=id;button.textContent=row.name;button.setAttribute('aria-pressed',String(id===category?.id));button.onclick=()=>{civicCategoryMemory.set(constructionMemoryKey(),civicAssetId);nativeSubcategoryMemory.set(service,id);civicAssetId=undefined;drag=null;populateCivicInventory();updateCivicChoice();view?.showGhost(null);};submenus.append(button);}
+  submenus.hidden=submenus.children.length<2;$('building-options').classList.toggle('has-native-submenus',!submenus.hidden);
   $('building-category-controls').hidden=tool!=='civic';
   const selector=$('building-type');selector.replaceChildren();
   for(const asset of choices){const option=document.createElement('option');option.value=asset.id;option.textContent=asset.name+' · §'+city.constructionCost(asset).toLocaleString();selector.append(option);}
@@ -644,17 +654,20 @@ function populateCivicInventory(){
   $('tool-panel').scrollTop=0;
   $('building-previous').disabled=$('building-next').disabled=choices.length<2;
   const inventory=$('building-inventory');inventory.replaceChildren();
-  for(const asset of choices){
-    const button=document.createElement('button');button.type='button';button.dataset.asset=asset.id;
-    button.setAttribute('aria-pressed',String(asset.id===civicAssetId));
-    if(asset.thumbnail){const image=document.createElement('img');image.src=assetUrl('./assets/'+asset.thumbnail);image.alt='';image.loading='lazy';button.append(image);}
-    const label=document.createElement('span');label.textContent=asset.name+' · §'+city.constructionCost(asset).toLocaleString();button.append(label);
+  const entries=category?nativeCategoryItems(nativeMenus,category):choices.map(asset=>({name:asset.name,asset:asset.id,icon:asset.thumbnail}));
+  for(const entry of entries){
+    const asset=choices.find(asset=>asset.id===entry.asset),button=document.createElement('button');button.type='button';button.dataset.nativeMenu=entry.id??'';
+    button.disabled=!asset;if(asset)button.dataset.asset=asset.id;else button.title='This original building is not available yet';
+    button.setAttribute('aria-label',entry.name+(asset?'':' — not available yet'));button.setAttribute('aria-pressed',String(!!asset&&asset.id===civicAssetId));
+    const icon=entry.icon??asset?.thumbnail;
+    if(icon){const image=document.createElement('img');image.src=assetUrl('./assets/'+icon);image.alt='';image.loading='lazy';button.append(image);}
+    const label=document.createElement('span');label.textContent=entry.name+(asset?' · §'+city.constructionCost(asset).toLocaleString():' · Unavailable');button.append(label);
     button.onclick=()=>{civicAssetId=asset.id;lastPaint='';updateCivicChoice();view?.showGhost(null);if(started)sound('select');};inventory.append(button);
   }
 }
 function setCivicCategory(category){
   if(!civicCategoryChoices.includes(category)||(shared&&!mine))return;
-  civicCategoryMemory.set(civicCategory,civicAssetId);civicCategory=category;
+  civicCategoryMemory.set(constructionMemoryKey(),civicAssetId);civicCategory=category;
   populateCivicInventory();lastPaint='';updateCivicChoice();view?.showGhost(null);if(started)sound('select');
   for(const button of document.querySelectorAll('[data-category]')){const active=button.dataset.category===category&&tool==='civic';button.setAttribute('aria-pressed',String(active));button.classList.toggle('active',active);}
   revealSelectedConstructionCategory();
@@ -687,7 +700,7 @@ $("building-next").onclick=()=>cycleCivicChoice(1);
 function civicHint(asset){return `§${city.constructionCost(asset).toLocaleString()} construction · §${city.constructionUnits(asset).reduce((sum,unit)=>sum+(unit.props['09ae19d7']??0),0).toLocaleString()} / hour`;}
 function updateCivicChoice(){
   for(const button of document.querySelectorAll('#building-inventory [data-asset]'))button.setAttribute('aria-pressed',String(button.dataset.asset===civicAssetId));
-  const asset=civicAsset();if(!asset)return;
+  const asset=civicAsset();if(!asset){civicReady=false;civicChoiceSequence++;$('tool-title').textContent=currentNativeCategory()?.name??constructionService();$('tool-description').textContent='No buildings in this category are available yet.';$('tool-hint').textContent='Choose another category.';return;}
   $("building-type").value=asset.id;
   civicCategoryMemory.set(constructionMemoryKey(),asset.id);
   $("tool-title").textContent=asset.name;
@@ -803,7 +816,7 @@ function constructionPlan(point){
 }
 function act(point) {
   if (!point || !started) return;
-  if(['power','water','civic'].includes(tool)&&!civicReady){toast('Wait for the building to finish loading.');return;}
+  if(['power','water','civic'].includes(tool)&&!civicReady){toast(civicAsset()?'Wait for the building to finish loading.':'Choose an available building.');return;}
   let result;
   if (tool === "inspect") {
     inspect(point);
@@ -1462,8 +1475,8 @@ function frame(now) {
 }
 (async () => {
   try {
-    const [catalog, economyRules, definitions, clock, unitControls] = await Promise.all(
-      ["catalog.json", "rules/economy.json", "regions/catalog.json", "rules/clock.json", "rules/unit-controls.json"].map(
+    const [catalog, economyRules, definitions, clock, unitControls,menus] = await Promise.all(
+      ["catalog.json", "rules/economy.json", "regions/catalog.json", "rules/clock.json", "rules/unit-controls.json","ui/native-menus/catalog.json"].map(
         async (path) => {
           const response = await fetch(assetUrl(`./assets/${path}`));
           if (!response.ok)
@@ -1474,12 +1487,13 @@ function frame(now) {
         },
       ),
     );
+    nativeMenus=menus;
     regionDefinitions = definitions;
     city = new City(catalog, economyRules, {clock,unitControls});
     city.developmentPolicy=1;city.maintenancePolicy=1;
     for(const category of civicCategoryChoices){const option=document.createElement('option');option.value=category;option.textContent=category;$('building-category').append(option);}
     populateCivicInventory();
-    mountOriginalToolbar($('construction-menu'),{assetUrl,editable:()=>!shared||mine,select:(target,category)=>{setTool(target);if(category)setCivicCategory(category);}});
+    mountOriginalToolbar($('construction-menu'),{assetUrl,menus:nativeMenus,editable:()=>!shared||mine,select:(target,category)=>{setTool(target);if(category)setCivicCategory(category);}});
     $('game').append($('construction-menu'));
     nativePalettes=mountOriginalPalettes({assetUrl,roads:BUILDABLE_ROADS,onRoadType:entry=>{roadEntry=entry;updateRoadChoice();},onRoadAction:setRoadAction,onRoadShape:setRoadShape,onCancel:()=>setTool('inspect'),onCityInfo:showCityOptions});
     setTool(tool);
