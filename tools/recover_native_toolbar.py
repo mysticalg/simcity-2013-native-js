@@ -6,7 +6,7 @@ from dbpf import Package
 def recover(root,assets):
  packs=[Package(root/'SimCityData'/name) for name in ['SimCity_App.package','SimCity_Game.package','SimCity_Graphics.package']]
  db=sqlite3.connect(Path(__file__).resolve().parents[1]/'third_party/OpenSCP/registry.sqlite')
- rows=db.execute("select name,id from Instances where name like 'icn_sci_%' or name like 'btn_palette_road_%' or name like 'icn-roads-draw-%' or name in ('PaletteInfobackground','btn_hud_detail_backing','hud_alert_background','hud_palette_background','hud_palette_background_lg_tab') order by name").fetchall()
+ rows=db.execute("select name,id from Instances where name like 'icn_sci_%' or name like 'btn_palette_road_%' or name like 'icn-roads-draw-%' or name like 'icn_category_%' or name like 'btn_hud_%' or name in ('PaletteInfobackground','btn_hud_detail_backing','hud_alert_background','hud_palette_background','hud_palette_background_lg_tab') order by name").fetchall()
  out=assets/'ui/native-toolbar';out.mkdir(parents=True,exist_ok=True);found=[];missing=[]
  for name,identity in rows:
   matches=[(pack,key) for pack in packs for key in pack.index if key[0]==0x2f7d0004 and key[2]==identity]

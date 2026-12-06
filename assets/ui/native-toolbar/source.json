@@ -2,11 +2,732 @@
   "format": 1,
   "images": [
     {
+      "name": "btn-HUD-over-ring",
+      "file": "ui/native-toolbar/btn-HUD-over-ring.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:943a048d",
+      "sha256": "775ab03ee54adf9a824f0a15fdbcf7f255a02ab3e9f639a1d4ff2f9d34208f5b"
+    },
+    {
+      "name": "btn_hud_alert_active",
+      "file": "ui/native-toolbar/btn_hud_alert_active.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:ebd98483",
+      "sha256": "c0649179e3c6e5df22e52e8750799545843e26aca0bce3f962c8898ae2aa16b8"
+    },
+    {
+      "name": "btn_hud_alert_activeHighlight",
+      "file": "ui/native-toolbar/btn_hud_alert_activeHighlight.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:10645b81",
+      "sha256": "8d3e0a676ee4ee55a0df7750fe210cdc4f186de9dff3c8270bd603a2f4156fb2"
+    },
+    {
+      "name": "btn_hud_alert_default",
+      "file": "ui/native-toolbar/btn_hud_alert_default.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:8884e370",
+      "sha256": "281c190e137d8161a61782c3889b12300455b0a319d13c01233d89393067d7ef"
+    },
+    {
+      "name": "btn_hud_alert_highlight",
+      "file": "ui/native-toolbar/btn_hud_alert_highlight.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:d3df25d7",
+      "sha256": "bd8726ddccb62d32ed9f464c6270413c6593528a821e1fe2df0ac17737609727"
+    },
+    {
+      "name": "btn_hud_balloon_disabled",
+      "file": "ui/native-toolbar/btn_hud_balloon_disabled.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:6203032c",
+      "sha256": "a26c5506dde547b40553356e69bd8f919415163121cc791148b6669c65352cb1"
+    },
+    {
+      "name": "btn_hud_balloon_down",
+      "file": "ui/native-toolbar/btn_hud_balloon_down.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:bd6d8578",
+      "sha256": "74ee354f505914c3fe15f9fe5417976e16e5785da3a660ad555ba2f69f07f6cc"
+    },
+    {
+      "name": "btn_hud_balloon_normal",
+      "file": "ui/native-toolbar/btn_hud_balloon_normal.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:dc432145",
+      "sha256": "76bf5c21c49f4093794ce9cd0175376215fefb7dd652863fcd6c72f2e17e0fd8"
+    },
+    {
+      "name": "btn_hud_balloon_rollover",
+      "file": "ui/native-toolbar/btn_hud_balloon_rollover.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:8e3c2167",
+      "sha256": "91928b0d4f289b5d6448a029c455f7a3a1774d7eaa4995635636e508da686122"
+    },
+    {
+      "name": "btn_hud_balloon_seldis",
+      "file": "ui/native-toolbar/btn_hud_balloon_seldis.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:f36444f0",
+      "sha256": "065b77dfc96f5168e351833944b94596d8e4694f6b7e29e72c92d4f5209a26df"
+    },
+    {
+      "name": "btn_hud_balloon_seldown",
+      "file": "ui/native-toolbar/btn_hud_balloon_seldown.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:1ae603c8",
+      "sha256": "a73059ee1deff495c5463ec4661b7986e5f123d93f0d33a7852445b36ebe4346"
+    },
+    {
+      "name": "btn_hud_balloon_selected",
+      "file": "ui/native-toolbar/btn_hud_balloon_selected.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:bdda8177",
+      "sha256": "69c67d4050cdf348efc9dd602e6b0fc0ae6e307c7f3d4899b490b1a38c737100"
+    },
+    {
+      "name": "btn_hud_balloon_selroll",
+      "file": "ui/native-toolbar/btn_hud_balloon_selroll.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:7110f355",
+      "sha256": "53a9bbf70b924acff21b31b70c1764b0856daa239fa3db2f3a16b461900719fe"
+    },
+    {
+      "name": "btn_hud_bulldoze_disabled",
+      "file": "ui/native-toolbar/btn_hud_bulldoze_disabled.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:2f8c51ea",
+      "sha256": "2a4094dc3615d36eae049f019181e7995bb1237c16a77113d6a3e92fa5cc24a7"
+    },
+    {
+      "name": "btn_hud_bulldoze_down",
+      "file": "ui/native-toolbar/btn_hud_bulldoze_down.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:35c3761a",
+      "sha256": "660692ff70226cda66ee9debe281443bbf4c130393f463a08491d28668b563c7"
+    },
+    {
+      "name": "btn_hud_bulldoze_normal",
+      "file": "ui/native-toolbar/btn_hud_bulldoze_normal.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:0d06ec37",
+      "sha256": "c86f9e18c936dc6fb1e09752453e2393d5749141563f849471039c216403fe40"
+    },
+    {
+      "name": "btn_hud_bulldoze_rollover",
+      "file": "ui/native-toolbar/btn_hud_bulldoze_rollover.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:9819deb9",
+      "sha256": "782b565bd02ba6979d425c3c7b09d751d9d0ed68e20ba9f777cd534b979f4c24"
+    },
+    {
+      "name": "btn_hud_bulldoze_seldis",
+      "file": "ui/native-toolbar/btn_hud_bulldoze_seldis.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:dfcde3be",
+      "sha256": "a5472d89685572ac1fcfa18aa5615ee775c03652b1afdbce56b718aac3bf9ffd"
+    },
+    {
+      "name": "btn_hud_bulldoze_seldown",
+      "file": "ui/native-toolbar/btn_hud_bulldoze_seldown.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:0b0e732a",
+      "sha256": "5e221e354c8b98e0f722620b03ca66318e87ebfc03df74c62771af6094d6761e"
+    },
+    {
+      "name": "btn_hud_bulldoze_selected",
+      "file": "ui/native-toolbar/btn_hud_bulldoze_selected.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:4a18f345",
+      "sha256": "d1430bb77bf3cc61161e8d1f64fcee39667ff215f10d20bd98c8671025bc6835"
+    },
+    {
+      "name": "btn_hud_bulldoze_selroll",
+      "file": "ui/native-toolbar/btn_hud_bulldoze_selroll.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:1d535e23",
+      "sha256": "c6b853e846f45352a9549aaf4c26818046e364d4fa02ea96bdfaee3833ffec51"
+    },
+    {
+      "name": "btn_hud_category_disabled",
+      "file": "ui/native-toolbar/btn_hud_category_disabled.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:939a54e3",
+      "sha256": "184e9a40bab01b7a2671fd20d1001cd572c6e246634b04f6c8ac065d9fef4cb9"
+    },
+    {
+      "name": "btn_hud_category_down",
+      "file": "ui/native-toolbar/btn_hud_category_down.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:43847d13",
+      "sha256": "362bea271a10f143601f48ac461e3c8604b8c9fd5cb7c8dcc9eff6e27235a27e"
+    },
+    {
+      "name": "btn_hud_category_emergency_Education",
+      "file": "ui/native-toolbar/btn_hud_category_emergency_Education.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:377db171",
+      "sha256": "086c5b740a554313ed26d2982581980957180fd39b53842e2ce619777cb37d89"
+    },
+    {
+      "name": "btn_hud_category_emergency_Power",
+      "file": "ui/native-toolbar/btn_hud_category_emergency_Power.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:b1e5942c",
+      "sha256": "4384d1be4318727e2e9579bba513024649be15b04d7a10b333d97d515d308ff7"
+    },
+    {
+      "name": "btn_hud_category_emergency_Water",
+      "file": "ui/native-toolbar/btn_hud_category_emergency_Water.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:023dcec6",
+      "sha256": "42b60b74aa1152bc4bd44fd82ca1a930df792f80937a9c447df89e4932d9c702"
+    },
+    {
+      "name": "btn_hud_category_emergency_bigbusiness",
+      "file": "ui/native-toolbar/btn_hud_category_emergency_bigbusiness.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:e61cb11f",
+      "sha256": "8c53d32f7a5f4420ab924895757b538fb13d24c41beea304db9410f9a51d6ec0"
+    },
+    {
+      "name": "btn_hud_category_emergency_civic",
+      "file": "ui/native-toolbar/btn_hud_category_emergency_civic.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:5e7f49b9",
+      "sha256": "c58cf5ebab0a7250d8746ce98a229a578b88b1350e56c0a8167ea7d09847a00d"
+    },
+    {
+      "name": "btn_hud_category_emergency_fire",
+      "file": "ui/native-toolbar/btn_hud_category_emergency_fire.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:347b17c5",
+      "sha256": "50e62b3eae07ee7e2a2588a9d4a5a690f05be377bb0505e765469de86b77184b"
+    },
+    {
+      "name": "btn_hud_category_emergency_garbage",
+      "file": "ui/native-toolbar/btn_hud_category_emergency_garbage.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:5094f11a",
+      "sha256": "8bbc41321f9d66be1b36581bbdf49b3ee0dfca2bf935e1f800f5599990a6da7c"
+    },
+    {
+      "name": "btn_hud_category_emergency_health",
+      "file": "ui/native-toolbar/btn_hud_category_emergency_health.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:d2332347",
+      "sha256": "184691f2b755417d6863a90516b34ca960d17042c2a8c350fe2413dbb9a743d7"
+    },
+    {
+      "name": "btn_hud_category_emergency_police",
+      "file": "ui/native-toolbar/btn_hud_category_emergency_police.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:4714832b",
+      "sha256": "9e07fef43433132c82bfdc49e9c7e24eeb740e85bf677f88501e367a61778f2f"
+    },
+    {
+      "name": "btn_hud_category_emergency_roads",
+      "file": "ui/native-toolbar/btn_hud_category_emergency_roads.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:941a21c2",
+      "sha256": "13a6f0fcf44f725dfe162753e93af01faf87ff24d0f33e2d7b59ba13c960d6f0"
+    },
+    {
+      "name": "btn_hud_category_emergencyflasher",
+      "file": "ui/native-toolbar/btn_hud_category_emergencyflasher.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:0dd01fd9",
+      "sha256": "50e62b3eae07ee7e2a2588a9d4a5a690f05be377bb0505e765469de86b77184b"
+    },
+    {
+      "name": "btn_hud_category_normal",
+      "file": "ui/native-toolbar/btn_hud_category_normal.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:74088e42",
+      "sha256": "f6e3478504ce979a904bd75ed28413e09e30b33c221d5790889fa0ec49ad65cd"
+    },
+    {
+      "name": "btn_hud_category_rollover",
+      "file": "ui/native-toolbar/btn_hud_category_rollover.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:c79c9858",
+      "sha256": "fb50826c5dd210509fd6c2ff0066ab962b03ef08a999830470981faeadea983e"
+    },
+    {
+      "name": "btn_hud_category_seldis",
+      "file": "ui/native-toolbar/btn_hud_category_seldis.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:8696f813",
+      "sha256": "184e9a40bab01b7a2671fd20d1001cd572c6e246634b04f6c8ac065d9fef4cb9"
+    },
+    {
+      "name": "btn_hud_category_seldown",
+      "file": "ui/native-toolbar/btn_hud_category_seldown.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:f6b796d1",
+      "sha256": "39b6990048c4ea3825e1d4efffed7dc24c09d55af5fe53b4711a3a3f225a09ba"
+    },
+    {
+      "name": "btn_hud_category_selected",
+      "file": "ui/native-toolbar/btn_hud_category_selected.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:628daaa8",
+      "sha256": "ca4c08029225a1517e59cc01b1f25736ddc535d9e431c160617bf70e4f69c979"
+    },
+    {
+      "name": "btn_hud_category_selroll",
+      "file": "ui/native-toolbar/btn_hud_category_selroll.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:179a68f8",
+      "sha256": "5968fe838bd5cf23c3740c0e57feaf270be1c84fa0c58e4f9de91cd073e12c0c"
+    },
+    {
+      "name": "btn_hud_category_warning_Water",
+      "file": "ui/native-toolbar/btn_hud_category_warning_Water.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:ac4d46d9",
+      "sha256": "299f5a992595836692dcc078ba57597143fa9c2f2c6664b0bf572c8f24b2f6af"
+    },
+    {
+      "name": "btn_hud_category_warning_bigbusiness",
+      "file": "ui/native-toolbar/btn_hud_category_warning_bigbusiness.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:34d7aa40",
+      "sha256": "4c5ff447c08a3c02462eef76968a6c50e91dafaedaa116c442b0a64ccd6c08f8"
+    },
+    {
+      "name": "btn_hud_category_warning_civic",
+      "file": "ui/native-toolbar/btn_hud_category_warning_civic.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:d02f3126",
+      "sha256": "e011ba296f46ca9fa10315f8fd0f758755bb7628ed683ac1b9671b0816e45c7d"
+    },
+    {
+      "name": "btn_hud_category_warning_education",
+      "file": "ui/native-toolbar/btn_hud_category_warning_education.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:b8a2915e",
+      "sha256": "721b3d828a864a5a735fa2c11e4dcaecb559e4bb604055c6dd72810e3682e848"
+    },
+    {
+      "name": "btn_hud_category_warning_fire",
+      "file": "ui/native-toolbar/btn_hud_category_warning_fire.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:b99a6db0",
+      "sha256": "617ce031360f44a690db4459d1e3ae51bcc4fa8651e9e28e206748fc93c9a3fb"
+    },
+    {
+      "name": "btn_hud_category_warning_garbage",
+      "file": "ui/native-toolbar/btn_hud_category_warning_garbage.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:8db5ca85",
+      "sha256": "8ea48f5b2739bf61f4a25fa5c9bd544ae0e8a5292721fddc1a83aa2512870f20"
+    },
+    {
+      "name": "btn_hud_category_warning_health",
+      "file": "ui/native-toolbar/btn_hud_category_warning_health.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:9038879e",
+      "sha256": "b0e6a2a1b010d562ab71c9e81f7875e18deb94e12fb389a321e99b1fabdbadfb"
+    },
+    {
+      "name": "btn_hud_category_warning_police",
+      "file": "ui/native-toolbar/btn_hud_category_warning_police.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:34dbac0e",
+      "sha256": "148deded5db4b37449f7982f9e6f8f630e4f7e080043044c25a801c5a707640b"
+    },
+    {
+      "name": "btn_hud_category_warning_power",
+      "file": "ui/native-toolbar/btn_hud_category_warning_power.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:a6c804e7",
+      "sha256": "08a4732c35ccc8835afd5d123a1aa0d547668dc282193a61d6c219210eca53f7"
+    },
+    {
+      "name": "btn_hud_category_warning_roads",
+      "file": "ui/native-toolbar/btn_hud_category_warning_roads.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:bbd12409",
+      "sha256": "a04128a2eaf1564b7db9b29b1b9a2b9e178629729e82e64a2dd826e607aab2ce"
+    },
+    {
       "name": "btn_hud_detail_backing",
       "file": "ui/native-toolbar/btn_hud_detail_backing.png",
       "package": "SimCity_Game.package",
       "tgi": "2f7d0004:00000000:c139adb1",
       "sha256": "124e9eeeb8a7cfe7713ff821e1d78706faae00262eadff69e092d23ffbf5201b"
+    },
+    {
+      "name": "btn_hud_move_disabled",
+      "file": "ui/native-toolbar/btn_hud_move_disabled.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:702bc156",
+      "sha256": "b16c7f592e412a6d99688e984336ec13d72050ec28fce11aa0300c59e5d7ac41"
+    },
+    {
+      "name": "btn_hud_move_down",
+      "file": "ui/native-toolbar/btn_hud_move_down.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:f8efd2b6",
+      "sha256": "8a5da8d3c6e2b1f1140316ab0360ed5b0cb9d9e2be7b7f7780ed24a2563c6dd2"
+    },
+    {
+      "name": "btn_hud_move_normal",
+      "file": "ui/native-toolbar/btn_hud_move_normal.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:ed480283",
+      "sha256": "78dd99835e3f323d992653c7be92b2c042a9318c0359a411a23839c64a2b3e16"
+    },
+    {
+      "name": "btn_hud_move_rollover",
+      "file": "ui/native-toolbar/btn_hud_move_rollover.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:0573f0d5",
+      "sha256": "d0b78f9e59875ed2fe7b7da587b78df2d15ca3d724fa5d8c32ba1f7fbb9df316"
+    },
+    {
+      "name": "btn_hud_move_seldis",
+      "file": "ui/native-toolbar/btn_hud_move_seldis.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:eea4f352",
+      "sha256": "628a85d69ad9e169f746e266644e09dfa4124ecc7f9dec29873db2612d067e36"
+    },
+    {
+      "name": "btn_hud_move_seldown",
+      "file": "ui/native-toolbar/btn_hud_move_seldown.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:03af8dfe",
+      "sha256": "ed6d41b2b9626db5521924bbcd5710cbc9625532da2d94b113e6c752646a6664"
+    },
+    {
+      "name": "btn_hud_move_selected",
+      "file": "ui/native-toolbar/btn_hud_move_selected.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:06430e91",
+      "sha256": "1a9c7a5d98e725b7affb1e82aa20a4e2f5833d541dcc3f961a34baebf6ebc27a"
+    },
+    {
+      "name": "btn_hud_move_selroll",
+      "file": "ui/native-toolbar/btn_hud_move_selroll.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:3a7f873f",
+      "sha256": "27abcaa545c098c44e81c3f3807f6cc7e29dde0c0513de9e88554470d8a0cc35"
+    },
+    {
+      "name": "btn_hud_options_disabled",
+      "file": "ui/native-toolbar/btn_hud_options_disabled.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:2bcc4095",
+      "sha256": "c11d4c94442ee11e7d9caf2bb98036c8403b3e1461fdf08cca1c8b936835a51c"
+    },
+    {
+      "name": "btn_hud_options_down",
+      "file": "ui/native-toolbar/btn_hud_options_down.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:8dfa65a9",
+      "sha256": "f29bf6dd25e297e10e1329cc58ed3970c1438ad1592bc9c28accc3efdd63a6ac"
+    },
+    {
+      "name": "btn_hud_options_normal",
+      "file": "ui/native-toolbar/btn_hud_options_normal.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:0c47b2d8",
+      "sha256": "70f97b78312b99706a0983e866ba39c9190860ffdb71bd69923cd592feb10441"
+    },
+    {
+      "name": "btn_hud_options_rollover",
+      "file": "ui/native-toolbar/btn_hud_options_rollover.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:ae368bce",
+      "sha256": "5c0bcde98e162ef8e763341f3e6f34a476788acde2d7fec7cef93c022b252f41"
+    },
+    {
+      "name": "btn_hud_options_seldis",
+      "file": "ui/native-toolbar/btn_hud_options_seldis.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:e3932635",
+      "sha256": "75e4b022d20b5565a82f6a6d6d8cecb4493ee429042b2e835249c6c433c1b12a"
+    },
+    {
+      "name": "btn_hud_options_seldown",
+      "file": "ui/native-toolbar/btn_hud_options_seldown.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:81a9b5ef",
+      "sha256": "53aaafa7d38fc3000b1d7df140bbdf5084c46aee52b739024967ecf5f1315286"
+    },
+    {
+      "name": "btn_hud_options_selected",
+      "file": "ui/native-toolbar/btn_hud_options_selected.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:f1e1609a",
+      "sha256": "e0ea2af27f7a1bd572a0294b1edc1d03112b05c19ed20c5b77ce306af35dd403"
+    },
+    {
+      "name": "btn_hud_options_selroll",
+      "file": "ui/native-toolbar/btn_hud_options_selroll.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:c5d488d2",
+      "sha256": "be355540b10b2aae4a365a842726c51ae9afab2359736e1418c97743f8ee8a1b"
+    },
+    {
+      "name": "btn_hud_pause_disabled",
+      "file": "ui/native-toolbar/btn_hud_pause_disabled.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:28791581",
+      "sha256": "26263959c7dbb066f5693a1ddf9ed2f51d0dd3fa7732aaa6bbde6c75c99eadce"
+    },
+    {
+      "name": "btn_hud_pause_down",
+      "file": "ui/native-toolbar/btn_hud_pause_down.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:87d01965",
+      "sha256": "24804a77cbe9245c56409d89bc8c4c0d16779c2d9f094755dfb2c4184adeede4"
+    },
+    {
+      "name": "btn_hud_pause_normal",
+      "file": "ui/native-toolbar/btn_hud_pause_normal.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:8c263f04",
+      "sha256": "24f24841a99645226b0bd63d25c751779a57fb4ae660b1721d8738f1bc3a74e8"
+    },
+    {
+      "name": "btn_hud_pause_rollover",
+      "file": "ui/native-toolbar/btn_hud_pause_rollover.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:71471c8a",
+      "sha256": "ef77e4e90141eedec719419dbeae5d27fc3079f97cf8843c2f6453f5e318d738"
+    },
+    {
+      "name": "btn_hud_pause_seldis",
+      "file": "ui/native-toolbar/btn_hud_pause_seldis.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:1b453c19",
+      "sha256": "6f991ace16a337ae1d584ae482985ff5b6112b4a1fb9e68318660566498da612"
+    },
+    {
+      "name": "btn_hud_pause_seldown",
+      "file": "ui/native-toolbar/btn_hud_pause_seldown.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:0aee9773",
+      "sha256": "f308715a96e6195e74a8b1f960ca155343be81ebc94e635c4224072caa6d463f"
+    },
+    {
+      "name": "btn_hud_pause_selected",
+      "file": "ui/native-toolbar/btn_hud_pause_selected.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:facb3626",
+      "sha256": "0a4dbaccc6e3c2323980353e016dcd2f6a1cde2d9c56f066c672f5729e27e5af"
+    },
+    {
+      "name": "btn_hud_pause_selroll",
+      "file": "ui/native-toolbar/btn_hud_pause_selroll.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:6b35ef8e",
+      "sha256": "269cce954e492623f0bbb013d1657c15d85f06717e31283fa77f8c321514feca"
+    },
+    {
+      "name": "btn_hud_speed1_dis",
+      "file": "ui/native-toolbar/btn_hud_speed1_dis.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:19a03deb",
+      "sha256": "6e5832092cba6887c41f3ed810b3fac0c941c6cbb8dccf84dd8a21e0abcb960d"
+    },
+    {
+      "name": "btn_hud_speed1_down",
+      "file": "ui/native-toolbar/btn_hud_speed1_down.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:465089a9",
+      "sha256": "d49ab4d33932627f5c2321c5b000b08b76eb065dd89a339d240e295839d06764"
+    },
+    {
+      "name": "btn_hud_speed1_normal",
+      "file": "ui/native-toolbar/btn_hud_speed1_normal.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:fcc476d8",
+      "sha256": "09969c0ba5c1345ef8e7ffbe81fe1a4fea5f356d1bb14c02110f07e64f8168ea"
+    },
+    {
+      "name": "btn_hud_speed1_rollover",
+      "file": "ui/native-toolbar/btn_hud_speed1_rollover.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:4ecaefce",
+      "sha256": "26f24f95f08dc19856959cb2a24eede6d0c224a44d2b14ce180c014186ad2d7b"
+    },
+    {
+      "name": "btn_hud_speed1_seldis",
+      "file": "ui/native-toolbar/btn_hud_speed1_seldis.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:d40fea35",
+      "sha256": "cf0db8b944a9092595cc2971ffb8a54ec6d2952b4d36bce9c21405f1f2bdd072"
+    },
+    {
+      "name": "btn_hud_speed1_seldown",
+      "file": "ui/native-toolbar/btn_hud_speed1_seldown.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:161241ef",
+      "sha256": "bbf82b21ab06d7c458364b6b2080e0ab5e5b213dc6387e63da42f377226ed64e"
+    },
+    {
+      "name": "btn_hud_speed1_selected",
+      "file": "ui/native-toolbar/btn_hud_speed1_selected.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:9275c49a",
+      "sha256": "5e80dad503b05a793a135da4fb5c73632728f837042a6ce0de1c2970201e6f43"
+    },
+    {
+      "name": "btn_hud_speed1_selroll",
+      "file": "ui/native-toolbar/btn_hud_speed1_selroll.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:5a3d14d2",
+      "sha256": "6b5329c9bf6913a0c6ba9c3cbeaf7dd27ad675ee062a3ebbddc04e69ccd1b515"
+    },
+    {
+      "name": "btn_hud_speed2_disabled",
+      "file": "ui/native-toolbar/btn_hud_speed2_disabled.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:9c49b0d0",
+      "sha256": "540c3d5dc9ff1212fcb966529eb85cb0a1ce3b187c08d5dfbf688a4c95802d3b"
+    },
+    {
+      "name": "btn_hud_speed2_down",
+      "file": "ui/native-toolbar/btn_hud_speed2_down.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:1bff60dc",
+      "sha256": "b9c66f5c17ccea00f1178342b371e200546db6907112ccb751056f7798c29d7c"
+    },
+    {
+      "name": "btn_hud_speed2_normal",
+      "file": "ui/native-toolbar/btn_hud_speed2_normal.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:475fa069",
+      "sha256": "5e6efef2eea6881cd568edfb575bbcc28d40f2f2a2d50e19b5505a6e6824849e"
+    },
+    {
+      "name": "btn_hud_speed2_rollover",
+      "file": "ui/native-toolbar/btn_hud_speed2_rollover.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:686fd0eb",
+      "sha256": "b9fd16663949bac19036953bda5f57c3ef9c3457e5b8ffdc22ac0844a12b619a"
+    },
+    {
+      "name": "btn_hud_speed2_seldis",
+      "file": "ui/native-toolbar/btn_hud_speed2_seldis.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:6ccc2fcc",
+      "sha256": "105e9e2282da651836653d67e9641a9b57d543bff41c83981647ddb7f62b2864"
+    },
+    {
+      "name": "btn_hud_speed2_seldown",
+      "file": "ui/native-toolbar/btn_hud_speed2_seldown.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:0d6abac4",
+      "sha256": "89b1994573a78db88a33a7b6258c0408b89a2c735fd1640dd154b8c323e04bc9"
+    },
+    {
+      "name": "btn_hud_speed2_selected",
+      "file": "ui/native-toolbar/btn_hud_speed2_selected.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:1fa6ce9b",
+      "sha256": "cae28a7631c357bdb9618520ee34d01299d8e42a089835b281e7b299f8d5e6e9"
+    },
+    {
+      "name": "btn_hud_speed2_selroll",
+      "file": "ui/native-toolbar/btn_hud_speed2_selroll.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:0d25eb99",
+      "sha256": "1d9777d94cf8dfc955c40c642ee826e9a6f39cb9875c00aecdcf940bb8fc28d7"
+    },
+    {
+      "name": "btn_hud_speed3_disabled",
+      "file": "ui/native-toolbar/btn_hud_speed3_disabled.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:84e9588b",
+      "sha256": "3e7ff828f53eae6b36a1c6fb42da1c7ddad43d809a235721db6ca049ae79c357"
+    },
+    {
+      "name": "btn_hud_speed3_down",
+      "file": "ui/native-toolbar/btn_hud_speed3_down.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:ec534b9b",
+      "sha256": "60988ccf8b27d3ec9bf89387a530f1268c383747e1e0df257d4ef95df30f9121"
+    },
+    {
+      "name": "btn_hud_speed3_normal",
+      "file": "ui/native-toolbar/btn_hud_speed3_normal.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:44c3bc4a",
+      "sha256": "7c949ec21ccb8c7a5182adc3d53c697f5b6621fa00538d4c0247a21377531301"
+    },
+    {
+      "name": "btn_hud_speed3_rollover",
+      "file": "ui/native-toolbar/btn_hud_speed3_rollover.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:7c27c3c0",
+      "sha256": "8e2819d06f8dc9ccc425f3b8e0a22c83be470eecb155ab313aff1fd6ecfa15b9"
+    },
+    {
+      "name": "btn_hud_speed3_seldis",
+      "file": "ui/native-toolbar/btn_hud_speed3_seldis.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:4914a9bb",
+      "sha256": "f48908fa1e49670ec5a7600561129e398ab9d9934600082554f6100f5bcd596d"
+    },
+    {
+      "name": "btn_hud_speed3_seldown",
+      "file": "ui/native-toolbar/btn_hud_speed3_seldown.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:ca964259",
+      "sha256": "df472a472ec3da0e3435ff062ed839a415358fcd8bd2b95d9ba3618d14cf01c6"
+    },
+    {
+      "name": "btn_hud_speed3_selected",
+      "file": "ui/native-toolbar/btn_hud_speed3_selected.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:b44a2ce0",
+      "sha256": "fbe6b2c518d861e3d9041879b3853b4523dd7e42b916b426a5dc8a16b58ed85d"
+    },
+    {
+      "name": "btn_hud_speed3_selroll",
+      "file": "ui/native-toolbar/btn_hud_speed3_selroll.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:784eff10",
+      "sha256": "dd8599b3b650e429cde1c64e125c092f1b67da050cf2ea756cfdcfb513902a27"
+    },
+    {
+      "name": "btn_hud_track_act",
+      "file": "ui/native-toolbar/btn_hud_track_act.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:bb155208",
+      "sha256": "9a633a1605cf9056aa8f9795f1c3b8e388bca0c969ce7d306e3776a7eafe4dbb"
+    },
+    {
+      "name": "btn_hud_track_acthl",
+      "file": "ui/native-toolbar/btn_hud_track_acthl.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:10e6ffbc",
+      "sha256": "c139923a0247111139cf90dcb9951f205acc6c71922fce5eda921ac994b200cb"
+    },
+    {
+      "name": "btn_hud_track_dis",
+      "file": "ui/native-toolbar/btn_hud_track_dis.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:b90a1610",
+      "sha256": "c46cd8f93045f1cda47851dabb8c2b4c48fbf1b6d0152b07d1e6877e4206fde6"
+    },
+    {
+      "name": "btn_hud_track_hl",
+      "file": "ui/native-toolbar/btn_hud_track_hl.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:d661d320",
+      "sha256": "d08743b991f0adc4127013cacbdb8655a4313be719848dd6bd915bfd2e6f3c74"
+    },
+    {
+      "name": "btn_hud_track_norm",
+      "file": "ui/native-toolbar/btn_hud_track_norm.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:ddf2b6b6",
+      "sha256": "f41ccded909c2f050cf3ec55508176b92e44970839e759165223abf04afea7db"
     },
     {
       "name": "btn_palette_road_curvy_disabled",
@@ -301,6 +1022,440 @@
       "package": "SimCity_Game.package",
       "tgi": "2f7d0004:00000000:ae80252e",
       "sha256": "96f84d2a1ce92685df536f45b28856bc1e410302fdc88fdc9ef0962fb206bc42"
+    },
+    {
+      "name": "icn_category_LightRail",
+      "file": "ui/native-toolbar/icn_category_LightRail.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:03366a05",
+      "sha256": "bc366f6a25ce6e41b454dcbeda9d56e92bd29e67ef178cb7b353d87ea9f3cffc"
+    },
+    {
+      "name": "icn_category_Water",
+      "file": "ui/native-toolbar/icn_category_Water.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:be9a4dd8",
+      "sha256": "c6c85feef6a923acb80dd0a7f15d543509fa09f1c9fe30eda437b3aef7a23f15"
+    },
+    {
+      "name": "icn_category_Water_alert",
+      "file": "ui/native-toolbar/icn_category_Water_alert.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:0dcc5073",
+      "sha256": "c8f3b0d1c41e41b3913d4f7b5bc9ddb364b62738ab689ba2492bd1d8a7e9d51f"
+    },
+    {
+      "name": "icn_category_Water_caution",
+      "file": "ui/native-toolbar/icn_category_Water_caution.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:127c9572",
+      "sha256": "aa8870838d6383d0dec01c1fec9be0b2598fe2a0ed2fd11dde9a0d872d2342f5"
+    },
+    {
+      "name": "icn_category_Water_critical",
+      "file": "ui/native-toolbar/icn_category_Water_critical.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:9970dca8",
+      "sha256": "e89c355244c7e954a530b5fb429565e0bde4305fdf210c20b1a921b738091284"
+    },
+    {
+      "name": "icn_category_bigbusiness",
+      "file": "ui/native-toolbar/icn_category_bigbusiness.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:d19c9055",
+      "sha256": "20abe7d755fcfb1804b1c5d711d75f24013c952ee2a3257045268ba30c8b18ca"
+    },
+    {
+      "name": "icn_category_bigbusiness_alert",
+      "file": "ui/native-toolbar/icn_category_bigbusiness_alert.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:78e41e7a",
+      "sha256": "a959e9f59100b01e1e473e78d89f35575af16c832f92439144901fb2eb034ff8"
+    },
+    {
+      "name": "icn_category_bigbusiness_caution",
+      "file": "ui/native-toolbar/icn_category_bigbusiness_caution.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:788057c3",
+      "sha256": "506b24a9cb8f37d8b20063fcad8a53799580aea0584f16197cd1a3a5f6ab160d"
+    },
+    {
+      "name": "icn_category_bigbusiness_critical",
+      "file": "ui/native-toolbar/icn_category_bigbusiness_critical.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:3ae704cb",
+      "sha256": "e2afa09f075f23f2248e80e9ec5f6a0884d52b06fcff45b161609bed0e889c62"
+    },
+    {
+      "name": "icn_category_education",
+      "file": "ui/native-toolbar/icn_category_education.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:91f54d4f",
+      "sha256": "b897d58f43084fca0491ccf27e05bfef444b4fd41a6b985d5ee8f7834011092d"
+    },
+    {
+      "name": "icn_category_education_alert",
+      "file": "ui/native-toolbar/icn_category_education_alert.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:4c620cfc",
+      "sha256": "6b82e11abbbc85b9f6dd9093225da0b46bef584ce30ca2ae914647cd4a47328a"
+    },
+    {
+      "name": "icn_category_education_caution",
+      "file": "ui/native-toolbar/icn_category_education_caution.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:17a37ac5",
+      "sha256": "02e59ae98db2034ca18c84065b6abf47148e296007e7ab6875c7e0baaff50d42"
+    },
+    {
+      "name": "icn_category_education_critical",
+      "file": "ui/native-toolbar/icn_category_education_critical.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:d8298231",
+      "sha256": "ad068263464561c94597c9f5fe030020216f7d113bfc488a9f931164b5d91ee7"
+    },
+    {
+      "name": "icn_category_fire",
+      "file": "ui/native-toolbar/icn_category_fire.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:84cefb8b",
+      "sha256": "4340f2e6b59d0711b8d72a846c02c548946b69dfc8ce8407a47ef542128c16be"
+    },
+    {
+      "name": "icn_category_fire_alert",
+      "file": "ui/native-toolbar/icn_category_fire_alert.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:2ab87788",
+      "sha256": "b0fe5aa3fd5ac8488ca8708bc53d71cd3e7fe639acb68ab175478f01f8ec6f87"
+    },
+    {
+      "name": "icn_category_fire_caution",
+      "file": "ui/native-toolbar/icn_category_fire_caution.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:7b47d3f9",
+      "sha256": "c55a5c3352567ee18199808fa10fa49a946f76ce116c2b84c42ddd397f515a6e"
+    },
+    {
+      "name": "icn_category_fire_critical",
+      "file": "ui/native-toolbar/icn_category_fire_critical.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:b9e407ad",
+      "sha256": "eb78149a7a4d1a4bea6781fa7678d84281f264481cdbe70dc17c25afd2e5c351"
+    },
+    {
+      "name": "icn_category_garbage",
+      "file": "ui/native-toolbar/icn_category_garbage.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:1b48f38c",
+      "sha256": "0a42f7747f2935f2b942559fcdfd1a25b504a1d9d24d22f1534f55ec315ec3c5"
+    },
+    {
+      "name": "icn_category_garbage_alert",
+      "file": "ui/native-toolbar/icn_category_garbage_alert.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:4f18c527",
+      "sha256": "c7efae9c84179e41328f1739be34a2594e469c9fcd894739b4ab1a851e7c790f"
+    },
+    {
+      "name": "icn_category_garbage_caution",
+      "file": "ui/native-toolbar/icn_category_garbage_caution.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:66e3cdfe",
+      "sha256": "e72aa3a0b7ce81a4edeedda12b868e8e4fd30d59a59345f1e6a868ec20907be3"
+    },
+    {
+      "name": "icn_category_garbage_critical",
+      "file": "ui/native-toolbar/icn_category_garbage_critical.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:b617462c",
+      "sha256": "43b48451a72f0dcedbcbd60dfd24bfceaad2e5ef0bfe8a28093f6ab7659cf2aa"
+    },
+    {
+      "name": "icn_category_government",
+      "file": "ui/native-toolbar/icn_category_government.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:324fe0ca",
+      "sha256": "f8e5accc4b1c3c77f2e98a970c157b5b47a681ad0c6515637ead03e67c26b31e"
+    },
+    {
+      "name": "icn_category_government_alert",
+      "file": "ui/native-toolbar/icn_category_government_alert.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:6f8b568d",
+      "sha256": "007f0087dbb255e2e4a73ab718d8aa156a3c80d7b6ec85c47da94ed84c6deca9"
+    },
+    {
+      "name": "icn_category_government_caution",
+      "file": "ui/native-toolbar/icn_category_government_caution.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:87a32354",
+      "sha256": "1f1b18f5279fdc6a61db858043849e82562b458407e57d4726fe4d1f2a0d5a6f"
+    },
+    {
+      "name": "icn_category_government_critical",
+      "file": "ui/native-toolbar/icn_category_government_critical.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:f3243e56",
+      "sha256": "866ff282351e0c10ccce1fc9222727a58cfbd3d99a43242cdf8c962a5db11689"
+    },
+    {
+      "name": "icn_category_health",
+      "file": "ui/native-toolbar/icn_category_health.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:6ab8f43d",
+      "sha256": "0d8e1d782344d8d1cbc4d41331f0dc559c1eafabcf926bd68be397a2706688f2"
+    },
+    {
+      "name": "icn_category_health_alert",
+      "file": "ui/native-toolbar/icn_category_health_alert.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:bc143582",
+      "sha256": "2f0f71e9128fd9ce05aad6b107fbde7d5bc01ece030a5b3840c504a49861748c"
+    },
+    {
+      "name": "icn_category_health_caution",
+      "file": "ui/native-toolbar/icn_category_health_caution.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:5fb7e28b",
+      "sha256": "e6e362d0300316ed00c934db0116916c31a5ac85e2985a7df4a340bfcad3428d"
+    },
+    {
+      "name": "icn_category_health_critical",
+      "file": "ui/native-toolbar/icn_category_health_critical.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:0f464b03",
+      "sha256": "2b12b9db84bd0c66f1e9d69ae11d37c15a92efd7d1fa4b31e0ceba2d7cd74e6c"
+    },
+    {
+      "name": "icn_category_parks",
+      "file": "ui/native-toolbar/icn_category_parks.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:915e6582",
+      "sha256": "fe6b6fe73dcc19d182e5b888dd0fa214d79967d97113e19d1716e9f7d92fc22a"
+    },
+    {
+      "name": "icn_category_parks_alert",
+      "file": "ui/native-toolbar/icn_category_parks_alert.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:03571525",
+      "sha256": "1a527b91db15e4ee4fad37ccabc697a9a10c7d8e55879386d3f302d5f217a9a6"
+    },
+    {
+      "name": "icn_category_parks_caution",
+      "file": "ui/native-toolbar/icn_category_parks_caution.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:4f7f540c",
+      "sha256": "ba1cbacbe5f6b820f6eda81a8cbcef580dcb6029232cdf89cc3780e12d24c490"
+    },
+    {
+      "name": "icn_category_parks_critical",
+      "file": "ui/native-toolbar/icn_category_parks_critical.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:178a43be",
+      "sha256": "cdfe8098b76404a359f05305788d7b57fc290ca717a6dfb8dcf2100f8bc44154"
+    },
+    {
+      "name": "icn_category_police",
+      "file": "ui/native-toolbar/icn_category_police.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:776ad141",
+      "sha256": "95a2ceb97945dd97c38968557fa212e3a2be5b965e7c2a274078ea1dc4cd2471"
+    },
+    {
+      "name": "icn_category_police_alert",
+      "file": "ui/native-toolbar/icn_category_police_alert.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:28a12c76",
+      "sha256": "5d8ad0f12bd875d4f19b3cf0027673db3f59fd5a2506bae437584fd87694d7d7"
+    },
+    {
+      "name": "icn_category_police_caution",
+      "file": "ui/native-toolbar/icn_category_police_caution.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:2a34bc87",
+      "sha256": "6ce1b9709113ab939c227e2d324c953b111b04345c3fc9344b9d8b1a1a4b14aa"
+    },
+    {
+      "name": "icn_category_police_critical",
+      "file": "ui/native-toolbar/icn_category_police_critical.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:28c74637",
+      "sha256": "9b2d6000c81556504f2d042a7e5f372f4000cc7ccb4d42d8f006c0d5ea4dc07b"
+    },
+    {
+      "name": "icn_category_power",
+      "file": "ui/native-toolbar/icn_category_power.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:971d6b7a",
+      "sha256": "3f70a74c1462ecd407658df44333a21819095e39162f14ac96899fc6cd09b8b8"
+    },
+    {
+      "name": "icn_category_power_alert",
+      "file": "ui/native-toolbar/icn_category_power_alert.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:83b099dd",
+      "sha256": "e80ba5cc4d8b3589843906c9c5b36e1106c04e9c9cfbe62479062c43339b08d1"
+    },
+    {
+      "name": "icn_category_power_caution",
+      "file": "ui/native-toolbar/icn_category_power_caution.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:45626364",
+      "sha256": "5231c54d3435467c9418b0311671bee230a44ccaac1dca17088f8a454cc382ed"
+    },
+    {
+      "name": "icn_category_power_critical",
+      "file": "ui/native-toolbar/icn_category_power_critical.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:44934506",
+      "sha256": "02d4f5d71de722ebfd060e6d47abb9aa2af09247c2d72fc12f5e11bbcb3192c8"
+    },
+    {
+      "name": "icn_category_rci_commercial",
+      "file": "ui/native-toolbar/icn_category_rci_commercial.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:9ae1286c",
+      "sha256": "4f4d9f8166fb516f63d5acae04f50721b08baf205e96712cb242e7c733b7d814"
+    },
+    {
+      "name": "icn_category_rci_industrial",
+      "file": "ui/native-toolbar/icn_category_rci_industrial.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:ca16bb8b",
+      "sha256": "4dd401b41f29ee3f985bcea42f66f408c8bdb2da9d6d4bd4858c2057415621aa"
+    },
+    {
+      "name": "icn_category_rci_residential",
+      "file": "ui/native-toolbar/icn_category_rci_residential.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:bbdb7170",
+      "sha256": "5968178057a04d95f84432446b5fa2a9936e68f2c7bdd9532374562839fe62e9"
+    },
+    {
+      "name": "icn_category_region",
+      "file": "ui/native-toolbar/icn_category_region.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:6d164cd7",
+      "sha256": "ace2b2584ca1adbf3b2a9f18f4bedbf05d6d6f7784b44f9602ba02deead25913"
+    },
+    {
+      "name": "icn_category_roads",
+      "file": "ui/native-toolbar/icn_category_roads.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:6d86c5e0",
+      "sha256": "105b50451d1b6e4854a08218cc7ea69e95bfc263201a13c0f5e84d4030f971cd"
+    },
+    {
+      "name": "icn_category_roads_alert",
+      "file": "ui/native-toolbar/icn_category_roads_alert.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:edc3129b",
+      "sha256": "f620d204576dedbc1a413297740bae8dbbaf944d574ac8c2c0c961edc400d855"
+    },
+    {
+      "name": "icn_category_roads_caution",
+      "file": "ui/native-toolbar/icn_category_roads_caution.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:9b37421a",
+      "sha256": "fc2cc751fcde46ad593631edc60be12300d3be8dbea965463c89268a97fcb4c9"
+    },
+    {
+      "name": "icn_category_roads_critical",
+      "file": "ui/native-toolbar/icn_category_roads_critical.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:c26dd7c0",
+      "sha256": "cee6b85733a84a1e5d4b49e9a1653a3eb5acd0ea505b507fd0b825918d5c6826"
+    },
+    {
+      "name": "icn_category_sewage",
+      "file": "ui/native-toolbar/icn_category_sewage.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:67912c8b",
+      "sha256": "9344d844a68429a3f83b1aecaaeecd309896ffe19d14a793d18d658a177068a1"
+    },
+    {
+      "name": "icn_category_sewage_alert",
+      "file": "ui/native-toolbar/icn_category_sewage_alert.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:5be12088",
+      "sha256": "d4ef92cf7e9c0d4e6a1b6a26a2facccccb86ea6474b08e8e6d1a7b5611b6dfa8"
+    },
+    {
+      "name": "icn_category_sewage_caution",
+      "file": "ui/native-toolbar/icn_category_sewage_caution.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:577f24f9",
+      "sha256": "1f5119de0636b7e3cf451748a5fb42701c5018fc5e6f1eff7b0588313da94b18"
+    },
+    {
+      "name": "icn_category_sewage_critical",
+      "file": "ui/native-toolbar/icn_category_sewage_critical.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:64f88aad",
+      "sha256": "27ea5a64f509645105358394ce2e68a6bade6785846596ec4de7c776c26f23cb"
+    },
+    {
+      "name": "icn_category_sewer",
+      "file": "ui/native-toolbar/icn_category_sewer.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:e7dd6643",
+      "sha256": "c6c85feef6a923acb80dd0a7f15d543509fa09f1c9fe30eda437b3aef7a23f15"
+    },
+    {
+      "name": "icn_category_sewer_alert",
+      "file": "ui/native-toolbar/icn_category_sewer_alert.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:c67c2fa0",
+      "sha256": "c8f3b0d1c41e41b3913d4f7b5bc9ddb364b62738ab689ba2492bd1d8a7e9d51f"
+    },
+    {
+      "name": "icn_category_sewer_caution",
+      "file": "ui/native-toolbar/icn_category_sewer_caution.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:2cea5ed1",
+      "sha256": "aa8870838d6383d0dec01c1fec9be0b2598fe2a0ed2fd11dde9a0d872d2342f5"
+    },
+    {
+      "name": "icn_category_sewer_critical",
+      "file": "ui/native-toolbar/icn_category_sewer_critical.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:a4cb3735",
+      "sha256": "e89c355244c7e954a530b5fb429565e0bde4305fdf210c20b1a921b738091284"
+    },
+    {
+      "name": "icn_category_zoneroads",
+      "file": "ui/native-toolbar/icn_category_zoneroads.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:c94e64ce",
+      "sha256": "2d854e4bf73859f33f1caa5327a3cf32586a9a07b22dc5807758226c7e5ef655"
+    },
+    {
+      "name": "icn_category_zones",
+      "file": "ui/native-toolbar/icn_category_zones.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:bbc6ff0c",
+      "sha256": "5226d6176ce9441af81336e333748e4ef15a96397889e3d0fc83aa638e24e3a0"
+    },
+    {
+      "name": "icn_category_zones_alert",
+      "file": "ui/native-toolbar/icn_category_zones_alert.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:d84a74a7",
+      "sha256": "7a55faa333c10ee5ad48d9df156eea598f6ed7345c75fc83740da9321e576da8"
+    },
+    {
+      "name": "icn_category_zones_caution",
+      "file": "ui/native-toolbar/icn_category_zones_caution.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:b8e7c97e",
+      "sha256": "e4fcf57233d22a39c960b03f8f05a6446495a7f6c514ab9701781c0f39efb3e6"
+    },
+    {
+      "name": "icn_category_zones_critical",
+      "file": "ui/native-toolbar/icn_category_zones_critical.png",
+      "package": "SimCity_Game.package",
+      "tgi": "2f7d0004:00000000:525c30ac",
+      "sha256": "0c74a97ca131ff5f639acb593a56baea8a7b41f0a12308f15de65cfb39434b0e"
     },
     {
       "name": "icn_sci_Destruction",
@@ -1081,7 +2236,8 @@
     }
   ],
   "missing": [
-    "PaletteInfobackground"
+    "PaletteInfobackground",
+    "btn_hud_category_emergency_token_selroll"
   ],
   "scope": "Original toolbar and road-shape image states; layout, hierarchy and interactions require separate integration."
 }

@@ -1,3 +1,4 @@
+import {mountOriginalPalettes} from './native-palettes.js';
 import {mountOriginalToolbar} from './native-toolbar.js';
 import { SurroundingsField } from "./surroundings.js";
 import { RESOURCE_MAPS, MAP_MODE_COUNT } from "./resource-maps.js";
@@ -16,6 +17,7 @@ import { terrainMaterial } from "./terrain-material.js";
 import { RegionView } from "./region-view.js";
 const $ = (id) => document.getElementById(id),
   tools = ["inspect", "road", "r", "c", "i", "power", "water", "bulldoze", "civic"];
+let nativePalettes;
 let regionView,
   regionDefinitions = [],
   selectedTemplate = "cape-trinity",
@@ -202,6 +204,7 @@ function recordDraft(command) {
     previous.value += command.value;
   else draft.push(command);
   $("save").textContent = "Save city *";
+  if($("native-export-pending"))$("native-export-pending").disabled=false;
   if(regionClient?.connectionState==='offline')offlinePending=true;
   persistRecovery();
 }
@@ -526,6 +529,8 @@ function toast(message) {
 }
 function setTool(next) {
   tool = next;
+  nativePalettes?.showTool(tool);
+  $("native-city-menu")?.removeAttribute("open");
   $("tool-panel").scrollTop=0;
   $("density-info").hidden=true;
   $("zoning-options").hidden=!["r","c","i"].includes(tool)||(shared&&!mine);
@@ -554,6 +559,7 @@ function setTool(next) {
 }
 function updateRoadChoice() {
   const choice = BUILDABLE_ROADS.find(r => r.entry === roadEntry);
+  nativePalettes?.syncRoads(roadEntry,roadAction,roadShape);
   $("road-type").value = String(roadEntry);
   $("road-action").value=roadAction;
   $('road-shape').value=roadShape;
@@ -610,7 +616,7 @@ function revealSelectedConstructionCategory(){
   if(button.left<bounds.left)menu.scrollLeft-=bounds.left-button.left+4;
   else if(button.right>bounds.right)menu.scrollLeft+=button.right-bounds.right+4;
 }
-function constructionChoices(){return ['power','water'].includes(tool)?city?.assets(tool)??[]:city?.assets('civic').filter(asset=>asset.buildGroup===civicCategory)??[];}
+function constructionChoices(){const choices=['power','water'].includes(tool)?city?.assets(tool)??[]:city?.assets('civic').filter(asset=>asset.buildGroup===civicCategory)??[];return [...choices].sort((a,b)=>(a.nativeMenuOrder??Number.MAX_SAFE_INTEGER)-(b.nativeMenuOrder??Number.MAX_SAFE_INTEGER));}
 function constructionMemoryKey(){return ['power','water'].includes(tool)?tool:civicCategory;}
 function populateCivicInventory(){
   const choices=constructionChoices();
@@ -722,6 +728,7 @@ function inspect(point) {
     setTool("inspect");
     const near = city.roadAt(point,2);
     if (near) {
+      nativePalettes?.showInspection();
       const profile = roadProfile(city.roadTypes, near.road),
         lanes = laneTable(city.trafficRules, near.road);
       $("tool-title").textContent = profile?.name || "City road";
@@ -734,6 +741,7 @@ function inspect(point) {
     return;
   }
   inspectedLotId=l.id;
+  nativePalettes?.showInspection();
   const a = city.asset(l);
   $("unit-toggle").hidden=!city.canToggle(l);
   $("unit-toggle").disabled=shared&&!mine;
@@ -1125,6 +1133,8 @@ function updateConnectionStatus(){
   $('connect-online').hidden=!independentFrontend;
   $('retry-online').hidden=regionClient.online&&!offlinePending&&!recoveryConflict;
   $('retry-online').disabled=regionClient.connectionState==='checking';
+  $('connection-panel').hidden=regionClient.online&&!offlinePending&&!recoveryConflict;
+  if($('native-export-pending'))$('native-export-pending').disabled=!draft.length;
   $('export-recovery').hidden=!draft.length;$('discard-recovery').hidden=!recoveryConflict;
 }
 async function reconnectCity(){
@@ -1435,6 +1445,7 @@ function frame(now) {
     populateCivicInventory();
     mountOriginalToolbar($('construction-menu'),{assetUrl,editable:()=>!shared||mine,select:(target,category)=>{setTool(target);if(category)setCivicCategory(category);}});
     $('game').append($('construction-menu'));
+    nativePalettes=mountOriginalPalettes({assetUrl,roads:BUILDABLE_ROADS,onRoadType:entry=>{roadEntry=entry;updateRoadChoice();},onRoadAction:setRoadAction,onRoadShape:setRoadShape,onCancel:()=>setTool('inspect'),onCityInfo:()=>{setTool('inspect');nativePalettes.showCity();$('tool-title').textContent='City budget and map views';$('tool-description').textContent='Taxes, original terrain information and city totals.';$('tool-hint').textContent='The current global tax and utility simulation remain provisional.';}});
     setTool(tool);
     view = new CityView(canvas, catalog);
     if (!shared) await (modelsReady = view.load());
