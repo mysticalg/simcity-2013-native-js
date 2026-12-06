@@ -23,6 +23,7 @@ export function roadJunctionPatches(roads,network,profileFor){
    if(same){same.width=Math.max(same.width,arm.width);same.carriageHalf=Math.max(same.carriageHalf,arm.carriageHalf);same.length=Math.max(same.length,length)}else arms.push(arm);
   }
   if(arms.length<2)continue;
+  if(arms.length===2&&node.edges.length===2&&arms[0].x*arms[1].x+arms[0].y*arms[1].y<=.5){const pieces=node.edges.map(id=>byId.get(network.edges[id].road));if(pieces.every(r=>r?.curveSample)&&(pieces[0].sourceEntry??0x13e5fc33)===(pieces[1].sourceEntry??0x13e5fc33))continue;}
   if(arms.length===2&&arms[0].x*arms[1].x+arms[0].y*arms[1].y<-.92&&Math.abs(arms[0].width-arms[1].width)<.01)continue;
   const points=[[node.x,node.y]],fullPoints=[[node.x,node.y]],coveragePolygons=[],corePoints=[];
   for(const arm of arms){

@@ -1,3 +1,5 @@
+import {nativeCircleArcRequests} from './road-circle-requests.js';
+import {nativeQuarterEllipseSamples} from './road-quarter-ellipse.js';
 import {areaZonePlan} from './area-zoning.js';
 import {nativeCircularRoadArc,nativeCircularRoadSamples} from './road-circular-arc.js';
 import {nativeRectangleRoadLines} from './road-drawing-shapes.js';
@@ -256,6 +258,42 @@ export class City {
     const cleared=new Set(plan.clearedLots);this.lots=this.lots.filter(lot=>!cleared.has(lot));this.cash-=plan.cost;
     for(let i=1;i<plan.points.length;i++)this.roads.push({id:this.nextId++,a:plan.points[i-1],b:plan.points[i],sourceEntry:plan.sourceEntry,curveSample:true});
     this.revision++;this.recompute();return {ok:true,message:`Curved road built · §${plan.cost.toLocaleString()}${this.clearanceMessage(plan.clearedLots,[])}`};
+  }
+  roadCirclePlan(a,b,sourceEntry,autoDemolish=false,constrain=true){
+    const blocked=(message,points=[])=>({ok:false,message,points});
+    if(typeof constrain!=='boolean'||![a,b].every(p=>[p?.x,p?.y].every(n=>Number.isFinite(n)&&Math.abs(n)<=CITY_HALF)))return blocked('Choose valid loop anchors inside the city.');
+    sourceEntry??=STREET_ENTRY;
+    const definition=this.trafficRules?.paths[sourceEntry.toString(16).padStart(8,'0')],width=definition?.definitionWidth;
+    if(!Number.isFinite(width)||width<=0)return blocked('Original road width is unavailable.');
+    const endpoints=this.roadEndpoints(a,b);if(!endpoints)return blocked('Choose valid loop anchors.');
+    const near=nearestOnRoad(endpoints.a,this.roads),basis=near&&near.distance<=this.roadWidth(near.road)/2?[near.road.b.x-near.road.a.x,near.road.b.y-near.road.a.y,0]:roadDefaultBasis;
+    const project=p=>[p[0],p[1],this.terrain?.height(p[0],p[1])??0],start=project([endpoints.a.x,endpoints.a.y]),end=project([endpoints.b.x,endpoints.b.y]);
+    let points=[];
+    try{
+      // Defaults in 007d0820: minimum extent .5, minimum aspect .15.
+      // Quadrants derive from the captured full-turn Float; protected quarter/
+      // half constants have not been independently captured yet.
+      const request=nativeCircleArcRequests(start,end,{basis:[...basis],normalizationEpsilon:Math.fround(1e-8),minimumExtent:.5,radiusPadding:Math.fround(width*.5),minimumAspectRatio:Math.fround(.15),constrain,valid:true,reasonCode:0},xy=>project(xy));
+      if(!request.valid||request.arcs.length!==4)return blocked('Drag a loop wider than the selected road.');
+      const angles={quarter:Math.fround(roadAnglePeriod/4),half:Math.fround(roadAnglePeriod/2)};
+      for(const arc of request.arcs){const sampled=nativeQuarterEllipseSamples(arc.start,arc.tangent,arc.end,angles,project);if(sampled.length<2)return blocked('This loop cannot form four valid arcs.');points.push(...(points.length?sampled.slice(1):sampled));}
+    }catch{return blocked('This loop exceeds the supported geometry range.');}
+    if(points.length>512||this.roads.length+points.length-1>5000)return blocked('This loop exceeds the city road limit.',points.map(p=>({x:p[0],y:p[1]})));
+    const cleared=new Set();let length=0;
+    for(let i=1;i<points.length;i++){
+      const p={x:points[i-1][0],y:points[i-1][1]},q={x:points[i][0],y:points[i][1]},plan=this.roadPlan(p,q,sourceEntry,autoDemolish,true);
+      if(!plan.ok)return blocked(plan.message,points.map(p=>({x:p[0],y:p[1]})));
+      for(const lot of plan.clearedLots)cleared.add(lot);length+=Math.hypot(q.x-p.x,q.y-p.y);
+    }
+    const cost=Math.ceil(length*definition.unitCost);points=points.map(p=>({x:p[0],y:p[1]}));
+    if(!Number.isSafeInteger(cost)||cost>this.cash)return blocked('Not enough simoleons for the whole loop.',points);
+    const clearedLots=[...cleared];return {ok:true,points,sourceEntry,cost,clearedLots,clearedRoads:[],message:`${constrain?'Circle':'Ellipse'} road · §${cost.toLocaleString()}${this.clearanceMessage(clearedLots,[])}`};
+  }
+  roadCircle(a,b,sourceEntry,autoDemolish=false,constrain=true){
+    const plan=this.roadCirclePlan(a,b,sourceEntry,autoDemolish,constrain);if(!plan.ok)return {ok:false,message:plan.message};
+    const cleared=new Set(plan.clearedLots);this.lots=this.lots.filter(lot=>!cleared.has(lot));this.cash-=plan.cost;
+    for(let i=1;i<plan.points.length;i++)this.roads.push({id:this.nextId++,a:plan.points[i-1],b:plan.points[i],sourceEntry:plan.sourceEntry,curveSample:true});
+    this.revision++;this.recompute();return {ok:true,message:`${constrain?'Circle':'Ellipse'} road built · §${plan.cost.toLocaleString()}${this.clearanceMessage(plan.clearedLots,[])}`};
   }
   roadRectanglePlan(a,b,sourceEntry,autoDemolish=false,square=false){
     const blocked=(message,segments=[])=>({ok:false,message,segments});

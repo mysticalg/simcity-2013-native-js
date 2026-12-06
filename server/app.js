@@ -344,6 +344,10 @@ export async function createRegionServer({
                   throw Error("invalid_command");
                 result = city.road(command.a, command.b, command.sourceEntry,command.autoDemolish===true);
                 break;
+              case "road-circle":
+                if(!point(command.a)||!point(command.b)||(command.constrain!==undefined&&typeof command.constrain!=="boolean"))throw Error("invalid_command");
+                result=city.roadCircle(command.a,command.b,command.sourceEntry,command.autoDemolish===true,command.constrain!==false);
+                break;
               case "road-rectangle":
                 if(!point(command.a)||!point(command.b)||(command.square!==undefined&&typeof command.square!=="boolean"))throw Error("invalid_command");
                 result=city.roadRectangle(command.a,command.b,command.sourceEntry,command.autoDemolish===true,command.square===true);

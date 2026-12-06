@@ -22,6 +22,24 @@ export function roadSurfaces(roads, catalog, height = () => 0, projection = null
   const batches = new Map(),
     fallback = [],
     phases = new Map(), activeKeys = new Set();
+  // Rendering adaptation for native sampled polylines: share a cross-section
+  // at bounded, unbranched joins instead of leaving a wedge between chords.
+  // Hairpins and real junctions retain their separate patch geometry.
+  const endpoints=new Map(),joinNormals=new Map(),pointKey=p=>`${p.x},${p.y}`;
+  for(const road of roads)for(const end of ['a','b']){const key=pointKey(road[end]),list=endpoints.get(key)??[];list.push({road,end});endpoints.set(key,list);}
+  for(const road of roads){
+    if(!road.curveSample)continue;
+    const dx=road.b.x-road.a.x,dy=road.b.y-road.a.y,length=Math.hypot(dx,dy);if(!length)continue;
+    const tx=dx/length,ty=dy/length,ends={};
+    for(const end of ['a','b']){
+      const links=endpoints.get(pointKey(road[end]));if(links.length!==2)continue;
+      const other=links.find(row=>row.road!==road);if(!other?.road.curveSample||(other.road.sourceEntry??STREET_ENTRY)!==(road.sourceEntry??STREET_ENTRY))continue;
+      const node=road[end],far=other.road[other.end==='a'?'b':'a'],sign=end==='a'?-1:1,x=(far.x-node.x)*sign,y=(far.y-node.y)*sign,size=Math.hypot(x,y);if(!size)continue;
+      const ox=x/size,oy=y/size;if(tx*ox+ty*oy<-.5)continue;
+      const denominator=1+tx*ox+ty*oy;ends[end]=[(ty+oy)/denominator,-(tx+ox)/denominator];
+    }
+    if(ends.a||ends.b)joinNormals.set(road,{a:ends.a??[ty,-tx],b:ends.b??[ty,-tx]});
+  }
   const junction=catalog?.junctionSurface;
   const patches=junction?roadJunctionPatches(roads,network,road=>{
     const profile=roadProfile(catalog,road);if(!profile)return null;
@@ -62,7 +80,8 @@ export function roadSurfaces(roads, catalog, height = () => 0, projection = null
     const half=profile.surfaceWidth/2,near=patchIndex.query({minX:Math.min(road.a.x,road.b.x)-half,maxX:Math.max(road.a.x,road.b.x)+half,minY:Math.min(road.a.y,road.b.y)-half,maxY:Math.max(road.a.y,road.b.y)+half});
     const ownership=near.flatMap(patch=>patch.roads.includes(road.id)?patch.roads.filter(id=>roadOrder.get(id)<roadOrder.get(road.id)).map(id=>ownedJunctionCut(roadById.get(id),roadWidth(catalog,roadById.get(id)),patch)).filter(Boolean):[]);
     const masks=[...near,...ownership];
-    const cacheKey=JSON.stringify([key,road.a.x,road.a.y,road.b.x,road.b.y,start,masks.map(p=>p.key)]);
+    const normals=joinNormals.get(road);
+    const cacheKey=JSON.stringify([key,road.a.x,road.a.y,road.b.x,road.b.y,start,masks.map(p=>p.key),normals]);
     activeKeys.add(cacheKey);
     const cached=projection?.get(cacheKey);
     if(cached){append(cached);continue;}
@@ -85,8 +104,9 @@ export function roadSurfaces(roads, catalog, height = () => 0, projection = null
           const along = (length * i) / steps + ribbon.offset[1],
             crossSection = width * (j / across - 0.5),
             lateral = ribbon.offset[0] + Math.cos(bank) * crossSection;
-          const x = road.a.x + tx * along + ty * lateral,
-            y = road.a.y + ty * along - tx * lateral;
+          const fraction=i/steps,crossX=normals?normals.a[0]*(1-fraction)+normals.b[0]*fraction:ty,crossY=normals?normals.a[1]*(1-fraction)+normals.b[1]*fraction:-tx;
+          const x = road.a.x + tx * along + crossX * lateral,
+            y = road.a.y + ty * along + crossY * lateral;
           batch.positions.push(x, y, height(x, y) + ribbon.offset[2] - Math.sin(bank) * crossSection + 0.16);
           batch.uv.push(
             ribbon.uvStart[0] +

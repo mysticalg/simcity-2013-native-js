@@ -74,7 +74,8 @@
     "./src/placement-preview.js": "./src/placement-preview.js?v=__SIMCITY_BUILD__",
     "./src/resource-maps.js": "./src/resource-maps.js?v=__SIMCITY_BUILD__",
     "./src/road-arc-frame.js": "./src/road-arc-frame.js?v=__SIMCITY_BUILD__",
-    "./src/road-circle-requests.js": "./src/road-circle-requests.js?v=__SIMCITY_BUILD__",
+    "./src/road-quarter-ellipse.js":"./src/road-quarter-ellipse.js?v=__SIMCITY_BUILD__",
+      "./src/road-circle-requests.js": "./src/road-circle-requests.js?v=__SIMCITY_BUILD__",
     "./src/road-circular-arc.js": "./src/road-circular-arc.js?v=__SIMCITY_BUILD__",
     "./src/road-connection-mask.js": "./src/road-connection-mask.js?v=__SIMCITY_BUILD__",
     "./src/road-definition-loading.js": "./src/road-definition-loading.js?v=__SIMCITY_BUILD__",
@@ -159,7 +160,7 @@
       <header>
         <img src="./assets/ui/logo.png" alt="SimCity" /><span class="city-name"
           >New city</span
-        ><small id="creator-name"></small><span class="build">Multiplayer development · 0.2.63</span>
+        ><small id="creator-name"></small><span class="build">Multiplayer development · 0.2.64</span>
         <div class="header-actions">
           <label><input id="autosave" type="checkbox" /> Autosave (5 min)</label
           ><button id="save">Save city</button
@@ -212,7 +213,7 @@
           <label for="road-type">Road type</label>
           <select id="road-type" aria-label="Road type"></select>
           <label for="road-shape">Road shape</label>
-          <select id="road-shape"><option value="straight">Straight</option><option value="arc">Circular arc</option><option value="rectangle">Rectangle</option><option value="square">Square</option></select>
+          <select id="road-shape"><option value="straight">Straight</option><option value="arc">Circular arc</option><option value="rectangle">Rectangle</option><option value="square">Square</option><option value="circle">Circle</option><option value="ellipse">Ellipse</option></select>
           <p class="small">V: switch shape. Arc: drag the starting direction, release, then click the endpoint. Controller A: start, direction, endpoint.</p>
           <p id="road-density" class="small" aria-live="polite"></p>
             </div>

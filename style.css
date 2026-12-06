@@ -755,3 +755,5 @@ label[for="map-overlay"] { display: block; margin-top: 14px; margin-bottom: 5px;
 #game>.native-service-toolbar button[aria-pressed=true] .native-service-glyph,#game>.native-service-toolbar button.active .native-service-glyph{background-color:#fff}
 #native-zone-palette button .native-service-glyph{background-color:#fff}
 @media(max-width:650px){.native-service-glyph{width:27px;height:27px}}
+
+.native-interface .native-palette[data-tool="road"] #tool-hint{padding-left:18px}
