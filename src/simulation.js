@@ -1,4 +1,7 @@
 import {areaZonePlan} from './area-zoning.js';
+import {nativeCircularRoadArc,nativeCircularRoadSamples} from './road-circular-arc.js';
+import {roadAnglePeriod} from './native-runtime-constants.js';
+import {initialZoneVariants} from './building-variety.js';
 import {resolveAuthoredRoadCurve} from './terrain.js';
 import {knownSinkFlags} from "./sink-admission.js";
 import {utilityMaintenanceTotal} from "./utility-maintenance.js";
@@ -61,7 +64,7 @@ export class City {
     this.economyRules = economyRules;
     this.unitControlRules = site.unitControls;
     this.catalog = catalog;
-    this.maintenancePolicy=0;this.developmentPolicy=0;this.densityPlanCache=new WeakMap();this.roadAccessCache=new WeakMap();
+    this.maintenancePolicy=0;this.developmentPolicy=0;this.varietyPolicy=0;this.densityPlanCache=new WeakMap();this.roadAccessCache=new WeakMap();
     this.assemblyCache = new Map();
     this.terrain = site.terrain;
     this.authoredRoadCurves=site.authoredRoadCurves;
@@ -154,7 +157,7 @@ export class City {
     this.events.unshift({ minute: this.minute, text });
     this.events.length = Math.min(this.events.length, 16);
   }
-  roadPlan(a, b, sourceEntry,autoDemolish=false) {
+  roadPlan(a, b, sourceEntry,autoDemolish=false,preserveEndpoints=false) {
     if (sourceEntry !== undefined &&
         (!Number.isInteger(sourceEntry) || !BUILDABLE_ROADS.some(r => r.entry === sourceEntry) ||
          !this.roadTypes?.paths[sourceEntry.toString(16)]?.surfaceWidth ||
@@ -167,13 +170,13 @@ export class City {
         ok: false,
         message: "This development city has reached its road limit.",
       };
-    const endpoints=this.roadEndpoints(a,b);
+    const endpoints=preserveEndpoints&&[a?.x,a?.y,b?.x,b?.y].every(Number.isFinite)?{a:{x:a.x,y:a.y},b:{x:b.x,y:b.y}}:this.roadEndpoints(a,b);
     if (!endpoints) return {ok:false,message:"Choose two valid road endpoints."};
     ({a,b}=endpoints);
     if(this.roads.some(road=>nearestOnRoad(a,[road])?.distance<1e-6&&nearestOnRoad(b,[road])?.distance<1e-6))
       return {ok:false,message:"That stretch already has a road."};
     const length = Math.hypot(a.x - b.x, a.y - b.y);
-    if (length < 8) return { ok: false, message: "Drag to draw a road." };
+    if (length < (preserveEndpoints ? .2 : 8)) return { ok: false, message: "Drag to draw a road." };
     if (this.terrain) {
       const count = Math.ceil(length / 8);
       for (let i = 0; i <= count; i++)
@@ -220,6 +223,38 @@ export class City {
     this.recompute();
     return { ok: true, message: `Road built · §${cost.toLocaleString()}${this.clearanceMessage(plan.clearedLots,[])}` };
   }
+  roadArcPlan(a,handle,b,sourceEntry,autoDemolish=false){
+    const blocked=(message,points=[])=>({ok:false,message,points});
+    if(![a,handle,b].every(p=>[p?.x,p?.y].every(n=>Number.isFinite(n)&&Math.abs(n)<=CITY_HALF)))return blocked('Choose three valid road anchors inside the city.');
+    const endpoints=this.roadEndpoints(a,b);if(!endpoints)return blocked('Choose valid road endpoints.');
+    const height=p=>this.terrain?.height(p.x,p.y)??0,
+      start=[endpoints.a.x,endpoints.a.y,height(endpoints.a)],end=[endpoints.b.x,endpoints.b.y,height(endpoints.b)],
+      tangent=[handle.x-start[0],handle.y-start[1],0];
+    let request,points;
+    try{
+      request=nativeCircularRoadArc(start,tangent,end,roadAnglePeriod);
+      if(!request)return blocked('Move the endpoint off the starting direction to form an arc.');
+      points=nativeCircularRoadSamples(request,p=>[p[0],p[1],height({x:p[0],y:p[1]})]).map(p=>({x:p[0],y:p[1]}));
+    }catch{return blocked('This arc is outside the supported road geometry range.');}
+    if(points.length<2||points.length>512||this.roads.length+points.length-1>5000)return blocked('This arc exceeds the city road limit.',points);
+    const cleared=new Set();let length=0;
+    for(let i=1;i<points.length;i++){
+      const plan=this.roadPlan(points[i-1],points[i],sourceEntry,autoDemolish,true);
+      if(!plan.ok)return blocked(plan.message,points);
+      for(const lot of plan.clearedLots)cleared.add(lot);
+      length+=Math.hypot(points[i].x-points[i-1].x,points[i].y-points[i-1].y);
+    }
+    const cost=Math.ceil(length*(this.trafficRules?.paths[(sourceEntry??STREET_ENTRY).toString(16)]?.unitCost??4));
+    if(!Number.isSafeInteger(cost)||cost>this.cash)return blocked('Not enough simoleons for the whole arc.',points);
+    const clearedLots=[...cleared];
+    return {ok:true,points,sourceEntry:sourceEntry??STREET_ENTRY,cost,clearedLots,clearedRoads:[],message:`Curved road · §${cost.toLocaleString()}${this.clearanceMessage(clearedLots,[])}`};
+  }
+  roadArc(a,handle,b,sourceEntry,autoDemolish=false){
+    const plan=this.roadArcPlan(a,handle,b,sourceEntry,autoDemolish);if(!plan.ok)return {ok:false,message:plan.message};
+    const cleared=new Set(plan.clearedLots);this.lots=this.lots.filter(lot=>!cleared.has(lot));this.cash-=plan.cost;
+    for(let i=1;i<plan.points.length;i++)this.roads.push({id:this.nextId++,a:plan.points[i-1],b:plan.points[i],sourceEntry:plan.sourceEntry,curveSample:true});
+    this.revision++;this.recompute();return {ok:true,message:`Curved road built · §${plan.cost.toLocaleString()}${this.clearanceMessage(plan.clearedLots,[])}`};
+  }
   roadChangePlan(id,direction='upgrade'){
     if(!['upgrade','downgrade'].includes(direction))return {ok:false,message:'Choose upgrade or downgrade.'};
     const road=this.roads.find(r=>r.id===id);
@@ -247,9 +282,9 @@ export class City {
     this.cash-=plan.cost;plan.road.sourceEntry=plan.target;this.revision++;this.recompute();
     return {ok:true,message:`Road ${direction==='upgrade'?'upgraded':'downgraded'} · ${plan.name} · §${plan.cost.toLocaleString()}`};
   }
-  parcel(point, category, rotation = 0, assetId,alignRoad=false) {
-
-    const candidates = this.assets(category).filter(asset=>!["r","c","i"].includes(category)||(this.developmentPolicy===1?asset.density===1:asset.addedBy!=="density-growth"));
+  parcel(point, category, rotation = 0, assetId,alignRoad=false,varietyPolicy=this.varietyPolicy) {
+    if(![point?.x,point?.y,rotation].every(Number.isFinite))return null;
+    const candidates = ["r","c","i"].includes(category)&&varietyPolicy===1?initialZoneVariants(this.catalog,category):this.assets(category).filter(asset=>!["r","c","i"].includes(category)||(asset.addedBy!=='rci-variety'&&(this.developmentPolicy===1?asset.density===1:asset.addedBy!=='density-growth')));
     if (!candidates.length) return null;
     const low = candidates.filter((a) => !a.name.includes("D2"));
     const chosen = assetId===undefined ? (['power','water'].includes(category)?candidates[0]:(low.length ? low : candidates)[
@@ -362,8 +397,8 @@ export class City {
     const cost=this.constructionCost(this.asset(lot));if(cost>this.cash)return blocked('Not enough simoleons.');
     return {ok:true,lot,cost,clearedLots,clearedRoads,message:`${this.asset(lot).displayName||this.asset(lot).name} · §${cost.toLocaleString()}${this.clearanceMessage(clearedLots,clearedRoads)}`};
   }
-  plop(point, category, rotation = 0, assetId,autoDemolish=false,alignRoad=false) {
-    const lot = this.parcel(point, category, rotation, assetId,alignRoad),plan=this.placementPlan(lot,autoDemolish);
+  plop(point, category, rotation = 0, assetId,autoDemolish=false,alignRoad=false,varietyPolicy=this.varietyPolicy) {
+    const lot = this.parcel(point, category, rotation, assetId,alignRoad,varietyPolicy),plan=this.placementPlan(lot,autoDemolish);
     if(!plan.ok)return {ok:false,message:plan.message};
     const {cost}=plan;
     const charge=stageConstruction(this.economyRules,this.cash,this.constructionUnits(this.asset(lot)));
@@ -373,6 +408,7 @@ export class City {
     if(plan.clearedLots.length){const cleared=new Set(plan.clearedLots);this.lots=this.lots.filter(lot=>!cleared.has(lot));}
     if(plan.clearedRoads.length){const cleared=new Set(plan.clearedRoads);this.roads=this.roads.filter(road=>!cleared.has(road));}
     this.cash=charge.cash;
+    if(varietyPolicy===1)this.varietyPolicy=1;
     lot.id = this.nextId++;
     if (["power","water","civic"].includes(category)) {
       lot.grown = true;
@@ -591,6 +627,7 @@ export class City {
     return JSON.stringify({
       format: 1,
       developmentPolicy:this.developmentPolicy,
+      ...(this.varietyPolicy===1?{varietyPolicy:1}:{}),
       maintenancePolicy:this.maintenancePolicy,
       minute: this.minute,
       speed: this.speed,
@@ -623,7 +660,7 @@ export class City {
         !r.a ||
         !r.b ||
         ![r.a.x, r.a.y, r.b.x, r.b.y].every(Number.isFinite) ||
-        Math.hypot(r.a.x - r.b.x, r.a.y - r.b.y) < 1
+        Math.hypot(r.a.x - r.b.x, r.a.y - r.b.y) < (r.curveSample===true?.2:1)
       )
         throw Error("Invalid road in city save.");
     for (const l of data.lots)
@@ -637,6 +674,7 @@ export class City {
     this.densityPlanCache=new WeakMap();this.roadAccessCache=new WeakMap();
     Object.assign(this, {
       developmentPolicy:data.developmentPolicy===1?1:0,
+      varietyPolicy:data.varietyPolicy===1?1:0,
       maintenancePolicy:data.maintenancePolicy===1?1:0,
       minute: data.minute,
       speed: [0, 1, 3, 10].includes(data.speed) ? data.speed : 1,

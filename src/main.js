@@ -211,11 +211,14 @@ function sharedCommand(command) {
     case "road":
       result = city.road(command.a, command.b, command.sourceEntry,command.autoDemolish===true);
       break;
+    case "road-arc":
+      result=city.roadArc(command.a,command.handle,command.b,command.sourceEntry,command.autoDemolish===true);
+      break;
     case "road-change":
       result=city.changeRoad(command.roadId,command.direction);
       break;
     case "plop":
-      result = city.plop(command.point, command.category, command.rotation, command.asset,command.autoDemolish===true,command.alignRoad===true);
+      result = city.plop(command.point, command.category, command.rotation, command.asset,command.autoDemolish===true,command.alignRoad===true,command.varietyPolicy===1?1:city.varietyPolicy);
       break;
     case "toggle":
       result=city.toggleUnit(command.lotId);
@@ -454,6 +457,7 @@ let city,
   rotation = 0,
   roadEntry = STREET_ENTRY,
   roadAction = 'build',
+  roadShape = 'straight',
   roadPreviewKey = '',
   roadPreviewPlan = null,
   inspectedLotId = null,
@@ -550,6 +554,7 @@ function updateRoadChoice() {
   const choice = BUILDABLE_ROADS.find(r => r.entry === roadEntry);
   $("road-type").value = String(roadEntry);
   $("road-action").value=roadAction;
+  $('road-shape').value=roadShape;
   $("road-density").textContent=`Supports up to ${["no","low","medium","high"][roadDensity(city,{road:{sourceEntry:roadEntry}})]} density buildings.`;
   $("road-build-options").hidden=roadAction!=='build';
   if(tool==='road')$("auto-demolish-options").hidden=roadAction!=='build'||(shared&&!mine);
@@ -561,7 +566,7 @@ function updateRoadChoice() {
       return;
     }
     $("tool-title").textContent = choice.name;
-    $("tool-description").textContent = descriptions.road[1] + (roadEntry===0x6fb8287e?' Original tram tracks are included; streetcar operation is still in development.':'');
+    $("tool-description").textContent = (roadShape==='arc'?'Drag to set the starting direction, release, then move and click the endpoint. Join more arcs to make a winding road. Escape or right-click cancels.':descriptions.road[1]) + (roadEntry===0x6fb8287e?' Original tram tracks are included; streetcar operation is still in development.':'');
     $("tool-hint").textContent = `§${city.trafficRules.paths[roadEntry.toString(16)].unitCost} / metre · ${city.roadWidth({sourceEntry: roadEntry})} m wide`;
   }
 }
@@ -577,6 +582,8 @@ function setRoadAction(next){
 }
 function cycleRoadAction(direction=1){const modes=['build','upgrade','downgrade'];setRoadAction(modes[(modes.indexOf(roadAction)+direction+modes.length)%modes.length]);}
 $("road-action").onchange=()=>{setRoadAction($("road-action").value);if(started)sound('select');};
+function setRoadShape(next){if(!['straight','arc'].includes(next))return;roadShape=next;drag=null;padRoad=null;constructionPreviewKey='';view?.showGhost(null);updateRoadChoice();}
+$('road-shape').onchange=()=>{setRoadShape($('road-shape').value);if(started)sound('select');};
 function changeRoadAt(point){
   if(shared&&!mine){toast('Claim this city before changing roads.');return;}
   const near=city.roadAt(point,2);
@@ -758,8 +765,8 @@ $('construction-grid').onchange=()=>{gridEnabled=$('construction-grid').checked;
 $('auto-demolish').checked=autoDemolish;
 $('auto-demolish').onchange=()=>{autoDemolish=$('auto-demolish').checked;localStorage.setItem('simcity-auto-demolish',String(autoDemolish));constructionPreviewKey='';lastPaint='';view?.showGhost(null);};
 function constructionPlan(point){
- const key=JSON.stringify([point.x.toFixed(2),point.y.toFixed(2),tool,rotation,civicAssetId,roadEntry,drag?.x,drag?.y,city.revision,city.cash,autoDemolish]);
- if(key!==constructionPreviewKey){constructionPreviewKey=key;constructionPreviewPlan=tool==='road'?city.roadPlan(drag,point,roadEntry,autoDemolish):city.placementPlan(city.parcel(point,tool,rotation,['power','water','civic'].includes(tool)?civicAssetId:undefined,true),autoDemolish);}
+ const key=JSON.stringify([point.x.toFixed(2),point.y.toFixed(2),tool,rotation,civicAssetId,roadEntry,roadShape,drag?.x,drag?.y,drag?.handle,city.revision,city.cash,autoDemolish]);
+ if(key!==constructionPreviewKey){constructionPreviewKey=key;constructionPreviewPlan=tool==='road'?(roadShape==='arc'&&drag?.handle?city.roadArcPlan(drag,drag.handle,point,roadEntry,autoDemolish):city.roadPlan(drag,point,roadEntry,autoDemolish)):city.placementPlan(city.parcel(point,tool,rotation,['power','water','civic'].includes(tool)?civicAssetId:undefined,true,['r','c','i'].includes(tool)?1:city.varietyPolicy),autoDemolish);}
  return constructionPreviewPlan;
 }
 function act(point) {
@@ -773,7 +780,7 @@ function act(point) {
   if (shared) {
     if (tool === "bulldoze") void sharedCommand({ type: "bulldoze", point });
     else if (tool !== "road") {
-      const lot = city.parcel(point, tool, rotation,['power','water','civic'].includes(tool)?civicAssetId:undefined,true),
+      const lot = city.parcel(point, tool, rotation,['power','water','civic'].includes(tool)?civicAssetId:undefined,true,['r','c','i'].includes(tool)?1:city.varietyPolicy),
         token = lot ? `${lot.x},${lot.y},${tool}${tool==='civic'?','+lot.asset:''}` : "";
       if (token === lastPaint) return;
       lastPaint = token;
@@ -783,6 +790,7 @@ function act(point) {
         category: tool,
         autoDemolish,
         alignRoad:true,
+        ...(['r','c','i'].includes(tool)?{varietyPolicy:1}:{}),
         ...(['power','water','civic'].includes(tool)?{asset:civicAssetId}:{}),
         rotation: ((rotation % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2),
       });
@@ -791,11 +799,11 @@ function act(point) {
   }
   if (tool === "bulldoze") result = city.bulldoze(point);
   else if (tool !== "road") {
-    const lot = city.parcel(point, tool, rotation,['power','water','civic'].includes(tool)?civicAssetId:undefined,true);
+    const lot = city.parcel(point, tool, rotation,['power','water','civic'].includes(tool)?civicAssetId:undefined,true,['r','c','i'].includes(tool)?1:city.varietyPolicy);
     const token = lot ? `${lot.x},${lot.y},${tool}${tool==='civic'?','+lot.asset:''}` : "";
     if (token === lastPaint) return;
     lastPaint = token;
-    result = city.plop(point, tool, rotation,['power','water','civic'].includes(tool)?civicAssetId:undefined,autoDemolish,true);
+    result = city.plop(point, tool, rotation,['power','water','civic'].includes(tool)?civicAssetId:undefined,autoDemolish,true,['r','c','i'].includes(tool)?1:city.varietyPolicy);
   }
   if (result) {
     toast(result.message);
@@ -809,14 +817,18 @@ function beginRoad(point) {
 }
 function finishRoad(point) {
   if (!drag || !point) return;
+  if(roadShape==='arc'&&!drag.handle){
+    if(Math.hypot(point.x-drag.x,point.y-drag.y)<4){toast('Drag farther to set the starting direction.');drag=null;padRoad=null;view.showGhost(null);return false;}
+    drag.handle={x:point.x,y:point.y};constructionPreviewKey='';toast('Move to shape the arc, then click its endpoint.');return true;
+  }
   if (shared) {
-    void sharedCommand({ type: "road", a: drag, b: point, sourceEntry: roadEntry,autoDemolish });
+    void sharedCommand({ type: roadShape==='arc'?'road-arc':'road', a: {x:drag.x,y:drag.y}, b: {x:point.x,y:point.y}, ...(roadShape==='arc'?{handle:drag.handle}:{}),sourceEntry: roadEntry,autoDemolish });
     drag = null;
     padRoad = null;
     view.showGhost(null);
     return;
   }
-  const result = city.road(drag, point, roadEntry,autoDemolish);
+  const result = roadShape==='arc'?city.roadArc(drag,drag.handle,point,roadEntry,autoDemolish):city.road(drag, point, roadEntry,autoDemolish);
   toast(result.message);
   sound(result.ok ? "select" : "alert");
   drag = null;
@@ -834,7 +846,7 @@ canvas.addEventListener("pointerdown", (e) => {
   const point = view.worldAt(e.clientX, e.clientY);
   if (!point) return;
   lastPaint = "";
-  if (tool === "road") {if(roadAction==='build')beginRoad(point);else changeRoadAt(point);}
+  if (tool === "road") {if(roadAction==='build'){if(roadShape==='arc'&&drag?.handle)finishRoad(point);else beginRoad(point);}else changeRoadAt(point);}
   else {
     drag = ['r','c','i','bulldoze'].includes(tool)?{painting:true}:null;
     act(point);
@@ -847,8 +859,8 @@ canvas.addEventListener("pointermove", (e) => {
 });
 canvas.addEventListener("pointerup", (e) => {
   if (e.button === 0 && drag) {
-    if (tool === "road") finishRoad(view.worldAt(e.clientX, e.clientY));
-    drag = null;
+    const retained=tool === "road"&&finishRoad(view.worldAt(e.clientX, e.clientY));
+    if(!retained)drag = null;
     lastPaint = "";
   }
 });
@@ -856,7 +868,7 @@ canvas.addEventListener("pointercancel", () => {
   drag = null;
   lastPaint = "";
 });
-canvas.addEventListener("contextmenu", (e) => e.preventDefault());
+canvas.addEventListener("contextmenu", (e) => {e.preventDefault();if(tool==='road'&&drag){drag=null;padRoad=null;view.showGhost(null);updateRoadChoice();}});
 window.addEventListener("keydown", (e) => {
   if($("reset-dialog").open)return;
   if (e.target.isContentEditable||["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)||
@@ -884,6 +896,7 @@ window.addEventListener("keydown", (e) => {
   const k = Number(e.key);
   if (e.key.length === 1 && k >= 0 && k < tools.length) setTool(tools[k]);
   if (e.key === "Escape") setTool("inspect");
+  if(e.code==='KeyV'&&!e.repeat&&started&&tool==='road')setRoadShape(roadShape==='straight'?'arc':'straight');
   if(e.code==="KeyG"&&!e.repeat&&started&&["road","r","c","i","power","water","civic"].includes(tool))$("construction-grid").click();
   if (e.code === "KeyM") cycleMapOverlay();
   if (e.code === "KeyQ") { if (tool === "road") cycleRoadChoice(); else if(['power','water','civic'].includes(tool))cycleCivicChoice(-1); else rotatePlacement(1); }
@@ -1350,7 +1363,7 @@ function frame(now) {
         if($("tool-hint").textContent!==plan.message)$("tool-hint").textContent=plan.message;
       } else if (tool === "road" && drag && !drag.painting) {
         const plan=constructionPlan(point),endpoints=city.roadEndpoints(drag,point);
-        view.showGhost(null,plan.ok,endpoints?{...endpoints,width:city.roadWidth({sourceEntry:roadEntry})}:null,plan.ok?plan:null);
+        view.showGhost(null,plan.ok,roadShape==='arc'&&drag.handle?{points:plan.points??[],width:city.roadWidth({sourceEntry:roadEntry})}:endpoints?{...endpoints,width:city.roadWidth({sourceEntry:roadEntry})}:null,plan.ok?plan:null);
         if($('tool-hint').textContent!==plan.message)$('tool-hint').textContent=plan.message;
 
       } else if (["r", "c", "i", "power", "water", "civic"].includes(tool)) {

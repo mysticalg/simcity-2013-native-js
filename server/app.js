@@ -327,7 +327,7 @@ export async function createRegionServer({
           let result,
             totalTicks = 0;
           for (const command of actions) {
-            if((command.autoDemolish!==undefined&&typeof command.autoDemolish!=="boolean")||(command.alignRoad!==undefined&&typeof command.alignRoad!=="boolean"))throw Error("invalid_command");
+            if((command.autoDemolish!==undefined&&typeof command.autoDemolish!=="boolean")||(command.alignRoad!==undefined&&typeof command.alignRoad!=="boolean")||(command.varietyPolicy!==undefined&&command.varietyPolicy!==1))throw Error("invalid_command");
             switch (command.type) {
               case "ticks":
                 if (
@@ -347,6 +347,10 @@ export async function createRegionServer({
               case "road-change":
                 if(!Number.isSafeInteger(command.roadId)||command.roadId<0||!['upgrade','downgrade'].includes(command.direction))throw Error('invalid_command');
                 result=city.changeRoad(command.roadId,command.direction);
+                break;
+              case "road-arc":
+                if(!point(command.a)||!point(command.handle)||!point(command.b))throw Error('invalid_command');
+                result=city.roadArc(command.a,command.handle,command.b,command.sourceEntry,command.autoDemolish===true);
                 break;
               case "zone-area":
                 if(!point(command.a)||!point(command.b)||!["r","c","i"].includes(command.category))throw Error("invalid_command");
@@ -370,6 +374,7 @@ export async function createRegionServer({
                   command.asset,
                   command.autoDemolish===true,
                   command.alignRoad===true,
+                  command.varietyPolicy===1?1:city.varietyPolicy,
                 );
                 break;
               case "toggle":

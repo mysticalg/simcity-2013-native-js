@@ -5670,6 +5670,84 @@
       "workers": 400.0,
       "shoppers": 200.0,
       "children": 100.0
+    },
+    "b41ffc03-72af4247": {
+      "population": 60.0,
+      "workers": 40.0,
+      "shoppers": 20.0,
+      "children": 15.0
+    },
+    "6826adeb-ab2e1626": {
+      "population": 60.0,
+      "workers": 40.0,
+      "shoppers": 20.0,
+      "children": 15.0
+    },
+    "976fb55a-56c56211": {
+      "population": 300.0,
+      "workers": 200.0,
+      "shoppers": 100.0,
+      "children": 50.0
+    },
+    "b0e86c9a-926080b8": {
+      "population": 10.0,
+      "workers": 7.0,
+      "shoppers": 3.0,
+      "children": 4.0
+    },
+    "38eb937f-b50ac982": {
+      "population": 3.0,
+      "workers": 2.0,
+      "shoppers": 1.0,
+      "children": 2.0
+    },
+    "a4a36e91-d760d499": {
+      "population": 60.0,
+      "workers": 40.0,
+      "shoppers": 20.0,
+      "children": 15.0
+    },
+    "f4503a31-ebd1b9bb": {
+      "population": 100.0,
+      "workers": 67.0,
+      "shoppers": 33.0,
+      "children": 30.0
+    },
+    "963d38ba-3a70ef87": {
+      "population": 3.0,
+      "workers": 2.0,
+      "shoppers": 1.0,
+      "children": 1.0
+    },
+    "bb3479f1-5eb99ac6": {
+      "population": 30.0,
+      "workers": 20.0,
+      "shoppers": 10.0,
+      "children": 10.0
+    },
+    "76cbabb8-cd1cceab": {
+      "population": 6.0,
+      "workers": 4.0,
+      "shoppers": 2.0,
+      "children": 2.0
+    },
+    "0c1d1f92-b64cf554": {
+      "population": 30.0,
+      "workers": 20.0,
+      "shoppers": 10.0,
+      "children": 10.0
+    },
+    "bb7ab266-88bd21be": {
+      "population": 3.0,
+      "workers": 2.0,
+      "shoppers": 1.0,
+      "children": 10.0
+    },
+    "ad2df44a-f2c144d4": {
+      "population": 6.0,
+      "workers": 4.0,
+      "shoppers": 2.0,
+      "children": 2.0
     }
   },
   "propertySources": {
@@ -5724,6 +5802,94 @@
     "00b1b104:40e0c000:10daf7bf": {
       "package": "SimCity-Scripts_287520926.package",
       "sha256": "625697cdf6693c5c9488bafccf6a471d3909b7cb25ac53cf6099e4049925ab48"
+    },
+    "00b1b104:40e0c000:b41ffc03": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "07b3fd063190b0ab507044ce781a4c4c2a8a2ba7dc5de2651216214b005b4b8c"
+    },
+    "00b1b104:40e0c000:6826adeb": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "ce9f29a7fb26074a333847fc02b36f0fba833ce54cbac324c064f3ec4e8c356f"
+    },
+    "00b1b104:48e0c000:2c4e2e0f": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "57172832b46aeb48a98afdfc9235312c3c959c072ba3ff2257536c8440ac7978"
+    },
+    "00b1b104:48e0c000:1140004c": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "2b23c943660ff672bed0baad9f651238f185ecb1d2d51f43ecdf56108a602d9b"
+    },
+    "00b1b104:40e0c000:976fb55a": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "239a230b9429553f80079550dbfcaf315f4af03ff8fb1652914907135984e2da"
+    },
+    "00b1b104:48e0c000:2c506c96": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "4be13a260c6ea71229f515cedf6004e69d5424cb0fc8973bfa8024703224313d"
+    },
+    "00b1b104:48e0c000:cacb43d4": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "0689946c4dd12cb2db691791f7b8a982c8c6b714aeca3dc77dc6465c96c57f8b"
+    },
+    "00b1b104:40e0c000:b0e86c9a": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "4619b4412f49f4a380b2978ef3967f016aac5ce8c1bbc96a4b3a8f82cb28db19"
+    },
+    "00b1b104:48e0c000:513be7da": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "f0b914ebfa2f361024615e67c19aabf8725564e6ff9e16c0fcba70bdc566cc9f"
+    },
+    "00b1b104:40e0c000:38eb937f": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "69fbeeedd1dd8bc63556876238c45a86c152ebaf8bbccb9e66da2ff898faf52f"
+    },
+    "00b1b104:40e0c000:a4a36e91": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "5bee75f35631704a7e1749def15ecf4466fb31918d27fbe7eca32c2817c76382"
+    },
+    "00b1b104:48e0c000:0ac9698d": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "9dffa90562732f061609cbc801a939abc2b97400e79354469911ab30535f885e"
+    },
+    "00b1b104:40e0c000:f4503a31": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "633b4f43c5387700cd75b371fbbd5c85bff7b6fec3a7ae8517ed4d452a7be2db"
+    },
+    "00b1b104:48e0c000:cac4879b": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "a7d767eebbf3d16329a73cb2907393de1f8a909f6c170a6becb934ba6da3fad4"
+    },
+    "00b1b104:40e0c000:963d38ba": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "84055f71ad7e069dbfd3a6478c7eaedef345a3cdb7819ae35a32b16e26cd6f0a"
+    },
+    "00b1b104:48e0c000:513e2625": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "71b5c0e8f420ea9347830fce8e134ad82bb85e85bc919a86d474a1f508d15174"
+    },
+    "00b1b104:40e0c000:bb3479f1": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "8a4b587392449929bc776d453194c0237559b7eb0a4845c0d690c7462dcc9c43"
+    },
+    "00b1b104:40e0c000:76cbabb8": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "9847160b9f0bb09a5923b3b94006faddbd1b6ab236c821255bfc393b774917cf"
+    },
+    "00b1b104:40e0c000:0c1d1f92": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "6055511d1f35b729c741eee490567b72672704edf3964987e23c7aefc6f046c1"
+    },
+    "00b1b104:48e0c000:0162a9dd": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "7b161e0a2ecd3737d8c5bd30e3fe913e25b1377cf410c5d0440a65560a9d3fd7"
+    },
+    "00b1b104:40e0c000:bb7ab266": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "f2b0e675a3740d35a590d9b1199d7afab517bb0130265d6e293b020453f863fa"
+    },
+    "00b1b104:40e0c000:ad2df44a": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "3d2c2c94ab39b83985995f1a53cf91da195114e1a6f21e67816f9e4fecdb898f"
     }
   },
   "limitations": [

@@ -10,10 +10,10 @@ test('installed arrival graph resolves every registered delivery root and both b
  assert.deepEqual(arrivals.source,destinations.departureSource);
  assert.equal(arrivals.bindingSha256,createHash('sha256').update(load('destinations.json')).digest('hex'));
  const roots=[...new Set(Object.values(destinations.bindings).flat().map(b=>b.rule))].sort();
- assert.deepEqual(arrivals.roots,roots);assert.equal(roots.length,20);assert.equal(Object.keys(arrivals.rules).length,199);assert.deepEqual(arrivals.externalRules,[]);
+ assert.deepEqual(arrivals.roots,roots);assert.equal(roots.length,22);assert.equal(Object.keys(arrivals.rules).length,215);assert.deepEqual(arrivals.externalRules,[]);
  const visited=new Set(),pending=[...roots],launches=[];
  while(pending.length){const id=pending.pop();if(['00000000','ffffffff'].includes(id)||visited.has(id))continue;visited.add(id);const rule=arrivals.rules[id];assert.ok(rule,id);assert.equal(rule.id,id);if(rule.transports.length){launches.push(id);continue;}pending.push(rule.onSuccessRule,rule.onFailRule);}
- assert.equal(visited.size,199);assert.deepEqual(launches.sort(),arrivals.transportBoundaries);assert.equal(launches.length,9);
+ assert.equal(visited.size,215);assert.deepEqual(launches.sort(),arrivals.transportBoundaries);assert.equal(launches.length,9);
 });
 test('original arrival resource leaf consumes only the registered bin and returns its native continuation',()=>{
  const rule=arrivals.rules.d05150c8,resource=1943516869;

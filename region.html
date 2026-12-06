@@ -64,7 +64,7 @@
       <header>
         <img src="./assets/ui/logo.png" alt="SimCity" /><span class="city-name"
           >New city</span
-        ><small id="creator-name"></small><span class="build">Multiplayer development · 0.2.58</span>
+        ><small id="creator-name"></small><span class="build">Multiplayer development · 0.2.59</span>
         <div class="header-actions">
           <label><input id="autosave" type="checkbox" /> Autosave (5 min)</label
           ><button id="save">Save city</button
@@ -126,6 +126,9 @@
             <div id="road-build-options">
           <label for="road-type">Road type</label>
           <select id="road-type" aria-label="Road type"></select>
+          <label for="road-shape">Road shape</label>
+          <select id="road-shape"><option value="straight">Straight</option><option value="arc">Circular arc</option></select>
+          <p class="small">V: switch shape. Arc: drag the starting direction, release, then click the endpoint. Controller A: start, direction, endpoint.</p>
           <p id="road-density" class="small" aria-live="polite"></p>
             </div>
             <p class="small">Q / E or controller X: cycle. R: build/upgrade · Shift+R: downgrade. Controller triggers: road action.</p>

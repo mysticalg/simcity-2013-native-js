@@ -1,4 +1,5 @@
 import {containsLot,lotsOverlap}from './lot-footprint.js';
+import {nextDensityVariants} from './building-variety.js';
 
 // Browser development adapter over recovered stages. Native token production,
 // demand, native parcel design and stochastic scheduling remain incomplete.
@@ -12,7 +13,7 @@ export function densityDevelopmentPlan(city,lot,near){
  if(density>=3)return blocked('Maximum density');
  if(!near||!city.connectedRoads().has(near.road.id))return blocked('Connect to the regional entrance');
  if(limit<=density)return blocked('Upgrade the adjoining road');
- const candidates=city.catalog.filter(a=>a.category===lot.category&&a.density===density+1);
+ const candidates=city.varietyPolicy===1?nextDensityVariants(city.catalog,current,lot.id):city.catalog.filter(a=>a.category===lot.category&&a.density===density+1&&a.addedBy!=='rci-variety');
  if(!candidates.length)return blocked('The next original density stage is unavailable');
  const oldSize=current.size,c=Math.cos(lot.angle||0),s=Math.sin(lot.angle||0),dx=lot.x-near.point.x,dy=lot.y-near.point.y;
  const away=(-s*dx+c*dy)>=0?1:-1;

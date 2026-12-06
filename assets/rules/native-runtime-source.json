@@ -1,0 +1,61 @@
+{
+  "format": 1,
+  "sourceExecutableSha256": "4e5f136a7bf58a52c4b97ed9c9a615a118d4a696e13aa8caa6a0a51fd4516d35",
+  "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+  "capturedUTC": "2026-12-06T17:49:28.477718+00:00",
+  "fields": {
+    "roadDefaultBasis": {
+      "address": "00e0750c",
+      "bytes": "0000803f0000000000000000"
+    },
+    "roadAnglePeriod": {
+      "address": "00e074fc",
+      "bytes": "db0fc940"
+    },
+    "vehicleOrientationReference": {
+      "address": "00e01000",
+      "bytes": "00000000000000000000803f"
+    },
+    "vehicleVerticalFallback": {
+      "address": "00e00fe8",
+      "bytes": "0000803f0000000000000000"
+    },
+    "graphInitializerVector": {
+      "address": "00df8bf4",
+      "bytes": "00000000000000000000803f"
+    },
+    "graphRetirementVector": {
+      "address": "00fde540",
+      "bytes": "000000000000000000000000"
+    }
+  },
+  "values": {
+    "roadDefaultBasis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "roadAnglePeriod": 6.2831854820251465,
+    "vehicleOrientationReference": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "vehicleVerticalFallback": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "graphInitializerVector": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "graphRetirementVector": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "scope": "Six original module constants only. No actor state, whole-process snapshot, live gesture parity or departure/arrival claim."
+}

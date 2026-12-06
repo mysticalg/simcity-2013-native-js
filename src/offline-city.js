@@ -34,9 +34,10 @@ export function replayCityCommand(city,command){
   switch(command.type){
     case 'ticks':if(!Number.isSafeInteger(command.value)||command.value<1)throw Error('Invalid cached simulation time');city.tick(command.value);break;
     case 'road':result=city.road(command.a,command.b,command.sourceEntry,command.autoDemolish===true);break;
+    case 'road-arc':result=city.roadArc(command.a,command.handle,command.b,command.sourceEntry,command.autoDemolish===true);break;
     case 'road-change':result=city.changeRoad(command.roadId,command.direction);break;
     case 'zone-area':result=city.zoneArea(command.a,command.b,command.category);break;
-    case 'plop':result=city.plop(command.point,command.category,command.rotation,command.asset,command.autoDemolish===true,command.alignRoad===true);break;
+    case 'plop':result=city.plop(command.point,command.category,command.rotation,command.asset,command.autoDemolish===true,command.alignRoad===true,command.varietyPolicy===1?1:city.varietyPolicy);break;
     case 'toggle':result=city.toggleUnit(command.lotId);break;
     case 'bulldoze':result=city.bulldoze(command.point);break;
     case 'tax':if(!Number.isFinite(command.value)||command.value<0||command.value>20)throw Error('Invalid cached tax');city.tax=command.value;city.recompute();break;

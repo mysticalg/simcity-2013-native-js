@@ -772,6 +772,7 @@ export class CityView {
     for(const old of clearance?.clearedLots??[]){const mark=this.rectangle(old,0xff593f,.4);mark.name='auto-demolish-lot';mark.material.depthTest=false;mark.renderOrder=100;this.ghost.add(mark);}
     for(const old of clearance?.clearedRoads??[]){const mark=this.roadMesh(old.a,old.b,roadWidth(this.roadTypes,old),0xff593f,1);mark.name='auto-demolish-road';mark.material.transparent=true;mark.material.opacity=.4;mark.material.depthWrite=false;mark.material.depthTest=false;mark.renderOrder=100;this.ghost.add(mark);}
     if (road) {
+      if(road.points){for(let i=1;i<road.points.length;i++)this.ghost.add(this.roadMesh(road.points[i-1],road.points[i],road.width??9,valid?0x93e8d7:0xf27b6b,1));return;}
       this.ghost.add(
         this.roadMesh(road.a, road.b, road.width ?? 9, valid ? 0x93e8d7 : 0xf27b6b, 1),
       );

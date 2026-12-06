@@ -1,5 +1,7 @@
 # SimCity (2013) â€” native browser reconstruction
 
+Version 0.2.59 adds terrain-draped circular road arcs with previews, atomic charging, saved geometry and offline/server replay. Drag the starting tangent, release, then click the endpoint; Escape cancels. The original building catalogue now includes 76 directly bound RCI unit variants (73 distinct meshes), covering the 27 supported zone/cohort/density combinations. New zoning selects multiple original low-cohort variants and density growth retains that cohort. Existing saves keep their selection policy. Native wealth progression, all other road shapes, the original interface, visible traffic and walking Sims remain unfinished.
+
 Version 0.2.58 puts building inventories above long hints, keeps construction categories compact on mobile, and adds the original Bus Terminal with municipal garage and Park and Ride under **Mass Transit**. Original models, textures, lots, icons, prices, selection, rotation, placement and saved identities are supported. Bus dispatch, passenger journeys, moving Sims/traffic and actor animations remain unfinished. [Transport inventory and limits](docs/transit-inventory.md).
 
 Engine work now composes recovered ordinary-road vehicle movement with world-position/direction commits, matching 264 original pose queues and 512 consecutive lane/pose frames. This is not yet integrated into live city traffic; departure scheduling, route transitions, actor creation and pedestrians remain unfinished. [Source comparisons and integration requirements](docs/original-vehicle-motion.md).
