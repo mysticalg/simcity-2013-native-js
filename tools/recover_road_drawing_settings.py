@@ -26,8 +26,8 @@ def recover(root, output):
         fit={name:visual[prop] for name,prop in fields.items()}
         paths[path]=dict(freeform=fit,circle=dict(minimumExtent=values['0f0814f9'],minimumAspectRatio=values['0f080f24']))
     result=dict(format=1,paths=paths)
-    output.write_text(json.dumps(result,separators=(',',':'))+'\n',encoding='utf-8')
-    output.with_name('drawing-source.json').write_text(json.dumps(dict(**result,fields=fields,sources=sources,scope='Selected road visual-path fitter properties and menu loop limits, inherited from original installed assets. No input, terrain grading or native world-query behavior is implied.'),indent=2)+'\n',encoding='utf-8')
+    output.write_text(json.dumps(result,separators=(',',':'))+'\n',encoding='utf-8', newline='\n')
+    output.with_name('drawing-source.json').write_text(json.dumps(dict(**result,fields=fields,sources=sources,scope='Selected road visual-path fitter properties and menu loop limits, inherited from original installed assets. No input, terrain grading or native world-query behavior is implied.'),indent=2)+'\n',encoding='utf-8', newline='\n')
     return result
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--game-root',type=Path,required=True);p.add_argument('--output',type=Path,default=Path(__file__).resolve().parents[1]/'assets/roads/drawing-runtime.json');a=p.parse_args();r=recover(a.game_root,a.output);print('Recovered',len(r['paths']),'road drawing configurations')

@@ -35,7 +35,7 @@ def recover(root, output):
                           tgi=':'.join(f'{n:08x}' for n in key)))
     result = dict(format=1, family='EAAGSimCityStdBk', fonts=fonts, usage=usage,
                   scope='Unmodified original regular/bold Latin UI fonts. Other-script fonts use browser fallback; no system fonts or external font service.')
-    (output / 'source.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
+    (output / 'source.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8', newline='\n')
     return result
 
 
