@@ -1,0 +1,13 @@
+# Original speed panel
+
+Version 0.2.67 uses the installed `SpeedPanel` layout (`67771f5c:0b074e5a:154b8b98`) and `cSpeedUIHandler` from `SimCityUI_min` (`67771f5c:40464200:7ccc548c`). `recover_native_speed_panel.py` reads those resources and fourteen unchanged PNGs without changing the installation. The catalogue and source hashes are under `assets/ui/native-hud/`.
+
+The original layout has a pause button at `(28,-8)` and three overlapping speed-state buttons at `(142,-8)`, each `40×39`. Its controller displays the current running mode; clicking that control advances turtle → rabbit → cheetah → turtle. Pause retains the running mode, and unpause resumes it. The browser uses those original button backgrounds, hover/pressed/selected/disabled states, and icon artwork. The old four fixed controls are removed when the native panel mounts.
+
+The browser speed values `0/1/3/10` remain unchanged for city saves, offline replay and the server protocol. They identify the existing modes; this work does not establish the native engine's time multipliers. The last running mode is remembered separately for each city during the session. A city first opened already paused, without a running speed observed in this session, resumes at the existing normal-speed fallback. That prior speed is not present in the current save format. No save migration or new network request is introduced by a pause/cycle click.
+
+`verify_native_speed_ui.mjs` runs the saved original controller in an isolated VM with explicit UI setters, message/audio consumers and a game-speed event following each command. Fifteen sequences cover 57 state transitions: complete cycling, pause/resume at each mode, changing speed while paused and incoming speed events. The native JS selection matches those transitions. Source image hashes, geometry, city switching and acknowledged-state behavior are also checked.
+
+Browser verification used a separate local-only test origin and disposable city. Mouse cycling, cheetah pause/resume, Space activation, Enter activation and restored rabbit mode worked. A screenshot exposed inherited positioning offsets on the first implementation; those offsets were cleared, and both controls were then confirmed inside the bottom HUD at `40×39`. Power, Water and Parks → Sports inventories still opened and selected correctly, and no browser errors were observed in that check. Physical controller input and full original HUD parity are not established by these checks.
+
+The complete native pause ring, budget/population/adviser panels, building editor and other remaining HUD controls still need their original resources and functional integration. This release does not enable decorative or normal-city traffic, walking Sims, or unsupported service simulation.

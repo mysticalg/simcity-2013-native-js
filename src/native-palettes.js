@@ -29,10 +29,6 @@ export function mountOriginalPalettes({assetUrl,roads,onRoadType,onRoadAction,on
  const cityInfo=document.createElement('button');cityInfo.type='button';cityInfo.textContent='Budget and map views';cityInfo.onclick=()=>{onCityInfo();settings.open=false;};oldActions.append(cityInfo);
  const link=$('connect-online');if(link)oldActions.append(link);
  const exportCopy=document.createElement('button');exportCopy.id='native-export-pending';exportCopy.type='button';exportCopy.textContent='Export pending work';exportCopy.onclick=()=>{ $('export-recovery').click();settings.open=false;};oldActions.append(exportCopy);
- for(const button of document.querySelectorAll('.time [data-speed]')){
-  const mode=Number(button.dataset.speed),stem=mode===0?'pause':mode===1?'speed1':mode===3?'speed2':'speed3';button.replaceChildren();
-  for(const [state,suffix]of [['normal','normal'],['selected','selected']]){const image=document.createElement('img');image.className='native-speed-'+state;image.src=assetUrl('./assets/ui/native-toolbar/btn_hud_'+stem+'_'+suffix+'.png');image.alt='';button.append(image);}
- }
  const hud=document.createElement('div');hud.id='native-city-hud';hud.append(document.querySelector('.time'),document.querySelector('.city-name'),$('creator-name'),document.querySelector('.status'));game.append(hud);
  $('cash').parentElement.role='button';$('cash').parentElement.tabIndex=0;$('cash').parentElement.setAttribute('aria-label','City budget and tax rate');$('cash').parentElement.onclick=onCityInfo;$('cash').parentElement.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')onCityInfo();};
  document.querySelector('.toolbar')?.remove();

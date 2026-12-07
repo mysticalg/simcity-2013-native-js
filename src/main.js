@@ -1,4 +1,5 @@
 import {nativeServiceCategory,nativeCategoryItems,nativeCategoryAssets} from './native-menu-navigation.js';
+import {mountNativeSpeedPanel} from './native-speed-panel.js';
 import {appendFreeformAnchor} from './road-freeform-fit.js';
 import {nativeShortcut,constrainedRoadShape} from './native-shortcuts.js';
 import {mountOriginalPalettes} from './native-palettes.js';
@@ -20,7 +21,7 @@ import { terrainMaterial } from "./terrain-material.js";
 import { RegionView } from "./region-view.js";
 const $ = (id) => document.getElementById(id),
   tools = ["inspect", "road", "r", "c", "i", "power", "water", "bulldoze", "civic"];
-let nativePalettes,nativeMenus;
+let nativePalettes,nativeMenus,nativeSpeedPanel;
 let regionView,
   regionDefinitions = [],
   selectedTemplate = "cape-trinity",
@@ -175,6 +176,7 @@ async function refreshCity() {
       Number(button.dataset.speed) === city.speed,
     );
   }
+  syncSpeedControls();
   $("tax").disabled = !mine;
   $("auto-demolish").disabled=!mine;
   for (const button of document.querySelectorAll("[data-tool], [data-zone-toggle]"))
@@ -252,11 +254,7 @@ function sharedCommand(command) {
       break;
     case "speed":
       city.speed = command.value;
-      document
-        .querySelectorAll("[data-speed]")
-        .forEach((b) =>
-          b.classList.toggle("active", Number(b.dataset.speed) === city.speed),
-        );
+      syncSpeedControls();
       result = { ok: true };
       break;
   }
@@ -934,7 +932,7 @@ window.addEventListener("keydown", (e) => {
       if(intent.type==='tool'){if(!shared||mine)setTool(intent.tool);}
       else if(intent.type==='category'){if(!shared||mine){setTool('civic');setCivicCategory(intent.category);}}
       else if(intent.type==='speed')setSpeed(intent.speed);
-      else if(intent.type==='pause')setSpeed(city.speed?0:1);
+      else if(intent.type==='pause')togglePause();
       else if(intent.type==='budget')showCityOptions();
       else if(intent.type==='shape'){if(!shared||mine){setRoadAction('build');setRoadShape(intent.shape);}}
       else if(intent.type==='upgrade'){if(!shared||mine)setRoadAction(roadAction==='upgrade'?'build':'upgrade');}
@@ -947,7 +945,7 @@ window.addEventListener("keydown", (e) => {
   if (e.code === "Space") {
     e.preventDefault();
     if (e.repeat) return;
-    if (started) setSpeed(city.speed ? 0 : 1);
+    if (started) togglePause();
     return;
   }
   if(e.code==="KeyO"&&!e.repeat&&!$("help-dialog").open&&started&&tool==="inspect"&&!$("unit-toggle").hidden&&!$("unit-toggle").disabled){$("unit-toggle").click();return;}
@@ -971,6 +969,12 @@ window.addEventListener("blur", () => {
 });
 for (const b of document.querySelectorAll("[data-tool]"))
   b.onclick = () => setTool(b.dataset.tool);
+function speedCityKey(){return selectedRegion+':'+selectedSite;}
+function syncSpeedControls(){
+  for(const button of document.querySelectorAll('[data-speed]'))button.classList.toggle('active',Number(button.dataset.speed)===city.speed);
+  nativeSpeedPanel?.sync(city.speed,{editable:!shared||mine,cityKey:speedCityKey()});
+}
+function togglePause(){setSpeed(nativeSpeedPanel?.pauseValue(city.speed,speedCityKey())??(city.speed?0:1));}
 function setSpeed(speed) {
   if (shared) {
     if (!mine) {
@@ -981,8 +985,7 @@ function setSpeed(speed) {
     return;
   }
   city.speed = speed;
-  for (const button of document.querySelectorAll("[data-speed]"))
-    button.classList.toggle("active", Number(button.dataset.speed) === speed);
+  syncSpeedControls();
   sound("select");
 }
 for (const b of document.querySelectorAll("[data-speed]"))
@@ -1127,6 +1130,7 @@ $("load").onclick = () => {
       return;
     }
     city.restore(save);
+    syncSpeedControls();
     view.sync(city);
     $("tax").value = city.tax;
     $("tax-value").textContent = `${city.tax}%`;
@@ -1364,7 +1368,7 @@ function gamepad(dt) {
     setTool(tools[(tools.indexOf(tool) + tools.length - 1) % tools.length]);
   if (input.pressed[5])
     setTool(tools[(tools.indexOf(tool) + 1) % tools.length]);
-  if (input.pressed[9]) setSpeed(city.speed ? 0 : 1);
+  if (input.pressed[9]) togglePause();
   if (input.pressed[1]) {
     drag = null;
     padRoad = null;
@@ -1475,8 +1479,8 @@ function frame(now) {
 }
 (async () => {
   try {
-    const [catalog, economyRules, definitions, clock, unitControls,menus] = await Promise.all(
-      ["catalog.json", "rules/economy.json", "regions/catalog.json", "rules/clock.json", "rules/unit-controls.json","ui/native-menus/catalog.json"].map(
+    const [catalog, economyRules, definitions, clock, unitControls,menus,hud] = await Promise.all(
+      ["catalog.json", "rules/economy.json", "regions/catalog.json", "rules/clock.json", "rules/unit-controls.json","ui/native-menus/catalog.json","ui/native-hud/catalog.json"].map(
         async (path) => {
           const response = await fetch(assetUrl(`./assets/${path}`));
           if (!response.ok)
@@ -1496,6 +1500,8 @@ function frame(now) {
     mountOriginalToolbar($('construction-menu'),{assetUrl,menus:nativeMenus,editable:()=>!shared||mine,select:(target,category)=>{setTool(target);if(category)setCivicCategory(category);}});
     $('game').append($('construction-menu'));
     nativePalettes=mountOriginalPalettes({assetUrl,roads:BUILDABLE_ROADS,onRoadType:entry=>{roadEntry=entry;updateRoadChoice();},onRoadAction:setRoadAction,onRoadShape:setRoadShape,onCancel:()=>setTool('inspect'),onCityInfo:showCityOptions});
+    nativeSpeedPanel=mountNativeSpeedPanel(document.querySelector('.time'),hud,{assetUrl,onSelect:setSpeed});
+    syncSpeedControls();
     setTool(tool);
     view = new CityView(canvas, catalog);
     if (!shared) await (modelsReady = view.load());

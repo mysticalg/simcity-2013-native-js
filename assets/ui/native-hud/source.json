@@ -1,0 +1,271 @@
+{
+  "format": 1,
+  "layout": "67771f5c:0b074e5a:154b8b98",
+  "controller": "67771f5c:40464200:7ccc548c",
+  "controllerFragmentSha256": "37e718c4119e790b22e476aed9ea91be479f28582302671c4753932be16f1e80",
+  "pause": {
+    "id": 158154341,
+    "left": 28,
+    "top": -8,
+    "width": 40,
+    "height": 39,
+    "images": [
+      "ui/native-hud/Button_Palette_RoundedHalf_Normal_lft.png",
+      "ui/native-hud/Button_Palette_RoundedHalf_Highlighted_lft.png",
+      "ui/native-hud/Button_Palette_RoundedHalf_Selected_lft.png",
+      "ui/native-hud/Button_Palette_RoundedHalf_Disabled_lft.png",
+      "ui/native-hud/Button_Palette_RoundedHalf_Selected_lft.png",
+      "ui/native-hud/Button_Palette_RoundedHalf_SelectedHigh_lft.png",
+      "ui/native-hud/Button_Palette_RoundedHalf_Selected_lft.png",
+      "ui/native-hud/Button_Palette_RoundedHalf_Disabled_lft.png"
+    ],
+    "icons": [
+      {
+        "left": 4,
+        "top": 2,
+        "width": 33,
+        "height": 34,
+        "file": "ui/native-hud/icn_play-pause_1.png"
+      },
+      {
+        "left": 4,
+        "top": 2,
+        "width": 33,
+        "height": 34,
+        "file": "ui/native-hud/icn_play-pause_2_white.png"
+      }
+    ]
+  },
+  "speeds": [
+    {
+      "id": 158154345,
+      "left": 142,
+      "top": -8,
+      "width": 40,
+      "height": 39,
+      "images": [
+        "ui/native-hud/Button_Palette_RoundedHalf_Normal.png",
+        "ui/native-hud/Button_Palette_RoundedHalf_Highlighted.png",
+        "ui/native-hud/Button_Palette_RoundedHalf_Selected.png",
+        "ui/native-hud/Button_Palette_RoundedHalf_Disabled.png",
+        "ui/native-hud/Button_Palette_RoundedHalf_Normal.png",
+        "ui/native-hud/Button_Palette_RoundedHalf_Highlighted.png",
+        "ui/native-hud/Button_Palette_RoundedHalf_Selected.png",
+        "ui/native-hud/Button_Palette_RoundedHalf_Disabled.png"
+      ],
+      "icons": [
+        {
+          "left": 5,
+          "top": 5,
+          "width": 31,
+          "height": 31,
+          "file": "ui/native-hud/icn_game-speed-1.png"
+        }
+      ]
+    },
+    {
+      "id": 158154349,
+      "left": 142,
+      "top": -8,
+      "width": 40,
+      "height": 39,
+      "images": [
+        "ui/native-hud/Button_Palette_RoundedHalf_Normal.png",
+        "ui/native-hud/Button_Palette_RoundedHalf_Highlighted.png",
+        "ui/native-hud/Button_Palette_RoundedHalf_Selected.png",
+        "ui/native-hud/Button_Palette_RoundedHalf_Disabled.png",
+        "ui/native-hud/Button_Palette_RoundedHalf_Normal.png",
+        "ui/native-hud/Button_Palette_RoundedHalf_Highlighted.png",
+        "ui/native-hud/Button_Palette_RoundedHalf_Selected.png",
+        "ui/native-hud/Button_Palette_RoundedHalf_Disabled.png"
+      ],
+      "icons": [
+        {
+          "left": 8,
+          "top": 8,
+          "width": 25,
+          "height": 24,
+          "file": "ui/native-hud/icn_game-speed-2.png"
+        }
+      ]
+    },
+    {
+      "id": 158154352,
+      "left": 142,
+      "top": -8,
+      "width": 40,
+      "height": 39,
+      "images": [
+        "ui/native-hud/Button_Palette_RoundedHalf_Normal.png",
+        "ui/native-hud/Button_Palette_RoundedHalf_Highlighted.png",
+        "ui/native-hud/Button_Palette_RoundedHalf_Selected.png",
+        "ui/native-hud/Button_Palette_RoundedHalf_Disabled.png",
+        "ui/native-hud/Button_Palette_RoundedHalf_Normal.png",
+        "ui/native-hud/Button_Palette_RoundedHalf_Highlighted.png",
+        "ui/native-hud/Button_Palette_RoundedHalf_Selected.png",
+        "ui/native-hud/Button_Palette_RoundedHalf_Disabled.png"
+      ],
+      "icons": [
+        {
+          "left": 8,
+          "top": 8,
+          "width": 25,
+          "height": 24,
+          "file": "ui/native-hud/icn_game-speed-3.png"
+        }
+      ]
+    }
+  ],
+  "behavior": {
+    "pauseCommand": "setspeed",
+    "resumeCommand": "unpause",
+    "speedCycle": [
+      182362527,
+      182362531,
+      182362534
+    ],
+    "pauseIdentity": 182362487
+  },
+  "limitations": [
+    "Native speed control artwork, positions, state images and cycling/pause interaction. The browser clock rates retain the existing save/server speed values.",
+    "The complete original HUD and pause ring are separate; no modal pause ring or unavailable panels are fabricated."
+  ],
+  "sources": {
+    "67771f5c:0b074e5a:154b8b98": {
+      "package": "SimCity_Game.package",
+      "sha256": "ef8427082381b7a1338a81675dc667e016d5f70ef91b15c52ced5d6e16ff422e"
+    },
+    "67771f5c:40464200:7ccc548c": {
+      "package": "SimCity_Game.package",
+      "sha256": "64663354fabd086c7dd8e02cc2f9ad317f0a1de5332ec0fddd173bf283771f37"
+    },
+    "2f7d0004:00000000:53cc0306": {
+      "package": "SimCity_App.package",
+      "sha256": "b92469db1be15ecf0f668c60d451910671aee03981cfb0745ec66a71f269eb8e"
+    },
+    "2f7d0004:00000000:87852962": {
+      "package": "SimCity_App.package",
+      "sha256": "491ff5f3ff03216c2bdff1f20a1b6ecd8a8c8a6c86411545b01b6628fbdf2c0a"
+    },
+    "2f7d0004:00000000:c460f09c": {
+      "package": "SimCity_App.package",
+      "sha256": "72659fcb1f24cb97e5a3cf6f3d482c4b5710abbaf573bd60bf77b362c67cab70"
+    },
+    "2f7d0004:00000000:28c28e67": {
+      "package": "SimCity_App.package",
+      "sha256": "ea3048cf537d2eb1124f63f13be86ce685ac4cda09ac9d84bf3176c33cb0a91e"
+    },
+    "2f7d0004:00000000:e1f89895": {
+      "package": "SimCity_Game.package",
+      "sha256": "45bbee4137525f52a88f202828d3acc90644b3a37b4561ce18be2bccc5fb0180"
+    },
+    "2f7d0004:00000000:e1f89894": {
+      "package": "SimCity_Game.package",
+      "sha256": "be7ac14000a9bd7bef788a34549fddee628c59c80cef4b6cef55d79defcf87f0"
+    },
+    "2f7d0004:00000000:e1f89896": {
+      "package": "SimCity_Game.package",
+      "sha256": "8ab79295da64a7d64c4e458e5dd6d0efb7baf2f5807ece28e1ef541568cafa2b"
+    },
+    "2f7d0004:00000000:b3de6971": {
+      "package": "SimCity_App.package",
+      "sha256": "5d3ee66716bfa3face17b08ebd13cb1672f7754d5121c17a4a1371b896c9a4d3"
+    },
+    "2f7d0004:00000000:78f8b6fd": {
+      "package": "SimCity_App.package",
+      "sha256": "c297bfea907ccbdbac3ee4506192835a0a3fe7dcd5a1195a903b9bf692985ee6"
+    },
+    "2f7d0004:00000000:67124b87": {
+      "package": "SimCity_App.package",
+      "sha256": "4fc83b429a8a24a2643967cc4a4f29616ed7c48f5a37f756c03e9f989f80dc33"
+    },
+    "2f7d0004:00000000:75144414": {
+      "package": "SimCity_App.package",
+      "sha256": "797df03df12db86ad003c2092ecaec4e4935c2e8a9f23423c60d2e8e8574d4b6"
+    },
+    "2f7d0004:00000000:78b6b183": {
+      "package": "SimCity_App.package",
+      "sha256": "a800c61c421dcf6d3bedcfc45a29dfcb5e58a60a3893b3d2725bbacc8ca2cfcd"
+    },
+    "2f7d0004:00000000:bde9d807": {
+      "package": "SimCity_Game.package",
+      "sha256": "072ba232afdf03df00cb8c11d6a59d510b8dac4e5715d211e3eaa750f316ed32"
+    },
+    "2f7d0004:00000000:f1a2033e": {
+      "package": "SimCity_Game.package",
+      "sha256": "938e24f609312cfa9d3c75ea293079d80c0a23faeb9711defbd28dfee976530c"
+    }
+  },
+  "images": [
+    {
+      "file": "ui/native-hud/Button_Palette_RoundedHalf_Normal.png",
+      "tgi": "2f7d0004:00000000:53cc0306",
+      "sha256": "b92469db1be15ecf0f668c60d451910671aee03981cfb0745ec66a71f269eb8e"
+    },
+    {
+      "file": "ui/native-hud/Button_Palette_RoundedHalf_Highlighted.png",
+      "tgi": "2f7d0004:00000000:87852962",
+      "sha256": "491ff5f3ff03216c2bdff1f20a1b6ecd8a8c8a6c86411545b01b6628fbdf2c0a"
+    },
+    {
+      "file": "ui/native-hud/Button_Palette_RoundedHalf_Selected.png",
+      "tgi": "2f7d0004:00000000:c460f09c",
+      "sha256": "72659fcb1f24cb97e5a3cf6f3d482c4b5710abbaf573bd60bf77b362c67cab70"
+    },
+    {
+      "file": "ui/native-hud/Button_Palette_RoundedHalf_Disabled.png",
+      "tgi": "2f7d0004:00000000:28c28e67",
+      "sha256": "ea3048cf537d2eb1124f63f13be86ce685ac4cda09ac9d84bf3176c33cb0a91e"
+    },
+    {
+      "file": "ui/native-hud/icn_game-speed-2.png",
+      "tgi": "2f7d0004:00000000:e1f89895",
+      "sha256": "45bbee4137525f52a88f202828d3acc90644b3a37b4561ce18be2bccc5fb0180"
+    },
+    {
+      "file": "ui/native-hud/icn_game-speed-3.png",
+      "tgi": "2f7d0004:00000000:e1f89894",
+      "sha256": "be7ac14000a9bd7bef788a34549fddee628c59c80cef4b6cef55d79defcf87f0"
+    },
+    {
+      "file": "ui/native-hud/icn_game-speed-1.png",
+      "tgi": "2f7d0004:00000000:e1f89896",
+      "sha256": "8ab79295da64a7d64c4e458e5dd6d0efb7baf2f5807ece28e1ef541568cafa2b"
+    },
+    {
+      "file": "ui/native-hud/Button_Palette_RoundedHalf_Normal_lft.png",
+      "tgi": "2f7d0004:00000000:b3de6971",
+      "sha256": "5d3ee66716bfa3face17b08ebd13cb1672f7754d5121c17a4a1371b896c9a4d3"
+    },
+    {
+      "file": "ui/native-hud/Button_Palette_RoundedHalf_Highlighted_lft.png",
+      "tgi": "2f7d0004:00000000:78f8b6fd",
+      "sha256": "c297bfea907ccbdbac3ee4506192835a0a3fe7dcd5a1195a903b9bf692985ee6"
+    },
+    {
+      "file": "ui/native-hud/Button_Palette_RoundedHalf_Selected_lft.png",
+      "tgi": "2f7d0004:00000000:67124b87",
+      "sha256": "4fc83b429a8a24a2643967cc4a4f29616ed7c48f5a37f756c03e9f989f80dc33"
+    },
+    {
+      "file": "ui/native-hud/Button_Palette_RoundedHalf_Disabled_lft.png",
+      "tgi": "2f7d0004:00000000:75144414",
+      "sha256": "797df03df12db86ad003c2092ecaec4e4935c2e8a9f23423c60d2e8e8574d4b6"
+    },
+    {
+      "file": "ui/native-hud/Button_Palette_RoundedHalf_SelectedHigh_lft.png",
+      "tgi": "2f7d0004:00000000:78b6b183",
+      "sha256": "a800c61c421dcf6d3bedcfc45a29dfcb5e58a60a3893b3d2725bbacc8ca2cfcd"
+    },
+    {
+      "file": "ui/native-hud/icn_play-pause_1.png",
+      "tgi": "2f7d0004:00000000:bde9d807",
+      "sha256": "072ba232afdf03df00cb8c11d6a59d510b8dac4e5715d211e3eaa750f316ed32"
+    },
+    {
+      "file": "ui/native-hud/icn_play-pause_2_white.png",
+      "tgi": "2f7d0004:00000000:f1a2033e",
+      "sha256": "938e24f609312cfa9d3c75ea293079d80c0a23faeb9711defbd28dfee976530c"
+    }
+  ]
+}

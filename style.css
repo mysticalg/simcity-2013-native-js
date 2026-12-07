@@ -783,6 +783,25 @@ body.native-interface,.native-interface button,.native-interface input,.native-i
 #game>.native-layout-category-buttons button:disabled::before{background-image:var(--native-category-disabled)}
 #game>.native-service-toolbar.native-layout-category-buttons{height:48px}
 #game>.native-layout-category-buttons #native-zone-palette button::before{display:none}
+
+/* Installed SpeedPanel: pause at 28,-8; the three speed states share 142,-8. */
+#native-city-hud{height:40px}
+#game>.native-service-toolbar{bottom:40px}
+.native-interface #tool-panel.native-palette{bottom:89px}
+#native-city-hud .time.native-speed-panel{position:relative;inset:auto;display:block;flex:0 0 var(--native-speed-width);width:var(--native-speed-width);height:39px;overflow:visible}
+#native-city-hud .native-speed-panel #clock{position:absolute;left:40px;right:40px;top:0;height:39px;display:grid;place-items:center;font-size:9px;white-space:nowrap}
+#native-city-hud .native-speed-panel button{position:absolute;left:0;top:0;display:block;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:var(--native-speed-normal) center/100% 100% no-repeat}
+#native-city-hud .native-speed-panel button:hover{background-image:var(--native-speed-hover)}
+#native-city-hud .native-speed-panel button:active{background-image:var(--native-speed-pressed)}
+#native-city-hud .native-speed-panel button[aria-pressed=true],#native-city-hud .native-speed-panel button[data-native-selected=true]{background-image:var(--native-speed-selected)}
+#native-city-hud .native-speed-panel button[aria-pressed=true]:hover,#native-city-hud .native-speed-panel button[data-native-selected=true]:hover{background-image:var(--native-speed-selectedHover)}
+#native-city-hud .native-speed-panel button[aria-pressed=true]:active,#native-city-hud .native-speed-panel button[data-native-selected=true]:active{background-image:var(--native-speed-selectedPressed)}
+#native-city-hud .native-speed-panel button:disabled{background-image:var(--native-speed-disabled);cursor:default}
+#native-city-hud .native-speed-panel button[aria-pressed=true]:disabled,#native-city-hud .native-speed-panel button[data-native-selected=true]:disabled{background-image:var(--native-speed-selectedDisabled)}
+#native-city-hud .native-speed-panel button:focus-visible{outline:2px solid #1bb7e9;outline-offset:1px}
+#native-city-hud .native-speed-panel img{position:absolute;max-width:none;max-height:none;object-fit:contain;pointer-events:none}
+@media(max-width:650px){#native-zone-palette:not([hidden]){bottom:91px}}
+@media(max-width:430px){#native-city-hud .city-name{display:none}}
 #game>.native-layout-category-buttons #native-zone-palette button[data-tool=r]{background:linear-gradient(#b5ee87,#4e9a30)}
 #game>.native-layout-category-buttons #native-zone-palette button[data-tool=c]{background:linear-gradient(#81d6f4,#2889bf)}
 #game>.native-layout-category-buttons #native-zone-palette button[data-tool=i]{background:linear-gradient(#f4df7e,#bf9b25)}
