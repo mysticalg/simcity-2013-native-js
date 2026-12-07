@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "routine": "006070c0",
+  "sourceExecutableSha256": "4e5f136a7bf58a52c4b97ed9c9a615a118d4a696e13aa8caa6a0a51fd4516d35",
+  "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+  "providerBoundaries": [
+    "explicit resource-to-index lookup",
+    "preallocated source bin/index tables and mutable target operands"
+  ],
+  "scope": "Complete native dynamic read and output substitution, not scheduling or a whole unit rule.",
+  "cases": [
+    {
+      "scope": 0,
+      "presence": "present",
+      "amount": 0,
+      "ready": true,
+      "output": 0
+    },
+    {
+      "scope": 0,
+      "presence": "present",
+      "amount": 7,
+      "ready": true,
+      "output": 7
+    },
+    {
+      "scope": 0,
+      "presence": "missing-resource",
+      "amount": 0,
+      "ready": false,
+      "output": 0
+    },
+    {
+      "scope": 0,
+      "presence": "missing-scope",
+      "amount": 0,
+      "ready": false,
+      "output": 0
+    },
+    {
+      "scope": 3,
+      "presence": "present",
+      "amount": 0,
+      "ready": true,
+      "output": 0
+    },
+    {
+      "scope": 3,
+      "presence": "present",
+      "amount": 7,
+      "ready": true,
+      "output": 7
+    },
+    {
+      "scope": 3,
+      "presence": "missing-resource",
+      "amount": 0,
+      "ready": false,
+      "output": 0
+    },
+    {
+      "scope": 3,
+      "presence": "missing-scope",
+      "amount": 0,
+      "ready": false,
+      "output": 0
+    }
+  ]
+}

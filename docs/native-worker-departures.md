@@ -16,7 +16,7 @@ Worker UI event `39f1ddd6`, type `84`, flag 1, is handled by `0076fe50 → 0076c
 
 ## Validation scope
 
-Four read-only verification tools execute original captured instructions in an isolated emulator, without writing to the installation or running process:
+Read-only verification tools execute original captured instructions in an isolated emulator, without writing to the installation or running process:
 
 | Tool / fixture | Original executions | Explicit boundaries |
 | --- | ---: | --- |
@@ -24,12 +24,25 @@ Four read-only verification tools execute original captured instructions in an i
 | `verify_native_unit_ui_event.py` | 64 | UI suppression, explicit unit references, structured-message consumer |
 | `verify_native_car_agent_test.py` | 256 | Sink/context lookup and source-unit attachment; range/capacity comparisons are unhooked |
 | `verify_native_worker_departure.py` | 36 | Definition/index queries, prototype allocation, registered reachability provider, no delta observer; eligibility, arithmetic and send-queue code are unhooked |
+| `verify_native_unbound_rules.py` | 21 | Original library lookup and explicit absent transaction; complete construction forwarding and agent-input eligibility are unhooked |
+| `verify_native_dynamic_sources.py` | 8 | Resource-index lookup and explicit bin tables; missing-source detection, zero substitution and Boolean result are unhooked |
+| `verify_native_resource_keys.py` | 24 | Typed property lookup and preallocated private operation pool; full local/global key specializer is unhooked |
 
 The JS implementations match these outputs. Tests also combine the recovered car gate and worker accounting, confirm conservation between resident workers and original carried `SimWorkerW1`, verify independent per-car inventories, apply the original residential batch limit, and reject missing providers or exceeded allocation budgets before writes. Emulator inputs contain explicit synthetic inventories and route contexts; they are not a captured populated city's runtime state.
 
+## Household and workplace supply
+
+`home-completion.json` recovers the actual `bbaad3d0` construction-completion sink binding to root `ed171d40` for four bundled W1D2 residential variants. The unbound continuation closure contains 74 original records. With an explicitly absent bound transaction, the tested path completes 33 records: completion flags and global household accounting, capacity-based population/token fill at `337a4d2f`, six original failed construction-forwarding rules, global normalization and the remaining applicable continuations. Each of these four homes starts with zero ResidentWorkerW1 and finishes with its declared capacity of 40. This root is not an OnCreate or routine immigration event. Other residential completion bindings remain separate recovery work.
+
+`worker-registrations.json` preserves eight original records and attached day/night roots for 86 bundled workplaces. `5ec841a2` opens the day chain in the original .25–.6666667 window; `1352cc9e` opens the night chain in .75–.1666667. Both test the original local control state. The property-based `31793811`/`ee4f7a45` outputs have base value zero, so an extraction that looks only for positive literal producers misses them. For the original wind plant, the intact chain registers seven W1 and three W2 slots. Its turbine has no worker contribution resource, causing the final connected-source rule to take its native failure continuation. The one-shot gate prevents registering the same capacity again on a second immediate invocation.
+
+An integration test now initializes original home/plant declarations, executes their completion and registration chains against one shared original global inventory, then executes the intact W1 departure. It creates seven original car transactions carrying one SimWorkerW1 each, leaves 33 resident workers at home and consumes the seven registered W1 slots. No worker or job amounts are manually seeded. OpenForBusiness state, invocation timing and reachability are still explicit test inputs; the test does not establish a normal-city journey or arrival.
+
+Numeric property selectors 11 and 14 select local and global resource keys respectively. Missing/non-Key properties retain the original key. From-bin substitution `006070c0` writes zero and returns failure when a resource is absent from a known inventory; the executor now follows the failure continuation without resource writes. Unknown inventory/topology remains an error. The existing strict standalone specializer still requires its source resource.
+
 ## Remaining integration
 
-`worker-departures.js` returns the original continuation identity and owns explicit transaction records. It does not manufacture a population from occupancy or road proximity. Normal browser cities still use provisional population/occupancy and do not hold an initialized native residential resource inventory. Native move-in/initialization, registration timing, probability/control state, global quotas, and the post-departure continuation graph need integration before automatic dispatch can consume those inventories correctly.
+`worker-departures.js` returns the original continuation identity and owns explicit transaction records. It does not manufacture a population from occupancy or road proximity. Normal browser cities still use provisional population/occupancy and do not hold these native residential and workplace inventories. Construction-completion admission/timing, remaining residential variants, control-state transitions, native scheduling and the post-departure continuation graph need city integration before automatic dispatch can consume those inventories correctly. The recovered workplace registration above replaces the earlier uncertainty about where the tested W1 departure capacity originates; it is not a missing administrator-capture prerequisite.
 
 The actor path still needs the send-queue processor, destination selection/reservation, source attachment, actor creation, junction/route transitions, destination admission and delivery, return/cancellation cleanup, and save/offline replay integration. Native motion helpers and original vehicle models exist separately. Walking Sims require their pedestrian journey and actor paths as well. No decorative substitute traffic is enabled.
 

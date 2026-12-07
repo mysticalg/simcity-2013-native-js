@@ -1,0 +1,2061 @@
+{
+  "format": 1,
+  "source": {
+    "package": "SimCity-Scripts_287520926.package",
+    "tgi": "08068aeb:40800200:622b9cd7",
+    "sha256": "a388e3c15080a4721e7d0047da180f6ee9f38292060c67892fa34b952564c381"
+  },
+  "initializationSha256": "ad2830a5dadab1a97843986f1e27722801498cc49ef26f560155298ded94bdf3",
+  "roots": [
+    "5ec841a2",
+    "1352cc9e"
+  ],
+  "assets": {
+    "6f1126f9-1947678f": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      }
+    ],
+    "87ed3af0-5a52743f": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "dfa4b31a-7e7de71c": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "c62bbc10-eccf2f8a": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "b5923139-a8a8d19e": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "5c124fd3-e5439c4c": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "c77fee7f-1f9e9bc5": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "1c3b3d9d-a81c3987": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "9122c84d-9453a5dd": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "94c243eb-94c243eb": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "da87b792-da87b792": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "6e296726-6e296726": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "244f51db-244f51db": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "e02667a4-5133206f": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "64f750e2-64f750e2": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "a826fa3e-a826fa3e": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "4250ae35-542f0600": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "2d8850b8-853e01ea": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "30236d71-30236d71": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "e917279c-4de9912b": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "18d36a29-18d36a29": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "c264a268-c264a268": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "0403377d-0403377d": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "beaa1c33-beaa1c33": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "beaa1c30-beaa1c30": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "ac6d23f5-ac6d23f5": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "6514772e-6514772e": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "412b4b21-412b4b21": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "dca517f2-dca517f2": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "5244a0a5-04e0ea56": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "a16fc27f-a16fc27f": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "a6b04f92-8b551044": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "b40cd52c-b40cd52c": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "4722ab8d-4722ab8d": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "919d2e2c-fc2ae414": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "984cedcc-a09fa88b": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      }
+    ],
+    "aa714801-2b8c61a4": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "2ddd403e-01b43ba0": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "14ff6f1d-a897b41c": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "763d4578-588bf231": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "8bafbc77-ed7a7881": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "528d052d-f4d810b5": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "732022f5-dbf54200": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      }
+    ],
+    "b1ba7468-dbf54200": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      }
+    ],
+    "a6243a26-6145a72b": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "7c75c480-bf7ccfda": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      }
+    ],
+    "f0554d0b-e9af0146": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "cc9cf003-60de5e12": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "01b1c9b6-03f60767": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "39ab8cb4-01eb6746": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "af60da37-a7c47273": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "57e9ed73-50586a05": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "a4e17787-fc6293d6": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      }
+    ],
+    "cc795eed-e1c7adf5": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "e9276e86-88218292": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "6b809ef1-70f203fb": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "a7ed85a1-624da80c": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      }
+    ],
+    "c964e660-71a88081": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "aecf457d-e8dc8f11": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "fc84ede8-c21e646d": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "6adde59f-0be5e4c3": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      }
+    ],
+    "af79ef17-3ae83f3d": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "531dc670-5e6c9498": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "888eb47e-2d927c05": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      }
+    ],
+    "e07cd924-f843aa32": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "498e8179-777ac2fb": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      }
+    ],
+    "af0ac048-9ff41917": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "b7b17495-f0b91f31": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "3857fa8a-9afd7a56": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      }
+    ],
+    "d93cc8cd-49509379": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      }
+    ],
+    "24f15815-25f5d47b": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      }
+    ],
+    "6f05dd57-d5534464": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "3da1c32a-e347fe48": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      }
+    ],
+    "be9ab116-1a3ee0ce": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      }
+    ],
+    "a1017a90-44db85ca": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "e8d0cafa-4c839816": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "d12bdaeb-6c4b7527": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      }
+    ],
+    "edbb22c7-3e1f7b05": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "9706af5f-7c9ba1c2": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "494bee3a-37f3cfd6": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "75a9c258-d342a5ef": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "887fded6-bdf94f18": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "7cffd58b-92ec15b9": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "c05fed42-3ba43348": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "4455d117-04db3468": [
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ],
+    "dfe6d018-dcc2743f": [
+      {
+        "bundle": "b741fa37",
+        "field": "08080d58",
+        "rule": "5ec841a2"
+      },
+      {
+        "bundle": "f236bb93",
+        "field": "08080d58",
+        "rule": "1352cc9e"
+      }
+    ]
+  },
+  "rules": {
+    "1352cc9e": {
+      "id": "1352cc9e",
+      "byteOffset": 292625,
+      "raw": [
+        324193438,
+        0,
+        132164,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        132232,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2446121939,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [],
+        "map": [],
+        "global": []
+      },
+      "schedule": {
+        "priority": 0,
+        "rate": 60,
+        "counterOffset": 0,
+        "windows": [
+          {
+            "period": 311764537,
+            "start": 0.75,
+            "end": 0.1666666716337204
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          }
+        ],
+        "triggerTime": -1.0,
+        "triggerPeriod": 0,
+        "triggerCount": 0,
+        "triggerVariance": 0.0,
+        "chance": 1.0
+      },
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "91ccdbd3",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": {
+        "testMask": [
+          632832,
+          0
+        ],
+        "testValue": [
+          524288,
+          0
+        ],
+        "setMask": [
+          0,
+          0
+        ],
+        "setValue": [
+          0,
+          0
+        ]
+      },
+      "controlTailWords": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "15863525": {
+      "id": "15863525",
+      "byteOffset": 292337,
+      "raw": [
+        361116965,
+        2147483648,
+        4294967295,
+        131776,
+        3,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        131812,
+        3,
+        131848,
+        6,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 2977109590,
+            "input": 0,
+            "output": 999999
+          },
+          {
+            "resource": 2977109589,
+            "input": 0,
+            "output": 999999
+          },
+          {
+            "resource": 2977109588,
+            "input": 0,
+            "output": 999999
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": [
+          {
+            "resource": 2977109590,
+            "input": 0,
+            "output": 999999
+          },
+          {
+            "resource": 2977109589,
+            "input": 0,
+            "output": 999999
+          },
+          {
+            "resource": 2977109588,
+            "input": 0,
+            "output": 999999
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "00000000",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 6,
+      "fromBinOperations": [
+        {
+          "sourceScopeIndex": 1,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 0,
+          "writeMode": 2,
+          "targetOperationIndex": 0,
+          "sourceResource": 2977109590,
+          "rawSourceFlags": 1,
+          "rawTargetFlags": 32
+        },
+        {
+          "sourceScopeIndex": 1,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 0,
+          "writeMode": 2,
+          "targetOperationIndex": 1,
+          "sourceResource": 2977109589,
+          "rawSourceFlags": 1,
+          "rawTargetFlags": 32
+        },
+        {
+          "sourceScopeIndex": 1,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 0,
+          "writeMode": 2,
+          "targetOperationIndex": 2,
+          "sourceResource": 2977109588,
+          "rawSourceFlags": 1,
+          "rawTargetFlags": 32
+        },
+        {
+          "sourceScopeIndex": 1,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 3,
+          "writeMode": 2,
+          "targetOperationIndex": 0,
+          "sourceResource": 2977109590,
+          "rawSourceFlags": 1,
+          "rawTargetFlags": 35
+        },
+        {
+          "sourceScopeIndex": 1,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 3,
+          "writeMode": 2,
+          "targetOperationIndex": 1,
+          "sourceResource": 2977109589,
+          "rawSourceFlags": 1,
+          "rawTargetFlags": 35
+        },
+        {
+          "sourceScopeIndex": 1,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 3,
+          "writeMode": 2,
+          "targetOperationIndex": 2,
+          "sourceResource": 2977109588,
+          "rawSourceFlags": 1,
+          "rawTargetFlags": 35
+        }
+      ],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "31793811": {
+      "id": "31793811",
+      "byteOffset": 292193,
+      "raw": [
+        830027793,
+        0,
+        4294967295,
+        131704,
+        3,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        131740,
+        3,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        361116965,
+        4294967295,
+        0,
+        1,
+        361116965,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 2977109590,
+            "input": 0,
+            "output": 0
+          },
+          {
+            "resource": 2977109589,
+            "input": 0,
+            "output": 0
+          },
+          {
+            "resource": 2977109588,
+            "input": 0,
+            "output": 0
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": [
+          {
+            "resource": 2977109590,
+            "input": 0,
+            "output": 0
+          },
+          {
+            "resource": 2977109589,
+            "input": 0,
+            "output": 0
+          },
+          {
+            "resource": 2977109588,
+            "input": 0,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "15863525",
+      "onFailRule": "15863525",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [
+        {
+          "byteOffset": 4375204,
+          "property": 230808377,
+          "multiplier": 1.0,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 0,
+          "data8": 1,
+          "opId": 7
+        },
+        {
+          "byteOffset": 4375224,
+          "property": 230808387,
+          "multiplier": 1.0,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 1,
+          "data8": 1,
+          "opId": 7
+        },
+        {
+          "byteOffset": 4375244,
+          "property": 230808389,
+          "multiplier": 1.0,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 2,
+          "data8": 1,
+          "opId": 7
+        },
+        {
+          "byteOffset": 4375264,
+          "property": 230808377,
+          "multiplier": 1.0,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 0,
+          "data8": 1,
+          "opId": 10
+        },
+        {
+          "byteOffset": 4375284,
+          "property": 230808387,
+          "multiplier": 1.0,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 1,
+          "data8": 1,
+          "opId": 10
+        },
+        {
+          "byteOffset": 4375304,
+          "property": 230808389,
+          "multiplier": 1.0,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 2,
+          "data8": 1,
+          "opId": 10
+        }
+      ],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "5ec841a2": {
+      "id": "5ec841a2",
+      "byteOffset": 291905,
+      "raw": [
+        1590182306,
+        0,
+        131496,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        131568,
+        0,
+        1,
+        1,
+        0,
+        1,
+        4035698807,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [],
+        "map": [],
+        "global": []
+      },
+      "schedule": {
+        "priority": 0,
+        "rate": 60,
+        "counterOffset": 0,
+        "windows": [
+          {
+            "period": 311764537,
+            "start": 0.25,
+            "end": 0.6666666865348816
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          },
+          {
+            "period": 0,
+            "start": 0.0,
+            "end": 0.0
+          }
+        ],
+        "triggerTime": -1.0,
+        "triggerPeriod": 0,
+        "triggerCount": 0,
+        "triggerVariance": 0.0,
+        "chance": 1.0
+      },
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "f08be077",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": {
+        "testMask": [
+          632832,
+          0
+        ],
+        "testValue": [
+          524288,
+          0
+        ],
+        "setMask": [
+          0,
+          0
+        ],
+        "setValue": [
+          0,
+          0
+        ]
+      },
+      "controlTailWords": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "91ccdbd3": {
+      "id": "91ccdbd3",
+      "byteOffset": 292769,
+      "raw": [
+        2446121939,
+        0,
+        4294967295,
+        132296,
+        4,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        132344,
+        3,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        3998186053,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 2798810003,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 2977109590,
+            "input": 999999,
+            "output": 0
+          },
+          {
+            "resource": 2977109589,
+            "input": 999999,
+            "output": 0
+          },
+          {
+            "resource": 2977109588,
+            "input": 999999,
+            "output": 0
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "ee4f7a45",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 3,
+      "fromBinOperations": [
+        {
+          "sourceScopeIndex": 0,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 0,
+          "writeMode": 0,
+          "targetOperationIndex": 1,
+          "sourceResource": 2977109590,
+          "rawSourceFlags": 0,
+          "rawTargetFlags": 0
+        },
+        {
+          "sourceScopeIndex": 0,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 0,
+          "writeMode": 0,
+          "targetOperationIndex": 2,
+          "sourceResource": 2977109589,
+          "rawSourceFlags": 0,
+          "rawTargetFlags": 0
+        },
+        {
+          "sourceScopeIndex": 0,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 0,
+          "writeMode": 0,
+          "targetOperationIndex": 3,
+          "sourceResource": 2977109588,
+          "rawSourceFlags": 0,
+          "rawTargetFlags": 0
+        }
+      ],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "b08d23b9": {
+      "id": "b08d23b9",
+      "byteOffset": 293057,
+      "raw": [
+        2962039737,
+        2147483648,
+        4294967295,
+        132440,
+        3,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        132476,
+        3,
+        132512,
+        6,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 2977109590,
+            "input": 0,
+            "output": 999999
+          },
+          {
+            "resource": 2977109589,
+            "input": 0,
+            "output": 999999
+          },
+          {
+            "resource": 2977109588,
+            "input": 0,
+            "output": 999999
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": [
+          {
+            "resource": 2977109590,
+            "input": 0,
+            "output": 999999
+          },
+          {
+            "resource": 2977109589,
+            "input": 0,
+            "output": 999999
+          },
+          {
+            "resource": 2977109588,
+            "input": 0,
+            "output": 999999
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "00000000",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 6,
+      "fromBinOperations": [
+        {
+          "sourceScopeIndex": 1,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 0,
+          "writeMode": 2,
+          "targetOperationIndex": 0,
+          "sourceResource": 2977109590,
+          "rawSourceFlags": 1,
+          "rawTargetFlags": 32
+        },
+        {
+          "sourceScopeIndex": 1,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 0,
+          "writeMode": 2,
+          "targetOperationIndex": 1,
+          "sourceResource": 2977109589,
+          "rawSourceFlags": 1,
+          "rawTargetFlags": 32
+        },
+        {
+          "sourceScopeIndex": 1,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 0,
+          "writeMode": 2,
+          "targetOperationIndex": 2,
+          "sourceResource": 2977109588,
+          "rawSourceFlags": 1,
+          "rawTargetFlags": 32
+        },
+        {
+          "sourceScopeIndex": 1,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 3,
+          "writeMode": 2,
+          "targetOperationIndex": 0,
+          "sourceResource": 2977109590,
+          "rawSourceFlags": 1,
+          "rawTargetFlags": 35
+        },
+        {
+          "sourceScopeIndex": 1,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 3,
+          "writeMode": 2,
+          "targetOperationIndex": 1,
+          "sourceResource": 2977109589,
+          "rawSourceFlags": 1,
+          "rawTargetFlags": 35
+        },
+        {
+          "sourceScopeIndex": 1,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 3,
+          "writeMode": 2,
+          "targetOperationIndex": 2,
+          "sourceResource": 2977109588,
+          "rawSourceFlags": 1,
+          "rawTargetFlags": 35
+        }
+      ],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "ee4f7a45": {
+      "id": "ee4f7a45",
+      "byteOffset": 292913,
+      "raw": [
+        3998186053,
+        0,
+        4294967295,
+        132368,
+        3,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        132404,
+        3,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2962039737,
+        4294967295,
+        0,
+        1,
+        2962039737,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 2977109590,
+            "input": 0,
+            "output": 0
+          },
+          {
+            "resource": 2977109589,
+            "input": 0,
+            "output": 0
+          },
+          {
+            "resource": 2977109588,
+            "input": 0,
+            "output": 0
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": [
+          {
+            "resource": 2977109590,
+            "input": 0,
+            "output": 0
+          },
+          {
+            "resource": 2977109589,
+            "input": 0,
+            "output": 0
+          },
+          {
+            "resource": 2977109588,
+            "input": 0,
+            "output": 0
+          }
+        ]
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "b08d23b9",
+      "onFailRule": "b08d23b9",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [
+        {
+          "byteOffset": 4375328,
+          "property": 230808411,
+          "multiplier": 1.0,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 0,
+          "data8": 1,
+          "opId": 7
+        },
+        {
+          "byteOffset": 4375348,
+          "property": 230808412,
+          "multiplier": 1.0,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 1,
+          "data8": 1,
+          "opId": 7
+        },
+        {
+          "byteOffset": 4375368,
+          "property": 230808413,
+          "multiplier": 1.0,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 2,
+          "data8": 1,
+          "opId": 7
+        },
+        {
+          "byteOffset": 4375388,
+          "property": 230808411,
+          "multiplier": 1.0,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 0,
+          "data8": 1,
+          "opId": 10
+        },
+        {
+          "byteOffset": 4375408,
+          "property": 230808412,
+          "multiplier": 1.0,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 1,
+          "data8": 1,
+          "opId": 10
+        },
+        {
+          "byteOffset": 4375428,
+          "property": 230808413,
+          "multiplier": 1.0,
+          "addend": 0.0,
+          "data32": 0,
+          "data16": 2,
+          "data8": 1,
+          "opId": 10
+        }
+      ],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "f08be077": {
+      "id": "f08be077",
+      "byteOffset": 292049,
+      "raw": [
+        4035698807,
+        0,
+        4294967295,
+        131632,
+        4,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        131680,
+        3,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        830027793,
+        4294967295,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 2929271559,
+            "input": 0,
+            "output": 1
+          },
+          {
+            "resource": 2977109590,
+            "input": 999999,
+            "output": 0
+          },
+          {
+            "resource": 2977109589,
+            "input": 999999,
+            "output": 0
+          },
+          {
+            "resource": 2977109588,
+            "input": 999999,
+            "output": 0
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "31793811",
+      "onFailRule": "00000000",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 3,
+      "fromBinOperations": [
+        {
+          "sourceScopeIndex": 0,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 0,
+          "writeMode": 0,
+          "targetOperationIndex": 1,
+          "sourceResource": 2977109590,
+          "rawSourceFlags": 0,
+          "rawTargetFlags": 0
+        },
+        {
+          "sourceScopeIndex": 0,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 0,
+          "writeMode": 0,
+          "targetOperationIndex": 2,
+          "sourceResource": 2977109589,
+          "rawSourceFlags": 0,
+          "rawTargetFlags": 0
+        },
+        {
+          "sourceScopeIndex": 0,
+          "readRemainingCapacity": false,
+          "targetScopeIndex": 0,
+          "writeMode": 0,
+          "targetOperationIndex": 3,
+          "sourceResource": 2977109588,
+          "rawSourceFlags": 0,
+          "rawTargetFlags": 0
+        }
+      ],
+      "localControl": null,
+      "controlTailWords": []
+    }
+  },
+  "limitations": [
+    "Attached workplace day/night registration chains, including property-specialized zero-base outputs.",
+    "Caller owns native scheduling, OpenForBusiness flag state and connected-unit topology.",
+    "Registration is not job arrival, employment completion or a rendered journey."
+  ]
+}

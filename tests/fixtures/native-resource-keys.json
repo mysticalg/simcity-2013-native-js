@@ -1,0 +1,230 @@
+{
+  "format": 1,
+  "routine": "00601180",
+  "keyGetter": "00432130",
+  "sourceExecutableSha256": "4e5f136a7bf58a52c4b97ed9c9a615a118d4a696e13aa8caa6a0a51fd4516d35",
+  "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+  "providerBoundaries": [
+    "explicit scalar typed property lookup",
+    "preallocated private resource-operation pool with no copy/allocation required"
+  ],
+  "scope": "Complete original local/global resource-key property selection; only instance keys with zero type/group are represented by the browser resource bins.",
+  "cases": [
+    {
+      "selector": 11,
+      "identity": 0,
+      "present": true,
+      "propertyType": 32,
+      "local": 0,
+      "globalResource": 222,
+      "changes": 1
+    },
+    {
+      "selector": 11,
+      "identity": 0,
+      "present": false,
+      "propertyType": 32,
+      "local": 111,
+      "globalResource": 222,
+      "changes": 0
+    },
+    {
+      "selector": 11,
+      "identity": 0,
+      "present": true,
+      "propertyType": 9,
+      "local": 111,
+      "globalResource": 222,
+      "changes": 0
+    },
+    {
+      "selector": 11,
+      "identity": 835924091,
+      "present": true,
+      "propertyType": 32,
+      "local": 835924091,
+      "globalResource": 222,
+      "changes": 1
+    },
+    {
+      "selector": 11,
+      "identity": 835924091,
+      "present": false,
+      "propertyType": 32,
+      "local": 111,
+      "globalResource": 222,
+      "changes": 0
+    },
+    {
+      "selector": 11,
+      "identity": 835924091,
+      "present": true,
+      "propertyType": 9,
+      "local": 111,
+      "globalResource": 222,
+      "changes": 0
+    },
+    {
+      "selector": 11,
+      "identity": 2977109590,
+      "present": true,
+      "propertyType": 32,
+      "local": 2977109590,
+      "globalResource": 222,
+      "changes": 1
+    },
+    {
+      "selector": 11,
+      "identity": 2977109590,
+      "present": false,
+      "propertyType": 32,
+      "local": 111,
+      "globalResource": 222,
+      "changes": 0
+    },
+    {
+      "selector": 11,
+      "identity": 2977109590,
+      "present": true,
+      "propertyType": 9,
+      "local": 111,
+      "globalResource": 222,
+      "changes": 0
+    },
+    {
+      "selector": 11,
+      "identity": 4294967295,
+      "present": true,
+      "propertyType": 32,
+      "local": 4294967295,
+      "globalResource": 222,
+      "changes": 1
+    },
+    {
+      "selector": 11,
+      "identity": 4294967295,
+      "present": false,
+      "propertyType": 32,
+      "local": 111,
+      "globalResource": 222,
+      "changes": 0
+    },
+    {
+      "selector": 11,
+      "identity": 4294967295,
+      "present": true,
+      "propertyType": 9,
+      "local": 111,
+      "globalResource": 222,
+      "changes": 0
+    },
+    {
+      "selector": 14,
+      "identity": 0,
+      "present": true,
+      "propertyType": 32,
+      "local": 111,
+      "globalResource": 0,
+      "changes": 1
+    },
+    {
+      "selector": 14,
+      "identity": 0,
+      "present": false,
+      "propertyType": 32,
+      "local": 111,
+      "globalResource": 222,
+      "changes": 0
+    },
+    {
+      "selector": 14,
+      "identity": 0,
+      "present": true,
+      "propertyType": 9,
+      "local": 111,
+      "globalResource": 222,
+      "changes": 0
+    },
+    {
+      "selector": 14,
+      "identity": 835924091,
+      "present": true,
+      "propertyType": 32,
+      "local": 111,
+      "globalResource": 835924091,
+      "changes": 1
+    },
+    {
+      "selector": 14,
+      "identity": 835924091,
+      "present": false,
+      "propertyType": 32,
+      "local": 111,
+      "globalResource": 222,
+      "changes": 0
+    },
+    {
+      "selector": 14,
+      "identity": 835924091,
+      "present": true,
+      "propertyType": 9,
+      "local": 111,
+      "globalResource": 222,
+      "changes": 0
+    },
+    {
+      "selector": 14,
+      "identity": 2977109590,
+      "present": true,
+      "propertyType": 32,
+      "local": 111,
+      "globalResource": 2977109590,
+      "changes": 1
+    },
+    {
+      "selector": 14,
+      "identity": 2977109590,
+      "present": false,
+      "propertyType": 32,
+      "local": 111,
+      "globalResource": 222,
+      "changes": 0
+    },
+    {
+      "selector": 14,
+      "identity": 2977109590,
+      "present": true,
+      "propertyType": 9,
+      "local": 111,
+      "globalResource": 222,
+      "changes": 0
+    },
+    {
+      "selector": 14,
+      "identity": 4294967295,
+      "present": true,
+      "propertyType": 32,
+      "local": 111,
+      "globalResource": 4294967295,
+      "changes": 1
+    },
+    {
+      "selector": 14,
+      "identity": 4294967295,
+      "present": false,
+      "propertyType": 32,
+      "local": 111,
+      "globalResource": 222,
+      "changes": 0
+    },
+    {
+      "selector": 14,
+      "identity": 4294967295,
+      "present": true,
+      "propertyType": 9,
+      "local": 111,
+      "globalResource": 222,
+      "changes": 0
+    }
+  ]
+}

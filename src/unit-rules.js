@@ -5,6 +5,7 @@ import { specializeRuleApplicationLimits } from "./rule-application-limits.js";
 const scopes = ["local", "nearby", "map", "global"];
 export const AGENT_RESOURCE_FLAG = 0x02000000;
 export const CONNECTED_RESOURCE_FLAG = 0x80000000;
+export const BOUND_TRANSACTION_FLAG = 0x01000000;
 const agentScope = rule => rule.raw?.[1] === AGENT_RESOURCE_FLAG;
 const connectedScope = rule => rule.raw?.[1] === CONNECTED_RESOURCE_FLAG;
 const scopeName = (rule, scope) => scope !== 'nearby' ? scope : agentScope(rule) ? 'agent' : connectedScope(rule) ? 'connected' : scope;
@@ -34,6 +35,12 @@ function validateConnectedScope(rule,context) {
     throw Error('Unsupported or aliased native connected-unit inventory');
 }
 function validateAgentScope(rule,context) {
+  // 006201e0 -> 0061cf50: without a bound transaction or a declared
+  // prototype, any nonzero agent input makes eligibility zero. This is an
+  // explicit absent-transaction case, not a fabricated empty inventory.
+  if (agentScope(rule) && context.boundTransaction === null &&
+      Object.hasOwn(context,'boundTransaction') && !Object.hasOwn(context,'agent') &&
+      !rule.transportId && rule.scopes.nearby.some(op=>op.input!==0)) return;
   if (agentScope(rule) && (typeof context.agent?.get !== 'function' ||
       ['local','nearby','map','global'].some(scope => context[scope] === context.agent)))
     throw Error('Missing or aliased native transaction inventory');
@@ -43,7 +50,7 @@ const word = (words) =>
 
 // Resolve verified property operands, then runtime from-bin substitutions.
 // This does not initialize bins or schedule a rule.
-export function specializeUnitRule(rule, context) {
+export function specializeUnitRule(rule, context, missingSource) {
   validateAgentScope(rule,context);
   if (context.floatProperties !== undefined)
     rule = specializeRuleApplicationLimits(rule,context.floatProperties,{complete:context.completeFloatProperties===true});
@@ -60,10 +67,15 @@ export function specializeUnitRule(rule, context) {
         !scopes[row.sourceScopeIndex] || !scopes[row.targetScopeIndex] ||
         ![0, 2, 3, 4].includes(row.writeMode))
       throw Error("Unsupported dynamic bin substitution");
-    const bin = scopeBins(rule,context,scopes[row.sourceScopeIndex])?.get(row.sourceResource);
+    const inventory = scopeBins(rule,context,scopes[row.sourceScopeIndex]);
+    const bin = inventory?.get(row.sourceResource);
     const operation = copy.scopes[scopes[row.targetScopeIndex]]?.[row.targetOperationIndex];
-    if (!bin || !operation) throw Error("Missing dynamic source bin or target operation");
-    const value = row.readRemainingCapacity ? bin.capacity - bin.amount : bin.amount;
+    if (!operation || !inventory || typeof inventory.get !== 'function' || (!bin && !missingSource))
+      throw Error("Missing dynamic source bin or target operation");
+    // 006070c0 writes zero and returns false for a missing resource in an
+    // explicitly supplied inventory. Missing inventory/topology stays unknown.
+    if (!bin) missingSource(row);
+    const value = !bin ? 0 : row.readRemainingCapacity ? bin.capacity - bin.amount : bin.amount;
     if (!Number.isInteger(value) || value < 0 || value > INT32_MAX)
       throw Error("Invalid dynamic bin amount");
     substituteBinOperand(operation,row.writeMode,value);
@@ -75,7 +87,7 @@ export function specializeUnitRule(rule, context) {
 
 // Bounded original UnitRule resource/control executor. Dispatch is external:
 // success/failure chain IDs are returned, never guessed or automatically scheduled.
-function supported(rule) {
+function supported(rule, unbound = false) {
   const r = rule.raw;
   if (
     !Array.isArray(r) ||
@@ -84,19 +96,16 @@ function supported(rule) {
   )
     throw Error("Missing native UnitRule header");
   if (
-    (r[1] !== 0 && r[1] !== AGENT_RESOURCE_FLAG && r[1] !== CONNECTED_RESOURCE_FLAG) ||
+    (r[1] !== 0 && r[1] !== AGENT_RESOURCE_FLAG && r[1] !== CONNECTED_RESOURCE_FLAG && !(unbound && r[1] === BOUND_TRANSACTION_FLAG)) ||
     r[12] ||
     r[14] ||
     r[17] ||
     rule.fromBinCount ||
-    r.slice(26, 31).some(Boolean) ||
+    r.slice(26, unbound ? 30 : 31).some(Boolean) ||
     r[32] ||
-    r[33] ||
-    r[34] ||
+    (!unbound && (r[33] || r[34])) ||
     r[35] ||
-    rule.transportId ||
-    rule.handlerId ||
-    rule.transports.length
+    (!unbound && (rule.transportId || rule.handlerId || rule.transports.length))
   )
     throw Error(
       "Unsupported native unit action, dynamic quantity, property limit, event or agent test",
@@ -125,9 +134,16 @@ function supported(rule) {
 function binRule(rule, operations, minApply = 0, maxApply = 0) {
   return { id: rule.id, operations, minApply, maxApply, fromBinCount: 0 };
 }
-export function countUnitRule(rule, context) {
-  rule = specializeUnitRule(rule, context);
-  supported(rule);
+function prepareUnitRuleCount(rule, context) {
+  let missingDynamicSource = false;
+  rule = specializeUnitRule(rule, context, ()=>{missingDynamicSource=true;});
+  // 006201e0 tests the bound transaction after local/global controls and the
+  // batch limit, before any resource counting or transport lookup. Only the
+  // proven unit-batch form is admitted here; unknown binding is not absence.
+  const unbound = rule.raw?.[1] === BOUND_TRANSACTION_FLAG &&
+    Object.hasOwn(context,'boundTransaction') && context.boundTransaction === null &&
+    rule.minApply === 1 && rule.maxApply === 1;
+  supported(rule, unbound);
   validateConnectedScope(rule,context);
   const control = rule.localControl;
   if (
@@ -141,26 +157,32 @@ export function countUnitRule(rule, context) {
     ((context.localFlags ?? 0n) & word(control.testMask)) !==
       word(control.testValue)
   )
-    return { count: 0, reason: "local-flags" };
+    return {rule,result:{ count: 0, reason: "local-flags" }};
+  if (unbound) return {rule,result:{ count: 0, reason: 'missing-bound-transaction' }};
+  if (missingDynamicSource) return {rule,result:{count:0,reason:'missing-dynamic-bin'}};
   let count = INT32_MAX;
   for (const scope of scopes) {
     const operations = rule.scopes[scope];
     if (!operations.length) continue;
     const bins = scopeBins(rule,context,scope), name = scopeName(rule,scope);
-    if (!bins) return { count: 0, reason: "missing-scope", scope:name };
+    if (!bins) return {rule,result:{ count: 0, reason: "missing-scope", scope:name }};
     const result = countBinRule(binRule(rule, operations), bins);
-    if (!result.count) return { ...result, scope:name };
+    if (!result.count) return {rule,result:{ ...result, scope:name }};
     count = Math.min(count, result.count);
   }
   if (count > 0 && count < rule.minApply)
-    return { count: 0, reason: "minimum" };
+    return {rule,result:{ count: 0, reason: "minimum" }};
   if (rule.maxApply > 0 && rule.maxApply <= INT32_MAX)
     count = Math.min(count, rule.maxApply);
-  return { count, reason: count ? "ready" : "resources" };
+  return {rule,result:{ count, reason: count ? "ready" : "resources" }};
+}
+export function countUnitRule(rule, context) {
+  return prepareUnitRuleCount(rule,context).result;
 }
 export function runUnitRule(rule, context) {
-  rule = specializeUnitRule(rule, context);
-  const result = countUnitRule(rule, context);
+  const prepared = prepareUnitRuleCount(rule,context);
+  rule = prepared.rule;
+  const result = prepared.result;
   const events = prepareUnitEvents(rule, !!result.count, result.count, context);
   if (!result.count) {
     emitUnitEvents(events, rule, false, 0, context);

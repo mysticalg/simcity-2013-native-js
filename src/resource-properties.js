@@ -9,9 +9,10 @@ export function specializeResourceProperties(rule, floatProperties, {complete=fa
   const result = structuredClone(rule), remaining = [];
   for (const op of rule.propertyOperations) {
     if (op.opId === 0) { remaining.push(op); continue; }
-    if(op.opId===14){
-      if(op.data32||op.data8!==0||op.multiplier!==1||op.addend!==0||!Number.isInteger(op.data16)||op.data16<0)throw Error('Unsupported native global resource-key selector');
-      const target=result.scopes.global?.[op.data16];if(!target)throw Error('Missing native resource-key target');
+    if(op.opId===11||op.opId===14){
+      if(op.data32||op.data8!==0||op.multiplier!==1||op.addend!==0||!Number.isInteger(op.data16)||op.data16<0)throw Error('Unsupported native resource-key selector');
+      const scope=op.opId===11?'local':'global';
+      const target=result.scopes[scope]?.[op.data16];if(!target)throw Error('Missing native resource-key target');
       if(!keyProperties)throw Error('Missing native key-property state');
       const key=op.property.toString(16).padStart(8,'0');
       if(!Object.hasOwn(keyProperties,key)){if(completeKeys)continue;throw Error('Incomplete native key-property state');}

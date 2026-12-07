@@ -1,0 +1,675 @@
+{
+  "format": 1,
+  "routine": "006201e0",
+  "prototypeFallback": "0061cf50",
+  "sourceExecutableSha256": "4e5f136a7bf58a52c4b97ed9c9a615a118d4a696e13aa8caa6a0a51fd4516d35",
+  "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+  "compiledLibrarySha256": "a388e3c15080a4721e7d0047da180f6ee9f38292060c67892fa34b952564c381",
+  "providerBoundaries": [
+    "original compiled rule-library lookup",
+    "explicit absent transaction indices and empty declared local inventory"
+  ],
+  "scope": "Complete original eligibility for six construction forwarding rules and the following agent-input gate; no eligibility or bin arithmetic hooks. Not a live construction delivery trace.",
+  "rules": {
+    "a4376674": {
+      "id": "a4376674",
+      "byteOffset": 439697,
+      "raw": [
+        2755094132,
+        16777216,
+        4294967295,
+        201684,
+        2,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2001996742,
+        4294967295,
+        0,
+        1,
+        3217982901,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        997048393,
+        4294967295,
+        0,
+        1,
+        846313674,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 1551159691,
+            "input": 1,
+            "output": -2
+          },
+          {
+            "resource": 482312753,
+            "input": 1,
+            "output": -2
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "77540bc6",
+      "onFailRule": "bfce85b5",
+      "transports": [
+        {
+          "sink": 2508500518,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        }
+      ],
+      "transportId": 846313674,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "bfce85b5": {
+      "id": "bfce85b5",
+      "byteOffset": 439853,
+      "raw": [
+        3217982901,
+        16777216,
+        4294967295,
+        201708,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2001996742,
+        4294967295,
+        0,
+        1,
+        2755094135,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1160234136,
+        4294967295,
+        0,
+        1,
+        846313674,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 1551159691,
+            "input": 1,
+            "output": -2
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "77540bc6",
+      "onFailRule": "a4376677",
+      "transports": [
+        {
+          "sink": 2508500518,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        }
+      ],
+      "transportId": 846313674,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "a4376677": {
+      "id": "a4376677",
+      "byteOffset": 440009,
+      "raw": [
+        2755094135,
+        16777216,
+        4294967295,
+        201720,
+        2,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2001996742,
+        4294967295,
+        0,
+        1,
+        2615604182,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        997048393,
+        4294967295,
+        0,
+        1,
+        846313673,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 1551159691,
+            "input": 2,
+            "output": -3
+          },
+          {
+            "resource": 482312753,
+            "input": 1,
+            "output": -2
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "77540bc6",
+      "onFailRule": "9be6f3d6",
+      "transports": [
+        {
+          "sink": 2508500518,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        }
+      ],
+      "transportId": 846313673,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "9be6f3d6": {
+      "id": "9be6f3d6",
+      "byteOffset": 440165,
+      "raw": [
+        2615604182,
+        16777216,
+        4294967295,
+        201744,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2001996742,
+        4294967295,
+        0,
+        1,
+        2755094134,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1160234136,
+        4294967295,
+        0,
+        1,
+        846313673,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 1551159691,
+            "input": 2,
+            "output": -3
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "77540bc6",
+      "onFailRule": "a4376676",
+      "transports": [
+        {
+          "sink": 2508500518,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        }
+      ],
+      "transportId": 846313673,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "a4376676": {
+      "id": "a4376676",
+      "byteOffset": 440321,
+      "raw": [
+        2755094134,
+        16777216,
+        4294967295,
+        201756,
+        2,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2001996742,
+        4294967295,
+        0,
+        1,
+        1679153519,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        997048393,
+        4294967295,
+        0,
+        1,
+        846313672,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 1551159691,
+            "input": 3,
+            "output": -4
+          },
+          {
+            "resource": 482312753,
+            "input": 1,
+            "output": -2
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "77540bc6",
+      "onFailRule": "6415d96f",
+      "transports": [
+        {
+          "sink": 2508500518,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        }
+      ],
+      "transportId": 846313672,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "6415d96f": {
+      "id": "6415d96f",
+      "byteOffset": 440477,
+      "raw": [
+        1679153519,
+        16777216,
+        4294967295,
+        201780,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2001996742,
+        4294967295,
+        0,
+        1,
+        2001996742,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1160234136,
+        4294967295,
+        0,
+        1,
+        846313672,
+        0
+      ],
+      "scopes": {
+        "local": [
+          {
+            "resource": 1551159691,
+            "input": 3,
+            "output": -4
+          }
+        ],
+        "nearby": [],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "77540bc6",
+      "onFailRule": "77540bc6",
+      "transports": [
+        {
+          "sink": 2508500518,
+          "life": [
+            -1.0,
+            -1.0
+          ]
+        }
+      ],
+      "transportId": 846313672,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    },
+    "ac5e3272": {
+      "id": "ac5e3272",
+      "byteOffset": 538193,
+      "raw": [
+        2891854450,
+        33554432,
+        4294967295,
+        4294967295,
+        0,
+        234696,
+        1,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        1,
+        3369201386,
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4294967295,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scopes": {
+        "local": [],
+        "nearby": [
+          {
+            "resource": 2279132412,
+            "input": 1,
+            "output": -2
+          }
+        ],
+        "map": [],
+        "global": []
+      },
+      "schedule": null,
+      "minApply": 1,
+      "maxApply": 1,
+      "onSuccessRule": "00000000",
+      "onFailRule": "c8d1eeea",
+      "transports": [],
+      "transportId": 0,
+      "handlerId": 0,
+      "agentTests": [],
+      "successEvents": [],
+      "failureEvents": [],
+      "propertyOperations": [],
+      "fromBinCount": 0,
+      "fromBinOperations": [],
+      "localControl": null,
+      "controlTailWords": []
+    }
+  },
+  "cases": [
+    {
+      "rule": "a4376674",
+      "boundTransaction": -1,
+      "eligible": false
+    },
+    {
+      "rule": "a4376674",
+      "boundTransaction": -2,
+      "eligible": false
+    },
+    {
+      "rule": "a4376674",
+      "boundTransaction": -2147483648,
+      "eligible": false
+    },
+    {
+      "rule": "bfce85b5",
+      "boundTransaction": -1,
+      "eligible": false
+    },
+    {
+      "rule": "bfce85b5",
+      "boundTransaction": -2,
+      "eligible": false
+    },
+    {
+      "rule": "bfce85b5",
+      "boundTransaction": -2147483648,
+      "eligible": false
+    },
+    {
+      "rule": "a4376677",
+      "boundTransaction": -1,
+      "eligible": false
+    },
+    {
+      "rule": "a4376677",
+      "boundTransaction": -2,
+      "eligible": false
+    },
+    {
+      "rule": "a4376677",
+      "boundTransaction": -2147483648,
+      "eligible": false
+    },
+    {
+      "rule": "9be6f3d6",
+      "boundTransaction": -1,
+      "eligible": false
+    },
+    {
+      "rule": "9be6f3d6",
+      "boundTransaction": -2,
+      "eligible": false
+    },
+    {
+      "rule": "9be6f3d6",
+      "boundTransaction": -2147483648,
+      "eligible": false
+    },
+    {
+      "rule": "a4376676",
+      "boundTransaction": -1,
+      "eligible": false
+    },
+    {
+      "rule": "a4376676",
+      "boundTransaction": -2,
+      "eligible": false
+    },
+    {
+      "rule": "a4376676",
+      "boundTransaction": -2147483648,
+      "eligible": false
+    },
+    {
+      "rule": "6415d96f",
+      "boundTransaction": -1,
+      "eligible": false
+    },
+    {
+      "rule": "6415d96f",
+      "boundTransaction": -2,
+      "eligible": false
+    },
+    {
+      "rule": "6415d96f",
+      "boundTransaction": -2147483648,
+      "eligible": false
+    },
+    {
+      "rule": "ac5e3272",
+      "boundTransaction": -1,
+      "eligible": false
+    },
+    {
+      "rule": "ac5e3272",
+      "boundTransaction": -2,
+      "eligible": false
+    },
+    {
+      "rule": "ac5e3272",
+      "boundTransaction": -2147483648,
+      "eligible": false
+    }
+  ]
+}

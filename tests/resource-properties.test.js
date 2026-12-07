@@ -40,3 +40,16 @@ test('the original nearby checkout output instruction changes only its selected 
  assert.deepEqual(resolved.scopes.local,checkout.scopes.local);
  assert.throws(()=>specializeResourceProperties(checkout,{}, {complete:true}),/Unsupported/);
 });
+
+test('local/global resource keys match 24 full original typed-property specializations',()=>{
+ const fixture=JSON.parse(readFileSync(new URL('./fixtures/native-resource-keys.json',import.meta.url)));
+ assert.equal(fixture.routine,'00601180');assert.equal(fixture.cases.length,24);
+ for(const row of fixture.cases){
+  const source={scopes:{local:[{resource:111,input:2,output:3}],global:[{resource:222,input:4,output:5}]},propertyOperations:[{property:0x0d02da46,multiplier:1,addend:0,data32:0,data16:0,data8:0,opId:row.selector}]};
+  const keys=row.present&&row.propertyType===32?{'0d02da46':[row.identity,0,0]}:{};
+  const result=specializeResourceProperties(source,{}, {complete:true,keyProperties:keys,completeKeys:true});
+  assert.equal(result.scopes.local[0].resource,row.local);assert.equal(result.scopes.global[0].resource,row.globalResource);
+  assert.equal(result.scopes.local[0].input,2);assert.equal(result.scopes.global[0].output,5);
+  assert.equal(source.scopes.local[0].resource,111);
+ }
+});
