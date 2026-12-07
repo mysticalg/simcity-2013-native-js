@@ -98,7 +98,7 @@ test('native home completion and workplace registration supply a combined worker
  };
  const core={busy:0,observers:[],handlers:[(id,tx)=>{
   const actor=structuredClone(actorSource.initial);actor.reservations=[];
-  // Controlled preallocated +130..+158 storage. The base-reset reference
+  // Controlled preallocated +134..+158 storage. The base-reset reference
   // fixture does not cover the allocator/constructor that initializes this
   // separate entry-curve sample array. Never derive it from the private
   // unit curve or add a production default to make reservations succeed.
