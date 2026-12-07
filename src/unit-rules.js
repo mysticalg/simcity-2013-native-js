@@ -1,5 +1,5 @@
 import { countBinRule, runBinRule, INT32_MAX, substituteBinOperand } from "./bin-rules.js";
-import { validateUnitEvents, prepareUnitEvents, emitUnitEvents } from "./unit-events.js";
+import { validateUnitEventTables, prepareUnitEvents, emitUnitEvents } from "./unit-events.js";
 import { specializeResourceProperties } from "./resource-properties.js";
 import { specializeRuleApplicationLimits } from "./rule-application-limits.js";
 const scopes = ["local", "nearby", "map", "global"];
@@ -110,7 +110,7 @@ function supported(rule, unbound = false) {
     throw Error(
       "Unsupported native unit action, dynamic quantity, property limit, event or agent test",
     );
-  validateUnitEvents(rule);
+  validateUnitEventTables(rule);
   if (rule.propertyOperations?.some(op => op.opId !== 0 || op.data32 || op.data16 || op.data8))
     throw Error("Unsupported native property specialization");
   if (

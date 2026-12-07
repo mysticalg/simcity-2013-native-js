@@ -1,3 +1,4 @@
+import {nativeUnitSoundEventIgnored} from './unit-sound-events.js';
 const uint = n => Number.isInteger(n) && n >= 0 && n <= 0xffffffff;
 
 // Original 0076c310 ordinary parameterless UI-event filters. Slot and stamp
@@ -13,16 +14,34 @@ export function unitUIEventVisible(event,state){
   return true;
 }
 
-// Alert -clear and ordinary parameterless uiEvent. Other actions and parameter
-// payloads still require their corresponding native consumers.
-export function validateUnitEvents(rule) {
+// Both tables must be structurally decoded before branch-specific dispatch.
+export function validateUnitEventTables(rule) {
   for (const [field, index] of [["successEvents", 20], ["failureEvents", 24]]) {
     const count = rule.raw[index + 1], events = rule[field] ?? [];
     if (!Array.isArray(events) || events.length !== count)
       throw Error("Missing decoded native unit events");
     for (const event of events) {
-      if (![event.type, event.flags, event.value, event.parameter].every(uint) ||
-          event.parameter !== 0xffffffff ||
+      if (![event.type, event.flags, event.value, event.parameter].every(uint))
+        throw Error("Malformed native unit event");
+    }
+  }
+}
+
+// Alert -clear and ordinary parameterless uiEvent. Other selected actions and
+// parameter payloads still require their corresponding native consumers.
+// Omitting success retains strict validation of BOTH branches for callers
+// that need an entirely supported program (including worker creation).
+export function validateUnitEvents(rule,success,soundAliases) {
+  if(success!==undefined&&typeof success!=='boolean')throw Error('Native event branch must be explicit');
+  validateUnitEventTables(rule);
+  // 006b6440's failure audio callback guards on the FAILURE offset but reads
+  // the SUCCESS sound table. Keep both branches guarded when that callback
+  // can run. With the native -1 failure offset it returns before that read.
+  const fields=success===true?['successEvents']:success===false&&(rule.raw[24]|0)<0?['failureEvents']:['successEvents','failureEvents'];
+  for (const field of fields) {
+    for (const event of rule[field]??[]) {
+      if(event.type===3&&event.flags===0&&event.parameter===0xffffffff&&soundAliases!==undefined&&nativeUnitSoundEventIgnored(event,soundAliases))continue;
+      if (event.parameter !== 0xffffffff ||
           !((event.type === 2 && event.flags === 4) ||
             (event.type === 0x84 && event.flags <= 3 && !specialUI.has(event.value))))
         throw Error("Unsupported native unit event");
@@ -31,7 +50,10 @@ export function validateUnitEvents(rule) {
 }
 
 export function prepareUnitEvents(rule, success, applied, context) {
-  const events = rule[success ? "successEvents" : "failureEvents"] ?? [];
+  validateUnitEvents(rule,success,context.unitSoundAliases);
+  // Sound events have their own native observer. Only source-proven ignored
+  // aliases pass validation here, so they do not reach the alert/UI receiver.
+  const events = (rule[success ? "successEvents" : "failureEvents"] ?? []).filter(event=>event.type!==3);
   if (events.length && typeof context.emitEvent !== "function")
     throw Error("Missing native unit event receiver");
   // 0061ef90 invokes the success callback once after the full application

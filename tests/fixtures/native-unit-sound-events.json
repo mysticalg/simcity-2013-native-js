@@ -1,0 +1,172 @@
+{
+  "format": 1,
+  "routine": "006b5cf0",
+  "loader": "006b7710",
+  "aliasReader": "006b6bc0",
+  "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+  "sourceReadOnlySha256": "b2fef977d2d5fdbefd0ec14fd43bef62d0546c409e148de6e63c97efbc495ceb",
+  "optionalAliases": [
+    3798927310,
+    2866753266,
+    1752993500,
+    2253706635
+  ],
+  "providerBoundaries": [
+    "view service and camera vector getter",
+    "existing unit alias-map lookup",
+    "execution stops before original playback eligibility 006b3a40"
+  ],
+  "scope": "Original alias resolution, optional-unmapped exclusions and zero-target exclusion. No filtering or comparison instruction is hooked. Playback eligibility, distance-sensitive opaque identities and the audio receiver remain outside this scope.",
+  "cases": [
+    {
+      "identity": 3798927310,
+      "aliases": [],
+      "ignored": true
+    },
+    {
+      "identity": 3798927310,
+      "aliases": [
+        [
+          3798927310,
+          0
+        ]
+      ],
+      "ignored": true
+    },
+    {
+      "identity": 3798927310,
+      "aliases": [
+        [
+          3798927310,
+          305419897
+        ]
+      ],
+      "ignored": false
+    },
+    {
+      "identity": 2866753266,
+      "aliases": [],
+      "ignored": true
+    },
+    {
+      "identity": 2866753266,
+      "aliases": [
+        [
+          2866753266,
+          0
+        ]
+      ],
+      "ignored": true
+    },
+    {
+      "identity": 2866753266,
+      "aliases": [
+        [
+          2866753266,
+          305419897
+        ]
+      ],
+      "ignored": false
+    },
+    {
+      "identity": 1752993500,
+      "aliases": [],
+      "ignored": true
+    },
+    {
+      "identity": 1752993500,
+      "aliases": [
+        [
+          1752993500,
+          0
+        ]
+      ],
+      "ignored": true
+    },
+    {
+      "identity": 1752993500,
+      "aliases": [
+        [
+          1752993500,
+          305419897
+        ]
+      ],
+      "ignored": false
+    },
+    {
+      "identity": 2253706635,
+      "aliases": [],
+      "ignored": true
+    },
+    {
+      "identity": 2253706635,
+      "aliases": [
+        [
+          2253706635,
+          0
+        ]
+      ],
+      "ignored": true
+    },
+    {
+      "identity": 2253706635,
+      "aliases": [
+        [
+          2253706635,
+          305419897
+        ]
+      ],
+      "ignored": false
+    },
+    {
+      "identity": 0,
+      "aliases": [],
+      "ignored": true
+    },
+    {
+      "identity": 0,
+      "aliases": [
+        [
+          0,
+          0
+        ]
+      ],
+      "ignored": true
+    },
+    {
+      "identity": 0,
+      "aliases": [
+        [
+          0,
+          305419897
+        ]
+      ],
+      "ignored": false
+    },
+    {
+      "identity": 305419896,
+      "aliases": [],
+      "ignored": false
+    },
+    {
+      "identity": 305419896,
+      "aliases": [
+        [
+          305419896,
+          0
+        ]
+      ],
+      "ignored": true
+    },
+    {
+      "identity": 305419896,
+      "aliases": [
+        [
+          305419896,
+          305419897
+        ]
+      ],
+      "ignored": false
+    }
+  ]
+}
