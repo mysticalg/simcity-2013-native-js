@@ -267,6 +267,13 @@ export class RegionView {
       );
       const { button } = this.labels.get(site.uid);
       button.replaceChildren(document.createTextNode(site.name));
+      if (site.claimed) {
+        const mayor = document.createElement("small");
+        mayor.className = "region-city-mayor";
+        mayor.textContent = `Mayor: ${site.creatorName?.trim() || "Guest mayor"}`;
+        button.append(mayor);
+        button.title = `${site.name} · ${mayor.textContent}`;
+      } else button.title = `${site.name} · Available to claim`;
       const status = document.createElement("small");
       status.textContent = site.mine
         ? "Your city"
@@ -298,6 +305,21 @@ export class RegionView {
         button.hidden = Math.abs(p.x) > 1 || Math.abs(p.y) > 1 || p.z > 1;
         button.style.left = `${((p.x + 1) * rect.width) / 2}px`;
         button.style.top = `${((1 - p.y) * rect.height) / 2}px`;
+      }
+      const placed = [];
+      const buttons = [...this.labels.values()].map(({ button }) => button)
+        .filter(button => !button.hidden)
+        .sort((a, b) => parseFloat(a.style.top) - parseFloat(b.style.top));
+      for (const button of buttons) {
+        const bounds = button.getBoundingClientRect();
+        let shift = 0;
+        for (const other of placed)
+          if (bounds.left < other.right + 4 && other.left < bounds.right + 4 &&
+              bounds.top + shift < other.bottom + 4 && other.top < bounds.bottom + shift + 4)
+            shift = other.bottom + 4 - bounds.top;
+        shift = Math.max(0, Math.min(shift, rect.bottom - bounds.bottom - 2));
+        if (shift) button.style.top = `${parseFloat(button.style.top) + shift}px`;
+        placed.push({ left: bounds.left, right: bounds.right, top: bounds.top + shift, bottom: bounds.bottom + shift });
       }
     }
   }

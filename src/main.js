@@ -390,7 +390,8 @@ async function regionChoices(fresh = false) {
   for (const site of active.sites) {
     const option = document.createElement("option");
     option.value = site.uid;
-    option.textContent = `${site.name} - ${site.mine ? "Your city" : site.editable ? "Open — editable" : site.claimed ? "Protected — visit only" : "Available to claim"}`;
+    const mayor = site.claimed ? ` · Mayor: ${site.creatorName?.trim() || "Guest mayor"}` : "";
+    option.textContent = `${site.name}${mayor} - ${site.mine ? "Your city" : site.editable ? "Open — editable" : site.claimed ? "Protected — visit only" : "Available to claim"}`;
     select.append(option);
   }
   if ([...select.options].some((o) => o.value === previous))
