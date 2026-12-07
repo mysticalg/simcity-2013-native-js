@@ -31,7 +31,8 @@ function setPage(next){
 function render(){
  if(!state)return;
  const next=JSON.stringify({...state,selected:undefined,hint:undefined,description:undefined});
- if(next!==signature){
+ const rebuilt=next!==signature;
+ if(rebuilt){
   signature=next;page=0;items=[];actions.clear();layout?.DestroyControl();
   const path=source.constructionLayouts[state.service];if(!path)throw Error('Original service palette unavailable');
   // Subcategory palettes extend 90px above their authored outer box.
@@ -73,7 +74,7 @@ function render(){
   layout.FindAnimationByID(250100054)?.Start(scrui.cAnimation.kPlayForward);
  }
  const selectedIndex=state.items.findIndex(item=>item.enabled&&item.asset===state.selected);
- if(state.selected!==lastSelected&&selectedIndex>=0&&!items[selectedIndex].mIsVisible){const perPage=Math.max(1,Math.floor(find(161793066).mParentControl.mWidth/124));setPage(Math.floor(selectedIndex/perPage));}
+ if((rebuilt||state.selected!==lastSelected)&&selectedIndex>=0&&!items[selectedIndex].mIsVisible){const perPage=Math.max(1,Math.floor(find(161793066).mParentControl.mWidth/124));setPage(Math.floor(selectedIndex/perPage));}
  lastSelected=state.selected;
  for(const[index,row]of items.entries()){const button=find(158753137,row),selected=state.items[index].asset===state.selected&&state.items[index].enabled;button.SetSelected(selected);button.mRootElement.setAttribute('aria-pressed',String(!!selected));}
  text(find(244903423),[state.items.find(item=>item.asset===state.selected)?.name,state.hint].filter(Boolean).join(' · '));

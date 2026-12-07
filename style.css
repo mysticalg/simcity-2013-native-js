@@ -789,7 +789,7 @@ body.native-interface,.native-interface button,.native-interface input,.native-i
 #game>.native-layout-category-buttons button:hover::before{background-image:var(--native-category-hover)}
 #game>.native-layout-category-buttons button:active::before{background-image:var(--native-category-pressed)}
 #game>.native-layout-category-buttons button[aria-pressed=true]::before,#game>.native-layout-category-buttons button.active::before,#game>.native-layout-category-buttons button[aria-expanded=true]::before{inset:-3px -5px -6px -4px;background-image:var(--native-category-selected)}
-#game>.native-layout-category-buttons button[aria-pressed=true]:hover::before,#game>.native-layout-category-buttons button.active:hover::before{background-image:var(--native-category-selectedHover)}
+#game>.native-layout-category-buttons button[aria-pressed=true]:hover::before,#game>.native-layout-category-buttons button.active:hover::before,#game>.native-layout-category-buttons button[aria-expanded=true]:hover::before{background-image:var(--native-category-selectedHover)}
 #game>.native-layout-category-buttons button:disabled::before{background-image:var(--native-category-disabled)}
 #game>.native-service-toolbar.native-layout-category-buttons{height:48px}
 #game>.native-layout-category-buttons #native-zone-palette button::before{display:none}
