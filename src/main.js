@@ -126,6 +126,7 @@ async function refreshCity() {
         trafficRules: view.trafficRules,
         drawingRules: view.drawingRules,
         unitControls: city.unitControlRules,
+        nativeUnitDefinitions:city.nativeUnitDefinitions,
       }).serialize(),
     );
   city.developmentPolicy=1;
@@ -1529,8 +1530,8 @@ function frame(now) {
 }
 (async () => {
   try {
-    const [catalog, economyRules, definitions, clock, unitControls,menus] = await Promise.all(
-      ["catalog.json", "rules/economy.json", "regions/catalog.json", "rules/clock.json", "rules/unit-controls.json","ui/native-menus/catalog.json"].map(
+    const [catalog, economyRules, definitions, clock, unitControls,menus,secondary,resources] = await Promise.all(
+      ["catalog.json", "rules/economy.json", "regions/catalog.json", "rules/clock.json", "rules/unit-controls.json","ui/native-menus/catalog.json","rules/secondary-units.json","rules/resource-init.json"].map(
         async (path) => {
           const response = await fetch(assetUrl(`./assets/${path}`));
           if (!response.ok)
@@ -1543,7 +1544,7 @@ function frame(now) {
     );
     nativeMenus=menus;
     regionDefinitions = definitions;
-    city = new City(catalog, economyRules, {clock,unitControls});
+    city = new City(catalog, economyRules, {clock,unitControls,nativeUnitDefinitions:{secondary,resources}});
     city.developmentPolicy=1;city.maintenancePolicy=1;
     for(const category of civicCategoryChoices){const option=document.createElement('option');option.value=category;option.textContent=category;$('building-category').append(option);}
     populateCivicInventory();

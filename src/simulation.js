@@ -18,6 +18,7 @@ import { roadWidth, STREET_ENTRY, BUILDABLE_ROADS } from "./road-surfaces.js";
 import { initialBudgetCash } from "./bin-rules.js";
 import { stageConstruction,settleCityBudget,cityBudgetGroup } from "./budget.js";
 import {containsLot,lotsOverlap} from "./lot-footprint.js";
+import {NativeCityUnits} from './native-city-units.js';
 export const CITY_HALF = 1024;
 export const snap = (n, step = 8) => Math.round(n / step) * step;
 export function nearestOnRoad(p, roads) {
@@ -67,6 +68,9 @@ export class City {
       throw Error("Original budget rules are required.");
     this.economyRules = economyRules;
     this.unitControlRules = site.unitControls;
+    this.nativeUnitDefinitions=site.nativeUnitDefinitions;
+    this.nativeUnits=this.nativeUnitDefinitions?new NativeCityUnits(this.nativeUnitDefinitions.secondary,this.nativeUnitDefinitions.resources):null;
+    this.beforeNativeUnitRetire=site.beforeNativeUnitRetire;
     this.catalog = catalog;
     this.assetsById = new Map(catalog.map(asset=>[asset.id,asset]));
     this.maintenancePolicy=0;this.developmentPolicy=0;this.varietyPolicy=0;this.densityPlanCache=new WeakMap();this.roadAccessCache=new WeakMap();
@@ -589,6 +593,7 @@ export class City {
     return this.connectionCache;
   }
   recompute() {
+    this.synchronizeNativeUnits();
     const connected = this.connectedRoads();
     for (const lot of this.lots) {
       const n = this.lotRoad(lot);
@@ -728,8 +733,10 @@ export class City {
     this.recompute();
   }
   serialize() {
+    this.synchronizeNativeUnits(true);
     return JSON.stringify({
       format: 1,
+      ...(this.nativeUnits?{nativeUnits:this.nativeUnits.snapshot()}:{}),
       developmentPolicy:this.developmentPolicy,
       ...(this.varietyPolicy===1?{varietyPolicy:1}:{}),
       maintenancePolicy:this.maintenancePolicy,
@@ -775,6 +782,13 @@ export class City {
         throw Error("The save contains an unknown lot.");
     for(const lot of data.lots)if(lot.unitControls)validateUnitControls(this.unitControlRules,lot.asset,lot.unitControls);
     if(data.maintenancePolicy===1)for(const lot of data.lots)if(lot.grown&&!lot.abandoned&&this.unitControlRules?.assets[lot.asset])utilityMaintenanceTotal(this.unitControlRules,this.economyRules,lot.asset,lot.unitControls);
+    let nativeUnits=null;
+    if(data.nativeUnits&&!this.nativeUnitDefinitions)throw Error('Original native unit definitions are required to preserve this city save');
+    if(this.nativeUnitDefinitions){
+      nativeUnits=new NativeCityUnits(this.nativeUnitDefinitions.secondary,this.nativeUnitDefinitions.resources);
+      if(data.nativeUnits)nativeUnits.restore(data.nativeUnits,data.lots);
+      nativeUnits.reconcile(data.lots);
+    }
     this.densityPlanCache=new WeakMap();this.roadAccessCache=new WeakMap();
     Object.assign(this, {
       developmentPolicy:data.developmentPolicy===1?1:0,
@@ -787,8 +801,16 @@ export class City {
       nextId: data.nextId,
       roads: data.roads,
       lots: data.lots,
+      nativeUnits,
     });
     this.revision++;
     this.recompute();
+  }
+  synchronizeNativeUnits(force=false){
+    if(!this.nativeUnits)return;
+    const previous=this.nativeUnitsOwnership;
+    if(!force&&previous?.revision===this.revision&&previous.lots===this.lots&&previous.length===this.lots.length)return;
+    this.nativeUnits.reconcile(this.lots,{beforeRetire:this.beforeNativeUnitRetire});
+    this.nativeUnitsOwnership={revision:this.revision,lots:this.lots,length:this.lots.length};
   }
 }

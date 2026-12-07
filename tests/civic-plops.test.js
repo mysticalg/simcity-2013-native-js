@@ -9,7 +9,8 @@ import {mergeSnapshot} from '../src/snapshots.js';
 const json=p=>JSON.parse(readFileSync('assets/'+p));
 const catalog=json('catalog.json'),economy=json('rules/economy.json'),roadTypes=json('roads/catalog.json'),trafficRules=json('roads/traffic-runtime.json');
 const civic=catalog.filter(a=>a.category==='civic'),provenance=json('plops/provenance.json'),definitions=json('rules/resource-init.json');
-const make=()=>new City(catalog,economy,{roadTypes,trafficRules});
+const nativeUnitDefinitions={secondary:json('rules/secondary-units.json'),resources:definitions};
+const make=()=>new City(catalog,economy,{roadTypes,trafficRules,nativeUnitDefinitions});
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 test('adding waste services preserves existing implicit civic selection for queued legacy commands',()=>{assert.equal(make().assets('civic')[0].unitId,'e02667a4');});
 

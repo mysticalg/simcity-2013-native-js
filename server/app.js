@@ -46,6 +46,8 @@ export async function createRegionServer({
   const roadTypes = await jsonFile("assets/roads/catalog.json");
   const trafficRules = await jsonFile("assets/roads/traffic-runtime.json");
   const drawingRules = await jsonFile("assets/roads/drawing-runtime.json");
+  const [secondary,resources]=await Promise.all(['assets/rules/secondary-units.json','assets/rules/resource-init.json'].map(jsonFile));
+  const nativeUnitDefinitions={secondary,resources};
   const store = new RegionStore(database),
     layouts = new Map(),
     regionTemplates = new Map();
@@ -97,6 +99,7 @@ export async function createRegionServer({
       trafficRules,
       drawingRules,
       unitControls,
+      nativeUnitDefinitions,
     });
     if (state) city.restore(state);
     return city;
