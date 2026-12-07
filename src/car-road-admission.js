@@ -1,3 +1,4 @@
+import {nativePrepareCarActor} from './car-actor-preparation.js';
 const signed=n=>Number.isInteger(n)&&n>=-0x80000000&&n<=0x7fffffff;
 const word=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff;
 const bool=(value)=>{if(typeof value!=='boolean')throw Error('Original car admission predicate required');return value;};
@@ -21,11 +22,12 @@ export function nativeFallbackCarRoadAdmission(common,id,spawn,providers){
 // actual road admission and scene consumers remain explicit providers. This
 // connects those operations; missing operations are never treated as success.
 export function nativeAdmitQueuedCar(state,common,id,sourceUnit,providers){
- const required=['prepareActor','retireOverBudget','resolveSourceAttachment','sourceSupportsSink','alternateAdmissionAllowed','prepareSpawnPose','fallbackAdmission','attachToSource','getActor','queueRecords','commitEntryPose','requestRemoval'];
+ const required=['retireOverBudget','resolveSourceAttachment','sourceSupportsSink','alternateAdmissionAllowed','prepareSpawnPose','fallbackAdmission','attachToSource','getActor','queueRecords','commitEntryPose','requestRemoval'];
  if(!word(state?.activeCount)||!word(state.limit2ac)||!word(state.limit2b0)||!Array.isArray(state.entries)||!signed(common?.entryIndex)||!signed(common.sinkIndex)||!signed(common.queueIdentity)||!signed(id)||id<0||!signed(sourceUnit)||sourceUnit< -1||!providers||required.some(key=>typeof providers[key]!=='function'))throw Error('Original queued car admission state and providers required');
  const actorFor=()=>{const actor=providers.getActor(id);if(!word(actor?.flags))throw Error('Original admitted car actor required');return actor;};
  const remove=()=>{providers.requestRemoval(id);return {admitted:false,reason:'removal'};};
- providers.prepareActor(id,-1);
+ if(providers.prepareActor!==undefined&&typeof providers.prepareActor!=='function')throw Error('Original actor preparation consumer required');
+ if(providers.prepareActor)providers.prepareActor(id,-1);else nativePrepareCarActor(common,id,providers);
  if((state.activeCount>state.limit2ac||state.activeCount>state.limit2b0)&&bool(providers.retireOverBudget(id)))return {admitted:false,reason:'budget-retired'};
  providers.resolveSourceAttachment(common,id);
  let admitted;

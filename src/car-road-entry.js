@@ -1,11 +1,13 @@
 import {nativeCarSpawnDirection} from './car-spawn-direction.js';
 import {nativeCarFindViableRoad} from './car-viable-road.js';
+import {nativeCarOrdinaryRoadDirection} from './car-road-direction.js';
+import {nativePrepareCarActor} from './car-actor-preparation.js';
 import {nativeVehicleCurvePoseSample} from './vehicle-pose-commit.js';
 import {nativeVehicleRouteRandomFraction,nativeVehicleRouteRandomInteger} from './vehicle-route-random.js';
 const f=Math.fround,signed=n=>Number.isInteger(n)&&n>=-0x80000000&&n<=0x7fffffff;
 const finite=n=>Number.isFinite(n)&&Number.isFinite(f(n));
 const vector=p=>Array.isArray(p)&&p.length===3&&p.every(finite);
-const required=['getActor','contextForSink','nearestRoad','curve','ordinaryDirection','prepareActor','transactionReference','resolveTransactionReference','initializeRoute','enqueue'];
+const required=['getActor','contextForSink','nearestRoad','curve','transactionReference','resolveTransactionReference','initializeRoute','enqueue'];
 
 // 0071da20 retains an x87 value after its Float32 lower-bound store.
 // Its RNG is the initialized 01037954 instance, not road-choice 00e7ad80.
@@ -22,6 +24,8 @@ function variedValue(center,variation,random){
 export function nativeInitializeCarRoadEntry(state,common,id,spawn,providers){
  if(!state||!Array.isArray(state.pathProfiles)||!Array.isArray(state.roadStyles)||!Array.isArray(state.pathFlags)||state.pathFlags.length!==state.pathProfiles.length||!finite(state.nearestRadius)||state.nearestRadius<0||typeof state.leftHandTraffic!=='boolean'||!signed(common?.sinkIndex)||!vector(common.position)||!vector(common.direction)||!signed(id)||id<0||typeof spawn!=='boolean'||!providers||required.some(key=>typeof providers[key]!=='function'))throw Error('Original car road-entry state and consumers required');
  if(providers.findViableRoad!==undefined&&typeof providers.findViableRoad!=='function')throw Error('Original viable-road consumer required');
+ if(providers.ordinaryDirection!==undefined&&typeof providers.ordinaryDirection!=='function')throw Error('Original ordinary-direction consumer required');
+ if(providers.prepareActor!==undefined&&typeof providers.prepareActor!=='function')throw Error('Original actor-preparation consumer required');
  const actor=providers.getActor(id);
  if(!actor||!finite(actor.laneBias)||!Array.isArray(actor.laneBytes)||actor.laneBytes.length!==3||!actor.laneBytes.every(n=>Number.isInteger(n)&&n>=0&&n<=255))throw Error('Original road-entry car actor required');
  let hit=providers.findViableRoad?providers.findViableRoad(actor,common):nativeCarFindViableRoad(state,actor,common,providers);
@@ -37,9 +41,9 @@ export function nativeInitializeCarRoadEntry(state,common,id,spawn,providers){
  if(styleIndex<0||styleIndex>=state.roadStyles.length)return false;
  const style=state.roadStyles[styleIndex],pathFlags=state.pathFlags[path];
  if(!signed(style?.laneCount)||!finite(style.variation)||!Number.isInteger(pathFlags)||pathFlags<0||pathFlags>255)throw Error('Original road style and path flags required');
- let direction=spawn?nativeCarSpawnDirection(providers.curve(path),parameter,common.position,state.leftHandTraffic):providers.ordinaryDirection(context,id,path,parameter);
+ let direction=spawn?nativeCarSpawnDirection(providers.curve(path),parameter,common.position,state.leftHandTraffic):providers.ordinaryDirection?providers.ordinaryDirection(context,id,path,parameter):nativeCarOrdinaryRoadDirection(state,common,id,path,parameter,context,providers);
  if(![0,1].includes(direction))throw Error('Original admitted road direction required');
- providers.prepareActor(id,-1);
+ if(providers.prepareActor)providers.prepareActor(id,-1);else nativePrepareCarActor(common,id,providers);
  const reference=providers.transactionReference(id),resolved=providers.resolveTransactionReference(reference);
  if(!signed(resolved))throw Error('Original road-entry reference resolution required');
  let lane=0;
