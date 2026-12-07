@@ -11,7 +11,7 @@ import {nativeDispatchTransactionQueue} from '../src/deferred-transaction-dispat
 import {nativeStartCoreTransaction} from '../src/core-transaction-start.js';
 import {nativeStartTransportHandler} from '../src/transport-handler-start.js';
 import {nativeConstructCommonAgent,nativeInitializeCarCommonAgent,nativeResetCommonAgent} from '../src/car-common-initialization.js';
-import {nativePrepareStartingCar} from '../src/car-actor-preparation.js';
+import {nativePrepareStartingCar,nativeReleaseCarRouteReservations} from '../src/car-actor-preparation.js';
 import {nativeResetCarActor} from '../src/car-actor-state.js';
 import {nativeCarAdmissionProperties} from '../src/car-admission-properties.js';
 import {nativeCarShapeInputs,nativeInitializeCarShapeTable} from '../src/car-shape-table.js';
@@ -32,6 +32,7 @@ import {nativeCarQueueRecordView} from '../src/car-queue-record.js';
 import {nativePlanCarRoadStorage} from '../src/vehicle-road-planning.js';
 import {nativeVehicleStepRoadFrame} from '../src/vehicle-road-frame.js';
 import {vehicleOrientationReference,vehicleVerticalFallback} from '../src/native-runtime-constants.js';
+import {nativeVehiclePathSpeedLimit} from '../src/vehicle-speed-lookahead.js';
 const bytes=p=>readFileSync(new URL('../'+p,import.meta.url)),json=p=>JSON.parse(bytes(p));
 const registration=json('assets/rules/worker-registrations.json'),completion=json('assets/rules/home-completion.json'),initial=json('assets/rules/resource-init.json');
 const worker=json('tests/fixtures/native-worker-departure.json'),definitions={format:1,transports:{'66b91bdf':worker.prototype}};
@@ -157,22 +158,37 @@ test('native home completion and workplace registration supply a combined worker
  const admitted=nativeCarQueueRecordView(road.queues[0][0]);nativePrepareCarQueueRecord(step,admitted,0,0,{getActor:id=>actors.get(id),getCommon:id=>handlerState.records.get(id),tryRetire:()=>{throw Error('The genuine route cache must survive normal planning');},requestRemoval:()=>{throw Error('A valid worker route must not be discarded');}});assert.equal(admitted.agentId,record.agentId);
  assert.ok(actor.curveSamples[9]>0);assert.deepEqual(actor.curve[0],handlerState.records.get(record.agentId).position);assert.equal(context.local.get(0xc34ce87f).amount+started.reduce((n,tx)=>n+tx.bins.get(0xc86636f4).amount,0),40,'the real building-to-road transfer preserves all carried workers');
  // Continue THIS carried worker through actual public planning and the raw
- // all-road movement/pose frame. Lower obstruction/destination/lookahead
- // owners are explicitly controlled empty-road inputs for this composition;
- // normal-city ownership of those queries is not implemented by this test.
+ // all-road movement/pose frame. The native obstruction body, destination
+ // guards and complete speed lookahead now query this same controlled road
+ // world. No numeric road-query answers are substituted. Normal-city table
+ // production and journey ownership are not implemented by this test.
  const common=handlerState.records.get(record.agentId),beforePosition=[...common.position],beforeElapsed=common.elapsed,queryCalls=[];
- const publicPlanning={getActor:id=>actors.get(id),getCommon:id=>handlerState.records.get(id),
-  roadObstruction(value,car,lane,path,direction){assert.equal(value.agentId,record.agentId);assert.equal(car,actor);assert.deepEqual([lane,path,direction],[0,0,0]);queryCalls.push('road');return Math.fround(3.4028234663852886e38);},
-  destinationDistance(value,car,owner,path,direction){assert.equal(car,actor);assert.equal(owner,common);assert.deepEqual([path,direction],[0,0]);queryCalls.push('destination');return Math.fround(3.4028234663852886e38);},
-  lookahead(value,car){assert.equal(car,actor);assert.equal(car.targetSpeed,common.maxSpeed,'the original planner stored its genuine speed request before lookahead');queryCalls.push('lookahead');return {speed:Math.fround(3.4028234663852886e38),distance:Math.fround(3.4028234663852886e38)};},
+ const publicPlanning={getActor:id=>actors.get(id),getCommon:id=>handlerState.records.get(id),routeGeometry:geometry,contextForSink:routing.contextForSink,
+  pathSpeedLimit(path,direction,start,end,output){assert.equal(actor.targetSpeed,common.maxSpeed,'the original planner stored its genuine speed request before real lookahead');queryCalls.push('limit');nativeVehiclePathSpeedLimit(movement,path,direction,start,end,output);},
  };
- for(const [path,road]of roads.entries())road.pose={controls:nativeGraphPathCurve(roadGraph,path),handlerIdentity:0x54abdf8c,leftHandTraffic:false,laneWidth:3,laneOffset:-4.5,stoppedTimeLimit:5,orientationReference:vehicleOrientationReference,verticalFallback:vehicleVerticalFallback};
+ // Explicit controlled per-road limit data now flows through complete native
+ // lookahead and the actual interval/key query, rather than a MAX callback.
+ movement.speedLimits=[{key:1,value:2}];assert.ok(common.maxSpeed>2);
+ for(const [path,road]of roads.entries()){road.speedRanges=path===0?[{key:1,start:0,end:1}]:[];road.pose={controls:nativeGraphPathCurve(roadGraph,path),handlerIdentity:0x54abdf8c,leftHandTraffic:false,laneWidth:3,laneOffset:-4.5,stoppedTimeLimit:5,orientationReference:vehicleOrientationReference,verticalFallback:vehicleVerticalFallback};}
  const delta=Math.fround(Math.min(.1,actor.curveSamples[9]/(common.maxSpeed*32)));
- const frame={primary:roads,secondary:movement.secondary,getAgent:id=>actors.get(id),getCommon:publicPlanning.getCommon,context:{},prepare(){for(const [path,road]of roads.entries())for(const direction of[0,1]){for(const raw of road.queues[direction])nativePrepareCarQueueRecord({...step,delta},nativeCarQueueRecordView(raw),path,direction,publicPlanning);nativePlanCarRoadStorage({delta,laneIntervals:movement.laneIntervals},road.queues[direction],path,direction,3,publicPlanning);}},retirement:{attempts:()=>{throw Error('A newly moving worker cannot expire in this bounded entry-curve composition');},drawIndex:()=>{throw Error('No retirement draw expected');},removeAgent:()=>{throw Error('No carried worker can be silently removed');}}};
+ let handoffAttempts=0,routeInitializations=0;
+ const roadEntry={sampleTable:path=>roads[path].samples,getCommon:publicPlanning.getCommon,
+  releaseCurve:()=>{throw Error('Entry flag17 does not release a flag10 turn curve');},chooseLane:()=>{throw Error('Native entry handoff preserves its lane');},shiftRoute:()=>{throw Error('This entry reinitializes its route');},advanceFurther:()=>{throw Error('Bounded entry overflow cannot cross the full remaining road');},
+  exitSpecial(car,value){assert.equal(car,actor);assert.equal(value,common);nativeReleaseCarRouteReservations(car,value,{...routing,notifyRouteChange:()=>{throw Error('Entry movement already released the initial reservations');}});},
+  initRoute(car,value,entry,path,direction,flag){routeInitializations++;assert.equal(car,actor);assert.equal(value,common);return nativeInitializeCarRouteCache(movement,car,value,entry,path,direction,flag,routing);},
+  enqueue(path,direction,entry,car){handoffAttempts++;const target=roads[path].queues[direction],bits=n=>{const b=new DataView(new ArrayBuffer(4));b.setFloat32(0,n,true);return b.getUint32(0,true);},result=nativeVehicleQueueInsertion({records:target,record:[bits(entry.previousParameter),bits(entry.nextParameter),bits(entry.previousLane),bits(entry.nextLane),entry.agentId],flags:car.flags,storedContext:car.backupEntry60,displayContext:common.entryIndex,pathIndex:path,pathFlags:0,contextIndex:-1});assert.deepEqual(result.sceneChanges,[]);car.flags=result.flags;if(result.inserted)target.push(result.record);return result.inserted;},
+ };
+ const frame={primary:roads,secondary:movement.secondary,getAgent:id=>actors.get(id),getCommon:publicPlanning.getCommon,context:{roadEntry},prepare(){for(const [path,road]of roads.entries())for(const direction of[0,1]){for(const raw of road.queues[direction])nativePrepareCarQueueRecord({...step,delta},nativeCarQueueRecordView(raw),path,direction,publicPlanning);nativePlanCarRoadStorage({...movement,delta},road.queues[direction],path,direction,3,publicPlanning);}},retirement:{attempts:()=>{throw Error('A newly moving worker cannot expire in this bounded entry-curve composition');},drawIndex:()=>{throw Error('No retirement draw expected');},removeAgent:()=>{throw Error('No carried worker can be silently removed');}}};
  for(let i=0;i<8;i++){
   nativeVehicleStepRoadFrame(frame,delta);
-  assert.ok(actor.currentSpeed>0);assert.ok(actor.field178>0&&actor.field178<1);assert.equal(actor.flags&0x20000,0x20000);assert.equal(admitted.agentId,record.agentId);
+  assert.ok(actor.currentSpeed>0&&actor.currentSpeed<=2);assert.equal(actor.targetSpeed,2,'actual lookahead reads the controlled road limit before movement');assert.ok(actor.field178>0&&actor.field178<1);assert.equal(actor.flags&0x20000,0x20000);assert.equal(admitted.agentId,record.agentId);
   assert.equal(context.local.get(0xc34ce87f).amount+started.reduce((n,tx)=>n+tx.bins.get(0xc86636f4).amount,0),40);
  }
- assert.notDeepEqual(common.position,beforePosition,'the actual admitted worker advances in world space through native pose commits');assert.ok(common.elapsed>beforeElapsed);assert.deepEqual(queryCalls,Array.from({length:8},()=>['road','destination','lookahead']).flat());assert.equal(pool.transactions.size,7);assert.equal(sourceState.waiting.length,6);
+ assert.notDeepEqual(common.position,beforePosition,'the actual admitted worker advances in world space through native pose commits');assert.ok(common.elapsed>beforeElapsed);assert.deepEqual(queryCalls,Array(8).fill('limit'));assert.equal(pool.transactions.size,7);assert.equal(sourceState.waiting.length,6);
+ let frames=8;
+ while(actor.flags&0x20000){assert.ok(frames++<5000,'native entry movement must finish its genuine sampled curve');nativeVehicleStepRoadFrame(frame,delta);assert.equal(context.local.get(0xc34ce87f).amount+started.reduce((n,tx)=>n+tx.bins.get(0xc86636f4).amount,0),40);}
+ assert.equal(handoffAttempts,1);assert.equal(routeInitializations,1);assert.equal(road.queues[0].length,1,'native duplicate suppression retains the existing same-road record');assert.equal(admitted.agentId,record.agentId);assert.equal(common.queueIdentity,0);assert.ok(admitted.nextParameter>.27&&admitted.nextParameter<1);assert.equal(nativeCarHasUsableRoute(actor),true);assert.deepEqual(actor.reservations,[{key:0,encodedPath:14,amount:1}]);assert.equal(counter.amount,1);assert.equal(actor.resourceBudget,0);assert.equal(pool.transactions.size,7);assert.equal(sourceState.waiting.length,6);
+ // This stops at the real entry->ordinary-road transition. Continuing the
+ // next frame requires actual reservation validation and moving-road
+ // destination traversal; these are not bypassed to claim a complete commute.
 });

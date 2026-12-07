@@ -35,7 +35,7 @@ test('complete public-road planning matches 512 original queue executions includ
 });
 test('raw road storage observes the same native planning effects without copying actor or common state',()=>{for(const[index,row]of source.cases.entries())assert.deepEqual(execute(row.input,true),row.expected,`raw native road planning ${index}`);});
 test('missing real obstruction owners fail instead of producing a clear-road or decorative speed plan',()=>{
- const row=source.cases.find(row=>row.expected.calls.some(call=>call[0]==='road')),v=setup(row.input);delete v.p.roadObstruction;assert.throws(()=>nativePlanCarRoadQueue(v.state,v.r.records,0,v.r.direction,v.r.laneCount,v.p),/road planning consumer required: roadObstruction/);
+ const row=source.cases.find(row=>row.expected.calls.some(call=>call[0]==='road')),v=setup(row.input);delete v.p.roadObstruction;assert.throws(()=>nativePlanCarRoadQueue(v.state,v.r.records,0,v.r.direction,v.r.laneCount,v.p),/road obstruction state required/);
 });
 test('native lane-change admission matches 256 full original calls and preserves the separate local blocker output',()=>{
  assert.equal(source.laneChangeRoutine,'00731dc0');assert.equal(source.laneCases.length,256);

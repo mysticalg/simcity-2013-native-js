@@ -2,10 +2,14 @@ import {nativeVehicleSpeedRequest,nativeVehicleSpeedLimits} from './vehicle-spee
 import {nativeCarQueueRecordView} from './car-queue-record.js';
 import {nativeLaneDistanceAt} from './lane-distance.js';
 import {nativeCarCrossRoadBlocker} from './car-road-clearance.js';
+import {nativeVehicleSpeedLookahead} from './vehicle-speed-lookahead.js';
+import {nativeCarDestinationDistance} from './car-destination-distance.js';
+import {nativeCarRoadObstruction} from './car-road-obstruction.js';
 const f=Math.fround,MAX=f(3.4028234663852886e38),finite=n=>Number.isFinite(n)&&Number.isFinite(f(n)),signed=n=>Number.isInteger(n)&&n>=-0x80000000&&n<=0x7fffffff,word=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff,byte=n=>Number.isInteger(n)&&n>=0&&n<=255;
 const call=(p,key,...args)=>{if(typeof p?.[key]!=='function')throw Error('Original road planning consumer required: '+key);return p[key](...args);};
 function truth(p,key,...args){const result=call(p,key,...args);if(typeof result!=='boolean')throw Error('Original road planning Boolean required: '+key);return result;}
 function distance(p,key,...args){const result=call(p,key,...args);if(!finite(result))throw Error('Original road planning distance required: '+key);return f(result);}
+function roadDistance(state,p,key,...args){return key==='roadObstruction'&&p?.roadObstruction===undefined?nativeCarRoadObstruction(state,...args,p):distance(p,key,...args);}
 function flags(actor,value){actor.flags=value>>>0;}
 function lane(actor,index=2){const value=actor.laneBytes?.[index];if(!byte(value)||(value<<24>>24)<0||(value<<24>>24)>3)throw Error('Original four-lane planning index required');return value<<24>>24;}
 function commonFor(p,id){const value=call(p,'getCommon',id);if(!signed(value?.sinkIndex)||!finite(value.maxSpeed))throw Error('Original road planning common state required');return value;}
@@ -19,7 +23,7 @@ export function nativeTryCarRoadLaneChange(state,record,actor,next,path,directio
  if(actor.flags&0x014277ea)return false;
  if(!Number.isInteger(next)||next<0||next>3||!signed(path)||path<0||![0,1].includes(direction)||!finite(record?.previousParameter)||!signed(record.agentId)||!Array.isArray(scratch)||scratch.length!==4)throw Error('Original lane-change query required');
  const ahead=scratch[next],output={value:-1};if(!signed(ahead?.id)||!finite(ahead.parameter))throw Error('Original neighboring lane scratch record required');
- const stop=ahead.id===-1?distance(p,'roadObstruction',record,actor,next,path,direction,output):distance(p,'followingObstruction',record,actor,ahead.actor,ahead.id,ahead.parameter,path,direction,output);
+ const stop=ahead.id===-1?roadDistance(state,p,'roadObstruction',record,actor,next,path,direction,output):distance(p,'followingObstruction',record,actor,ahead.actor,ahead.id,ahead.parameter,path,direction,output);
  if(stop!==MAX)return false;
  const at=nativeLaneDistanceAt(state?.primary?.[path]?.samples,f(record.previousParameter),direction),budget={value:200};
  const blocker=p?.crossRoadBlocker!==undefined?call(p,'crossRoadBlocker',record.agentId,path,direction,next,at,budget,true):nativeCarCrossRoadBlocker(state,record.agentId,path,direction,next,at,budget,true,p);
@@ -92,10 +96,10 @@ export function nativePlanCarRoadQueue(state,records,path,direction,laneCount,p)
   else{
    if((actor.controlByte&2)&&f(actor.stoppedTime)<10)call(p,'clearStalledCar',actor);
    const ahead=scratch[currentLane],output={get value(){return actor.field1c0;},set value(value){if(!signed(value))throw Error('Original obstruction actor identity required');actor.field1c0=value;}};
-   const obstruction=!(actor.flags&0x400)&&ahead.id!==-1?distance(p,'followingObstruction',record,actor,ahead.actor,ahead.id,ahead.parameter,path,direction,output):distance(p,'roadObstruction',record,actor,currentLane,path,direction,output);
+   const obstruction=!(actor.flags&0x400)&&ahead.id!==-1?distance(p,'followingObstruction',record,actor,ahead.actor,ahead.id,ahead.parameter,path,direction,output):roadDistance(state,p,'roadObstruction',record,actor,currentLane,path,direction,output);
    const pending=f(actor.field188),special=(actor.flags&0x300)&&truth(p,'specialStop',record,actor,path,direction,false)?0:MAX;
    let stop;
-   if(!actor.reservations.length||truth(p,'reservationActive',actor,common,record,path,direction)){stop=distance(p,'destinationDistance',record,actor,common,path,direction);actor.field1a0=stop;}
+   if(!actor.reservations.length||truth(p,'reservationActive',actor,common,record,path,direction)){stop=p?.destinationDistance!==undefined?distance(p,'destinationDistance',record,actor,common,path,direction):nativeCarDestinationDistance(actor);actor.field1a0=stop;}
    else stop=f(actor.currentSpeed)===0?MAX:f(actor.field1a0);
    if(actor.reservations.length&&stop>f(actor.field164))stop=MAX;
    if(obstruction!==MAX&&obstruction<special&&obstruction<pending&&obstruction<stop)obstructed(state,actor,common,record,path,direction,laneCount,scratch,currentLane,obstruction,p);
@@ -105,7 +109,7 @@ export function nativePlanCarRoadQueue(state,records,path,direction,laneCount,p)
    else fallback(state,actor,common,record,path,direction,laneCount,scratch,p);
   }
   Object.assign(actor,nativeVehicleSpeedRequest({flags:actor.flags,currentSpeed:actor.currentSpeed,rate:actor.attribute38,stopDistance:actor.stopDistance174,thresholdDistance:actor.field164,desiredSpeed:common.maxSpeed,delta:state.delta}));
-  const lookahead=call(p,'lookahead',record,actor);if(!finite(lookahead?.speed)||!finite(lookahead.distance))throw Error('Original road speed lookahead required');
+  const lookahead=p?.lookahead!==undefined?call(p,'lookahead',record,actor):nativeVehicleSpeedLookahead(state,record,actor,p);if(!finite(lookahead?.speed)||!finite(lookahead.distance))throw Error('Original road speed lookahead required');
   Object.assign(actor,nativeVehicleSpeedLimits({currentSpeed:actor.currentSpeed,delta:state.delta,rate:actor.attribute38,desiredSpeed:common.maxSpeed,lookaheadSpeed:lookahead.speed,lookaheadDistance:lookahead.distance,storedLimitSpeed:actor.field190,storedLimitDistance:actor.field18c},{flags:actor.flags,targetSpeed:actor.targetSpeed,speedChange:actor.speedChange}));
   if(!(actor.flags&0x400000)){
    const update=side=>{const entry=scratch[side];entry.actor=actor;entry.id=record.agentId;entry.parameter=f(direction===0?Math.min(f(record.previousParameter),entry.limit):Math.max(f(record.previousParameter),entry.limit));};
