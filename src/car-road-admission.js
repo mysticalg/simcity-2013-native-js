@@ -1,4 +1,5 @@
 import {nativePrepareCarActor} from './car-actor-preparation.js';
+import {nativeCarSourceSupportsSink,nativeCarAlternateAdmissionAllowed,nativeCarPrepareSpawnPose,nativeCarAttachToSource} from './car-source-attachment.js';
 const signed=n=>Number.isInteger(n)&&n>=-0x80000000&&n<=0x7fffffff;
 const word=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff;
 const bool=(value)=>{if(typeof value!=='boolean')throw Error('Original car admission predicate required');return value;};
@@ -18,15 +19,16 @@ export function nativeFallbackCarRoadAdmission(common,id,spawn,providers){
  return bool(providers.admitToRoad(id,spawn));
 }
 
-// Complete 0072a570 control/state flow. Derived source attachment, spawn pose,
-// actual road admission and scene consumers remain explicit providers. This
-// connects those operations; missing operations are never treated as success.
+// Complete 0072a570 control/state flow. Original source support, alternate
+// admission, spawn control and attachment control are used by default. Scene
+// geometry/pose consumers remain required; missing work is not success.
 export function nativeAdmitQueuedCar(state,common,id,sourceUnit,providers){
- const required=['retireOverBudget','resolveSourceAttachment','sourceSupportsSink','alternateAdmissionAllowed','prepareSpawnPose','fallbackAdmission','attachToSource','getActor','queueRecords','commitEntryPose','requestRemoval'];
+ const required=['retireOverBudget','resolveSourceAttachment','fallbackAdmission','getActor','queueRecords','commitEntryPose','requestRemoval'];
  if(!word(state?.activeCount)||!word(state.limit2ac)||!word(state.limit2b0)||!Array.isArray(state.entries)||!signed(common?.entryIndex)||!signed(common.sinkIndex)||!signed(common.queueIdentity)||!signed(id)||id<0||!signed(sourceUnit)||sourceUnit< -1||!providers||required.some(key=>typeof providers[key]!=='function'))throw Error('Original queued car admission state and providers required');
  const actorFor=()=>{const actor=providers.getActor(id);if(!word(actor?.flags))throw Error('Original admitted car actor required');return actor;};
  const remove=()=>{providers.requestRemoval(id);return {admitted:false,reason:'removal'};};
  if(providers.prepareActor!==undefined&&typeof providers.prepareActor!=='function')throw Error('Original actor preparation consumer required');
+ for(const key of ['sourceSupportsSink','alternateAdmissionAllowed','prepareSpawnPose','attachToSource'])if(providers[key]!==undefined&&typeof providers[key]!=='function')throw Error('Original source attachment providers required');
  if(providers.prepareActor)providers.prepareActor(id,-1);else nativePrepareCarActor(common,id,providers);
  if((state.activeCount>state.limit2ac||state.activeCount>state.limit2b0)&&bool(providers.retireOverBudget(id)))return {admitted:false,reason:'budget-retired'};
  providers.resolveSourceAttachment(common,id);
@@ -34,8 +36,9 @@ export function nativeAdmitQueuedCar(state,common,id,sourceUnit,providers){
  if(sourceUnit===-1)admitted=bool(providers.fallbackAdmission(id,false));
  else{
   let alternate=false;
-  if(!bool(providers.sourceSupportsSink(sourceUnit,common.sinkIndex,false)))alternate=bool(providers.alternateAdmissionAllowed(id,common.sinkIndex));
-  const spawn=bool(providers.prepareSpawnPose(id));
+  const supports=providers.sourceSupportsSink?providers.sourceSupportsSink(sourceUnit,common.sinkIndex,false):nativeCarSourceSupportsSink(sourceUnit,common.sinkIndex,false,providers);
+  if(!bool(supports))alternate=bool(providers.alternateAdmissionAllowed?providers.alternateAdmissionAllowed(id,common.sinkIndex):nativeCarAlternateAdmissionAllowed(id,common.sinkIndex,providers));
+  const spawn=bool(providers.prepareSpawnPose?providers.prepareSpawnPose(id):nativeCarPrepareSpawnPose(common,id,providers));
   if(alternate){
    admitted=bool(providers.fallbackAdmission(id,spawn));
    if(!admitted)return remove();
@@ -52,7 +55,7 @@ export function nativeAdmitQueuedCar(state,common,id,sourceUnit,providers){
     }
    }
   }else{
-   admitted=bool(providers.attachToSource(id,sourceUnit,-1,true,true,!spawn));
+   admitted=bool(providers.attachToSource?providers.attachToSource(id,sourceUnit,-1,true,true,!spawn):nativeCarAttachToSource(common,id,sourceUnit,-1,1,true,!spawn,providers));
    if(admitted){if(spawn){const actor=actorFor();actor.flags=(actor.flags|2)>>>0;}}
    else admitted=bool(providers.fallbackAdmission(id,false));
   }
