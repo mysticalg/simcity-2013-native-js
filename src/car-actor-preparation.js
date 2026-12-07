@@ -50,7 +50,10 @@ export function nativePrepareCarActor(common,id,providers){
    providers.setSceneEntry(id,entry);common.entryIndex=entry;
   }
  }
- const actor=providers.getActor(id);
+ // This direct native call is 00728e30, not the pure lookup virtual +64.
+ // Keep the existing explicit provider boundary for older compositions.
+ if(providers.getOrCreateActor!==undefined&&typeof providers.getOrCreateActor!=='function')throw Error('Original car get-or-create owner required');
+ const actor=providers.getOrCreateActor?providers.getOrCreateActor(id):providers.getActor(id);
  if(!actor||!word(actor.flags)||!signed(actor.backupEntry60))throw Error('Original prepared car actor required');
  nativeReleaseCarRouteReservations(actor,common,providers);
  if(actor.flags&0x20000000){
