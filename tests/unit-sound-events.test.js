@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {nativeReadUnitSoundAliases,nativeStaticUnitSoundAliases,nativeUnitSoundEventIgnored} from '../src/unit-sound-events.js';
 import {initializeResourceBins} from '../src/resource-init.js';
 import {runUnitRule} from '../src/unit-rules.js';
+import {prepareUnitEvents,emitUnitEvents} from '../src/unit-events.js';
 const bytes=p=>readFileSync(new URL('../'+p,import.meta.url)),json=p=>JSON.parse(bytes(p));
 const source=json('assets/rules/unit-sound-aliases.json'),fixture=json('tests/fixtures/native-unit-sound-events.json');
 const typed=values=>({type:32,flags:0x30,value:values.map(n=>[n,0,0])});
@@ -55,4 +56,11 @@ test('actual arrival sound uses its source map; missing or newly mapped playback
  const result=runUnitRule(rule,context);
  assert.equal(result.ok,true);assert.equal(result.nextRule,'bfb4b8b8');assert.deepEqual(result.events,[]);
  for(const op of rule.scopes.local)assert.equal(context.local.get(op.resource).amount,1);
+});
+test('nonignored original sounds require their own consumer and preserve native failure-table selection',()=>{
+ const event={type:3,flags:0,value:0x4794c855,parameter:0xffffffff},rule={id:'sound-observer-boundary',raw:Array(36).fill(0),successEvents:[event],failureEvents:[]};rule.raw[20]=100;rule.raw[21]=1;rule.raw[24]=0xffffffff;
+ const aliases=new Map(),received=[],context={unitSoundAliases:aliases,dispatchSoundEvent:(event,meta)=>received.push({event,meta})};
+ assert.throws(()=>prepareUnitEvents(rule,true,1,{unitSoundAliases:aliases}),/Unsupported native unit event/);
+ const success=prepareUnitEvents(rule,true,10,context);emitUnitEvents(success,rule,true,10,context);assert.deepEqual(received,[{event,meta:{rule:rule.id,success:true,applied:10}}]);assert.deepEqual(prepareUnitEvents(rule,false,0,context),[]);
+ rule.raw[24]=120;const failure=prepareUnitEvents(rule,false,0,context);emitUnitEvents(failure,rule,false,0,context);assert.deepEqual(received.at(-1),{event,meta:{rule:rule.id,success:false,applied:0}},'006b6440 reads success sounds when the failure offset is present');
 });

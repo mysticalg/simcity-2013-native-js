@@ -7,8 +7,8 @@ const call=(p,key,...args)=>{if(typeof p?.[key]!=='function')throw Error('Origin
 // The native cache is used through row11, then authored continuation replaces
 // route selection. Required temporary curves remain an explicit owner gap.
 export function nativeCarReservedDistance(state,actor,common,record,parameter,targetPath,targetDirection,path,direction,p={}){
- if(!word(actor?.flags)||!finite(actor.currentSpeed)||!finite(actor.field1a0))throw Error('Original reserved-distance actor required');
- if(f(actor.currentSpeed)<=0)return f(actor.field1a0);
+ if(!word(actor?.flags)||!finite(actor.currentSpeed))throw Error('Original reserved-distance actor required');
+ if(f(actor.currentSpeed)<=0){if(!finite(actor.field1a0))throw Error('Original retained reservation distance is unwritten');return f(actor.field1a0);}
  if(!signed(common?.sinkIndex)||!signed(record?.agentId)||record.agentId<0||!finite(record.previousParameter)||!finite(parameter)||!signed(targetPath)||targetPath<0||![0,1].includes(targetDirection)||!signed(path)||path<0||![0,1].includes(direction)||!finite(actor.field16c)||!byte(actor.controlByte))throw Error('Original moving reservation traversal required');
  call(p,'contextForSink',common.sinkIndex,true);
  if(actor.flags&0x400)throw Error('Original reserved-distance special-curve owner required');

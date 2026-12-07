@@ -10,13 +10,13 @@ test('property-view selection matches 168 complete original resolver executions'
  }
 });
 test('the actual construction view is selected before its required state-change receiver runs',()=>{
- const source=JSON.parse(readFileSync(new URL('../assets/rules/residential-create.json',import.meta.url))),selector=0x14e5cde1;
- const base={instance:7,group:0x40e0c100,properties:{}},view={instance:selector,group:0x40e0c100,properties:source.propertyViews['14e5cde1']},calls=[];
- const owner={base,alternateGroup:0,selector:0,current:base,lookup:(instance,group)=>instance===selector&&group===view.group?view:null};
+ const source=JSON.parse(readFileSync(new URL('../assets/rules/residential-create.json',import.meta.url))),selector=0x14e5cde1,profile=source.assets['2c59d37e-e5bc6ecd'];
+ const base=source.graphicsPropertySets[profile.graphicsBase],view=source.graphicsPropertySets['41e1c000:c8a6090b'],calls=[];
+ const owner={base,alternateGroup:0,selector:0,current:base,lookup:(instance,group)=>source.graphicsPropertySets[group.toString(16).padStart(8,'0')+':'+instance.toString(16).padStart(8,'0')]??null};
  const context={unitPropertyView:owner,onPropertyViewChanged:(properties,id)=>calls.push({properties,id,actualSelector:owner.selector})};
  const prepared=prepareUnitPropertyView(source.rules['6f51dacc'],context);assert.equal(owner.selector,0);applyUnitPropertyView(prepared,context);assert.equal(owner.current,view);assert.deepEqual(calls,[{properties:view,id:selector,actualSelector:selector}]);
  applyUnitPropertyView(prepareUnitPropertyView(source.rules['6f51dacc'],context),context);assert.equal(calls.length,1);
- assert.deepEqual(view.properties['08a20f17'].value,[0,1,0]);
+ assert.equal(view.group,0x41e1c000);assert.equal(view.instance,0xc8a6090b);assert.ok(view.properties['00f9efbb']);assert.equal(base.group,0x40a1a10b);
 });
 test('missing original owner or observer receiver rejects a view change before state mutation',()=>{
  const rule={raw:Array(36).fill(0)};rule.raw[30]=0x14e5cde1;

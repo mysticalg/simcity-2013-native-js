@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "sourceReceiptSha256": "2c23d3b370f8cbb4d3a5a61f2337027b428ca1cc75b3d11389935a3c8ade5e52",
+  "sourceExecutableSha256": "4e5f136a7bf58a52c4b97ed9c9a615a118d4a696e13aa8caa6a0a51fd4516d35",
+  "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+  "capturedUTC": "2026-12-07T17:25:30.776483+00:00",
+  "pid": 41784,
+  "motionReceiptSha256": "e9a69c11995f51c8658f284aaf61d94384d7b30dfb379c7afaee50b198e37815",
+  "motionCapturedUTC": "2026-12-07T17:34:47.319507+00:00",
+  "motionPid": 41784,
+  "fields": {
+    "pedestrianActorSourceReference": {
+      "sourceAddress": "00e013c4",
+      "bytes": "ffffffffffffffff",
+      "type": "UInt32",
+      "owner": "00737560"
+    },
+    "pedestrianActorInitialMotion": {
+      "sourceAddress": "00fe5f80",
+      "bytes": "0000000000000000",
+      "type": "Float32",
+      "owner": "00737560"
+    },
+    "pedestrianSceneZeroReference": {
+      "sourceAddress": "00fe5f88",
+      "bytes": "000000000000000000000000",
+      "type": "Float32",
+      "owner": "00737560/0073da40"
+    },
+    "pedestrianLateralWidthSpan": {
+      "sourceAddress": "00fe5f74",
+      "bytes": "cdcc8cbf00000000",
+      "type": "Float32",
+      "owner": "0073fb50"
+    },
+    "pedestrianPoseTangentAxis": {
+      "sourceAddress": "00e01400",
+      "bytes": "00000000000000000000803f",
+      "type": "Float32",
+      "owner": "00741e40"
+    },
+    "pedestrianPoseFallbackTangent": {
+      "sourceAddress": "00e013e8",
+      "bytes": "0000803f0000000000000000",
+      "type": "Float32",
+      "owner": "00741e40"
+    }
+  },
+  "values": {
+    "pedestrianActorSourceReference": [
+      4294967295,
+      4294967295
+    ],
+    "pedestrianActorInitialMotion": [
+      0.0,
+      0.0
+    ],
+    "pedestrianSceneZeroReference": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pedestrianLateralWidthSpan": [
+      -1.100000023841858,
+      0.0
+    ],
+    "pedestrianPoseTangentAxis": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "pedestrianPoseFallbackTangent": [
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  "scope": "Six exact named walker module ranges,60bytes in the separate28byte actor and32byte motion receipts. No heap allocation contents or absent runtime values inferred."
+}

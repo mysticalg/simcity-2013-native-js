@@ -1,9 +1,19 @@
 import {createNativeUnitTree} from './unit-tree.js';
 import {ResourceBins} from './bin-rules.js';
+import {NativeUnitPool} from './native-unit-pool.js';
 const word=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff;
 const lotId=n=>Number.isInteger(n)&&n>=0&&n<=0x7fffffff;
 function savedFlags(value){if(typeof value!=='bigint'||value<0n||value>0xffffffffffffffffn)throw Error('Original unsigned 64-bit unit flags required');return value.toString(16).padStart(16,'0');}
 function restoreFlags(node,row){if('flags'in row){if(typeof row.flags!=='string'||!/^[0-9a-f]{16}$/.test(row.flags))throw Error('Invalid native unit flags snapshot');node.localFlags=BigInt('0x'+row.flags);}}
+const validReference=ref=>ref&&lotId(ref.slot)&&word(ref.stamp);
+function runtimeState(value){
+ if(value?.format!==1||!validReference(value.reference)||!word(value.creationTick)||!word(value.propertySelector)||!['creating','created'].includes(value.phase))throw Error('Invalid native unit runtime snapshot');
+ return {format:1,reference:{slot:value.reference.slot,stamp:value.reference.stamp},creationTick:value.creationTick,phase:value.phase,propertySelector:value.propertySelector};
+}
+function restoreRuntime(node,row){if('runtime'in row)node.runtime=runtimeState(row.runtime);}
+function eventState(value){if(!validReference(value?.unit)||!Number.isInteger(value.slot)||value.slot<0||value.slot>=22)throw Error('Invalid stamped native unit event');return{unit:{slot:value.unit.slot,stamp:value.unit.stamp},slot:value.slot};}
+function uniqueRuntimeReferences(lots){const slots=new Set();for(const tree of lots.values())for(const node of tree.nodes)if(node.runtime!==undefined){const {slot}=runtimeState(node.runtime).reference;if(slots.has(slot))throw Error('Duplicate active native unit runtime slot');slots.add(slot);}}
+function poolReferences(lots,pool){if(pool!==null)for(const tree of lots.values())for(const node of tree.nodes)if(node.runtime!==undefined&&pool.resolve(node.runtime.reference)<0)throw Error('Native Unit runtime reference differs from owned pool');}
 const templates=new WeakMap();
 function templateFor(secondary,resources,asset){
  let byResource=templates.get(secondary);if(!byResource){byResource=new WeakMap();templates.set(secondary,byResource);}
@@ -19,7 +29,7 @@ function instantiate(secondary,resources,asset,saved){
   if(saved&&(row?.id!==node.id||row.asset!==node.asset||!Array.isArray(row.bins)||row.bins.length>65536))throw Error('Native snapshot inventory owner mismatch');
   const entries=row?row.bins:[...node.local.bins].map(([resource,bin])=>[resource,bin.amount,bin.capacity]),seen=new Set(),local=new ResourceBins([],{allowOverCapacity:true});
   for(const bin of entries){if(!Array.isArray(bin)||bin.length!==3||!word(bin[0])||seen.has(bin[0]))throw Error('Invalid native snapshot resource identity');seen.add(bin[0]);local.set(...bin);}
-  const copy={...node,attachment:node.attachment?structuredClone(node.attachment):null,local,connected:[],children:[]};if(row)restoreFlags(copy,row);return copy;
+  const copy={...node,attachment:node.attachment?structuredClone(node.attachment):null,local,connected:[],children:[]};if(row){restoreFlags(copy,row);restoreRuntime(copy,row);}return copy;
  });
  for(const node of template.nodes){nodes[node.id].connected=node.connected.map(other=>nodes[other.id]);nodes[node.id].children=node.children.map(other=>nodes[other.id]);}
  return {root:nodes[template.root.id],nodes};
@@ -28,7 +38,9 @@ function instantiate(secondary,resources,asset,saved){
 // Browser save adapter for owned native inventories, not the original binary
 // save format. Construction alone fires no completion/immigration event.
 export class NativeCityUnits{
- constructor(secondary,resources){this.secondary=secondary;this.resources=resources;this.lots=new Map();}
+ constructor(secondary,resources){this.secondary=secondary;this.resources=resources;this.lots=new Map();this.events=[];this.pool=null;}
+ initializeFreshPool(){if(this.pool!==null||this.lots.size||this.events.length)throw Error('Explicit fresh empty native Unit owner required');this.pool=new NativeUnitPool();return this.pool;}
+ enqueueEvent(reference,slot){if(this.events.length>=100000)throw Error('Native unit event queue bound reached');this.events.push(eventState({unit:reference,slot}));}
  ensure(lot){
   if(!lotId(lot?.id)||typeof lot.asset!=='string')throw Error('Native city lot identity required');
   const existing=this.lots.get(lot.id);
@@ -51,6 +63,8 @@ export class NativeCityUnits{
   this.lots=pending;return retired;
  }
  snapshot(){
+  uniqueRuntimeReferences(this.lots);
+  poolReferences(this.lots,this.pool);
   const baselines=new Map(),describe=node=>({id:node.id,asset:node.asset,bins:[...node.local.bins].map(([resource,bin])=>[resource,bin.amount,bin.capacity])});
   const lots=[...this.lots].map(([lot,tree])=>{
    const template=templateFor(this.secondary,this.resources,tree.asset);
@@ -59,15 +73,19 @@ export class NativeCityUnits{
     const original=template.nodes[node.id].local.bins,bins=[];
     for(const[resource,bin]of node.local.bins){const base=original.get(resource);if(!base||base.amount!==bin.amount||base.capacity!==bin.capacity)bins.push([resource,bin.amount,bin.capacity]);}
     const removed=[...original.keys()].filter(resource=>!node.local.bins.has(resource));
-    return {id:node.id,asset:node.asset,bins,...(removed.length?{removed}:{}),...(node.localFlags!==undefined?{flags:savedFlags(node.localFlags)}:{})};
+    return {id:node.id,asset:node.asset,bins,...(removed.length?{removed}:{}),...(node.localFlags!==undefined?{flags:savedFlags(node.localFlags)}:{}),...(node.runtime!==undefined?{runtime:runtimeState(node.runtime)}:{})};
    })};
   });
   // One self-contained baseline per building type, plus per-instance changes.
   // Keeping the baseline in the save preserves amounts across asset revisions.
-  return {format:2,templates:[...baselines.values()],lots};
+  if(!Array.isArray(this.events)||this.events.length>100000)throw Error('Invalid native unit event queue');
+  return {format:2,templates:[...baselines.values()],lots,...(this.events.length?{events:this.events.map(eventState)}:{}),...(this.pool!==null?{unitPool:this.pool.snapshot()}:{})};
  }
  restore(snapshot,lots){
   if(![1,2].includes(snapshot?.format)||!Array.isArray(snapshot.lots)||snapshot.lots.length>5000||!Array.isArray(lots)||snapshot.lots.length!==lots.length)throw Error('Unsupported native city unit snapshot');
+  if('events'in snapshot&&(!Array.isArray(snapshot.events)||snapshot.events.length>100000))throw Error('Invalid native unit event queue');
+  const events=(snapshot.events??[]).map(eventState);
+  const pool='unitPool'in snapshot?new NativeUnitPool(snapshot.unitPool):null;
   const source=new Map(lots.map(lot=>[lot.id,lot])),pending=new Map();
   if(source.size!==lots.length||lots.some(lot=>!lotId(lot?.id)||typeof lot.asset!=='string'))throw Error('Native snapshot lot ownership mismatch');
   const baselines=new Map();
@@ -90,10 +108,13 @@ export class NativeCityUnits{
     for(const resource of row.removed??[]){if(!word(resource)||seen.has(resource)||!node.local.bins.has(resource))throw Error('Invalid native inventory removal');seen.add(resource);node.local.bins.delete(resource);}
     for(const bin of row.bins){if(!Array.isArray(bin)||bin.length!==3||!word(bin[0])||seen.has(bin[0]))throw Error('Invalid native snapshot resource identity');seen.add(bin[0]);node.local.set(...bin);}
     restoreFlags(node,row);
+    restoreRuntime(node,row);
    }
    pending.set(saved.lot,{asset:saved.asset,...tree});
   }
   // Reject malformed saves before changing any current live inventory.
-  this.lots=pending;return this;
+  uniqueRuntimeReferences(pending);
+  poolReferences(pending,pool);
+  this.lots=pending;this.events=events;this.pool=pool;return this;
  }
 }

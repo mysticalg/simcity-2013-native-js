@@ -1,0 +1,2698 @@
+{
+  "format": 1,
+  "source": {
+    "creationSha256": "a68ddc5491878cae4537b4a7715cf4ed5938843e457a43c095d6ceec129512a6",
+    "package": "SimCity-Scripts_287520926.package"
+  },
+  "resources": [
+    491961918,
+    493973294,
+    586819736,
+    586819737,
+    2680278561,
+    2873757344,
+    3155775488,
+    3428137420,
+    3428137421
+  ],
+  "maps": {
+    "1d52be3e": {
+      "resource": 491961918,
+      "capacity": 65535,
+      "definition": {
+        "07e0ae01": 65535,
+        "07e0ae05": 0,
+        "07e0ae06": [
+          4069451022,
+          0,
+          0
+        ],
+        "07e0ae27": [
+          [
+            2568623963,
+            0,
+            0
+          ],
+          [
+            3384396738,
+            0,
+            0
+          ],
+          [
+            2248101346,
+            0,
+            0
+          ],
+          [
+            314085684,
+            0,
+            0
+          ],
+          [
+            2570543111,
+            0,
+            0
+          ],
+          [
+            3067506087,
+            0,
+            0
+          ],
+          [
+            1131047622,
+            0,
+            0
+          ],
+          [
+            2485020038,
+            0,
+            0
+          ]
+        ],
+        "0812db03": [
+          25746230,
+          0,
+          0
+        ],
+        "0839470b": 1,
+        "0839470c": 0,
+        "08a20f17": [
+          0.10000000149011612,
+          0.699999988079071,
+          0.20000000298023224
+        ],
+        "0af3dac7": [
+          266164780,
+          0,
+          1077946624
+        ],
+        "0e376009": [
+          [
+            2638195321,
+            0,
+            0
+          ]
+        ],
+        "0e376011": [
+          65535.0
+        ],
+        "0e37601f": [
+          4000.0
+        ],
+        "0e37602e": [
+          1.0
+        ],
+        "0e378385": [
+          [
+            3025901460,
+            0,
+            0
+          ]
+        ],
+        "0edeef73": 1
+      }
+    },
+    "1d716f2e": {
+      "resource": 493973294,
+      "capacity": 65535,
+      "definition": {
+        "07e0ae01": 65535,
+        "07e0ae05": 0,
+        "07e0ae06": [
+          1101651198,
+          0,
+          0
+        ],
+        "07e0ae27": [
+          [
+            4231316812,
+            0,
+            0
+          ],
+          [
+            123429034,
+            0,
+            0
+          ],
+          [
+            3867967098,
+            0,
+            0
+          ],
+          [
+            151868664,
+            0,
+            0
+          ],
+          [
+            273690307,
+            0,
+            0
+          ]
+        ],
+        "0839470b": 1,
+        "0839470c": 0,
+        "08a20f17": [
+          0.8999999761581421,
+          0.19599999487400055,
+          0.0860000029206276
+        ],
+        "0af3dac7": [
+          2757229340,
+          0,
+          1077946624
+        ],
+        "0e376009": [
+          [
+            927362047,
+            0,
+            0
+          ]
+        ],
+        "0e376011": [
+          65535.0
+        ],
+        "0e37601f": [
+          26000.0
+        ],
+        "0e37602e": [
+          1.0
+        ],
+        "0e378385": [
+          [
+            3107248251,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "22fa2898": {
+      "resource": 586819736,
+      "capacity": 10,
+      "definition": {
+        "07e0ae01": 10,
+        "07e0ae05": 0,
+        "07e0ae27": [
+          [
+            4266872601,
+            0,
+            0
+          ]
+        ],
+        "0839470b": 1,
+        "0839470c": 0,
+        "08a20f17": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "22fa2899": {
+      "resource": 586819737,
+      "capacity": 10,
+      "definition": {
+        "07e0ae01": 10,
+        "07e0ae05": 0,
+        "07e0ae27": [
+          [
+            4266872600,
+            0,
+            0
+          ]
+        ],
+        "0839470b": 1,
+        "0839470c": 0,
+        "08a20f17": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "9fc1ce21": {
+      "resource": 2680278561,
+      "capacity": 100,
+      "definition": {
+        "07e0ae01": 100,
+        "07e0ae27": [
+          [
+            1718121024,
+            0,
+            0
+          ]
+        ],
+        "0839470b": 1,
+        "0839470c": 0,
+        "08a20f17": [
+          0.6309999823570251,
+          0.36399999260902405,
+          0.21299999952316284
+        ],
+        "0af3dac7": [
+          45876657,
+          0,
+          1077946624
+        ]
+      }
+    },
+    "ab4a0ea0": {
+      "resource": 2873757344,
+      "capacity": 65535,
+      "definition": {
+        "07e0ae01": 65535,
+        "07e0ae05": 0,
+        "07e0ae06": [
+          2873757344,
+          65282544,
+          0
+        ],
+        "0839470b": 1,
+        "0839470c": 0,
+        "08a20f17": [
+          0.30000001192092896,
+          0.20000000298023224,
+          1.0
+        ],
+        "0e376009": [
+          [
+            892474754,
+            0,
+            0
+          ]
+        ],
+        "0e376011": [
+          55000.0
+        ],
+        "0e37601f": [
+          1.0
+        ],
+        "0e37602e": [
+          1.0
+        ],
+        "0e378385": [
+          [
+            2811182363,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "bc195000": {
+      "resource": 3155775488,
+      "capacity": 100,
+      "definition": {
+        "07e0ae01": 100,
+        "07e0ae27": [
+          [
+            2188550833,
+            0,
+            0
+          ]
+        ],
+        "0839470b": 1,
+        "0839470c": 0,
+        "08a20f17": [
+          0.6309999823570251,
+          0.164000004529953,
+          0.11299999803304672
+        ]
+      }
+    },
+    "cc5539cc": {
+      "resource": 3428137420,
+      "capacity": 65000,
+      "definition": {
+        "07e0ae01": 65000,
+        "07e0ae05": 32500,
+        "07e0ae06": [
+          1495457980,
+          0,
+          0
+        ],
+        "0839470b": 1,
+        "0839470c": 0,
+        "08a20f17": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "0af3dac7": [
+          1349356343,
+          0,
+          1077946624
+        ]
+      }
+    },
+    "cc5539cd": {
+      "resource": 3428137421,
+      "capacity": 65000,
+      "definition": {
+        "07e0ae01": 65000,
+        "07e0ae05": 32500,
+        "07e0ae06": [
+          1495457981,
+          0,
+          0
+        ],
+        "0839470b": 1,
+        "0839470c": 0,
+        "08a20f17": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "0af3dac7": [
+          4184531032,
+          0,
+          1077946624
+        ]
+      }
+    }
+  },
+  "assets": {
+    "2c59d37e-e5bc6ecd": {
+      "regions": [
+        [
+          2.0,
+          0
+        ],
+        [
+          4.0,
+          0
+        ],
+        [
+          8.0,
+          0
+        ],
+        [
+          16.0,
+          0
+        ]
+      ],
+      "origins": [
+        {
+          "bundle": null,
+          "changes": [
+            {
+              "slot": 0,
+              "property": "09486fc0",
+              "value": 2.0
+            },
+            {
+              "slot": 1,
+              "property": "09486fc1",
+              "value": 4.0
+            },
+            {
+              "slot": 2,
+              "property": "09486fc2",
+              "value": 8.0
+            },
+            {
+              "slot": 3,
+              "property": "09486fc3",
+              "value": 16.0
+            }
+          ]
+        }
+      ]
+    },
+    "a39164d9-f2c144d4": {
+      "regions": [
+        [
+          2.0,
+          0
+        ],
+        [
+          4.0,
+          0
+        ],
+        [
+          8.0,
+          0
+        ],
+        [
+          16.0,
+          0
+        ]
+      ],
+      "origins": [
+        {
+          "bundle": null,
+          "changes": [
+            {
+              "slot": 0,
+              "property": "09486fc0",
+              "value": 2.0
+            },
+            {
+              "slot": 1,
+              "property": "09486fc1",
+              "value": 4.0
+            },
+            {
+              "slot": 2,
+              "property": "09486fc2",
+              "value": 8.0
+            },
+            {
+              "slot": 3,
+              "property": "09486fc3",
+              "value": 16.0
+            }
+          ]
+        }
+      ]
+    },
+    "00ae26e4-f2c144d4": {
+      "regions": [
+        [
+          2.0,
+          0
+        ],
+        [
+          4.0,
+          0
+        ],
+        [
+          8.0,
+          0
+        ],
+        [
+          16.0,
+          0
+        ]
+      ],
+      "origins": [
+        {
+          "bundle": null,
+          "changes": [
+            {
+              "slot": 0,
+              "property": "09486fc0",
+              "value": 2.0
+            },
+            {
+              "slot": 1,
+              "property": "09486fc1",
+              "value": 4.0
+            },
+            {
+              "slot": 2,
+              "property": "09486fc2",
+              "value": 8.0
+            },
+            {
+              "slot": 3,
+              "property": "09486fc3",
+              "value": 16.0
+            }
+          ]
+        }
+      ]
+    },
+    "eb2880be-6d19c96d": {
+      "regions": [
+        [
+          2.0,
+          0
+        ],
+        [
+          4.0,
+          0
+        ],
+        [
+          8.0,
+          0
+        ],
+        [
+          16.0,
+          0
+        ]
+      ],
+      "origins": [
+        {
+          "bundle": null,
+          "changes": [
+            {
+              "slot": 0,
+              "property": "09486fc0",
+              "value": 2.0
+            },
+            {
+              "slot": 1,
+              "property": "09486fc1",
+              "value": 4.0
+            },
+            {
+              "slot": 2,
+              "property": "09486fc2",
+              "value": 8.0
+            },
+            {
+              "slot": 3,
+              "property": "09486fc3",
+              "value": 16.0
+            }
+          ]
+        }
+      ]
+    },
+    "10daf7bf-c551dc34": {
+      "regions": [
+        [
+          2.0,
+          0
+        ],
+        [
+          4.0,
+          0
+        ],
+        [
+          8.0,
+          0
+        ],
+        [
+          16.0,
+          0
+        ]
+      ],
+      "origins": [
+        {
+          "bundle": null,
+          "changes": [
+            {
+              "slot": 0,
+              "property": "09486fc0",
+              "value": 2.0
+            },
+            {
+              "slot": 1,
+              "property": "09486fc1",
+              "value": 4.0
+            },
+            {
+              "slot": 2,
+              "property": "09486fc2",
+              "value": 8.0
+            },
+            {
+              "slot": 3,
+              "property": "09486fc3",
+              "value": 16.0
+            }
+          ]
+        }
+      ]
+    },
+    "b41ffc03-72af4247": {
+      "regions": [
+        [
+          2.0,
+          0
+        ],
+        [
+          4.0,
+          0
+        ],
+        [
+          8.0,
+          0
+        ],
+        [
+          16.0,
+          0
+        ]
+      ],
+      "origins": [
+        {
+          "bundle": null,
+          "changes": [
+            {
+              "slot": 0,
+              "property": "09486fc0",
+              "value": 2.0
+            },
+            {
+              "slot": 1,
+              "property": "09486fc1",
+              "value": 4.0
+            },
+            {
+              "slot": 2,
+              "property": "09486fc2",
+              "value": 8.0
+            },
+            {
+              "slot": 3,
+              "property": "09486fc3",
+              "value": 16.0
+            }
+          ]
+        }
+      ]
+    },
+    "6826adeb-ab2e1626": {
+      "regions": [
+        [
+          2.0,
+          0
+        ],
+        [
+          4.0,
+          0
+        ],
+        [
+          8.0,
+          0
+        ],
+        [
+          16.0,
+          0
+        ]
+      ],
+      "origins": [
+        {
+          "bundle": null,
+          "changes": [
+            {
+              "slot": 0,
+              "property": "09486fc0",
+              "value": 2.0
+            },
+            {
+              "slot": 1,
+              "property": "09486fc1",
+              "value": 4.0
+            },
+            {
+              "slot": 2,
+              "property": "09486fc2",
+              "value": 8.0
+            },
+            {
+              "slot": 3,
+              "property": "09486fc3",
+              "value": 16.0
+            }
+          ]
+        }
+      ]
+    },
+    "976fb55a-56c56211": {
+      "regions": [
+        [
+          2.0,
+          0
+        ],
+        [
+          4.0,
+          0
+        ],
+        [
+          8.0,
+          0
+        ],
+        [
+          16.0,
+          0
+        ]
+      ],
+      "origins": [
+        {
+          "bundle": null,
+          "changes": [
+            {
+              "slot": 0,
+              "property": "09486fc0",
+              "value": 2.0
+            },
+            {
+              "slot": 1,
+              "property": "09486fc1",
+              "value": 4.0
+            },
+            {
+              "slot": 2,
+              "property": "09486fc2",
+              "value": 8.0
+            },
+            {
+              "slot": 3,
+              "property": "09486fc3",
+              "value": 16.0
+            }
+          ]
+        }
+      ]
+    },
+    "b0e86c9a-926080b8": {
+      "regions": [
+        [
+          2.0,
+          0
+        ],
+        [
+          4.0,
+          0
+        ],
+        [
+          8.0,
+          0
+        ],
+        [
+          16.0,
+          0
+        ]
+      ],
+      "origins": [
+        {
+          "bundle": null,
+          "changes": [
+            {
+              "slot": 0,
+              "property": "09486fc0",
+              "value": 2.0
+            },
+            {
+              "slot": 1,
+              "property": "09486fc1",
+              "value": 4.0
+            },
+            {
+              "slot": 2,
+              "property": "09486fc2",
+              "value": 8.0
+            },
+            {
+              "slot": 3,
+              "property": "09486fc3",
+              "value": 16.0
+            }
+          ]
+        }
+      ]
+    },
+    "38eb937f-b50ac982": {
+      "regions": [
+        [
+          2.0,
+          0
+        ],
+        [
+          4.0,
+          0
+        ],
+        [
+          8.0,
+          0
+        ],
+        [
+          16.0,
+          0
+        ]
+      ],
+      "origins": [
+        {
+          "bundle": null,
+          "changes": [
+            {
+              "slot": 0,
+              "property": "09486fc0",
+              "value": 2.0
+            },
+            {
+              "slot": 1,
+              "property": "09486fc1",
+              "value": 4.0
+            },
+            {
+              "slot": 2,
+              "property": "09486fc2",
+              "value": 8.0
+            },
+            {
+              "slot": 3,
+              "property": "09486fc3",
+              "value": 16.0
+            }
+          ]
+        }
+      ]
+    },
+    "a4a36e91-d760d499": {
+      "regions": [
+        [
+          2.0,
+          0
+        ],
+        [
+          4.0,
+          0
+        ],
+        [
+          8.0,
+          0
+        ],
+        [
+          16.0,
+          0
+        ]
+      ],
+      "origins": [
+        {
+          "bundle": null,
+          "changes": [
+            {
+              "slot": 0,
+              "property": "09486fc0",
+              "value": 2.0
+            },
+            {
+              "slot": 1,
+              "property": "09486fc1",
+              "value": 4.0
+            },
+            {
+              "slot": 2,
+              "property": "09486fc2",
+              "value": 8.0
+            },
+            {
+              "slot": 3,
+              "property": "09486fc3",
+              "value": 16.0
+            }
+          ]
+        }
+      ]
+    },
+    "f4503a31-ebd1b9bb": {
+      "regions": [
+        [
+          2.0,
+          0
+        ],
+        [
+          4.0,
+          0
+        ],
+        [
+          8.0,
+          0
+        ],
+        [
+          16.0,
+          0
+        ]
+      ],
+      "origins": [
+        {
+          "bundle": null,
+          "changes": [
+            {
+              "slot": 0,
+              "property": "09486fc0",
+              "value": 2.0
+            },
+            {
+              "slot": 1,
+              "property": "09486fc1",
+              "value": 4.0
+            },
+            {
+              "slot": 2,
+              "property": "09486fc2",
+              "value": 8.0
+            },
+            {
+              "slot": 3,
+              "property": "09486fc3",
+              "value": 16.0
+            }
+          ]
+        }
+      ]
+    },
+    "963d38ba-3a70ef87": {
+      "regions": [
+        [
+          2.0,
+          0
+        ],
+        [
+          4.0,
+          0
+        ],
+        [
+          8.0,
+          0
+        ],
+        [
+          16.0,
+          0
+        ]
+      ],
+      "origins": [
+        {
+          "bundle": null,
+          "changes": [
+            {
+              "slot": 0,
+              "property": "09486fc0",
+              "value": 2.0
+            },
+            {
+              "slot": 1,
+              "property": "09486fc1",
+              "value": 4.0
+            },
+            {
+              "slot": 2,
+              "property": "09486fc2",
+              "value": 8.0
+            },
+            {
+              "slot": 3,
+              "property": "09486fc3",
+              "value": 16.0
+            }
+          ]
+        }
+      ]
+    },
+    "bb3479f1-5eb99ac6": {
+      "regions": [
+        [
+          2.0,
+          0
+        ],
+        [
+          4.0,
+          0
+        ],
+        [
+          8.0,
+          0
+        ],
+        [
+          16.0,
+          0
+        ]
+      ],
+      "origins": [
+        {
+          "bundle": null,
+          "changes": [
+            {
+              "slot": 0,
+              "property": "09486fc0",
+              "value": 2.0
+            },
+            {
+              "slot": 1,
+              "property": "09486fc1",
+              "value": 4.0
+            },
+            {
+              "slot": 2,
+              "property": "09486fc2",
+              "value": 8.0
+            },
+            {
+              "slot": 3,
+              "property": "09486fc3",
+              "value": 16.0
+            }
+          ]
+        }
+      ]
+    },
+    "76cbabb8-cd1cceab": {
+      "regions": [
+        [
+          2.0,
+          0
+        ],
+        [
+          4.0,
+          0
+        ],
+        [
+          8.0,
+          0
+        ],
+        [
+          16.0,
+          0
+        ]
+      ],
+      "origins": [
+        {
+          "bundle": null,
+          "changes": [
+            {
+              "slot": 0,
+              "property": "09486fc0",
+              "value": 2.0
+            },
+            {
+              "slot": 1,
+              "property": "09486fc1",
+              "value": 4.0
+            },
+            {
+              "slot": 2,
+              "property": "09486fc2",
+              "value": 8.0
+            },
+            {
+              "slot": 3,
+              "property": "09486fc3",
+              "value": 16.0
+            }
+          ]
+        }
+      ]
+    },
+    "0c1d1f92-b64cf554": {
+      "regions": [
+        [
+          2.0,
+          0
+        ],
+        [
+          4.0,
+          0
+        ],
+        [
+          8.0,
+          0
+        ],
+        [
+          16.0,
+          0
+        ]
+      ],
+      "origins": [
+        {
+          "bundle": null,
+          "changes": [
+            {
+              "slot": 0,
+              "property": "09486fc0",
+              "value": 2.0
+            },
+            {
+              "slot": 1,
+              "property": "09486fc1",
+              "value": 4.0
+            },
+            {
+              "slot": 2,
+              "property": "09486fc2",
+              "value": 8.0
+            },
+            {
+              "slot": 3,
+              "property": "09486fc3",
+              "value": 16.0
+            }
+          ]
+        }
+      ]
+    },
+    "bb7ab266-88bd21be": {
+      "regions": [
+        [
+          2.0,
+          0
+        ],
+        [
+          4.0,
+          0
+        ],
+        [
+          8.0,
+          0
+        ],
+        [
+          16.0,
+          0
+        ]
+      ],
+      "origins": [
+        {
+          "bundle": null,
+          "changes": [
+            {
+              "slot": 0,
+              "property": "09486fc0",
+              "value": 2.0
+            },
+            {
+              "slot": 1,
+              "property": "09486fc1",
+              "value": 4.0
+            },
+            {
+              "slot": 2,
+              "property": "09486fc2",
+              "value": 8.0
+            },
+            {
+              "slot": 3,
+              "property": "09486fc3",
+              "value": 16.0
+            }
+          ]
+        }
+      ]
+    },
+    "ad2df44a-f2c144d4": {
+      "regions": [
+        [
+          2.0,
+          0
+        ],
+        [
+          4.0,
+          0
+        ],
+        [
+          8.0,
+          0
+        ],
+        [
+          16.0,
+          0
+        ]
+      ],
+      "origins": [
+        {
+          "bundle": null,
+          "changes": [
+            {
+              "slot": 0,
+              "property": "09486fc0",
+              "value": 2.0
+            },
+            {
+              "slot": 1,
+              "property": "09486fc1",
+              "value": 4.0
+            },
+            {
+              "slot": 2,
+              "property": "09486fc2",
+              "value": 8.0
+            },
+            {
+              "slot": 3,
+              "property": "09486fc3",
+              "value": 16.0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "playArea": [
+    -1024.0,
+    -1024.0,
+    -1024.0,
+    1024.0,
+    1024.0,
+    1024.0
+  ],
+  "bounds": [
+    128,
+    128
+  ],
+  "sites": [
+    {
+      "key": "CapeTrinity:1026",
+      "sourceSha256": "ecb9d0abcab018594547724a044aa51738847d2f16c7de452c71622d3d07e515",
+      "fields": [
+        {
+          "resource": 491961918,
+          "width": 128,
+          "height": 128,
+          "file": "regions/cape-trinity/1026-1d52be3e.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 493973294,
+          "width": 128,
+          "height": 128,
+          "file": "regions/cape-trinity/1026-1d716f2e.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 586819736,
+          "width": 128,
+          "height": 128,
+          "file": "regions/cape-trinity/1026-22fa2898.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 586819737,
+          "width": 128,
+          "height": 128,
+          "file": "regions/cape-trinity/1026-22fa2899.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 2680278561,
+          "width": 128,
+          "height": 128,
+          "file": "regions/cape-trinity/1026-9fc1ce21.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 2873757344,
+          "width": 128,
+          "height": 128,
+          "file": "regions/cape-trinity/1026-ab4a0ea0.i32",
+          "sha256": "03e36cf9c2eb0813db7e7a47510056fce77c8e65c0724671d7c9bac9ce50c8b3",
+          "total": "1593845"
+        },
+        {
+          "resource": 3155775488,
+          "width": 128,
+          "height": 128,
+          "file": "regions/cape-trinity/1026-bc195000.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 3428137420,
+          "width": 128,
+          "height": 128,
+          "file": "regions/cape-trinity/1026-cc5539cc.i32",
+          "sha256": "06835e4dcad366c3f233dc94f4e8f72da9b1f63c68a798940326dc921d2e1d3d",
+          "total": "530382848"
+        },
+        {
+          "resource": 3428137421,
+          "width": 128,
+          "height": 128,
+          "file": "regions/cape-trinity/1026-cc5539cd.i32",
+          "sha256": "06835e4dcad366c3f233dc94f4e8f72da9b1f63c68a798940326dc921d2e1d3d",
+          "total": "530382848"
+        }
+      ]
+    },
+    {
+      "key": "CapeTrinity:1027",
+      "sourceSha256": "09e4db435af69757f3f5972a4a032025fbe1848b10646ef2e1a6c5d7d4bf9278",
+      "fields": [
+        {
+          "resource": 491961918,
+          "width": 128,
+          "height": 128,
+          "file": "regions/cape-trinity/1027-1d52be3e.i32",
+          "sha256": "59be2b32f40dadb84451375c9b9ddcedba8e3d7c755417c60456b29e29fff9aa",
+          "total": "48260790"
+        },
+        {
+          "resource": 493973294,
+          "width": 128,
+          "height": 128,
+          "file": "regions/cape-trinity/1027-1d716f2e.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 586819736,
+          "width": 128,
+          "height": 128,
+          "file": "regions/cape-trinity/1027-22fa2898.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 586819737,
+          "width": 128,
+          "height": 128,
+          "file": "regions/cape-trinity/1027-22fa2899.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 2680278561,
+          "width": 128,
+          "height": 128,
+          "file": "regions/cape-trinity/1027-9fc1ce21.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 2873757344,
+          "width": 128,
+          "height": 128,
+          "file": "regions/cape-trinity/1027-ab4a0ea0.i32",
+          "sha256": "7ed7387e4e83b4f8da365abb026b530cd31f5ed6467d05ae321fb8fe0f8a176a",
+          "total": "434899"
+        },
+        {
+          "resource": 3155775488,
+          "width": 128,
+          "height": 128,
+          "file": "regions/cape-trinity/1027-bc195000.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 3428137420,
+          "width": 128,
+          "height": 128,
+          "file": "regions/cape-trinity/1027-cc5539cc.i32",
+          "sha256": "06835e4dcad366c3f233dc94f4e8f72da9b1f63c68a798940326dc921d2e1d3d",
+          "total": "530382848"
+        },
+        {
+          "resource": 3428137421,
+          "width": 128,
+          "height": 128,
+          "file": "regions/cape-trinity/1027-cc5539cd.i32",
+          "sha256": "06835e4dcad366c3f233dc94f4e8f72da9b1f63c68a798940326dc921d2e1d3d",
+          "total": "530382848"
+        }
+      ]
+    },
+    {
+      "key": "CapeTrinity:1028",
+      "sourceSha256": "f7b17a096d816f03fe48cb679cf6efd421210319661f4c2ab11c0e50100f6fdb",
+      "fields": [
+        {
+          "resource": 491961918,
+          "width": 128,
+          "height": 128,
+          "file": "regions/cape-trinity/1028-1d52be3e.i32",
+          "sha256": "05371650f5860f4f6d44532898255191a4cdac818150c021677e26ff93e17cc9",
+          "total": "119423531"
+        },
+        {
+          "resource": 493973294,
+          "width": 128,
+          "height": 128,
+          "file": "regions/cape-trinity/1028-1d716f2e.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 586819736,
+          "width": 128,
+          "height": 128,
+          "file": "regions/cape-trinity/1028-22fa2898.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 586819737,
+          "width": 128,
+          "height": 128,
+          "file": "regions/cape-trinity/1028-22fa2899.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 2680278561,
+          "width": 128,
+          "height": 128,
+          "file": "regions/cape-trinity/1028-9fc1ce21.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 2873757344,
+          "width": 128,
+          "height": 128,
+          "file": "regions/cape-trinity/1028-ab4a0ea0.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 3155775488,
+          "width": 128,
+          "height": 128,
+          "file": "regions/cape-trinity/1028-bc195000.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 3428137420,
+          "width": 128,
+          "height": 128,
+          "file": "regions/cape-trinity/1028-cc5539cc.i32",
+          "sha256": "06835e4dcad366c3f233dc94f4e8f72da9b1f63c68a798940326dc921d2e1d3d",
+          "total": "530382848"
+        },
+        {
+          "resource": 3428137421,
+          "width": 128,
+          "height": 128,
+          "file": "regions/cape-trinity/1028-cc5539cd.i32",
+          "sha256": "06835e4dcad366c3f233dc94f4e8f72da9b1f63c68a798940326dc921d2e1d3d",
+          "total": "530382848"
+        }
+      ]
+    },
+    {
+      "key": "TwinCities:1026",
+      "sourceSha256": "f4c558370616ad24209598b743db77b88680c31a9ad4bb08852e153e1af0f16e",
+      "fields": [
+        {
+          "resource": 491961918,
+          "width": 128,
+          "height": 128,
+          "file": "regions/sunrunner-bay/1026-1d52be3e.i32",
+          "sha256": "114138824d177287ed9038037d2857f261a940b955dd48e63c4f5dd14d22c8b9",
+          "total": "168518554"
+        },
+        {
+          "resource": 493973294,
+          "width": 128,
+          "height": 128,
+          "file": "regions/sunrunner-bay/1026-1d716f2e.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 586819736,
+          "width": 128,
+          "height": 128,
+          "file": "regions/sunrunner-bay/1026-22fa2898.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 586819737,
+          "width": 128,
+          "height": 128,
+          "file": "regions/sunrunner-bay/1026-22fa2899.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 2680278561,
+          "width": 128,
+          "height": 128,
+          "file": "regions/sunrunner-bay/1026-9fc1ce21.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 2873757344,
+          "width": 128,
+          "height": 128,
+          "file": "regions/sunrunner-bay/1026-ab4a0ea0.i32",
+          "sha256": "6eabc307114a54a86122df07445ceec1ed9b917c13257d3a5d0014a1f025b1de",
+          "total": "3440796"
+        },
+        {
+          "resource": 3155775488,
+          "width": 128,
+          "height": 128,
+          "file": "regions/sunrunner-bay/1026-bc195000.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 3428137420,
+          "width": 128,
+          "height": 128,
+          "file": "regions/sunrunner-bay/1026-cc5539cc.i32",
+          "sha256": "06835e4dcad366c3f233dc94f4e8f72da9b1f63c68a798940326dc921d2e1d3d",
+          "total": "530382848"
+        },
+        {
+          "resource": 3428137421,
+          "width": 128,
+          "height": 128,
+          "file": "regions/sunrunner-bay/1026-cc5539cd.i32",
+          "sha256": "06835e4dcad366c3f233dc94f4e8f72da9b1f63c68a798940326dc921d2e1d3d",
+          "total": "530382848"
+        }
+      ]
+    },
+    {
+      "key": "TwinCities:1027",
+      "sourceSha256": "70c5bbf730ff4dcfb2903743c360ac3a5ca876d8e48e6274e26f546db8a0178c",
+      "fields": [
+        {
+          "resource": 491961918,
+          "width": 128,
+          "height": 128,
+          "file": "regions/sunrunner-bay/1027-1d52be3e.i32",
+          "sha256": "ec815d4df0c03d85ce8ce580e4e2a519e2dc5e0cc9d1aedcb45937ddcfaef15d",
+          "total": "271485183"
+        },
+        {
+          "resource": 493973294,
+          "width": 128,
+          "height": 128,
+          "file": "regions/sunrunner-bay/1027-1d716f2e.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 586819736,
+          "width": 128,
+          "height": 128,
+          "file": "regions/sunrunner-bay/1027-22fa2898.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 586819737,
+          "width": 128,
+          "height": 128,
+          "file": "regions/sunrunner-bay/1027-22fa2899.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 2680278561,
+          "width": 128,
+          "height": 128,
+          "file": "regions/sunrunner-bay/1027-9fc1ce21.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 2873757344,
+          "width": 128,
+          "height": 128,
+          "file": "regions/sunrunner-bay/1027-ab4a0ea0.i32",
+          "sha256": "bc56eed144f14cc56017811c8a8ade310657cab9f6fd0d3242881e8fd8b75020",
+          "total": "308208"
+        },
+        {
+          "resource": 3155775488,
+          "width": 128,
+          "height": 128,
+          "file": "regions/sunrunner-bay/1027-bc195000.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 3428137420,
+          "width": 128,
+          "height": 128,
+          "file": "regions/sunrunner-bay/1027-cc5539cc.i32",
+          "sha256": "06835e4dcad366c3f233dc94f4e8f72da9b1f63c68a798940326dc921d2e1d3d",
+          "total": "530382848"
+        },
+        {
+          "resource": 3428137421,
+          "width": 128,
+          "height": 128,
+          "file": "regions/sunrunner-bay/1027-cc5539cd.i32",
+          "sha256": "06835e4dcad366c3f233dc94f4e8f72da9b1f63c68a798940326dc921d2e1d3d",
+          "total": "530382848"
+        }
+      ]
+    },
+    {
+      "key": "Confluence:1026",
+      "sourceSha256": "8919ca57688a55085f5df38497bd207985daf0e96dc4015bbd3f3570f70d74ae",
+      "fields": [
+        {
+          "resource": 491961918,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1026-1d52be3e.i32",
+          "sha256": "17966aa09ea1340b5001914731dedf2a9961edfd34a0550eaa0afc3713a24d7b",
+          "total": "614396759"
+        },
+        {
+          "resource": 493973294,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1026-1d716f2e.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 586819736,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1026-22fa2898.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 586819737,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1026-22fa2899.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 2680278561,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1026-9fc1ce21.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 2873757344,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1026-ab4a0ea0.i32",
+          "sha256": "6e242420ea1e01d038ff74422a5da22acad5026229655b53adbc865db2398bcf",
+          "total": "423017"
+        },
+        {
+          "resource": 3155775488,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1026-bc195000.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 3428137420,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1026-cc5539cc.i32",
+          "sha256": "06835e4dcad366c3f233dc94f4e8f72da9b1f63c68a798940326dc921d2e1d3d",
+          "total": "530382848"
+        },
+        {
+          "resource": 3428137421,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1026-cc5539cd.i32",
+          "sha256": "06835e4dcad366c3f233dc94f4e8f72da9b1f63c68a798940326dc921d2e1d3d",
+          "total": "530382848"
+        }
+      ]
+    },
+    {
+      "key": "Confluence:1027",
+      "sourceSha256": "27b71ad959942a040f23470df2d9239199d3bcc863d376a334a3f51828d5d930",
+      "fields": [
+        {
+          "resource": 491961918,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1027-1d52be3e.i32",
+          "sha256": "37f4791f1004601c3aa147b69db5c17348a41dc641087049a9a0b690a6a4e970",
+          "total": "222185866"
+        },
+        {
+          "resource": 493973294,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1027-1d716f2e.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 586819736,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1027-22fa2898.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 586819737,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1027-22fa2899.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 2680278561,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1027-9fc1ce21.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 2873757344,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1027-ab4a0ea0.i32",
+          "sha256": "2f502e214a03b5a51e4064b3619f76509e318e6cceec2238cc44e21ee89170d0",
+          "total": "2862212"
+        },
+        {
+          "resource": 3155775488,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1027-bc195000.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 3428137420,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1027-cc5539cc.i32",
+          "sha256": "06835e4dcad366c3f233dc94f4e8f72da9b1f63c68a798940326dc921d2e1d3d",
+          "total": "530382848"
+        },
+        {
+          "resource": 3428137421,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1027-cc5539cd.i32",
+          "sha256": "06835e4dcad366c3f233dc94f4e8f72da9b1f63c68a798940326dc921d2e1d3d",
+          "total": "530382848"
+        }
+      ]
+    },
+    {
+      "key": "Confluence:1028",
+      "sourceSha256": "e359b118323b884d742d8270303da22c6e2541f0a268619b6802c7fae5bc3c90",
+      "fields": [
+        {
+          "resource": 491961918,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1028-1d52be3e.i32",
+          "sha256": "b3f0ad48b9b69d9b6d5a589fa5cd81c45098663d05a9c9900adee91b0134023f",
+          "total": "293675107"
+        },
+        {
+          "resource": 493973294,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1028-1d716f2e.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 586819736,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1028-22fa2898.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 586819737,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1028-22fa2899.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 2680278561,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1028-9fc1ce21.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 2873757344,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1028-ab4a0ea0.i32",
+          "sha256": "ed9dc835b3121a03ad94b795a39a280cda8e5db0992b32c62839f03e5b7ae2be",
+          "total": "1319768"
+        },
+        {
+          "resource": 3155775488,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1028-bc195000.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 3428137420,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1028-cc5539cc.i32",
+          "sha256": "06835e4dcad366c3f233dc94f4e8f72da9b1f63c68a798940326dc921d2e1d3d",
+          "total": "530382848"
+        },
+        {
+          "resource": 3428137421,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1028-cc5539cd.i32",
+          "sha256": "06835e4dcad366c3f233dc94f4e8f72da9b1f63c68a798940326dc921d2e1d3d",
+          "total": "530382848"
+        }
+      ]
+    },
+    {
+      "key": "Confluence:1029",
+      "sourceSha256": "724ee0e09e479d9d78268fb58fdfc2c3511b57dab3b9671843d19a79c7dfbc25",
+      "fields": [
+        {
+          "resource": 491961918,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1029-1d52be3e.i32",
+          "sha256": "865dd8d0060beb078ca6167c13f37212a18e19ff110927fd68cde29987696b43",
+          "total": "674085715"
+        },
+        {
+          "resource": 493973294,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1029-1d716f2e.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 586819736,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1029-22fa2898.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 586819737,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1029-22fa2899.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 2680278561,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1029-9fc1ce21.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 2873757344,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1029-ab4a0ea0.i32",
+          "sha256": "0ee4ff9d1870b2beabb04782ac7d4e72e0e113fe799a5683a4c844734704d08a",
+          "total": "562963"
+        },
+        {
+          "resource": 3155775488,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1029-bc195000.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 3428137420,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1029-cc5539cc.i32",
+          "sha256": "06835e4dcad366c3f233dc94f4e8f72da9b1f63c68a798940326dc921d2e1d3d",
+          "total": "530382848"
+        },
+        {
+          "resource": 3428137421,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1029-cc5539cd.i32",
+          "sha256": "06835e4dcad366c3f233dc94f4e8f72da9b1f63c68a798940326dc921d2e1d3d",
+          "total": "530382848"
+        }
+      ]
+    },
+    {
+      "key": "Confluence:1030",
+      "sourceSha256": "13e37f612eb18104d7e26b044536fbcae1762715466149c09f8c033ce55d6181",
+      "fields": [
+        {
+          "resource": 491961918,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1030-1d52be3e.i32",
+          "sha256": "27e8686c41cf185a307d7e2de629f506dfece093d4926be1da3d02481b9ec4d0",
+          "total": "319739986"
+        },
+        {
+          "resource": 493973294,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1030-1d716f2e.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 586819736,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1030-22fa2898.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 586819737,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1030-22fa2899.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 2680278561,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1030-9fc1ce21.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 2873757344,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1030-ab4a0ea0.i32",
+          "sha256": "4c5980c8510294ee16736b28cc311fd32c65c79f347d20f645645a086ad78f03",
+          "total": "2141755"
+        },
+        {
+          "resource": 3155775488,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1030-bc195000.i32",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "total": "0"
+        },
+        {
+          "resource": 3428137420,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1030-cc5539cc.i32",
+          "sha256": "06835e4dcad366c3f233dc94f4e8f72da9b1f63c68a798940326dc921d2e1d3d",
+          "total": "530382848"
+        },
+        {
+          "resource": 3428137421,
+          "width": 128,
+          "height": 128,
+          "file": "regions/whitewater-valley/1030-cc5539cd.i32",
+          "sha256": "06835e4dcad366c3f233dc94f4e8f72da9b1f63c68a798940326dc921d2e1d3d",
+          "total": "530382848"
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "00b1b104:40e0c200:1d52be3e": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "bebf8de056a0e8f7eba19edafd7b0a63dcdfe8c82f72666969bed7ea8a326427"
+    },
+    "00b1b104:40e0c200:1d716f2e": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "2fe4d785c4ff8f86639b2e5d833f329df97f64d6b3b08aeaa38fababc495e64d"
+    },
+    "00b1b104:40e0c200:22fa2898": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "f8305295003126bc29743fe706339269ebce0a4e73a6199993a3bb9b4677e1c9"
+    },
+    "00b1b104:40e0c200:22fa2899": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "ccbdc74bda3e98ff6740ba8749e7dd680e8f85a0b7d34f861636a474d9ab0517"
+    },
+    "00b1b104:40e0c200:9fc1ce21": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "dddaa8447079def233822b0b08bee92d6ab56a6f53a19cf5ecc19d480939b61e"
+    },
+    "00b1b104:40e0c200:ab4a0ea0": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "b5cd13e3ad0ed08f58b9b48d34f12959e72c6f477370f319b28e1e4236c14f6f"
+    },
+    "00b1b104:40e0c200:bc195000": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "ac3c7c289e676fd79094b108251f62120a10b7c6be36a1404ab6e421f2fc2a3c"
+    },
+    "00b1b104:40e0c200:cc5539cc": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "b1543df7b517a7065bb653441d444704ebfd505f3a143fb565d651c44462866b"
+    },
+    "00b1b104:40e0c200:cc5539cd": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "2d221aaf023cdbefc4d66b050b8aa859ff4dafdb927632fdeeb0456f06917767"
+    },
+    "00b1b104:48e0c000:593b61d2": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    "00b1b104:48e0c000:9ec474ff": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "330335291c340d0cf5ec6d38c308f8d4dfb84a0979a942defeeccc043087fbf2"
+    },
+    "00b1b104:48e0c000:6cf46e2f": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "d5547c8fe5f5810033174930eeb2fa67f556f4aa2df9dba79002a28ce9b42455"
+    },
+    "00b1b104:48e0c000:a8210868": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "48bd8a19fcf8f3a39e7ecbe79d8392ffd141e7a0082e7f28e163cce1e4f27fe1"
+    },
+    "00b1b104:48e0c000:ec561808": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "17f2fdbd9762a85262d741f976a116064492cc81f7750af4f98acd4758ddeb39"
+    },
+    "00b1b104:48e0c000:2bd0e3b2": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "1c55c07cd7839bc25e6b384d8859458c533aa0b35e712419659c8c4394c41992"
+    },
+    "00b1b104:40e0c000:2c59d37e": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "b4805b83e9ebaa2af3bbc4c8d31d6da08452a27120d9e6a69c22e1154c6b5e24"
+    },
+    "00b1b104:40e0c700:1b26b735": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "aa3f2ad88a66edea899d83fc787c6766dda562cf28782b0cd42ef809ac40c854"
+    },
+    "00b1b104:40e0c700:5c74d18b": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "3d2bcc20df3c03a4f0af34f324ff448a710bab7af232c93ec1a4c24e8412e332"
+    },
+    "00b1b104:40e0c700:a5b9d272": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "ff0dd54b5d8d007472d3c6f09ca3ec35235c337db06a16947fc6ba55c631b796"
+    },
+    "00b1b104:40e0c700:182d2924": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "456f7ed16815b6e9d9c6b40f11f0e69a32000086bb78ad098ab57d4cc3323386"
+    },
+    "00b1b104:40e0c700:9def44fb": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "0e6e9451fa7512ef27a75be7ec1370a1b5beaa539ec4f7be4348c5387cc155c4"
+    },
+    "00b1b104:40e0c700:37486456": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "8eea6b5a8d60becd1a0bcfb0ea9080f4de74984ff37979c2babbf01ebcccd2c9"
+    },
+    "00b1b104:40e0c700:19e5db54": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "cd5dfd2778affd6b47705d8692baa60f61048a76f581df63d0b746add683ac92"
+    },
+    "00b1b104:40e0c700:d6068bea": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "f6d79f635d5ca8d9b83fa4f5699853b9b52e9c85ecd52c235b82af1b428cfbbc"
+    },
+    "00b1b104:40e0c700:25b8d610": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "bc48523ddeee0d6d6088aacbbda76395da88077a8c94a59377922aee6c933b37"
+    },
+    "00b1b104:40e0c700:d7c62954": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "8fbed01b0e2234a2092a1845a778ff899c8f7fab95a079b006173599e3500a5d"
+    },
+    "00b1b104:40e0c700:0059fa5c": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "86a94b0b7bcaa526de8f744c6d4948357ea0905dd66084fc942ce2e6ccefd74f"
+    },
+    "00b1b104:40e0c700:4e9d550d": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "a208e28af30790206d29ffb79c18d7db9711cba9099eb68ab81e16b32af745de"
+    },
+    "00b1b104:40e0c700:5f7f56ca": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "a00b411539f65f5362c1cdcc9a91a1115ca6488831c0c9f9a4abea4ef5707f6e"
+    },
+    "00b1b104:40e0c700:44f5cf6c": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "d3579b1155ee5df7a5e2f0185a04dfe73d8b9fece779682f4086b6a17226b0cd"
+    },
+    "00b1b104:40e0c700:0d19711a": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "93ba16cac79e0ba2e5dc08344dca8bf5bd4207cdb592d3f7dd8e89fc14c2a679"
+    },
+    "00b1b104:40e0c700:cde7d1e2": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "607599f4e22d6915d5125f8695d86d8696cfa1b1a8942d6c996b72d850444863"
+    },
+    "00b1b104:40e0c700:7f04e974": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "8798332ad4b1b7d140d39120df74068b6b10130b58349f8b94344bc15da26765"
+    },
+    "00b1b104:40e0c700:8ba6d35d": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "ab49059339b61ab06dec4889cc750bf0b95e29d16ef027348f792e26d3e664ee"
+    },
+    "00b1b104:40e0c700:871a42d3": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "9636c2e9a1590ed549fe7ec84ccb11a5874338fa318ed727a7997165acd99634"
+    },
+    "00b1b104:40e0c700:f90c8a94": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "e42db0cca057c4a0262e2a643b32086d2879fd1c42c796b81e2931d48cc4e094"
+    },
+    "00b1b104:40e0c700:1418571b": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "5d041b55b779274b8ce3a8da5a8d2b2f96ec0fb76c701ff50cd9f4eddbe35eb0"
+    },
+    "00b1b104:40e0c700:e447343a": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "bbbeeb3a81231ba30a0ec8021f620d01154b6c90f9941f4f0d1dd0e1724eda4d"
+    },
+    "00b1b104:40e0c700:d0e7979f": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "3cfffb01f86bac0bc754eeb91a4e6883c05d710dda616144d7f1d0fb9043b299"
+    },
+    "00b1b104:40e0c700:323a4cf2": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "d3571c471f4426ec71496f347bd474300d89f5f2c85b6139da6865251596bc49"
+    },
+    "00b1b104:40e0c700:17c6224c": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "adaedea715fb20a472e1a56d33b328621152b27e1583915e18cb8358479c5cd2"
+    },
+    "00b1b104:40e0c700:11d271cd": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "4a607113243222d913ea33ec2029fbfad3fefc7f16b1973ff2bd682049354524"
+    },
+    "00b1b104:40e0c700:f6d2ad0a": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "91f7c0036f74e732c30ad9f74162cec97b76c38fd59d33e7a7004160d20c816c"
+    },
+    "00b1b104:40e0c700:2a6c9775": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "9199b40fbbb99b2b9b7cc346fcf76c316168c3535916eebcc7fb66b743537e00"
+    },
+    "00b1b104:40e0c700:ee31e6b8": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "224888844ccfeac4e0b3fcf616a13433741c402b9c47a3947dc7756194527430"
+    },
+    "00b1b104:40e0c700:4a42f50e": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "b1849e34e7cacf57058fbdb16bebf8c56c0ef6276c6d70b2ed243d3c03b26205"
+    },
+    "00b1b104:40e0c700:a5764847": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "ee481d80d7f82995a46e761145e9a0ef82100e88aa5dd9ab694014a2e1d4e7b4"
+    },
+    "00b1b104:40e0c700:bc4714b3": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    "00b1b104:40e0c700:e460354f": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    "00b1b104:40e0c700:e7690450": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "06992874d9c3027c30a27c0eadd1185ebb1277298fb11e58170029bae2c87d6b"
+    },
+    "00b1b104:40e0c700:16761677": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "a536f48ffc3cb65846d90de854f075626a377013df99e9eef56ddb972ed08dd2"
+    },
+    "00b1b104:40e0c700:d4c30c02": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "e5b0271bcc41091b4268ffa8dd3f0211876c6654e03aed517f73ca8d537b0e1d"
+    },
+    "00b1b104:40e0c700:c458af1d": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "ff4085264283a32db754e8b13a3d9665dd0c307ff595b6b246339c3529640529"
+    },
+    "00b1b104:40e0c700:73782b22": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "03a153099b17fb9929fcb4f2d2437f1aa86540aaf53c81aa247a4d94adc69114"
+    },
+    "00b1b104:40e0c700:568ccca3": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "9fe436dbc221f23c44dd8afb319cbdc06e7d05c9abe3d0eab9ec38edcb01254e"
+    },
+    "00b1b104:40e0c700:cc2a40b6": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "2a81ba03b1188334ce0b75f3eac605cb99b12ad6aef575a684915cfce74c6cde"
+    },
+    "00b1b104:40e0c700:e64841c9": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "fef6ccf4aea8ab7907d1f8c87ed82be42077f75319a337ffc7bd4a5cd7716872"
+    },
+    "00b1b104:40e0c700:7c37af27": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "78214f34124329a970010b3d529f6f882cb0b81aec0d10210c3bcfa1bb4d68e7"
+    },
+    "00b1b104:40e0c700:4e7d5743": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "96673031e0f10a6c4959e7c8886ac7f177f7323bbff8bee9f9319cfe7ff0191f"
+    },
+    "00b1b104:40e0c700:bac96038": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    "00b1b104:40e0c700:3b7284ab": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "d3e2bd7ee663f53b85af79cac61b09e1d459920c36922df8f641f924b4f518fc"
+    },
+    "00b1b104:40e0c700:c0e27bd4": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "1ece46e820074e1931d20aaa59f6813ef2562705ee0011b039fd5efeff2f7dd4"
+    },
+    "00b1b104:40e0c700:ee66978f": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "ae9d850522b81f0b41dbe9751bf540e60638c5ca706ce2fde7b178c682e08a05"
+    },
+    "00b1b104:40e0c700:b9953318": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "be11a8f139fd0297479379b2b6542f34d4f2e5cc41f0d8fc82170927fe02ea77"
+    },
+    "00b1b104:40e0c700:999f8485": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "c161de21b470ef65fe20b65cfb9cef23ec688d76fddd45df227ca4cc7baec8ef"
+    },
+    "00b1b104:40e0c700:5d5ef1fe": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "42144f6f94764bff3a1b27094c1bc81cef36b8820b9467b04a5a95e0b34f2324"
+    },
+    "00b1b104:40e0c700:a3f554bd": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "f4eab2b8f63531924721a3b76603b12d1e2e9d8b8917d77397cc35770df6aea6"
+    },
+    "00b1b104:40e0c700:e2381695": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "895f6bd159986df6f63cf7f6d5cefd4b4d7fcce4ff5b3f154c0e0873c72ed36c"
+    },
+    "00b1b104:40e0c700:927c3f78": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "6fe94e71191235b1369a79df654732a5cedd182f7e9a40e088ed0a3ac50390e1"
+    },
+    "00b1b104:40e0c700:cc2b572f": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "6fd4c1600a5720184860480b2d912ff5e7bae2ac831974193a13c6595a3025d8"
+    },
+    "00b1b104:48e0c000:2bd3221d": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "ac6e0b807f0587bbbe694b709120676c6b7898fd6ef3bef6dcb38ffdf17575b6"
+    },
+    "00b1b104:40e0c000:a39164d9": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "5911d7dd87ad37b11518135bb6230277ee3fd13ca0050a2081d20177b7d5a352"
+    },
+    "00b1b104:40e0c700:614247c7": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    "00b1b104:40e0c700:ee66978c": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "98d92780fbbc55cc068cc42a045f576e1277d55ee8fdff59712fa9dd69316284"
+    },
+    "00b1b104:40e0c700:42d1d85b": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "adf1b5f4d9b14e276bf63d0e278601ca50afa244d51593c67dd5925cc032313d"
+    },
+    "00b1b104:40e0c700:999f8486": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "0c1365196c19e24ddefd5cfe0b66a5e6345c39fbf70e4d18ac6007809169335d"
+    },
+    "00b1b104:40e0c700:5d5ef1fd": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "dd1a662a6aa279b0fad94005ad5d4e756448c7666312c9c8e7eedaa6675db93a"
+    },
+    "00b1b104:40e0c700:631f8b10": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "c10a12bc11cd8889cdb94112f6594e549c2d6277cd5e9323412475bac91b7d6c"
+    },
+    "00b1b104:40e0c700:e2381696": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "c6d23a48b8f0000e69d931b58b7ac6a46f485087ab581539a0306a19aec26f47"
+    },
+    "00b1b104:40e0c700:927c3f7b": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "311f78f92b4b526204f7713bae3d67d310c0e8166beb154b39fafba8e4864ca2"
+    },
+    "00b1b104:40e0c700:cc2b572c": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "4bd327f1c418a59118f03555b7d8fc6f5fb6bfd6f1716b17917b0fd381bacd16"
+    },
+    "00b1b104:40e0c000:00ae26e4": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "78c7c3d0542e54762f8a8525c5dff2aff7c80ed98833c79f1f4f017810581299"
+    },
+    "00b1b104:40e0c700:cadbb0ff": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "919d621eedd887103ee7e30a14181956a3ad0b94097688593c5c72f4434652af"
+    },
+    "00b1b104:40e0c000:eb2880be": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "9afc0c1f311097b790d1083c0359519373669072cfadf64997bc27af3292575f"
+    },
+    "00b1b104:48e0c000:ebce40eb": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "92c824e3593cc7b5a50b6a9153af2aad3acb6bf52e99a7b4c686f6996c05e7ae"
+    },
+    "00b1b104:40e0c000:10daf7bf": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "625697cdf6693c5c9488bafccf6a471d3909b7cb25ac53cf6099e4049925ab48"
+    },
+    "00b1b104:40e0c700:d9f68a9d": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "98104ec91636ff41af2d75d0682d04863f49076eef11b58ac3b1069bede9d0b3"
+    },
+    "00b1b104:40e0c700:ee66978e": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "02926b31a292eee7657f46a0e1b408f608e60d795ff2fae9a2e27396985aa28a"
+    },
+    "00b1b104:40e0c700:351e43c1": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "bbed26726b88fd6b5481a6da0f9f415283a730bc9bc6b6d64d23b5df923cc5a6"
+    },
+    "00b1b104:40e0c700:999f8484": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "def1ea96b85d9843ad3046d6e14edf2cc8a9b27b2558f22dc57719218bfef74f"
+    },
+    "00b1b104:40e0c700:5d5ef1ff": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "0cae9d3301bb83091127d4a2740035be57485fce95386fa2a7bb21ad4d36867b"
+    },
+    "00b1b104:40e0c700:e2381694": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "01432a252acc82a135ad9de27c8f059c7ff1d62822bd7431e2c595325d62db50"
+    },
+    "00b1b104:40e0c700:927c3f79": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "3106b7c8b4f7987c9dc6c44b8128aa8b9778d56418a18548b4a83f10fad2554a"
+    },
+    "00b1b104:40e0c700:cc2b572e": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "9d3c114dfc10b115ae83a7043b64aa3bf86f13d57ba0dc8c6f8e6ff72d205dd4"
+    },
+    "00b1b104:40e0c000:b41ffc03": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "07b3fd063190b0ab507044ce781a4c4c2a8a2ba7dc5de2651216214b005b4b8c"
+    },
+    "00b1b104:40e0c000:6826adeb": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "ce9f29a7fb26074a333847fc02b36f0fba833ce54cbac324c064f3ec4e8c356f"
+    },
+    "00b1b104:48e0c000:2c4e2e0f": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "57172832b46aeb48a98afdfc9235312c3c959c072ba3ff2257536c8440ac7978"
+    },
+    "00b1b104:48e0c000:1140004c": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "2b23c943660ff672bed0baad9f651238f185ecb1d2d51f43ecdf56108a602d9b"
+    },
+    "00b1b104:40e0c000:976fb55a": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "239a230b9429553f80079550dbfcaf315f4af03ff8fb1652914907135984e2da"
+    },
+    "00b1b104:40e0c700:a8cb9de1": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "c226de514c041b6e3dd08bead4f2a4f403b608461b645147c83ee43e14bd771a"
+    },
+    "00b1b104:40e0c700:cafdf696": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "68d11112e2fc4e8c405f79ead065786f1c159805a8741a927afd9f04eb7aea89"
+    },
+    "00b1b104:40e0c700:73782b21": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "bf3a023590f84e7b545aa60805afd5a0eec249bfb5ed2f5559751ac315b081cb"
+    },
+    "00b1b104:40e0c700:568ccca0": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "0df26a6e59f73948d8e18beb6f7a65b90ec3ec7e98979b43759513826373e825"
+    },
+    "00b1b104:40e0c700:cc2a40b5": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "16f99c6dbcd99f9687a63b84d28354127b6ccfc69af9b7a63dc3f18f3aea638a"
+    },
+    "00b1b104:40e0c700:e64841ca": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "3023a675c8cda0e446fac984753d24bb8184c29947f82d3f2fa38c8f3fa9e2f7"
+    },
+    "00b1b104:40e0c700:290a7678": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "bd539ce4671f9b53444c8e2cfab1d75262a1b00b69f5b0868ca8c93e703155c9"
+    },
+    "00b1b104:40e0c700:4e7d5740": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "d47be395f44266f575dfa2ecdc630d3c903bf2df7a9eae96e00a36ef92c7a95e"
+    },
+    "00b1b104:40e0c700:bac9603b": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    "00b1b104:40e0c700:3b7284a8": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "60775a5b9b3001b8b94f3fa6ad59c343a9db47dc6c62a10f799321c82c427f3d"
+    },
+    "00b1b104:40e0c700:1aa61fdc": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "12b12d6657c795e9081b08e47a82a35b4a2c77cb1b1abe8c0bdf29030e4db65f"
+    },
+    "00b1b104:40e0c700:0c6905bd": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "c956bd71291d7c0cd54699ff5037a10e113f9dc2441d3f3a0e0f08506e8723af"
+    },
+    "00b1b104:40e0c700:dc6ba19a": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "5de198ac279c8b6912503ae38c02fbbca42ae6eec8ebd38c0d19acca148d173b"
+    },
+    "00b1b104:40e0c700:a7974bcf": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "6752492a650eecf404ac4ed76a3cdcf205bc3e89b094df665f375725f92f63d1"
+    },
+    "00b1b104:40e0c700:a47a1d3a": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "48b8107b47368aaf868025f9408a11def25248e8224800df9c227108d9ca8f72"
+    },
+    "00b1b104:48e0c000:2c506c96": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "4be13a260c6ea71229f515cedf6004e69d5424cb0fc8973bfa8024703224313d"
+    },
+    "00b1b104:48e0c000:cacb43d4": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "0689946c4dd12cb2db691791f7b8a982c8c6b714aeca3dc77dc6465c96c57f8b"
+    },
+    "00b1b104:40e0c000:b0e86c9a": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "4619b4412f49f4a380b2978ef3967f016aac5ce8c1bbc96a4b3a8f82cb28db19"
+    },
+    "00b1b104:40e0c700:ac8b8a48": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "8cb36149b143f99a09950f77be177c0ced25e5a707d1a656c9d61cc32d5b6a73"
+    },
+    "00b1b104:40e0c700:f302aaef": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "70f6eb73d26c28b2b26bd74c5a398871f26a277ee498b2a7997d7e40070df734"
+    },
+    "00b1b104:40e0c700:73782b20": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "5aeaeb76048145743f46b16cd0340ae386131ac205c3e56d85f035cc8689ba68"
+    },
+    "00b1b104:40e0c700:568ccca1": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "9ec5fd50c9ae1369bca32b2c65335828e1832a09064bd43771854a1cede8bf0f"
+    },
+    "00b1b104:40e0c700:cc2a40b4": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "1c49fe4c64ce0a19e4bf14dce9c19f151cf5826ab03ab4ecca83b0945eb4ec62"
+    },
+    "00b1b104:40e0c700:e64841cb": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "927a59489a6c7594a2339a92ac77ef58473ad74899e891fef885d4d16176fb6e"
+    },
+    "00b1b104:40e0c700:0dd3a3b9": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "c63823fe6b7844a9905bdbde51f5d116b014fe584a011d1846231471e1f007af"
+    },
+    "00b1b104:40e0c700:4e7d5741": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "d81565a9bfabd3fe06ee4d44c1e7b944c298e8c32b497c132518d80953ecbda9"
+    },
+    "00b1b104:40e0c700:bac9603a": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "da930fe9998186bbc702e3276960684c77b8f702646d23f2b790d882a84b4d06"
+    },
+    "00b1b104:40e0c700:3b7284a9": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "4e6adc8ff6bbc16b0a5785a443fe9d1862a50c1eb9c5888de639428ca622867d"
+    },
+    "00b1b104:40e0c700:fa6b27fd": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "4b29f3e2ed2fe0713f9fe74534b362c873e56285a67c284d102918b060154f35"
+    },
+    "00b1b104:40e0c700:0089b3da": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "68a616d161324b714aa9861767e8fa40c028703167558ca6ef79eb46dda1925a"
+    },
+    "00b1b104:40e0c700:8d9af497": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "71e06019f637edfcb504b677ac7ae2a5c62c6da6e5212a37007faf866178619d"
+    },
+    "00b1b104:40e0c700:7e77a292": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "4f9d544efca6ac53fe5481c0da54dd727969397ef178235d5b9b821e90895196"
+    },
+    "00b1b104:48e0c000:513be7da": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "f0b914ebfa2f361024615e67c19aabf8725564e6ff9e16c0fcba70bdc566cc9f"
+    },
+    "00b1b104:40e0c000:38eb937f": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "69fbeeedd1dd8bc63556876238c45a86c152ebaf8bbccb9e66da2ff898faf52f"
+    },
+    "00b1b104:40e0c700:0c6905bf": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "bad97f5761a0a14fa0a1e8e64c1d594b9cc8f9358db7c4e667cabd31ab7a7761"
+    },
+    "00b1b104:40e0c700:62171128": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "e2a6e79accad36ac24d8a8f22855e7ea9d692d8480de1a74c45a87ac1aadf4a5"
+    },
+    "00b1b104:40e0c700:a7974bcd": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "80c7d2ec91edc8091579dcca95a871d6cfe8accac3fdc0ae83057ad84a162bb9"
+    },
+    "00b1b104:40e0c700:a47a1d38": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "e5e54e246d4596b0b957d9a3b9b63f82b46abe16d7807829d5a4807d2f6aae4f"
+    },
+    "00b1b104:40e0c000:a4a36e91": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "5bee75f35631704a7e1749def15ecf4466fb31918d27fbe7eca32c2817c76382"
+    },
+    "00b1b104:48e0c000:0ac9698d": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "9dffa90562732f061609cbc801a939abc2b97400e79354469911ab30535f885e"
+    },
+    "00b1b104:40e0c000:f4503a31": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "633b4f43c5387700cd75b371fbbd5c85bff7b6fec3a7ae8517ed4d452a7be2db"
+    },
+    "00b1b104:40e0c700:fa6b27fc": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "811418f46ac7c6bb5a3b5d1fc7fc16d0e9af9ffa5b53ec03922562d451bcf103"
+    },
+    "00b1b104:40e0c700:142def2b": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "07367835914c1801ba32b87dc0f4b2ff841c98a0336de2e41c6649959a5b965c"
+    },
+    "00b1b104:40e0c700:8d9af496": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "dfe5806e0b605efb9b6ffabd47b3663f7c6b91027554dea3fad1a656dc0879c5"
+    },
+    "00b1b104:40e0c700:7e77a293": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "74f5da616c23a6bc0ba514e02a4dbd58de39c4fc8b4a5240e9b7c2216a6e84af"
+    },
+    "00b1b104:48e0c000:cac4879b": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "a7d767eebbf3d16329a73cb2907393de1f8a909f6c170a6becb934ba6da3fad4"
+    },
+    "00b1b104:40e0c000:963d38ba": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "84055f71ad7e069dbfd3a6478c7eaedef345a3cdb7819ae35a32b16e26cd6f0a"
+    },
+    "00b1b104:40e0c700:fa6b27fe": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "3b96f092893e9f6bc3cd8b12cfecaa5fa3348eb1baabc444ebbfc53d42bca8a9"
+    },
+    "00b1b104:40e0c700:c37ea791": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "f5d4b050810c2ea17c79d216c45d913e6540345530f4c6c6edd0fcae01178e4f"
+    },
+    "00b1b104:40e0c700:8d9af494": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "8a2ab907cc41282a648e90b375192f4ebd66fa5a1ae9adcb7809c9d0a22a933e"
+    },
+    "00b1b104:40e0c700:3a5e6ed0": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "0b0d426944d369dfb7d9ab7b46cfc6ee7729e8018a7257d6c814a7821c049643"
+    },
+    "00b1b104:40e0c700:7e77a291": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "db3cc94b2cce814603527556f5314d16fe5e5ca6a315329437e8a35e7f927eb3"
+    },
+    "00b1b104:48e0c000:513e2625": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "71b5c0e8f420ea9347830fce8e134ad82bb85e85bc919a86d474a1f508d15174"
+    },
+    "00b1b104:40e0c000:bb3479f1": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "8a4b587392449929bc776d453194c0237559b7eb0a4845c0d690c7462dcc9c43"
+    },
+    "00b1b104:40e0c700:0c6905bc": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "ec825150926d794893700fb052ca908bd3eddf9a94d10bd2a10c0a65362fbe51"
+    },
+    "00b1b104:40e0c700:d2f2fdeb": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "c65b18ba33b694c9e6eee973e08e0d7493019a55c2262696ad0684f794cfc88f"
+    },
+    "00b1b104:40e0c700:a7974bce": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "db94d8b57298a18bb938aa1fe2131c83fde49d86bd8bcb1f0e2c59a04aa16fda"
+    },
+    "00b1b104:40e0c700:a47a1d3b": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "8c64582905af23c125851dc37f7769761c91657bc99e947d9824bf39b8ace576"
+    },
+    "00b1b104:40e0c000:76cbabb8": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "9847160b9f0bb09a5923b3b94006faddbd1b6ab236c821255bfc393b774917cf"
+    },
+    "00b1b104:40e0c000:0c1d1f92": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "6055511d1f35b729c741eee490567b72672704edf3964987e23c7aefc6f046c1"
+    },
+    "00b1b104:48e0c000:0162a9dd": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "7b161e0a2ecd3737d8c5bd30e3fe913e25b1377cf410c5d0440a65560a9d3fd7"
+    },
+    "00b1b104:40e0c000:bb7ab266": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "f2b0e675a3740d35a590d9b1199d7afab517bb0130265d6e293b020453f863fa"
+    },
+    "00b1b104:40e0c700:4381de45": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "539dacad0c2e97a130c6eed43684d2d5ad9890d2f46c69d9fafef1d2eed366ab"
+    },
+    "00b1b104:40e0c700:83401784": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "6f3e61c7abc210f8cfb7021d00dcc613422a71ecd38f84fd1c7b7783c9badbf5"
+    },
+    "00b1b104:40e0c000:ad2df44a": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "3d2c2c94ab39b83985995f1a53cf91da195114e1a6f21e67816f9e4fecdb898f"
+    },
+    "00b1b104:40800200:622b9cd7": {
+      "package": "SimCity-Scripts_287520926.package",
+      "sha256": "8641418a16559509f9e57fd99c5851278b91e11128e7c2545cd39f646e3b9da6"
+    }
+  },
+  "nativeImplementation": {
+    "capacityRead": "006174a0 -> entry+10",
+    "capacityCopy": "0061774a -> map+4",
+    "revisionZero": "00617406",
+    "playCell": "005e90b2..005e9144",
+    "unitRegion": "005cbae0",
+    "circle": "00604790",
+    "mapLookup": "00616330",
+    "unlimitedEligibility": "006163a0",
+    "unlimitedWrite": "00616530",
+    "limitedEligibility": "006167a0",
+    "limitedWrite": "006169d0"
+  },
+  "limitations": [
+    "Selected original fields and all original site bootstrap buffers; bootstrap is for fresh city construction only.",
+    "Existing original bootstrap parser verifies each serialized map total equals its cell sum before exporting these buffers.",
+    "The selected residential regions are scalar circles; unsupported rectangle/rotated region families are not replaced by circles.",
+    "Whole map action effects require actual owned/persisted fields, source-correct world placement and event observers."
+  ]
+}

@@ -11,7 +11,7 @@
   ],
   "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
   "sourceReadOnlySha256": "b2fef977d2d5fdbefd0ec14fd43bef62d0546c409e148de6e63c97efbc495ceb",
-  "installedInputSha256": "3684c16912acd9d89e0f1db58c5a9fa3a2a9e77480b37154ed6a739b040951b1",
+  "installedInputSha256": "90ab963fec971b782c716934f60224b98245ec9246b5898d9e5fbac10384e6a7",
   "scope": "Complete shape vector defaults/resize logic and per-entry property/bounds producer. Preallocated append/copy and typed lookup supplied; actual native Float/Bool/bounds access executes. Includes generic car and 342 installed definition inputs in an explicit test order, not a claimed live registry order.",
   "cases": [
     {

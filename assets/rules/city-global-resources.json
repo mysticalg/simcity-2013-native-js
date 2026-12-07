@@ -126,7 +126,8 @@
     4287126537
   ],
   "sources": {
-    "rules/residential-create.json": "4b9125d65fbf559a589a9d33c47de42703a0e611fbf5e5d2daaecc9061922b35",
+    "rules/residential-create.json": "a68ddc5491878cae4537b4a7715cf4ed5938843e457a43c095d6ceec129512a6",
+    "rules/residential-construction.json": "d3ff94ef0640ab40b7222cec7cfeff95e98d76e2785c25f1d234562e061af207",
     "rules/home-completion.json": "a1a106e61bd7c0d52e6d8140e6fe28f1e3440600e3c330426cf0f2807f776250",
     "rules/worker-registrations.json": "cb3e4fcf0e93a0713831efe101efc08b021067de4c1590989b1dda4f24701dc7",
     "rules/worker-arrivals.json": "6b23325d8d3490258f47e4628319120c7b65d9a333922100391889e02cfd9d3d",
@@ -196,7 +197,7 @@
     }
   ],
   "limitations": [
-    "Selected original creation, residential intake, worker registration/departure/arrival dependencies only; not a complete native global registry.",
+    "Selected original creation, construction, residential intake, worker registration/departure/arrival dependencies only; not a complete native global registry.",
     "Site bootstrap amounts initialize fresh native state only. They do not describe an existing developed browser city.",
     "This catalogue establishes ownership requirements, not invocation timing, construction completion, incoming residents or rendered journeys."
   ]

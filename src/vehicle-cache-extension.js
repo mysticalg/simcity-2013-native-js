@@ -5,7 +5,7 @@ const signedWord=n=>n<<16>>16;
 // Complete 007289f0 control flow, with explicit route selector, classifiers,
 // definition properties and entry-state producer. No substitute route is chosen.
 export function nativeVehicleExtendCache(state,cursor,index,routeContext,record,context){
- if(!state||!Array.isArray(state.rows)||state.rows.length!==12||!state.rows.every(rowValid)||!integer(state.controlByte,0,255)||!cursor||!integer(cursor.encoded,-0x80000000,0x7fffffff)||!integer(cursor.path,0,16383)||![0,1].includes(cursor.direction)||!integer(cursor.continuationByte,0,255)||!integer(index,0,11)||!record||!integer(record.agentId,0,0x7fffffff)||!Number.isFinite(record.nextParameter))throw Error('Invalid original cache-extension state');
+ if(!state||!Array.isArray(state.rows)||state.rows.length!==12||!state.rows.every(row=>Array.isArray(row)&&row.length===3)||!integer(state.controlByte,0,255)||!cursor||!integer(cursor.encoded,-0x80000000,0x7fffffff)||!integer(cursor.path,0,16383)||![0,1].includes(cursor.direction)||!integer(cursor.continuationByte,0,255)||!integer(index,0,11)||!record||!integer(record.agentId,0,0x7fffffff)||!Number.isFinite(record.nextParameter))throw Error('Invalid original cache-extension state');
  if(!context||!integer(context.handler,0,0xffffffff)||required.some(key=>typeof context[key]!=='function'))throw Error('Original cache-extension providers required');
  let continuation=cursor.continuationByte;
  if(continuation!==0){

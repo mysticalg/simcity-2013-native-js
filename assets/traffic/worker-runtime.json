@@ -1,0 +1,98 @@
+{
+  "format": 1,
+  "sourceReceiptSha256": "ecac2572c178a53018ba48117a824ca1be703b5ed736035a74049cb26bd9bd5b",
+  "sourceExecutableSha256": "4e5f136a7bf58a52c4b97ed9c9a615a118d4a696e13aa8caa6a0a51fd4516d35",
+  "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+  "capturedUTC": "2026-12-07T16:54:39.140439+00:00",
+  "pid": 14696,
+  "fields": {
+    "commonAgentInitialPosition": {
+      "sourceAddress": "01043900",
+      "bytes": "000000000000000000000000",
+      "type": "Float32",
+      "owner": "00c276d0"
+    },
+    "commonAgentInitialDirection": {
+      "sourceAddress": "00e4e3dc",
+      "bytes": "000000000000803f00000000",
+      "type": "Float32",
+      "owner": "00c276d0"
+    },
+    "carActorSourceReference": {
+      "sourceAddress": "00e00fc4",
+      "bytes": "ffffffffffffffff",
+      "type": "UInt32",
+      "owner": "00725fa0/00725790"
+    },
+    "carActorConstructorRouteOrigin": {
+      "sourceAddress": "00fe5ce8",
+      "bytes": "000000000000000000000000",
+      "type": "Float32",
+      "owner": "00725fa0"
+    },
+    "carActorResetRouteOrigin": {
+      "sourceAddress": "00fe35e8",
+      "bytes": "000000000000000000000000",
+      "type": "Float32",
+      "owner": "006b6b40/00725790"
+    },
+    "carPrivateQueueResetReference": {
+      "sourceAddress": "00e0b6b4",
+      "bytes": "ffffffffffffffff",
+      "type": "UInt32",
+      "owner": "0083c4d0"
+    },
+    "coreTransactionResetPosition": {
+      "sourceAddress": "00fe0550",
+      "bytes": "000000000000000000000000",
+      "type": "Float32",
+      "owner": "006172f0/005e1eb0/00624030"
+    },
+    "invalidTransactionReference": {
+      "sourceAddress": "00df7d5c",
+      "bytes": "ffffffffffffffff",
+      "type": "UInt32",
+      "owner": "0089ec70"
+    }
+  },
+  "values": {
+    "commonAgentInitialPosition": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "commonAgentInitialDirection": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "carActorSourceReference": [
+      4294967295,
+      4294967295
+    ],
+    "carActorConstructorRouteOrigin": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "carActorResetRouteOrigin": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "carPrivateQueueResetReference": [
+      4294967295,
+      4294967295
+    ],
+    "coreTransactionResetPosition": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "invalidTransactionReference": [
+      4294967295,
+      4294967295
+    ]
+  },
+  "scope": "Eight exact constructor/reset inputs from the source-pinned224-byte receipt; no heap allocation contents or resource-index size inferred."
+}

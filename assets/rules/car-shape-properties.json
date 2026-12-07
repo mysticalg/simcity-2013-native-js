@@ -106,6 +106,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:00691bb2": {
@@ -169,6 +174,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:00691bb3": {
@@ -232,6 +242,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:00b2de25": {
@@ -295,6 +310,11 @@
         "type": 13,
         "flags": 32768,
         "value": 6.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:00d83fee": {
@@ -358,6 +378,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.5
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:02096159": {
@@ -421,6 +446,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:026cfd68": {
@@ -476,6 +506,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.2000000476837158
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.05000000074505806
       }
     },
     "40e0c600:026cfd6a": {
@@ -531,6 +566,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.2000000476837158
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.05000000074505806
       }
     },
     "40e0c600:026cfd6b": {
@@ -586,6 +626,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.2000000476837158
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.05000000074505806
       }
     },
     "40e0c600:02957ce3": {
@@ -616,6 +661,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.0
       }
     },
     "40e0c600:0299c186": {
@@ -679,6 +729,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:03026666": {
@@ -738,6 +793,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:04343ca0": {
@@ -801,6 +861,11 @@
         "type": 13,
         "flags": 32768,
         "value": 13.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:0472f88a": {
@@ -864,6 +929,11 @@
         "type": 13,
         "flags": 32768,
         "value": 13.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:0501ecc7": {
@@ -927,6 +997,11 @@
         "type": 13,
         "flags": 32768,
         "value": 10.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:06d3a261": {
@@ -986,6 +1061,11 @@
         "type": 13,
         "flags": 32768,
         "value": 6.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:074198d0": {
@@ -1045,6 +1125,11 @@
         "type": 13,
         "flags": 32768,
         "value": 14.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:077cbc98": {
@@ -1100,6 +1185,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.7000000476837158
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.07500000298023224
       }
     },
     "40e0c600:077cbc99": {
@@ -1155,6 +1245,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.5
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.07500000298023224
       }
     },
     "40e0c600:077cbc9a": {
@@ -1210,6 +1305,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.2000000476837158
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.05000000074505806
       }
     },
     "40e0c600:07ed79fc": {
@@ -1273,6 +1373,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:0c5eabc8": {
@@ -1336,6 +1441,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:0c5eabc9": {
@@ -1399,6 +1509,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:0c5eabcb": {
@@ -1462,6 +1577,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:0d19bdc8": {
@@ -1513,6 +1633,11 @@
         "type": 13,
         "flags": 32768,
         "value": 0.800000011920929
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.10000000149011612
       }
     },
     "40e0c600:0d19bdc9": {
@@ -1564,6 +1689,11 @@
         "type": 13,
         "flags": 32768,
         "value": 0.8999999761581421
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.10000000149011612
       }
     },
     "40e0c600:0d5a3c79": {
@@ -1610,6 +1740,11 @@
         "type": 13,
         "flags": 32768,
         "value": 20.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:0d5a3c7a": {
@@ -1656,6 +1791,11 @@
         "type": 13,
         "flags": 32768,
         "value": 15.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:0dfebe7f": {
@@ -1686,7 +1826,8 @@
         "type": 13,
         "flags": 32768,
         "value": 10000.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:0e25c7d6": {
       "simulation": "00b1b104:40e0c600:0e25c7d6",
@@ -1745,6 +1886,11 @@
         "type": 13,
         "flags": 32768,
         "value": 10.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.5
       }
     },
     "40e0c600:0ebf3ff5": {
@@ -1804,6 +1950,11 @@
         "type": 13,
         "flags": 32768,
         "value": 14.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:11af9cdc": {
@@ -1867,6 +2018,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:11af9cdd": {
@@ -1930,6 +2086,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:12563757": {
@@ -1993,6 +2154,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:14a99156": {
@@ -2031,6 +2197,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.03999999910593033
       }
     },
     "40e0c600:1c4571ec": {
@@ -2094,6 +2265,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:1c4571ee": {
@@ -2157,6 +2333,11 @@
         "type": 13,
         "flags": 32768,
         "value": 13.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:1c4571ef": {
@@ -2220,6 +2401,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.5
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:1c8448d2": {
@@ -2250,7 +2436,8 @@
         "type": 13,
         "flags": 32768,
         "value": 0.5
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:1de99c9e": {
       "simulation": "00b1b104:40e0c600:1de99c9e",
@@ -2313,6 +2500,11 @@
         "type": 13,
         "flags": 32768,
         "value": 10.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:1e0e1fad": {
@@ -2376,6 +2568,11 @@
         "type": 13,
         "flags": 32768,
         "value": 6.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:1e14b6c2": {
@@ -2431,6 +2628,11 @@
         "type": 13,
         "flags": 32768,
         "value": 3.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.07500000298023224
       }
     },
     "40e0c600:1e43867c": {
@@ -2490,6 +2692,11 @@
         "type": 13,
         "flags": 32768,
         "value": 14.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:2111280f": {
@@ -2553,6 +2760,11 @@
         "type": 13,
         "flags": 32768,
         "value": 5.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.10000000149011612
       }
     },
     "40e0c600:22cb6715": {
@@ -2608,6 +2820,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.2000000476837158
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.05000000074505806
       }
     },
     "40e0c600:22cb6716": {
@@ -2663,6 +2880,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.5
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.07500000298023224
       }
     },
     "40e0c600:22cb6717": {
@@ -2718,6 +2940,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.7000000476837158
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.07500000298023224
       }
     },
     "40e0c600:23f3e9e4": {
@@ -2781,6 +3008,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:23f3e9e5": {
@@ -2844,6 +3076,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:23f3e9e6": {
@@ -2907,6 +3144,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:26542e5e": {
@@ -2970,6 +3212,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.5
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:26542e5f": {
@@ -3033,6 +3280,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.5
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:266b95d8": {
@@ -3096,6 +3348,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:266b95da": {
@@ -3159,6 +3416,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:266b95db": {
@@ -3222,6 +3484,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:276ae863": {
@@ -3252,7 +3519,8 @@
         "type": 13,
         "flags": 32768,
         "value": 1.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:28a75ff6": {
       "simulation": "00b1b104:40e0c600:28a75ff6",
@@ -3315,6 +3583,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:299224fd": {
@@ -3361,6 +3634,11 @@
         "type": 13,
         "flags": 32768,
         "value": 20.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:2a7fd928": {
@@ -3424,6 +3702,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.5
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.5
       }
     },
     "40e0c600:2aa702b1": {
@@ -3487,6 +3770,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:2d96a052": {
@@ -3517,7 +3805,8 @@
         "type": 13,
         "flags": 32768,
         "value": 2.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:2eda920c": {
       "simulation": "00b1b104:40e0c600:2eda920c",
@@ -3547,7 +3836,8 @@
         "type": 13,
         "flags": 32768,
         "value": 30.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:2fed759a": {
       "simulation": "00b1b104:40e0c600:2fed759a",
@@ -3610,6 +3900,11 @@
         "type": 13,
         "flags": 32768,
         "value": 13.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:2fed759b": {
@@ -3673,6 +3968,11 @@
         "type": 13,
         "flags": 32768,
         "value": 13.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:30cb52da": {
@@ -3703,7 +4003,8 @@
         "type": 13,
         "flags": 32768,
         "value": 0.10000000149011612
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:31ed442d": {
       "simulation": "00b1b104:40e0c600:31ed442d",
@@ -3766,6 +4067,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:31ed442e": {
@@ -3829,6 +4135,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:31ed442f": {
@@ -3892,6 +4203,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:3271b8c8": {
@@ -3955,6 +4271,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:3271b8c9": {
@@ -4018,6 +4339,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:3271b8ca": {
@@ -4081,6 +4407,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:336e8cab": {
@@ -4144,6 +4475,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.5
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:34056ed6": {
@@ -4207,6 +4543,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:3443888b": {
@@ -4237,7 +4578,8 @@
         "type": 13,
         "flags": 32768,
         "value": 25.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:35f1c7a4": {
       "simulation": "00b1b104:40e0c600:35f1c7a4",
@@ -4300,6 +4642,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:35f1c7a5": {
@@ -4363,6 +4710,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:35f1c7a7": {
@@ -4426,6 +4778,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:364abbb5": {
@@ -4489,6 +4846,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.5
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.5
       }
     },
     "40e0c600:3685034d": {
@@ -4519,7 +4881,8 @@
         "type": 13,
         "flags": 32768,
         "value": 0.6000000238418579
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:36ba75fa": {
       "simulation": "00b1b104:40e0c600:36ba75fa",
@@ -4574,6 +4937,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.05000000074505806
       }
     },
     "40e0c600:373171e9": {
@@ -4604,7 +4972,8 @@
         "type": 13,
         "flags": 32768,
         "value": 5.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:37778520": {
       "simulation": "00b1b104:40e0c600:37778520",
@@ -4667,6 +5036,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:3929bdce": {
@@ -4697,7 +5071,8 @@
         "type": 13,
         "flags": 32768,
         "value": 50.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:396721d4": {
       "simulation": "00b1b104:40e0c600:396721d4",
@@ -4752,6 +5127,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.2000000476837158
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.05000000074505806
       }
     },
     "40e0c600:396721d6": {
@@ -4807,6 +5187,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.2000000476837158
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.05000000074505806
       }
     },
     "40e0c600:396721d7": {
@@ -4862,6 +5247,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.2000000476837158
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.05000000074505806
       }
     },
     "40e0c600:3a3ffd0a": {
@@ -4892,7 +5282,8 @@
         "type": 13,
         "flags": 32768,
         "value": 20.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:3a96d2e1": {
       "simulation": "00b1b104:40e0c600:3a96d2e1",
@@ -4922,6 +5313,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.0
       }
     },
     "40e0c600:3b9ba0d6": {
@@ -4952,7 +5348,8 @@
         "type": 13,
         "flags": 32768,
         "value": 50.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:3d9e4a5b": {
       "simulation": "00b1b104:40e0c600:3d9e4a5b",
@@ -5015,6 +5412,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:3e81db91": {
@@ -5070,6 +5472,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.2000000476837158
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.05000000074505806
       }
     },
     "40e0c600:3e81db92": {
@@ -5125,6 +5532,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.5
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.07500000298023224
       }
     },
     "40e0c600:3e81db93": {
@@ -5180,6 +5592,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.7000000476837158
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.07500000298023224
       }
     },
     "40e0c600:3ff2747f": {
@@ -5210,6 +5627,11 @@
         "type": 13,
         "flags": 32768,
         "value": 100.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.0
       }
     },
     "40e0c600:401f393a": {
@@ -5240,7 +5662,8 @@
         "type": 13,
         "flags": 32768,
         "value": 1.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:435a940b": {
       "simulation": "00b1b104:40e0c600:435a940b",
@@ -5299,6 +5722,11 @@
         "type": 13,
         "flags": 32768,
         "value": 9.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:43f38fc8": {
@@ -5354,6 +5782,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.2000000476837158
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.05000000074505806
       }
     },
     "40e0c600:43f38fca": {
@@ -5409,6 +5842,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.7000000476837158
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.07500000298023224
       }
     },
     "40e0c600:43f38fcb": {
@@ -5464,6 +5902,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.5
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.07500000298023224
       }
     },
     "40e0c600:475bcb18": {
@@ -5527,6 +5970,11 @@
         "type": 13,
         "flags": 32768,
         "value": 13.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:475bcb1a": {
@@ -5590,6 +6038,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:47a1037c": {
@@ -5620,7 +6073,8 @@
         "type": 13,
         "flags": 32768,
         "value": 2.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:4873c70a": {
       "simulation": "00b1b104:40e0c600:4873c70a",
@@ -5683,6 +6137,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:4873c70b": {
@@ -5746,6 +6205,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:48e03af7": {
@@ -5776,7 +6240,8 @@
         "type": 13,
         "flags": 32768,
         "value": 100.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:4b277752": {
       "simulation": "00b1b104:40e0c600:4b277752",
@@ -5839,6 +6304,11 @@
         "type": 13,
         "flags": 32768,
         "value": 18.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:4b9d8ea9": {
@@ -5902,6 +6372,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:4c079455": {
@@ -5965,6 +6440,11 @@
         "type": 13,
         "flags": 32768,
         "value": 6.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:4d003b86": {
@@ -6028,6 +6508,11 @@
         "type": 13,
         "flags": 32768,
         "value": 10.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:4fc6cd5b": {
@@ -6091,6 +6576,11 @@
         "type": 13,
         "flags": 32768,
         "value": 18.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.10000000149011612
       }
     },
     "40e0c600:508673a8": {
@@ -6154,6 +6644,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.5
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:519d983c": {
@@ -6217,6 +6712,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:519d983f": {
@@ -6280,6 +6780,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:52df5218": {
@@ -6339,6 +6844,11 @@
         "type": 13,
         "flags": 32768,
         "value": 14.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:53abd039": {
@@ -6402,6 +6912,11 @@
         "type": 13,
         "flags": 32768,
         "value": 6.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:53f55116": {
@@ -6465,6 +6980,11 @@
         "type": 13,
         "flags": 32768,
         "value": 10.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:5427cd8d": {
@@ -6495,7 +7015,8 @@
         "type": 13,
         "flags": 32768,
         "value": 25.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:563c65b0": {
       "simulation": "00b1b104:40e0c600:563c65b0",
@@ -6550,6 +7071,11 @@
         "type": 13,
         "flags": 32768,
         "value": 0.800000011920929
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.05000000074505806
       }
     },
     "40e0c600:563c65b1": {
@@ -6605,6 +7131,11 @@
         "type": 13,
         "flags": 32768,
         "value": 0.800000011920929
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.05000000074505806
       }
     },
     "40e0c600:563c65b2": {
@@ -6660,6 +7191,11 @@
         "type": 13,
         "flags": 32768,
         "value": 0.800000011920929
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.05000000074505806
       }
     },
     "40e0c600:5788808b": {
@@ -6719,6 +7255,11 @@
         "type": 13,
         "flags": 32768,
         "value": 14.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:58300f91": {
@@ -6778,6 +7319,11 @@
         "type": 13,
         "flags": 32768,
         "value": 14.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:5861f700": {
@@ -6841,6 +7387,11 @@
         "type": 13,
         "flags": 32768,
         "value": 13.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:59298543": {
@@ -6871,7 +7422,8 @@
         "type": 13,
         "flags": 32768,
         "value": 1.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:597b374c": {
       "simulation": "00b1b104:40e0c600:597b374c",
@@ -6901,7 +7453,8 @@
         "type": 13,
         "flags": 32768,
         "value": 0.6000000238418579
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:5ce874cc": {
       "simulation": "00b1b104:40e0c600:5ce874cc",
@@ -6931,7 +7484,8 @@
         "type": 13,
         "flags": 32768,
         "value": 15.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:5d8c1288": {
       "simulation": "00b1b104:40e0c600:5d8c1288",
@@ -6994,6 +7548,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:5d8c1289": {
@@ -7057,6 +7616,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:6058339e": {
@@ -7120,6 +7684,11 @@
         "type": 13,
         "flags": 32768,
         "value": 10.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:60836f5d": {
@@ -7183,6 +7752,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:60958a46": {
@@ -7246,6 +7820,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:60f1e9e1": {
@@ -7305,6 +7884,11 @@
         "type": 13,
         "flags": 32768,
         "value": 6.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:615b06d6": {
@@ -7364,6 +7948,11 @@
         "type": 13,
         "flags": 32768,
         "value": 6.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:63304b91": {
@@ -7423,6 +8012,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:63868781": {
@@ -7478,6 +8072,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.2000000476837158
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.05000000074505806
       }
     },
     "40e0c600:63d60a1c": {
@@ -7541,6 +8140,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:66a03667": {
@@ -7596,6 +8200,11 @@
         "type": 13,
         "flags": 32768,
         "value": 2.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.019999999552965164
       }
     },
     "40e0c600:66b91bdc": {
@@ -7659,6 +8268,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.5
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:66b91bdd": {
@@ -7722,6 +8336,11 @@
         "type": 13,
         "flags": 32768,
         "value": 13.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:66b91bdf": {
@@ -7785,6 +8404,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:66c9ae2b": {
@@ -7844,6 +8468,11 @@
         "type": 13,
         "flags": 32768,
         "value": 9.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:67631ef4": {
@@ -7899,6 +8528,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.7000000476837158
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.07500000298023224
       }
     },
     "40e0c600:67631ef5": {
@@ -7954,6 +8588,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.5
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.07500000298023224
       }
     },
     "40e0c600:67631ef6": {
@@ -8009,6 +8648,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.2000000476837158
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.05000000074505806
       }
     },
     "40e0c600:694b00b2": {
@@ -8072,6 +8716,11 @@
         "type": 13,
         "flags": 32768,
         "value": 3.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.5
       }
     },
     "40e0c600:6a05f1e9": {
@@ -8135,6 +8784,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:6ad7a540": {
@@ -8194,6 +8848,11 @@
         "type": 13,
         "flags": 32768,
         "value": 10.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.5
       }
     },
     "40e0c600:6b54b18d": {
@@ -8253,6 +8912,11 @@
         "type": 13,
         "flags": 32768,
         "value": 14.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:6ba8114a": {
@@ -8316,6 +8980,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.5
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:6ba8114b": {
@@ -8379,6 +9048,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.5
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:6cb90fff": {
@@ -8442,6 +9116,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.5
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:6cbcbf58": {
@@ -8480,6 +9159,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.03999999910593033
       }
     },
     "40e0c600:6dae77f5": {
@@ -8543,6 +9227,11 @@
         "type": 13,
         "flags": 32768,
         "value": 6.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:700184d1": {
@@ -8606,6 +9295,11 @@
         "type": 13,
         "flags": 32768,
         "value": 10.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:70a77655": {
@@ -8669,6 +9363,11 @@
         "type": 13,
         "flags": 32768,
         "value": 11.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:70a77656": {
@@ -8732,6 +9431,11 @@
         "type": 13,
         "flags": 32768,
         "value": 11.5
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:70a77657": {
@@ -8795,6 +9499,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:715a0679": {
@@ -8858,6 +9567,11 @@
         "type": 13,
         "flags": 32768,
         "value": 10.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:74cd48c8": {
@@ -8921,6 +9635,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:75436919": {
@@ -8951,7 +9670,8 @@
         "type": 13,
         "flags": 32768,
         "value": 0.699999988079071
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:755d2e39": {
       "simulation": "00b1b104:40e0c600:755d2e39",
@@ -9014,6 +9734,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:771a4397": {
@@ -9044,7 +9769,8 @@
         "type": 13,
         "flags": 32768,
         "value": 50.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:77a780b5": {
       "simulation": "00b1b104:40e0c600:77a780b5",
@@ -9107,6 +9833,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:78451c57": {
@@ -9166,6 +9897,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:789cb03c": {
@@ -9196,7 +9932,8 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:790c2a95": {
       "simulation": "00b1b104:40e0c600:790c2a95",
@@ -9226,7 +9963,8 @@
         "type": 13,
         "flags": 32768,
         "value": 0.5
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:7a19a243": {
       "simulation": "00b1b104:40e0c600:7a19a243",
@@ -9256,7 +9994,8 @@
         "type": 13,
         "flags": 32768,
         "value": 20.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:7a71b411": {
       "simulation": "00b1b104:40e0c600:7a71b411",
@@ -9311,6 +10050,11 @@
         "type": 13,
         "flags": 32768,
         "value": 0.800000011920929
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.25
       }
     },
     "40e0c600:7a7d3b4b": {
@@ -9341,7 +10085,8 @@
         "type": 13,
         "flags": 32768,
         "value": 10.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:7a7dae6a": {
       "simulation": "00b1b104:40e0c600:7a7dae6a",
@@ -9400,6 +10145,11 @@
         "type": 13,
         "flags": 32768,
         "value": 14.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:7b8127e9": {
@@ -9463,6 +10213,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:7d9cbd93": {
@@ -9526,6 +10281,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:8056a8a8": {
@@ -9581,6 +10341,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.2000000476837158
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.05000000074505806
       }
     },
     "40e0c600:8056a8aa": {
@@ -9636,6 +10401,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.7000000476837158
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.07500000298023224
       }
     },
     "40e0c600:8056a8ab": {
@@ -9691,6 +10461,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.5
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.07500000298023224
       }
     },
     "40e0c600:80e8c885": {
@@ -9750,6 +10525,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:80ec24d5": {
@@ -9813,6 +10593,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:838df164": {
@@ -9859,6 +10644,11 @@
         "type": 13,
         "flags": 32768,
         "value": 15.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:838df165": {
@@ -9905,6 +10695,11 @@
         "type": 13,
         "flags": 32768,
         "value": 15.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:83a4c0da": {
@@ -9955,6 +10750,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:83f01b98": {
@@ -9985,7 +10785,8 @@
         "type": 13,
         "flags": 32768,
         "value": 7.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:83f61d44": {
       "simulation": "00b1b104:40e0c600:83f61d44",
@@ -10048,6 +10849,11 @@
         "type": 13,
         "flags": 32768,
         "value": 6.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:85d42230": {
@@ -10078,7 +10884,8 @@
         "type": 13,
         "flags": 32768,
         "value": 0.6000000238418579
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:86aed990": {
       "simulation": "00b1b104:40e0c600:86aed990",
@@ -10133,6 +10940,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.2000000476837158
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.05000000074505806
       }
     },
     "40e0c600:86aed992": {
@@ -10188,6 +11000,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.7000000476837158
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.07500000298023224
       }
     },
     "40e0c600:86aed993": {
@@ -10243,6 +11060,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.5
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.07500000298023224
       }
     },
     "40e0c600:86c130ec": {
@@ -10298,6 +11120,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.7000000476837158
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.07500000298023224
       }
     },
     "40e0c600:86c130ed": {
@@ -10353,6 +11180,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.5
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.07500000298023224
       }
     },
     "40e0c600:86c130ee": {
@@ -10408,6 +11240,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.2000000476837158
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.05000000074505806
       }
     },
     "40e0c600:870062c0": {
@@ -10438,7 +11275,8 @@
         "type": 13,
         "flags": 32768,
         "value": 10000.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:873671ec": {
       "simulation": "00b1b104:40e0c600:873671ec",
@@ -10493,6 +11331,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.7000000476837158
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.07500000298023224
       }
     },
     "40e0c600:873671ed": {
@@ -10548,6 +11391,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.5
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.07500000298023224
       }
     },
     "40e0c600:873671ee": {
@@ -10603,6 +11451,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.2000000476837158
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.05000000074505806
       }
     },
     "40e0c600:87aa975c": {
@@ -10666,6 +11519,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:87aa975d": {
@@ -10729,6 +11587,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:87aa975e": {
@@ -10792,6 +11655,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:899a6d67": {
@@ -10855,6 +11723,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:8ad03175": {
@@ -10918,6 +11791,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:8b5e2406": {
@@ -10981,6 +11859,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:8bc24174": {
@@ -11044,6 +11927,11 @@
         "type": 13,
         "flags": 32768,
         "value": 13.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:8bc24175": {
@@ -11107,6 +11995,11 @@
         "type": 13,
         "flags": 32768,
         "value": 13.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:8c1fc9fc": {
@@ -11137,7 +12030,8 @@
         "type": 13,
         "flags": 32768,
         "value": 10.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:8e1734e8": {
       "simulation": "00b1b104:40e0c600:8e1734e8",
@@ -11167,6 +12061,11 @@
         "type": 13,
         "flags": 32768,
         "value": 800.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.0
       }
     },
     "40e0c600:8e375d1c": {
@@ -11222,6 +12121,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.2000000476837158
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.05000000074505806
       }
     },
     "40e0c600:8e375d1e": {
@@ -11277,6 +12181,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.7000000476837158
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.07500000298023224
       }
     },
     "40e0c600:8e375d1f": {
@@ -11332,6 +12241,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.5
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.07500000298023224
       }
     },
     "40e0c600:90d82693": {
@@ -11362,6 +12276,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.0
       }
     },
     "40e0c600:90e805fc": {
@@ -11421,6 +12340,11 @@
         "type": 13,
         "flags": 32768,
         "value": 14.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:92bee95c": {
@@ -11480,6 +12404,11 @@
         "type": 13,
         "flags": 32768,
         "value": 23.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:92bee95f": {
@@ -11539,6 +12468,11 @@
         "type": 13,
         "flags": 32768,
         "value": 15.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:94beeca5": {
@@ -11598,6 +12532,11 @@
         "type": 13,
         "flags": 32768,
         "value": 15.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:94beeca6": {
@@ -11657,6 +12596,11 @@
         "type": 13,
         "flags": 32768,
         "value": 23.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:973686a0": {
@@ -11712,6 +12656,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.7000000476837158
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.07500000298023224
       }
     },
     "40e0c600:973686a1": {
@@ -11767,6 +12716,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.5
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.07500000298023224
       }
     },
     "40e0c600:973686a2": {
@@ -11822,6 +12776,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.2000000476837158
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.05000000074505806
       }
     },
     "40e0c600:98d796d8": {
@@ -11852,7 +12811,8 @@
         "type": 13,
         "flags": 32768,
         "value": 10.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:9abe7e06": {
       "simulation": "00b1b104:40e0c600:9abe7e06",
@@ -11911,6 +12871,11 @@
         "type": 13,
         "flags": 32768,
         "value": 15.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:9b03a720": {
@@ -11974,6 +12939,11 @@
         "type": 13,
         "flags": 32768,
         "value": 6.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:9d247ee8": {
@@ -12037,6 +13007,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:9d5bdad1": {
@@ -12096,6 +13071,11 @@
         "type": 13,
         "flags": 32768,
         "value": 14.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:9e2ef1a2": {
@@ -12126,7 +13106,8 @@
         "type": 13,
         "flags": 32768,
         "value": 15.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:9ef13dc1": {
       "simulation": "00b1b104:40e0c600:9ef13dc1",
@@ -12185,6 +13166,11 @@
         "type": 13,
         "flags": 32768,
         "value": 14.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:9f07e2b4": {
@@ -12240,6 +13226,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.7000000476837158
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.07500000298023224
       }
     },
     "40e0c600:9f07e2b5": {
@@ -12295,6 +13286,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.5
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.07500000298023224
       }
     },
     "40e0c600:9f07e2b6": {
@@ -12350,6 +13346,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.2000000476837158
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.05000000074505806
       }
     },
     "40e0c600:a16c6674": {
@@ -12409,6 +13410,11 @@
         "type": 13,
         "flags": 32768,
         "value": 10.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.5
       }
     },
     "40e0c600:a1fd785a": {
@@ -12439,7 +13445,8 @@
         "type": 13,
         "flags": 32768,
         "value": 15.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:a2077102": {
       "simulation": "00b1b104:40e0c600:a2077102",
@@ -12502,6 +13509,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.5
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:a2077103": {
@@ -12565,6 +13577,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.5
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:a233abe8": {
@@ -12628,6 +13645,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.5
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:a233abe9": {
@@ -12691,6 +13713,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.5
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:a2e3c732": {
@@ -12754,6 +13781,11 @@
         "type": 13,
         "flags": 32768,
         "value": 6.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:a45c691e": {
@@ -12817,6 +13849,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:a474a887": {
@@ -12847,7 +13884,8 @@
         "type": 13,
         "flags": 32768,
         "value": 25.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:a764685a": {
       "simulation": "00b1b104:40e0c600:a764685a",
@@ -12877,7 +13915,8 @@
         "type": 13,
         "flags": 32768,
         "value": 2.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:a7ad8cfd": {
       "simulation": "00b1b104:40e0c600:a7ad8cfd",
@@ -12907,7 +13946,8 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:a82e10e0": {
       "simulation": "00b1b104:40e0c600:a82e10e0",
@@ -12970,6 +14010,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:aadbd54d": {
@@ -13033,6 +14078,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:ab1c1f78": {
@@ -13096,6 +14146,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:abde0c40": {
@@ -13159,6 +14214,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.5
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:abde0c41": {
@@ -13222,6 +14282,11 @@
         "type": 13,
         "flags": 32768,
         "value": 13.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:abde0c43": {
@@ -13285,6 +14350,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:acd05703": {
@@ -13344,6 +14414,11 @@
         "type": 13,
         "flags": 32768,
         "value": 14.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:b0bcd7d6": {
@@ -13407,6 +14482,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.0
       }
     },
     "40e0c600:b1e2443b": {
@@ -13437,6 +14517,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.0
       }
     },
     "40e0c600:b23861fd": {
@@ -13500,6 +14585,11 @@
         "type": 13,
         "flags": 32768,
         "value": 13.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:b4434c9a": {
@@ -13530,6 +14620,11 @@
         "type": 13,
         "flags": 32768,
         "value": 50.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.0
       }
     },
     "40e0c600:b7000c7c": {
@@ -13560,6 +14655,11 @@
         "type": 13,
         "flags": 32768,
         "value": 25.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.0
       }
     },
     "40e0c600:ba5dc35d": {
@@ -13623,6 +14723,11 @@
         "type": 13,
         "flags": 32768,
         "value": 10.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:ba8d7ad0": {
@@ -13686,6 +14791,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:ba8d7ad1": {
@@ -13749,6 +14859,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:bc685022": {
@@ -13812,6 +14927,11 @@
         "type": 13,
         "flags": 32768,
         "value": 10.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:bccd2dcc": {
@@ -13875,6 +14995,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:bdcb224f": {
@@ -13905,7 +15030,8 @@
         "type": 13,
         "flags": 32768,
         "value": 25.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:bdf3fc11": {
       "simulation": "00b1b104:40e0c600:bdf3fc11",
@@ -13964,6 +15090,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:be881223": {
@@ -14027,6 +15158,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:c013cb8c": {
@@ -14057,7 +15193,8 @@
         "type": 13,
         "flags": 32768,
         "value": 20.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:c0ad5692": {
       "simulation": "00b1b104:40e0c600:c0ad5692",
@@ -14087,6 +15224,11 @@
         "type": 13,
         "flags": 32768,
         "value": 5.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.0
       }
     },
     "40e0c600:c0df70cf": {
@@ -14150,6 +15292,11 @@
         "type": 13,
         "flags": 32768,
         "value": 6.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:c168e2b8": {
@@ -14213,6 +15360,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:c242f704": {
@@ -14243,6 +15395,11 @@
         "type": 13,
         "flags": 32768,
         "value": 5.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.0
       }
     },
     "40e0c600:c61cf669": {
@@ -14306,6 +15463,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:c8bdfb7c": {
@@ -14369,6 +15531,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:c8bdfb7d": {
@@ -14432,6 +15599,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:c909b02c": {
@@ -14495,6 +15667,11 @@
         "type": 13,
         "flags": 32768,
         "value": 10.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:c9c6f4fe": {
@@ -14558,6 +15735,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.5
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:ca4a6f4d": {
@@ -14604,6 +15786,11 @@
         "type": 13,
         "flags": 32768,
         "value": 0.8500000238418579
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.0
       }
     },
     "40e0c600:cce0d450": {
@@ -14634,7 +15821,8 @@
         "type": 13,
         "flags": 32768,
         "value": 0.5
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:ccefffb7": {
       "simulation": "00b1b104:40e0c600:ccefffb7",
@@ -14664,6 +15852,11 @@
         "type": 13,
         "flags": 32768,
         "value": 50.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.0
       }
     },
     "40e0c600:cf434881": {
@@ -14723,6 +15916,11 @@
         "type": 13,
         "flags": 32768,
         "value": 6.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:d04d9cc9": {
@@ -14786,6 +15984,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:d0667182": {
@@ -14845,6 +16048,11 @@
         "type": 13,
         "flags": 32768,
         "value": 10.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.5
       }
     },
     "40e0c600:d1461712": {
@@ -14908,6 +16116,11 @@
         "type": 13,
         "flags": 32768,
         "value": 14.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:d329472e": {
@@ -14971,6 +16184,11 @@
         "type": 13,
         "flags": 32768,
         "value": 10.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:d3739274": {
@@ -15001,7 +16219,8 @@
         "type": 13,
         "flags": 32768,
         "value": 10.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:d5a5e987": {
       "simulation": "00b1b104:40e0c600:d5a5e987",
@@ -15031,7 +16250,8 @@
         "type": 13,
         "flags": 32768,
         "value": 2.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:d5da5c31": {
       "simulation": "00b1b104:40e0c600:d5da5c31",
@@ -15061,7 +16281,8 @@
         "type": 13,
         "flags": 32768,
         "value": 100.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:d67e2520": {
       "simulation": "00b1b104:40e0c600:d67e2520",
@@ -15091,7 +16312,8 @@
         "type": 13,
         "flags": 32768,
         "value": 50.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:db554da9": {
       "simulation": "00b1b104:40e0c600:db554da9",
@@ -15150,6 +16372,11 @@
         "type": 13,
         "flags": 32768,
         "value": 14.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:db8ba245": {
@@ -15213,6 +16440,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:db8fad48": {
@@ -15276,6 +16508,11 @@
         "type": 13,
         "flags": 32768,
         "value": 6.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:dbe4f06a": {
@@ -15339,6 +16576,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:dbf50d12": {
@@ -15402,6 +16644,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:dbf50d13": {
@@ -15465,6 +16712,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:dcaaf40e": {
@@ -15495,7 +16747,8 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:dd4da902": {
       "simulation": "00b1b104:40e0c600:dd4da902",
@@ -15541,6 +16794,11 @@
         "type": 13,
         "flags": 32768,
         "value": 26.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.5
       }
     },
     "40e0c600:df88e6c0": {
@@ -15604,6 +16862,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:df88e6c3": {
@@ -15667,6 +16930,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:dfd78b62": {
@@ -15730,6 +16998,11 @@
         "type": 13,
         "flags": 32768,
         "value": 10.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:e106bd0b": {
@@ -15757,6 +17030,11 @@
         ]
       },
       "maxSpeed": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.0
+      },
+      "speedVariance": {
         "type": 13,
         "flags": 32768,
         "value": 0.0
@@ -15823,6 +17101,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:e2ad993f": {
@@ -15882,6 +17165,11 @@
         "type": 13,
         "flags": 32768,
         "value": 10.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:e3101f25": {
@@ -15941,6 +17229,11 @@
         "type": 13,
         "flags": 32768,
         "value": 15.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:e3709904": {
@@ -15971,7 +17264,8 @@
         "type": 13,
         "flags": 32768,
         "value": 1.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:e45b7260": {
       "simulation": "00b1b104:40e0c600:e45b7260",
@@ -16034,6 +17328,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:e63ca4fb": {
@@ -16097,6 +17396,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:e81d24d0": {
@@ -16160,6 +17464,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:e92cac39": {
@@ -16223,6 +17532,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:e99f8b9d": {
@@ -16253,7 +17567,8 @@
         "type": 13,
         "flags": 32768,
         "value": 6.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:e9bbea06": {
       "simulation": "00b1b104:40e0c600:e9bbea06",
@@ -16316,6 +17631,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:eb91a84c": {
@@ -16346,6 +17666,11 @@
         "type": 13,
         "flags": 32768,
         "value": 100.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.0
       }
     },
     "40e0c600:ebcd02ed": {
@@ -16376,7 +17701,8 @@
         "type": 13,
         "flags": 32768,
         "value": 100.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:ec016470": {
       "simulation": "00b1b104:40e0c600:ec016470",
@@ -16439,6 +17765,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:ec05098f": {
@@ -16502,6 +17833,11 @@
         "type": 13,
         "flags": 32768,
         "value": 13.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:ec537cbf": {
@@ -16565,6 +17901,11 @@
         "type": 13,
         "flags": 32768,
         "value": 10.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:efead262": {
@@ -16628,6 +17969,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.5
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:efead263": {
@@ -16691,6 +18037,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.5
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:eff32124": {
@@ -16754,6 +18105,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:eff32125": {
@@ -16817,6 +18173,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:f00c6425": {
@@ -16876,6 +18237,11 @@
         "type": 13,
         "flags": 32768,
         "value": 14.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:f2e28a52": {
@@ -16935,6 +18301,11 @@
         "type": 13,
         "flags": 32768,
         "value": 10.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.5
       }
     },
     "40e0c600:f7947c65": {
@@ -16998,6 +18369,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:f90c8a94": {
@@ -17028,7 +18404,8 @@
         "type": 13,
         "flags": 32768,
         "value": 4.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:f9ae80c1": {
       "simulation": "00b1b104:40e0c600:f9ae80c1",
@@ -17058,7 +18435,8 @@
         "type": 13,
         "flags": 32768,
         "value": 20.0
-      }
+      },
+      "speedVariance": null
     },
     "40e0c600:f9bd0339": {
       "simulation": "00b1b104:40e0c600:f9bd0339",
@@ -17121,6 +18499,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "40e0c600:fae751f5": {
@@ -17184,6 +18567,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.5
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.5
       }
     },
     "40e0c600:faf8c536": {
@@ -17247,6 +18635,11 @@
         "type": 13,
         "flags": 32768,
         "value": 10.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "40e0c600:feb553a2": {
@@ -17310,6 +18703,11 @@
         "type": 13,
         "flags": 32768,
         "value": 13.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 2.0
       }
     },
     "48e0c600:02d23d8d": {
@@ -17356,6 +18754,11 @@
         "type": 13,
         "flags": 32768,
         "value": 40.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.5
       }
     },
     "48e0c600:03ad5796": {
@@ -17419,6 +18822,11 @@
         "type": 13,
         "flags": 32768,
         "value": 14.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "48e0c600:0af0c684": {
@@ -17469,6 +18877,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "48e0c600:0b2742c0": {
@@ -17515,6 +18928,11 @@
         "type": 13,
         "flags": 32768,
         "value": 15.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "48e0c600:12a0fd22": {
@@ -17561,6 +18979,11 @@
         "type": 13,
         "flags": 32768,
         "value": 15.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "48e0c600:16b1f6a8": {
@@ -17611,6 +19034,11 @@
         "type": 13,
         "flags": 32768,
         "value": 6.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "48e0c600:282a497f": {
@@ -17657,6 +19085,11 @@
         "type": 13,
         "flags": 32768,
         "value": 6.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.5
       }
     },
     "48e0c600:2aa82017": {
@@ -17703,6 +19136,11 @@
         "type": 13,
         "flags": 32768,
         "value": 6.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "48e0c600:305dc2ac": {
@@ -17762,6 +19200,11 @@
         "type": 13,
         "flags": 32768,
         "value": 14.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "48e0c600:5a9fd1a2": {
@@ -17825,6 +19268,11 @@
         "type": 13,
         "flags": 32768,
         "value": 3.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.0
       }
     },
     "48e0c600:79645386": {
@@ -17871,6 +19319,11 @@
         "type": 13,
         "flags": 32768,
         "value": 20.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "48e0c600:814f66dd": {
@@ -17934,6 +19387,11 @@
         "type": 13,
         "flags": 32768,
         "value": 12.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "48e0c600:87369d02": {
@@ -17984,6 +19442,11 @@
         "type": 13,
         "flags": 32768,
         "value": 6.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "48e0c600:8c77eb52": {
@@ -18034,6 +19497,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "48e0c600:905d2917": {
@@ -18080,6 +19548,11 @@
         "type": 13,
         "flags": 32768,
         "value": 14.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "48e0c600:92f969d3": {
@@ -18126,6 +19599,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "48e0c600:cafda370": {
@@ -18172,6 +19650,11 @@
         "type": 13,
         "flags": 32768,
         "value": 15.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "48e0c600:d5930138": {
@@ -18218,6 +19701,11 @@
         "type": 13,
         "flags": 32768,
         "value": 10.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.5
       }
     },
     "48e0c600:e27307c3": {
@@ -18268,6 +19756,11 @@
         "type": 13,
         "flags": 32768,
         "value": 8.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     },
     "48e0c600:f43ca7c0": {
@@ -18323,6 +19816,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.2000000476837158
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.05000000074505806
       }
     },
     "48e0c600:f43ca7c2": {
@@ -18378,6 +19876,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.7000000476837158
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.07500000298023224
       }
     },
     "48e0c600:f43ca7c3": {
@@ -18433,6 +19936,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.5
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.07500000298023224
       }
     },
     "48e0c600:f7989474": {
@@ -18484,6 +19992,11 @@
         "type": 13,
         "flags": 32768,
         "value": 1.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 0.03999999910593033
       }
     },
     "48e0c600:fe368197": {
@@ -18534,6 +20047,11 @@
         "type": 13,
         "flags": 32768,
         "value": 10.0
+      },
+      "speedVariance": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.0
       }
     }
   },

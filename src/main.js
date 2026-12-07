@@ -3,6 +3,7 @@ import {mountNativeCityUI} from './native-city-ui.js';
 import {mountNativeConstructionUI} from './native-construction-ui.js';
 import {mountNativeInspector} from './native-inspector.js';
 import {buildingInspectionState,roadInspectionState} from './inspection-state.js';
+import {loadNativeCityMaps} from './native-city-maps.js';
 import {appendFreeformAnchor} from './road-freeform-fit.js';
 import {nativeShortcut,constrainedRoadShape} from './native-shortcuts.js';
 import {mountOriginalPalettes} from './native-palettes.js';
@@ -52,7 +53,7 @@ async function loadTerrainSite(uid, template = selectedTemplate) {
         const base = `./assets/regions/${template}/`,
           manifest = await (await fetch(assetUrl(base + "region.json"))).json(),
           site = manifest.sites.find((s) => s.uid === uid);
-        const [buffer, paths, ecology, surroundings,initialGlobals] = await Promise.all([
+        const [buffer, paths, ecology, surroundings,initialGlobals,nativeMapOwner] = await Promise.all([
           fetch(assetUrl(base + site.terrain.file)).then((r) =>
             r.arrayBuffer(),
           ),
@@ -62,6 +63,7 @@ async function loadTerrainSite(uid, template = selectedTemplate) {
           ),
           fetch(assetUrl(base + site.surroundings.file)).then(r=>{if(!r.ok)throw Error("Original regional surroundings could not load");return r.arrayBuffer()}),
           fetch(assetUrl(base+site.initialGlobals)).then(r=>{if(!r.ok)throw Error('Original city global state could not load');return r.json();}),
+          loadNativeCityMaps(city.nativeMapDefinitions,`${manifest.template}:${site.uid}`,async file=>{const response=await fetch(assetUrl('./assets/'+file));if(!response.ok)throw Error('Original city resource map could not load');return response.arrayBuffer();}),
         ]);
         return {
           terrain: new HeightField(buffer, site.terrain, manifest),
@@ -71,6 +73,7 @@ async function loadTerrainSite(uid, template = selectedTemplate) {
           units: paths.units,
           surroundings,
           nativeGlobalBootstrap:{key:`${manifest.template}:${site.uid}`,snapshot:initialGlobals},
+          nativeMapBootstrap:{key:nativeMapOwner.site.key,fields:nativeMapOwner.site.fields.map(field=>({resource:field.resource,sha256:field.sha256,values:nativeMapOwner.baselines.get(field.resource)}))},
           ecology,
           manifest,
           site,
@@ -116,7 +119,7 @@ async function refreshCity() {
   ownsCity=snapshot.mine;mine=(snapshot.mine||snapshot.editable)&&!previewMode;
   city.trafficRules = view.trafficRules;
   city.drawingRules = view.drawingRules;
-  if (snapshot.state) city.restore(snapshot.state,{nativeGlobalBootstrap:layout.nativeGlobalBootstrap});
+  if (snapshot.state) city.restore(snapshot.state,{nativeGlobalBootstrap:layout.nativeGlobalBootstrap,nativeMapBootstrap:layout.nativeMapBootstrap});
   else
     city.restore(
       new City(city.catalog, city.economyRules, {
@@ -131,8 +134,10 @@ async function refreshCity() {
         nativeUnitDefinitions:city.nativeUnitDefinitions,
         nativeGlobalDefinitions:city.nativeGlobalDefinitions,
         nativeGlobalBootstrap:layout.nativeGlobalBootstrap,
+        nativeMapDefinitions:city.nativeMapDefinitions,
+        nativeMapBootstrap:layout.nativeMapBootstrap,
       }).serialize(),
-      {nativeGlobalBootstrap:layout.nativeGlobalBootstrap},
+      {nativeGlobalBootstrap:layout.nativeGlobalBootstrap,nativeMapBootstrap:layout.nativeMapBootstrap},
     );
   city.developmentPolicy=1;
   city.terrain=layout.terrain;city.roadTypes=view.roadTypes;
@@ -1535,8 +1540,8 @@ function frame(now) {
 }
 (async () => {
   try {
-    const [catalog, economyRules, definitions, clock, unitControls,menus,secondary,resources,globalDeclarations,globalSelection] = await Promise.all(
-      ["catalog.json", "rules/economy.json", "regions/catalog.json", "rules/clock.json", "rules/unit-controls.json","ui/native-menus/catalog.json","rules/secondary-units.json","rules/resource-init.json","rules/global-bins.json","rules/city-global-resources.json"].map(
+    const [catalog, economyRules, definitions, clock, unitControls,menus,secondary,resources,globalDeclarations,globalSelection,nativeMapDefinitions] = await Promise.all(
+      ["catalog.json", "rules/economy.json", "regions/catalog.json", "rules/clock.json", "rules/unit-controls.json","ui/native-menus/catalog.json","rules/secondary-units.json","rules/resource-init.json","rules/global-bins.json","rules/city-global-resources.json","rules/residential-maps.json"].map(
         async (path) => {
           const response = await fetch(assetUrl(`./assets/${path}`));
           if (!response.ok)
@@ -1549,7 +1554,7 @@ function frame(now) {
     );
     nativeMenus=menus;
     regionDefinitions = definitions;
-    city = new City(catalog, economyRules, {clock,unitControls,nativeUnitDefinitions:{secondary,resources},nativeGlobalDefinitions:{declarations:globalDeclarations,selected:globalSelection}});
+    city = new City(catalog, economyRules, {clock,unitControls,nativeUnitDefinitions:{secondary,resources},nativeGlobalDefinitions:{declarations:globalDeclarations,selected:globalSelection},nativeMapDefinitions});
     city.developmentPolicy=1;city.maintenancePolicy=1;
     for(const category of civicCategoryChoices){const option=document.createElement('option');option.value=category;option.textContent=category;$('building-category').append(option);}
     populateCivicInventory();

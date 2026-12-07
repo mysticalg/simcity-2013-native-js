@@ -7,6 +7,7 @@ import { City } from "../src/simulation.js";
 import { WebSocketServer } from "ws";
 import { HeightField, bootstrapRoads,indexAuthoredRoadCurves } from "../src/terrain.js";
 import { encodeSnapshot } from "./snapshots.js";
+import {loadNativeCityMaps} from '../src/native-city-maps.js';
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const jsonFile = async (path) =>
@@ -50,6 +51,7 @@ export async function createRegionServer({
   const nativeUnitDefinitions={secondary,resources};
   const [globalDeclarations,globalSelection]=await Promise.all(['assets/rules/global-bins.json','assets/rules/city-global-resources.json'].map(jsonFile));
   const nativeGlobalDefinitions={declarations:globalDeclarations,selected:globalSelection};
+  const nativeMapDefinitions=await jsonFile('assets/rules/residential-maps.json');
   const store = new RegionStore(database),
     layouts = new Map(),
     regionTemplates = new Map();
@@ -61,10 +63,11 @@ export async function createRegionServer({
         throw Error("Original region template mismatch");
       await Promise.all(
         region.sites.map(async (site) => {
-          const [data, paths,initialGlobals] = await Promise.all([
+          const [data, paths,initialGlobals,nativeMapOwner] = await Promise.all([
             readFile(resolve(root, base + site.terrain.file)),
             jsonFile(base + site.paths),
             jsonFile(base + site.initialGlobals),
+            loadNativeCityMaps(nativeMapDefinitions,`${region.template}:${site.uid}`,async file=>{const buffer=await readFile(resolve(root,'assets',file));return buffer.buffer.slice(buffer.byteOffset,buffer.byteOffset+buffer.byteLength);}),
           ]);
           layouts.set(`${definition.template}:${site.uid}`, {
             terrain: new HeightField(
@@ -77,6 +80,7 @@ export async function createRegionServer({
             ),
             initialTicks: site.initialTicks,
             nativeGlobalBootstrap:{key:`${region.template}:${site.uid}`,snapshot:initialGlobals},
+            nativeMapBootstrap:{key:nativeMapOwner.site.key,fields:nativeMapOwner.site.fields.map(field=>({resource:field.resource,sha256:field.sha256,values:nativeMapOwner.baselines.get(field.resource)}))},
             roads: bootstrapRoads(paths.curves),
             authoredRoadCurves:indexAuthoredRoadCurves(paths.curves),
           });
@@ -105,6 +109,7 @@ export async function createRegionServer({
       unitControls,
       nativeUnitDefinitions,
       nativeGlobalDefinitions,
+      nativeMapDefinitions,
       nativeGlobalFresh:!state,
     });
     if (state) city.restore(state);

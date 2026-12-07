@@ -14,6 +14,8 @@ import {nativeConstructCommonAgent,nativeInitializeCarCommonAgent,nativeResetCom
 import {nativePrepareStartingCar,nativeReleaseCarRouteReservations} from '../src/car-actor-preparation.js';
 import {nativeResetCarActor} from '../src/car-actor-state.js';
 import {nativeGetOrCreateCarActor} from '../src/car-actor-storage.js';
+import {nativeAllocateCarActorStorage} from '../src/car-actor-allocation.js';
+import {commonAgentInitialPosition,commonAgentInitialDirection,carActorSourceReference,carActorConstructorRouteOrigin,carActorResetRouteOrigin,carPrivateQueueResetReference,coreTransactionResetPosition} from '../src/worker-runtime.js';
 import {nativeCarAdmissionProperties} from '../src/car-admission-properties.js';
 import {nativeCarShapeInputs,nativeInitializeCarShapeTable} from '../src/car-shape-table.js';
 import {nativeUnitPathProperties,nativeBuildUnitPathGraph} from '../src/unit-path-loader.js';
@@ -88,9 +90,9 @@ test('native home completion and workplace registration supply a combined worker
  assert.equal(result.ok,true,JSON.stringify(result));assert.equal(result.applied,7);assert.equal(result.transactions.length,7);
  assert.equal(context.local.get(0xc34ce87f).amount,33);assert.equal(global.get(0xb1731656).amount,0);
  assert.equal(result.transactions.reduce((n,tx)=>n+tx.bins.get(0xc86636f4).amount,0)+context.local.get(0xc34ce87f).amount,40);
- const started=[],defaults={position:[-9,-9,-9],direction:[0,0,1]},handlerState={records:new Map(),initialized:[],active:[],entries:[{count:0,ids:[]}]};
+ const started=[],defaults={position:commonAgentInitialPosition,direction:commonAgentInitialDirection},handlerState={records:new Map(),initialized:[],active:[],entries:[{count:0,ids:[]}]};
  const sinkTypes=new Map(worker.rules['751b1a2c'].transports.map((row,index)=>[row.sink,index]));
- const actorSource=json('tests/fixtures/native-car-actor-state.json').cases[0],actors=new Map(),visualRegistrations=new Map(),sinkNotifications=new Map(),actorAllocations=[];
+ const actorSource={defaults:{sourceReference:carActorSourceReference,routeOrigin:carActorResetRouteOrigin}},actors=new Map(),visualRegistrations=new Map(),sinkNotifications=new Map(),actorAllocations=[];
  const propertySource=json('assets/traffic/car-admission-properties.json'),shapeInputs=nativeCarShapeInputs(json('assets/rules/car-shape-properties.json'),['40e0c600:66b91bdf']);
  const shapes=nativeInitializeCarShapeTable({shapes:[]},1,shapeInputs.globalProperties,shapeInputs);
  const source=json('assets/traffic/unit-paths.json'),asset=source.assets[homeAsset],keys=Object.keys(source.pathDefinitions),registry=new Map(keys.map((key,index)=>[parseInt(key,16),index])),typeFor=key=>registry.get(key)??-1;
@@ -105,12 +107,7 @@ test('native home completion and workplace registration supply a combined worker
   entryProperties:()=>nativeCarAdmissionProperties(propertySource,'entries','40e0c600:66b91bdf','simulation'),
   resolveEntry(){throw Error('No appearance override for this explicit unit flag state');},
   setSceneEntry(id,entry){const value=visualRegistrations.get(id)??{};value.entry=entry;visualRegistrations.set(id,value);},
-  getActor:id=>actors.get(id),getOrCreateActor:id=>nativeGetOrCreateCarActor({actors},id,{constructorDefaults:actorSource.defaults,allocateActorStorage:slot=>{
-   actorAllocations.push(slot);const storage=structuredClone(actorSource.initial);storage.reservations=[];
-   // Explicit allocation contents for storage the original constructor leaves
-   // unwritten. These zeros remain controlled inputs, not native defaults.
-   storage.curveSamples=Array(10).fill(0);return storage;
-  }}),contextForSink(){throw Error('Fresh actor has no reservations');},reservationCounter(){throw Error('Fresh actor has no reservations');},notifyRouteChange(){throw Error('Fresh actor has no reservations');},
+  getActor:id=>actors.get(id),getOrCreateActor:id=>nativeGetOrCreateCarActor({actors},id,{constructorDefaults:{sourceReference:carActorSourceReference,routeOrigin:carActorConstructorRouteOrigin},allocateActorStorage:slot=>{actorAllocations.push(slot);return nativeAllocateCarActorStorage();}}),contextForSink(){throw Error('Fresh actor has no reservations');},reservationCounter(){throw Error('Fresh actor has no reservations');},notifyRouteChange(){throw Error('Fresh actor has no reservations');},
   transactionReference:reference,resolveTransactionReference:resolve,getBaseActor:id=>actors.get(id),resetBaseActor:actor=>nativeResetCarActor(actor,actorSource.defaults),shapeForEntry:entry=>shapes[entry],
   sinkForIndex:index=>{const identity=[...sinkTypes.keys()][index];return {identity,properties:nativeCarAdmissionProperties(propertySource,'sinks',identity.toString(16).padStart(8,'0'),'visual')};},
   transactionForId(){throw Error('Original W1 sink has no carried-budget Key');},resourceIdentity(){throw Error('Original W1 sink has no carried-budget Key');},
@@ -138,7 +135,8 @@ test('native home completion and workplace registration supply a combined worker
  assert.equal(queue.length,1);assert.equal(sourceState.waiting.length,6);assert.deepEqual(new Set([queue[0][4],...sourceState.waiting]),new Set(started.map(tx=>tx.id)));
  assert.ok(handlerState.records.get(queue[0][4]).position[0]>77);for(const id of sourceState.waiting)assert.deepEqual(handlerState.records.get(id).position,[0,0,-100000]);
  const record={agentId:queue[0][4],previousParameter:1,nextParameter:1,previousLane:.5,nextLane:.5},actor=actors.get(record.agentId),step={delta:Math.fround(.1),distance2a4:3};
- assert.equal(nativeCarHasUsableRoute(actor),false,'fresh source car has not initialized a public-road route');
+ assert.deepEqual(actor.rows.slice(1),Array.from({length:11},()=>[-1,null,null]),'fresh source car retains actual unwritten cache bytes');
+ assert.throws(()=>nativeCarHasUsableRoute(actor),/rows required/,'native private flags bypass this query until route initialization writes those bytes');
  nativePrepareCarQueueRecord(step,record,0,1,{getActor:id=>actors.get(id)??null,getCommon:id=>handlerState.records.get(id)});
  assert.equal(record.agentId,queue[0][4],'the actual source-unit flag retains a fresh car before public-road routing');
  assert.ok(actor.field164>actor.field16c+3,'original acceleration/maximum speed feed the braking horizon');
@@ -168,6 +166,7 @@ test('native home completion and workplace registration supply a combined worker
  assert.equal(nativeCarHasUsableRoute(actor),true);
  for(const entry of routeEntries){assert.deepEqual(entry.reservations,[{key:0,encodedPath:14,amount:1}]);assert.equal(entry.counter,1);}
  assert.deepEqual(actor.reservations,[],'native outbound movement releases the admission reservations before traversing its entry curve');assert.equal(counter.amount,0);assert.equal(actor.resourceBudget,1);
+ assert.equal(actor.field1a0,null,'unwritten constructor curve length remains unknown; admission did not substitute zero');
  const admitted=nativeCarQueueRecordView(road.queues[0][0]);nativePrepareCarQueueRecord(step,admitted,0,0,{getActor:id=>actors.get(id),getCommon:id=>handlerState.records.get(id),tryRetire:()=>{throw Error('The genuine route cache must survive normal planning');},requestRemoval:()=>{throw Error('A valid worker route must not be discarded');}});assert.equal(admitted.agentId,record.agentId);
  assert.ok(actor.curveSamples[9]>0);assert.deepEqual(actor.curve[0],handlerState.records.get(record.agentId).position);assert.equal(context.local.get(0xc34ce87f).amount+started.reduce((n,tx)=>n+tx.bins.get(0xc86636f4).amount,0),40,'the real building-to-road transfer preserves all carried workers');
  // Continue THIS carried worker through actual public planning and the raw
@@ -194,6 +193,7 @@ test('native home completion and workplace registration supply a combined worker
  const frame={primary:roads,secondary:movement.secondary,getAgent:id=>actors.get(id),getCommon:publicPlanning.getCommon,context:{roadEntry},prepare(){for(const [path,road]of roads.entries())for(const direction of[0,1]){for(const raw of road.queues[direction])nativePrepareCarQueueRecord({...step,delta},nativeCarQueueRecordView(raw),path,direction,publicPlanning);nativePlanCarRoadStorage({...movement,delta},road.queues[direction],path,direction,3,publicPlanning);}},retirement:{attempts:()=>{throw Error('A newly moving worker cannot expire in this bounded entry-curve composition');},drawIndex:()=>{throw Error('No retirement draw expected');},removeAgent:()=>{throw Error('No carried worker can be silently removed');}}};
  for(let i=0;i<8;i++){
   nativeVehicleStepRoadFrame(frame,delta);
+  assert.equal(actor.field1a0,Math.fround(3.4028234663852886e38),'native entry17 destination guard overwrites the unknown distance before reading it');
   assert.ok(actor.currentSpeed>0&&actor.currentSpeed<=2);assert.equal(actor.targetSpeed,2,'actual lookahead reads the controlled road limit before movement');assert.ok(actor.field178>0&&actor.field178<1);assert.equal(actor.flags&0x20000,0x20000);assert.equal(admitted.agentId,record.agentId);
   assert.equal(context.local.get(0xc34ce87f).amount+started.reduce((n,tx)=>n+tx.bins.get(0xc86636f4).amount,0),40);
  }
@@ -295,7 +295,7 @@ test('native home completion and workplace registration supply a combined worker
  // transaction reset and lifetime recycling. The six waiting Sims survive.
  const completed=[],waiting=[...sourceState.waiting],retiredTransaction=pool.transactions.get(record.agentId),routeManager={vehicleActors:actors,pendingIds:[],routeOrigin:actorSource.defaults.routeOrigin};
  handlerState.identity30=0x54abdf8c;
- const cleanup={...arrivalOwners,commonDefaults:defaults,actorDefaults:actorSource.defaults,
+ const cleanup={...arrivalOwners,commonDefaults:defaults,actorDefaults:{sourceReference:carPrivateQueueResetReference},
   getActor:id=>actors.get(id)??null,
   releaseExternalRoute:(identity,id)=>nativeReleaseCarExternalRoute(routeManager,identity,id,arrivalOwners),
   removePrivateQueue:(id,queueIdentity)=>nativeRemovePrivateCarQueue(unitPathState,id,queueIdentity,cleanup),
@@ -304,7 +304,7 @@ test('native home completion and workplace registration supply a combined worker
   unregisterScene:id=>{assert.equal(actors.has(id),false,'scene unregistration follows native actor storage release');assert.equal(visualRegistrations.delete(id),true);sinkNotifications.delete(id);},
  };
  Object.assign(core,{transactionPool:pool.generations,completionHandlers:[id=>nativeCompleteCarHandler(handlerState,id,cleanup)],completionObservers:[(tx,id)=>{assert.equal(tx,retiredTransaction);assert.equal(tx.bins.get(0xc86636f4).amount,0);assert.equal(actors.has(id),false);assert.equal(core.busy,1);completed.push(id);}]});
- const completedQueue=nativeDispatchTransactionQueue(core.deferred,{transactionStamp:id=>core.transactionGenerations[id],unitStamp:()=>assert.fail('completion has no target stamp lookup'),dispatch:[()=>assert.fail('only the real arrival completion is queued'),id=>nativeCompleteCoreTransaction(core,id,{transactionDefaults:{position:[0,0,0],binIndexSize:1}}),()=>assert.fail(),()=>assert.fail()]});
+ const completedQueue=nativeDispatchTransactionQueue(core.deferred,{transactionStamp:id=>core.transactionGenerations[id],unitStamp:()=>assert.fail('completion has no target stamp lookup'),dispatch:[()=>assert.fail('only the real arrival completion is queued'),id=>nativeCompleteCoreTransaction(core,id,{transactionDefaults:{position:coreTransactionResetPosition,binIndexSize:1}}),()=>assert.fail(),()=>assert.fail()]});
  assert.deepEqual(completed,[record.agentId]);assert.equal(completedQueue.trace[0].dispatched,true);assert.equal(core.deferred.length,0);assert.equal(core.busy,0);
  assert.equal(pool.transactions.size,6);assert.equal(pool.generations.handleAt(record.agentId),null);assert.equal(core.transactionGenerations[record.agentId],1);assert.equal(retiredTransaction.handlerIndex,-1);assert.equal(retiredTransaction.bins.bins.size,0);
  assert.equal(actors.size,6);assert.equal(visualRegistrations.size,6);assert.equal(sinkNotifications.size,6);assert.equal(handlerState.active.filter(id=>id>=0).length,6);assert.equal(handlerState.initialized.includes(record.agentId),false);assert.deepEqual(sourceState.waiting,waiting);

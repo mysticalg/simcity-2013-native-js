@@ -31,6 +31,8 @@ function rotate(frame,rotation){
  const [x,y,z]=frame.position;
  frame.position=[add(add(mul(rotation[3],y),mul(rotation[6],z)),mul(x,rotation[0])),add(add(mul(rotation[1],x),mul(rotation[4],y)),mul(rotation[7],z)),add(add(mul(rotation[2],x),mul(rotation[5],y)),mul(rotation[8],z))];advance(frame);
 }
+// Shared native primitives used by pedestrian73da40 as well as car721bc0.
+export {assign as nativeAssignSceneFrame,directionBasis as nativeDirectionSceneBasis,rotate as nativeRotateSceneFrame};
 
 // Complete ordinary-car branch of 00721bc0, the car handler's actual +124
 // scene-frame producer. 0083c940 is a different display-position query.

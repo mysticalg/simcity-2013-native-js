@@ -9,7 +9,7 @@ const creation=json('assets/rules/residential-create.json'),initial=json('assets
 const definitions=json('assets/rules/global-bins.json'),bootstrap=json('assets/regions/cape-trinity/1027-globals.json');
 function contextFor(asset){
  const profile=creation.assets[asset];
- return {...profile,completeFloatProperties:true,completeKeyProperties:true,local:initializeResourceBins(initial.assets[asset]).bins,global:selectedGlobalBins(definitions,bootstrap,creation.globalResources),localFlags:BigInt(profile.initialFlagsWords[0])|(BigInt(profile.initialFlagsWords[1])<<32n),boundTransaction:null};
+ return {...profile,completeFloatProperties:true,completeKeyProperties:true,completeIntProperties:true,local:initializeResourceBins(initial.assets[asset]).bins,global:selectedGlobalBins(definitions,bootstrap,creation.globalResources),localFlags:BigInt(profile.initialFlagsWords[0])|(BigInt(profile.initialFlagsWords[1])<<32n),boundTransaction:null};
 }
 
 test('all residential creation profiles preserve actual initial flags and ordered slot-1 source registrations',()=>{
@@ -47,12 +47,13 @@ test('the original construction initializer requires its real property-view owne
 });
 
 test('construction creation executes its original fallback with declared bins and an explicit state-property receiver',()=>{
- const context=contextFor(Object.keys(creation.assets)[0]),base={instance:7,group:0x40e0c100,properties:{}},changes=[];
- context.unitPropertyView={base,selector:0,alternateGroup:0,current:base,lookup:(instance,group)=>{const properties=creation.propertyViews[instance.toString(16).padStart(8,'0')];return properties&&group===0x40e0c100?{instance,group,properties}:null;}};
+ const asset=Object.keys(creation.assets)[0],context=contextFor(asset),base=creation.graphicsPropertySets[creation.assets[asset].graphicsBase],changes=[];
+ context.unitPropertyView={base,selector:0,alternateGroup:0,current:base,lookup:(instance,group)=>creation.graphicsPropertySets[group.toString(16).padStart(8,'0')+':'+instance.toString(16).padStart(8,'0')]??null};
  context.onPropertyViewChanged=(properties,selector)=>changes.push({properties,selector});
  assert.equal(context.local.get(0x1cbf8231),undefined);
  const result=runUnitRuleChain(creation.rules,'6f51dacc',context);assert.deepEqual(result.trace.map(row=>[row.id,row.ok]),[['6f51dacc',false],['2d28528d',true]]);
  assert.equal(context.localFlags&(1n<<13n),1n<<13n);assert.equal(context.local.get(0xebacef66).amount,1);assert.equal(context.unitPropertyView.selector,0xebacef66);assert.equal(changes.length,1);assert.equal(changes[0].selector,0xebacef66);
+ assert.equal(context.unitPropertyView.current,base);assert.equal(creation.assets[asset].intProperties['0a7bb624'],2);
  for(const resource of [0xc34ce87f,0xc34ce87c,0xc34ce87d])if(context.local.get(resource))assert.equal(context.local.get(resource).amount,0);
 });
 

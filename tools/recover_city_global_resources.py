@@ -7,7 +7,7 @@ from pathlib import Path
 import hashlib,json
 
 root=Path(__file__).resolve().parents[1]/'assets'
-names=['residential-create','home-completion','worker-registrations','worker-arrivals','commuters']
+names=['residential-create','residential-construction','home-completion','worker-registrations','worker-arrivals','commuters']
 sources={};resources=set();selectors=set();profiles=[]
 for name in names:
     path=root/'rules'/f'{name}.json';raw=path.read_bytes();program=json.loads(raw)
@@ -38,7 +38,7 @@ for folder in ['cape-trinity','sunrunner-bay','whitewater-valley']:
             if not isinstance(amount,int)or not 0<=amount<=capacity:raise ValueError(f'Missing/out-of-range {file}:{key}')
         sites.append(dict(key=f"{region['template']}:{site['uid']}",file=file,sha256=hashlib.sha256(raw).hexdigest(),sourceSha256=bootstrap['source']['decompressedSha256']))
 result=dict(format=1,resources=sorted(resources),sources=sources,sites=sites,limitations=[
-    'Selected original creation, residential intake, worker registration/departure/arrival dependencies only; not a complete native global registry.',
+    'Selected original creation, construction, residential intake, worker registration/departure/arrival dependencies only; not a complete native global registry.',
     'Site bootstrap amounts initialize fresh native state only. They do not describe an existing developed browser city.',
     'This catalogue establishes ownership requirements, not invocation timing, construction completion, incoming residents or rendered journeys.'])
 output=root/'rules/city-global-resources.json';output.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8',newline='\n')

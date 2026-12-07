@@ -1,11 +1,12 @@
 const integer=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
 const validRow=row=>Array.isArray(row)&&row.length===3&&integer(row[0],-32768,32767)&&integer(row[1],0,255)&&integer(row[2],0,255);
+const allocatedRows=rows=>Array.isArray(rows)&&rows.length===12&&rows.every(row=>Array.isArray(row)&&row.length===3);
 const dependencies=['getRouteContext','isActivePath','extendCache','initRoute'];
 // Complete 007294b0. An inactive path leaves all cache/actor fields untouched.
 // A valid starting path is not enough for success: the final extension must
 // retain a nonterminal encoded path, as the native return comparison requires.
 export function nativeVehicleInitializeRouteCache(state,common,record,path,direction,continuationByte,context){
- if(!state||!Array.isArray(state.rows)||state.rows.length!==12||!state.rows.every(validRow)||!integer(state.controlByte,0,255)||!integer(common?.sinkIndex,-0x80000000,0x7fffffff)||!integer(record?.agentId,0,0x7fffffff)||!Number.isFinite(record.nextParameter)||!Number.isFinite(Math.fround(record.nextParameter))||!integer(path,-0x80000000,16383)||![0,1].includes(direction)||!integer(continuationByte,0,255))throw Error('Original initial route-cache state required');
+ if(!state||!allocatedRows(state.rows)||!integer(state.controlByte,0,255)||!integer(common?.sinkIndex,-0x80000000,0x7fffffff)||!integer(record?.agentId,0,0x7fffffff)||!Number.isFinite(record.nextParameter)||!Number.isFinite(Math.fround(record.nextParameter))||!integer(path,-0x80000000,16383)||![0,1].includes(direction)||!integer(continuationByte,0,255))throw Error('Original initial route-cache state required');
  if(!context||['isActivePath','getRouteContext','enterPath','extendCache'].some(name=>typeof context[name]!=='function'))throw Error('Original route initialization providers required');
  if(path<0)return false;
  const active=context.isActivePath(path);if(typeof active!=='boolean')throw Error('Original path-active predicate required');

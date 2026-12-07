@@ -42,6 +42,15 @@ export class NativeZoningGenerationPool{
     if(!this.isLive(id))throw Error('Absent or stale native zoning handle');
     const {index}=decode(id);this.#values[index]++;this.#free.push(index);
   }
+  //00623390 changes the identity of an occupied transaction without freeing
+  // its slot or altering LIFO allocation order. Keep stale handles invalid.
+  invalidate(id){
+    if(!this.isLive(id))throw Error('Absent or stale native generation handle');
+    const {index}=decode(id);
+    if(this.#values[index]>=0xfffffffe)throw Error('Native generation exhausted');
+    this.#values[index]+=2;
+    return identity(index,this.#values[index]);
+  }
   snapshot(){return {values:[...this.#values],free:[...this.#free]};}
 }
 // The same 006234b0/00623510 allocator also owns core transaction slots.

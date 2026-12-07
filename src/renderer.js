@@ -111,6 +111,8 @@ export class CityView {
     this.lotTrees = new LotTrees(this.scene,()=>{this.lastRevision=-1;this.dirty=true});
     this.windRotors=new WindRotors(this.scene,this.catalog,slots=>this.material(slots),()=>{this.lastRevision=-1;this.dirty=true;this.renderer.shadowMap.needsUpdate=true});
     this.cityActive = false;
+    this.currentCity=null;this.nativeTrafficOwner=null;this.nativeTrafficRenderer=null;this.nativeTrafficLoad=null;this.nativeTrafficError=null;
+    this.nativePedestrianRenderer=null;this.nativePedestrianLoad=null;this.nativePedestrianError=null;
     this.assetsReady = false;
     this.models = new Map();
     this.textureCache = new Map();
@@ -142,7 +144,7 @@ export class CityView {
   }
   setActive(active) {
     this.cityActive=active;this.lastRevision=-1;
-    if (!active){this.showGhost(null);this.showConstructionGrid(null);}
+    if (!active){this.showGhost(null);this.showConstructionGrid(null);this.nativeTrafficRenderer?.clear();if(this.nativeTrafficRenderer)this.nativeTrafficRenderer.group.visible=false;this.nativePedestrianRenderer?.clear();if(this.nativePedestrianRenderer)this.nativePedestrianRenderer.group.visible=false;}
   }
   async setOverlay(mode) {
     if (!Number.isInteger(mode) || mode < 0 || mode >= MAP_MODE_COUNT) throw Error("Unknown terrain overlay");
@@ -642,6 +644,7 @@ export class CityView {
     return mesh;
   }
   sync(city) {
+    this.currentCity=city;
     if (this.lastRevision === city.revision) return;
     if (this.assetsReady && this.cityActive) {
       this.lotTrees.sync(city,this.terrain);
@@ -817,8 +820,46 @@ export class CityView {
   }
   render(now=performance.now()) {
     this.controls.update();
+    this.updateNativeTraffic();
     if (!this.drawCadence.due(now,this.dirty)) return;
     this.renderer.render(this.scene, this.camera);
     this.dirty = false;
+  }
+  updateNativeTraffic(){
+    const source=this.cityActive?this.currentCity?.nativeTraffic:null;
+    if(source!==this.nativeTrafficOwner){this.nativeTrafficRenderer?.clear();this.nativePedestrianRenderer?.clear();this.nativeTrafficOwner=source;this.nativeTrafficError=null;this.nativePedestrianError=null;this.dirty=true;}
+    this.updateNativeCars(source?.carScene?.()??null);
+    this.updateNativePedestrians(source?.pedestrianScene?.()??null);
+  }
+  updateNativeCars(state){
+    if(state===null){if(this.nativeTrafficRenderer?.group.visible){this.nativeTrafficRenderer.clear();this.nativeTrafficRenderer.group.visible=false;this.dirty=true;}return;}
+    if(!Array.isArray(state.visibleIds))throw Error('Native traffic world must supply its owned car scene');
+    if(!this.nativeTrafficRenderer){
+      if(!state.visibleIds.length)return;
+      if(!this.nativeTrafficLoad&&!this.nativeTrafficError){
+        this.nativeTrafficLoad=import('./vehicle-renderer.js').then(({OriginalCarRenderer})=>OriginalCarRenderer.load({assetUrl,onChange:()=>{this.dirty=true;this.renderer.shadowMap.needsUpdate=true;}})).then(renderer=>{this.nativeTrafficRenderer=renderer;this.scene.add(renderer.group);renderer.group.visible=false;this.dirty=true;}).catch(error=>{this.nativeTrafficError=error;console.error('Original traffic renderer could not load',error);}).finally(()=>{this.nativeTrafficLoad=null;});
+      }
+      return;
+    }
+    this.nativeTrafficRenderer.group.visible=true;
+    // Scene output comes from the simulation owner. Rendering never creates
+    // trips, seeds workers, advances a separate clock or fabricates vehicles.
+    this.nativeTrafficRenderer.update(state,this.camera.position);
+  }
+  updateNativePedestrians(state){
+    if(state!==null&&!Array.isArray(state.outputs))throw Error('Owned native pedestrian scene outputs required');
+    if(state===null||!state.outputs.length){if(this.nativePedestrianRenderer?.group.visible){this.nativePedestrianRenderer.clear();this.nativePedestrianRenderer.group.visible=false;this.dirty=true;}return;}
+    if(!Number.isFinite(state.animationClock)||state.animationClock<0)throw Error('Native pedestrian outputs and explicit visual animation clock required');
+    if(!this.nativePedestrianRenderer){
+      if(!this.nativePedestrianLoad&&!this.nativePedestrianError){
+        this.nativePedestrianLoad=import('./pedestrian-renderer.js').then(({OriginalPedestrianRenderer})=>{
+          const renderer=new OriginalPedestrianRenderer({assetUrl,onChange:()=>{this.dirty=true;this.renderer.shadowMap.needsUpdate=true;},onError:error=>{this.nativePedestrianError=error;console.error('Original pedestrian renderer could not load',error);}});
+          this.nativePedestrianRenderer=renderer;renderer.group.visible=false;this.scene.add(renderer.group);this.dirty=true;
+        }).catch(error=>{this.nativePedestrianError=error;console.error('Original pedestrian renderer could not load',error);}).finally(()=>{this.nativePedestrianLoad=null;});
+      }
+      return;
+    }
+    this.nativePedestrianRenderer.group.visible=true;
+    if(this.nativePedestrianRenderer.update(state,this.camera.position,state.animationClock)){this.dirty=true;this.renderer.shadowMap.needsUpdate=true;}
   }
 }

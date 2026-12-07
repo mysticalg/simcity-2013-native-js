@@ -20,6 +20,7 @@ import { stageConstruction,settleCityBudget,cityBudgetGroup } from "./budget.js"
 import {containsLot,lotsOverlap} from "./lot-footprint.js";
 import {NativeCityUnits} from './native-city-units.js';
 import {NativeCityGlobals} from './native-city-globals.js';
+import {NativeCityMaps} from './native-city-maps.js';
 export const CITY_HALF = 1024;
 export const snap = (n, step = 8) => Math.round(n / step) * step;
 export function nearestOnRoad(p, roads) {
@@ -71,9 +72,12 @@ export class City {
     this.unitControlRules = site.unitControls;
     this.nativeUnitDefinitions=site.nativeUnitDefinitions;
     this.nativeUnits=this.nativeUnitDefinitions?new NativeCityUnits(this.nativeUnitDefinitions.secondary,this.nativeUnitDefinitions.resources):null;
+    if(this.nativeUnits&&site.nativeGlobalFresh!==false)this.nativeUnits.initializeFreshPool();
     this.nativeGlobalDefinitions=site.nativeGlobalDefinitions;
     this.nativeGlobalBootstrap=site.nativeGlobalBootstrap;
     this.nativeGlobals=site.nativeGlobalFresh!==false&&this.nativeGlobalDefinitions&&this.nativeGlobalBootstrap?new NativeCityGlobals(this.nativeGlobalDefinitions,this.nativeGlobalBootstrap):null;
+    this.nativeMapDefinitions=site.nativeMapDefinitions;this.nativeMapBootstrap=site.nativeMapBootstrap;
+    this.nativeMaps=site.nativeGlobalFresh!==false&&this.nativeMapDefinitions&&this.nativeMapBootstrap?new NativeCityMaps(this.nativeMapDefinitions,this.nativeMapBootstrap.key,this.nativeMapBootstrap.fields):null;
     this.beforeNativeUnitRetire=site.beforeNativeUnitRetire;
     this.catalog = catalog;
     this.assetsById = new Map(catalog.map(asset=>[asset.id,asset]));
@@ -742,6 +746,7 @@ export class City {
       format: 1,
       ...(this.nativeUnits?{nativeUnits:this.nativeUnits.snapshot()}:{}),
       ...(this.nativeGlobals?{nativeGlobals:this.nativeGlobals.snapshot()}:{}),
+      ...(this.nativeMaps?{nativeMaps:this.nativeMaps.snapshot()}:{}),
       developmentPolicy:this.developmentPolicy,
       ...(this.varietyPolicy===1?{varietyPolicy:1}:{}),
       maintenancePolicy:this.maintenancePolicy,
@@ -754,7 +759,7 @@ export class City {
       lots: this.lots,
     });
   }
-  restore(text,{nativeGlobalBootstrap=this.nativeGlobalBootstrap}={}) {
+  restore(text,{nativeGlobalBootstrap=this.nativeGlobalBootstrap,nativeMapBootstrap=this.nativeMapBootstrap}={}) {
     const data = typeof text === "string" ? JSON.parse(text) : text;
     if (
       !Number.isInteger(data.nextId) ||
@@ -799,6 +804,11 @@ export class City {
       if(!this.nativeGlobalDefinitions||!nativeGlobalBootstrap)throw Error('Original native global definitions and site are required to preserve this city save');
       nativeGlobals=new NativeCityGlobals(this.nativeGlobalDefinitions,nativeGlobalBootstrap).restore(data.nativeGlobals);
     }
+    let nativeMaps=null;
+    if(data.nativeMaps){
+      if(!this.nativeMapDefinitions||!nativeMapBootstrap)throw Error('Original native map definitions and site are required to preserve this city save');
+      nativeMaps=new NativeCityMaps(this.nativeMapDefinitions,nativeMapBootstrap.key,nativeMapBootstrap.fields).restore(data.nativeMaps);
+    }
     this.densityPlanCache=new WeakMap();this.roadAccessCache=new WeakMap();
     Object.assign(this, {
       developmentPolicy:data.developmentPolicy===1?1:0,
@@ -814,6 +824,8 @@ export class City {
       nativeUnits,
       nativeGlobals,
       nativeGlobalBootstrap,
+      nativeMaps,
+      nativeMapBootstrap,
     });
     this.revision++;
     this.recompute();

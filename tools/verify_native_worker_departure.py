@@ -6,13 +6,14 @@ from dbpf import Package
 from erz import Erz
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE
 from unicorn.x86_const import UC_X86_REG_EAX,UC_X86_REG_ECX,UC_X86_REG_EIP,UC_X86_REG_ESP
-p=argparse.ArgumentParser(description=__doc__);p.add_argument('--receipt',type=Path,required=True);p.add_argument('--rdata',type=Path,required=True);p.add_argument('--game-root',type=Path,required=True);p.add_argument('--out',type=Path,default=Path(__file__).resolve().parents[1]/'tests/fixtures/native-worker-departure.json');a=p.parse_args()
+p=argparse.ArgumentParser(description=__doc__);p.add_argument('--receipt',type=Path,required=True);p.add_argument('--rdata',type=Path,required=True);p.add_argument('--game-root',type=Path,required=True);p.add_argument('--family',choices=['car','pedestrian'],default='car');p.add_argument('--out',type=Path,default=Path(__file__).resolve().parents[1]/'tests/fixtures/native-worker-departure.json');a=p.parse_args()
 receipt=json.loads(a.receipt.read_text(encoding='utf-8'));code=Path(receipt['dump']).read_bytes();exe=Path(receipt['module']).read_bytes();rdata=a.rdata.read_bytes()
 code_sha='d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39';exe_sha='4e5f136a7bf58a52c4b97ed9c9a615a118d4a696e13aa8caa6a0a51fd4516d35'
 if hashlib.sha256(code).hexdigest()!=code_sha or hashlib.sha256(exe).hexdigest()!=exe_sha:raise ValueError('Unsupported executable/code capture')
 package=Package(max((a.game_root/'SimCityUserData/EcoGame').glob('SimCity-Scripts_*.package'),key=lambda q:int(q.stem.rsplit('_',1)[1])));compiled=package.get((0x08068aeb,0x40800200,0x622b9cd7))
 if hashlib.sha256(compiled).hexdigest()!='a388e3c15080a4721e7d0047da180f6ee9f38292060c67892fa34b952564c381':raise ValueError('Unsupported rule library')
-engine=Erz(compiled);definitions=json.loads((Path(__file__).resolve().parents[1]/'assets/rules/destinations.json').read_text(encoding='utf-8'));prototype=definitions['transports']['66b91bdf']
+rule_ids=[0x751b1a2c,0x751b1a2d,0x751b1a2e]if a.family=='car'else[0x978b279d,0x978b279e,0x978b279f]
+engine=Erz(compiled);definitions=json.loads((Path(__file__).resolve().parents[1]/'assets/rules/destinations.json').read_text(encoding='utf-8'));prototype=definitions['transports']['66b91bdf'if a.family=='car'else'8e375d1c']
 u=Uc(UC_ARCH_X86,UC_MODE_32)
 for base,size in [(0,4096),(0x400000,0xd00000),(0x10000000,0x10000),(0x30000000,0x1000000),(0x40000000,4096)]:u.mem_map(base,size)
 u.mem_write(0x401000,code);u.mem_write(0xcee000,rdata)
@@ -60,7 +61,7 @@ for at in [GETLIB,GETREG,RESOURCE,TRANSPORTINDEX,TRANSPORT,HANDLERINDEX,ADMIT,0x
 recent=deque(maxlen=32)
 u.hook_add(UC_HOOK_CODE,lambda uc,at,size,data:recent.append(at))
 cases=[]
-for rule_id in [0x751b1a2c,0x751b1a2d,0x751b1a2e]:
+for rule_id in rule_ids:
  rule=engine.unit_rule(rule_id)
  for count,pathAllowed in [(n,allowed)for n in [0,1,2,5,10,25]for allowed in [False,True]]:
   cursor=STORAGE;u.mem_write(P,bytes(0x1000000));u.mem_write(POOL,engine.pool);w(0,0xffffffff)
@@ -85,5 +86,5 @@ for rule_id in [0x751b1a2c,0x751b1a2d,0x751b1a2e]:
   if eligible and u.reg_read(UC_X86_REG_EIP)!=STOP:raise ValueError('Native ApplyRule did not finish')
   queued=[list(struct.unpack('<6I',u.mem_read(at,24)))for at in range(QUEUE,rd(CORE+0x1880),24)]
   cases.append(dict(rule=rule['id'],sourceUnit=7,sourceStamp=19,sourceRuleIndex=0,pathAllowed=pathAllowed,eligible=eligible,applied=applied,initialLocal=local,initialGlobal=global_bins,expectedLocal=readbins(UNIT+0x210),expectedGlobal=readbins(CORE+0x478),transactions=[dict(sourceRuleIndex=rd(TXNS+i*200+0x18),handler=rd(TXNS+i*200+4),bins=readbins(TXNS+i*200+0x1c))for i in range(state['created'])],queue=queued,result=(u.reg_read(UC_X86_REG_EAX)&255)if eligible else 0))
-result=dict(format=1,routine='0061e6f0',eligibilityRoutine='006201e0',binRoutine='006071f0',sendRoutine='005db460',queueRoutine='005db360',allocationRoutine='006234b0',sourceExecutableSha256=exe_sha,sourceCodeSha256=code_sha,compiledLibrarySha256=hashlib.sha256(compiled).hexdigest(),providerBoundaries=['typed original library/resource-index queries','bounded transaction record storage copying the original declared prototype; native generation allocator executes unhooked','registered transport-handler reachability predicate','explicit zero delta-stream observer'],scope='Full original three W1 worker eligibility and departure action/resource programs. Native generation allocation, transaction payload arithmetic and send queue execute unhooked. Source inventory initialization, scheduling, handler reachability internals, destination selection, route motion and delivery remain outside this fixture.',rules={f'{key:08x}':engine.unit_rule(key)for key in [0x751b1a2c,0x751b1a2d,0x751b1a2e]},prototype=prototype,cases=cases)
+result=dict(format=1,family=a.family,routine='0061e6f0',eligibilityRoutine='006201e0',binRoutine='006071f0',sendRoutine='005db460',queueRoutine='005db360',allocationRoutine='006234b0',sourceExecutableSha256=exe_sha,sourceCodeSha256=code_sha,compiledLibrarySha256=hashlib.sha256(compiled).hexdigest(),providerBoundaries=['typed original library/resource-index queries','bounded transaction record storage copying the original declared prototype; native generation allocator executes unhooked','registered transport-handler reachability predicate','explicit zero delta-stream observer'],scope='Full original three W1 worker eligibility and departure action/resource programs for the selected family. Native generation allocation, transaction payload arithmetic and send queue execute unhooked. Source inventory initialization, scheduling, handler reachability internals, destination selection, route motion and delivery remain outside this fixture.',rules={f'{key:08x}':engine.unit_rule(key)for key in rule_ids},prototype=prototype,cases=cases)
 a.out.parent.mkdir(parents=True,exist_ok=True);a.out.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8',newline='\n');print('Captured',len(cases),'complete native worker departure actions')

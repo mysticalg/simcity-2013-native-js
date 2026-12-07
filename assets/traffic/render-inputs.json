@@ -1,0 +1,229 @@
+{
+  "format": 1,
+  "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+  "sourceReadOnlySha256": "b2fef977d2d5fdbefd0ec14fd43bef62d0546c409e148de6e63c97efbc495ceb",
+  "lod": {
+    "owner": "0068c1d0 -> 0067fac0 -> 00c14d50",
+    "lodBaseProperty": "00000027",
+    "visibilityScaleProperty": "0ecc84c6",
+    "default": {
+      "lodBase": 1.0,
+      "visibilityScale": 1.0
+    },
+    "viewInitialFactor": 1.0,
+    "viewInitialOwner": "004ed890 at004edab4",
+    "viewFactorGetter": "004dd260",
+    "viewFactorSetter": "004dd240",
+    "profiles": {
+      "40470101": {
+        "lodBase": 5.0,
+        "visibilityScale": 0.5
+      },
+      "40470102": {
+        "lodBase": 1.149999976158142,
+        "visibilityScale": 1.0
+      },
+      "40470103": {
+        "lodBase": 1.0,
+        "visibilityScale": 4.0
+      }
+    },
+    "profileUIBindingsVerified": false
+  },
+  "heightScale": {
+    "propertyOwner": "00819530",
+    "updateOwner": "008192e0",
+    "coreBaseHeightOwner": "00819270",
+    "coreBaseHeightValue": "00fee618",
+    "multiplierAddress": "00e098ec",
+    "resource": "00b1b104:40e0c800:622b9cd7",
+    "properties": {
+      "0f1cc800": [
+        150.0,
+        2500.0
+      ],
+      "0f1cc801": [
+        0.4000000059604645,
+        1.100000023841858
+      ],
+      "0f3aef6a": [
+        50.0,
+        350.0,
+        1500.0
+      ],
+      "0f32361c": [
+        0.4000000059604645,
+        1.0,
+        2.5
+      ],
+      "0f1cc802": [
+        250.0,
+        1900.0
+      ],
+      "0f1cc803": [
+        1.0,
+        1.7999999523162842
+      ]
+    },
+    "outputs": [
+      "ordinaryImpostor",
+      "alternateImpostor",
+      "mesh"
+    ]
+  },
+  "genericCarTransform": {
+    "loader": "00780e00",
+    "appearance": "00b1b104:40e02d00:dc01b946",
+    "properties": {
+      "00fba610": null,
+      "00fba611": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.2000000476837158
+      },
+      "00fba613": null
+    },
+    "heightScaleEnabled": true,
+    "heightScaleEnableProperty": "0f1cd1f5",
+    "heightScaleEnableDefaultOwner": "006807c0",
+    "initialPositionAddress": "00fe78e0",
+    "initialRotationAddress": "00e033fc"
+  },
+  "sources": {
+    "00b1b104:00000000:08ea246b": {
+      "package": "SimCity_App.package",
+      "sourceSha256": "a7166c3b89874c88516b1f050f57f310c7d0c5e0a6a336dfa2ad3e80147b9a6d"
+    },
+    "00b1b104:40470101:0ee02eba": {
+      "package": "SimCity_App.package",
+      "sourceSha256": "db64cf1557c7e8d1c7ff224be8108b03165788fcb1caa73ea3b881f7dab70631"
+    },
+    "00b1b104:40470102:0ee02eba": {
+      "package": "SimCity_App.package",
+      "sourceSha256": "ac32db5f7c9f1c4945b8bb113cfe19abcf20370a69935b1aa4231407a46cd4fe"
+    },
+    "00b1b104:40470103:0ee02eba": {
+      "package": "SimCity_App.package",
+      "sourceSha256": "696d03b2638dcd27b403673d24b0d9934c469a60a3dd6f9762a9969538d2a222"
+    },
+    "00b1b104:40e0c800:622b9cd7": {
+      "package": "SimCity_Game.package",
+      "sourceSha256": "21e2d63902641f010d8f4f54468734d5649b43eb99f14ddf39b0c1c800216eb5"
+    },
+    "00b1b104:40e1c600:66b91bdf": {
+      "package": "SimCity_Game.package",
+      "sourceSha256": "31c1e4c095c695c09d7baaf119f6086e4efdab02ed0dab206425281669e8d907"
+    },
+    "00b1b104:48e1c600:03ad5796": {
+      "package": "SimCity_Game.package",
+      "sourceSha256": "9488b41d07fbcdc87215f246a071521654427b90216c0649104f377ed05285b7"
+    },
+    "00b1b104:48e1c600:305dc2ac": {
+      "package": "SimCity_Game.package",
+      "sourceSha256": "c1725c9b8cd25487cc744134b5ae0eced372e3c99269d3ccb950d5db9ae7c6ce"
+    },
+    "00b1b104:40e02d00:dc01b946": {
+      "package": "SimCity_Game.package",
+      "sourceSha256": "8cdbd2c55581eb356e0df0c5425de0a903f0acec9da670311706161cd3cf4ebe"
+    }
+  },
+  "limitations": [
+    "Named runtime fields are admitted from the exact source-pinned152-byte read-only receipt; no synthetic defaults are substituted.",
+    "Original view LOD factor1 is its constructor value. Later native setter inputs require their actual owner.",
+    "Override group values are source-backed; no UI-setting-to-group mapping is inferred.",
+    "This catalogue creates no journeys, actors or pedestrian animation."
+  ],
+  "runtime": {
+    "sourceReceiptSha256": "c8bdb87da76d6a40433c2947fc537b1b324598b0cd8d7a5fded365262b1dd6d4",
+    "sourceExecutableSha256": "4e5f136a7bf58a52c4b97ed9c9a615a118d4a696e13aa8caa6a0a51fd4516d35",
+    "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+    "capturedUTC": "2026-12-07T16:18:53.016912+00:00",
+    "fields": {
+      "vehicleSceneZeroReference": {
+        "address": "00fe5ce8",
+        "bytes": "000000000000000000000000"
+      },
+      "vehicleSceneNullRotation": {
+        "address": "00e01068",
+        "bytes": "0000803f0000000000000000000000000000803f0000000000000000000000000000803f"
+      },
+      "vehicleSceneInitialPosition": {
+        "address": "00ff0194",
+        "bytes": "000000000000000000000000"
+      },
+      "vehicleSceneInitialRotation": {
+        "address": "00e0b758",
+        "bytes": "0000803f0000000000000000000000000000803f0000000000000000000000000000803f"
+      },
+      "appearanceInitialPosition": {
+        "address": "00fe78e0",
+        "bytes": "000000000000000000000000"
+      },
+      "appearanceInitialRotation": {
+        "address": "00e033fc",
+        "bytes": "0000803f0000000000000000000000000000803f0000000000000000000000000000803f"
+      },
+      "vehicleHeightScaleMultiplier": {
+        "address": "00e098ec",
+        "bytes": "0000803f"
+      },
+      "pedestrianIdleSpeedSquaredThreshold": {
+        "address": "00e03560",
+        "bytes": "0bd7233c"
+      }
+    },
+    "values": {
+      "vehicleSceneZeroReference": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "vehicleSceneNullRotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "vehicleSceneInitialPosition": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "vehicleSceneInitialRotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "appearanceInitialPosition": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "appearanceInitialRotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "vehicleHeightScaleMultiplier": 1.0,
+      "pedestrianIdleSpeedSquaredThreshold": 0.010000000707805157
+    },
+    "scope": "Eight named original module fields,152bytes,read-only. No heap,stacks,sections or process writes."
+  }
+}

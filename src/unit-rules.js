@@ -3,10 +3,20 @@ import { validateUnitEventTables, prepareUnitEvents, emitUnitEvents } from "./un
 import { specializeResourceProperties } from "./resource-properties.js";
 import { specializeRuleApplicationLimits } from "./rule-application-limits.js";
 import {prepareUnitPropertyView,applyUnitPropertyView} from './unit-property-views.js';
+import {specializeUnitMapRegion} from './unit-map-regions.js';
+import {countNativeUnitMapOperations,applyNativeUnitMapOperations} from './unit-map-operations.js';
 const scopes = ["local", "nearby", "map", "global"];
 export const AGENT_RESOURCE_FLAG = 0x02000000;
 export const CONNECTED_RESOURCE_FLAG = 0x80000000;
 export const BOUND_TRANSACTION_FLAG = 0x01000000;
+export const MAP_REGION_FLAG = 0x18;
+const mapRegionScope=rule=>rule.raw?.[1]===MAP_REGION_FLAG;
+function mapRegionState(rule,context){
+ const owner=context.unitMaps,region=owner?.regions?.[rule.raw[14]];
+ if(!owner||typeof owner.fields?.get!=='function'||!Array.isArray(region)||rule.raw[14]<0||rule.raw[14]>3||rule.scopes.nearby.length||rule.scopes.global.length)throw Error('Unsupported native Unit map owner or mixed scope');
+ if(rule.scopes.map.some(op=>op.output>=0&&op.output-Math.max(0,op.input)!==0)&&typeof context.onMapChanged!=='function')throw Error('Unsupported native map-change receiver');
+ return {fields:owner.fields,region};
+}
 const agentScope = rule => rule.raw?.[1] === AGENT_RESOURCE_FLAG;
 const connectedScope = rule => rule.raw?.[1] === CONNECTED_RESOURCE_FLAG;
 const scopeName = (rule, scope) => scope !== 'nearby' ? scope : agentScope(rule) ? 'agent' : connectedScope(rule) ? 'connected' : scope;
@@ -53,6 +63,7 @@ const word = (words) =>
 // This does not initialize bins or schedule a rule.
 export function specializeUnitRule(rule, context, missingSource) {
   validateAgentScope(rule,context);
+  if(context.intProperties!==undefined)rule=specializeUnitMapRegion(rule,context.intProperties,{complete:context.completeIntProperties===true});
   if (context.floatProperties !== undefined)
     rule = specializeRuleApplicationLimits(rule,context.floatProperties,{complete:context.completeFloatProperties===true});
   if (context.floatProperties !== undefined || context.keyProperties !== undefined)
@@ -97,9 +108,9 @@ function supported(rule, unbound = false, propertyView = false) {
   )
     throw Error("Missing native UnitRule header");
   if (
-    (r[1] !== 0 && r[1] !== AGENT_RESOURCE_FLAG && r[1] !== CONNECTED_RESOURCE_FLAG && !(unbound && r[1] === BOUND_TRANSACTION_FLAG)) ||
+    (r[1] !== 0 && r[1] !== AGENT_RESOURCE_FLAG && r[1] !== CONNECTED_RESOURCE_FLAG && r[1]!==MAP_REGION_FLAG && !(unbound && r[1] === BOUND_TRANSACTION_FLAG)) ||
     r[12] ||
-    r[14] ||
+    (!mapRegionScope(rule)&&r[14]) ||
     r[17] ||
     rule.fromBinCount ||
     r.slice(26, 30).some(Boolean) ||
@@ -149,6 +160,7 @@ function prepareUnitRuleCount(rule, context) {
   // Otherwise resolve/validate this action before resource/control writes.
   const propertyView=unbound?null:prepareUnitPropertyView(rule,context);
   supported(rule, unbound,propertyView!==null);
+  const mapState=mapRegionScope(rule)?mapRegionState(rule,context):null;
   validateConnectedScope(rule,context);
   const control = rule.localControl;
   if (
@@ -169,6 +181,7 @@ function prepareUnitRuleCount(rule, context) {
   for (const scope of scopes) {
     const operations = rule.scopes[scope];
     if (!operations.length) continue;
+    if(scope==='map'&&mapState){const result=countNativeUnitMapOperations(operations,mapState.fields,mapState.region,rule.maxApply);if(result.count<=0)return{rule,result:{count:0,reason:'map-region',scope:'map'}};count=Math.min(count,result.count);continue;}
     const bins = scopeBins(rule,context,scope), name = scopeName(rule,scope);
     if (!bins) return {rule,result:{ count: 0, reason: "missing-scope", scope:name }};
     const result = countBinRule(binRule(rule, operations), bins);
@@ -201,10 +214,18 @@ export function runUnitRule(rule, context) {
     };
   }
   const propertyView=prepareUnitPropertyView(rule,context);
+  const mapState=mapRegionScope(rule)?mapRegionState(rule,context):null;
   const changes = [];
   for (const scope of scopes) {
     const operations = rule.scopes[scope];
     if (!operations.length) continue;
+    if(scope==='map'&&mapState){
+      const revisions=new Map(operations.map(op=>[op.resource,mapState.fields.get(op.resource).revision]));
+      const write=applyNativeUnitMapOperations(operations,mapState.fields,mapState.region,result.count,{max:rule.maxApply});
+      changes.push(...write.changes.map(change=>({...change,scope:'map'})));
+      for(const[resource,revision]of revisions)if(mapState.fields.get(resource).revision!==revision)context.onMapChanged(resource,mapState.region,mapState.fields.get(resource));
+      continue;
+    }
     const write = runBinRule(
       binRule(rule, operations, result.count, result.count),
       scopeBins(rule,context,scope),

@@ -93,7 +93,7 @@ export function nativePlanCarRoadQueue(state,records,path,direction,laneCount,p)
  for(let index=0;index<count;index++){
   const record=records[index];if(!signed(record?.agentId))throw Error('Original planned road record ID required');if(record.agentId<0)continue;
   const common=commonFor(p,record.agentId);if(common.sinkIndex===-1)continue;
-  const actor=call(p,'getActor',record.agentId);if(!word(actor?.flags)||!byte(actor.controlByte)||!Array.isArray(actor.reservations)||!['currentSpeed','attribute38','field164','stopDistance174','stoppedTime','field188','field18c','field190','field1a0'].every(key=>finite(actor[key]))||!finite(record.previousParameter))throw Error('Original public-road planning actor/storage required');
+  const actor=call(p,'getActor',record.agentId);if(!word(actor?.flags)||!byte(actor.controlByte)||!Array.isArray(actor.reservations)||!['currentSpeed','attribute38','field164','stopDistance174','stoppedTime','field188','field18c','field190'].every(key=>finite(actor[key]))||!finite(record.previousParameter))throw Error('Original public-road planning actor/storage required');
   const currentLane=lane(actor);actor.field1c0=-1;
   if(actor.flags&2){scratch[currentLane].parameter=f(record.previousParameter);fallback(state,actor,common,record,path,direction,laneCount,scratch,p);}
   else if(actor.flags&0x400000)fallback(state,actor,common,record,path,direction,laneCount,scratch,p);
@@ -105,7 +105,7 @@ export function nativePlanCarRoadQueue(state,records,path,direction,laneCount,p)
    let stop;
    const needsRefresh=!actor.reservations.length||(p?.reservationActive!==undefined?truth(p,'reservationActive',actor,common,record,path,direction):nativeCarReservationNeedsRefresh(state,actor,common,record,path,direction,p));
    if(needsRefresh){stop=p?.destinationDistance!==undefined?distance(p,'destinationDistance',record,actor,common,path,direction):nativeCarDestinationDistance(actor);actor.field1a0=stop;}
-   else stop=f(actor.currentSpeed)===0?MAX:f(actor.field1a0);
+   else {if(f(actor.currentSpeed)!==0&&!finite(actor.field1a0))throw Error('Original retained reservation distance is unwritten');stop=f(actor.currentSpeed)===0?MAX:f(actor.field1a0);}
    if(actor.reservations.length&&stop>f(actor.field164))stop=MAX;
    if(obstruction!==MAX&&obstruction<special&&obstruction<pending&&obstruction<stop)obstructed(state,actor,common,record,path,direction,laneCount,scratch,currentLane,obstruction,p);
    else if(pending!==MAX&&pending<special&&pending<obstruction&&pending<stop){flags(actor,actor.flags|16);flags(actor,pending<=f(actor.currentSpeed)?actor.flags|1:actor.flags&0xfffffffe);flags(actor,actor.flags&0xffe3fffb);actor.stopDistance174=pending;}

@@ -61,14 +61,20 @@ export function nativeCarReserveOnRoad(state,context,actor,path,direction,start,
 export function nativeCarAcquireRouteReservations(state,actor,common,id,parameter,path,direction,providers){
  actorState(actor);if(!signed(path)||path< -1||![0,1].includes(direction)||!signed(id)||id<0||!finite(parameter))throw Error('Original route reservation entry required');
  if(path===-1||actor.reservations.length||actor.resourceBudget===0)return;
- if(!finite(actor.curveSamples?.[9])||!finite(actor.field16c)||!byte(actor.controlByte)||!signed(common?.sinkIndex))throw Error('Original route reservation geometry/sink required');
- const context=call(providers,'contextForSink',common.sinkIndex,true);let distance=f(f(actor.curveSamples[9])-f(actor.field16c)),found=false,any=false,visits=0;parameter=f(parameter);
+ const length=actor.curveSamples?.[9];if(!(length===null||finite(length))||!finite(actor.field16c)||!byte(actor.controlByte)||!signed(common?.sinkIndex))throw Error('Original route reservation geometry/sink required');
+ // 727b80 reads +158 even before the first curve-sample owner writes it.
+ // Its value is only accumulated into +1a0, never used by a predicate here.
+ // Preserve an explicit unknown through that arithmetic. In real outbound
+ // admission, release removes these reservations and entry17's first planning
+ // overwrites +1a0 with MAX before reading it. Other consumers still reject
+ // unknown values at actual reads; null must never coerce to numeric zero.
+ const context=call(providers,'contextForSink',common.sinkIndex,true);let distance=length===null?null:f(f(length)-f(actor.field16c)),found=false,any=false,visits=0;parameter=f(parameter);
  while(true){
   if(++visits>100000)throw Error('Original route reservation search exceeds browser bound');
   const result=providers?.reserveOnRoad?call(providers,'reserveOnRoad',context,actor,path,direction,parameter,direction^1,true):nativeCarReserveOnRoad(state,context,actor,path,direction,parameter,direction^1,true,providers);if(!finite(result))throw Error('Original finite road reservation result required');
-  if(!found&&result!==-1){found=true;distance=f(nativeLaneDistanceAt(state.primary?.[path]?.samples,result,direction)-nativeLaneDistanceAt(state.primary?.[path]?.samples,parameter,direction)+distance);}
+  if(!found&&result!==-1){found=true;const delta=nativeLaneDistanceAt(state.primary?.[path]?.samples,result,direction)-nativeLaneDistanceAt(state.primary?.[path]?.samples,parameter,direction);distance=distance===null?null:f(delta+distance);}
   if(result!==-1){any=true;continue;}
-  if(!found)distance=f(nativeLaneDistanceAt(state.primary?.[path]?.samples,direction^1,direction)-nativeLaneDistanceAt(state.primary?.[path]?.samples,parameter,direction)+distance);
+  if(!found){const delta=nativeLaneDistanceAt(state.primary?.[path]?.samples,direction^1,direction)-nativeLaneDistanceAt(state.primary?.[path]?.samples,parameter,direction);distance=distance===null?null:f(delta+distance);}
   path=nativeGraphNextAuthoredPath(state.roadGraph,path,direction^1);parameter=direction;if(path===-1||actor.resourceBudget<1)break;
  }
  if(any){

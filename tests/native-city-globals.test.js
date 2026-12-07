@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {NativeCityGlobals} from '../src/native-city-globals.js';
+import {loadNativeCityMaps} from '../src/native-city-maps.js';
 import {City} from '../src/simulation.js';
 import {runUnitRule} from '../src/unit-rules.js';
 import {replayCityCommand} from '../src/offline-city.js';
@@ -13,7 +14,9 @@ const bytes=p=>readFileSync(new URL('../'+p,import.meta.url)),json=p=>JSON.parse
 const selected=json('assets/rules/city-global-resources.json'),declarations=json('assets/rules/global-bins.json'),definitions={selected,declarations};
 const site=selected.sites.find(site=>site.key==='CapeTrinity:1027'),bootstrap={key:site.key,snapshot:json('assets/'+site.file)};
 const nativeUnitDefinitions={secondary:json('assets/rules/secondary-units.json'),resources:json('assets/rules/resource-init.json')};
-const make=(extra={})=>new City(json('assets/catalog.json'),json('assets/rules/economy.json'),{nativeUnitDefinitions,nativeGlobalDefinitions:definitions,nativeGlobalBootstrap:bootstrap,roadTypes:json('assets/roads/catalog.json'),trafficRules:json('assets/roads/traffic-runtime.json'),...extra});
+const nativeMapDefinitions=json('assets/rules/residential-maps.json'),nativeMapOwner=await loadNativeCityMaps(nativeMapDefinitions,bootstrap.key,async file=>{const data=bytes('assets/'+file);return data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength);});
+const nativeMapBootstrap={key:bootstrap.key,fields:nativeMapOwner.site.fields.map(field=>({resource:field.resource,sha256:field.sha256,values:nativeMapOwner.baselines.get(field.resource)}))};
+const make=(extra={})=>new City(json('assets/catalog.json'),json('assets/rules/economy.json'),{nativeUnitDefinitions,nativeGlobalDefinitions:definitions,nativeGlobalBootstrap:bootstrap,nativeMapDefinitions,nativeMapBootstrap,roadTypes:json('assets/roads/catalog.json'),trafficRules:json('assets/roads/traffic-runtime.json'),...extra});
 
 test('selected global closure retains source hashes and actual bootstrap coverage for all ten original sites',()=>{
  assert.equal(selected.resources.length,123);assert.ok(!selected.resources.includes(0x37964372),'Native citizen ownership must not create a second browser budget balance');
@@ -48,7 +51,17 @@ test('real City native rule changes survive JSON, compact snapshots and offline 
  const full=encodeSnapshot(JSON.parse(saved)),compact=encodeSnapshot(JSON.parse(city.serialize()),full.layoutKey),merged=mergeSnapshot(compact,full);const client=make();client.restore(merged.state);assert.equal(client.serialize(),city.serialize());
  const before=city.serialize(),wrong=JSON.parse(before);wrong.nativeGlobals.origin.site='CapeTrinity:1026';assert.throws(()=>city.restore(wrong));assert.equal(city.serialize(),before);
  const unsupported=make({nativeGlobalDefinitions:undefined,nativeGlobalBootstrap:undefined});assert.throws(()=>unsupported.restore(saved),/native global definitions/);
- const legacy=JSON.parse(saved);delete legacy.nativeGlobals;restored.restore(legacy);assert.equal(restored.nativeGlobals,null);assert.equal(JSON.parse(restored.serialize()).nativeGlobals,undefined);
+ const legacy=JSON.parse(saved);delete legacy.nativeGlobals;delete legacy.nativeMaps;delete legacy.nativeUnits.unitPool;restored.restore(legacy);assert.equal(restored.nativeGlobals,null);assert.equal(restored.nativeMaps,null);assert.equal(restored.nativeUnits.pool,null);assert.equal(JSON.parse(restored.serialize()).nativeGlobals,undefined);
+});
+
+test('City-owned native map deltas survive offline replay and invalid restoration retains the whole city',()=>{
+ const city=make(),resource=nativeMapDefinitions.resources[0],field=city.nativeMaps.fields.get(resource);
+ field.values[12]++;field.total++;field.revision++;
+ const saved=city.serialize(),restored=make();restored.restore(saved);assert.equal(restored.serialize(),saved);
+ for(const action of [{type:'tax',value:11},{type:'ticks',value:2}]){replayCityCommand(city,action);replayCityCommand(restored,action);}
+ assert.equal(restored.serialize(),city.serialize());assert.equal(restored.nativeMaps.fields.get(resource).values[12],field.values[12]);
+ const before=city.serialize(),bad=JSON.parse(before);bad.nativeMaps.fields[0].total='-1';assert.throws(()=>city.restore(bad));assert.equal(city.serialize(),before);
+ const unsupported=make({nativeMapDefinitions:undefined,nativeMapBootstrap:undefined});assert.throws(()=>unsupported.restore(saved),/native map definitions/);
 });
 
 test('fresh server cities own their exact native globals and replay preserves changed counters once',async()=>{
@@ -56,7 +69,7 @@ test('fresh server cities own their exact native globals and replay preserves ch
  try{
   const session=app.store.createSession(),base='http://127.0.0.1:'+app.server.address().port,url=base+'/api/regions/cape-trinity/cities/1027';
   const request=(path,body)=>fetch(url+path,{method:body?'POST':'GET',headers:{Origin:base,Cookie:'simcity_session='+session.secret,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined}).then(r=>r.json());
-  assert.equal((await request('/claim',{})).ok,true);const fresh=await request('');assert.equal(fresh.state.nativeGlobals.origin.site,bootstrap.key);assert.equal(fresh.state.nativeGlobals.bins.length,123);
+  assert.equal((await request('/claim',{})).ok,true);const fresh=await request('');assert.equal(fresh.state.nativeGlobals.origin.site,bootstrap.key);assert.equal(fresh.state.nativeGlobals.bins.length,123);assert.deepEqual(fresh.state.nativeUnits.unitPool,{format:1,stamps574:[],stamps584:[],free:[]});
   // Controlled changed inventory tests actual server reconstruction, rather
   // than asking the public command endpoint to accept arbitrary bin writes.
   const counter=0xb1731656;app.store.edit('cape-trinity',1027,session.guest,fresh.revision,'native_global_fixture',state=>{const city=make();city.restore(state);city.nativeGlobals.bins.get(counter).amount=7;return {state:city.serialize(),result:{ok:true}};});

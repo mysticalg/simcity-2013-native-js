@@ -25,6 +25,13 @@ test('cache-entry reservation acquisition, authored continuation, refunds and co
  for(const [index,row]of fixture.cases.entries()){const {r,state,common,actor,providers,snapshot}=setup(row.input);nativeCarAcquireRouteReservations(state,actor,common,7,r.start,r.path,r.direction,providers);assert.deepEqual(snapshot(),row.acquire,`original acquisition ${index}`);if(row.acquire.calls.some(call=>call[0]==='refresh'))refreshed++;}
  assert.ok(fixture.cases.some(row=>row.acquire.reservations.length>row.input.initialReservations.length));assert.ok(refreshed>0);
 });
+test('unwritten initial curve length affects only the deferred distance, not original reservation selection or accounting',()=>{
+ for(const[index,row]of fixture.cases.entries()){
+  const{r,state,common,actor,providers,snapshot}=setup(row.input);actor.curveSamples=Array(10).fill(null);
+  const writes=!(r.path===-1||r.initialReservations.length||r.budget===0);nativeCarAcquireRouteReservations(state,actor,common,7,r.start,r.path,r.direction,providers);
+  const actual=snapshot(),expected=structuredClone(row.acquire);assert.equal(actual.distance,writes?null:17,'unknown distance '+index);delete actual.distance;delete expected.distance;assert.deepEqual(actual,expected,'original independent selection/accounting '+index);
+ }
+});
 test('actual acquired reservations continue through 110 original eligibility, release and arrival control executions',()=>{
  assert.equal(fixture.arrivals.length,110);let delivered=0,rejected=0;
  for(const [index,row]of fixture.arrivals.entries()){

@@ -31,7 +31,7 @@ export function validateUnitEventTables(rule) {
 // parameter payloads still require their corresponding native consumers.
 // Omitting success retains strict validation of BOTH branches for callers
 // that need an entirely supported program (including worker creation).
-export function validateUnitEvents(rule,success,soundAliases) {
+export function validateUnitEvents(rule,success,soundAliases,dispatchSoundEvent) {
   if(success!==undefined&&typeof success!=='boolean')throw Error('Native event branch must be explicit');
   validateUnitEventTables(rule);
   // 006b6440's failure audio callback guards on the FAILURE offset but reads
@@ -40,7 +40,7 @@ export function validateUnitEvents(rule,success,soundAliases) {
   const fields=success===true?['successEvents']:success===false&&(rule.raw[24]|0)<0?['failureEvents']:['successEvents','failureEvents'];
   for (const field of fields) {
     for (const event of rule[field]??[]) {
-      if(event.type===3&&event.flags===0&&event.parameter===0xffffffff&&soundAliases!==undefined&&nativeUnitSoundEventIgnored(event,soundAliases))continue;
+      if(event.type===3&&event.flags===0&&event.parameter===0xffffffff&&soundAliases!==undefined){if(nativeUnitSoundEventIgnored(event,soundAliases)||typeof dispatchSoundEvent==='function')continue;}
       if (event.parameter !== 0xffffffff ||
           !((event.type === 2 && event.flags === 4) ||
             (event.type === 0x84 && event.flags <= 3 && !specialUI.has(event.value))))
@@ -50,10 +50,14 @@ export function validateUnitEvents(rule,success,soundAliases) {
 }
 
 export function prepareUnitEvents(rule, success, applied, context) {
-  validateUnitEvents(rule,success,context.unitSoundAliases);
+  validateUnitEvents(rule,success,context.unitSoundAliases,context.dispatchSoundEvent);
   // Sound events have their own native observer. Only source-proven ignored
   // aliases pass validation here, so they do not reach the alert/UI receiver.
   const events = (rule[success ? "successEvents" : "failureEvents"] ?? []).filter(event=>event.type!==3);
+  //006b6400/006b6440 are separate registered sound observers. The failure
+  // observer gates on the failure offset but reads the SUCCESS sound table.
+  // Retain actual nonignored records for an explicit sound-object consumer.
+  const soundEvents=success||(rule.raw[24]|0)>=0?(rule.successEvents??[]).filter(event=>event.type===3&&!nativeUnitSoundEventIgnored(event,context.unitSoundAliases)):[];
   if (events.length && typeof context.emitEvent !== "function")
     throw Error("Missing native unit event receiver");
   // 0061ef90 invokes the success callback once after the full application
@@ -67,10 +71,11 @@ export function prepareUnitEvents(rule, success, applied, context) {
     if(event.flags===0&&context.uiEventState===undefined)return true;
     const state=typeof context.uiEventState==='function'?context.uiEventState(event):context.uiEventState;
     return unitUIEventVisible(event,state);
-  }).map(event => Object.freeze({ ...event }));
+  }).concat(soundEvents).map(event => Object.freeze({ ...event }));
 }
 
 export function emitUnitEvents(events, rule, success, applied, context) {
   for (const event of events)
-    context.emitEvent(event, { rule: rule.id, success, applied });
+    if(event.type===3)context.dispatchSoundEvent(event,{rule:rule.id,success,applied});
+    else context.emitEvent(event, { rule: rule.id, success, applied });
 }
