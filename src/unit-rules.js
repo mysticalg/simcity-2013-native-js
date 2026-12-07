@@ -2,6 +2,7 @@ import { countBinRule, runBinRule, INT32_MAX, substituteBinOperand } from "./bin
 import { validateUnitEventTables, prepareUnitEvents, emitUnitEvents } from "./unit-events.js";
 import { specializeResourceProperties } from "./resource-properties.js";
 import { specializeRuleApplicationLimits } from "./rule-application-limits.js";
+import {prepareUnitPropertyView,applyUnitPropertyView} from './unit-property-views.js';
 const scopes = ["local", "nearby", "map", "global"];
 export const AGENT_RESOURCE_FLAG = 0x02000000;
 export const CONNECTED_RESOURCE_FLAG = 0x80000000;
@@ -87,7 +88,7 @@ export function specializeUnitRule(rule, context, missingSource) {
 
 // Bounded original UnitRule resource/control executor. Dispatch is external:
 // success/failure chain IDs are returned, never guessed or automatically scheduled.
-function supported(rule, unbound = false) {
+function supported(rule, unbound = false, propertyView = false) {
   const r = rule.raw;
   if (
     !Array.isArray(r) ||
@@ -101,7 +102,8 @@ function supported(rule, unbound = false) {
     r[14] ||
     r[17] ||
     rule.fromBinCount ||
-    r.slice(26, unbound ? 30 : 31).some(Boolean) ||
+    r.slice(26, 30).some(Boolean) ||
+    (!unbound && r[30] && !propertyView) ||
     r[32] ||
     (!unbound && (r[33] || r[34])) ||
     r[35] ||
@@ -143,7 +145,10 @@ function prepareUnitRuleCount(rule, context) {
   const unbound = rule.raw?.[1] === BOUND_TRANSACTION_FLAG &&
     Object.hasOwn(context,'boundTransaction') && context.boundTransaction === null &&
     rule.minApply === 1 && rule.maxApply === 1;
-  supported(rule, unbound);
+  // An explicitly absent bound transaction fails before action dispatch.
+  // Otherwise resolve/validate this action before resource/control writes.
+  const propertyView=unbound?null:prepareUnitPropertyView(rule,context);
+  supported(rule, unbound,propertyView!==null);
   validateConnectedScope(rule,context);
   const control = rule.localControl;
   if (
@@ -195,6 +200,7 @@ export function runUnitRule(rule, context) {
       events,
     };
   }
+  const propertyView=prepareUnitPropertyView(rule,context);
   const changes = [];
   for (const scope of scopes) {
     const operations = rule.scopes[scope];
@@ -216,6 +222,7 @@ export function runUnitRule(rule, context) {
       ((context.localFlags ?? 0n) & ~mask) | (word(control.setValue) & mask),
     );
   }
+  applyUnitPropertyView(propertyView,context);
   emitUnitEvents(events, rule, true, result.count, context);
   return {
     ok: true,
