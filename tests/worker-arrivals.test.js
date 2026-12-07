@@ -15,8 +15,25 @@ const json=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url)));
 const initial=json('assets/rules/resource-init.json'),completion=json('assets/rules/home-completion.json'),registration=json('assets/rules/worker-registrations.json'),worker=json('tests/fixtures/native-worker-departure.json'),arrival=json('assets/rules/worker-arrivals.json');
 const home='2c59d37e-e5bc6ecd',plant='b5923139-a8a8d19e';
 
+test('every catalogue W1 destination retains its actual arrival root and complete typed building operands',()=>{
+ const catalog=json('assets/catalog.json'),destinations=json('assets/rules/destinations.json');let count=0;
+ for(const asset of catalog){
+  const bindings=(destinations.bindings[asset.id]??[]).filter(row=>['1bb6f93b','f880afab'].includes(row.sink));
+  if(!bindings.length)continue;count++;
+  assert.deepEqual(arrival.bindings[asset.id],bindings,asset.id);
+  const operands=arrival.assets[asset.id];assert.ok(operands?.floatProperties&&operands.keyProperties,asset.id);
+  for(const binding of bindings)assert.ok(arrival.rules[binding.rule],`${asset.id}: ${binding.rule}`);
+ }
+ assert.equal(count,95);assert.equal(Object.keys(arrival.assets).length,count);
+ for(const category of ['c','i'])for(const asset of catalog.filter(a=>a.category===category))assert.ok(arrival.bindings[asset.id].some(row=>['b948a9a1','c76a1165'].includes(row.rule)),asset.id);
+ for(const rule of Object.values(arrival.rules)){
+  if(rule.transports.length)continue;
+  for(const next of [rule.onSuccessRule,rule.onFailRule])if(!['00000000','ffffffff'].includes(next))assert.ok(arrival.rules[next],`${rule.id} -> ${next}`);
+ }
+});
+
 test('source-backed home completion, departure and explicit workplace arrival conserve all seven workers through the entire immediate arrival chain',()=>{
- assert.equal(Object.keys(arrival.rules).length,78);
+ assert.equal(Object.keys(arrival.rules).length,83);
  assert.equal(arrival.source.sha256,completion.source.sha256);
  const rules=[...Object.values(completion.rules),...Object.values(registration.rules),...Object.values(worker.rules),...Object.values(arrival.rules)];
  const properties=arrival.assets[plant];

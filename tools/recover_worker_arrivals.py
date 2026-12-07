@@ -1,4 +1,4 @@
-"""Recover original W1 arrival continuations and the wind workplace operands."""
+"""Recover original W1 arrival continuations and all bound catalogue operands."""
 import argparse, hashlib, json
 from pathlib import Path
 from dbpf import Package
@@ -18,7 +18,10 @@ def recover(root,output):
     base=Path(__file__).resolve().parents[1]/'assets';bindings=json.loads((base/'rules/destinations.json').read_text(encoding='utf-8'))['bindings']
     for asset,sink,rule in [('b5923139-a8a8d19e','1bb6f93b','79efca71'),('2c59d37e-e5bc6ecd','f880afab','5102fdfa')]:
         if not any(row['sink']==sink and row['rule']==rule for row in bindings[asset]):raise ValueError('Original worker binding changed')
-    key=(0x08068aeb,0x40800200,0x622b9cd7);raw=packages[0].get(key);engine=Erz(raw);roots=['79efca71','5102fdfa','c8d1eeea'];pending=list(roots);rules={};boundaries=[]
+    catalog=json.loads((base/'catalog.json').read_text(encoding='utf-8'))
+    selected={asset['id']:[row for row in bindings.get(asset['id'],[])if row['sink']in ['1bb6f93b','f880afab']]for asset in catalog}
+    selected={asset:rows for asset,rows in selected.items()if rows}
+    key=(0x08068aeb,0x40800200,0x622b9cd7);raw=packages[0].get(key);engine=Erz(raw);roots=sorted(set(['79efca71','5102fdfa','c8d1eeea']+[row['rule']for rows in selected.values()for row in rows]));pending=list(roots);rules={};boundaries=[]
     while pending:
         identity=pending.pop()
         if identity in ['00000000','ffffffff']or identity in rules:continue
@@ -26,9 +29,12 @@ def recover(root,output):
         rule=engine.unit_rule(int(identity,16));rules[identity]=rule
         if rule['transports']:boundaries.append(identity)
         else:pending.extend([rule['onSuccessRule'],rule['onFailRule']])
-    typed=flat(0x40e0c000,0xb5923139)
-    properties=dict(floatProperties={k:r['value']for k,r in typed.items()if r['type']==13 and not r['flags']&0x30},keyProperties={k:r['value']for k,r in typed.items()if r['type']==32 and not r['flags']&0x30})
-    result=dict(format=1,source=dict(package=latest.name,tgi='08068aeb:40800200:622b9cd7',sha256=hashlib.sha256(raw).hexdigest()),roots=roots,rules=dict(sorted(rules.items())),transportBoundaries=sorted(boundaries),assets={'b5923139-a8a8d19e':properties},propertySources=sources,
+    assets={}
+    for asset in catalog:
+        if asset['id']not in selected:continue
+        typed=flat(0x40e0c000,int(asset['unitId'],16))
+        assets[asset['id']]=dict(floatProperties={k:r['value']for k,r in typed.items()if r['type']==13 and not r['flags']&0x30},keyProperties={k:r['value']for k,r in typed.items()if r['type']==32 and not r['flags']&0x30})
+    result=dict(format=1,source=dict(package=latest.name,tgi='08068aeb:40800200:622b9cd7',sha256=hashlib.sha256(raw).hexdigest()),roots=roots,rules=dict(sorted(rules.items())),transportBoundaries=sorted(boundaries),assets=assets,bindings=selected,propertySources=sources,
         limitations=['Exact W1 workplace/home arrival and immediate post-arrival continuations. Stops at transport actions, not a completed return journey.',
         'Invocation, selected destination, bound transaction, flags, alias state and global inventories remain actual caller inputs. Extraction does not establish road admission, actor movement, city scheduling or runtime addons.'])
     output.parent.mkdir(parents=True,exist_ok=True);output.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8',newline='\n');return result
