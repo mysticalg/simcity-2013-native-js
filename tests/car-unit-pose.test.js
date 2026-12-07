@@ -24,7 +24,8 @@ test('default source admission builds the real home driveway, enters its queue a
  const state={identity30:0x54abdf8c,defaultConnectionType:carType,leftHandTraffic:false,roadRandom:{word:7},roadStyles:keys.map(()=>({laneCount:0,width:0,offset:0})),sourceStates:new Map(),waitingUpdates:[]};
  const definition=source.pathDefinitions['03106c2e'].properties;
  state.roadStyles[carType]={laneCount:definition['0bd81a2e'].value[0],width:definition['0bd81a2f'].value[0],offset:definition['0bd81a31'].value[0]};
- const unit={definitionId:0x2c59d37e,instance2ac:9,properties,frame:{flags:2,scale:1,position:[100,-200,5],axes:[0,1,0,-1,0,0,0,0,1]}};
+ // Runtime definition ordinal is distinct from the asset's hashed resource ID.
+ const unit={definitionId:77,instance2ac:9,properties,frame:{flags:2,scale:1,position:[100,-200,5],axes:[0,1,0,-1,0,0,0,0,1]}};
  const result=nativeCarAttachToSource(common,2,4,-1,1,true,true,{unitPathState:state,getBaseActor:()=>actor,unitForIndex:()=>unit,unitReference:()=>[4,123],resolveUnitScene:()=>scene,sinkForIndex:()=>({identity:0x1bb6f93b}),connectionTypeForKey:typeFor,getActor(){throw Error('Empty original entrance queue');},getCommon:()=>common,unitForReference:reference=>{assert.deepEqual(reference,[4,123]);return unit;}});
  assert.equal(result,true);assert.equal(actor.target44,-1);assert.equal(actor.connectionType1cc,carType);
  assert.equal(common.queueIdentity,1);assert.equal(state.sourceStates.get(4).pathRows[0].queues[1][0][4],2);

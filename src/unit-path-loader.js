@@ -82,15 +82,18 @@ export function nativeLoadUnitPaths(properties,creationFilter,providers){
 // and side keys after the loader has applied its filter. It adds fresh points
 // before the original polyline helper. Tangent writes do not refresh the
 // separate path-length table: finalization here only builds vehicle samples.
-export function nativeBuildUnitPathGraph(properties,creationFilter,connectionTypeForKey){
- if(typeof connectionTypeForKey!=='function')throw Error('Original unit-path connection registry required');
- const graph=nativeGraphConstruct(),pathSamples=[];
- const status=nativeLoadUnitPaths(properties,creationFilter,{
+export function nativeUnitPathGraphBuilder(graph,pathSamples,connectionTypeForKey){
+ if(!Array.isArray(graph?.paths)||!Array.isArray(pathSamples)||typeof connectionTypeForKey!=='function')throw Error('Original unit-path graph owner and connection registry required');
+ return {
   getGraph:()=>graph,connectionTypeForKey,
-  createPath(type,points){return nativeGraphAddPolyline(graph,type,nativeGraphAddPoints(graph,points)).paths;},
+  createPath(type,points){const result=nativeGraphAddPolyline(graph,type,nativeGraphAddPoints(graph,points));graph.pathBindings=graph.nodeKinds.map((connectionType,node)=>({connectionType:connectionType|0,entryPath:graph.metadataPathEnds[node][0],exitPath:graph.metadataPathEnds[node][1]}));return result.paths;},
   setTangent(index,value){if(index<0||index>=graph.tangentCount||!vector(value))throw Error('Original unit-path tangent storage required');graph.tangents[index]=value.map(f);},
   finalizePath(path){while(pathSamples.length<=path)pathSamples.push(null);pathSamples[path]=nativeLaneCurveSamples(nativeGraphPathCurve(graph,path));},
- });
+ };
+}
+export function nativeBuildUnitPathGraph(properties,creationFilter,connectionTypeForKey){
+ const graph=nativeGraphConstruct(),pathSamples=[],builder=nativeUnitPathGraphBuilder(graph,pathSamples,connectionTypeForKey);
+ const status=nativeLoadUnitPaths(properties,creationFilter,builder);
  graph.pathBindings=graph.nodeKinds.map((connectionType,node)=>({connectionType:connectionType|0,entryPath:graph.metadataPathEnds[node][0],exitPath:graph.metadataPathEnds[node][1]}));
  return {status,graph,pathSamples};
 }
