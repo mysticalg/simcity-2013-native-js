@@ -19,7 +19,7 @@ export function nativeVehicleCurvePoseSample(controls, parameter) {
   return {position:combine([a,b,c,cube],[0,1,2,3]),direction:combine([da,db,dc,threeSquare],[0,1,2,3])};
 }
 
-// Ordinary-road branch of complete 0072ae80. Queue/common/agent objects are
+// Ordinary-road and non-drone entry-curve branches of 0072ae80. Queue/common/agent objects are
 // caller-owned. Pending parameter/lane fields commit only after pose writes.
 // The Boolean result is retained without assigning a guessed lifecycle role.
 export function nativeVehicleCommitRoadPoses(state) {
@@ -36,10 +36,13 @@ export function nativeVehicleCommitRoadPoses(state) {
     if (record.agentId<0) {result=false;continue;}
     const agent=state.getAgent(record.agentId), common=state.getCommon(record.agentId);
     if (!Number.isInteger(agent?.flags) || agent.flags<0 || agent.flags>0xffffffff ||
-        agent.flags&((1<<10)|(1<<17)|(1<<22)) || agent.angle194!==0 || !finite(agent.stoppedTime) ||
+        agent.flags&((1<<10)|(1<<22)) || agent.angle194!==0 || !finite(agent.stoppedTime) ||
         !common || !vector(common.position) || !vector(common.direction)) throw Error('Original ordinary-road vehicle pose state required');
+    const entry=(agent.flags&(1<<17))!==0;
+    if(entry&&(!Number.isInteger(state.handlerIdentity)||state.handlerIdentity<0||state.handlerIdentity>0xffffffff||state.handlerIdentity===0xcad37bd0||!finite(agent.field178)))throw Error('Original non-drone entry-curve pose state required');
     if (!(agent.flags&2) && f(agent.stoppedTime)<f(state.stoppedTimeLimit)) result=false;
-    let {position,direction}=nativeVehicleCurvePoseSample(state.controls,record.nextParameter);
+    let {position,direction}=nativeVehicleCurvePoseSample(entry?agent.curve:state.controls,entry?agent.field178:record.nextParameter);
+    if(!entry){
     const square=add(add(add(mul(direction[2],direction[2]),mul(direction[1],direction[1])),mul(direction[0],direction[0])),f(1e-8));
     const inverse=f(1/f(Math.sqrt(square)));
     const dot=add(add(mul(mul(direction[1],inverse),reference[1]),mul(mul(direction[2],inverse),reference[2])),mul(mul(inverse,direction[0]),reference[0]));
@@ -49,9 +52,10 @@ export function nativeVehicleCommitRoadPoses(state) {
     const lateralInverse=f(1/f(Math.sqrt(add(add(mul(perpendicularY,perpendicularY),mul(perpendicularX,perpendicularX)),f(1e-8)))));
     const lateral=mul(mul(add(mul(f(record.nextLane),f(state.laneWidth)),f(state.laneOffset)),state.leftHandTraffic?-1:1),sign);
     position=[add(mul(mul(perpendicularX,lateralInverse),lateral),position[0]),add(position[1],mul(mul(perpendicularY,lateralInverse),lateral)),add(mul(mul(lateralInverse,0),lateral),position[2])];
+    }else agent.angle1a4=0;
     for(let i=0;i<3;i++){
       common.position[i]=position[i];
-      common.direction[i]=mul(direction[i],sign);
+      common.direction[i]=mul(direction[i],entry?1:sign);
     }
     record.previousParameter=f(record.nextParameter);
     record.previousLane=f(record.nextLane);

@@ -11,6 +11,7 @@ import {nativeReleaseCarRouteReservations} from './car-actor-preparation.js';
 import {nativeVehicleRouteRandomFraction} from './vehicle-route-random.js';
 import {nativeVehicleCurvePoseSample} from './vehicle-pose-commit.js';
 import {nativeCarQueueRecordView} from './car-queue-record.js';
+import {nativeInitializeCarRouteCache} from './car-route-cache.js';
 const f=Math.fround,add=(a,b)=>f(a+b),sub=(a,b)=>f(a-b),mul=(a,b)=>f(a*b),div=(a,b)=>f(a/b),sqrt=n=>f(Math.sqrt(n));
 const finite=n=>Number.isFinite(n)&&Number.isFinite(f(n)),signed=n=>Number.isInteger(n)&&n>=-0x80000000&&n<=0x7fffffff,word=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff,vector=p=>Array.isArray(p)&&p.length===3&&p.every(finite),byte=n=>n<<24>>24;
 const call=(p,key,...args)=>{if(typeof p?.[key]!=='function')throw Error('Original unit departure consumer required: '+key);return p[key](...args);};
@@ -92,7 +93,7 @@ export function nativeMoveCarOutboundUnitQueue(state,records,path,providers){
    road=result.segmentIndex;actor.field17c=f(result.parameter);
    const context=call(providers,'contextForSink',common.sinkIndex,true);
    direction=providers.roadDirection?call(providers,'roadDirection',context,id,common,road,actor.field17c):nativeCarOrdinaryRoadDirection(state,common,id,road,actor.field17c,context,providers);
-   call(providers,'initializeRoute',actor,common,record,road,direction,1);
+   if(providers.initializeRoute!==undefined)call(providers,'initializeRoute',actor,common,record,road,direction,1);else nativeInitializeCarRouteCache(state,actor,common,record,road,direction,1,providers);
   }
   if(!signed(road)||road<0||![0,1].includes(direction)||!finite(actor.field17c)||!finite(actor.field16c)||!word(actor.controlByte))throw Error('Original resolved departure road required');
   const table=samples(state,road),distance=nativeLaneDistanceAt(table,actor.field17c,direction),tail=state.identity30===0x6afe622f?50:10;

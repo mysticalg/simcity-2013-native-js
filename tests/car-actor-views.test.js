@@ -28,3 +28,14 @@ test('actual viable-road selection writes its competition index into the same ra
  assert.deepEqual(result,{segmentIndex:0,parameter:.5});assert.equal(common.sinkIndex,2);assert.equal(actor.field58,2);assert.equal(actor.candidateIndex58,2);
  actor.field58=0;assert.equal(actor.candidateIndex58,0,'raw owner writes are immediately visible through the older routing interface');
 });
+test('motion, pose and handoff views share the actual actor slots and stay out of saved state',()=>{
+ const actor=fresh();actor.cachedPath=7;assert.equal(actor.rows[1][0],7);actor.rows[1][0]=10;assert.equal(actor.cachedPath,10);
+ actor.lane=-1;assert.equal(actor.laneBytes[2],255);actor.laneBytes=[2,3,1];assert.equal(actor.lane,1);assert.equal(actor.lanePrevious,2);assert.equal(actor.laneTarget,3);
+ actor.lanePrevious=0;actor.laneTarget=-1;assert.deepEqual(actor.laneBytes,[0,255,1]);
+ actor.acceleration=12;actor.angle194=.25;actor.angle1a4=.5;actor.entryParameter=.75;
+ assert.deepEqual([actor.attribute34,actor.field194,actor.field1a4,actor.field17c],[12,.25,.5,.75]);
+ assert.equal(actor.routeDataPresent,false);actor.reservations.push({key:7,encodedPath:0,amount:1});assert.equal(actor.routeDataPresent,true);
+ const saved=JSON.parse(JSON.stringify(actor));for(const key of ['cachedPath','routeDataPresent','lane','lanePrevious','laneTarget','acceleration','angle194','angle1a4','entryParameter'])assert.ok(!Object.hasOwn(saved,key));
+ const restored=nativeBindCarActorViews(saved);assert.equal(restored.angle194,.25);assert.equal(restored.entryParameter,.75);assert.equal(restored.routeDataPresent,true);
+ nativeResetCarActor(actor,source.defaults);assert.equal(actor.acceleration,0);assert.equal(actor.angle194,0);assert.equal(actor.entryParameter,0);assert.equal(actor.routeDataPresent,false);assert.equal(actor.cachedPath,-1);assert.equal(actor.laneTarget,0);
+});

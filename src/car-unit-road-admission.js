@@ -1,6 +1,7 @@
 import {nativePrepareCarActor} from './car-actor-preparation.js';
 import {nativeInitializeCarSink} from './car-actor-initialization.js';
 import {nativeVehicleRouteRandomFraction,nativeVehicleRouteRandomInteger} from './vehicle-route-random.js';
+import {nativeInitializeCarRouteCache} from './car-route-cache.js';
 const f=Math.fround,finite=n=>Number.isFinite(n)&&Number.isFinite(f(n)),signed=n=>Number.isInteger(n)&&n>=-0x80000000&&n<=0x7fffffff,word=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff,vector=value=>Array.isArray(value)&&value.length===3&&value.every(finite),MAX=f(3.4028234663852886e38);
 const call=(p,key,...args)=>{if(typeof p?.[key]!=='function')throw Error('Original unit road-admission consumer required: '+key);return p[key](...args);};
 
@@ -38,7 +39,7 @@ export function nativeAdmitCarFromUnit(state,common,id,path,direction,parameter,
   }
  }
  const record={previousParameter:f(parameter),nextParameter:f(parameter),previousLane:lane,nextLane:lane,agentId:id};
- call(providers,'initializeRoute',actor,common,record,path,direction,1);
+ if(providers.initializeRoute!==undefined)call(providers,'initializeRoute',actor,common,record,path,direction,1);else nativeInitializeCarRouteCache(state,actor,common,record,path,direction,1,providers);
  const first=actor.rows?.[0]?.[0];if(!Number.isInteger(first)||first< -32768||first>32767)throw Error('Original initialized unit-entry route-cache word required');
  if(first===-1)return false;
  call(providers,'enqueue',actor,record,path,direction);common.queueIdentity=path*2|direction;

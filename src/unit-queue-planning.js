@@ -2,6 +2,7 @@ import {nativePrepareCarQueueRecord} from './car-queue-preparation.js';
 import {nativeCarUnitExitStopDistance} from './unit-exit-stop-distance.js';
 import {nativeCarUnitQueueObstruction} from './unit-queue-obstruction.js';
 import {nativeCarAddUnitWait} from './car-unit-attachment.js';
+import {nativeAttemptCarArrival} from './car-arrival.js';
 const f=Math.fround,add=(a,b)=>f(a+b),mul=(a,b)=>f(a*b),finite=n=>Number.isFinite(n)&&Number.isFinite(f(n)),signed=n=>Number.isInteger(n)&&n>=-0x80000000&&n<=0x7fffffff,word=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff,MAX=f(3.4028234663852886e38);
 const call=(p,key,...args)=>{if(typeof p?.[key]!=='function')throw Error('Original unit queue consumer required: '+key);return p[key](...args);};
 const bool=value=>{if(typeof value!=='boolean')throw Error('Original unit queue predicate required');return value;};
@@ -28,7 +29,7 @@ export function nativePlanCarUnitQueue(state,records,source,unit,path,direction,
   const scene=providers.resolveUnitSceneForUnit(unit,actor.sourceDefinition48,actor.sourceInstance54);if(scene===null)continue;
   if(!Array.isArray(scene?.pathSamples))throw Error('Original unit queue scene required');
   if(path<0||path>=scene.pathSamples.length){
-   if(direction===0){if(!bool(call(providers,'attemptArrival',actor,common,record.agentId)))call(providers,'requestRemoval',record.agentId);}
+   if(direction===0){const arrived=providers.attemptArrival!==undefined?bool(call(providers,'attemptArrival',actor,common,record.agentId)):nativeAttemptCarArrival(actor,common,record.agentId,providers);if(!arrived)call(providers,'requestRemoval',record.agentId);}
    else nativeCarAddUnitWait(state,source,actor,common,record.agentId);
    record.agentId=-1;continue;
   }

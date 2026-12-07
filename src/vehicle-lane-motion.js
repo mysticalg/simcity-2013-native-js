@@ -20,3 +20,16 @@ export function nativeVehicleLaneMotion(input){
  if(overflow>0)throw Error('Original lane transition state required');
  return motion;
 }
+
+// Entry-curve branch of 007339e0, before its complete 0072e4e0 handoff.
+// Curve progress belongs to actor+178, independently of the road queue's
+// parameters. Arrival/turn/expiry branches require their actual consumers.
+export function nativeVehicleRoadEntryTravel(input){
+ if(!input||!Number.isInteger(input.flags)||input.flags<0||input.flags>0xffffffff||!(input.flags&0x20000)||input.flags&((1<<10)|(1<<22)|(1<<8)|(1<<12)|(1<<13))||!finite(input.lifetime)||input.lifetime<0||!finite(input.field178)||input.field178<0||input.field178>1||input.curveSamples===null)throw Error('Original road-entry lifecycle state required');
+ if((input.flags&1)&&(input.flags&((1<<4)|(1<<18))))throw Error('Original road-entry stopping/arrival consumers required');
+ const integrated=nativeVehicleIntegrateSpeed({...input,stopCountdown:input.stopCountdown<=0?5:input.stopCountdown});
+ if(integrated.elapsed>f(input.lifetime))throw Error('Original vehicle expiry state required');
+ if((input.flags&1)&&integrated.currentSpeed<=.5)integrated.currentSpeed=0;
+ const travel=f(integrated.currentSpeed*f(input.delta)),next=nativeLaneAdvance(input.curveSamples,{parameter:input.field178,direction:0,travel});
+ return {...integrated,nextParameter:next.parameter,overflow:next.overflow};
+}
