@@ -1,0 +1,490 @@
+{
+  "format": 1,
+  "block": [
+    "0061d0e2",
+    "0061d11c"
+  ],
+  "scope": "Original Float32 capacity multiplication and bit conversion, no hooks; controlled inputs and default MXCSR. Not whole unit initialization.",
+  "cases": [
+    {
+      "value": -100,
+      "multiplier": null,
+      "expected": -100
+    },
+    {
+      "value": -100,
+      "multiplier": -2,
+      "expected": 200
+    },
+    {
+      "value": -100,
+      "multiplier": 0.5,
+      "expected": -50
+    },
+    {
+      "value": -100,
+      "multiplier": 1,
+      "expected": -100
+    },
+    {
+      "value": -100,
+      "multiplier": 1.5,
+      "expected": -150
+    },
+    {
+      "value": -100,
+      "multiplier": 2,
+      "expected": -200
+    },
+    {
+      "value": -3.5,
+      "multiplier": null,
+      "expected": -4
+    },
+    {
+      "value": -3.5,
+      "multiplier": -2,
+      "expected": 7
+    },
+    {
+      "value": -3.5,
+      "multiplier": 0.5,
+      "expected": -2
+    },
+    {
+      "value": -3.5,
+      "multiplier": 1,
+      "expected": -4
+    },
+    {
+      "value": -3.5,
+      "multiplier": 1.5,
+      "expected": -5
+    },
+    {
+      "value": -3.5,
+      "multiplier": 2,
+      "expected": -7
+    },
+    {
+      "value": -2.5,
+      "multiplier": null,
+      "expected": -2
+    },
+    {
+      "value": -2.5,
+      "multiplier": -2,
+      "expected": 5
+    },
+    {
+      "value": -2.5,
+      "multiplier": 0.5,
+      "expected": -1
+    },
+    {
+      "value": -2.5,
+      "multiplier": 1,
+      "expected": -2
+    },
+    {
+      "value": -2.5,
+      "multiplier": 1.5,
+      "expected": -4
+    },
+    {
+      "value": -2.5,
+      "multiplier": 2,
+      "expected": -5
+    },
+    {
+      "value": -1.5,
+      "multiplier": null,
+      "expected": -2
+    },
+    {
+      "value": -1.5,
+      "multiplier": -2,
+      "expected": 3
+    },
+    {
+      "value": -1.5,
+      "multiplier": 0.5,
+      "expected": -1
+    },
+    {
+      "value": -1.5,
+      "multiplier": 1,
+      "expected": -2
+    },
+    {
+      "value": -1.5,
+      "multiplier": 1.5,
+      "expected": -2
+    },
+    {
+      "value": -1.5,
+      "multiplier": 2,
+      "expected": -3
+    },
+    {
+      "value": -0.5,
+      "multiplier": null,
+      "expected": 0
+    },
+    {
+      "value": -0.5,
+      "multiplier": -2,
+      "expected": 1
+    },
+    {
+      "value": -0.5,
+      "multiplier": 0.5,
+      "expected": 0
+    },
+    {
+      "value": -0.5,
+      "multiplier": 1,
+      "expected": 0
+    },
+    {
+      "value": -0.5,
+      "multiplier": 1.5,
+      "expected": -1
+    },
+    {
+      "value": -0.5,
+      "multiplier": 2,
+      "expected": -1
+    },
+    {
+      "value": 0,
+      "multiplier": null,
+      "expected": 0
+    },
+    {
+      "value": 0,
+      "multiplier": -2,
+      "expected": 0
+    },
+    {
+      "value": 0,
+      "multiplier": 0.5,
+      "expected": 0
+    },
+    {
+      "value": 0,
+      "multiplier": 1,
+      "expected": 0
+    },
+    {
+      "value": 0,
+      "multiplier": 1.5,
+      "expected": 0
+    },
+    {
+      "value": 0,
+      "multiplier": 2,
+      "expected": 0
+    },
+    {
+      "value": 0.25,
+      "multiplier": null,
+      "expected": 0
+    },
+    {
+      "value": 0.25,
+      "multiplier": -2,
+      "expected": 0
+    },
+    {
+      "value": 0.25,
+      "multiplier": 0.5,
+      "expected": 0
+    },
+    {
+      "value": 0.25,
+      "multiplier": 1,
+      "expected": 0
+    },
+    {
+      "value": 0.25,
+      "multiplier": 1.5,
+      "expected": 0
+    },
+    {
+      "value": 0.25,
+      "multiplier": 2,
+      "expected": 0
+    },
+    {
+      "value": 0.5,
+      "multiplier": null,
+      "expected": 0
+    },
+    {
+      "value": 0.5,
+      "multiplier": -2,
+      "expected": -1
+    },
+    {
+      "value": 0.5,
+      "multiplier": 0.5,
+      "expected": 0
+    },
+    {
+      "value": 0.5,
+      "multiplier": 1,
+      "expected": 0
+    },
+    {
+      "value": 0.5,
+      "multiplier": 1.5,
+      "expected": 1
+    },
+    {
+      "value": 0.5,
+      "multiplier": 2,
+      "expected": 1
+    },
+    {
+      "value": 0.75,
+      "multiplier": null,
+      "expected": 1
+    },
+    {
+      "value": 0.75,
+      "multiplier": -2,
+      "expected": -2
+    },
+    {
+      "value": 0.75,
+      "multiplier": 0.5,
+      "expected": 0
+    },
+    {
+      "value": 0.75,
+      "multiplier": 1,
+      "expected": 1
+    },
+    {
+      "value": 0.75,
+      "multiplier": 1.5,
+      "expected": 1
+    },
+    {
+      "value": 0.75,
+      "multiplier": 2,
+      "expected": 2
+    },
+    {
+      "value": 1.5,
+      "multiplier": null,
+      "expected": 2
+    },
+    {
+      "value": 1.5,
+      "multiplier": -2,
+      "expected": -3
+    },
+    {
+      "value": 1.5,
+      "multiplier": 0.5,
+      "expected": 1
+    },
+    {
+      "value": 1.5,
+      "multiplier": 1,
+      "expected": 2
+    },
+    {
+      "value": 1.5,
+      "multiplier": 1.5,
+      "expected": 2
+    },
+    {
+      "value": 1.5,
+      "multiplier": 2,
+      "expected": 3
+    },
+    {
+      "value": 2.5,
+      "multiplier": null,
+      "expected": 2
+    },
+    {
+      "value": 2.5,
+      "multiplier": -2,
+      "expected": -5
+    },
+    {
+      "value": 2.5,
+      "multiplier": 0.5,
+      "expected": 1
+    },
+    {
+      "value": 2.5,
+      "multiplier": 1,
+      "expected": 2
+    },
+    {
+      "value": 2.5,
+      "multiplier": 1.5,
+      "expected": 4
+    },
+    {
+      "value": 2.5,
+      "multiplier": 2,
+      "expected": 5
+    },
+    {
+      "value": 7.5,
+      "multiplier": null,
+      "expected": 8
+    },
+    {
+      "value": 7.5,
+      "multiplier": -2,
+      "expected": -15
+    },
+    {
+      "value": 7.5,
+      "multiplier": 0.5,
+      "expected": 4
+    },
+    {
+      "value": 7.5,
+      "multiplier": 1,
+      "expected": 8
+    },
+    {
+      "value": 7.5,
+      "multiplier": 1.5,
+      "expected": 11
+    },
+    {
+      "value": 7.5,
+      "multiplier": 2,
+      "expected": 15
+    },
+    {
+      "value": 9.5,
+      "multiplier": null,
+      "expected": 10
+    },
+    {
+      "value": 9.5,
+      "multiplier": -2,
+      "expected": -19
+    },
+    {
+      "value": 9.5,
+      "multiplier": 0.5,
+      "expected": 5
+    },
+    {
+      "value": 9.5,
+      "multiplier": 1,
+      "expected": 10
+    },
+    {
+      "value": 9.5,
+      "multiplier": 1.5,
+      "expected": 14
+    },
+    {
+      "value": 9.5,
+      "multiplier": 2,
+      "expected": 19
+    },
+    {
+      "value": 77.5,
+      "multiplier": null,
+      "expected": 78
+    },
+    {
+      "value": 77.5,
+      "multiplier": -2,
+      "expected": -155
+    },
+    {
+      "value": 77.5,
+      "multiplier": 0.5,
+      "expected": 39
+    },
+    {
+      "value": 77.5,
+      "multiplier": 1,
+      "expected": 78
+    },
+    {
+      "value": 77.5,
+      "multiplier": 1.5,
+      "expected": 116
+    },
+    {
+      "value": 77.5,
+      "multiplier": 2,
+      "expected": 155
+    },
+    {
+      "value": 65535,
+      "multiplier": null,
+      "expected": 65535
+    },
+    {
+      "value": 65535,
+      "multiplier": -2,
+      "expected": -131070
+    },
+    {
+      "value": 65535,
+      "multiplier": 0.5,
+      "expected": 32768
+    },
+    {
+      "value": 65535,
+      "multiplier": 1,
+      "expected": 65535
+    },
+    {
+      "value": 65535,
+      "multiplier": 1.5,
+      "expected": 98302
+    },
+    {
+      "value": 65535,
+      "multiplier": 2,
+      "expected": 131070
+    },
+    {
+      "value": 4194303,
+      "multiplier": null,
+      "expected": 4194303
+    },
+    {
+      "value": 4194303,
+      "multiplier": -2,
+      "expected": -12582908
+    },
+    {
+      "value": 4194303,
+      "multiplier": 0.5,
+      "expected": 2097152
+    },
+    {
+      "value": 4194303,
+      "multiplier": 1,
+      "expected": 4194303
+    },
+    {
+      "value": 4194303,
+      "multiplier": 1.5,
+      "expected": 5242879
+    },
+    {
+      "value": 4194303,
+      "multiplier": 2,
+      "expected": 6291455
+    }
+  ]
+}

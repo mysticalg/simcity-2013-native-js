@@ -13,7 +13,7 @@ test('installed water tower binds its float production property to WaterMin on t
  assert.deepEqual(mapping,{resource:0x2b6a5afe,property:0x0cd9c693,unitValue:80,unitValueIsFloat:true,multiplier:1});
  assert.ok(data.sources['00b1b104:40e0c700:a8d0e850']);
 });
-import { initializeResourceBins } from '../src/resource-init.js';
+import { initializeResourceBins,nativeBinPropertyInteger } from '../src/resource-init.js';
 import { runUnitRule } from '../src/unit-rules.js';
 import { runBinRule } from '../src/bin-rules.js';
 test('native water declarations initialize WaterMin then execute the original dynamic production record',()=>{
@@ -40,7 +40,19 @@ test('native declaration merges use maximum values, ordinary bindings override, 
  definition.layers.push({core:false,bundle:'two',declarations:[],propertyMappings:{capacity:[{...mapping,unitValue:4}],amount:[mapping]}});
  assert.deepEqual(initializeResourceBins(definition).bins.get(1),{amount:4,capacity:4});
 });
-test('unverified fractional conversion fails without mutating installed definitions',()=>{
+test('original Float32 property conversion accepts fractional building operands without changing definitions',()=>{
  const asset=data.assets['6f1126f9-1947678f'],before=JSON.stringify(asset);
- assert.throws(()=>initializeResourceBins(asset),/fractional/);assert.equal(JSON.stringify(asset),before);
+ const {bins}=initializeResourceBins(asset);assert.ok(bins.get(0x7dd2b9af));assert.equal(JSON.stringify(asset),before);
+});
+
+test('bin property multiplication and bit conversion match 96 original x86 blocks',()=>{
+ const reference=JSON.parse(readFileSync(new URL('./fixtures/native-bin-property-conversion.json',import.meta.url)));
+ assert.equal(reference.cases.length,96);
+ for(const row of reference.cases)assert.equal(nativeBinPropertyInteger(row.value,row.multiplier),row.expected,JSON.stringify(row));
+});
+
+test('all catalogue buildings now construct their declared native unit inventories',async()=>{
+ const {createNativeUnitTree}=await import('../src/unit-tree.js');
+ const secondary=JSON.parse(readFileSync(new URL('../assets/rules/secondary-units.json',import.meta.url)));
+ for(const asset of catalog){const tree=createNativeUnitTree(secondary,data,asset.id);assert.equal(tree.root.asset,asset.id);assert.ok(tree.nodes.length>=1);}
 });

@@ -31,6 +31,10 @@ def recover(root,output):
                 rs,ps=v.get(fields[0],[]),v.get(fields[1],[]);multipliers=v.get(fields[2])
                 if len(rs)!=len(ps) or (multipliers is not None and len(multipliers)!=len(rs)):raise ValueError('Unaligned property bin mapping')
                 bindings[name]=[dict(resource=keyid(resource),property=keyid(prop),unitValue=unit.get(f'{keyid(prop):08x}'),unitValueIsFloat=isinstance(unit.get(f'{keyid(prop):08x}'),float),multiplier=multipliers[i] if multipliers is not None else None) for i,(resource,prop) in enumerate(zip(rs,ps))]
+                inverse=v.get('0ae26620')if name=='amount'else None
+                if inverse is not None:
+                    if len(inverse)!=len(rs):raise ValueError('Unaligned native bin inversion column')
+                    for row,invert in zip(bindings[name],inverse):row['invert']=bool(invert)
             layers.append(dict(bundle=f'{id:08x}' if id is not None else None,core=id is None,declarations=[dict(resource=keyid(resource),capacity=caps[i],amount=amounts[i] if amounts is not None else None) for i,resource in enumerate(resources)],propertyMappings=bindings,ruleRegistrations={f'{field:08x}':v[f'{field:08x}'] for field in [*range(0x08080d58,0x08080d5b),*range(0x08327d48,0x08327d5d)] if f'{field:08x}' in v}))
         assets[asset['id']]=dict(unit=asset['unitId'],excludedBundles=[f'{x:08x}' for x in sorted(excluded)],layers=layers,floatProperties={k:v for k,v in unit.items() if isinstance(v,float)})
     result=dict(format=1,assets=assets,sources=sources,limitations=['Ordered static base-game declarations, not initialized live bins.','Core property mappings are retained as evidence; the native ordinary-bundle override stage skips core mappings.','Null amounts/multipliers mean the column is absent, not a guessed numeric default.','Declaration merge, property multiplier/inversion, initializer events, addon overrides and runtime state remain to be implemented.'])
