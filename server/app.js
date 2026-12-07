@@ -48,6 +48,8 @@ export async function createRegionServer({
   const drawingRules = await jsonFile("assets/roads/drawing-runtime.json");
   const [secondary,resources]=await Promise.all(['assets/rules/secondary-units.json','assets/rules/resource-init.json'].map(jsonFile));
   const nativeUnitDefinitions={secondary,resources};
+  const [globalDeclarations,globalSelection]=await Promise.all(['assets/rules/global-bins.json','assets/rules/city-global-resources.json'].map(jsonFile));
+  const nativeGlobalDefinitions={declarations:globalDeclarations,selected:globalSelection};
   const store = new RegionStore(database),
     layouts = new Map(),
     regionTemplates = new Map();
@@ -59,9 +61,10 @@ export async function createRegionServer({
         throw Error("Original region template mismatch");
       await Promise.all(
         region.sites.map(async (site) => {
-          const [data, paths] = await Promise.all([
+          const [data, paths,initialGlobals] = await Promise.all([
             readFile(resolve(root, base + site.terrain.file)),
             jsonFile(base + site.paths),
+            jsonFile(base + site.initialGlobals),
           ]);
           layouts.set(`${definition.template}:${site.uid}`, {
             terrain: new HeightField(
@@ -73,6 +76,7 @@ export async function createRegionServer({
               region,
             ),
             initialTicks: site.initialTicks,
+            nativeGlobalBootstrap:{key:`${region.template}:${site.uid}`,snapshot:initialGlobals},
             roads: bootstrapRoads(paths.curves),
             authoredRoadCurves:indexAuthoredRoadCurves(paths.curves),
           });
@@ -100,6 +104,8 @@ export async function createRegionServer({
       drawingRules,
       unitControls,
       nativeUnitDefinitions,
+      nativeGlobalDefinitions,
+      nativeGlobalFresh:!state,
     });
     if (state) city.restore(state);
     return city;
