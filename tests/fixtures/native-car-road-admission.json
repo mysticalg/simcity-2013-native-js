@@ -1,0 +1,5131 @@
+{
+  "format": 1,
+  "routines": [
+    "0072a570",
+    "0083c570"
+  ],
+  "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+  "sourceReadOnlySha256": "b2fef977d2d5fdbefd0ec14fd43bef62d0546c409e148de6e63c97efbc495ceb",
+  "scope": "Complete new-car admission control, budget/retirement, spawn/fallback/attach ordering, actor flag, removal and per-entry counts/list. Actual source attachment, eligibility/spawn, road admission and scene update are explicit consumers, not fake successes.",
+  "providerBoundaries": [
+    "derived actor preparation and budget retirement",
+    "source attachment and binding predicates",
+    "optional spawn-pose preparation",
+    "fallback/road and source admission",
+    "existing actor/road queues and entry-pose consumer",
+    "removal and vector append"
+  ],
+  "cases": [
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": false,
+        "alternate": false,
+        "spawn": false,
+        "attach": false,
+        "fallback": false,
+        "flags": 0,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "alternate",
+            2,
+            3
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            true
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "remove",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 0,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": false,
+        "alternate": false,
+        "spawn": false,
+        "attach": false,
+        "fallback": false,
+        "flags": 67108864,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "alternate",
+            2,
+            3
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            true
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "remove",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 67108864,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": false,
+        "alternate": false,
+        "spawn": false,
+        "attach": false,
+        "fallback": true,
+        "flags": 0,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "alternate",
+            2,
+            3
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            true
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 1,
+        "entryCount": 1,
+        "ids": [
+          2
+        ],
+        "flags": 0,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": false,
+        "alternate": false,
+        "spawn": false,
+        "attach": false,
+        "fallback": true,
+        "flags": 67108864,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "alternate",
+            2,
+            3
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            true
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 67108864,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": false,
+        "alternate": false,
+        "spawn": false,
+        "attach": true,
+        "fallback": false,
+        "flags": 0,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "alternate",
+            2,
+            3
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            true
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 1,
+        "entryCount": 1,
+        "ids": [
+          2
+        ],
+        "flags": 0,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": false,
+        "alternate": false,
+        "spawn": false,
+        "attach": true,
+        "fallback": false,
+        "flags": 67108864,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "alternate",
+            2,
+            3
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            true
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 67108864,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": false,
+        "alternate": false,
+        "spawn": false,
+        "attach": true,
+        "fallback": true,
+        "flags": 0,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "alternate",
+            2,
+            3
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            true
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 1,
+        "entryCount": 1,
+        "ids": [
+          2
+        ],
+        "flags": 0,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": false,
+        "alternate": false,
+        "spawn": false,
+        "attach": true,
+        "fallback": true,
+        "flags": 67108864,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "alternate",
+            2,
+            3
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            true
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 67108864,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": false,
+        "alternate": false,
+        "spawn": true,
+        "attach": false,
+        "fallback": false,
+        "flags": 0,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "alternate",
+            2,
+            3
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            false
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "remove",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 0,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": false,
+        "alternate": false,
+        "spawn": true,
+        "attach": false,
+        "fallback": false,
+        "flags": 67108864,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "alternate",
+            2,
+            3
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            false
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "remove",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 67108864,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": false,
+        "alternate": false,
+        "spawn": true,
+        "attach": false,
+        "fallback": true,
+        "flags": 0,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "alternate",
+            2,
+            3
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            false
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 1,
+        "entryCount": 1,
+        "ids": [
+          2
+        ],
+        "flags": 0,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": false,
+        "alternate": false,
+        "spawn": true,
+        "attach": false,
+        "fallback": true,
+        "flags": 67108864,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "alternate",
+            2,
+            3
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            false
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 67108864,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": false,
+        "alternate": false,
+        "spawn": true,
+        "attach": true,
+        "fallback": false,
+        "flags": 0,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "alternate",
+            2,
+            3
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            false
+          ],
+          [
+            "actor",
+            2
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 1,
+        "entryCount": 1,
+        "ids": [
+          2
+        ],
+        "flags": 2,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": false,
+        "alternate": false,
+        "spawn": true,
+        "attach": true,
+        "fallback": false,
+        "flags": 67108864,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "alternate",
+            2,
+            3
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            false
+          ],
+          [
+            "actor",
+            2
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 67108866,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": false,
+        "alternate": false,
+        "spawn": true,
+        "attach": true,
+        "fallback": true,
+        "flags": 0,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "alternate",
+            2,
+            3
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            false
+          ],
+          [
+            "actor",
+            2
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 1,
+        "entryCount": 1,
+        "ids": [
+          2
+        ],
+        "flags": 2,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": false,
+        "alternate": false,
+        "spawn": true,
+        "attach": true,
+        "fallback": true,
+        "flags": 67108864,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "alternate",
+            2,
+            3
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            false
+          ],
+          [
+            "actor",
+            2
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 67108866,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": false,
+        "alternate": true,
+        "spawn": false,
+        "attach": false,
+        "fallback": false,
+        "flags": 0,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "alternate",
+            2,
+            3
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "remove",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 0,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": false,
+        "alternate": true,
+        "spawn": false,
+        "attach": false,
+        "fallback": false,
+        "flags": 67108864,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "alternate",
+            2,
+            3
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "remove",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 67108864,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": false,
+        "alternate": true,
+        "spawn": false,
+        "attach": false,
+        "fallback": true,
+        "flags": 0,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "alternate",
+            2,
+            3
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 1,
+        "entryCount": 1,
+        "ids": [
+          2
+        ],
+        "flags": 0,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": false,
+        "alternate": true,
+        "spawn": false,
+        "attach": false,
+        "fallback": true,
+        "flags": 67108864,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "alternate",
+            2,
+            3
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 67108864,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": false,
+        "alternate": true,
+        "spawn": false,
+        "attach": true,
+        "fallback": false,
+        "flags": 0,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "alternate",
+            2,
+            3
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "remove",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 0,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": false,
+        "alternate": true,
+        "spawn": false,
+        "attach": true,
+        "fallback": false,
+        "flags": 67108864,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "alternate",
+            2,
+            3
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "remove",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 67108864,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": false,
+        "alternate": true,
+        "spawn": false,
+        "attach": true,
+        "fallback": true,
+        "flags": 0,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "alternate",
+            2,
+            3
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 1,
+        "entryCount": 1,
+        "ids": [
+          2
+        ],
+        "flags": 0,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": false,
+        "alternate": true,
+        "spawn": false,
+        "attach": true,
+        "fallback": true,
+        "flags": 67108864,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "alternate",
+            2,
+            3
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 67108864,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": false,
+        "alternate": true,
+        "spawn": true,
+        "attach": false,
+        "fallback": false,
+        "flags": 0,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "alternate",
+            2,
+            3
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "fallback",
+            2,
+            true
+          ],
+          [
+            "remove",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 0,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": false,
+        "alternate": true,
+        "spawn": true,
+        "attach": false,
+        "fallback": false,
+        "flags": 67108864,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "alternate",
+            2,
+            3
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "fallback",
+            2,
+            true
+          ],
+          [
+            "remove",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 67108864,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": false,
+        "alternate": true,
+        "spawn": true,
+        "attach": false,
+        "fallback": true,
+        "flags": 0,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "alternate",
+            2,
+            3
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "fallback",
+            2,
+            true
+          ],
+          [
+            "actor",
+            2
+          ],
+          [
+            "pose",
+            2,
+            0.25,
+            1,
+            1
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 1,
+        "entryCount": 1,
+        "ids": [
+          2
+        ],
+        "flags": 2,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": false,
+        "alternate": true,
+        "spawn": true,
+        "attach": false,
+        "fallback": true,
+        "flags": 67108864,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "alternate",
+            2,
+            3
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "fallback",
+            2,
+            true
+          ],
+          [
+            "actor",
+            2
+          ],
+          [
+            "pose",
+            2,
+            0.25,
+            1,
+            1
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 67108866,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": false,
+        "alternate": true,
+        "spawn": true,
+        "attach": true,
+        "fallback": false,
+        "flags": 0,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "alternate",
+            2,
+            3
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "fallback",
+            2,
+            true
+          ],
+          [
+            "remove",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 0,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": false,
+        "alternate": true,
+        "spawn": true,
+        "attach": true,
+        "fallback": false,
+        "flags": 67108864,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "alternate",
+            2,
+            3
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "fallback",
+            2,
+            true
+          ],
+          [
+            "remove",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 67108864,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": false,
+        "alternate": true,
+        "spawn": true,
+        "attach": true,
+        "fallback": true,
+        "flags": 0,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "alternate",
+            2,
+            3
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "fallback",
+            2,
+            true
+          ],
+          [
+            "actor",
+            2
+          ],
+          [
+            "pose",
+            2,
+            0.25,
+            1,
+            1
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 1,
+        "entryCount": 1,
+        "ids": [
+          2
+        ],
+        "flags": 2,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": false,
+        "alternate": true,
+        "spawn": true,
+        "attach": true,
+        "fallback": true,
+        "flags": 67108864,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "alternate",
+            2,
+            3
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "fallback",
+            2,
+            true
+          ],
+          [
+            "actor",
+            2
+          ],
+          [
+            "pose",
+            2,
+            0.25,
+            1,
+            1
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 67108866,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": true,
+        "alternate": false,
+        "spawn": false,
+        "attach": false,
+        "fallback": false,
+        "flags": 0,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            true
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "remove",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 0,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": true,
+        "alternate": false,
+        "spawn": false,
+        "attach": false,
+        "fallback": false,
+        "flags": 67108864,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            true
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "remove",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 67108864,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": true,
+        "alternate": false,
+        "spawn": false,
+        "attach": false,
+        "fallback": true,
+        "flags": 0,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            true
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 1,
+        "entryCount": 1,
+        "ids": [
+          2
+        ],
+        "flags": 0,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": true,
+        "alternate": false,
+        "spawn": false,
+        "attach": false,
+        "fallback": true,
+        "flags": 67108864,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            true
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 67108864,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": true,
+        "alternate": false,
+        "spawn": false,
+        "attach": true,
+        "fallback": false,
+        "flags": 0,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            true
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 1,
+        "entryCount": 1,
+        "ids": [
+          2
+        ],
+        "flags": 0,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": true,
+        "alternate": false,
+        "spawn": false,
+        "attach": true,
+        "fallback": false,
+        "flags": 67108864,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            true
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 67108864,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": true,
+        "alternate": false,
+        "spawn": false,
+        "attach": true,
+        "fallback": true,
+        "flags": 0,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            true
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 1,
+        "entryCount": 1,
+        "ids": [
+          2
+        ],
+        "flags": 0,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": true,
+        "alternate": false,
+        "spawn": false,
+        "attach": true,
+        "fallback": true,
+        "flags": 67108864,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            true
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 67108864,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": true,
+        "alternate": false,
+        "spawn": true,
+        "attach": false,
+        "fallback": false,
+        "flags": 0,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            false
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "remove",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 0,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": true,
+        "alternate": false,
+        "spawn": true,
+        "attach": false,
+        "fallback": false,
+        "flags": 67108864,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            false
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "remove",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 67108864,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": true,
+        "alternate": false,
+        "spawn": true,
+        "attach": false,
+        "fallback": true,
+        "flags": 0,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            false
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 1,
+        "entryCount": 1,
+        "ids": [
+          2
+        ],
+        "flags": 0,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": true,
+        "alternate": false,
+        "spawn": true,
+        "attach": false,
+        "fallback": true,
+        "flags": 67108864,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            false
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 67108864,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": true,
+        "alternate": false,
+        "spawn": true,
+        "attach": true,
+        "fallback": false,
+        "flags": 0,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            false
+          ],
+          [
+            "actor",
+            2
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 1,
+        "entryCount": 1,
+        "ids": [
+          2
+        ],
+        "flags": 2,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": true,
+        "alternate": false,
+        "spawn": true,
+        "attach": true,
+        "fallback": false,
+        "flags": 67108864,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            false
+          ],
+          [
+            "actor",
+            2
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 67108866,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": true,
+        "alternate": false,
+        "spawn": true,
+        "attach": true,
+        "fallback": true,
+        "flags": 0,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            false
+          ],
+          [
+            "actor",
+            2
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 1,
+        "entryCount": 1,
+        "ids": [
+          2
+        ],
+        "flags": 2,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": true,
+        "alternate": false,
+        "spawn": true,
+        "attach": true,
+        "fallback": true,
+        "flags": 67108864,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            false
+          ],
+          [
+            "actor",
+            2
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 67108866,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": true,
+        "alternate": true,
+        "spawn": false,
+        "attach": false,
+        "fallback": false,
+        "flags": 0,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            true
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "remove",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 0,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": true,
+        "alternate": true,
+        "spawn": false,
+        "attach": false,
+        "fallback": false,
+        "flags": 67108864,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            true
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "remove",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 67108864,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": true,
+        "alternate": true,
+        "spawn": false,
+        "attach": false,
+        "fallback": true,
+        "flags": 0,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            true
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 1,
+        "entryCount": 1,
+        "ids": [
+          2
+        ],
+        "flags": 0,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": true,
+        "alternate": true,
+        "spawn": false,
+        "attach": false,
+        "fallback": true,
+        "flags": 67108864,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            true
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 67108864,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": true,
+        "alternate": true,
+        "spawn": false,
+        "attach": true,
+        "fallback": false,
+        "flags": 0,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            true
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 1,
+        "entryCount": 1,
+        "ids": [
+          2
+        ],
+        "flags": 0,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": true,
+        "alternate": true,
+        "spawn": false,
+        "attach": true,
+        "fallback": false,
+        "flags": 67108864,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            true
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 67108864,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": true,
+        "alternate": true,
+        "spawn": false,
+        "attach": true,
+        "fallback": true,
+        "flags": 0,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            true
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 1,
+        "entryCount": 1,
+        "ids": [
+          2
+        ],
+        "flags": 0,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": true,
+        "alternate": true,
+        "spawn": false,
+        "attach": true,
+        "fallback": true,
+        "flags": 67108864,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            true
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 67108864,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": true,
+        "alternate": true,
+        "spawn": true,
+        "attach": false,
+        "fallback": false,
+        "flags": 0,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            false
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "remove",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 0,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": true,
+        "alternate": true,
+        "spawn": true,
+        "attach": false,
+        "fallback": false,
+        "flags": 67108864,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            false
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "remove",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 67108864,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": true,
+        "alternate": true,
+        "spawn": true,
+        "attach": false,
+        "fallback": true,
+        "flags": 0,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            false
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 1,
+        "entryCount": 1,
+        "ids": [
+          2
+        ],
+        "flags": 0,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": true,
+        "alternate": true,
+        "spawn": true,
+        "attach": false,
+        "fallback": true,
+        "flags": 67108864,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            false
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 67108864,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": true,
+        "alternate": true,
+        "spawn": true,
+        "attach": true,
+        "fallback": false,
+        "flags": 0,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            false
+          ],
+          [
+            "actor",
+            2
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 1,
+        "entryCount": 1,
+        "ids": [
+          2
+        ],
+        "flags": 2,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": true,
+        "alternate": true,
+        "spawn": true,
+        "attach": true,
+        "fallback": false,
+        "flags": 67108864,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            false
+          ],
+          [
+            "actor",
+            2
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 67108866,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": true,
+        "alternate": true,
+        "spawn": true,
+        "attach": true,
+        "fallback": true,
+        "flags": 0,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            false
+          ],
+          [
+            "actor",
+            2
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 1,
+        "entryCount": 1,
+        "ids": [
+          2
+        ],
+        "flags": 2,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": true,
+        "alternate": true,
+        "spawn": true,
+        "attach": true,
+        "fallback": true,
+        "flags": 67108864,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "attach",
+            2,
+            4,
+            -1,
+            true,
+            true,
+            false
+          ],
+          [
+            "actor",
+            2
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 67108866,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": -1,
+        "fallback": false,
+        "entryIndex": -1,
+        "flags": 0,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "remove",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 0,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": -1,
+        "fallback": false,
+        "entryIndex": -1,
+        "flags": 67108864,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "remove",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 67108864,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": -1,
+        "fallback": false,
+        "entryIndex": 0,
+        "flags": 0,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "remove",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 0,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": -1,
+        "fallback": false,
+        "entryIndex": 0,
+        "flags": 67108864,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "remove",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 67108864,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": -1,
+        "fallback": true,
+        "entryIndex": -1,
+        "flags": 0,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "remove",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 0,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": -1,
+        "fallback": true,
+        "entryIndex": -1,
+        "flags": 67108864,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "remove",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 67108864,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": -1,
+        "fallback": true,
+        "entryIndex": 0,
+        "flags": 0,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 1,
+        "entryCount": 1,
+        "ids": [
+          2
+        ],
+        "flags": 0,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": -1,
+        "fallback": true,
+        "entryIndex": 0,
+        "flags": 67108864,
+        "retire": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 67108864,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": -1,
+        "fallback": true,
+        "retire": true,
+        "activeCount": 1,
+        "limit2ac": 1,
+        "limit2b0": 1
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 2,
+        "entryCount": 1,
+        "ids": [
+          2
+        ],
+        "flags": 0,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": -1,
+        "fallback": true,
+        "retire": true,
+        "activeCount": 2,
+        "limit2ac": 1,
+        "limit2b0": 10
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "retire",
+            2
+          ]
+        ],
+        "activeCount": 2,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 0,
+        "sinkIndex": 3,
+        "result": true
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": -1,
+        "fallback": true,
+        "retire": true,
+        "activeCount": 2,
+        "limit2ac": 10,
+        "limit2b0": 1
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "retire",
+            2
+          ]
+        ],
+        "activeCount": 2,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 0,
+        "sinkIndex": 3,
+        "result": true
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": -1,
+        "fallback": true,
+        "retire": false,
+        "activeCount": 2,
+        "limit2ac": 1,
+        "limit2b0": 1
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "retire",
+            2
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 3,
+        "entryCount": 1,
+        "ids": [
+          2
+        ],
+        "flags": 0,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": -1,
+        "fallback": true,
+        "retire": false,
+        "activeCount": 4294967295,
+        "limit2ac": 1,
+        "limit2b0": 1
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "retire",
+            2
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "fallback",
+            2,
+            false
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 1,
+        "ids": [
+          2
+        ],
+        "flags": 0,
+        "sinkIndex": 3,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "sourceUnit": 4,
+        "supports": false,
+        "alternate": true,
+        "spawn": true,
+        "attach": false,
+        "fallback": true,
+        "retire": false,
+        "queueMatch": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            2,
+            -1
+          ],
+          [
+            "attachment",
+            2
+          ],
+          [
+            "supports",
+            4,
+            3,
+            false
+          ],
+          [
+            "alternate",
+            2,
+            3
+          ],
+          [
+            "spawn",
+            2
+          ],
+          [
+            "fallback",
+            2,
+            true
+          ],
+          [
+            "actor",
+            2
+          ],
+          [
+            "actor",
+            2
+          ]
+        ],
+        "activeCount": 1,
+        "entryCount": 1,
+        "ids": [
+          2
+        ],
+        "flags": 2,
+        "sinkIndex": 3,
+        "result": false
+      }
+    }
+  ],
+  "fallbackCases": [
+    {
+      "input": {
+        "candidates": [],
+        "capacities": [],
+        "spawn": false,
+        "admit": false,
+        "sinkIndex": 8
+      },
+      "expected": {
+        "calls": [
+          [
+            "road",
+            2,
+            false
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 0,
+        "sinkIndex": 8,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "candidates": [],
+        "capacities": [],
+        "spawn": false,
+        "admit": true,
+        "sinkIndex": 8
+      },
+      "expected": {
+        "calls": [
+          [
+            "road",
+            2,
+            false
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 0,
+        "sinkIndex": 8,
+        "result": true
+      }
+    },
+    {
+      "input": {
+        "candidates": [],
+        "capacities": [],
+        "spawn": true,
+        "admit": false,
+        "sinkIndex": 8
+      },
+      "expected": {
+        "calls": [
+          [
+            "road",
+            2,
+            true
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 0,
+        "sinkIndex": 8,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "candidates": [],
+        "capacities": [],
+        "spawn": true,
+        "admit": true,
+        "sinkIndex": 8
+      },
+      "expected": {
+        "calls": [
+          [
+            "road",
+            2,
+            true
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 0,
+        "sinkIndex": 8,
+        "result": true
+      }
+    },
+    {
+      "input": {
+        "candidates": [
+          0
+        ],
+        "capacities": [
+          0
+        ],
+        "spawn": false,
+        "admit": false,
+        "sinkIndex": 8
+      },
+      "expected": {
+        "calls": [
+          [
+            "context",
+            0,
+            true
+          ],
+          [
+            "road",
+            2,
+            false
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 0,
+        "sinkIndex": 8,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "candidates": [
+          0
+        ],
+        "capacities": [
+          0
+        ],
+        "spawn": false,
+        "admit": true,
+        "sinkIndex": 8
+      },
+      "expected": {
+        "calls": [
+          [
+            "context",
+            0,
+            true
+          ],
+          [
+            "road",
+            2,
+            false
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 0,
+        "sinkIndex": 8,
+        "result": true
+      }
+    },
+    {
+      "input": {
+        "candidates": [
+          0
+        ],
+        "capacities": [
+          0
+        ],
+        "spawn": true,
+        "admit": false,
+        "sinkIndex": 8
+      },
+      "expected": {
+        "calls": [
+          [
+            "context",
+            0,
+            true
+          ],
+          [
+            "road",
+            2,
+            true
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 0,
+        "sinkIndex": 8,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "candidates": [
+          0
+        ],
+        "capacities": [
+          0
+        ],
+        "spawn": true,
+        "admit": true,
+        "sinkIndex": 8
+      },
+      "expected": {
+        "calls": [
+          [
+            "context",
+            0,
+            true
+          ],
+          [
+            "road",
+            2,
+            true
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 0,
+        "sinkIndex": 8,
+        "result": true
+      }
+    },
+    {
+      "input": {
+        "candidates": [
+          0,
+          1,
+          2
+        ],
+        "capacities": [
+          -1,
+          0,
+          2
+        ],
+        "spawn": false,
+        "admit": false,
+        "sinkIndex": 8
+      },
+      "expected": {
+        "calls": [
+          [
+            "context",
+            0,
+            true
+          ],
+          [
+            "context",
+            1,
+            true
+          ],
+          [
+            "context",
+            2,
+            true
+          ],
+          [
+            "visual",
+            2,
+            2
+          ],
+          [
+            "road",
+            2,
+            false
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 0,
+        "sinkIndex": 2,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "candidates": [
+          0,
+          1,
+          2
+        ],
+        "capacities": [
+          -1,
+          0,
+          2
+        ],
+        "spawn": false,
+        "admit": true,
+        "sinkIndex": 8
+      },
+      "expected": {
+        "calls": [
+          [
+            "context",
+            0,
+            true
+          ],
+          [
+            "context",
+            1,
+            true
+          ],
+          [
+            "context",
+            2,
+            true
+          ],
+          [
+            "visual",
+            2,
+            2
+          ],
+          [
+            "road",
+            2,
+            false
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 0,
+        "sinkIndex": 2,
+        "result": true
+      }
+    },
+    {
+      "input": {
+        "candidates": [
+          0,
+          1,
+          2
+        ],
+        "capacities": [
+          -1,
+          0,
+          2
+        ],
+        "spawn": true,
+        "admit": false,
+        "sinkIndex": 8
+      },
+      "expected": {
+        "calls": [
+          [
+            "context",
+            0,
+            true
+          ],
+          [
+            "context",
+            1,
+            true
+          ],
+          [
+            "context",
+            2,
+            true
+          ],
+          [
+            "visual",
+            2,
+            2
+          ],
+          [
+            "road",
+            2,
+            true
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 0,
+        "sinkIndex": 2,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "candidates": [
+          0,
+          1,
+          2
+        ],
+        "capacities": [
+          -1,
+          0,
+          2
+        ],
+        "spawn": true,
+        "admit": true,
+        "sinkIndex": 8
+      },
+      "expected": {
+        "calls": [
+          [
+            "context",
+            0,
+            true
+          ],
+          [
+            "context",
+            1,
+            true
+          ],
+          [
+            "context",
+            2,
+            true
+          ],
+          [
+            "visual",
+            2,
+            2
+          ],
+          [
+            "road",
+            2,
+            true
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 0,
+        "sinkIndex": 2,
+        "result": true
+      }
+    },
+    {
+      "input": {
+        "candidates": [
+          0,
+          1
+        ],
+        "capacities": [
+          2,
+          3
+        ],
+        "spawn": false,
+        "admit": false,
+        "sinkIndex": 8
+      },
+      "expected": {
+        "calls": [
+          [
+            "context",
+            0,
+            true
+          ],
+          [
+            "visual",
+            0,
+            2
+          ],
+          [
+            "road",
+            2,
+            false
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 0,
+        "sinkIndex": 0,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "candidates": [
+          0,
+          1
+        ],
+        "capacities": [
+          2,
+          3
+        ],
+        "spawn": false,
+        "admit": true,
+        "sinkIndex": 8
+      },
+      "expected": {
+        "calls": [
+          [
+            "context",
+            0,
+            true
+          ],
+          [
+            "visual",
+            0,
+            2
+          ],
+          [
+            "road",
+            2,
+            false
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 0,
+        "sinkIndex": 0,
+        "result": true
+      }
+    },
+    {
+      "input": {
+        "candidates": [
+          0,
+          1
+        ],
+        "capacities": [
+          2,
+          3
+        ],
+        "spawn": true,
+        "admit": false,
+        "sinkIndex": 8
+      },
+      "expected": {
+        "calls": [
+          [
+            "context",
+            0,
+            true
+          ],
+          [
+            "visual",
+            0,
+            2
+          ],
+          [
+            "road",
+            2,
+            true
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 0,
+        "sinkIndex": 0,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "candidates": [
+          0,
+          1
+        ],
+        "capacities": [
+          2,
+          3
+        ],
+        "spawn": true,
+        "admit": true,
+        "sinkIndex": 8
+      },
+      "expected": {
+        "calls": [
+          [
+            "context",
+            0,
+            true
+          ],
+          [
+            "visual",
+            0,
+            2
+          ],
+          [
+            "road",
+            2,
+            true
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 0,
+        "sinkIndex": 0,
+        "result": true
+      }
+    },
+    {
+      "input": {
+        "candidates": [
+          0,
+          1
+        ],
+        "capacities": [
+          0,
+          -1
+        ],
+        "spawn": false,
+        "admit": false,
+        "sinkIndex": 8
+      },
+      "expected": {
+        "calls": [
+          [
+            "context",
+            0,
+            true
+          ],
+          [
+            "context",
+            1,
+            true
+          ],
+          [
+            "road",
+            2,
+            false
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 0,
+        "sinkIndex": 8,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "candidates": [
+          0,
+          1
+        ],
+        "capacities": [
+          0,
+          -1
+        ],
+        "spawn": false,
+        "admit": true,
+        "sinkIndex": 8
+      },
+      "expected": {
+        "calls": [
+          [
+            "context",
+            0,
+            true
+          ],
+          [
+            "context",
+            1,
+            true
+          ],
+          [
+            "road",
+            2,
+            false
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 0,
+        "sinkIndex": 8,
+        "result": true
+      }
+    },
+    {
+      "input": {
+        "candidates": [
+          0,
+          1
+        ],
+        "capacities": [
+          0,
+          -1
+        ],
+        "spawn": true,
+        "admit": false,
+        "sinkIndex": 8
+      },
+      "expected": {
+        "calls": [
+          [
+            "context",
+            0,
+            true
+          ],
+          [
+            "context",
+            1,
+            true
+          ],
+          [
+            "road",
+            2,
+            true
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 0,
+        "sinkIndex": 8,
+        "result": false
+      }
+    },
+    {
+      "input": {
+        "candidates": [
+          0,
+          1
+        ],
+        "capacities": [
+          0,
+          -1
+        ],
+        "spawn": true,
+        "admit": true,
+        "sinkIndex": 8
+      },
+      "expected": {
+        "calls": [
+          [
+            "context",
+            0,
+            true
+          ],
+          [
+            "context",
+            1,
+            true
+          ],
+          [
+            "road",
+            2,
+            true
+          ]
+        ],
+        "activeCount": 0,
+        "entryCount": 0,
+        "ids": [],
+        "flags": 0,
+        "sinkIndex": 8,
+        "result": true
+      }
+    }
+  ]
+}
