@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {nativeLoadUnitPaths,nativeUnitPathProperties} from '../src/unit-path-loader.js';
+import {nativeLoadUnitPaths,nativeUnitPathProperties,nativeBuildUnitPathGraph} from '../src/unit-path-loader.js';
 const bytes=readFileSync(new URL('../assets/traffic/unit-paths.json',import.meta.url)),source=JSON.parse(bytes);
 const fixture=JSON.parse(readFileSync(new URL('./fixtures/native-unit-path-loader.json',import.meta.url)));
 function compare(row){
@@ -23,8 +23,19 @@ test('complete authored-path loader matches the original over all 126 bundled vi
  assert.equal(fixture.installedCases.length,126);assert.equal(Object.keys(source.assets).length,126);
  assert.equal(Object.values(source.assets).filter(row=>row.visualProperties['0caa6841']!==null).length,106);
  assert.equal(Object.values(source.assets).filter(row=>row.visualProperties['0cffe03d']!==null).length,72);
- assert.deepEqual(source.missing,[]);
+ assert.deepEqual(source.missing.filter(row=>row.asset),[]);
  fixture.installedCases.forEach(compare);
+});
+test('authored connection resources retain real per-handler rows and report an unresolved definition without fabricating lanes',()=>{
+ assert.equal(Object.keys(source.pathDefinitions).length,21);
+ assert.deepEqual(source.missing.map(row=>row.connection),['62e6c252']);assert.equal(source.pathDefinitions['62e6c252'],undefined);
+ const car=source.pathDefinitions['03106c2e'].properties;
+ assert.deepEqual(car['0bd81a2d'].value.map(key=>key[0]),[0x54abdf8c,0xcad37bd0]);assert.deepEqual(car['0bd81a2e'].value,[1,1]);
+ assert.equal(source.pathDefinitions['c34881e7'].properties['0bd81a2e'],null,'a connection with no lane declaration does not inherit an invented street profile');
+ for(const [identity,row]of Object.entries(source.pathDefinitions)){
+  const properties=nativeUnitPathProperties(source,row.resource);
+  for(const key of source.pathFields)assert.deepEqual(properties.get(parseInt(key,16)),row.properties[key],identity);
+ }
 });
 test('51 original loader cases retain typed-array, range, filter, registry and inherited owner behavior',()=>{
  assert.equal(fixture.syntheticCases.length,51);fixture.syntheticCases.forEach(compare);
@@ -39,4 +50,20 @@ test('raw recovered containers reproduce effective visual fields without flatten
  }
  const input=fixture.syntheticCases.find(row=>row.input.label==='differentOwner').input,properties=nativeUnitPathProperties({format:1,containers:input.containers},input.root);
  assert.notEqual(properties.getOwned(0x0cc8fe7a).owner,properties.getOwned(0x0d9aa2bb).owner);
+});
+test('actual native graph-builder composition consumes installed positions, kinds, endpoints and authored tangent samples',()=>{
+ const counts={};
+ for(const row of fixture.installedCases){
+  const input=row.input,asset=source.assets[input.asset],properties=nativeUnitPathProperties(source,asset.visualResource),built=nativeBuildUnitPathGraph(properties,0,key=>input.registry[key]??-1);
+  assert.equal(built.status,row.expected.result,input.asset);counts[built.status]=(counts[built.status]??0)+1;
+  const created=row.expected.calls.filter(call=>call[0]==='create'),points=created.flatMap(call=>call[2]);
+  assert.deepEqual(built.graph.nodePositions,points,input.asset);assert.deepEqual(built.graph.nodeKinds,created.map(call=>call[1]));
+  assert.equal(built.graph.paths.length,created.reduce((count,call)=>count+call[2].length-1,0));assert.equal(built.pathSamples.length,built.graph.paths.length);
+  for(const [node,binding]of built.graph.pathBindings.entries()){
+   assert.equal(binding.connectionType,built.graph.nodeKinds[node]);assert.deepEqual([binding.entryPath,binding.exitPath],built.graph.metadataPathEnds[node]);
+  }
+  for(const samples of built.pathSamples){assert.equal(samples.length,10);assert.ok(samples.every((value,index)=>Number.isFinite(value)&&value>=0&&(!index||value>=samples[index-1])));}
+ }
+ assert.deepEqual(counts,{0:105,1:1,2:20});
+ const empty=fixture.installedCases.find(row=>row.expected.result===1);assert.equal(empty.input.asset,'ad2df44a-f2c144d4');
 });

@@ -1,5 +1,9 @@
 import {nativeReadRoadPropertyArrays} from './road-property-arrays.js';
 import {nativeRoadKeyArray} from './road-connection-mask.js';
+import {nativeGraphConstruct,nativeGraphPathCurve} from './graph-construction.js';
+import {nativeGraphAddPoints} from './graph-point-creation.js';
+import {nativeGraphAddPolyline} from './graph-polyline-creation.js';
+import {nativeLaneCurveSamples} from './lane-distance.js';
 const f=Math.fround,signed=n=>Number.isInteger(n)&&n>=-0x80000000&&n<=0x7fffffff,word=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff;
 const vector=v=>Array.isArray(v)&&v.length===3&&v.every(n=>Number.isFinite(n)&&Number.isFinite(f(n)));
 function array(properties,identity,type){
@@ -71,4 +75,22 @@ export function nativeLoadUnitPaths(properties,creationFilter,providers){
   }
  }
  return 0;
+}
+
+// Actual 00d25854 graph-builder methods: 006c4de0 / 0082b0b0 /
+// 006c6b10 / 008298d0. The create callback deliberately ignores creation
+// and side keys after the loader has applied its filter. It adds fresh points
+// before the original polyline helper. Tangent writes do not refresh the
+// separate path-length table: finalization here only builds vehicle samples.
+export function nativeBuildUnitPathGraph(properties,creationFilter,connectionTypeForKey){
+ if(typeof connectionTypeForKey!=='function')throw Error('Original unit-path connection registry required');
+ const graph=nativeGraphConstruct(),pathSamples=[];
+ const status=nativeLoadUnitPaths(properties,creationFilter,{
+  getGraph:()=>graph,connectionTypeForKey,
+  createPath(type,points){return nativeGraphAddPolyline(graph,type,nativeGraphAddPoints(graph,points)).paths;},
+  setTangent(index,value){if(index<0||index>=graph.tangentCount||!vector(value))throw Error('Original unit-path tangent storage required');graph.tangents[index]=value.map(f);},
+  finalizePath(path){while(pathSamples.length<=path)pathSamples.push(null);pathSamples[path]=nativeLaneCurveSamples(nativeGraphPathCurve(graph,path));},
+ });
+ graph.pathBindings=graph.nodeKinds.map((connectionType,node)=>({connectionType:connectionType|0,entryPath:graph.metadataPathEnds[node][0],exitPath:graph.metadataPathEnds[node][1]}));
+ return {status,graph,pathSamples};
 }
