@@ -818,3 +818,8 @@ body.native-interface,.native-interface button,.native-interface input,.native-i
 #game>.native-layout-category-buttons #native-zone-palette button[data-tool=i]{background:linear-gradient(#f4df7e,#bf9b25)}
 @media(max-width:650px){#game>.native-service-toolbar.native-layout-category-buttons button{width:31px;height:31px;flex-basis:31px;margin:0 1px}}
 #native-zone-palette:not([hidden]){bottom:calc(var(--native-hud-height,55px) + 51px)}
+#native-construction-document{position:absolute;bottom:calc(var(--native-hud-height,55px) + 49px);border:0;background:transparent;transform-origin:left bottom;z-index:12}
+#native-construction-document[hidden],#native-construction-extras[hidden],.native-interface #tool-panel.native-construction-replaced{display:none!important}
+#native-construction-extras{position:absolute;right:12px;bottom:calc(var(--native-hud-height,55px) + 40px);z-index:13;display:flex;gap:12px;align-items:end;font-size:11px;color:#265e94}
+#native-construction-extras #placement-rotation{margin:0}#native-construction-extras #auto-demolish-options{margin:0}#native-construction-extras #auto-demolish-options p{display:none}
+#native-construction-extras button{padding:3px 7px;font-size:11px}

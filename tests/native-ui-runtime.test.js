@@ -15,6 +15,23 @@ test('bundled original UI framework, skins and images retain their recovery hash
  }
 });
 
+test('construction service layouts use original category references, shared item cards, native paging and submenu skins',()=>{
+ const services=['Power','Water','Sewage','Government','Waste Disposal','Fire','Health','Police','Education','Mass Transit','Parks'];
+ assert.deepEqual(Object.keys(catalog.constructionLayouts),services);
+ assert.equal(catalog.constructionLayouts.Power,'Layouts/Palette/PalettePanel.js');
+ assert.equal(catalog.constructionLayouts.Water,catalog.constructionLayouts.Power);
+ assert.equal(catalog.constructionLayouts.Parks,'Layouts/Browser/Construction-e99fff56.js');
+ assert.equal(catalog.constructionLayouts['Mass Transit'],catalog.constructionLayouts.Parks);
+ assert.equal(catalog.constructionLayouts.Government,'Layouts/Browser/Construction-ec7f8b74.js');
+ const find=(node,id)=>node.controlID===id?node:(node.children??[]).map(child=>find(child,id)).find(Boolean);
+ for(const path of new Set(Object.values(catalog.constructionLayouts))){
+  const layout=catalog.layouts[path];assert.equal(layout.width,1024);assert.ok(find(layout,161793066),path);assert.ok(find(layout,185281788),path);assert.ok(find(layout,185281790),path);
+ }
+ assert.ok(find(catalog.layouts[catalog.constructionLayouts.Parks],204052135));
+ const item=catalog.layouts['Layouts/Palette/BuildingItemUI.js'];assert.equal(item.width,124);assert.equal(item.height,98);assert.ok(find(item,158753137));assert.ok(find(item,158840632));
+ const tab=find(catalog.layouts['Layouts/Palette/PaletteSubCategoryButton.js'],204051110);assert.equal(tab.drawable.images.length,8);assert.ok(catalog.images[tab.drawable.images[3]]);assert.ok(catalog.images[tab.drawable.images[4]]);
+});
+
 test('every original panel layout image, nested layout and English locale reference is bundled',()=>{
  let images=0,layouts=0,locales=0;
  function visit(value){

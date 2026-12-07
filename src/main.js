@@ -1,5 +1,6 @@
 import {nativeServiceCategory,nativeCategoryItems,nativeCategoryAssets} from './native-menu-navigation.js';
 import {mountNativeCityUI} from './native-city-ui.js';
+import {mountNativeConstructionUI} from './native-construction-ui.js';
 import {appendFreeformAnchor} from './road-freeform-fit.js';
 import {nativeShortcut,constrainedRoadShape} from './native-shortcuts.js';
 import {mountOriginalPalettes} from './native-palettes.js';
@@ -21,7 +22,7 @@ import { terrainMaterial } from "./terrain-material.js";
 import { RegionView } from "./region-view.js";
 const $ = (id) => document.getElementById(id),
   tools = ["inspect", "road", "r", "c", "i", "power", "water", "bulldoze", "civic"];
-let nativePalettes,nativeMenus,nativeSpeedPanel;
+let nativePalettes,nativeMenus,nativeSpeedPanel,nativeConstruction;
 let regionView,
   regionDefinitions = [],
   selectedTemplate = "cape-trinity",
@@ -547,6 +548,7 @@ function setTool(next) {
   nativeSpeedPanel?.closePanel();
   tool = next;
   nativePalettes?.showTool(tool);
+  nativeConstruction?.show(tool);
   $("native-city-menu")?.removeAttribute("open");
   $("tool-panel").scrollTop=0;
   $("density-info").hidden=true;
@@ -638,13 +640,27 @@ function constructionService(){return {power:'Power',water:'Water'}[tool]??civic
 function currentNativeCategory(){const service=constructionService();return nativeServiceCategory(nativeMenus,service,nativeSubcategoryMemory.get(service));}
 function constructionChoices(){const category=currentNativeCategory();if(category)return nativeCategoryAssets(nativeMenus,category,city?.catalog??[]);const choices=['power','water'].includes(tool)?city?.assets(tool)??[]:city?.assets('civic').filter(asset=>asset.buildGroup===civicCategory)??[];return [...choices].sort((a,b)=>(a.nativeMenuOrder??Number.MAX_SAFE_INTEGER)-(b.nativeMenuOrder??Number.MAX_SAFE_INTEGER));}
 function constructionMemoryKey(){return constructionService()+':'+(currentNativeCategory()?.id??'');}
+function selectNativeConstructionCategory(id){
+ const service=constructionService();if((shared&&!mine)||!nativeMenus?.services[service]?.includes(id))return;
+ civicCategoryMemory.set(constructionMemoryKey(),civicAssetId);nativeSubcategoryMemory.set(service,id);civicAssetId=undefined;drag=null;populateCivicInventory();updateCivicChoice();view?.showGhost(null);
+}
+function selectNativeConstructionAsset(id){
+ if((shared&&!mine)||!constructionChoices().some(asset=>asset.id===id))return;
+ civicAssetId=id;lastPaint='';updateCivicChoice();view?.showGhost(null);if(started)sound('select');
+}
+function publishConstructionPalette(){
+ if(!nativeConstruction||!['power','water','civic'].includes(tool))return;
+ const category=currentNativeCategory(),service=constructionService(),choices=constructionChoices();
+ const entries=category?nativeCategoryItems(nativeMenus,category):choices.map(asset=>({id:asset.id,name:asset.name,asset:asset.id,icon:asset.thumbnail}));
+ nativeConstruction.update({service,category:category?.id,categories:(nativeMenus?.services[service]??[]).map(id=>({id,name:nativeMenus.categories[id].name})),items:entries.map(entry=>{const asset=choices.find(asset=>asset.id===entry.asset);return{id:entry.id,asset:entry.asset,name:entry.name,enabled:!!asset,icon:entry.icon?new URL(assetUrl('./assets/'+entry.icon),location.href).href:null,cost:asset?city.constructionCost(asset):null};}),selected:civicAssetId??null,editable:!shared||mine,description:$('tool-description').textContent,hint:$('tool-hint').textContent});
+}
 function populateCivicInventory(){
   const choices=constructionChoices();
   const category=currentNativeCategory(),service=constructionService();
   let submenus=$('native-service-submenus');
   if(!submenus){submenus=document.createElement('div');submenus.id='native-service-submenus';submenus.setAttribute('role','group');$('building-options').prepend(submenus);}
   submenus.setAttribute('aria-label',service+' categories');submenus.replaceChildren();
-  for(const id of nativeMenus?.services[service]??[]){const row=nativeMenus.categories[id],button=document.createElement('button');button.type='button';button.dataset.nativeSubcategory=id;button.textContent=row.name;button.setAttribute('aria-pressed',String(id===category?.id));button.onclick=()=>{civicCategoryMemory.set(constructionMemoryKey(),civicAssetId);nativeSubcategoryMemory.set(service,id);civicAssetId=undefined;drag=null;populateCivicInventory();updateCivicChoice();view?.showGhost(null);};submenus.append(button);}
+  for(const id of nativeMenus?.services[service]??[]){const row=nativeMenus.categories[id],button=document.createElement('button');button.type='button';button.dataset.nativeSubcategory=id;button.textContent=row.name;button.setAttribute('aria-pressed',String(id===category?.id));button.onclick=()=>selectNativeConstructionCategory(id);submenus.append(button);}
   submenus.hidden=submenus.children.length<2;$('building-options').classList.toggle('has-native-submenus',!submenus.hidden);
   $('building-category-controls').hidden=tool!=='civic';
   const selector=$('building-type');selector.replaceChildren();
@@ -662,7 +678,7 @@ function populateCivicInventory(){
     const icon=entry.icon??asset?.thumbnail;
     if(icon){const image=document.createElement('img');image.src=assetUrl('./assets/'+icon);image.alt='';image.loading='lazy';button.append(image);}
     const label=document.createElement('span');label.textContent=entry.name+(asset?' · §'+city.constructionCost(asset).toLocaleString():' · Unavailable');button.append(label);
-    button.onclick=()=>{civicAssetId=asset.id;lastPaint='';updateCivicChoice();view?.showGhost(null);if(started)sound('select');};inventory.append(button);
+    button.onclick=()=>selectNativeConstructionAsset(asset.id);inventory.append(button);
   }
 }
 function setCivicCategory(category){
@@ -700,7 +716,7 @@ $("building-next").onclick=()=>cycleCivicChoice(1);
 function civicHint(asset){return `§${city.constructionCost(asset).toLocaleString()} construction · §${city.constructionUnits(asset).reduce((sum,unit)=>sum+(unit.props['09ae19d7']??0),0).toLocaleString()} / hour`;}
 function updateCivicChoice(){
   for(const button of document.querySelectorAll('#building-inventory [data-asset]'))button.setAttribute('aria-pressed',String(button.dataset.asset===civicAssetId));
-  const asset=civicAsset();if(!asset){civicReady=false;civicChoiceSequence++;$('tool-title').textContent=currentNativeCategory()?.name??constructionService();$('tool-description').textContent='No buildings in this category are available yet.';$('tool-hint').textContent='Choose another category.';return;}
+  const asset=civicAsset();if(!asset){civicReady=false;civicChoiceSequence++;$('tool-title').textContent=currentNativeCategory()?.name??constructionService();$('tool-description').textContent='No buildings in this category are available yet.';$('tool-hint').textContent='Choose another category.';publishConstructionPalette();return;}
   $("building-type").value=asset.id;
   civicCategoryMemory.set(constructionMemoryKey(),asset.id);
   $("tool-title").textContent=asset.name;
@@ -717,11 +733,12 @@ function updateCivicChoice(){
   if(asset.thumbnail)thumbnail.src=assetUrl('./assets/'+asset.thumbnail);
   const sequence=++civicChoiceSequence;civicReady=false;
   $("tool-hint").textContent='Loading building…';
+  publishConstructionPalette();
   if(!view?.assetsReady)return;
   void view.prepareAsset(asset).then(()=>{
     if(sequence!==civicChoiceSequence||!['power','water','civic'].includes(tool))return;
-    civicReady=true;$("tool-hint").textContent=civicHint(asset);
-  }).catch(error=>{if(sequence===civicChoiceSequence){$("tool-hint").textContent='This building could not load.';toast(error.message);}});
+    civicReady=true;$("tool-hint").textContent=civicHint(asset);publishConstructionPalette();
+  }).catch(error=>{if(sequence===civicChoiceSequence){$("tool-hint").textContent='This building could not load.';publishConstructionPalette();toast(error.message);}});
 }
 function cycleCivicChoice(direction=1){
   const choices=constructionChoices();if(!choices.length)return;
@@ -1282,6 +1299,7 @@ function updateHud() {
   $("clock").textContent =
     `Day ${Math.floor(city.minute / 1440) + 1} · ${String(Math.floor((city.minute % 1440) / 60)).padStart(2, "0")}:${String(Math.floor(city.minute % 60)).padStart(2, "0")}`;
   nativeSpeedPanel?.update(city,{name:document.querySelector('.city-name').textContent,editable:(!shared||mine)&&!pendingCommand,cityKey:speedCityKey()});
+  nativeConstruction?.setEditable(!shared||mine);
 }
 function gamepad(dt) {
   const input = pad.sample(navigator.getGamepads?.() || []);
@@ -1503,6 +1521,7 @@ function frame(now) {
     mountOriginalToolbar($('construction-menu'),{assetUrl,menus:nativeMenus,editable:()=>!shared||mine,select:(target,category)=>{setTool(target);if(category)setCivicCategory(category);}});
     $('game').append($('construction-menu'));
     nativePalettes=mountOriginalPalettes({assetUrl,roads:BUILDABLE_ROADS,onRoadType:entry=>{roadEntry=entry;updateRoadChoice();},onRoadAction:setRoadAction,onRoadShape:setRoadShape,onCancel:()=>setTool('inspect'),onCityInfo:showCityOptions,onMapInfo:showMapOptions});
+    nativeConstruction=mountNativeConstructionUI({assetUrl,onSelect:selectNativeConstructionAsset,onCategory:selectNativeConstructionCategory,onCancel:()=>setTool('inspect'),onKey:message=>window.dispatchEvent(new KeyboardEvent(message.event==='keyup'?'keyup':'keydown',{...message,bubbles:true,cancelable:true})),onError:message=>toast('Original construction interface: '+message)});
     nativeSpeedPanel=mountNativeCityUI({assetUrl,onSelect:setSpeed,onTax:value=>{if(shared&&(!mine||pendingCommand))return;$('tax').value=String(value);$('tax').oninput({target:$('tax')});},onPanelOpen:()=>setTool('inspect'),onKey:message=>window.dispatchEvent(new KeyboardEvent(message.event==='keyup'?'keyup':'keydown',{key:message.key,code:message.code,shiftKey:!!message.shiftKey,ctrlKey:!!message.ctrlKey,altKey:!!message.altKey,metaKey:!!message.metaKey,repeat:!!message.repeat,bubbles:true,cancelable:true})),onSound:()=>{},onError:message=>toast('Original interface: '+message)});
     syncSpeedControls();
     setTool(tool);

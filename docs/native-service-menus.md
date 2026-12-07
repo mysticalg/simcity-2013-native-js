@@ -1,6 +1,6 @@
 # Original service palettes
 
-Version 0.2.66 uses the installed game's root construction palette and nested category declarations. This replaces the previous category glyph and button-skin guesses. It does not establish full original interface or simulation parity.
+Version 0.2.70 retains the original root/category graph introduced in 0.2.66 and now runs original SCRUI building-service palettes, item cards, submenu buttons and paging controls. [Current interface coverage](native-city-ui.md). It does not establish full original interface or simulation parity.
 
 ## Recovered source
 

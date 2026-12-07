@@ -2,6 +2,7 @@
 import argparse, hashlib, json, re
 from pathlib import Path, PurePosixPath
 from dbpf import Package
+from properties import props
 
 def identity(name):
     value=0x811c9dc5
@@ -49,10 +50,10 @@ def recover(root,output):
         text=re.sub(r'url\(([^)]+)\)',url,text)
         file='Styles/'+name+'.css';save(file,text.encode('utf-8'),key);css.append(file)
     layouts={};tables={};loading=set()
-    def load_layout(path):
+    def load_layout(path,key=None):
         if path in layouts:return
         if path in loading:raise ValueError('Cyclic native layout reference '+path)
-        loading.add(path);key=(0x67771f5c,0x0b074e5a,identity(PurePosixPath(path).stem));data=json.loads(read(key))
+        loading.add(path);key=key or(0x67771f5c,0x0b074e5a,identity(PurePosixPath(path).stem));data=json.loads(read(key))
         layouts[path]=data
         def visit(node):
             # Reference-layout property overrides and animation values can
@@ -74,6 +75,23 @@ def recover(root,output):
         visit(data);loading.remove(path)
     for path in ['Layouts/GlobalUI/BudgetUI2.js','Layouts/GlobalUI/PopulationUI2.js','Layouts/Palette/BudgetButton.js','Layouts/Palette/PopulationButton.js','Layouts/GlobalUI/SpeedPanel.js']:
         load_layout(path)
+    # Construction uses the root category's actual palette-layout property.
+    # Unknown resource filenames use a documented browser alias, retaining
+    # the unchanged authored tree and its original TGI/hash receipt.
+    menus=json.loads((output.parent/'native-menus/catalog.json').read_text(encoding='utf-8'))
+    inherited={}
+    def flat(key):
+        if key in inherited:return inherited[key]
+        values=props(read(key));parent=values.get('00b2cccb')
+        inherited[key]={**(flat((parent[1]or key[0],parent[2]or key[1],parent[0]))if parent else{}),**values};return inherited[key]
+    construction_layouts={}
+    for category in menus['toolbar']:
+        service=category['service']
+        if service not in ['Power','Water','Sewage','Government','Waste Disposal','Fire','Health','Police','Education','Mass Transit','Parks']:continue
+        values=flat((0xb1b104,0x09a4ba03,int(category['id'],16)));ref=values['0c22f4de'];key=(ref[1],ref[2],ref[0])
+        path='Layouts/Palette/PalettePanel.js'if ref[0]==identity('PalettePanel')else f'Layouts/Browser/Construction-{ref[0]:08x}.js'
+        load_layout(path,key);construction_layouts[service]=path
+    for path in ['Layouts/Palette/BuildingItemUI.js','Layouts/Palette/PaletteSubCategoryButton.js']:load_layout(path)
     global_key=(0x67771f5c,0x0b074e5a,0x90d2cccc);global_ui=json.loads(read(global_key))
     def find(node,iid):
         if node.get('instanceID')==iid:return node
@@ -108,7 +126,7 @@ def recover(root,output):
     controller=read(controller_key).decode('utf-8-sig')
     population_bindings=dict(re.findall(r'b=a\.FindControlByID\((\d+)\);\s*b\.UpdateLocaleText\(\{pop_info:c\.([A-Za-z0-9_.]+)\}\)',controller))
     if population_bindings.get('253718205')!='residential.data.totalWorkers.value' or population_bindings.get('253718820')!='residential.data.totalShoppers.value':raise ValueError('Unsupported original population controller bindings')
-    result=dict(format=1,engine='SCRUI_min.js',styles=css,layouts=layouts,locale=tables,images=images,populationBindings=population_bindings,missingImages=sorted(missing),sources=sources,
+    result=dict(format=1,engine='SCRUI_min.js',styles=css,layouts=layouts,locale=tables,images=images,populationBindings=population_bindings,constructionLayouts=construction_layouts,missingImages=sorted(missing),sources=sources,
         limitations=['Original SCRUI framework and original panel/sub-layouts, skin and English strings. Browser resource URLs and the bounded HUD root are adaptations; original source hashes are retained.',
         'The extracted layouts alone do not implement finance, cohorts, loans, history, demand, native simulation callbacks or traffic. Unsupported data/actions must not display authored sample values as live state.'])
     save('catalog.json',(json.dumps(result,separators=(',',':'))+'\n').encode(),global_key)
