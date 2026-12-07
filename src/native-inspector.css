@@ -1,0 +1,2 @@
+#native-inspector-document{position:absolute;right:10px;bottom:calc(var(--native-hud-height,55px) + 55px);border:0;background:transparent;transform-origin:right bottom;z-index:15}
+#native-inspector-document[hidden],#tool-panel.native-inspection-replaced{display:none!important}
