@@ -1,6 +1,8 @@
 import {nativeServiceCategory,nativeCategoryItems,nativeCategoryAssets} from './native-menu-navigation.js';
 import {mountNativeCityUI} from './native-city-ui.js';
 import {mountNativeConstructionUI} from './native-construction-ui.js';
+import {mountNativeInspector} from './native-inspector.js';
+import {buildingInspectionState,roadInspectionState} from './inspection-state.js';
 import {appendFreeformAnchor} from './road-freeform-fit.js';
 import {nativeShortcut,constrainedRoadShape} from './native-shortcuts.js';
 import {mountOriginalPalettes} from './native-palettes.js';
@@ -22,7 +24,7 @@ import { terrainMaterial } from "./terrain-material.js";
 import { RegionView } from "./region-view.js";
 const $ = (id) => document.getElementById(id),
   tools = ["inspect", "road", "r", "c", "i", "power", "water", "bulldoze", "civic"];
-let nativePalettes,nativeMenus,nativeSpeedPanel,nativeConstruction;
+let nativePalettes,nativeMenus,nativeSpeedPanel,nativeConstruction,nativeInspector;
 let regionView,
   regionDefinitions = [],
   selectedTemplate = "cape-trinity",
@@ -106,7 +108,7 @@ async function refreshCity() {
   )
     return;
   accumulator = 0;
-  inspectedLotId=null;
+  inspectedLotId=null;inspectedRoadId=null;nativeInspectionKey='';nativeInspector?.close();
   $("unit-toggle").hidden=true;
   serverRevision = snapshot.revision;
   ownsCity=snapshot.mine;mine=(snapshot.mine||snapshot.editable)&&!previewMode;
@@ -482,6 +484,8 @@ let city,
   roadPreviewKey = '',
   roadPreviewPlan = null,
   inspectedLotId = null,
+  inspectedRoadId = null,
+  nativeInspectionKey = '',
   started = false,
   drag = null,
   mouse = { x: innerWidth * 0.55, y: innerHeight * 0.5 },
@@ -549,6 +553,7 @@ function showMapOptions(){setTool('inspect');nativePalettes?.showCity();$('tool-
 function showCityOptions(){nativeSpeedPanel?.openPanel('budget');}
 function setTool(next) {
   nativeSpeedPanel?.closePanel();
+  nativeInspector?.close();nativeInspectionKey='';inspectedRoadId=null;
   tool = next;
   nativePalettes?.showTool(tool);
   nativeConstruction?.show(tool);
@@ -770,13 +775,14 @@ function cycleMapOverlay(direction = 1) {
 }
 $("map-overlay").onchange = () => setMapOverlay(Number($("map-overlay").value));
 function inspect(point) {
-  inspectedLotId=null;
+  inspectedLotId=null;inspectedRoadId=null;nativeInspectionKey='';nativeInspector?.close();
   $("unit-toggle").hidden=true;
   const l = city.lotAt(point);
   if (!l) {
     setTool("inspect");
     const near = city.roadAt(point,2);
     if (near) {
+      inspectedRoadId=near.road.id;
       nativePalettes?.showInspection();
       const profile = roadProfile(city.roadTypes, near.road),
         lanes = laneTable(city.trafficRules, near.road);
@@ -786,6 +792,7 @@ function inspect(point) {
       $("tool-hint").textContent = city.connectedRoads().has(near.road.id)
         ? "Connected to the regional entrance"
         : "No regional road connection";
+      publishNativeInspection();
     }
     return;
   }
@@ -811,6 +818,24 @@ function inspect(point) {
     l.category === "r"
       ? `${Math.floor((a.props["0a7917cb"] || 0) * l.occupancy)} / ${a.props["0a7917cb"] || 0} residents · Worker capacity ${residentialRoles(a).workers}`
       : `${Math.floor(city.jobSlots(l).open)} open / ${Math.floor(city.jobSlots(l).capacity)} estimated job slots · ${(a.displayName||a.name).replaceAll("_", " ")}`;
+  publishNativeInspection();
+}
+function publishNativeInspection(){
+  if(!nativeInspector)return;
+  const editable=(!shared||mine)&&!pendingCommand;
+  const lot=city.lots.find(l=>l.id===inspectedLotId),road=city.roads.find(r=>r.id===inspectedRoadId);
+  const state=lot?buildingInspectionState(city,lot,editable):road?roadInspectionState(city,road,editable):null;
+  if(!state){nativeInspector.close();nativeInspectionKey='';return;}
+  const key=JSON.stringify([lot?'building':'road',state]);
+  if(key===nativeInspectionKey)return;
+  nativeInspectionKey=key;
+  if(lot)nativeInspector.showBuilding(state);else nativeInspector.showRoad(state);
+}
+function inspectRoadAction(id,direction){
+  if(tool!=='inspect'||id!==inspectedRoadId||(shared&&(!mine||pendingCommand)))return;
+  if(shared)sharedCommand({type:'road-change',roadId:id,direction});
+  else{const result=city.changeRoad(id,direction);toast(result.message);sound(result.ok?'select':'alert');view.sync(city);updateHud();}
+  publishNativeInspection();
 }
 $("unit-toggle").onclick=()=>{
   const lot=city.lots.find(l=>l.id===inspectedLotId);
@@ -1283,6 +1308,7 @@ function updateDensityInfo(){
 }
 function updateHud() {
   updateDensityInfo();
+  publishNativeInspection();
   const utility=city?.lots.find(l=>l.id===inspectedLotId);
   if(utility&&city.canToggle(utility)){
     const note=document.querySelector('.unit-toggle-note'),text=city.maintenancePolicy===1?`Maintenance: §${city.maintenanceCost(utility).toLocaleString()} / hour. Shut down to stop supply and this maintenance charge.`:'Save older pending work first to enable the updated shutdown accounting.';
@@ -1525,6 +1551,7 @@ function frame(now) {
     $('game').append($('construction-menu'));
     nativePalettes=mountOriginalPalettes({assetUrl,roads:BUILDABLE_ROADS,onRoadType:entry=>{roadEntry=entry;updateRoadChoice();},onRoadAction:setRoadAction,onRoadShape:setRoadShape,onCancel:()=>setTool('inspect'),onCityInfo:showCityOptions,onMapInfo:showMapOptions});
     nativeConstruction=mountNativeConstructionUI({assetUrl,onSelect:selectNativeConstructionAsset,onCategory:selectNativeConstructionCategory,onCancel:()=>setTool('inspect'),onKey:message=>window.dispatchEvent(new KeyboardEvent(message.event==='keyup'?'keyup':'keydown',{...message,bubbles:true,cancelable:true})),onError:message=>toast('Original construction interface: '+message)});
+    nativeInspector=mountNativeInspector({assetUrl,onToggle:id=>{if(id===inspectedLotId&&(!shared||(mine&&!pendingCommand)))$('unit-toggle').click();},onRoadAction:inspectRoadAction,onClose:()=>setTool('inspect'),onKey:message=>window.dispatchEvent(new KeyboardEvent(message.event==='keyup'?'keyup':'keydown',{...message,bubbles:true,cancelable:true})),onError:message=>toast('Original inspection interface: '+message)});
     nativeSpeedPanel=mountNativeCityUI({assetUrl,onSelect:setSpeed,onTax:value=>{if(shared&&(!mine||pendingCommand))return;$('tax').value=String(value);$('tax').oninput({target:$('tax')});},onPanelOpen:()=>setTool('inspect'),onKey:message=>window.dispatchEvent(new KeyboardEvent(message.event==='keyup'?'keyup':'keydown',{key:message.key,code:message.code,shiftKey:!!message.shiftKey,ctrlKey:!!message.ctrlKey,altKey:!!message.altKey,metaKey:!!message.metaKey,repeat:!!message.repeat,bubbles:true,cancelable:true})),onSound:()=>{},onError:message=>toast('Original interface: '+message)});
     syncSpeedControls();
     setTool(tool);
