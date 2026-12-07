@@ -1,0 +1,1124 @@
+{
+  "format": 1,
+  "routine": "005d4dd0",
+  "sourceExecutableSha256": "4e5f136a7bf58a52c4b97ed9c9a615a118d4a696e13aa8caa6a0a51fd4516d35",
+  "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+  "providerBoundaries": [
+    "handler-index registry",
+    "observer slot88 and handler slot28 consumers",
+    "preallocated transaction/interface arrays"
+  ],
+  "scope": "Complete original core startup, including observer argument order, fixed observer count, current handler state and busy-byte restoration. Actual common/car actor initialization remains inside the handler provider.",
+  "cases": [
+    {
+      "busy": 0,
+      "handlerIndex": -1,
+      "observers": 0,
+      "handlers": 0,
+      "mutate": false,
+      "expected": {
+        "calls": [],
+        "handlerIndex": -1,
+        "busy": 0
+      }
+    },
+    {
+      "busy": 0,
+      "handlerIndex": -1,
+      "observers": 0,
+      "handlers": 2,
+      "mutate": false,
+      "expected": {
+        "calls": [],
+        "handlerIndex": -1,
+        "busy": 0
+      }
+    },
+    {
+      "busy": 0,
+      "handlerIndex": -1,
+      "observers": 2,
+      "handlers": 0,
+      "mutate": false,
+      "expected": {
+        "calls": [],
+        "handlerIndex": -1,
+        "busy": 0
+      }
+    },
+    {
+      "busy": 0,
+      "handlerIndex": -1,
+      "observers": 2,
+      "handlers": 0,
+      "mutate": true,
+      "expected": {
+        "calls": [],
+        "handlerIndex": -1,
+        "busy": 0
+      }
+    },
+    {
+      "busy": 0,
+      "handlerIndex": -1,
+      "observers": 2,
+      "handlers": 2,
+      "mutate": false,
+      "expected": {
+        "calls": [],
+        "handlerIndex": -1,
+        "busy": 0
+      }
+    },
+    {
+      "busy": 0,
+      "handlerIndex": -1,
+      "observers": 2,
+      "handlers": 2,
+      "mutate": true,
+      "expected": {
+        "calls": [],
+        "handlerIndex": -1,
+        "busy": 0
+      }
+    },
+    {
+      "busy": 0,
+      "handlerIndex": 0,
+      "observers": 0,
+      "handlers": 0,
+      "mutate": false,
+      "expected": {
+        "calls": [],
+        "handlerIndex": 0,
+        "busy": 0
+      }
+    },
+    {
+      "busy": 0,
+      "handlerIndex": 0,
+      "observers": 0,
+      "handlers": 2,
+      "mutate": false,
+      "expected": {
+        "calls": [
+          {
+            "kind": "handler",
+            "index": 0,
+            "id": 7,
+            "busy": 1
+          }
+        ],
+        "handlerIndex": 0,
+        "busy": 0
+      }
+    },
+    {
+      "busy": 0,
+      "handlerIndex": 0,
+      "observers": 2,
+      "handlers": 0,
+      "mutate": false,
+      "expected": {
+        "calls": [
+          {
+            "kind": "observer",
+            "index": 0,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "observer",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          }
+        ],
+        "handlerIndex": 0,
+        "busy": 0
+      }
+    },
+    {
+      "busy": 0,
+      "handlerIndex": 0,
+      "observers": 2,
+      "handlers": 0,
+      "mutate": true,
+      "expected": {
+        "calls": [
+          {
+            "kind": "observer",
+            "index": 0,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "observer",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "handler",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          }
+        ],
+        "handlerIndex": 1,
+        "busy": 0
+      }
+    },
+    {
+      "busy": 0,
+      "handlerIndex": 0,
+      "observers": 2,
+      "handlers": 2,
+      "mutate": false,
+      "expected": {
+        "calls": [
+          {
+            "kind": "observer",
+            "index": 0,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "observer",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "handler",
+            "index": 0,
+            "id": 7,
+            "busy": 1
+          }
+        ],
+        "handlerIndex": 0,
+        "busy": 0
+      }
+    },
+    {
+      "busy": 0,
+      "handlerIndex": 0,
+      "observers": 2,
+      "handlers": 2,
+      "mutate": true,
+      "expected": {
+        "calls": [
+          {
+            "kind": "observer",
+            "index": 0,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "observer",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "handler",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          }
+        ],
+        "handlerIndex": 1,
+        "busy": 0
+      }
+    },
+    {
+      "busy": 0,
+      "handlerIndex": 1,
+      "observers": 0,
+      "handlers": 0,
+      "mutate": false,
+      "expected": {
+        "calls": [],
+        "handlerIndex": 1,
+        "busy": 0
+      }
+    },
+    {
+      "busy": 0,
+      "handlerIndex": 1,
+      "observers": 0,
+      "handlers": 2,
+      "mutate": false,
+      "expected": {
+        "calls": [
+          {
+            "kind": "handler",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          }
+        ],
+        "handlerIndex": 1,
+        "busy": 0
+      }
+    },
+    {
+      "busy": 0,
+      "handlerIndex": 1,
+      "observers": 2,
+      "handlers": 0,
+      "mutate": false,
+      "expected": {
+        "calls": [
+          {
+            "kind": "observer",
+            "index": 0,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "observer",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          }
+        ],
+        "handlerIndex": 1,
+        "busy": 0
+      }
+    },
+    {
+      "busy": 0,
+      "handlerIndex": 1,
+      "observers": 2,
+      "handlers": 0,
+      "mutate": true,
+      "expected": {
+        "calls": [
+          {
+            "kind": "observer",
+            "index": 0,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "observer",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "handler",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          }
+        ],
+        "handlerIndex": 1,
+        "busy": 0
+      }
+    },
+    {
+      "busy": 0,
+      "handlerIndex": 1,
+      "observers": 2,
+      "handlers": 2,
+      "mutate": false,
+      "expected": {
+        "calls": [
+          {
+            "kind": "observer",
+            "index": 0,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "observer",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "handler",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          }
+        ],
+        "handlerIndex": 1,
+        "busy": 0
+      }
+    },
+    {
+      "busy": 0,
+      "handlerIndex": 1,
+      "observers": 2,
+      "handlers": 2,
+      "mutate": true,
+      "expected": {
+        "calls": [
+          {
+            "kind": "observer",
+            "index": 0,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "observer",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "handler",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          }
+        ],
+        "handlerIndex": 1,
+        "busy": 0
+      }
+    },
+    {
+      "busy": 1,
+      "handlerIndex": -1,
+      "observers": 0,
+      "handlers": 0,
+      "mutate": false,
+      "expected": {
+        "calls": [],
+        "handlerIndex": -1,
+        "busy": 1
+      }
+    },
+    {
+      "busy": 1,
+      "handlerIndex": -1,
+      "observers": 0,
+      "handlers": 2,
+      "mutate": false,
+      "expected": {
+        "calls": [],
+        "handlerIndex": -1,
+        "busy": 1
+      }
+    },
+    {
+      "busy": 1,
+      "handlerIndex": -1,
+      "observers": 2,
+      "handlers": 0,
+      "mutate": false,
+      "expected": {
+        "calls": [],
+        "handlerIndex": -1,
+        "busy": 1
+      }
+    },
+    {
+      "busy": 1,
+      "handlerIndex": -1,
+      "observers": 2,
+      "handlers": 0,
+      "mutate": true,
+      "expected": {
+        "calls": [],
+        "handlerIndex": -1,
+        "busy": 1
+      }
+    },
+    {
+      "busy": 1,
+      "handlerIndex": -1,
+      "observers": 2,
+      "handlers": 2,
+      "mutate": false,
+      "expected": {
+        "calls": [],
+        "handlerIndex": -1,
+        "busy": 1
+      }
+    },
+    {
+      "busy": 1,
+      "handlerIndex": -1,
+      "observers": 2,
+      "handlers": 2,
+      "mutate": true,
+      "expected": {
+        "calls": [],
+        "handlerIndex": -1,
+        "busy": 1
+      }
+    },
+    {
+      "busy": 1,
+      "handlerIndex": 0,
+      "observers": 0,
+      "handlers": 0,
+      "mutate": false,
+      "expected": {
+        "calls": [],
+        "handlerIndex": 0,
+        "busy": 1
+      }
+    },
+    {
+      "busy": 1,
+      "handlerIndex": 0,
+      "observers": 0,
+      "handlers": 2,
+      "mutate": false,
+      "expected": {
+        "calls": [
+          {
+            "kind": "handler",
+            "index": 0,
+            "id": 7,
+            "busy": 1
+          }
+        ],
+        "handlerIndex": 0,
+        "busy": 1
+      }
+    },
+    {
+      "busy": 1,
+      "handlerIndex": 0,
+      "observers": 2,
+      "handlers": 0,
+      "mutate": false,
+      "expected": {
+        "calls": [
+          {
+            "kind": "observer",
+            "index": 0,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "observer",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          }
+        ],
+        "handlerIndex": 0,
+        "busy": 1
+      }
+    },
+    {
+      "busy": 1,
+      "handlerIndex": 0,
+      "observers": 2,
+      "handlers": 0,
+      "mutate": true,
+      "expected": {
+        "calls": [
+          {
+            "kind": "observer",
+            "index": 0,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "observer",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "handler",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          }
+        ],
+        "handlerIndex": 1,
+        "busy": 1
+      }
+    },
+    {
+      "busy": 1,
+      "handlerIndex": 0,
+      "observers": 2,
+      "handlers": 2,
+      "mutate": false,
+      "expected": {
+        "calls": [
+          {
+            "kind": "observer",
+            "index": 0,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "observer",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "handler",
+            "index": 0,
+            "id": 7,
+            "busy": 1
+          }
+        ],
+        "handlerIndex": 0,
+        "busy": 1
+      }
+    },
+    {
+      "busy": 1,
+      "handlerIndex": 0,
+      "observers": 2,
+      "handlers": 2,
+      "mutate": true,
+      "expected": {
+        "calls": [
+          {
+            "kind": "observer",
+            "index": 0,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "observer",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "handler",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          }
+        ],
+        "handlerIndex": 1,
+        "busy": 1
+      }
+    },
+    {
+      "busy": 1,
+      "handlerIndex": 1,
+      "observers": 0,
+      "handlers": 0,
+      "mutate": false,
+      "expected": {
+        "calls": [],
+        "handlerIndex": 1,
+        "busy": 1
+      }
+    },
+    {
+      "busy": 1,
+      "handlerIndex": 1,
+      "observers": 0,
+      "handlers": 2,
+      "mutate": false,
+      "expected": {
+        "calls": [
+          {
+            "kind": "handler",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          }
+        ],
+        "handlerIndex": 1,
+        "busy": 1
+      }
+    },
+    {
+      "busy": 1,
+      "handlerIndex": 1,
+      "observers": 2,
+      "handlers": 0,
+      "mutate": false,
+      "expected": {
+        "calls": [
+          {
+            "kind": "observer",
+            "index": 0,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "observer",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          }
+        ],
+        "handlerIndex": 1,
+        "busy": 1
+      }
+    },
+    {
+      "busy": 1,
+      "handlerIndex": 1,
+      "observers": 2,
+      "handlers": 0,
+      "mutate": true,
+      "expected": {
+        "calls": [
+          {
+            "kind": "observer",
+            "index": 0,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "observer",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "handler",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          }
+        ],
+        "handlerIndex": 1,
+        "busy": 1
+      }
+    },
+    {
+      "busy": 1,
+      "handlerIndex": 1,
+      "observers": 2,
+      "handlers": 2,
+      "mutate": false,
+      "expected": {
+        "calls": [
+          {
+            "kind": "observer",
+            "index": 0,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "observer",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "handler",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          }
+        ],
+        "handlerIndex": 1,
+        "busy": 1
+      }
+    },
+    {
+      "busy": 1,
+      "handlerIndex": 1,
+      "observers": 2,
+      "handlers": 2,
+      "mutate": true,
+      "expected": {
+        "calls": [
+          {
+            "kind": "observer",
+            "index": 0,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "observer",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "handler",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          }
+        ],
+        "handlerIndex": 1,
+        "busy": 1
+      }
+    },
+    {
+      "busy": 5,
+      "handlerIndex": -1,
+      "observers": 0,
+      "handlers": 0,
+      "mutate": false,
+      "expected": {
+        "calls": [],
+        "handlerIndex": -1,
+        "busy": 5
+      }
+    },
+    {
+      "busy": 5,
+      "handlerIndex": -1,
+      "observers": 0,
+      "handlers": 2,
+      "mutate": false,
+      "expected": {
+        "calls": [],
+        "handlerIndex": -1,
+        "busy": 5
+      }
+    },
+    {
+      "busy": 5,
+      "handlerIndex": -1,
+      "observers": 2,
+      "handlers": 0,
+      "mutate": false,
+      "expected": {
+        "calls": [],
+        "handlerIndex": -1,
+        "busy": 5
+      }
+    },
+    {
+      "busy": 5,
+      "handlerIndex": -1,
+      "observers": 2,
+      "handlers": 0,
+      "mutate": true,
+      "expected": {
+        "calls": [],
+        "handlerIndex": -1,
+        "busy": 5
+      }
+    },
+    {
+      "busy": 5,
+      "handlerIndex": -1,
+      "observers": 2,
+      "handlers": 2,
+      "mutate": false,
+      "expected": {
+        "calls": [],
+        "handlerIndex": -1,
+        "busy": 5
+      }
+    },
+    {
+      "busy": 5,
+      "handlerIndex": -1,
+      "observers": 2,
+      "handlers": 2,
+      "mutate": true,
+      "expected": {
+        "calls": [],
+        "handlerIndex": -1,
+        "busy": 5
+      }
+    },
+    {
+      "busy": 5,
+      "handlerIndex": 0,
+      "observers": 0,
+      "handlers": 0,
+      "mutate": false,
+      "expected": {
+        "calls": [],
+        "handlerIndex": 0,
+        "busy": 5
+      }
+    },
+    {
+      "busy": 5,
+      "handlerIndex": 0,
+      "observers": 0,
+      "handlers": 2,
+      "mutate": false,
+      "expected": {
+        "calls": [
+          {
+            "kind": "handler",
+            "index": 0,
+            "id": 7,
+            "busy": 1
+          }
+        ],
+        "handlerIndex": 0,
+        "busy": 5
+      }
+    },
+    {
+      "busy": 5,
+      "handlerIndex": 0,
+      "observers": 2,
+      "handlers": 0,
+      "mutate": false,
+      "expected": {
+        "calls": [
+          {
+            "kind": "observer",
+            "index": 0,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "observer",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          }
+        ],
+        "handlerIndex": 0,
+        "busy": 5
+      }
+    },
+    {
+      "busy": 5,
+      "handlerIndex": 0,
+      "observers": 2,
+      "handlers": 0,
+      "mutate": true,
+      "expected": {
+        "calls": [
+          {
+            "kind": "observer",
+            "index": 0,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "observer",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "handler",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          }
+        ],
+        "handlerIndex": 1,
+        "busy": 5
+      }
+    },
+    {
+      "busy": 5,
+      "handlerIndex": 0,
+      "observers": 2,
+      "handlers": 2,
+      "mutate": false,
+      "expected": {
+        "calls": [
+          {
+            "kind": "observer",
+            "index": 0,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "observer",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "handler",
+            "index": 0,
+            "id": 7,
+            "busy": 1
+          }
+        ],
+        "handlerIndex": 0,
+        "busy": 5
+      }
+    },
+    {
+      "busy": 5,
+      "handlerIndex": 0,
+      "observers": 2,
+      "handlers": 2,
+      "mutate": true,
+      "expected": {
+        "calls": [
+          {
+            "kind": "observer",
+            "index": 0,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "observer",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "handler",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          }
+        ],
+        "handlerIndex": 1,
+        "busy": 5
+      }
+    },
+    {
+      "busy": 5,
+      "handlerIndex": 1,
+      "observers": 0,
+      "handlers": 0,
+      "mutate": false,
+      "expected": {
+        "calls": [],
+        "handlerIndex": 1,
+        "busy": 5
+      }
+    },
+    {
+      "busy": 5,
+      "handlerIndex": 1,
+      "observers": 0,
+      "handlers": 2,
+      "mutate": false,
+      "expected": {
+        "calls": [
+          {
+            "kind": "handler",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          }
+        ],
+        "handlerIndex": 1,
+        "busy": 5
+      }
+    },
+    {
+      "busy": 5,
+      "handlerIndex": 1,
+      "observers": 2,
+      "handlers": 0,
+      "mutate": false,
+      "expected": {
+        "calls": [
+          {
+            "kind": "observer",
+            "index": 0,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "observer",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          }
+        ],
+        "handlerIndex": 1,
+        "busy": 5
+      }
+    },
+    {
+      "busy": 5,
+      "handlerIndex": 1,
+      "observers": 2,
+      "handlers": 0,
+      "mutate": true,
+      "expected": {
+        "calls": [
+          {
+            "kind": "observer",
+            "index": 0,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "observer",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "handler",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          }
+        ],
+        "handlerIndex": 1,
+        "busy": 5
+      }
+    },
+    {
+      "busy": 5,
+      "handlerIndex": 1,
+      "observers": 2,
+      "handlers": 2,
+      "mutate": false,
+      "expected": {
+        "calls": [
+          {
+            "kind": "observer",
+            "index": 0,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "observer",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "handler",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          }
+        ],
+        "handlerIndex": 1,
+        "busy": 5
+      }
+    },
+    {
+      "busy": 5,
+      "handlerIndex": 1,
+      "observers": 2,
+      "handlers": 2,
+      "mutate": true,
+      "expected": {
+        "calls": [
+          {
+            "kind": "observer",
+            "index": 0,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "observer",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          },
+          {
+            "kind": "handler",
+            "index": 1,
+            "id": 7,
+            "busy": 1
+          }
+        ],
+        "handlerIndex": 1,
+        "busy": 5
+      }
+    }
+  ]
+}

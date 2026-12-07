@@ -44,6 +44,8 @@ export class NativeZoningGenerationPool{
   }
   snapshot(){return {values:[...this.#values],free:[...this.#free]};}
 }
+// The same 006234b0/00623510 allocator also owns core transaction slots.
+export {NativeZoningGenerationPool as NativeGenerationPool};
 export class NativeZoningCornerReferences{
   #values;#free;
   constructor(state={values:[],free:[]}){const s=snapshot(state,v=>v===0);this.#values=s.values;this.#free=s.free;}

@@ -16,7 +16,7 @@ engine=Erz(compiled);definitions=json.loads((Path(__file__).resolve().parents[1]
 u=Uc(UC_ARCH_X86,UC_MODE_32)
 for base,size in [(0,4096),(0x400000,0xd00000),(0x10000000,0x10000),(0x30000000,0x1000000),(0x40000000,4096)]:u.mem_map(base,size)
 u.mem_write(0x401000,code);u.mem_write(0xcee000,rdata)
-P=0x30000000;CORE=P;UNIT=P+0x4000;RULE=P+0x5000;STATE=P+0x6000;REG=P+0x7000;LIB=P+0x8000;CVT=P+0x9000;RVT=P+0xa000;PROTO=P+0xb000;HANDLER=P+0xc000;HVT=P+0xd000;HANDLERS=P+0xe000;POOL=P+0x100000;TXNS=P+0x300000;STAMPS=P+0x310000;QUEUE=P+0x320000;STORAGE=P+0x400000;S=0x10008000;STOP=0x40000000;GETLIB=STOP+0x40;GETREG=STOP+0x60;RESOURCE=STOP+0x80;TRANSPORTINDEX=STOP+0xa0;TRANSPORT=STOP+0xc0;HANDLERINDEX=STOP+0xe0;ADMIT=STOP+0x100
+P=0x30000000;CORE=P;UNIT=P+0x4000;RULE=P+0x5000;STATE=P+0x6000;REG=P+0x7000;LIB=P+0x8000;CVT=P+0x9000;RVT=P+0xa000;PROTO=P+0xb000;HANDLER=P+0xc000;HVT=P+0xd000;HANDLERS=P+0xe000;POOL=P+0x100000;TXNS=P+0x300000;STAMPS=P+0x310000;QUEUE=P+0x320000;FREE=P+0x330000;STORAGE=P+0x400000;S=0x10008000;STOP=0x40000000;GETLIB=STOP+0x40;GETREG=STOP+0x60;RESOURCE=STOP+0x80;TRANSPORTINDEX=STOP+0xa0;TRANSPORT=STOP+0xc0;HANDLERINDEX=STOP+0xe0;ADMIT=STOP+0x100;ALLOCATED=STOP+0x120
 state={};cursor=STORAGE
 def w(at,n):u.mem_write(at,struct.pack('<I',n&0xffffffff))
 def rd(at):return struct.unpack('<I',u.mem_read(at,4))[0]
@@ -46,14 +46,17 @@ def hook(uc,at,size,data):
  elif at in [TRANSPORTINDEX,HANDLERINDEX]:value=0;count=1
  elif at==TRANSPORT:value=PROTO;count=1
  elif at==ADMIT:value=int(state['pathAllowed']);count=3
+ elif at==0x5eb130:
+  # Execute the actual generation allocator before resuming the bounded
+  # prototype/record-storage provider. No allocator instruction is replaced.
+  assert rd(sp+4)==7 and rd(sp+12)==RULE
+  w(sp-4,ALLOCATED);uc.reg_write(UC_X86_REG_ESP,sp-4);uc.reg_write(UC_X86_REG_ECX,CORE+0x164c);uc.reg_write(UC_X86_REG_EIP,0x6234b0);return
  else:
-  # Allocation/prototype boundary only; native ApplyRule loads the carried bins
-  # and original 005db460 -> 005db360 owns the actual send and queue writes.
-  assert at==0x5eb130;assert rd(sp+4)==7;assert rd(sp+12)==RULE
-  value=state['created'];state['created']+=1;count=3;tx=TXNS+value*200
-  w(tx,0);w(tx+8,7);w(tx+0xc,19);w(tx+0x10,7);w(tx+0x14,19);w(tx+0x18,0xffffffff);w(STAMPS+value*4,100+value);bins(tx+0x1c,prototype['bins'])
+  assert at==ALLOCATED
+  value=uc.reg_read(UC_X86_REG_EAX);assert value==state['created'];state['created']+=1;count=3;tx=TXNS+value*200
+  w(tx,0);w(tx+8,7);w(tx+0xc,19);w(tx+0x10,7);w(tx+0x14,19);w(tx+0x18,0xffffffff);bins(tx+0x1c,prototype['bins'])
  uc.reg_write(UC_X86_REG_EAX,value);uc.reg_write(UC_X86_REG_ESP,sp+4+count*4);uc.reg_write(UC_X86_REG_EIP,ret)
-for at in [GETLIB,GETREG,RESOURCE,TRANSPORTINDEX,TRANSPORT,HANDLERINDEX,ADMIT,0x5eb130]:u.hook_add(UC_HOOK_CODE,hook,begin=at,end=at)
+for at in [GETLIB,GETREG,RESOURCE,TRANSPORTINDEX,TRANSPORT,HANDLERINDEX,ADMIT,0x5eb130,ALLOCATED]:u.hook_add(UC_HOOK_CODE,hook,begin=at,end=at)
 recent=deque(maxlen=32)
 u.hook_add(UC_HOOK_CODE,lambda uc,at,size,data:recent.append(at))
 cases=[]
@@ -63,7 +66,7 @@ for rule_id in [0x751b1a2c,0x751b1a2d,0x751b1a2e]:
   cursor=STORAGE;u.mem_write(P,bytes(0x1000000));u.mem_write(POOL,engine.pool);w(0,0xffffffff)
   resources=sorted({row['resource']for rows in rule['scopes'].values()for row in rows}|{row['resource']for row in prototype['bins']})
   state=dict(resources=resources,indices={key:i for i,key in enumerate(resources)},created=0,pathAllowed=pathAllowed)
-  w(CORE,CVT);w(CORE+0x10,REG);w(CORE+0x166c,TXNS);w(CORE+0x165c,STAMPS);w(CORE+0x187c,QUEUE);w(CORE+0x1880,QUEUE);w(CORE+0x1884,QUEUE+0x10000);w(CVT+0x34,GETREG)
+  w(CORE,CVT);w(CORE+0x10,REG);w(CORE+0x166c,TXNS);w(CORE+0x164c,FREE);w(CORE+0x1650,FREE);w(CORE+0x1654,FREE+0x1000);w(CORE+0x165c,STAMPS);w(CORE+0x1660,STAMPS);w(CORE+0x1664,STAMPS+0x1000);w(CORE+0x187c,QUEUE);w(CORE+0x1880,QUEUE);w(CORE+0x1884,QUEUE+0x10000);w(CVT+0x34,GETREG)
   w(REG,RVT);w(RVT+0x40,GETLIB);w(RVT+0x58,RESOURCE);w(LIB,POOL);w(RVT+0xcc,TRANSPORTINDEX);w(RVT+0xc8,TRANSPORT);w(CVT+0xf8,HANDLERINDEX);w(CORE+0x264,HANDLERS);w(HANDLERS,HANDLER);w(HANDLER,HVT);w(HVT+0x24,ADMIT);bins(PROTO+0xc,prototype['bins'])
   raw=rule['raw'];u.mem_write(RULE,struct.pack('<33I',*raw[:33]));w(RULE+0x94,rule['transportId']);w(RULE+0x98,rule['handlerId'])
   local=[dict(resource=row['resource'],amount=count*row['input']if row['input']>0 else 0,capacity=1000)for row in rule['scopes']['local']]
@@ -82,5 +85,5 @@ for rule_id in [0x751b1a2c,0x751b1a2d,0x751b1a2e]:
   if eligible and u.reg_read(UC_X86_REG_EIP)!=STOP:raise ValueError('Native ApplyRule did not finish')
   queued=[list(struct.unpack('<6I',u.mem_read(at,24)))for at in range(QUEUE,rd(CORE+0x1880),24)]
   cases.append(dict(rule=rule['id'],sourceUnit=7,sourceStamp=19,sourceRuleIndex=0,pathAllowed=pathAllowed,eligible=eligible,applied=applied,initialLocal=local,initialGlobal=global_bins,expectedLocal=readbins(UNIT+0x210),expectedGlobal=readbins(CORE+0x478),transactions=[dict(sourceRuleIndex=rd(TXNS+i*200+0x18),handler=rd(TXNS+i*200+4),bins=readbins(TXNS+i*200+0x1c))for i in range(state['created'])],queue=queued,result=(u.reg_read(UC_X86_REG_EAX)&255)if eligible else 0))
-result=dict(format=1,routine='0061e6f0',eligibilityRoutine='006201e0',binRoutine='006071f0',sendRoutine='005db460',queueRoutine='005db360',sourceExecutableSha256=exe_sha,sourceCodeSha256=code_sha,compiledLibrarySha256=hashlib.sha256(compiled).hexdigest(),providerBoundaries=['typed original library/resource-index queries','bounded transaction allocation copying the original declared prototype','registered transport-handler reachability predicate','explicit zero delta-stream observer'],scope='Full original three W1 worker eligibility and departure action/resource programs. Native transaction payload arithmetic and send queue execute unhooked. Source inventory initialization, scheduling, handler reachability internals, destination selection, route motion and delivery remain outside this fixture.',rules={f'{key:08x}':engine.unit_rule(key)for key in [0x751b1a2c,0x751b1a2d,0x751b1a2e]},prototype=prototype,cases=cases)
+result=dict(format=1,routine='0061e6f0',eligibilityRoutine='006201e0',binRoutine='006071f0',sendRoutine='005db460',queueRoutine='005db360',allocationRoutine='006234b0',sourceExecutableSha256=exe_sha,sourceCodeSha256=code_sha,compiledLibrarySha256=hashlib.sha256(compiled).hexdigest(),providerBoundaries=['typed original library/resource-index queries','bounded transaction record storage copying the original declared prototype; native generation allocator executes unhooked','registered transport-handler reachability predicate','explicit zero delta-stream observer'],scope='Full original three W1 worker eligibility and departure action/resource programs. Native generation allocation, transaction payload arithmetic and send queue execute unhooked. Source inventory initialization, scheduling, handler reachability internals, destination selection, route motion and delivery remain outside this fixture.',rules={f'{key:08x}':engine.unit_rule(key)for key in [0x751b1a2c,0x751b1a2d,0x751b1a2e]},prototype=prototype,cases=cases)
 a.out.parent.mkdir(parents=True,exist_ok=True);a.out.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8',newline='\n');print('Captured',len(cases),'complete native worker departure actions')

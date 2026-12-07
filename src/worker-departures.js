@@ -2,6 +2,7 @@ import{countBinRule,runBinRule,INT32_MAX}from'./bin-rules.js';
 import{specializeUnitRule}from'./unit-rules.js';
 import{createTransactionInventory}from'./transactions.js';
 import{validateUnitEvents,prepareUnitEvents,emitUnitEvents}from'./unit-events.js';
+import{NativeGenerationPool}from'./zoning-pools.js';
 const ids=new Set(['751b1a2c','751b1a2d','751b1a2e']),uint=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff;
 function program(source,context){
  const rule=specializeUnitRule(source,context),r=rule.raw;
@@ -37,33 +38,36 @@ function eligibility(rule,context,definitions,canReach){
 export function countWorkerDeparture(source,context,{definitions,canReach}={}){
  const rule=program(source,context);return eligibility(rule,context,definitions,canReach);
 }
-// Browser-owned stable identities replace native pointer/free-list storage.
-// Stamps and records remain explicit so cancellation cannot target a reused ID.
-export function createWorkerTransactionQueue({nextId=0,nextStamp=1}={}){
- if(!Number.isInteger(nextId)||nextId<0||nextId>INT32_MAX||!uint(nextStamp))throw Error('Invalid worker transaction identity state');
- return{nextId,nextStamp,transactions:new Map(),queue:[]};
+// Original generation allocator semantics: fresh slots start at generation0;
+// release makes them odd, and LIFO reuse increments them back to even.
+export function createWorkerTransactionQueue(){
+ return{generations:new NativeGenerationPool(),transactions:new Map(),queue:[]};
 }
 // 006201e0 -> 0061e6f0 -> 005db460 -> 005db360, for the three intact W1 car
 // departure records. This fulfills their combined create/load/send operations;
 // Action flags remain intact; this API applies their combined operations directly.
 // Scheduling, native reachability internals and post-success continuation remain
 // the caller's responsibility, as do actor creation, movement and delivery.
-export function runWorkerDeparture(source,context,{definitions,canReach,sourceUnit,sourceStamp,sourceRuleIndex,pool,maximumTransactions=4096}={}){
+export function runWorkerDeparture(source,context,{definitions,canReach,sourceUnit,sourceStamp,sourceRuleIndex,pool,maximumTransactions=4096,creation}={}){
  const rule=program(source,context);
  if(!Number.isInteger(sourceUnit)||sourceUnit<0||sourceUnit>INT32_MAX||!uint(sourceStamp)||!Number.isInteger(sourceRuleIndex)||sourceRuleIndex<0||sourceRuleIndex>INT32_MAX||!pool||!(pool.transactions instanceof Map)||!Array.isArray(pool.queue)||
-    !Number.isInteger(pool.nextId)||pool.nextId<0||!uint(pool.nextStamp)||!Number.isInteger(maximumTransactions)||maximumTransactions<1||maximumTransactions>4096)
+    !(pool.generations instanceof NativeGenerationPool)||!Number.isInteger(maximumTransactions)||maximumTransactions<1||maximumTransactions>4096)
   throw Error('Native worker source and owned transaction queue required');
+ if(creation!==undefined&&(!creation||!Number.isInteger(creation.entryIndex)||creation.entryIndex<0||creation.entryIndex>INT32_MAX||!uint(creation.tick)||!Array.isArray(creation.position)||creation.position.length!==3||!creation.position.every(n=>Number.isFinite(n)&&Number.isFinite(Math.fround(n)))))throw Error('Original transaction entry index, creation tick and source-unit position required');
  const result=eligibility(rule,context,definitions,canReach),count=result.count;
  const events=prepareUnitEvents(rule,!!count,count,context);
  if(!count){emitUnitEvents(events,rule,false,0,context);return{...result,ok:false,applied:0,transactions:[],changes:[],events,nextRule:rule.onFailRule,nextCount:rule.raw[22]};}
- if(count>maximumTransactions||pool.nextId+count>INT32_MAX||pool.nextStamp+count>0xffffffff)throw Error('Native worker departure exceeds browser transaction budget');
+ if(count>maximumTransactions)throw Error('Native worker departure exceeds browser transaction budget');
+ // Preflight a private allocator snapshot before consuming source resources.
+ const generations=new NativeGenerationPool(pool.generations.snapshot());generations.preflight(count);
  const pending=[];
  for(let i=0;i<count;i++){
-  const id=pool.nextId+i;if(pool.transactions.has(id))throw Error('Native worker transaction identity already owned');
+  const handle=generations.allocate(),id=parseInt(handle.slice(8),16),stamp=parseInt(handle.slice(0,8),16);
+  if(pool.transactions.has(id))throw Error('Native worker transaction identity already owned');
   const transaction=createTransactionInventory(definitions,rule.transportId);
   const loaded=runBinRule(binRule(rule,'nearby',1,1),transaction.bins);
   if(!loaded.ok)throw Error('Native worker prototype failed its preflight load');
-  pending.push({...transaction,id,stamp:pool.nextStamp+i,sourceUnit,sourceStamp,sourceRuleIndex,rule:rule.id});
+  pending.push({...transaction,id,stamp,sourceUnit,sourceStamp,sourceRuleIndex,rule:rule.id,...(creation?{entryIndex:creation.entryIndex,createdTick:creation.tick,position:creation.position.map(Math.fround)}:{})});
  }
  const changes=[];
  for(const scope of['local','global']){
@@ -75,7 +79,7 @@ export function runWorkerDeparture(source,context,{definitions,canReach,sourceUn
   pool.transactions.set(transaction.id,transaction);
   pool.queue.push({kind:0,transaction:transaction.id,stamp:transaction.stamp,ruleIndex:-1,targetUnit:-1,targetStamp:0});
  }
- pool.nextId+=count;pool.nextStamp+=count;
+ pool.generations=generations;
  emitUnitEvents(events,rule,true,count,context);
  return{ok:true,applied:count,transactions:pending,changes,events,nextRule:rule.onSuccessRule,nextCount:rule.raw[18]};
 }

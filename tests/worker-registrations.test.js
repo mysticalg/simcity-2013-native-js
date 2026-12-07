@@ -8,6 +8,9 @@ import {selectedGlobalBins} from '../src/global-bins.js';
 import {singleConnectedUnitContext,runUnitRuleChain} from '../src/unit-rules.js';
 import {runWorkerDeparture,createWorkerTransactionQueue} from '../src/worker-departures.js';
 import {nativeDispatchTransactionQueue} from '../src/deferred-transaction-dispatch.js';
+import {nativeStartCoreTransaction} from '../src/core-transaction-start.js';
+import {nativeStartTransportHandler} from '../src/transport-handler-start.js';
+import {nativeConstructCommonAgent,nativeInitializeCarCommonAgent,nativeResetCommonAgent} from '../src/car-common-initialization.js';
 const bytes=p=>readFileSync(new URL('../'+p,import.meta.url)),json=p=>JSON.parse(bytes(p));
 const registration=json('assets/rules/worker-registrations.json'),completion=json('assets/rules/home-completion.json'),initial=json('assets/rules/resource-init.json');
 const worker=json('tests/fixtures/native-worker-departure.json'),definitions={format:1,transports:{'66b91bdf':worker.prototype}};
@@ -46,11 +49,23 @@ test('native home completion and workplace registration supply a combined worker
  const pool=createWorkerTransactionQueue();
  // Explicit reachability boundary: this checks the genuine population and
  // capacity accounting, not route construction, actor motion or arrival.
- const result=runWorkerDeparture(worker.rules['751b1a2c'],context,{definitions,pool,sourceUnit:7,sourceStamp:19,sourceRuleIndex:0,canReach:()=>true});
+ const result=runWorkerDeparture(worker.rules['751b1a2c'],context,{definitions,pool,sourceUnit:7,sourceStamp:19,sourceRuleIndex:0,canReach:()=>true,creation:{entryIndex:0,tick:50,position:[11,22,33]}});
  assert.equal(result.ok,true,JSON.stringify(result));assert.equal(result.applied,7);assert.equal(result.transactions.length,7);
  assert.equal(context.local.get(0xc34ce87f).amount,33);assert.equal(global.get(0xb1731656).amount,0);
  assert.equal(result.transactions.reduce((n,tx)=>n+tx.bins.get(0xc86636f4).amount,0)+context.local.get(0xc34ce87f).amount,40);
- const started=[];
- nativeDispatchTransactionQueue(pool.queue,{transactionStamp:id=>pool.transactions.get(id)?.stamp,unitStamp:()=>{throw Error('Worker startup does not inspect target-unit lifetime');},dispatch:[id=>started.push(pool.transactions.get(id)),...Array.from({length:3},()=>()=>{throw Error('Unexpected worker startup dispatch kind');})]});
- assert.deepEqual(started.map(tx=>tx.id),result.transactions.map(tx=>tx.id));assert.equal(pool.queue.length,0);assert.equal(pool.transactions.size,7,'dispatching startup does not retire carried workers');
+ const started=[],defaults={position:[-9,-9,-9],direction:[0,0,1]},handlerState={records:new Map(),initialized:[],active:[]};
+ const sinkTypes=new Map(worker.rules['751b1a2c'].transports.map((row,index)=>[row.sink,index]));
+ const core={busy:0,observers:[],handlers:[(id,tx)=>{
+  handlerState.records.set(id,nativeConstructCommonAgent(defaults));
+  nativeStartTransportHandler(handlerState,id,tx,{
+   initializeCommon:(slot,transaction)=>nativeInitializeCarCommonAgent(handlerState,slot,transaction,{rule:worker.rules[tx.rule],definitionForEntry:()=>({maxSpeed:12,speedVariance:2}),sinkIndex:key=>sinkTypes.get(key)??-1,
+    transactionReference:slot=>{const handle=pool.generations.handleAt(slot);return handle?{slot,stamp:parseInt(handle.slice(0,8),16)}:null;},
+    resolveTransactionReference:ref=>ref&&pool.transactions.get(ref.slot)?.stamp===ref.stamp?ref.slot:-1}),
+   resetCommon:slot=>nativeResetCommonAgent(handlerState,slot,defaults),requestRemoval:()=>{throw Error('All explicit startup inputs are available');},
+   // The original derived route/scene preparation remains the explicit boundary.
+   prepare:slot=>started.push(pool.transactions.get(slot))});
+ }]};
+ nativeDispatchTransactionQueue(pool.queue,{transactionStamp:id=>pool.transactions.get(id)?.stamp,unitStamp:()=>{throw Error('Worker startup does not inspect target-unit lifetime');},dispatch:[id=>nativeStartCoreTransaction(core,id,pool.transactions.get(id),{resolveHandler:key=>key===0x54abdf8c?0:-1}),...Array.from({length:3},()=>()=>{throw Error('Unexpected worker startup dispatch kind');})]});
+ assert.deepEqual(started.map(tx=>tx.id),result.transactions.map(tx=>tx.id));assert.deepEqual(handlerState.active,started.map(tx=>tx.id));assert.equal(core.busy,0);assert.equal(pool.queue.length,0);assert.equal(pool.transactions.size,7,'startup does not retire carried workers');
+ for(const common of handlerState.records.values()){assert.equal(common.sinkIndex,0);assert.equal(common.entryIndex,0);assert.equal(common.elapsed,0);assert.deepEqual(common.position,[11,22,33]);assert.equal(common.candidates.length,4);}
 });
