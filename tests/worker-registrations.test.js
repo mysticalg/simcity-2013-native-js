@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {createNativeUnitTree} from '../src/unit-tree.js';
 import {initializeResourceBins} from '../src/resource-init.js';
 import {selectedGlobalBins} from '../src/global-bins.js';
-import {singleConnectedUnitContext,runUnitRuleChain} from '../src/unit-rules.js';
+import {singleConnectedUnitContext,runUnitRuleChain,countUnitRule} from '../src/unit-rules.js';
 import {runWorkerDeparture,createWorkerTransactionQueue} from '../src/worker-departures.js';
 import {nativeDispatchTransactionQueue} from '../src/deferred-transaction-dispatch.js';
 import {nativeStartCoreTransaction} from '../src/core-transaction-start.js';
@@ -36,18 +36,27 @@ import {nativePlanCarRoadStorage} from '../src/vehicle-road-planning.js';
 import {nativeVehicleStepRoadFrame} from '../src/vehicle-road-frame.js';
 import {vehicleOrientationReference,vehicleVerticalFallback} from '../src/native-runtime-constants.js';
 import {nativeVehiclePathSpeedLimit} from '../src/vehicle-speed-lookahead.js';
+import {nativeMoveCarInboundUnitStorage} from '../src/unit-arrival-movement.js';
+import {nativeCommitCarUnitStorage} from '../src/car-unit-pose-commit.js';
+import {nativeTransportInventoryDeliveryByte,nativeTransportDeliveryProperties} from '../src/transport-delivery-properties.js';
+import {nativeStaticUnitSoundAliases} from '../src/unit-sound-events.js';
+import {sinkAdmission} from '../src/sink-admission.js';
+import {nativeCompleteCoreTransaction} from '../src/core-transaction-completion.js';
+import {nativeCompleteCarHandler} from '../src/transport-handler-completion.js';
+import {nativeReleaseCarExternalRoute,nativeRemovePrivateCarQueue,nativeRemovePublicCarQueue,nativeDestroyCarActor} from '../src/car-actor-completion.js';
 const bytes=p=>readFileSync(new URL('../'+p,import.meta.url)),json=p=>JSON.parse(bytes(p));
 const registration=json('assets/rules/worker-registrations.json'),completion=json('assets/rules/home-completion.json'),initial=json('assets/rules/resource-init.json');
+const arrivals=json('assets/rules/worker-arrivals.json');
 const worker=json('tests/fixtures/native-worker-departure.json'),definitions={format:1,transports:{'66b91bdf':worker.prototype}};
 const homeAsset='2c59d37e-e5bc6ecd',plant='b5923139-a8a8d19e';
 function globalInventory(){
- const rules=[...Object.values(completion.rules),...Object.values(registration.rules),...Object.values(worker.rules)],properties=completion.assets[homeAsset];
- const ids=[...new Set(rules.flatMap(r=>[...r.scopes.global.map(op=>op.resource),...r.fromBinOperations.filter(op=>op.sourceScopeIndex===3).map(op=>op.sourceResource),...r.propertyOperations.filter(op=>op.opId===14).flatMap(op=>properties.keyProperties[op.property.toString(16).padStart(8,'0')]?.slice(0,1)??[])]))];
+ const rules=[...Object.values(completion.rules),...Object.values(registration.rules),...Object.values(worker.rules),...Object.values(arrivals.rules)],properties=[completion.assets[homeAsset],arrivals.assets[plant]];
+ const ids=[...new Set(rules.flatMap(r=>[...r.scopes.global.map(op=>op.resource),...r.fromBinOperations.filter(op=>op.sourceScopeIndex===3).map(op=>op.sourceResource),...r.propertyOperations.filter(op=>op.opId===14).flatMap(op=>properties.flatMap(p=>p.keyProperties[op.property.toString(16).padStart(8,'0')]?.slice(0,1)??[]))]))];
  return selectedGlobalBins(json('assets/rules/global-bins.json'),json('assets/regions/cape-trinity/1027-globals.json'),ids);
 }
 function workplace(global,flags=524288n){
  const {root}=createNativeUnitTree(json('assets/rules/secondary-units.json'),initial,plant);
- return singleConnectedUnitContext(root,{global,floatProperties:initial.assets[plant].floatProperties,completeFloatProperties:true,localFlags:flags});
+ return singleConnectedUnitContext(root,{...arrivals.assets[plant],global,completeFloatProperties:true,completeKeyProperties:true,localFlags:flags,emitEvent:()=>{},unitSoundAliases:nativeStaticUnitSoundAliases(json('assets/rules/unit-sound-aliases.json'),plant),uiEventState:{suppressed:false,unitRef:{slot:11,stamp:19},selectedUnitRef:null}});
 }
 
 test('recovered workplace registration preserves actual attached roots, windows and zero-base property outputs',()=>{
@@ -70,7 +79,7 @@ test('native home completion and workplace registration supply a combined worker
  const flags=completion.sink['0a810f29'].reduce((value,bit,i)=>completion.sink['0a810f2a'][i]?value|(1n<<BigInt(bit)):value,0n);
  const context={...properties,completeFloatProperties:true,completeKeyProperties:true,local:initializeResourceBins(initial.assets[homeAsset]).bins,global,localFlags:flags,boundTransaction:null,emitEvent:()=>{},uiEventState:{suppressed:false,unitRef:{slot:7,stamp:19},selectedUnitRef:null}};
  assert.equal(context.local.get(0xc34ce87f).amount,0);assert.equal(global.get(0xb1731656).amount,0);
- runUnitRuleChain(completion.rules,completion.root,context);runUnitRuleChain(registration.rules,'5ec841a2',workplace(global));
+ const targetContext=workplace(global);runUnitRuleChain(completion.rules,completion.root,context);runUnitRuleChain(registration.rules,'5ec841a2',targetContext);
  const pool=createWorkerTransactionQueue();
  // Explicit reachability boundary: this checks the genuine population and
  // capacity accounting, not route construction, actor motion or arrival.
@@ -254,6 +263,51 @@ test('native home completion and workplace registration supply a combined worker
  assert.ok(targetRecord,'the same worker now belongs to the actual workplace private queue');assert.equal(common.queueIdentity,-1,'native road removal clears its public queue identity');
  assert.equal(pool.transactions.size,7);assert.equal(counter.amount,1);assert.equal(actor.reservations.length,1);
  assert.equal(context.local.get(0xc34ce87f).amount+started.reduce((n,tx)=>n+tx.bins.get(0xc86636f4).amount,0),40);
- // Private-unit movement, actual delivery and retirement remain live work,
- // together with normal-city scheduling/model/render/save ownership.
+ // Continue the SAME queue-owned worker through private planning/movement,
+ // per-frame unit pose, actual eligibility/delivery and the original arrival
+ // rule chain. Its transaction stays the source of the carried Sim.
+ targetContext.simulating=true;Object.assign(targetUnit,{definitionIndex:0,activeByte:1,boundTransaction:-1,binChanges:0,deliveryRules:[{targetIndex:0,instanceIndex:0}]});
+ Object.assign(core,{units:[],transactions:pool.transactions,transactionGenerations:[],unitState574:[],word17a0:0,word1904:0,status400:0,suppressDeferredByte:0,deferred:[],targetRecords:[registeredTarget],ruleObservers:[],deliveryObservers:[],stream:{write:()=>true}});core.units[11]=targetUnit;core.unitState574[11]=2;
+ for(const tx of started)core.transactionGenerations[tx.id]=tx.stamp;
+ const modes=json('assets/rules/transport-delivery-properties.json'),entry='40e0c600:66b91bdf',transferInventoryByte=nativeTransportInventoryDeliveryByte(nativeTransportDeliveryProperties(modes,entry,'simulation'),()=>nativeTransportDeliveryProperties(modes,entry,'visual')),workerSink=json('assets/rules/destinations.json').sinks['1bb6f93b'];assert.equal(transferInventoryByte,0);
+ let arrivalResult;
+ const bindArrival=()=>{const tx=pool.transactions.get(targetUnit.boundTransaction);assert.ok(tx);targetContext.boundTransaction=tx;targetContext.agent=tx.bins;return targetContext;};
+ const coreDelivery={unitDefinition:index=>{assert.equal(index,0);return {deliveryBindings:[{sinkIndex:0,actionRuleIndex:0}]};},sinkDefinition:index=>{assert.equal(index,0);return workerSink;},transportDefinition:index=>{assert.equal(index,0);return {transferInventoryByte};},ruleDefinition:index=>{assert.equal(index,0);return arrivals.rules['79efca71'];},ruleEligible:(value,index,rule)=>{assert.equal(value,targetUnit);assert.equal(index,0);return countUnitRule(rule,bindArrival()).count>0;},executeUnitRule:(unit,instance)=>{assert.deepEqual([unit,instance],[11,0]);arrivalResult=runUnitRuleChain(arrivals.rules,'79efca71',bindArrival());},sinkCapacity:()=>sinkAdmission(workerSink,targetContext,0x54abdf8c).capacity};
+ const notifications=[];
+ Object.assign(arrivalOwners,{coreState:core,coreDelivery,notifyRouteChange:(value,path)=>{assert.equal(value,routeContext);notifications.push(path);},resolveUnitSceneForUnit:(value,definition,instance)=>value===targetUnit&&definition===88&&instance===10?targetScene:null});
+ const inboundState={...unitPathState,delta,distance2a4:3},targetSource=unitPathState.sourceStates.get(11),conserved=()=>context.local.get(0xc34ce87f).amount+started.reduce((n,tx)=>n+(tx.bins.get(0xc86636f4)?.amount??0),0)+targetContext.local.get(0x6ccc3a0f).amount+targetContext.local.get(0x6106b1cb).amount;
+ const deliveryStart=[...common.position];let deliveryFrames=0;
+ while(!arrivalResult){
+  assert.ok(deliveryFrames++<2000,'private movement must reach actual arrival');
+  for(const[path,row]of targetSource.pathRows.entries())nativePlanCarUnitQueue(inboundState,row.queues[0].map(nativeCarQueueRecordView),targetSource,targetUnit,path,0,arrivalOwners);
+  for(const[path,row]of targetSource.pathRows.entries())nativeMoveCarInboundUnitStorage(inboundState,row.queues[0],path,arrivalOwners);
+  for(const[path,row]of targetSource.pathRows.entries())nativeCommitCarUnitStorage(inboundState,row.queues[0],path,0,arrivalOwners);
+  assert.equal(conserved(),40,'movement and actual arrival conserve the SAME carried worker');
+ }
+ assert.notDeepEqual(common.position,deliveryStart);assert.equal(arrivalResult.trace[0].id,'79efca71');assert.equal(arrivalResult.trace.at(-1).nextRule,'00000000');
+ assert.equal(targetContext.local.get(0x6ccc3a0f).amount,1);assert.equal(targetContext.local.get(0x6106b1cb).amount,0);assert.equal(targetContext.local.get(0x1fd156b6).amount,1);assert.equal(targetContext.local.get(0xb1731656).amount,6);
+ assert.equal(pool.transactions.get(record.agentId).bins.get(0xc86636f4).amount,0);assert.equal(counter.amount,0);assert.equal(actor.reservations.length,0);assert.equal(actor.resourceBudget,1);assert.equal(registeredTarget.capacity,6);assert.equal(targetUnit.boundTransaction,-1);assert.ok(notifications.includes(7));
+ assert.deepEqual(core.deferred,[{kind:1,transaction:record.agentId,stamp:pool.transactions.get(record.agentId).stamp,ruleIndex:-1,targetUnit:-1,targetStamp:0}]);assert.equal(pool.transactions.size,7,'delivery queues real deferred completion rather than deleting actors');
+ assert.ok(targetQueues.flat().every(words=>words[4]!==record.agentId),'the consumed private queue record has a native negative marker');
+ // Consume the ACTUAL deferred completion produced by that arrival, using
+ // native handler cleanup, route release, actor/scene removal, common reset,
+ // transaction reset and lifetime recycling. The six waiting Sims survive.
+ const completed=[],waiting=[...sourceState.waiting],retiredTransaction=pool.transactions.get(record.agentId),routeManager={vehicleActors:actors,pendingIds:[],routeOrigin:actorSource.defaults.routeOrigin};
+ handlerState.identity30=0x54abdf8c;
+ const cleanup={...arrivalOwners,commonDefaults:defaults,actorDefaults:actorSource.defaults,
+  getActor:id=>actors.get(id)??null,
+  releaseExternalRoute:(identity,id)=>nativeReleaseCarExternalRoute(routeManager,identity,id,arrivalOwners),
+  removePrivateQueue:(id,queueIdentity)=>nativeRemovePrivateCarQueue(unitPathState,id,queueIdentity,cleanup),
+  removePublicQueue:(id,queueIdentity)=>nativeRemovePublicCarQueue(movement,id,queueIdentity,cleanup),
+  removeActor:id=>nativeDestroyCarActor({actors},id,cleanup),
+  unregisterScene:id=>{assert.equal(actors.has(id),false,'scene unregistration follows native actor storage release');assert.equal(visualRegistrations.delete(id),true);sinkNotifications.delete(id);},
+ };
+ Object.assign(core,{transactionPool:pool.generations,completionHandlers:[id=>nativeCompleteCarHandler(handlerState,id,cleanup)],completionObservers:[(tx,id)=>{assert.equal(tx,retiredTransaction);assert.equal(tx.bins.get(0xc86636f4).amount,0);assert.equal(actors.has(id),false);assert.equal(core.busy,1);completed.push(id);}]});
+ const completedQueue=nativeDispatchTransactionQueue(core.deferred,{transactionStamp:id=>core.transactionGenerations[id],unitStamp:()=>assert.fail('completion has no target stamp lookup'),dispatch:[()=>assert.fail('only the real arrival completion is queued'),id=>nativeCompleteCoreTransaction(core,id,{transactionDefaults:{position:[0,0,0],binIndexSize:1}}),()=>assert.fail(),()=>assert.fail()]});
+ assert.deepEqual(completed,[record.agentId]);assert.equal(completedQueue.trace[0].dispatched,true);assert.equal(core.deferred.length,0);assert.equal(core.busy,0);
+ assert.equal(pool.transactions.size,6);assert.equal(pool.generations.handleAt(record.agentId),null);assert.equal(core.transactionGenerations[record.agentId],1);assert.equal(retiredTransaction.handlerIndex,-1);assert.equal(retiredTransaction.bins.bins.size,0);
+ assert.equal(actors.size,6);assert.equal(visualRegistrations.size,6);assert.equal(sinkNotifications.size,6);assert.equal(handlerState.active.filter(id=>id>=0).length,6);assert.equal(handlerState.initialized.includes(record.agentId),false);assert.deepEqual(sourceState.waiting,waiting);
+ assert.equal(common.sinkIndex,-1);assert.equal(common.entryIndex,-1);assert.equal(common.queueIdentity,-1);assert.equal(counter.amount,0);assert.equal(conserved(),40,'actual deferred actor/transaction retirement preserves every Sim');
+ // Normal-city scheduling/model/render ownership and durable save/offline
+ // replay remain independent integration work.
 });
