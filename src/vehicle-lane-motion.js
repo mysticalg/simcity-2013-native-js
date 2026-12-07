@@ -6,7 +6,7 @@ const f=Math.fround,finite=n=>Number.isFinite(n)&&Number.isFinite(f(n));
 // Exposes excess travel for original 0072acd0 continuation; it does not apply
 // that routine's route/queue effects. The guarded wrapper below rejects it.
 export function nativeVehicleLaneTravel(input){
- if(!input||!Number.isInteger(input.flags)||input.flags<0||input.flags>0xffffffff||(input.flags&0xffffcffc)||!finite(input.lifetime)||input.lifetime<0||!finite(input.stopCountdown)||input.stopCountdown<=0||!finite(input.parameter)||input.parameter<0||input.parameter>1||input.samples===null)throw Error('Original lane lifecycle or special flag state required');
+ if(!input||!Number.isInteger(input.flags)||input.flags<0||input.flags>0xffffffff||(input.flags&~0x183003)||!finite(input.lifetime)||input.lifetime<0||!finite(input.stopCountdown)||input.stopCountdown<=0||!finite(input.parameter)||input.parameter<0||input.parameter>1||input.samples===null)throw Error('Original lane lifecycle or special flag state required');
  const integrated=nativeVehicleIntegrateSpeed(input);
  if(integrated.elapsed>f(input.lifetime))throw Error('Original vehicle expiry state required');
  // The native snap occurs after timer integration, before computing travel.
@@ -19,7 +19,20 @@ export function nativeVehicleLaneTravel(input){
   Object.assign(laneMotion,{flags:actor.flags,field198:actor.field198,angle194:actor.angle194});
  }
  const next=nativeLaneAdvance(input.samples,{parameter:input.parameter,direction:input.direction,travel:travel.value});
- return {flags:input.flags,...integrated,...laneMotion,nextParameter:next.parameter,overflow:next.overflow};
+ return {flags:input.flags,...integrated,...laneMotion,nextParameter:next.parameter,overflow:next.overflow,...(input.flags&0x180000?{travel:travel.value}:{})};
+}
+
+// Flag22 branch of 007339e0. It advances the actual incoming destination
+// cubic independently of the road cursor. Target entry on overflow belongs
+// to the approach-aware record owner, not an automatic arrival/retirement.
+export function nativeVehicleDestinationCurveTravel(input){
+ if(!input||!Number.isInteger(input.flags)||input.flags<0||input.flags>0xffffffff||!(input.flags&0x400000)||(input.flags&~0x583003)||!finite(input.lifetime)||input.lifetime<0||!finite(input.stopCountdown)||input.stopCountdown<=0||!finite(input.field178)||input.field178<0||input.field178>1)throw Error('Original incoming destination curve state required');
+ const integrated=nativeVehicleIntegrateSpeed(input);if(integrated.elapsed>f(input.lifetime))throw Error('Original vehicle expiry state required');
+ if((input.flags&1)&&integrated.currentSpeed<=.5)integrated.currentSpeed=0;
+ const travel={value:f(integrated.currentSpeed*f(input.delta))},laneMotion={};
+ if(input.flags&0x3000){const actor={...input,...integrated};nativeAdvanceCarLaneChange(input,actor,input.record,travel,input.laneWidth);Object.assign(laneMotion,{flags:actor.flags,field198:actor.field198,angle194:actor.angle194});}
+ const next=nativeLaneAdvance(input.curveSamples,{parameter:input.field178,direction:0,travel:travel.value});
+ return {flags:input.flags,...integrated,...laneMotion,nextParameter:next.parameter,overflow:next.overflow,travel:travel.value};
 }
 export function nativeVehicleLaneMotion(input){
  const {overflow,...motion}=nativeVehicleLaneTravel(input);

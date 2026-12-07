@@ -24,6 +24,7 @@ import {nativeMoveCarOutboundUnitStorage} from '../src/unit-departure-movement.j
 import {nativeInitializeCarRouteCache,nativeShiftCarRouteCache} from '../src/car-route-cache.js';
 import {nativeVehicleCachedPathAt} from '../src/vehicle-cache-query.js';
 import {nativeVehicleRequiresCurveTransition} from '../src/vehicle-route-geometry.js';
+import {nativeCarEnterTargetUnit} from '../src/car-destination-mode.js';
 import {nativeRouteContextConstruct,nativeRouteContextConfigure} from '../src/route-context-setup.js';
 import {nativeRouteContextResizeTables} from '../src/route-context-tables.js';
 import {nativeRouteCostChangeCount,nativeRouteCostProcess} from '../src/route-cost-update.js';
@@ -215,6 +216,44 @@ test('native home completion and workplace registration supply a combined worker
  assert.equal(common.queueIdentity,2);assert.equal(admitted.agentId,-1,'source queue has its actual consumed marker until next cleanup');
  assert.equal(roads[1].queues[0].length,1);assert.equal(roads[1].queues[0][0][4],record.agentId);assert.equal(actor.rows[0][0],2,'the next road is authoritative after actual cache shift/refill');
  assert.equal(actor.reservations[0].key,0);assert.equal(pool.transactions.size,7);
- // The trip remains live. Completing its destination approach, arrival and
- // retirement is separate work, as is normal-city scheduling/rendering.
+ // The workplace uses its genuine extracted private graph and Boolean/path
+ // metadata. A controlled placement puts it by the registered road target;
+ // no successful attach/destination answer is supplied by the scenario.
+ const targetAsset=source.assets[plant],targetPaths=nativeUnitPathProperties(source,targetAsset.visualResource),targetAdmission=nativeCarAdmissionProperties(propertySource,'units',plant,'visualResource');
+ const targetUnit={definitionId:88,instance2ac:10,ruleInstances:[0],properties:{get:key=>[0x0d63733e,0x0c904c0b,0x0c907ce5,0x0c91dba7].includes(key)?targetAdmission.get(key):targetPaths.get(key)},frame:{flags:2,scale:1,position:[530,750,5],axes:[1,0,0,0,1,0,0,0,1]},spawnPoints:new Map()},targetScene=nativeBuildUnitPathGraph(targetPaths,0xf44f784a,typeFor);
+ const registeredTarget={sinkIndex:0,unitIndex:11,ruleIndex:0,capacity:7};routing.reservationTarget=key=>{assert.equal(key,0);return registeredTarget;};
+ // Public and private styles share one native registry. The controlled
+ // three-lane avenue has its own index after the original private styles.
+ const publicStyle=movement.roadStyles[0],publicStyleIndex=unitPathState.roadStyles.length;movement.roadStyles=[...unitPathState.roadStyles,publicStyle];for(const profile of movement.pathProfiles)profile.styleIndex=publicStyleIndex;
+ const arrivalOwners={...preparation,...providers,...routing,
+  unitForIndex:index=>index===11?targetUnit:index===7?unit:null,
+  unitReference:index=>[index,19],
+  resolveUnitScene:(reference,definition,instance)=>reference[0]===11&&reference[1]===19&&definition===88&&instance===10?targetScene:providers.resolveUnitScene(reference,definition,instance),
+  unitForReference:reference=>reference[0]===11&&reference[1]===19?targetUnit:providers.unitForReference(reference),
+ };
+ arrivalOwners.enterTarget=(id,target)=>nativeCarEnterTargetUnit(handlerState.records.get(id),id,target,arrivalOwners);
+ Object.assign(publicPlanning,{reservationTarget:routing.reservationTarget,unitForIndex:arrivalOwners.unitForIndex,sinkForIndex:arrivalOwners.sinkForIndex});
+ frame.context.destination={state:movement,providers:arrivalOwners};
+ let destinationFrames=0;
+ while(!(actor.flags&0x400000)){
+  assert.ok(destinationFrames++<20000,'the same worker must reach its registered workplace approach');nativeVehicleStepRoadFrame(frame,delta);
+  assert.equal(counter.amount,1);assert.equal(context.local.get(0xc34ce87f).amount+started.reduce((n,tx)=>n+tx.bins.get(0xc86636f4).amount,0),40);
+ }
+ assert.equal(common.queueIdentity,14);assert.deepEqual(actor.sourceReference,[11,19]);assert.equal(actor.sourceDefinition48,88);assert.equal(actor.sourceInstance54,10);
+ assert.ok(actor.curveSamples[9]>0);assert.ok(actor.field178>=0&&actor.field178<1);assert.equal(actor.reservations[0].key,0);
+ const approachingAt=[...common.position],approachProgress=actor.field178;
+ for(let i=0;i<8;i++){nativeVehicleStepRoadFrame(frame,delta);assert.equal(actor.flags&0x400000,0x400000);assert.equal(counter.amount,1);assert.equal(context.local.get(0xc34ce87f).amount+started.reduce((n,tx)=>n+tx.bins.get(0xc86636f4).amount,0),40);}
+ assert.ok(actor.field178>approachProgress);assert.notDeepEqual(common.position,approachingAt);assert.equal(pool.transactions.size,7);
+ // Source pose sees a consumed old-road marker on this handoff. The actual
+ // zero-to-one retirement pass may draw it, but cannot retire a carried Sim.
+ frame.retirement.attempts=()=>0;frame.retirement.drawIndex=limit=>{assert.equal(limit,1);return 0;};
+ let incomingFrames=0;
+ while(actor.flags&0x400000){assert.ok(incomingFrames++<2000,'the genuine incoming cubic must reach target-unit entry');nativeVehicleStepRoadFrame(frame,delta);assert.equal(counter.amount,1);}
+ assert.equal(actor.flags&0x02000000,0x02000000);assert.equal(actor.target44,0);assert.deepEqual(actor.sourceReference,[11,19]);
+ const targetQueues=unitPathState.sourceStates.get(11).pathRows.flatMap(row=>row.queues),targetRecord=targetQueues.flat().find(row=>row[4]===record.agentId);
+ assert.ok(targetRecord,'the same worker now belongs to the actual workplace private queue');assert.equal(common.queueIdentity,-1,'native road removal clears its public queue identity');
+ assert.equal(pool.transactions.size,7);assert.equal(counter.amount,1);assert.equal(actor.reservations.length,1);
+ assert.equal(context.local.get(0xc34ce87f).amount+started.reduce((n,tx)=>n+tx.bins.get(0xc86636f4).amount,0),40);
+ // Private-unit movement, actual delivery and retirement remain live work,
+ // together with normal-city scheduling/model/render/save ownership.
 });

@@ -15,7 +15,7 @@ function keyArray(properties,key){
  if(!(property.flags&0x10))return null;
  return nativeRoadKeyArray(new Map([[key,property]]),key);
 }
-function booleanProperty(properties,key){
+export function nativeCarBooleanProperty(properties,key){
  if(properties===null)return false;
  if(typeof properties?.get!=='function')throw Error('Original source property container required');
  const property=properties.get(key);if(property===null)return false;
@@ -27,6 +27,7 @@ function booleanProperty(properties,key){
  if(!Number.isInteger(value)||value<0||value>255)throw Error('Original source Boolean byte required');
  return value!==0;
 }
+const booleanProperty=nativeCarBooleanProperty;
 
 // Complete 0071e350. The second Key array is required even though this
 // predicate does not inspect its values. The optional third array selects

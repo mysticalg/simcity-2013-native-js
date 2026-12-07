@@ -7,6 +7,7 @@ import {nativeCarDestinationDistance} from './car-destination-distance.js';
 import {nativeCarRoadObstruction} from './car-road-obstruction.js';
 import {nativeCarReservationNeedsRefresh} from './car-reservation-validation.js';
 import {nativeBeginCarLaneChange} from './car-lane-change.js';
+import {nativeCarTargetHasPath,nativeCarTargetArrivalMode,nativeCarSinkArrivalMode} from './car-destination-mode.js';
 const f=Math.fround,MAX=f(3.4028234663852886e38),finite=n=>Number.isFinite(n)&&Number.isFinite(f(n)),signed=n=>Number.isInteger(n)&&n>=-0x80000000&&n<=0x7fffffff,word=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff,byte=n=>Number.isInteger(n)&&n>=0&&n<=255;
 const call=(p,key,...args)=>{if(typeof p?.[key]!=='function')throw Error('Original road planning consumer required: '+key);return p[key](...args);};
 function truth(p,key,...args){const result=call(p,key,...args);if(typeof result!=='boolean')throw Error('Original road planning Boolean required: '+key);return result;}
@@ -68,13 +69,13 @@ function obstructed(state,actor,common,record,path,direction,laneCount,scratch,l
 function destination(actor,stop,p){
  const key=actor.reservations[0]?.key;if(!word(key))throw Error('Original destination stop requires an acquired reservation');
  const target=call(p,'reservationTarget',key);if(!signed(target?.unitIndex)||!signed(target.sinkIndex))throw Error('Original destination target record required');
- if(truth(p,'targetHasPath',target.unitIndex,target.sinkIndex,true))flags(actor,actor.flags|0x100001);
- else if(truth(p,'targetMode4d0',target))flags(actor,(actor.flags&0xfffffffe)|0x80000);
- else if(truth(p,'targetMode470',target))flags(actor,actor.flags|0x40001);
+ if(p.targetHasPath!==undefined?truth(p,'targetHasPath',target.unitIndex,target.sinkIndex,true):nativeCarTargetHasPath(target.unitIndex,target.sinkIndex,true,p))flags(actor,actor.flags|0x100001);
+ else if(p.targetMode4d0!==undefined?truth(p,'targetMode4d0',target):nativeCarTargetArrivalMode(target,true,p))flags(actor,(actor.flags&0xfffffffe)|0x80000);
+ else if(p.targetMode470!==undefined?truth(p,'targetMode470',target):nativeCarTargetArrivalMode(target,false,p))flags(actor,actor.flags|0x40001);
  else{
   const sink=call(p,'sinkForIndex',target.sinkIndex);
-  if(truth(p,'sinkMode5c0',sink))flags(actor,(actor.flags&0xfffffffe)|0x80000);
-  else if(truth(p,'sinkMode580',sink))flags(actor,actor.flags|0x40001);
+  if(p.sinkMode5c0!==undefined?truth(p,'sinkMode5c0',sink):nativeCarSinkArrivalMode(sink,true))flags(actor,(actor.flags&0xfffffffe)|0x80000);
+  else if(p.sinkMode580!==undefined?truth(p,'sinkMode580',sink):nativeCarSinkArrivalMode(sink,false))flags(actor,actor.flags|0x40001);
   else flags(actor,actor.flags|0x100001);
  }
  flags(actor,actor.flags&0xffffffeb);actor.stopDistance174=stop;

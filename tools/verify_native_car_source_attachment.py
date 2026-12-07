@@ -101,5 +101,18 @@ for source,sink,attached,set_target,commit in itertools.product([-1,4],[-1,3],[F
 spawns=[]
 for resolved,visual,found,position in itertools.product([-1,4],[False,True],[False,True],[[100,200,300],[100,200,301],[1,2,3]]):
  item=dict(resolvedUnit=resolved,visualExists=visual,found=found,position=position,direction=[.25,.5,.75],sentinel=[100,200,300]);setup(item);spawns.append(dict(input=item,expected=execute(0x83cd80,[ID])))
-result=dict(format=1,routines=['0071e350','0083ccc0','0071e530','0071e600','0083cd80','0083cac0'],sourceCodeSha256=code_sha,sourceReadOnlySha256=rdata_sha,unhookedRoutines=['00431bf0','0040b990','0071e530','0071e600','0058ec50'],scope='Complete support/alternate/spawn/source attachment control; actual geometry and visual spawn-point consumer remain explicit. No live city traffic claim.',supportCases=supports,alternateCases=alternate,attachmentCases=attachments,spawnCases=spawns)
+destination_modes=[]
+for exists,kind,null_container in itertools.product([False,True],['missing','wrongType','false','true','arrayFalse','arrayTrue','byte255','flag20'],[False,True]):
+ prop=boolprop(kind)
+ if kind=='byte255':prop=dict(type=1,flags=0,value=255)
+ if kind=='flag20':prop=dict(type=1,flags=32,value=[128])
+ item=dict(unitExists=exists,unitProperties=None if null_container else{str(0xd63733e):prop,str(0xc904c0b):prop},sinkProperties=None if null_container else{str(0xd63733e):prop,str(0xc904c0b):prop})
+ expected={}
+ for name,address,argument in[('targetSpecial',0x71e4d0,TX),('targetStop',0x71e470,TX),('sinkSpecial',0x71e5c0,SINK),('sinkStop',0x71e580,SINK)]:
+  setup(item);w(TX+4,4);out=execute(address,[argument]);expected[name]=dict(result=out['result'],calls=out['calls'])
+ destination_modes.append(dict(input=item,expected=expected))
+target_entries=[]
+for instance,ordinal,attached in itertools.product([-7,0,21],[0,2],[False,True]):
+ item=dict(sourceUnit=4,sinkIndex=3,attached=attached,setTarget=True,commitPose=True,arg4=0,target=instance,kind=0x5dfe4d8c,ordinal=ordinal);setup(item);w(TX+4,4);w(TX+8,ordinal);w(UNIT+0x36c,H+0x12000);w(H+0x12000+ordinal*8,instance);target_entries.append(dict(input=item,expected=execute(0x71e9b0,[ID,TX])))
+result=dict(format=1,routines=['0071e350','0083ccc0','0071e530','0071e600','0083cd80','0083cac0','0071e4d0','0071e470','0071e5c0','0071e580','0071e9b0'],sourceCodeSha256=code_sha,sourceReadOnlySha256=rdata_sha,unhookedRoutines=['00431bf0','0040b990','0071e530','0071e600','0058ec50','0083cac0'],scope='Complete support/alternate/spawn/source attachment, four destination property predicates and target-unit entry. Geometry and visual spawn-point consumers remain explicit; target entry composes actual83cac0. No live city traffic claim.',supportCases=supports,alternateCases=alternate,attachmentCases=attachments,spawnCases=spawns,destinationModeCases=destination_modes,targetEntryCases=target_entries)
 a.out.parent.mkdir(parents=True,exist_ok=True);a.out.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8',newline='\n');print({key:len(value)for key,value in result.items()if key.endswith('Cases')})

@@ -36,10 +36,10 @@ export function nativeVehicleCommitRoadPoses(state) {
     if (record.agentId<0) {result=false;continue;}
     const agent=state.getAgent(record.agentId), common=state.getCommon(record.agentId);
     if (!Number.isInteger(agent?.flags) || agent.flags<0 || agent.flags>0xffffffff ||
-        agent.flags&((1<<10)|(1<<22)) || !finite(agent.angle194) || !finite(agent.stoppedTime) ||
+        !finite(agent.angle194) || !finite(agent.stoppedTime) ||
         !common || !vector(common.position) || !vector(common.direction)) throw Error('Original ordinary-road vehicle pose state required');
-    const entry=(agent.flags&(1<<17))!==0;
-    if(entry&&(!Number.isInteger(state.handlerIdentity)||state.handlerIdentity<0||state.handlerIdentity>0xffffffff||state.handlerIdentity===0xcad37bd0||!finite(agent.field178)))throw Error('Original non-drone entry-curve pose state required');
+    const entry=(agent.flags&((1<<10)|(1<<17)|(1<<22)))!==0;
+    if(entry&&(!Number.isInteger(state.handlerIdentity)||state.handlerIdentity<0||state.handlerIdentity>0xffffffff||state.handlerIdentity===0xcad37bd0||!finite(agent.field178)))throw Error('Original non-drone ordinary-road entry-curve pose state required');
     if (!(agent.flags&2) && f(agent.stoppedTime)<f(state.stoppedTimeLimit)) result=false;
     let {position,direction}=nativeVehicleCurvePoseSample(entry?agent.curve:state.controls,entry?agent.field178:record.nextParameter);
     if(!entry){

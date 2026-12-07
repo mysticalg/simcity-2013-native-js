@@ -3,8 +3,8 @@ import argparse,hashlib,json
 from pathlib import Path
 from dbpf import Package
 from properties import props
-UNIT_FIELDS=['0c907ce5','0c91dba7']
-SINK_FIELDS=['0f111376','0f8f42d1','0f8f86c5','0d96aec4','0e38c23f','0e576bb5','0f692473','10808687','0c907ce5']
+UNIT_FIELDS=['0c907ce5','0c91dba7','0d63733e','0c904c0b']
+SINK_FIELDS=['0f111376','0f8f42d1','0f8f86c5','0d96aec4','0e38c23f','0e576bb5','0f692473','10808687','0c907ce5','0d63733e','0c904c0b']
 ENTRY_FIELDS=['0ff671dc']
 def recover(root,assets,out):
  latest=max((root/'SimCityUserData/EcoGame').glob('SimCity-Scripts_*.package'),key=lambda p:int(p.stem.rsplit('_',1)[1]))
