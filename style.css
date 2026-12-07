@@ -823,3 +823,4 @@ body.native-interface,.native-interface button,.native-interface input,.native-i
 #native-construction-extras{position:absolute;right:12px;bottom:calc(var(--native-hud-height,55px) + 40px);z-index:13;display:flex;gap:12px;align-items:end;font-size:11px;color:#265e94}
 #native-construction-extras #placement-rotation{margin:0}#native-construction-extras #auto-demolish-options{margin:0}#native-construction-extras #auto-demolish-options p{display:none}
 #native-construction-extras button{padding:3px 7px;font-size:11px}
+#game>.native-service-toolbar button[data-inspection-tool] img{width:15px;height:15px}

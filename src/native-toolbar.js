@@ -22,10 +22,15 @@ export function mountOriginalToolbar(menu,{assetUrl,select,editable,menus}){
  const add=(label,target,category,container=menu,icon=category??target)=>{
   const button=document.createElement('button');button.type='button';button.title=label;button.setAttribute('aria-label',label);button.setAttribute('aria-pressed','false');
   button.dataset.tool=target;button.dataset.constructionTool=target;if(category)button.dataset.category=category;
-  nativeIcons(button,label,ORIGINAL_SERVICE_ICONS[icon]);
+  if(target==='inspect'){
+   // InfoButton.js uses this unchanged icn_info PNG. This explicit browser
+   // inspection entry restores access removed with the old generic toolbar.
+   const image=document.createElement('img');image.src=assetUrl('./assets/ui/native-runtime/resources/2f7d0004-00000000-c7d13c9c-cdf0ea9dc502.png');image.alt='';image.draggable=false;image.className='native-icon-normal';button.append(image);button.dataset.inspectionTool='true';button.title='Info / Inspect city (Esc)';
+  }else nativeIcons(button,label,ORIGINAL_SERVICE_ICONS[icon]);
   const caption=document.createElement('span');caption.className='native-service-caption';caption.textContent=label;button.append(caption);
   button.onclick=()=>{if(target!=='inspect'&&!editable())return;select(button.getAttribute('aria-pressed')==='true'?'inspect':target,category);};container.append(button);return button;
  };
+ add('Info / Inspect','inspect');
  add('Roads','road');
  const zoning=document.createElement('div');zoning.className='native-zoning-group';menu.append(zoning);
  const zones=document.createElement('button');zones.type='button';zones.dataset.zoneToggle='true';zones.title='Zones';zones.setAttribute('aria-label','Zones');zones.setAttribute('aria-expanded','false');zones.setAttribute('aria-controls','native-zone-palette');nativeIcons(zones,'Zones',ORIGINAL_SERVICE_ICONS.zones);zoning.append(zones);
