@@ -11,6 +11,12 @@ import {nativeDispatchTransactionQueue} from '../src/deferred-transaction-dispat
 import {nativeStartCoreTransaction} from '../src/core-transaction-start.js';
 import {nativeStartTransportHandler} from '../src/transport-handler-start.js';
 import {nativeConstructCommonAgent,nativeInitializeCarCommonAgent,nativeResetCommonAgent} from '../src/car-common-initialization.js';
+import {nativePrepareStartingCar} from '../src/car-actor-preparation.js';
+import {nativeResetCarActor} from '../src/car-actor-state.js';
+import {nativeCarAdmissionProperties} from '../src/car-admission-properties.js';
+import {nativeCarShapeInputs,nativeInitializeCarShapeTable} from '../src/car-shape-table.js';
+import {nativeUnitPathProperties,nativeBuildUnitPathGraph} from '../src/unit-path-loader.js';
+import {nativeCarAttachToSource} from '../src/car-source-attachment.js';
 const bytes=p=>readFileSync(new URL('../'+p,import.meta.url)),json=p=>JSON.parse(bytes(p));
 const registration=json('assets/rules/worker-registrations.json'),completion=json('assets/rules/home-completion.json'),initial=json('assets/rules/resource-init.json');
 const worker=json('tests/fixtures/native-worker-departure.json'),definitions={format:1,transports:{'66b91bdf':worker.prototype}};
@@ -53,19 +59,49 @@ test('native home completion and workplace registration supply a combined worker
  assert.equal(result.ok,true,JSON.stringify(result));assert.equal(result.applied,7);assert.equal(result.transactions.length,7);
  assert.equal(context.local.get(0xc34ce87f).amount,33);assert.equal(global.get(0xb1731656).amount,0);
  assert.equal(result.transactions.reduce((n,tx)=>n+tx.bins.get(0xc86636f4).amount,0)+context.local.get(0xc34ce87f).amount,40);
- const started=[],defaults={position:[-9,-9,-9],direction:[0,0,1]},handlerState={records:new Map(),initialized:[],active:[]};
+ const started=[],defaults={position:[-9,-9,-9],direction:[0,0,1]},handlerState={records:new Map(),initialized:[],active:[],entries:[{count:0,ids:[]}]};
  const sinkTypes=new Map(worker.rules['751b1a2c'].transports.map((row,index)=>[row.sink,index]));
+ const actorSource=json('tests/fixtures/native-car-actor-state.json').cases[0],actors=new Map(),visualRegistrations=new Map(),sinkNotifications=new Map();
+ const propertySource=json('assets/traffic/car-admission-properties.json'),shapeInputs=nativeCarShapeInputs(json('assets/rules/car-shape-properties.json'),['40e0c600:66b91bdf']);
+ const shapes=nativeInitializeCarShapeTable({shapes:[]},1,shapeInputs.globalProperties,shapeInputs);
+ const source=json('assets/traffic/unit-paths.json'),asset=source.assets[homeAsset],keys=Object.keys(source.pathDefinitions),registry=new Map(keys.map((key,index)=>[parseInt(key,16),index])),typeFor=key=>registry.get(key)??-1;
+ const paths=nativeUnitPathProperties(source,asset.visualResource),admission=nativeCarAdmissionProperties(propertySource,'units',homeAsset,'visualResource');
+ const unit={definitionId:77,instance2ac:9,flags204:0,properties:{get:key=>[0x0c907ce5,0x0c91dba7].includes(key)?admission.get(key):paths.get(key)},frame:{flags:2,scale:1,position:[100,-200,5],axes:[0,1,0,-1,0,0,0,0,1]},spawnPoints:new Map()};
+ const scene=nativeBuildUnitPathGraph(paths,0xf44f784a,typeFor),carType=typeFor(0x03106c2e),laneDefinition=source.pathDefinitions['03106c2e'].properties;
+ const unitPathState={identity30:0x54abdf8c,defaultConnectionType:carType,leftHandTraffic:false,roadRandom:{word:7},roadStyles:keys.map(()=>({laneCount:0,width:0,offset:0})),sourceStates:new Map(),waitingUpdates:[]};
+ unitPathState.roadStyles[carType]={laneCount:laneDefinition['0bd81a2e'].value[0],width:laneDefinition['0bd81a2f'].value[0],offset:laneDefinition['0bd81a31'].value[0]};
+ const reference=slot=>{const tx=pool.transactions.get(slot);return tx?{slot,stamp:tx.stamp}:null;},resolve=ref=>ref&&pool.transactions.get(ref.slot)?.stamp===ref.stamp?ref.slot:-1;
+ const preparation={
+  transactionUnit:(id,offset)=>{assert.equal(offset,8);assert.equal(pool.transactions.get(id).sourceUnit,7);return unit;},
+  entryProperties:()=>nativeCarAdmissionProperties(propertySource,'entries','40e0c600:66b91bdf','simulation'),
+  resolveEntry(){throw Error('No appearance override for this explicit unit flag state');},
+  setSceneEntry(id,entry){const value=visualRegistrations.get(id)??{};value.entry=entry;visualRegistrations.set(id,value);},
+  getActor:id=>actors.get(id),contextForSink(){throw Error('Fresh actor has no reservations');},reservationCounter(){throw Error('Fresh actor has no reservations');},notifyRouteChange(){throw Error('Fresh actor has no reservations');},
+  transactionReference:reference,resolveTransactionReference:resolve,getBaseActor:id=>actors.get(id),resetBaseActor:actor=>nativeResetCarActor(actor,actorSource.defaults),shapeForEntry:entry=>shapes[entry],
+  sinkForIndex:index=>{const identity=[...sinkTypes.keys()][index];return {identity,properties:nativeCarAdmissionProperties(propertySource,'sinks',identity.toString(16).padStart(8,'0'),'visual')};},
+  transactionForId(){throw Error('Original W1 sink has no carried-budget Key');},resourceIdentity(){throw Error('Original W1 sink has no carried-budget Key');},
+  registerVisual(id,entry,sink){visualRegistrations.set(id,{entry,sink});},notifySink(id,sink){sinkNotifications.set(id,sink);},
+  transactionUnitIndex:(id,offset)=>{assert.equal(offset,16);return pool.transactions.get(id).sourceUnit;},visualUnitForIndex:index=>index===7?unit:null,
+  consumeSpawnPose(value,sink){assert.equal(value,unit);return value.spawnPoints.get(sink)?.shift()??null;},
+ };
  const core={busy:0,observers:[],handlers:[(id,tx)=>{
+  const actor=structuredClone(actorSource.initial);actor.reservations=[];actors.set(id,actor);
   handlerState.records.set(id,nativeConstructCommonAgent(defaults));
   nativeStartTransportHandler(handlerState,id,tx,{
    initializeCommon:(slot,transaction)=>nativeInitializeCarCommonAgent(handlerState,slot,transaction,{rule:worker.rules[tx.rule],definitionForEntry:()=>({maxSpeed:12,speedVariance:2}),sinkIndex:key=>sinkTypes.get(key)??-1,
     transactionReference:slot=>{const handle=pool.generations.handleAt(slot);return handle?{slot,stamp:parseInt(handle.slice(0,8),16)}:null;},
     resolveTransactionReference:ref=>ref&&pool.transactions.get(ref.slot)?.stamp===ref.stamp?ref.slot:-1}),
    resetCommon:slot=>nativeResetCommonAgent(handlerState,slot,defaults),requestRemoval:()=>{throw Error('All explicit startup inputs are available');},
-   // The original derived route/scene preparation remains the explicit boundary.
-   prepare:slot=>started.push(pool.transactions.get(slot))});
+   prepare:slot=>{nativePrepareStartingCar(handlerState,handlerState.records.get(slot),slot,preparation);started.push(pool.transactions.get(slot));}});
  }]};
  nativeDispatchTransactionQueue(pool.queue,{transactionStamp:id=>pool.transactions.get(id)?.stamp,unitStamp:()=>{throw Error('Worker startup does not inspect target-unit lifetime');},dispatch:[id=>nativeStartCoreTransaction(core,id,pool.transactions.get(id),{resolveHandler:key=>key===0x54abdf8c?0:-1}),...Array.from({length:3},()=>()=>{throw Error('Unexpected worker startup dispatch kind');})]});
  assert.deepEqual(started.map(tx=>tx.id),result.transactions.map(tx=>tx.id));assert.deepEqual(handlerState.active,started.map(tx=>tx.id));assert.equal(core.busy,0);assert.equal(pool.queue.length,0);assert.equal(pool.transactions.size,7,'startup does not retire carried workers');
  for(const common of handlerState.records.values()){assert.equal(common.sinkIndex,0);assert.equal(common.entryIndex,0);assert.equal(common.elapsed,0);assert.deepEqual(common.position,[11,22,33]);assert.equal(common.candidates.length,4);}
+ assert.equal(visualRegistrations.size,7);assert.equal(sinkNotifications.size,7);assert.equal(handlerState.entries[0].count,0,'no optional visual point was consumed in this controlled owner state');
+ const providers={...preparation,unitPathState,unitForIndex:index=>index===7?unit:null,unitReference:()=>[7,19],resolveUnitScene:(reference,definition,instance)=>reference[0]===7&&reference[1]===19&&definition===77&&instance===9?scene:null,connectionTypeForKey:typeFor,getCommon:id=>handlerState.records.get(id),unitForReference:reference=>reference[0]===7&&reference[1]===19?unit:null};
+ for(const tx of started){assert.equal(nativeCarAttachToSource(handlerState.records.get(tx.id),tx.id,7,-1,1,true,true,providers),true);assert.equal(actors.get(tx.id).flag5c,1,'original W1 visual-sink Boolean reached the actor');}
+ const sourceState=unitPathState.sourceStates.get(7),queue=sourceState.pathRows[0].queues[1];
+ assert.equal(queue.length,1);assert.equal(sourceState.waiting.length,6);assert.deepEqual(new Set([queue[0][4],...sourceState.waiting]),new Set(started.map(tx=>tx.id)));
+ assert.ok(handlerState.records.get(queue[0][4]).position[0]>77);for(const id of sourceState.waiting)assert.deepEqual(handlerState.records.get(id).position,[0,0,-100000]);
+ assert.equal(context.local.get(0xc34ce87f).amount+started.reduce((n,tx)=>n+tx.bins.get(0xc86636f4).amount,0),40,'preparation, source admission and waiting preserve carried Sims');
 });

@@ -1,0 +1,8068 @@
+{
+  "format": 1,
+  "routine": "00725790",
+  "routeReset": "006b6b40",
+  "startingRoutine": "00727530",
+  "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+  "sourceReadOnlySha256": "b2fef977d2d5fdbefd0ec14fd43bef62d0546c409e148de6e63c97efbc495ceb",
+  "scope": "Complete reset with unchanged route-reset control; explicit initialized default globals and route-release consumers. Complete starting-car preparation control with virtual actor preparation and optional spawn consumers supplied. Not a live city or journey.",
+  "cases": [
+    {
+      "initial": {
+        "attribute34": -25.5,
+        "attribute38": -25.0,
+        "inverse38": -24.5,
+        "currentSpeed": 11.5,
+        "targetSpeed": 12.0,
+        "field164": 12.5,
+        "speedChange": 13.0,
+        "field16c": 13.5,
+        "field170": 14.0,
+        "stopDistance174": 14.5,
+        "field178": 15.0,
+        "field17c": 15.5,
+        "stopCountdown": 16.0,
+        "stoppedTime": 16.5,
+        "field188": 17.0,
+        "field18c": 17.5,
+        "field190": 18.0,
+        "field194": 18.5,
+        "field198": 19.0,
+        "laneBias": 19.5,
+        "field1a0": 20.0,
+        "field1a4": 20.5,
+        "field1a8": 21.0,
+        "field1ac": 21.5,
+        "field1b0": 22.0,
+        "field1b4": 22.5,
+        "field1b8": 23.0,
+        "field1bc": 23.5,
+        "target44": 287454088,
+        "sourceDefinition48": 287454092,
+        "sourceInstance54": 287454104,
+        "field58": 287454108,
+        "backupEntry60": 287454116,
+        "field1c0": 287454468,
+        "resourceBudget": 287454472,
+        "flags": 287454084,
+        "sourceReference": [
+          287454096,
+          287454100
+        ],
+        "flag5c": 160,
+        "controlByte": 24,
+        "field1d3": 17,
+        "laneBytes": [
+          20,
+          53,
+          34
+        ],
+        "routeState": {
+          "words": [
+            4294967295,
+            287454124,
+            287454128,
+            287454132,
+            287454136,
+            287454140,
+            287454144,
+            287454148,
+            287454152,
+            287454156,
+            287454160,
+            287454164,
+            287454168,
+            287454172
+          ]
+        },
+        "rows": [
+          [
+            -7,
+            0,
+            0
+          ],
+          [
+            -4,
+            17,
+            23
+          ],
+          [
+            -1,
+            34,
+            46
+          ],
+          [
+            2,
+            51,
+            69
+          ],
+          [
+            5,
+            68,
+            92
+          ],
+          [
+            8,
+            85,
+            115
+          ],
+          [
+            11,
+            102,
+            138
+          ],
+          [
+            14,
+            119,
+            161
+          ],
+          [
+            17,
+            136,
+            184
+          ],
+          [
+            20,
+            153,
+            207
+          ],
+          [
+            23,
+            170,
+            230
+          ],
+          [
+            26,
+            187,
+            253
+          ]
+        ],
+        "curve": [
+          [
+            0.0,
+            0.25,
+            0.5
+          ],
+          [
+            0.75,
+            1.0,
+            1.25
+          ],
+          [
+            1.5,
+            1.75,
+            2.0
+          ],
+          [
+            2.25,
+            2.5,
+            2.75
+          ]
+        ],
+        "reservations": [],
+        "field1c8": 13580,
+        "field1ca": 4386,
+        "connectionType1cc": 13584,
+        "field1ce": 4386
+      },
+      "defaults": {
+        "sourceReference": [
+          4294967293,
+          7
+        ],
+        "routeOrigin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "attribute34": 0.0,
+        "attribute38": 0.0,
+        "inverse38": -24.5,
+        "currentSpeed": 0.0,
+        "targetSpeed": 0.0,
+        "field164": 0.0,
+        "speedChange": 0.0,
+        "field16c": 0.0,
+        "field170": 0.0,
+        "stopDistance174": 0.0,
+        "field178": 0.0,
+        "field17c": 0.0,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "field188": 3.4028234663852886e+38,
+        "field18c": 3.4028234663852886e+38,
+        "field190": 3.4028234663852886e+38,
+        "field194": 0.0,
+        "field198": 0.0,
+        "laneBias": 0.5,
+        "field1a0": -1.0,
+        "field1a4": 0.0,
+        "field1a8": 0.0,
+        "field1ac": 0.0,
+        "field1b0": 0.0,
+        "field1b4": 0.0,
+        "field1b8": 0.0,
+        "field1bc": 1.0,
+        "target44": -1,
+        "sourceDefinition48": -1,
+        "sourceInstance54": -1,
+        "field58": 0,
+        "backupEntry60": -1,
+        "field1c0": -1,
+        "resourceBudget": 1,
+        "flags": 0,
+        "sourceReference": [
+          4294967293,
+          7
+        ],
+        "flag5c": 0,
+        "controlByte": 8,
+        "field1d3": 0,
+        "laneBytes": [
+          0,
+          0,
+          0
+        ],
+        "routeState": {
+          "words": [
+            4294967295,
+            0,
+            0,
+            0,
+            0,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "rows": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            -1,
+            17,
+            23
+          ],
+          [
+            -1,
+            34,
+            46
+          ],
+          [
+            -1,
+            51,
+            69
+          ],
+          [
+            -1,
+            68,
+            92
+          ],
+          [
+            -1,
+            85,
+            115
+          ],
+          [
+            -1,
+            102,
+            138
+          ],
+          [
+            -1,
+            119,
+            161
+          ],
+          [
+            -1,
+            136,
+            184
+          ],
+          [
+            -1,
+            153,
+            207
+          ],
+          [
+            -1,
+            170,
+            230
+          ],
+          [
+            -1,
+            187,
+            253
+          ]
+        ],
+        "curve": [
+          [
+            0.0,
+            0.25,
+            0.5
+          ],
+          [
+            0.75,
+            1.0,
+            1.25
+          ],
+          [
+            1.5,
+            1.75,
+            2.0
+          ],
+          [
+            2.25,
+            2.5,
+            2.75
+          ]
+        ],
+        "reservations": [],
+        "field1c8": -1,
+        "field1ca": -1,
+        "connectionType1cc": 0,
+        "field1ce": 0
+      },
+      "calls": []
+    },
+    {
+      "initial": {
+        "attribute34": -24.5,
+        "attribute38": -24.0,
+        "inverse38": -23.5,
+        "currentSpeed": 12.5,
+        "targetSpeed": 13.0,
+        "field164": 13.5,
+        "speedChange": 14.0,
+        "field16c": 14.5,
+        "field170": 15.0,
+        "stopDistance174": 15.5,
+        "field178": 16.0,
+        "field17c": 16.5,
+        "stopCountdown": 17.0,
+        "stoppedTime": 17.5,
+        "field188": 18.0,
+        "field18c": 18.5,
+        "field190": 19.0,
+        "field194": 19.5,
+        "field198": 20.0,
+        "laneBias": 20.5,
+        "field1a0": 21.0,
+        "field1a4": 21.5,
+        "field1a8": 22.0,
+        "field1ac": 22.5,
+        "field1b0": 23.0,
+        "field1b4": 23.5,
+        "field1b8": 24.0,
+        "field1bc": 24.5,
+        "target44": 287454088,
+        "sourceDefinition48": 287454092,
+        "sourceInstance54": 287454104,
+        "field58": 287454108,
+        "backupEntry60": 287454116,
+        "field1c0": 287454468,
+        "resourceBudget": 287454472,
+        "flags": 287454084,
+        "sourceReference": [
+          287454096,
+          287454100
+        ],
+        "flag5c": 160,
+        "controlByte": 24,
+        "field1d3": 17,
+        "laneBytes": [
+          20,
+          53,
+          34
+        ],
+        "routeState": {
+          "words": [
+            4294967295,
+            287454124,
+            287454128,
+            287454132,
+            287454136,
+            287454140,
+            287454144,
+            287454148,
+            287454152,
+            287454156,
+            287454160,
+            287454164,
+            287454168,
+            287454172
+          ]
+        },
+        "rows": [
+          [
+            -7,
+            1,
+            1
+          ],
+          [
+            -4,
+            18,
+            24
+          ],
+          [
+            -1,
+            35,
+            47
+          ],
+          [
+            2,
+            52,
+            70
+          ],
+          [
+            5,
+            69,
+            93
+          ],
+          [
+            8,
+            86,
+            116
+          ],
+          [
+            11,
+            103,
+            139
+          ],
+          [
+            14,
+            120,
+            162
+          ],
+          [
+            17,
+            137,
+            185
+          ],
+          [
+            20,
+            154,
+            208
+          ],
+          [
+            23,
+            171,
+            231
+          ],
+          [
+            26,
+            188,
+            254
+          ]
+        ],
+        "curve": [
+          [
+            -0.25,
+            0.0,
+            0.25
+          ],
+          [
+            0.5,
+            0.75,
+            1.0
+          ],
+          [
+            1.25,
+            1.5,
+            1.75
+          ],
+          [
+            2.0,
+            2.25,
+            2.5
+          ]
+        ],
+        "reservations": [],
+        "field1c8": 13580,
+        "field1ca": 4386,
+        "connectionType1cc": 13584,
+        "field1ce": 4386
+      },
+      "defaults": {
+        "sourceReference": [
+          4294967293,
+          8
+        ],
+        "routeOrigin": [
+          1,
+          -2.25,
+          3.5
+        ]
+      },
+      "expected": {
+        "attribute34": 0.0,
+        "attribute38": 0.0,
+        "inverse38": -23.5,
+        "currentSpeed": 0.0,
+        "targetSpeed": 0.0,
+        "field164": 0.0,
+        "speedChange": 0.0,
+        "field16c": 0.0,
+        "field170": 0.0,
+        "stopDistance174": 0.0,
+        "field178": 0.0,
+        "field17c": 0.0,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "field188": 3.4028234663852886e+38,
+        "field18c": 3.4028234663852886e+38,
+        "field190": 3.4028234663852886e+38,
+        "field194": 0.0,
+        "field198": 0.0,
+        "laneBias": 0.5,
+        "field1a0": -1.0,
+        "field1a4": 0.0,
+        "field1a8": 0.0,
+        "field1ac": 0.0,
+        "field1b0": 0.0,
+        "field1b4": 0.0,
+        "field1b8": 0.0,
+        "field1bc": 1.0,
+        "target44": -1,
+        "sourceDefinition48": -1,
+        "sourceInstance54": -1,
+        "field58": 0,
+        "backupEntry60": -1,
+        "field1c0": -1,
+        "resourceBudget": 1,
+        "flags": 0,
+        "sourceReference": [
+          4294967293,
+          8
+        ],
+        "flag5c": 0,
+        "controlByte": 8,
+        "field1d3": 0,
+        "laneBytes": [
+          0,
+          0,
+          0
+        ],
+        "routeState": {
+          "words": [
+            4294967295,
+            0,
+            0,
+            0,
+            0,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            0,
+            0,
+            1065353216,
+            3222274048,
+            1080033280
+          ]
+        },
+        "rows": [
+          [
+            -1,
+            1,
+            1
+          ],
+          [
+            -1,
+            18,
+            24
+          ],
+          [
+            -1,
+            35,
+            47
+          ],
+          [
+            -1,
+            52,
+            70
+          ],
+          [
+            -1,
+            69,
+            93
+          ],
+          [
+            -1,
+            86,
+            116
+          ],
+          [
+            -1,
+            103,
+            139
+          ],
+          [
+            -1,
+            120,
+            162
+          ],
+          [
+            -1,
+            137,
+            185
+          ],
+          [
+            -1,
+            154,
+            208
+          ],
+          [
+            -1,
+            171,
+            231
+          ],
+          [
+            -1,
+            188,
+            254
+          ]
+        ],
+        "curve": [
+          [
+            -0.25,
+            0.0,
+            0.25
+          ],
+          [
+            0.5,
+            0.75,
+            1.0
+          ],
+          [
+            1.25,
+            1.5,
+            1.75
+          ],
+          [
+            2.0,
+            2.25,
+            2.5
+          ]
+        ],
+        "reservations": [],
+        "field1c8": -1,
+        "field1ca": -1,
+        "connectionType1cc": 0,
+        "field1ce": 0
+      },
+      "calls": []
+    },
+    {
+      "initial": {
+        "attribute34": -23.5,
+        "attribute38": -23.0,
+        "inverse38": -22.5,
+        "currentSpeed": 13.5,
+        "targetSpeed": 14.0,
+        "field164": 14.5,
+        "speedChange": 15.0,
+        "field16c": 15.5,
+        "field170": 16.0,
+        "stopDistance174": 16.5,
+        "field178": 17.0,
+        "field17c": 17.5,
+        "stopCountdown": 18.0,
+        "stoppedTime": 18.5,
+        "field188": 19.0,
+        "field18c": 19.5,
+        "field190": 20.0,
+        "field194": 20.5,
+        "field198": 21.0,
+        "laneBias": 21.5,
+        "field1a0": 22.0,
+        "field1a4": 22.5,
+        "field1a8": 23.0,
+        "field1ac": 23.5,
+        "field1b0": 24.0,
+        "field1b4": 24.5,
+        "field1b8": 25.0,
+        "field1bc": 25.5,
+        "target44": 287454088,
+        "sourceDefinition48": 287454092,
+        "sourceInstance54": 287454104,
+        "field58": 287454108,
+        "backupEntry60": 287454116,
+        "field1c0": 287454468,
+        "resourceBudget": 287454472,
+        "flags": 287454084,
+        "sourceReference": [
+          287454096,
+          287454100
+        ],
+        "flag5c": 160,
+        "controlByte": 24,
+        "field1d3": 17,
+        "laneBytes": [
+          20,
+          53,
+          34
+        ],
+        "routeState": {
+          "words": [
+            4294967295,
+            287454124,
+            287454128,
+            287454132,
+            287454136,
+            287454140,
+            287454144,
+            287454148,
+            287454152,
+            287454156,
+            287454160,
+            287454164,
+            287454168,
+            287454172
+          ]
+        },
+        "rows": [
+          [
+            -7,
+            2,
+            2
+          ],
+          [
+            -4,
+            19,
+            25
+          ],
+          [
+            -1,
+            36,
+            48
+          ],
+          [
+            2,
+            53,
+            71
+          ],
+          [
+            5,
+            70,
+            94
+          ],
+          [
+            8,
+            87,
+            117
+          ],
+          [
+            11,
+            104,
+            140
+          ],
+          [
+            14,
+            121,
+            163
+          ],
+          [
+            17,
+            138,
+            186
+          ],
+          [
+            20,
+            155,
+            209
+          ],
+          [
+            23,
+            172,
+            232
+          ],
+          [
+            26,
+            189,
+            255
+          ]
+        ],
+        "curve": [
+          [
+            -0.5,
+            -0.25,
+            0.0
+          ],
+          [
+            0.25,
+            0.5,
+            0.75
+          ],
+          [
+            1.0,
+            1.25,
+            1.5
+          ],
+          [
+            1.75,
+            2.0,
+            2.25
+          ]
+        ],
+        "reservations": [],
+        "field1c8": 13580,
+        "field1ca": 4386,
+        "connectionType1cc": 13584,
+        "field1ce": 4386
+      },
+      "defaults": {
+        "sourceReference": [
+          4294967293,
+          9
+        ],
+        "routeOrigin": [
+          -100,
+          200,
+          -0.125
+        ]
+      },
+      "expected": {
+        "attribute34": 0.0,
+        "attribute38": 0.0,
+        "inverse38": -22.5,
+        "currentSpeed": 0.0,
+        "targetSpeed": 0.0,
+        "field164": 0.0,
+        "speedChange": 0.0,
+        "field16c": 0.0,
+        "field170": 0.0,
+        "stopDistance174": 0.0,
+        "field178": 0.0,
+        "field17c": 0.0,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "field188": 3.4028234663852886e+38,
+        "field18c": 3.4028234663852886e+38,
+        "field190": 3.4028234663852886e+38,
+        "field194": 0.0,
+        "field198": 0.0,
+        "laneBias": 0.5,
+        "field1a0": -1.0,
+        "field1a4": 0.0,
+        "field1a8": 0.0,
+        "field1ac": 0.0,
+        "field1b0": 0.0,
+        "field1b4": 0.0,
+        "field1b8": 0.0,
+        "field1bc": 1.0,
+        "target44": -1,
+        "sourceDefinition48": -1,
+        "sourceInstance54": -1,
+        "field58": 0,
+        "backupEntry60": -1,
+        "field1c0": -1,
+        "resourceBudget": 1,
+        "flags": 0,
+        "sourceReference": [
+          4294967293,
+          9
+        ],
+        "flag5c": 0,
+        "controlByte": 8,
+        "field1d3": 0,
+        "laneBytes": [
+          0,
+          0,
+          0
+        ],
+        "routeState": {
+          "words": [
+            4294967295,
+            0,
+            0,
+            0,
+            0,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            0,
+            0,
+            3267887104,
+            1128792064,
+            3187671040
+          ]
+        },
+        "rows": [
+          [
+            -1,
+            2,
+            2
+          ],
+          [
+            -1,
+            19,
+            25
+          ],
+          [
+            -1,
+            36,
+            48
+          ],
+          [
+            -1,
+            53,
+            71
+          ],
+          [
+            -1,
+            70,
+            94
+          ],
+          [
+            -1,
+            87,
+            117
+          ],
+          [
+            -1,
+            104,
+            140
+          ],
+          [
+            -1,
+            121,
+            163
+          ],
+          [
+            -1,
+            138,
+            186
+          ],
+          [
+            -1,
+            155,
+            209
+          ],
+          [
+            -1,
+            172,
+            232
+          ],
+          [
+            -1,
+            189,
+            255
+          ]
+        ],
+        "curve": [
+          [
+            -0.5,
+            -0.25,
+            0.0
+          ],
+          [
+            0.25,
+            0.5,
+            0.75
+          ],
+          [
+            1.0,
+            1.25,
+            1.5
+          ],
+          [
+            1.75,
+            2.0,
+            2.25
+          ]
+        ],
+        "reservations": [],
+        "field1c8": -1,
+        "field1ca": -1,
+        "connectionType1cc": 0,
+        "field1ce": 0
+      },
+      "calls": []
+    },
+    {
+      "initial": {
+        "attribute34": -22.5,
+        "attribute38": -22.0,
+        "inverse38": -21.5,
+        "currentSpeed": 14.5,
+        "targetSpeed": 15.0,
+        "field164": 15.5,
+        "speedChange": 16.0,
+        "field16c": 16.5,
+        "field170": 17.0,
+        "stopDistance174": 17.5,
+        "field178": 18.0,
+        "field17c": 18.5,
+        "stopCountdown": 19.0,
+        "stoppedTime": 19.5,
+        "field188": 20.0,
+        "field18c": 20.5,
+        "field190": 21.0,
+        "field194": 21.5,
+        "field198": 22.0,
+        "laneBias": 22.5,
+        "field1a0": 23.0,
+        "field1a4": 23.5,
+        "field1a8": 24.0,
+        "field1ac": 24.5,
+        "field1b0": 25.0,
+        "field1b4": 25.5,
+        "field1b8": 26.0,
+        "field1bc": 26.5,
+        "target44": 287454088,
+        "sourceDefinition48": 287454092,
+        "sourceInstance54": 287454104,
+        "field58": 287454108,
+        "backupEntry60": 287454116,
+        "field1c0": 287454468,
+        "resourceBudget": 287454472,
+        "flags": 287454084,
+        "sourceReference": [
+          287454096,
+          287454100
+        ],
+        "flag5c": 160,
+        "controlByte": 24,
+        "field1d3": 17,
+        "laneBytes": [
+          20,
+          53,
+          34
+        ],
+        "routeState": {
+          "words": [
+            4294967295,
+            287454124,
+            287454128,
+            287454132,
+            287454136,
+            287454140,
+            287454144,
+            287454148,
+            287454152,
+            287454156,
+            287454160,
+            287454164,
+            287454168,
+            287454172
+          ]
+        },
+        "rows": [
+          [
+            -7,
+            3,
+            3
+          ],
+          [
+            -4,
+            20,
+            26
+          ],
+          [
+            -1,
+            37,
+            49
+          ],
+          [
+            2,
+            54,
+            72
+          ],
+          [
+            5,
+            71,
+            95
+          ],
+          [
+            8,
+            88,
+            118
+          ],
+          [
+            11,
+            105,
+            141
+          ],
+          [
+            14,
+            122,
+            164
+          ],
+          [
+            17,
+            139,
+            187
+          ],
+          [
+            20,
+            156,
+            210
+          ],
+          [
+            23,
+            173,
+            233
+          ],
+          [
+            26,
+            190,
+            0
+          ]
+        ],
+        "curve": [
+          [
+            -0.75,
+            -0.5,
+            -0.25
+          ],
+          [
+            0.0,
+            0.25,
+            0.5
+          ],
+          [
+            0.75,
+            1.0,
+            1.25
+          ],
+          [
+            1.5,
+            1.75,
+            2.0
+          ]
+        ],
+        "reservations": [
+          {
+            "key": 3,
+            "encodedPath": 1,
+            "amount": 4
+          }
+        ],
+        "field1c8": 13580,
+        "field1ca": 4386,
+        "connectionType1cc": 13584,
+        "field1ce": 4386
+      },
+      "defaults": {
+        "sourceReference": [
+          4294967293,
+          10
+        ],
+        "routeOrigin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "attribute34": 0.0,
+        "attribute38": 0.0,
+        "inverse38": -21.5,
+        "currentSpeed": 0.0,
+        "targetSpeed": 0.0,
+        "field164": 0.0,
+        "speedChange": 0.0,
+        "field16c": 0.0,
+        "field170": 0.0,
+        "stopDistance174": 0.0,
+        "field178": 0.0,
+        "field17c": 0.0,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "field188": 3.4028234663852886e+38,
+        "field18c": 3.4028234663852886e+38,
+        "field190": 3.4028234663852886e+38,
+        "field194": 0.0,
+        "field198": 0.0,
+        "laneBias": 0.5,
+        "field1a0": -1.0,
+        "field1a4": 0.0,
+        "field1a8": 0.0,
+        "field1ac": 0.0,
+        "field1b0": 0.0,
+        "field1b4": 0.0,
+        "field1b8": 0.0,
+        "field1bc": 1.0,
+        "target44": -1,
+        "sourceDefinition48": -1,
+        "sourceInstance54": -1,
+        "field58": 0,
+        "backupEntry60": -1,
+        "field1c0": -1,
+        "resourceBudget": 1,
+        "flags": 0,
+        "sourceReference": [
+          4294967293,
+          10
+        ],
+        "flag5c": 0,
+        "controlByte": 8,
+        "field1d3": 0,
+        "laneBytes": [
+          0,
+          0,
+          0
+        ],
+        "routeState": {
+          "words": [
+            4294967295,
+            0,
+            0,
+            0,
+            0,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "rows": [
+          [
+            -1,
+            3,
+            3
+          ],
+          [
+            -1,
+            20,
+            26
+          ],
+          [
+            -1,
+            37,
+            49
+          ],
+          [
+            -1,
+            54,
+            72
+          ],
+          [
+            -1,
+            71,
+            95
+          ],
+          [
+            -1,
+            88,
+            118
+          ],
+          [
+            -1,
+            105,
+            141
+          ],
+          [
+            -1,
+            122,
+            164
+          ],
+          [
+            -1,
+            139,
+            187
+          ],
+          [
+            -1,
+            156,
+            210
+          ],
+          [
+            -1,
+            173,
+            233
+          ],
+          [
+            -1,
+            190,
+            0
+          ]
+        ],
+        "curve": [
+          [
+            -0.75,
+            -0.5,
+            -0.25
+          ],
+          [
+            0.0,
+            0.25,
+            0.5
+          ],
+          [
+            0.75,
+            1.0,
+            1.25
+          ],
+          [
+            1.5,
+            1.75,
+            2.0
+          ]
+        ],
+        "reservations": [],
+        "field1c8": -1,
+        "field1ca": -1,
+        "connectionType1cc": 0,
+        "field1ce": 0
+      },
+      "calls": []
+    },
+    {
+      "initial": {
+        "attribute34": -21.5,
+        "attribute38": -21.0,
+        "inverse38": -20.5,
+        "currentSpeed": 15.5,
+        "targetSpeed": 16.0,
+        "field164": 16.5,
+        "speedChange": 17.0,
+        "field16c": 17.5,
+        "field170": 18.0,
+        "stopDistance174": 18.5,
+        "field178": 19.0,
+        "field17c": 19.5,
+        "stopCountdown": 20.0,
+        "stoppedTime": 20.5,
+        "field188": 21.0,
+        "field18c": 21.5,
+        "field190": 22.0,
+        "field194": 22.5,
+        "field198": 23.0,
+        "laneBias": 23.5,
+        "field1a0": 24.0,
+        "field1a4": 24.5,
+        "field1a8": 25.0,
+        "field1ac": 25.5,
+        "field1b0": 26.0,
+        "field1b4": 26.5,
+        "field1b8": 27.0,
+        "field1bc": 27.5,
+        "target44": 287454088,
+        "sourceDefinition48": 287454092,
+        "sourceInstance54": 287454104,
+        "field58": 287454108,
+        "backupEntry60": 287454116,
+        "field1c0": 287454468,
+        "resourceBudget": 287454472,
+        "flags": 287454084,
+        "sourceReference": [
+          287454096,
+          287454100
+        ],
+        "flag5c": 160,
+        "controlByte": 24,
+        "field1d3": 17,
+        "laneBytes": [
+          20,
+          53,
+          34
+        ],
+        "routeState": {
+          "words": [
+            4294967295,
+            287454124,
+            287454128,
+            287454132,
+            287454136,
+            287454140,
+            287454144,
+            287454148,
+            287454152,
+            287454156,
+            287454160,
+            287454164,
+            287454168,
+            287454172
+          ]
+        },
+        "rows": [
+          [
+            -7,
+            4,
+            4
+          ],
+          [
+            -4,
+            21,
+            27
+          ],
+          [
+            -1,
+            38,
+            50
+          ],
+          [
+            2,
+            55,
+            73
+          ],
+          [
+            5,
+            72,
+            96
+          ],
+          [
+            8,
+            89,
+            119
+          ],
+          [
+            11,
+            106,
+            142
+          ],
+          [
+            14,
+            123,
+            165
+          ],
+          [
+            17,
+            140,
+            188
+          ],
+          [
+            20,
+            157,
+            211
+          ],
+          [
+            23,
+            174,
+            234
+          ],
+          [
+            26,
+            191,
+            1
+          ]
+        ],
+        "curve": [
+          [
+            -1.0,
+            -0.75,
+            -0.5
+          ],
+          [
+            -0.25,
+            0.0,
+            0.25
+          ],
+          [
+            0.5,
+            0.75,
+            1.0
+          ],
+          [
+            1.25,
+            1.5,
+            1.75
+          ]
+        ],
+        "reservations": [
+          {
+            "key": 3,
+            "encodedPath": 1,
+            "amount": 4
+          }
+        ],
+        "field1c8": 13580,
+        "field1ca": 4386,
+        "connectionType1cc": 13584,
+        "field1ce": 4386
+      },
+      "defaults": {
+        "sourceReference": [
+          4294967293,
+          11
+        ],
+        "routeOrigin": [
+          1,
+          -2.25,
+          3.5
+        ]
+      },
+      "expected": {
+        "attribute34": 0.0,
+        "attribute38": 0.0,
+        "inverse38": -20.5,
+        "currentSpeed": 0.0,
+        "targetSpeed": 0.0,
+        "field164": 0.0,
+        "speedChange": 0.0,
+        "field16c": 0.0,
+        "field170": 0.0,
+        "stopDistance174": 0.0,
+        "field178": 0.0,
+        "field17c": 0.0,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "field188": 3.4028234663852886e+38,
+        "field18c": 3.4028234663852886e+38,
+        "field190": 3.4028234663852886e+38,
+        "field194": 0.0,
+        "field198": 0.0,
+        "laneBias": 0.5,
+        "field1a0": -1.0,
+        "field1a4": 0.0,
+        "field1a8": 0.0,
+        "field1ac": 0.0,
+        "field1b0": 0.0,
+        "field1b4": 0.0,
+        "field1b8": 0.0,
+        "field1bc": 1.0,
+        "target44": -1,
+        "sourceDefinition48": -1,
+        "sourceInstance54": -1,
+        "field58": 0,
+        "backupEntry60": -1,
+        "field1c0": -1,
+        "resourceBudget": 1,
+        "flags": 0,
+        "sourceReference": [
+          4294967293,
+          11
+        ],
+        "flag5c": 0,
+        "controlByte": 8,
+        "field1d3": 0,
+        "laneBytes": [
+          0,
+          0,
+          0
+        ],
+        "routeState": {
+          "words": [
+            4294967295,
+            0,
+            0,
+            0,
+            0,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            0,
+            0,
+            1065353216,
+            3222274048,
+            1080033280
+          ]
+        },
+        "rows": [
+          [
+            -1,
+            4,
+            4
+          ],
+          [
+            -1,
+            21,
+            27
+          ],
+          [
+            -1,
+            38,
+            50
+          ],
+          [
+            -1,
+            55,
+            73
+          ],
+          [
+            -1,
+            72,
+            96
+          ],
+          [
+            -1,
+            89,
+            119
+          ],
+          [
+            -1,
+            106,
+            142
+          ],
+          [
+            -1,
+            123,
+            165
+          ],
+          [
+            -1,
+            140,
+            188
+          ],
+          [
+            -1,
+            157,
+            211
+          ],
+          [
+            -1,
+            174,
+            234
+          ],
+          [
+            -1,
+            191,
+            1
+          ]
+        ],
+        "curve": [
+          [
+            -1.0,
+            -0.75,
+            -0.5
+          ],
+          [
+            -0.25,
+            0.0,
+            0.25
+          ],
+          [
+            0.5,
+            0.75,
+            1.0
+          ],
+          [
+            1.25,
+            1.5,
+            1.75
+          ]
+        ],
+        "reservations": [],
+        "field1c8": -1,
+        "field1ca": -1,
+        "connectionType1cc": 0,
+        "field1ce": 0
+      },
+      "calls": []
+    },
+    {
+      "initial": {
+        "attribute34": -20.5,
+        "attribute38": -20.0,
+        "inverse38": -19.5,
+        "currentSpeed": 16.5,
+        "targetSpeed": 17.0,
+        "field164": 17.5,
+        "speedChange": 18.0,
+        "field16c": 18.5,
+        "field170": 19.0,
+        "stopDistance174": 19.5,
+        "field178": 20.0,
+        "field17c": 20.5,
+        "stopCountdown": 21.0,
+        "stoppedTime": 21.5,
+        "field188": 22.0,
+        "field18c": 22.5,
+        "field190": 23.0,
+        "field194": 23.5,
+        "field198": 24.0,
+        "laneBias": 24.5,
+        "field1a0": 25.0,
+        "field1a4": 25.5,
+        "field1a8": 26.0,
+        "field1ac": 26.5,
+        "field1b0": 27.0,
+        "field1b4": 27.5,
+        "field1b8": 28.0,
+        "field1bc": 28.5,
+        "target44": 287454088,
+        "sourceDefinition48": 287454092,
+        "sourceInstance54": 287454104,
+        "field58": 287454108,
+        "backupEntry60": 287454116,
+        "field1c0": 287454468,
+        "resourceBudget": 287454472,
+        "flags": 287454084,
+        "sourceReference": [
+          287454096,
+          287454100
+        ],
+        "flag5c": 160,
+        "controlByte": 24,
+        "field1d3": 17,
+        "laneBytes": [
+          20,
+          53,
+          34
+        ],
+        "routeState": {
+          "words": [
+            4294967295,
+            287454124,
+            287454128,
+            287454132,
+            287454136,
+            287454140,
+            287454144,
+            287454148,
+            287454152,
+            287454156,
+            287454160,
+            287454164,
+            287454168,
+            287454172
+          ]
+        },
+        "rows": [
+          [
+            -7,
+            5,
+            5
+          ],
+          [
+            -4,
+            22,
+            28
+          ],
+          [
+            -1,
+            39,
+            51
+          ],
+          [
+            2,
+            56,
+            74
+          ],
+          [
+            5,
+            73,
+            97
+          ],
+          [
+            8,
+            90,
+            120
+          ],
+          [
+            11,
+            107,
+            143
+          ],
+          [
+            14,
+            124,
+            166
+          ],
+          [
+            17,
+            141,
+            189
+          ],
+          [
+            20,
+            158,
+            212
+          ],
+          [
+            23,
+            175,
+            235
+          ],
+          [
+            26,
+            192,
+            2
+          ]
+        ],
+        "curve": [
+          [
+            -1.25,
+            -1.0,
+            -0.75
+          ],
+          [
+            -0.5,
+            -0.25,
+            0.0
+          ],
+          [
+            0.25,
+            0.5,
+            0.75
+          ],
+          [
+            1.0,
+            1.25,
+            1.5
+          ]
+        ],
+        "reservations": [
+          {
+            "key": 3,
+            "encodedPath": 1,
+            "amount": 4
+          }
+        ],
+        "field1c8": 13580,
+        "field1ca": 4386,
+        "connectionType1cc": 13584,
+        "field1ce": 4386
+      },
+      "defaults": {
+        "sourceReference": [
+          4294967293,
+          12
+        ],
+        "routeOrigin": [
+          -100,
+          200,
+          -0.125
+        ]
+      },
+      "expected": {
+        "attribute34": 0.0,
+        "attribute38": 0.0,
+        "inverse38": -19.5,
+        "currentSpeed": 0.0,
+        "targetSpeed": 0.0,
+        "field164": 0.0,
+        "speedChange": 0.0,
+        "field16c": 0.0,
+        "field170": 0.0,
+        "stopDistance174": 0.0,
+        "field178": 0.0,
+        "field17c": 0.0,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "field188": 3.4028234663852886e+38,
+        "field18c": 3.4028234663852886e+38,
+        "field190": 3.4028234663852886e+38,
+        "field194": 0.0,
+        "field198": 0.0,
+        "laneBias": 0.5,
+        "field1a0": -1.0,
+        "field1a4": 0.0,
+        "field1a8": 0.0,
+        "field1ac": 0.0,
+        "field1b0": 0.0,
+        "field1b4": 0.0,
+        "field1b8": 0.0,
+        "field1bc": 1.0,
+        "target44": -1,
+        "sourceDefinition48": -1,
+        "sourceInstance54": -1,
+        "field58": 0,
+        "backupEntry60": -1,
+        "field1c0": -1,
+        "resourceBudget": 1,
+        "flags": 0,
+        "sourceReference": [
+          4294967293,
+          12
+        ],
+        "flag5c": 0,
+        "controlByte": 8,
+        "field1d3": 0,
+        "laneBytes": [
+          0,
+          0,
+          0
+        ],
+        "routeState": {
+          "words": [
+            4294967295,
+            0,
+            0,
+            0,
+            0,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            0,
+            0,
+            3267887104,
+            1128792064,
+            3187671040
+          ]
+        },
+        "rows": [
+          [
+            -1,
+            5,
+            5
+          ],
+          [
+            -1,
+            22,
+            28
+          ],
+          [
+            -1,
+            39,
+            51
+          ],
+          [
+            -1,
+            56,
+            74
+          ],
+          [
+            -1,
+            73,
+            97
+          ],
+          [
+            -1,
+            90,
+            120
+          ],
+          [
+            -1,
+            107,
+            143
+          ],
+          [
+            -1,
+            124,
+            166
+          ],
+          [
+            -1,
+            141,
+            189
+          ],
+          [
+            -1,
+            158,
+            212
+          ],
+          [
+            -1,
+            175,
+            235
+          ],
+          [
+            -1,
+            192,
+            2
+          ]
+        ],
+        "curve": [
+          [
+            -1.25,
+            -1.0,
+            -0.75
+          ],
+          [
+            -0.5,
+            -0.25,
+            0.0
+          ],
+          [
+            0.25,
+            0.5,
+            0.75
+          ],
+          [
+            1.0,
+            1.25,
+            1.5
+          ]
+        ],
+        "reservations": [],
+        "field1c8": -1,
+        "field1ca": -1,
+        "connectionType1cc": 0,
+        "field1ce": 0
+      },
+      "calls": []
+    },
+    {
+      "initial": {
+        "attribute34": -19.5,
+        "attribute38": -19.0,
+        "inverse38": -18.5,
+        "currentSpeed": 17.5,
+        "targetSpeed": 18.0,
+        "field164": 18.5,
+        "speedChange": 19.0,
+        "field16c": 19.5,
+        "field170": 20.0,
+        "stopDistance174": 20.5,
+        "field178": 21.0,
+        "field17c": 21.5,
+        "stopCountdown": 22.0,
+        "stoppedTime": 22.5,
+        "field188": 23.0,
+        "field18c": 23.5,
+        "field190": 24.0,
+        "field194": 24.5,
+        "field198": 25.0,
+        "laneBias": 25.5,
+        "field1a0": 26.0,
+        "field1a4": 26.5,
+        "field1a8": 27.0,
+        "field1ac": 27.5,
+        "field1b0": 28.0,
+        "field1b4": 28.5,
+        "field1b8": 29.0,
+        "field1bc": 29.5,
+        "target44": 287454088,
+        "sourceDefinition48": 287454092,
+        "sourceInstance54": 287454104,
+        "field58": 287454108,
+        "backupEntry60": 287454116,
+        "field1c0": 287454468,
+        "resourceBudget": 287454472,
+        "flags": 287454084,
+        "sourceReference": [
+          287454096,
+          287454100
+        ],
+        "flag5c": 160,
+        "controlByte": 24,
+        "field1d3": 17,
+        "laneBytes": [
+          20,
+          53,
+          34
+        ],
+        "routeState": {
+          "words": [
+            4294967295,
+            287454124,
+            287454128,
+            287454132,
+            287454136,
+            287454140,
+            287454144,
+            287454148,
+            287454152,
+            287454156,
+            287454160,
+            287454164,
+            287454168,
+            287454172
+          ]
+        },
+        "rows": [
+          [
+            -7,
+            6,
+            6
+          ],
+          [
+            -4,
+            23,
+            29
+          ],
+          [
+            -1,
+            40,
+            52
+          ],
+          [
+            2,
+            57,
+            75
+          ],
+          [
+            5,
+            74,
+            98
+          ],
+          [
+            8,
+            91,
+            121
+          ],
+          [
+            11,
+            108,
+            144
+          ],
+          [
+            14,
+            125,
+            167
+          ],
+          [
+            17,
+            142,
+            190
+          ],
+          [
+            20,
+            159,
+            213
+          ],
+          [
+            23,
+            176,
+            236
+          ],
+          [
+            26,
+            193,
+            3
+          ]
+        ],
+        "curve": [
+          [
+            -1.5,
+            -1.25,
+            -1.0
+          ],
+          [
+            -0.75,
+            -0.5,
+            -0.25
+          ],
+          [
+            0.0,
+            0.25,
+            0.5
+          ],
+          [
+            0.75,
+            1.0,
+            1.25
+          ]
+        ],
+        "reservations": [
+          {
+            "key": 3,
+            "encodedPath": 1,
+            "amount": 4
+          },
+          {
+            "key": 4,
+            "encodedPath": 3,
+            "amount": 5
+          },
+          {
+            "key": 5,
+            "encodedPath": 5,
+            "amount": 6
+          }
+        ],
+        "field1c8": 13580,
+        "field1ca": 4386,
+        "connectionType1cc": 13584,
+        "field1ce": 4386
+      },
+      "defaults": {
+        "sourceReference": [
+          4294967293,
+          13
+        ],
+        "routeOrigin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "attribute34": 0.0,
+        "attribute38": 0.0,
+        "inverse38": -18.5,
+        "currentSpeed": 0.0,
+        "targetSpeed": 0.0,
+        "field164": 0.0,
+        "speedChange": 0.0,
+        "field16c": 0.0,
+        "field170": 0.0,
+        "stopDistance174": 0.0,
+        "field178": 0.0,
+        "field17c": 0.0,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "field188": 3.4028234663852886e+38,
+        "field18c": 3.4028234663852886e+38,
+        "field190": 3.4028234663852886e+38,
+        "field194": 0.0,
+        "field198": 0.0,
+        "laneBias": 0.5,
+        "field1a0": -1.0,
+        "field1a4": 0.0,
+        "field1a8": 0.0,
+        "field1ac": 0.0,
+        "field1b0": 0.0,
+        "field1b4": 0.0,
+        "field1b8": 0.0,
+        "field1bc": 1.0,
+        "target44": -1,
+        "sourceDefinition48": -1,
+        "sourceInstance54": -1,
+        "field58": 0,
+        "backupEntry60": -1,
+        "field1c0": -1,
+        "resourceBudget": 1,
+        "flags": 0,
+        "sourceReference": [
+          4294967293,
+          13
+        ],
+        "flag5c": 0,
+        "controlByte": 8,
+        "field1d3": 0,
+        "laneBytes": [
+          0,
+          0,
+          0
+        ],
+        "routeState": {
+          "words": [
+            4294967295,
+            0,
+            0,
+            0,
+            0,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "rows": [
+          [
+            -1,
+            6,
+            6
+          ],
+          [
+            -1,
+            23,
+            29
+          ],
+          [
+            -1,
+            40,
+            52
+          ],
+          [
+            -1,
+            57,
+            75
+          ],
+          [
+            -1,
+            74,
+            98
+          ],
+          [
+            -1,
+            91,
+            121
+          ],
+          [
+            -1,
+            108,
+            144
+          ],
+          [
+            -1,
+            125,
+            167
+          ],
+          [
+            -1,
+            142,
+            190
+          ],
+          [
+            -1,
+            159,
+            213
+          ],
+          [
+            -1,
+            176,
+            236
+          ],
+          [
+            -1,
+            193,
+            3
+          ]
+        ],
+        "curve": [
+          [
+            -1.5,
+            -1.25,
+            -1.0
+          ],
+          [
+            -0.75,
+            -0.5,
+            -0.25
+          ],
+          [
+            0.0,
+            0.25,
+            0.5
+          ],
+          [
+            0.75,
+            1.0,
+            1.25
+          ]
+        ],
+        "reservations": [],
+        "field1c8": -1,
+        "field1ca": -1,
+        "connectionType1cc": 0,
+        "field1ce": 0
+      },
+      "calls": []
+    },
+    {
+      "initial": {
+        "attribute34": -18.5,
+        "attribute38": -18.0,
+        "inverse38": -17.5,
+        "currentSpeed": 18.5,
+        "targetSpeed": 19.0,
+        "field164": 19.5,
+        "speedChange": 20.0,
+        "field16c": 20.5,
+        "field170": 21.0,
+        "stopDistance174": 21.5,
+        "field178": 22.0,
+        "field17c": 22.5,
+        "stopCountdown": 23.0,
+        "stoppedTime": 23.5,
+        "field188": 24.0,
+        "field18c": 24.5,
+        "field190": 25.0,
+        "field194": 25.5,
+        "field198": 26.0,
+        "laneBias": 26.5,
+        "field1a0": 27.0,
+        "field1a4": 27.5,
+        "field1a8": 28.0,
+        "field1ac": 28.5,
+        "field1b0": 29.0,
+        "field1b4": 29.5,
+        "field1b8": 30.0,
+        "field1bc": 30.5,
+        "target44": 287454088,
+        "sourceDefinition48": 287454092,
+        "sourceInstance54": 287454104,
+        "field58": 287454108,
+        "backupEntry60": 287454116,
+        "field1c0": 287454468,
+        "resourceBudget": 287454472,
+        "flags": 287454084,
+        "sourceReference": [
+          287454096,
+          287454100
+        ],
+        "flag5c": 160,
+        "controlByte": 24,
+        "field1d3": 17,
+        "laneBytes": [
+          20,
+          53,
+          34
+        ],
+        "routeState": {
+          "words": [
+            4294967295,
+            287454124,
+            287454128,
+            287454132,
+            287454136,
+            287454140,
+            287454144,
+            287454148,
+            287454152,
+            287454156,
+            287454160,
+            287454164,
+            287454168,
+            287454172
+          ]
+        },
+        "rows": [
+          [
+            -7,
+            7,
+            7
+          ],
+          [
+            -4,
+            24,
+            30
+          ],
+          [
+            -1,
+            41,
+            53
+          ],
+          [
+            2,
+            58,
+            76
+          ],
+          [
+            5,
+            75,
+            99
+          ],
+          [
+            8,
+            92,
+            122
+          ],
+          [
+            11,
+            109,
+            145
+          ],
+          [
+            14,
+            126,
+            168
+          ],
+          [
+            17,
+            143,
+            191
+          ],
+          [
+            20,
+            160,
+            214
+          ],
+          [
+            23,
+            177,
+            237
+          ],
+          [
+            26,
+            194,
+            4
+          ]
+        ],
+        "curve": [
+          [
+            -1.75,
+            -1.5,
+            -1.25
+          ],
+          [
+            -1.0,
+            -0.75,
+            -0.5
+          ],
+          [
+            -0.25,
+            0.0,
+            0.25
+          ],
+          [
+            0.5,
+            0.75,
+            1.0
+          ]
+        ],
+        "reservations": [
+          {
+            "key": 3,
+            "encodedPath": 1,
+            "amount": 4
+          },
+          {
+            "key": 4,
+            "encodedPath": 3,
+            "amount": 5
+          },
+          {
+            "key": 5,
+            "encodedPath": 5,
+            "amount": 6
+          }
+        ],
+        "field1c8": 13580,
+        "field1ca": 4386,
+        "connectionType1cc": 13584,
+        "field1ce": 4386
+      },
+      "defaults": {
+        "sourceReference": [
+          4294967293,
+          14
+        ],
+        "routeOrigin": [
+          1,
+          -2.25,
+          3.5
+        ]
+      },
+      "expected": {
+        "attribute34": 0.0,
+        "attribute38": 0.0,
+        "inverse38": -17.5,
+        "currentSpeed": 0.0,
+        "targetSpeed": 0.0,
+        "field164": 0.0,
+        "speedChange": 0.0,
+        "field16c": 0.0,
+        "field170": 0.0,
+        "stopDistance174": 0.0,
+        "field178": 0.0,
+        "field17c": 0.0,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "field188": 3.4028234663852886e+38,
+        "field18c": 3.4028234663852886e+38,
+        "field190": 3.4028234663852886e+38,
+        "field194": 0.0,
+        "field198": 0.0,
+        "laneBias": 0.5,
+        "field1a0": -1.0,
+        "field1a4": 0.0,
+        "field1a8": 0.0,
+        "field1ac": 0.0,
+        "field1b0": 0.0,
+        "field1b4": 0.0,
+        "field1b8": 0.0,
+        "field1bc": 1.0,
+        "target44": -1,
+        "sourceDefinition48": -1,
+        "sourceInstance54": -1,
+        "field58": 0,
+        "backupEntry60": -1,
+        "field1c0": -1,
+        "resourceBudget": 1,
+        "flags": 0,
+        "sourceReference": [
+          4294967293,
+          14
+        ],
+        "flag5c": 0,
+        "controlByte": 8,
+        "field1d3": 0,
+        "laneBytes": [
+          0,
+          0,
+          0
+        ],
+        "routeState": {
+          "words": [
+            4294967295,
+            0,
+            0,
+            0,
+            0,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            0,
+            0,
+            1065353216,
+            3222274048,
+            1080033280
+          ]
+        },
+        "rows": [
+          [
+            -1,
+            7,
+            7
+          ],
+          [
+            -1,
+            24,
+            30
+          ],
+          [
+            -1,
+            41,
+            53
+          ],
+          [
+            -1,
+            58,
+            76
+          ],
+          [
+            -1,
+            75,
+            99
+          ],
+          [
+            -1,
+            92,
+            122
+          ],
+          [
+            -1,
+            109,
+            145
+          ],
+          [
+            -1,
+            126,
+            168
+          ],
+          [
+            -1,
+            143,
+            191
+          ],
+          [
+            -1,
+            160,
+            214
+          ],
+          [
+            -1,
+            177,
+            237
+          ],
+          [
+            -1,
+            194,
+            4
+          ]
+        ],
+        "curve": [
+          [
+            -1.75,
+            -1.5,
+            -1.25
+          ],
+          [
+            -1.0,
+            -0.75,
+            -0.5
+          ],
+          [
+            -0.25,
+            0.0,
+            0.25
+          ],
+          [
+            0.5,
+            0.75,
+            1.0
+          ]
+        ],
+        "reservations": [],
+        "field1c8": -1,
+        "field1ca": -1,
+        "connectionType1cc": 0,
+        "field1ce": 0
+      },
+      "calls": []
+    },
+    {
+      "initial": {
+        "attribute34": -17.5,
+        "attribute38": -17.0,
+        "inverse38": -16.5,
+        "currentSpeed": 19.5,
+        "targetSpeed": 20.0,
+        "field164": 20.5,
+        "speedChange": 21.0,
+        "field16c": 21.5,
+        "field170": 22.0,
+        "stopDistance174": 22.5,
+        "field178": 23.0,
+        "field17c": 23.5,
+        "stopCountdown": 24.0,
+        "stoppedTime": 24.5,
+        "field188": 25.0,
+        "field18c": 25.5,
+        "field190": 26.0,
+        "field194": 26.5,
+        "field198": 27.0,
+        "laneBias": 27.5,
+        "field1a0": 28.0,
+        "field1a4": 28.5,
+        "field1a8": 29.0,
+        "field1ac": 29.5,
+        "field1b0": 30.0,
+        "field1b4": 30.5,
+        "field1b8": 31.0,
+        "field1bc": 31.5,
+        "target44": 287454088,
+        "sourceDefinition48": 287454092,
+        "sourceInstance54": 287454104,
+        "field58": 287454108,
+        "backupEntry60": 287454116,
+        "field1c0": 287454468,
+        "resourceBudget": 287454472,
+        "flags": 287454084,
+        "sourceReference": [
+          287454096,
+          287454100
+        ],
+        "flag5c": 160,
+        "controlByte": 24,
+        "field1d3": 17,
+        "laneBytes": [
+          20,
+          53,
+          34
+        ],
+        "routeState": {
+          "words": [
+            4294967295,
+            287454124,
+            287454128,
+            287454132,
+            287454136,
+            287454140,
+            287454144,
+            287454148,
+            287454152,
+            287454156,
+            287454160,
+            287454164,
+            287454168,
+            287454172
+          ]
+        },
+        "rows": [
+          [
+            -7,
+            8,
+            8
+          ],
+          [
+            -4,
+            25,
+            31
+          ],
+          [
+            -1,
+            42,
+            54
+          ],
+          [
+            2,
+            59,
+            77
+          ],
+          [
+            5,
+            76,
+            100
+          ],
+          [
+            8,
+            93,
+            123
+          ],
+          [
+            11,
+            110,
+            146
+          ],
+          [
+            14,
+            127,
+            169
+          ],
+          [
+            17,
+            144,
+            192
+          ],
+          [
+            20,
+            161,
+            215
+          ],
+          [
+            23,
+            178,
+            238
+          ],
+          [
+            26,
+            195,
+            5
+          ]
+        ],
+        "curve": [
+          [
+            -2.0,
+            -1.75,
+            -1.5
+          ],
+          [
+            -1.25,
+            -1.0,
+            -0.75
+          ],
+          [
+            -0.5,
+            -0.25,
+            0.0
+          ],
+          [
+            0.25,
+            0.5,
+            0.75
+          ]
+        ],
+        "reservations": [
+          {
+            "key": 3,
+            "encodedPath": 1,
+            "amount": 4
+          },
+          {
+            "key": 4,
+            "encodedPath": 3,
+            "amount": 5
+          },
+          {
+            "key": 5,
+            "encodedPath": 5,
+            "amount": 6
+          }
+        ],
+        "field1c8": 13580,
+        "field1ca": 4386,
+        "connectionType1cc": 13584,
+        "field1ce": 4386
+      },
+      "defaults": {
+        "sourceReference": [
+          4294967293,
+          15
+        ],
+        "routeOrigin": [
+          -100,
+          200,
+          -0.125
+        ]
+      },
+      "expected": {
+        "attribute34": 0.0,
+        "attribute38": 0.0,
+        "inverse38": -16.5,
+        "currentSpeed": 0.0,
+        "targetSpeed": 0.0,
+        "field164": 0.0,
+        "speedChange": 0.0,
+        "field16c": 0.0,
+        "field170": 0.0,
+        "stopDistance174": 0.0,
+        "field178": 0.0,
+        "field17c": 0.0,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "field188": 3.4028234663852886e+38,
+        "field18c": 3.4028234663852886e+38,
+        "field190": 3.4028234663852886e+38,
+        "field194": 0.0,
+        "field198": 0.0,
+        "laneBias": 0.5,
+        "field1a0": -1.0,
+        "field1a4": 0.0,
+        "field1a8": 0.0,
+        "field1ac": 0.0,
+        "field1b0": 0.0,
+        "field1b4": 0.0,
+        "field1b8": 0.0,
+        "field1bc": 1.0,
+        "target44": -1,
+        "sourceDefinition48": -1,
+        "sourceInstance54": -1,
+        "field58": 0,
+        "backupEntry60": -1,
+        "field1c0": -1,
+        "resourceBudget": 1,
+        "flags": 0,
+        "sourceReference": [
+          4294967293,
+          15
+        ],
+        "flag5c": 0,
+        "controlByte": 8,
+        "field1d3": 0,
+        "laneBytes": [
+          0,
+          0,
+          0
+        ],
+        "routeState": {
+          "words": [
+            4294967295,
+            0,
+            0,
+            0,
+            0,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            0,
+            0,
+            3267887104,
+            1128792064,
+            3187671040
+          ]
+        },
+        "rows": [
+          [
+            -1,
+            8,
+            8
+          ],
+          [
+            -1,
+            25,
+            31
+          ],
+          [
+            -1,
+            42,
+            54
+          ],
+          [
+            -1,
+            59,
+            77
+          ],
+          [
+            -1,
+            76,
+            100
+          ],
+          [
+            -1,
+            93,
+            123
+          ],
+          [
+            -1,
+            110,
+            146
+          ],
+          [
+            -1,
+            127,
+            169
+          ],
+          [
+            -1,
+            144,
+            192
+          ],
+          [
+            -1,
+            161,
+            215
+          ],
+          [
+            -1,
+            178,
+            238
+          ],
+          [
+            -1,
+            195,
+            5
+          ]
+        ],
+        "curve": [
+          [
+            -2.0,
+            -1.75,
+            -1.5
+          ],
+          [
+            -1.25,
+            -1.0,
+            -0.75
+          ],
+          [
+            -0.5,
+            -0.25,
+            0.0
+          ],
+          [
+            0.25,
+            0.5,
+            0.75
+          ]
+        ],
+        "reservations": [],
+        "field1c8": -1,
+        "field1ca": -1,
+        "connectionType1cc": 0,
+        "field1ce": 0
+      },
+      "calls": []
+    },
+    {
+      "initial": {
+        "attribute34": -16.5,
+        "attribute38": -16.0,
+        "inverse38": -15.5,
+        "currentSpeed": 20.5,
+        "targetSpeed": 21.0,
+        "field164": 21.5,
+        "speedChange": 22.0,
+        "field16c": 22.5,
+        "field170": 23.0,
+        "stopDistance174": 23.5,
+        "field178": 24.0,
+        "field17c": 24.5,
+        "stopCountdown": 25.0,
+        "stoppedTime": 25.5,
+        "field188": 26.0,
+        "field18c": 26.5,
+        "field190": 27.0,
+        "field194": 27.5,
+        "field198": 28.0,
+        "laneBias": 28.5,
+        "field1a0": 29.0,
+        "field1a4": 29.5,
+        "field1a8": 30.0,
+        "field1ac": 30.5,
+        "field1b0": 31.0,
+        "field1b4": 31.5,
+        "field1b8": 32.0,
+        "field1bc": 32.5,
+        "target44": 287454088,
+        "sourceDefinition48": 287454092,
+        "sourceInstance54": 287454104,
+        "field58": 287454108,
+        "backupEntry60": 287454116,
+        "field1c0": 287454468,
+        "resourceBudget": 287454472,
+        "flags": 287454084,
+        "sourceReference": [
+          287454096,
+          287454100
+        ],
+        "flag5c": 160,
+        "controlByte": 24,
+        "field1d3": 17,
+        "laneBytes": [
+          20,
+          53,
+          34
+        ],
+        "routeState": {
+          "words": [
+            7,
+            287454124,
+            287454128,
+            287454132,
+            287454136,
+            287454140,
+            287454144,
+            287454148,
+            287454152,
+            287454156,
+            287454160,
+            287454164,
+            287454168,
+            287454172
+          ]
+        },
+        "rows": [
+          [
+            -7,
+            9,
+            9
+          ],
+          [
+            -4,
+            26,
+            32
+          ],
+          [
+            -1,
+            43,
+            55
+          ],
+          [
+            2,
+            60,
+            78
+          ],
+          [
+            5,
+            77,
+            101
+          ],
+          [
+            8,
+            94,
+            124
+          ],
+          [
+            11,
+            111,
+            147
+          ],
+          [
+            14,
+            128,
+            170
+          ],
+          [
+            17,
+            145,
+            193
+          ],
+          [
+            20,
+            162,
+            216
+          ],
+          [
+            23,
+            179,
+            239
+          ],
+          [
+            26,
+            196,
+            6
+          ]
+        ],
+        "curve": [
+          [
+            -2.25,
+            -2.0,
+            -1.75
+          ],
+          [
+            -1.5,
+            -1.25,
+            -1.0
+          ],
+          [
+            -0.75,
+            -0.5,
+            -0.25
+          ],
+          [
+            0.0,
+            0.25,
+            0.5
+          ]
+        ],
+        "reservations": [],
+        "field1c8": 13580,
+        "field1ca": 4386,
+        "connectionType1cc": 13584,
+        "field1ce": 4386
+      },
+      "defaults": {
+        "sourceReference": [
+          4294967293,
+          16
+        ],
+        "routeOrigin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "attribute34": 0.0,
+        "attribute38": 0.0,
+        "inverse38": -15.5,
+        "currentSpeed": 0.0,
+        "targetSpeed": 0.0,
+        "field164": 0.0,
+        "speedChange": 0.0,
+        "field16c": 0.0,
+        "field170": 0.0,
+        "stopDistance174": 0.0,
+        "field178": 0.0,
+        "field17c": 0.0,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "field188": 3.4028234663852886e+38,
+        "field18c": 3.4028234663852886e+38,
+        "field190": 3.4028234663852886e+38,
+        "field194": 0.0,
+        "field198": 0.0,
+        "laneBias": 0.5,
+        "field1a0": -1.0,
+        "field1a4": 0.0,
+        "field1a8": 0.0,
+        "field1ac": 0.0,
+        "field1b0": 0.0,
+        "field1b4": 0.0,
+        "field1b8": 0.0,
+        "field1bc": 1.0,
+        "target44": -1,
+        "sourceDefinition48": -1,
+        "sourceInstance54": -1,
+        "field58": 0,
+        "backupEntry60": -1,
+        "field1c0": -1,
+        "resourceBudget": 1,
+        "flags": 0,
+        "sourceReference": [
+          4294967293,
+          16
+        ],
+        "flag5c": 0,
+        "controlByte": 8,
+        "field1d3": 0,
+        "laneBytes": [
+          0,
+          0,
+          0
+        ],
+        "routeState": {
+          "words": [
+            4294967295,
+            0,
+            0,
+            0,
+            0,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "rows": [
+          [
+            -1,
+            9,
+            9
+          ],
+          [
+            -1,
+            26,
+            32
+          ],
+          [
+            -1,
+            43,
+            55
+          ],
+          [
+            -1,
+            60,
+            78
+          ],
+          [
+            -1,
+            77,
+            101
+          ],
+          [
+            -1,
+            94,
+            124
+          ],
+          [
+            -1,
+            111,
+            147
+          ],
+          [
+            -1,
+            128,
+            170
+          ],
+          [
+            -1,
+            145,
+            193
+          ],
+          [
+            -1,
+            162,
+            216
+          ],
+          [
+            -1,
+            179,
+            239
+          ],
+          [
+            -1,
+            196,
+            6
+          ]
+        ],
+        "curve": [
+          [
+            -2.25,
+            -2.0,
+            -1.75
+          ],
+          [
+            -1.5,
+            -1.25,
+            -1.0
+          ],
+          [
+            -0.75,
+            -0.5,
+            -0.25
+          ],
+          [
+            0.0,
+            0.25,
+            0.5
+          ]
+        ],
+        "reservations": [],
+        "field1c8": -1,
+        "field1ca": -1,
+        "connectionType1cc": 0,
+        "field1ce": 0
+      },
+      "calls": [
+        [
+          "detach",
+          0,
+          0
+        ],
+        [
+          "notify",
+          true,
+          305419896
+        ]
+      ]
+    },
+    {
+      "initial": {
+        "attribute34": -15.5,
+        "attribute38": -15.0,
+        "inverse38": -14.5,
+        "currentSpeed": 21.5,
+        "targetSpeed": 22.0,
+        "field164": 22.5,
+        "speedChange": 23.0,
+        "field16c": 23.5,
+        "field170": 24.0,
+        "stopDistance174": 24.5,
+        "field178": 25.0,
+        "field17c": 25.5,
+        "stopCountdown": 26.0,
+        "stoppedTime": 26.5,
+        "field188": 27.0,
+        "field18c": 27.5,
+        "field190": 28.0,
+        "field194": 28.5,
+        "field198": 29.0,
+        "laneBias": 29.5,
+        "field1a0": 30.0,
+        "field1a4": 30.5,
+        "field1a8": 31.0,
+        "field1ac": 31.5,
+        "field1b0": 32.0,
+        "field1b4": 32.5,
+        "field1b8": 33.0,
+        "field1bc": 33.5,
+        "target44": 287454088,
+        "sourceDefinition48": 287454092,
+        "sourceInstance54": 287454104,
+        "field58": 287454108,
+        "backupEntry60": 287454116,
+        "field1c0": 287454468,
+        "resourceBudget": 287454472,
+        "flags": 287454084,
+        "sourceReference": [
+          287454096,
+          287454100
+        ],
+        "flag5c": 160,
+        "controlByte": 24,
+        "field1d3": 17,
+        "laneBytes": [
+          20,
+          53,
+          34
+        ],
+        "routeState": {
+          "words": [
+            7,
+            287454124,
+            287454128,
+            287454132,
+            287454136,
+            287454140,
+            287454144,
+            287454148,
+            287454152,
+            287454156,
+            287454160,
+            287454164,
+            287454168,
+            287454172
+          ]
+        },
+        "rows": [
+          [
+            -7,
+            10,
+            10
+          ],
+          [
+            -4,
+            27,
+            33
+          ],
+          [
+            -1,
+            44,
+            56
+          ],
+          [
+            2,
+            61,
+            79
+          ],
+          [
+            5,
+            78,
+            102
+          ],
+          [
+            8,
+            95,
+            125
+          ],
+          [
+            11,
+            112,
+            148
+          ],
+          [
+            14,
+            129,
+            171
+          ],
+          [
+            17,
+            146,
+            194
+          ],
+          [
+            20,
+            163,
+            217
+          ],
+          [
+            23,
+            180,
+            240
+          ],
+          [
+            26,
+            197,
+            7
+          ]
+        ],
+        "curve": [
+          [
+            -2.5,
+            -2.25,
+            -2.0
+          ],
+          [
+            -1.75,
+            -1.5,
+            -1.25
+          ],
+          [
+            -1.0,
+            -0.75,
+            -0.5
+          ],
+          [
+            -0.25,
+            0.0,
+            0.25
+          ]
+        ],
+        "reservations": [],
+        "field1c8": 13580,
+        "field1ca": 4386,
+        "connectionType1cc": 13584,
+        "field1ce": 4386
+      },
+      "defaults": {
+        "sourceReference": [
+          4294967293,
+          17
+        ],
+        "routeOrigin": [
+          1,
+          -2.25,
+          3.5
+        ]
+      },
+      "expected": {
+        "attribute34": 0.0,
+        "attribute38": 0.0,
+        "inverse38": -14.5,
+        "currentSpeed": 0.0,
+        "targetSpeed": 0.0,
+        "field164": 0.0,
+        "speedChange": 0.0,
+        "field16c": 0.0,
+        "field170": 0.0,
+        "stopDistance174": 0.0,
+        "field178": 0.0,
+        "field17c": 0.0,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "field188": 3.4028234663852886e+38,
+        "field18c": 3.4028234663852886e+38,
+        "field190": 3.4028234663852886e+38,
+        "field194": 0.0,
+        "field198": 0.0,
+        "laneBias": 0.5,
+        "field1a0": -1.0,
+        "field1a4": 0.0,
+        "field1a8": 0.0,
+        "field1ac": 0.0,
+        "field1b0": 0.0,
+        "field1b4": 0.0,
+        "field1b8": 0.0,
+        "field1bc": 1.0,
+        "target44": -1,
+        "sourceDefinition48": -1,
+        "sourceInstance54": -1,
+        "field58": 0,
+        "backupEntry60": -1,
+        "field1c0": -1,
+        "resourceBudget": 1,
+        "flags": 0,
+        "sourceReference": [
+          4294967293,
+          17
+        ],
+        "flag5c": 0,
+        "controlByte": 8,
+        "field1d3": 0,
+        "laneBytes": [
+          0,
+          0,
+          0
+        ],
+        "routeState": {
+          "words": [
+            4294967295,
+            0,
+            0,
+            0,
+            0,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            0,
+            0,
+            1065353216,
+            3222274048,
+            1080033280
+          ]
+        },
+        "rows": [
+          [
+            -1,
+            10,
+            10
+          ],
+          [
+            -1,
+            27,
+            33
+          ],
+          [
+            -1,
+            44,
+            56
+          ],
+          [
+            -1,
+            61,
+            79
+          ],
+          [
+            -1,
+            78,
+            102
+          ],
+          [
+            -1,
+            95,
+            125
+          ],
+          [
+            -1,
+            112,
+            148
+          ],
+          [
+            -1,
+            129,
+            171
+          ],
+          [
+            -1,
+            146,
+            194
+          ],
+          [
+            -1,
+            163,
+            217
+          ],
+          [
+            -1,
+            180,
+            240
+          ],
+          [
+            -1,
+            197,
+            7
+          ]
+        ],
+        "curve": [
+          [
+            -2.5,
+            -2.25,
+            -2.0
+          ],
+          [
+            -1.75,
+            -1.5,
+            -1.25
+          ],
+          [
+            -1.0,
+            -0.75,
+            -0.5
+          ],
+          [
+            -0.25,
+            0.0,
+            0.25
+          ]
+        ],
+        "reservations": [],
+        "field1c8": -1,
+        "field1ca": -1,
+        "connectionType1cc": 0,
+        "field1ce": 0
+      },
+      "calls": [
+        [
+          "detach",
+          0,
+          0
+        ],
+        [
+          "notify",
+          true,
+          305419896
+        ]
+      ]
+    },
+    {
+      "initial": {
+        "attribute34": -14.5,
+        "attribute38": -14.0,
+        "inverse38": -13.5,
+        "currentSpeed": 22.5,
+        "targetSpeed": 23.0,
+        "field164": 23.5,
+        "speedChange": 24.0,
+        "field16c": 24.5,
+        "field170": 25.0,
+        "stopDistance174": 25.5,
+        "field178": 26.0,
+        "field17c": 26.5,
+        "stopCountdown": 27.0,
+        "stoppedTime": 27.5,
+        "field188": 28.0,
+        "field18c": 28.5,
+        "field190": 29.0,
+        "field194": 29.5,
+        "field198": 30.0,
+        "laneBias": 30.5,
+        "field1a0": 31.0,
+        "field1a4": 31.5,
+        "field1a8": 32.0,
+        "field1ac": 32.5,
+        "field1b0": 33.0,
+        "field1b4": 33.5,
+        "field1b8": 34.0,
+        "field1bc": 34.5,
+        "target44": 287454088,
+        "sourceDefinition48": 287454092,
+        "sourceInstance54": 287454104,
+        "field58": 287454108,
+        "backupEntry60": 287454116,
+        "field1c0": 287454468,
+        "resourceBudget": 287454472,
+        "flags": 287454084,
+        "sourceReference": [
+          287454096,
+          287454100
+        ],
+        "flag5c": 160,
+        "controlByte": 24,
+        "field1d3": 17,
+        "laneBytes": [
+          20,
+          53,
+          34
+        ],
+        "routeState": {
+          "words": [
+            7,
+            287454124,
+            287454128,
+            287454132,
+            287454136,
+            287454140,
+            287454144,
+            287454148,
+            287454152,
+            287454156,
+            287454160,
+            287454164,
+            287454168,
+            287454172
+          ]
+        },
+        "rows": [
+          [
+            -7,
+            11,
+            11
+          ],
+          [
+            -4,
+            28,
+            34
+          ],
+          [
+            -1,
+            45,
+            57
+          ],
+          [
+            2,
+            62,
+            80
+          ],
+          [
+            5,
+            79,
+            103
+          ],
+          [
+            8,
+            96,
+            126
+          ],
+          [
+            11,
+            113,
+            149
+          ],
+          [
+            14,
+            130,
+            172
+          ],
+          [
+            17,
+            147,
+            195
+          ],
+          [
+            20,
+            164,
+            218
+          ],
+          [
+            23,
+            181,
+            241
+          ],
+          [
+            26,
+            198,
+            8
+          ]
+        ],
+        "curve": [
+          [
+            -2.75,
+            -2.5,
+            -2.25
+          ],
+          [
+            -2.0,
+            -1.75,
+            -1.5
+          ],
+          [
+            -1.25,
+            -1.0,
+            -0.75
+          ],
+          [
+            -0.5,
+            -0.25,
+            0.0
+          ]
+        ],
+        "reservations": [],
+        "field1c8": 13580,
+        "field1ca": 4386,
+        "connectionType1cc": 13584,
+        "field1ce": 4386
+      },
+      "defaults": {
+        "sourceReference": [
+          4294967293,
+          18
+        ],
+        "routeOrigin": [
+          -100,
+          200,
+          -0.125
+        ]
+      },
+      "expected": {
+        "attribute34": 0.0,
+        "attribute38": 0.0,
+        "inverse38": -13.5,
+        "currentSpeed": 0.0,
+        "targetSpeed": 0.0,
+        "field164": 0.0,
+        "speedChange": 0.0,
+        "field16c": 0.0,
+        "field170": 0.0,
+        "stopDistance174": 0.0,
+        "field178": 0.0,
+        "field17c": 0.0,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "field188": 3.4028234663852886e+38,
+        "field18c": 3.4028234663852886e+38,
+        "field190": 3.4028234663852886e+38,
+        "field194": 0.0,
+        "field198": 0.0,
+        "laneBias": 0.5,
+        "field1a0": -1.0,
+        "field1a4": 0.0,
+        "field1a8": 0.0,
+        "field1ac": 0.0,
+        "field1b0": 0.0,
+        "field1b4": 0.0,
+        "field1b8": 0.0,
+        "field1bc": 1.0,
+        "target44": -1,
+        "sourceDefinition48": -1,
+        "sourceInstance54": -1,
+        "field58": 0,
+        "backupEntry60": -1,
+        "field1c0": -1,
+        "resourceBudget": 1,
+        "flags": 0,
+        "sourceReference": [
+          4294967293,
+          18
+        ],
+        "flag5c": 0,
+        "controlByte": 8,
+        "field1d3": 0,
+        "laneBytes": [
+          0,
+          0,
+          0
+        ],
+        "routeState": {
+          "words": [
+            4294967295,
+            0,
+            0,
+            0,
+            0,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            0,
+            0,
+            3267887104,
+            1128792064,
+            3187671040
+          ]
+        },
+        "rows": [
+          [
+            -1,
+            11,
+            11
+          ],
+          [
+            -1,
+            28,
+            34
+          ],
+          [
+            -1,
+            45,
+            57
+          ],
+          [
+            -1,
+            62,
+            80
+          ],
+          [
+            -1,
+            79,
+            103
+          ],
+          [
+            -1,
+            96,
+            126
+          ],
+          [
+            -1,
+            113,
+            149
+          ],
+          [
+            -1,
+            130,
+            172
+          ],
+          [
+            -1,
+            147,
+            195
+          ],
+          [
+            -1,
+            164,
+            218
+          ],
+          [
+            -1,
+            181,
+            241
+          ],
+          [
+            -1,
+            198,
+            8
+          ]
+        ],
+        "curve": [
+          [
+            -2.75,
+            -2.5,
+            -2.25
+          ],
+          [
+            -2.0,
+            -1.75,
+            -1.5
+          ],
+          [
+            -1.25,
+            -1.0,
+            -0.75
+          ],
+          [
+            -0.5,
+            -0.25,
+            0.0
+          ]
+        ],
+        "reservations": [],
+        "field1c8": -1,
+        "field1ca": -1,
+        "connectionType1cc": 0,
+        "field1ce": 0
+      },
+      "calls": [
+        [
+          "detach",
+          0,
+          0
+        ],
+        [
+          "notify",
+          true,
+          305419896
+        ]
+      ]
+    },
+    {
+      "initial": {
+        "attribute34": -13.5,
+        "attribute38": -13.0,
+        "inverse38": -12.5,
+        "currentSpeed": 23.5,
+        "targetSpeed": 24.0,
+        "field164": 24.5,
+        "speedChange": 25.0,
+        "field16c": 25.5,
+        "field170": 26.0,
+        "stopDistance174": 26.5,
+        "field178": 27.0,
+        "field17c": 27.5,
+        "stopCountdown": 28.0,
+        "stoppedTime": 28.5,
+        "field188": 29.0,
+        "field18c": 29.5,
+        "field190": 30.0,
+        "field194": 30.5,
+        "field198": 31.0,
+        "laneBias": 31.5,
+        "field1a0": 32.0,
+        "field1a4": 32.5,
+        "field1a8": 33.0,
+        "field1ac": 33.5,
+        "field1b0": 34.0,
+        "field1b4": 34.5,
+        "field1b8": 35.0,
+        "field1bc": 35.5,
+        "target44": 287454088,
+        "sourceDefinition48": 287454092,
+        "sourceInstance54": 287454104,
+        "field58": 287454108,
+        "backupEntry60": 287454116,
+        "field1c0": 287454468,
+        "resourceBudget": 287454472,
+        "flags": 287454084,
+        "sourceReference": [
+          287454096,
+          287454100
+        ],
+        "flag5c": 160,
+        "controlByte": 24,
+        "field1d3": 17,
+        "laneBytes": [
+          20,
+          53,
+          34
+        ],
+        "routeState": {
+          "words": [
+            7,
+            287454124,
+            287454128,
+            287454132,
+            287454136,
+            287454140,
+            287454144,
+            287454148,
+            287454152,
+            287454156,
+            287454160,
+            287454164,
+            287454168,
+            287454172
+          ]
+        },
+        "rows": [
+          [
+            -7,
+            12,
+            12
+          ],
+          [
+            -4,
+            29,
+            35
+          ],
+          [
+            -1,
+            46,
+            58
+          ],
+          [
+            2,
+            63,
+            81
+          ],
+          [
+            5,
+            80,
+            104
+          ],
+          [
+            8,
+            97,
+            127
+          ],
+          [
+            11,
+            114,
+            150
+          ],
+          [
+            14,
+            131,
+            173
+          ],
+          [
+            17,
+            148,
+            196
+          ],
+          [
+            20,
+            165,
+            219
+          ],
+          [
+            23,
+            182,
+            242
+          ],
+          [
+            26,
+            199,
+            9
+          ]
+        ],
+        "curve": [
+          [
+            -3.0,
+            -2.75,
+            -2.5
+          ],
+          [
+            -2.25,
+            -2.0,
+            -1.75
+          ],
+          [
+            -1.5,
+            -1.25,
+            -1.0
+          ],
+          [
+            -0.75,
+            -0.5,
+            -0.25
+          ]
+        ],
+        "reservations": [
+          {
+            "key": 3,
+            "encodedPath": 1,
+            "amount": 4
+          }
+        ],
+        "field1c8": 13580,
+        "field1ca": 4386,
+        "connectionType1cc": 13584,
+        "field1ce": 4386
+      },
+      "defaults": {
+        "sourceReference": [
+          4294967293,
+          19
+        ],
+        "routeOrigin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "attribute34": 0.0,
+        "attribute38": 0.0,
+        "inverse38": -12.5,
+        "currentSpeed": 0.0,
+        "targetSpeed": 0.0,
+        "field164": 0.0,
+        "speedChange": 0.0,
+        "field16c": 0.0,
+        "field170": 0.0,
+        "stopDistance174": 0.0,
+        "field178": 0.0,
+        "field17c": 0.0,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "field188": 3.4028234663852886e+38,
+        "field18c": 3.4028234663852886e+38,
+        "field190": 3.4028234663852886e+38,
+        "field194": 0.0,
+        "field198": 0.0,
+        "laneBias": 0.5,
+        "field1a0": -1.0,
+        "field1a4": 0.0,
+        "field1a8": 0.0,
+        "field1ac": 0.0,
+        "field1b0": 0.0,
+        "field1b4": 0.0,
+        "field1b8": 0.0,
+        "field1bc": 1.0,
+        "target44": -1,
+        "sourceDefinition48": -1,
+        "sourceInstance54": -1,
+        "field58": 0,
+        "backupEntry60": -1,
+        "field1c0": -1,
+        "resourceBudget": 1,
+        "flags": 0,
+        "sourceReference": [
+          4294967293,
+          19
+        ],
+        "flag5c": 0,
+        "controlByte": 8,
+        "field1d3": 0,
+        "laneBytes": [
+          0,
+          0,
+          0
+        ],
+        "routeState": {
+          "words": [
+            4294967295,
+            0,
+            0,
+            0,
+            0,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "rows": [
+          [
+            -1,
+            12,
+            12
+          ],
+          [
+            -1,
+            29,
+            35
+          ],
+          [
+            -1,
+            46,
+            58
+          ],
+          [
+            -1,
+            63,
+            81
+          ],
+          [
+            -1,
+            80,
+            104
+          ],
+          [
+            -1,
+            97,
+            127
+          ],
+          [
+            -1,
+            114,
+            150
+          ],
+          [
+            -1,
+            131,
+            173
+          ],
+          [
+            -1,
+            148,
+            196
+          ],
+          [
+            -1,
+            165,
+            219
+          ],
+          [
+            -1,
+            182,
+            242
+          ],
+          [
+            -1,
+            199,
+            9
+          ]
+        ],
+        "curve": [
+          [
+            -3.0,
+            -2.75,
+            -2.5
+          ],
+          [
+            -2.25,
+            -2.0,
+            -1.75
+          ],
+          [
+            -1.5,
+            -1.25,
+            -1.0
+          ],
+          [
+            -0.75,
+            -0.5,
+            -0.25
+          ]
+        ],
+        "reservations": [],
+        "field1c8": -1,
+        "field1ca": -1,
+        "connectionType1cc": 0,
+        "field1ce": 0
+      },
+      "calls": [
+        [
+          "detach",
+          0,
+          0
+        ],
+        [
+          "notify",
+          true,
+          305419896
+        ]
+      ]
+    },
+    {
+      "initial": {
+        "attribute34": -12.5,
+        "attribute38": -12.0,
+        "inverse38": -11.5,
+        "currentSpeed": 24.5,
+        "targetSpeed": 25.0,
+        "field164": 25.5,
+        "speedChange": 26.0,
+        "field16c": 26.5,
+        "field170": 27.0,
+        "stopDistance174": 27.5,
+        "field178": 28.0,
+        "field17c": 28.5,
+        "stopCountdown": 29.0,
+        "stoppedTime": 29.5,
+        "field188": 30.0,
+        "field18c": 30.5,
+        "field190": 31.0,
+        "field194": 31.5,
+        "field198": 32.0,
+        "laneBias": 32.5,
+        "field1a0": 33.0,
+        "field1a4": 33.5,
+        "field1a8": 34.0,
+        "field1ac": 34.5,
+        "field1b0": 35.0,
+        "field1b4": 35.5,
+        "field1b8": 36.0,
+        "field1bc": 36.5,
+        "target44": 287454088,
+        "sourceDefinition48": 287454092,
+        "sourceInstance54": 287454104,
+        "field58": 287454108,
+        "backupEntry60": 287454116,
+        "field1c0": 287454468,
+        "resourceBudget": 287454472,
+        "flags": 287454084,
+        "sourceReference": [
+          287454096,
+          287454100
+        ],
+        "flag5c": 160,
+        "controlByte": 24,
+        "field1d3": 17,
+        "laneBytes": [
+          20,
+          53,
+          34
+        ],
+        "routeState": {
+          "words": [
+            7,
+            287454124,
+            287454128,
+            287454132,
+            287454136,
+            287454140,
+            287454144,
+            287454148,
+            287454152,
+            287454156,
+            287454160,
+            287454164,
+            287454168,
+            287454172
+          ]
+        },
+        "rows": [
+          [
+            -7,
+            13,
+            13
+          ],
+          [
+            -4,
+            30,
+            36
+          ],
+          [
+            -1,
+            47,
+            59
+          ],
+          [
+            2,
+            64,
+            82
+          ],
+          [
+            5,
+            81,
+            105
+          ],
+          [
+            8,
+            98,
+            128
+          ],
+          [
+            11,
+            115,
+            151
+          ],
+          [
+            14,
+            132,
+            174
+          ],
+          [
+            17,
+            149,
+            197
+          ],
+          [
+            20,
+            166,
+            220
+          ],
+          [
+            23,
+            183,
+            243
+          ],
+          [
+            26,
+            200,
+            10
+          ]
+        ],
+        "curve": [
+          [
+            -3.25,
+            -3.0,
+            -2.75
+          ],
+          [
+            -2.5,
+            -2.25,
+            -2.0
+          ],
+          [
+            -1.75,
+            -1.5,
+            -1.25
+          ],
+          [
+            -1.0,
+            -0.75,
+            -0.5
+          ]
+        ],
+        "reservations": [
+          {
+            "key": 3,
+            "encodedPath": 1,
+            "amount": 4
+          }
+        ],
+        "field1c8": 13580,
+        "field1ca": 4386,
+        "connectionType1cc": 13584,
+        "field1ce": 4386
+      },
+      "defaults": {
+        "sourceReference": [
+          4294967293,
+          20
+        ],
+        "routeOrigin": [
+          1,
+          -2.25,
+          3.5
+        ]
+      },
+      "expected": {
+        "attribute34": 0.0,
+        "attribute38": 0.0,
+        "inverse38": -11.5,
+        "currentSpeed": 0.0,
+        "targetSpeed": 0.0,
+        "field164": 0.0,
+        "speedChange": 0.0,
+        "field16c": 0.0,
+        "field170": 0.0,
+        "stopDistance174": 0.0,
+        "field178": 0.0,
+        "field17c": 0.0,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "field188": 3.4028234663852886e+38,
+        "field18c": 3.4028234663852886e+38,
+        "field190": 3.4028234663852886e+38,
+        "field194": 0.0,
+        "field198": 0.0,
+        "laneBias": 0.5,
+        "field1a0": -1.0,
+        "field1a4": 0.0,
+        "field1a8": 0.0,
+        "field1ac": 0.0,
+        "field1b0": 0.0,
+        "field1b4": 0.0,
+        "field1b8": 0.0,
+        "field1bc": 1.0,
+        "target44": -1,
+        "sourceDefinition48": -1,
+        "sourceInstance54": -1,
+        "field58": 0,
+        "backupEntry60": -1,
+        "field1c0": -1,
+        "resourceBudget": 1,
+        "flags": 0,
+        "sourceReference": [
+          4294967293,
+          20
+        ],
+        "flag5c": 0,
+        "controlByte": 8,
+        "field1d3": 0,
+        "laneBytes": [
+          0,
+          0,
+          0
+        ],
+        "routeState": {
+          "words": [
+            4294967295,
+            0,
+            0,
+            0,
+            0,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            0,
+            0,
+            1065353216,
+            3222274048,
+            1080033280
+          ]
+        },
+        "rows": [
+          [
+            -1,
+            13,
+            13
+          ],
+          [
+            -1,
+            30,
+            36
+          ],
+          [
+            -1,
+            47,
+            59
+          ],
+          [
+            -1,
+            64,
+            82
+          ],
+          [
+            -1,
+            81,
+            105
+          ],
+          [
+            -1,
+            98,
+            128
+          ],
+          [
+            -1,
+            115,
+            151
+          ],
+          [
+            -1,
+            132,
+            174
+          ],
+          [
+            -1,
+            149,
+            197
+          ],
+          [
+            -1,
+            166,
+            220
+          ],
+          [
+            -1,
+            183,
+            243
+          ],
+          [
+            -1,
+            200,
+            10
+          ]
+        ],
+        "curve": [
+          [
+            -3.25,
+            -3.0,
+            -2.75
+          ],
+          [
+            -2.5,
+            -2.25,
+            -2.0
+          ],
+          [
+            -1.75,
+            -1.5,
+            -1.25
+          ],
+          [
+            -1.0,
+            -0.75,
+            -0.5
+          ]
+        ],
+        "reservations": [],
+        "field1c8": -1,
+        "field1ca": -1,
+        "connectionType1cc": 0,
+        "field1ce": 0
+      },
+      "calls": [
+        [
+          "detach",
+          0,
+          0
+        ],
+        [
+          "notify",
+          true,
+          305419896
+        ]
+      ]
+    },
+    {
+      "initial": {
+        "attribute34": -11.5,
+        "attribute38": -11.0,
+        "inverse38": -10.5,
+        "currentSpeed": 25.5,
+        "targetSpeed": 26.0,
+        "field164": 26.5,
+        "speedChange": 27.0,
+        "field16c": 27.5,
+        "field170": 28.0,
+        "stopDistance174": 28.5,
+        "field178": 29.0,
+        "field17c": 29.5,
+        "stopCountdown": 30.0,
+        "stoppedTime": 30.5,
+        "field188": 31.0,
+        "field18c": 31.5,
+        "field190": 32.0,
+        "field194": 32.5,
+        "field198": 33.0,
+        "laneBias": 33.5,
+        "field1a0": 34.0,
+        "field1a4": 34.5,
+        "field1a8": 35.0,
+        "field1ac": 35.5,
+        "field1b0": 36.0,
+        "field1b4": 36.5,
+        "field1b8": 37.0,
+        "field1bc": 37.5,
+        "target44": 287454088,
+        "sourceDefinition48": 287454092,
+        "sourceInstance54": 287454104,
+        "field58": 287454108,
+        "backupEntry60": 287454116,
+        "field1c0": 287454468,
+        "resourceBudget": 287454472,
+        "flags": 287454084,
+        "sourceReference": [
+          287454096,
+          287454100
+        ],
+        "flag5c": 160,
+        "controlByte": 24,
+        "field1d3": 17,
+        "laneBytes": [
+          20,
+          53,
+          34
+        ],
+        "routeState": {
+          "words": [
+            7,
+            287454124,
+            287454128,
+            287454132,
+            287454136,
+            287454140,
+            287454144,
+            287454148,
+            287454152,
+            287454156,
+            287454160,
+            287454164,
+            287454168,
+            287454172
+          ]
+        },
+        "rows": [
+          [
+            -7,
+            14,
+            14
+          ],
+          [
+            -4,
+            31,
+            37
+          ],
+          [
+            -1,
+            48,
+            60
+          ],
+          [
+            2,
+            65,
+            83
+          ],
+          [
+            5,
+            82,
+            106
+          ],
+          [
+            8,
+            99,
+            129
+          ],
+          [
+            11,
+            116,
+            152
+          ],
+          [
+            14,
+            133,
+            175
+          ],
+          [
+            17,
+            150,
+            198
+          ],
+          [
+            20,
+            167,
+            221
+          ],
+          [
+            23,
+            184,
+            244
+          ],
+          [
+            26,
+            201,
+            11
+          ]
+        ],
+        "curve": [
+          [
+            -3.5,
+            -3.25,
+            -3.0
+          ],
+          [
+            -2.75,
+            -2.5,
+            -2.25
+          ],
+          [
+            -2.0,
+            -1.75,
+            -1.5
+          ],
+          [
+            -1.25,
+            -1.0,
+            -0.75
+          ]
+        ],
+        "reservations": [
+          {
+            "key": 3,
+            "encodedPath": 1,
+            "amount": 4
+          }
+        ],
+        "field1c8": 13580,
+        "field1ca": 4386,
+        "connectionType1cc": 13584,
+        "field1ce": 4386
+      },
+      "defaults": {
+        "sourceReference": [
+          4294967293,
+          21
+        ],
+        "routeOrigin": [
+          -100,
+          200,
+          -0.125
+        ]
+      },
+      "expected": {
+        "attribute34": 0.0,
+        "attribute38": 0.0,
+        "inverse38": -10.5,
+        "currentSpeed": 0.0,
+        "targetSpeed": 0.0,
+        "field164": 0.0,
+        "speedChange": 0.0,
+        "field16c": 0.0,
+        "field170": 0.0,
+        "stopDistance174": 0.0,
+        "field178": 0.0,
+        "field17c": 0.0,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "field188": 3.4028234663852886e+38,
+        "field18c": 3.4028234663852886e+38,
+        "field190": 3.4028234663852886e+38,
+        "field194": 0.0,
+        "field198": 0.0,
+        "laneBias": 0.5,
+        "field1a0": -1.0,
+        "field1a4": 0.0,
+        "field1a8": 0.0,
+        "field1ac": 0.0,
+        "field1b0": 0.0,
+        "field1b4": 0.0,
+        "field1b8": 0.0,
+        "field1bc": 1.0,
+        "target44": -1,
+        "sourceDefinition48": -1,
+        "sourceInstance54": -1,
+        "field58": 0,
+        "backupEntry60": -1,
+        "field1c0": -1,
+        "resourceBudget": 1,
+        "flags": 0,
+        "sourceReference": [
+          4294967293,
+          21
+        ],
+        "flag5c": 0,
+        "controlByte": 8,
+        "field1d3": 0,
+        "laneBytes": [
+          0,
+          0,
+          0
+        ],
+        "routeState": {
+          "words": [
+            4294967295,
+            0,
+            0,
+            0,
+            0,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            0,
+            0,
+            3267887104,
+            1128792064,
+            3187671040
+          ]
+        },
+        "rows": [
+          [
+            -1,
+            14,
+            14
+          ],
+          [
+            -1,
+            31,
+            37
+          ],
+          [
+            -1,
+            48,
+            60
+          ],
+          [
+            -1,
+            65,
+            83
+          ],
+          [
+            -1,
+            82,
+            106
+          ],
+          [
+            -1,
+            99,
+            129
+          ],
+          [
+            -1,
+            116,
+            152
+          ],
+          [
+            -1,
+            133,
+            175
+          ],
+          [
+            -1,
+            150,
+            198
+          ],
+          [
+            -1,
+            167,
+            221
+          ],
+          [
+            -1,
+            184,
+            244
+          ],
+          [
+            -1,
+            201,
+            11
+          ]
+        ],
+        "curve": [
+          [
+            -3.5,
+            -3.25,
+            -3.0
+          ],
+          [
+            -2.75,
+            -2.5,
+            -2.25
+          ],
+          [
+            -2.0,
+            -1.75,
+            -1.5
+          ],
+          [
+            -1.25,
+            -1.0,
+            -0.75
+          ]
+        ],
+        "reservations": [],
+        "field1c8": -1,
+        "field1ca": -1,
+        "connectionType1cc": 0,
+        "field1ce": 0
+      },
+      "calls": [
+        [
+          "detach",
+          0,
+          0
+        ],
+        [
+          "notify",
+          true,
+          305419896
+        ]
+      ]
+    },
+    {
+      "initial": {
+        "attribute34": -10.5,
+        "attribute38": -10.0,
+        "inverse38": -9.5,
+        "currentSpeed": 26.5,
+        "targetSpeed": 27.0,
+        "field164": 27.5,
+        "speedChange": 28.0,
+        "field16c": 28.5,
+        "field170": 29.0,
+        "stopDistance174": 29.5,
+        "field178": 30.0,
+        "field17c": 30.5,
+        "stopCountdown": 31.0,
+        "stoppedTime": 31.5,
+        "field188": 32.0,
+        "field18c": 32.5,
+        "field190": 33.0,
+        "field194": 33.5,
+        "field198": 34.0,
+        "laneBias": 34.5,
+        "field1a0": 35.0,
+        "field1a4": 35.5,
+        "field1a8": 36.0,
+        "field1ac": 36.5,
+        "field1b0": 37.0,
+        "field1b4": 37.5,
+        "field1b8": 38.0,
+        "field1bc": 38.5,
+        "target44": 287454088,
+        "sourceDefinition48": 287454092,
+        "sourceInstance54": 287454104,
+        "field58": 287454108,
+        "backupEntry60": 287454116,
+        "field1c0": 287454468,
+        "resourceBudget": 287454472,
+        "flags": 287454084,
+        "sourceReference": [
+          287454096,
+          287454100
+        ],
+        "flag5c": 160,
+        "controlByte": 24,
+        "field1d3": 17,
+        "laneBytes": [
+          20,
+          53,
+          34
+        ],
+        "routeState": {
+          "words": [
+            7,
+            287454124,
+            287454128,
+            287454132,
+            287454136,
+            287454140,
+            287454144,
+            287454148,
+            287454152,
+            287454156,
+            287454160,
+            287454164,
+            287454168,
+            287454172
+          ]
+        },
+        "rows": [
+          [
+            -7,
+            15,
+            15
+          ],
+          [
+            -4,
+            32,
+            38
+          ],
+          [
+            -1,
+            49,
+            61
+          ],
+          [
+            2,
+            66,
+            84
+          ],
+          [
+            5,
+            83,
+            107
+          ],
+          [
+            8,
+            100,
+            130
+          ],
+          [
+            11,
+            117,
+            153
+          ],
+          [
+            14,
+            134,
+            176
+          ],
+          [
+            17,
+            151,
+            199
+          ],
+          [
+            20,
+            168,
+            222
+          ],
+          [
+            23,
+            185,
+            245
+          ],
+          [
+            26,
+            202,
+            12
+          ]
+        ],
+        "curve": [
+          [
+            -3.75,
+            -3.5,
+            -3.25
+          ],
+          [
+            -3.0,
+            -2.75,
+            -2.5
+          ],
+          [
+            -2.25,
+            -2.0,
+            -1.75
+          ],
+          [
+            -1.5,
+            -1.25,
+            -1.0
+          ]
+        ],
+        "reservations": [
+          {
+            "key": 3,
+            "encodedPath": 1,
+            "amount": 4
+          },
+          {
+            "key": 4,
+            "encodedPath": 3,
+            "amount": 5
+          },
+          {
+            "key": 5,
+            "encodedPath": 5,
+            "amount": 6
+          }
+        ],
+        "field1c8": 13580,
+        "field1ca": 4386,
+        "connectionType1cc": 13584,
+        "field1ce": 4386
+      },
+      "defaults": {
+        "sourceReference": [
+          4294967293,
+          22
+        ],
+        "routeOrigin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "attribute34": 0.0,
+        "attribute38": 0.0,
+        "inverse38": -9.5,
+        "currentSpeed": 0.0,
+        "targetSpeed": 0.0,
+        "field164": 0.0,
+        "speedChange": 0.0,
+        "field16c": 0.0,
+        "field170": 0.0,
+        "stopDistance174": 0.0,
+        "field178": 0.0,
+        "field17c": 0.0,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "field188": 3.4028234663852886e+38,
+        "field18c": 3.4028234663852886e+38,
+        "field190": 3.4028234663852886e+38,
+        "field194": 0.0,
+        "field198": 0.0,
+        "laneBias": 0.5,
+        "field1a0": -1.0,
+        "field1a4": 0.0,
+        "field1a8": 0.0,
+        "field1ac": 0.0,
+        "field1b0": 0.0,
+        "field1b4": 0.0,
+        "field1b8": 0.0,
+        "field1bc": 1.0,
+        "target44": -1,
+        "sourceDefinition48": -1,
+        "sourceInstance54": -1,
+        "field58": 0,
+        "backupEntry60": -1,
+        "field1c0": -1,
+        "resourceBudget": 1,
+        "flags": 0,
+        "sourceReference": [
+          4294967293,
+          22
+        ],
+        "flag5c": 0,
+        "controlByte": 8,
+        "field1d3": 0,
+        "laneBytes": [
+          0,
+          0,
+          0
+        ],
+        "routeState": {
+          "words": [
+            4294967295,
+            0,
+            0,
+            0,
+            0,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "rows": [
+          [
+            -1,
+            15,
+            15
+          ],
+          [
+            -1,
+            32,
+            38
+          ],
+          [
+            -1,
+            49,
+            61
+          ],
+          [
+            -1,
+            66,
+            84
+          ],
+          [
+            -1,
+            83,
+            107
+          ],
+          [
+            -1,
+            100,
+            130
+          ],
+          [
+            -1,
+            117,
+            153
+          ],
+          [
+            -1,
+            134,
+            176
+          ],
+          [
+            -1,
+            151,
+            199
+          ],
+          [
+            -1,
+            168,
+            222
+          ],
+          [
+            -1,
+            185,
+            245
+          ],
+          [
+            -1,
+            202,
+            12
+          ]
+        ],
+        "curve": [
+          [
+            -3.75,
+            -3.5,
+            -3.25
+          ],
+          [
+            -3.0,
+            -2.75,
+            -2.5
+          ],
+          [
+            -2.25,
+            -2.0,
+            -1.75
+          ],
+          [
+            -1.5,
+            -1.25,
+            -1.0
+          ]
+        ],
+        "reservations": [],
+        "field1c8": -1,
+        "field1ca": -1,
+        "connectionType1cc": 0,
+        "field1ce": 0
+      },
+      "calls": [
+        [
+          "detach",
+          0,
+          0
+        ],
+        [
+          "notify",
+          true,
+          305419896
+        ]
+      ]
+    },
+    {
+      "initial": {
+        "attribute34": -9.5,
+        "attribute38": -9.0,
+        "inverse38": -8.5,
+        "currentSpeed": 27.5,
+        "targetSpeed": 28.0,
+        "field164": 28.5,
+        "speedChange": 29.0,
+        "field16c": 29.5,
+        "field170": 30.0,
+        "stopDistance174": 30.5,
+        "field178": 31.0,
+        "field17c": 31.5,
+        "stopCountdown": 32.0,
+        "stoppedTime": 32.5,
+        "field188": 33.0,
+        "field18c": 33.5,
+        "field190": 34.0,
+        "field194": 34.5,
+        "field198": 35.0,
+        "laneBias": 35.5,
+        "field1a0": 36.0,
+        "field1a4": 36.5,
+        "field1a8": 37.0,
+        "field1ac": 37.5,
+        "field1b0": 38.0,
+        "field1b4": 38.5,
+        "field1b8": 39.0,
+        "field1bc": 39.5,
+        "target44": 287454088,
+        "sourceDefinition48": 287454092,
+        "sourceInstance54": 287454104,
+        "field58": 287454108,
+        "backupEntry60": 287454116,
+        "field1c0": 287454468,
+        "resourceBudget": 287454472,
+        "flags": 287454084,
+        "sourceReference": [
+          287454096,
+          287454100
+        ],
+        "flag5c": 160,
+        "controlByte": 24,
+        "field1d3": 17,
+        "laneBytes": [
+          20,
+          53,
+          34
+        ],
+        "routeState": {
+          "words": [
+            7,
+            287454124,
+            287454128,
+            287454132,
+            287454136,
+            287454140,
+            287454144,
+            287454148,
+            287454152,
+            287454156,
+            287454160,
+            287454164,
+            287454168,
+            287454172
+          ]
+        },
+        "rows": [
+          [
+            -7,
+            16,
+            16
+          ],
+          [
+            -4,
+            33,
+            39
+          ],
+          [
+            -1,
+            50,
+            62
+          ],
+          [
+            2,
+            67,
+            85
+          ],
+          [
+            5,
+            84,
+            108
+          ],
+          [
+            8,
+            101,
+            131
+          ],
+          [
+            11,
+            118,
+            154
+          ],
+          [
+            14,
+            135,
+            177
+          ],
+          [
+            17,
+            152,
+            200
+          ],
+          [
+            20,
+            169,
+            223
+          ],
+          [
+            23,
+            186,
+            246
+          ],
+          [
+            26,
+            203,
+            13
+          ]
+        ],
+        "curve": [
+          [
+            -4.0,
+            -3.75,
+            -3.5
+          ],
+          [
+            -3.25,
+            -3.0,
+            -2.75
+          ],
+          [
+            -2.5,
+            -2.25,
+            -2.0
+          ],
+          [
+            -1.75,
+            -1.5,
+            -1.25
+          ]
+        ],
+        "reservations": [
+          {
+            "key": 3,
+            "encodedPath": 1,
+            "amount": 4
+          },
+          {
+            "key": 4,
+            "encodedPath": 3,
+            "amount": 5
+          },
+          {
+            "key": 5,
+            "encodedPath": 5,
+            "amount": 6
+          }
+        ],
+        "field1c8": 13580,
+        "field1ca": 4386,
+        "connectionType1cc": 13584,
+        "field1ce": 4386
+      },
+      "defaults": {
+        "sourceReference": [
+          4294967293,
+          23
+        ],
+        "routeOrigin": [
+          1,
+          -2.25,
+          3.5
+        ]
+      },
+      "expected": {
+        "attribute34": 0.0,
+        "attribute38": 0.0,
+        "inverse38": -8.5,
+        "currentSpeed": 0.0,
+        "targetSpeed": 0.0,
+        "field164": 0.0,
+        "speedChange": 0.0,
+        "field16c": 0.0,
+        "field170": 0.0,
+        "stopDistance174": 0.0,
+        "field178": 0.0,
+        "field17c": 0.0,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "field188": 3.4028234663852886e+38,
+        "field18c": 3.4028234663852886e+38,
+        "field190": 3.4028234663852886e+38,
+        "field194": 0.0,
+        "field198": 0.0,
+        "laneBias": 0.5,
+        "field1a0": -1.0,
+        "field1a4": 0.0,
+        "field1a8": 0.0,
+        "field1ac": 0.0,
+        "field1b0": 0.0,
+        "field1b4": 0.0,
+        "field1b8": 0.0,
+        "field1bc": 1.0,
+        "target44": -1,
+        "sourceDefinition48": -1,
+        "sourceInstance54": -1,
+        "field58": 0,
+        "backupEntry60": -1,
+        "field1c0": -1,
+        "resourceBudget": 1,
+        "flags": 0,
+        "sourceReference": [
+          4294967293,
+          23
+        ],
+        "flag5c": 0,
+        "controlByte": 8,
+        "field1d3": 0,
+        "laneBytes": [
+          0,
+          0,
+          0
+        ],
+        "routeState": {
+          "words": [
+            4294967295,
+            0,
+            0,
+            0,
+            0,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            0,
+            0,
+            1065353216,
+            3222274048,
+            1080033280
+          ]
+        },
+        "rows": [
+          [
+            -1,
+            16,
+            16
+          ],
+          [
+            -1,
+            33,
+            39
+          ],
+          [
+            -1,
+            50,
+            62
+          ],
+          [
+            -1,
+            67,
+            85
+          ],
+          [
+            -1,
+            84,
+            108
+          ],
+          [
+            -1,
+            101,
+            131
+          ],
+          [
+            -1,
+            118,
+            154
+          ],
+          [
+            -1,
+            135,
+            177
+          ],
+          [
+            -1,
+            152,
+            200
+          ],
+          [
+            -1,
+            169,
+            223
+          ],
+          [
+            -1,
+            186,
+            246
+          ],
+          [
+            -1,
+            203,
+            13
+          ]
+        ],
+        "curve": [
+          [
+            -4.0,
+            -3.75,
+            -3.5
+          ],
+          [
+            -3.25,
+            -3.0,
+            -2.75
+          ],
+          [
+            -2.5,
+            -2.25,
+            -2.0
+          ],
+          [
+            -1.75,
+            -1.5,
+            -1.25
+          ]
+        ],
+        "reservations": [],
+        "field1c8": -1,
+        "field1ca": -1,
+        "connectionType1cc": 0,
+        "field1ce": 0
+      },
+      "calls": [
+        [
+          "detach",
+          0,
+          0
+        ],
+        [
+          "notify",
+          true,
+          305419896
+        ]
+      ]
+    },
+    {
+      "initial": {
+        "attribute34": -8.5,
+        "attribute38": -8.0,
+        "inverse38": -7.5,
+        "currentSpeed": 28.5,
+        "targetSpeed": 29.0,
+        "field164": 29.5,
+        "speedChange": 30.0,
+        "field16c": 30.5,
+        "field170": 31.0,
+        "stopDistance174": 31.5,
+        "field178": 32.0,
+        "field17c": 32.5,
+        "stopCountdown": 33.0,
+        "stoppedTime": 33.5,
+        "field188": 34.0,
+        "field18c": 34.5,
+        "field190": 35.0,
+        "field194": 35.5,
+        "field198": 36.0,
+        "laneBias": 36.5,
+        "field1a0": 37.0,
+        "field1a4": 37.5,
+        "field1a8": 38.0,
+        "field1ac": 38.5,
+        "field1b0": 39.0,
+        "field1b4": 39.5,
+        "field1b8": 40.0,
+        "field1bc": 40.5,
+        "target44": 287454088,
+        "sourceDefinition48": 287454092,
+        "sourceInstance54": 287454104,
+        "field58": 287454108,
+        "backupEntry60": 287454116,
+        "field1c0": 287454468,
+        "resourceBudget": 287454472,
+        "flags": 287454084,
+        "sourceReference": [
+          287454096,
+          287454100
+        ],
+        "flag5c": 160,
+        "controlByte": 24,
+        "field1d3": 17,
+        "laneBytes": [
+          20,
+          53,
+          34
+        ],
+        "routeState": {
+          "words": [
+            7,
+            287454124,
+            287454128,
+            287454132,
+            287454136,
+            287454140,
+            287454144,
+            287454148,
+            287454152,
+            287454156,
+            287454160,
+            287454164,
+            287454168,
+            287454172
+          ]
+        },
+        "rows": [
+          [
+            -7,
+            17,
+            17
+          ],
+          [
+            -4,
+            34,
+            40
+          ],
+          [
+            -1,
+            51,
+            63
+          ],
+          [
+            2,
+            68,
+            86
+          ],
+          [
+            5,
+            85,
+            109
+          ],
+          [
+            8,
+            102,
+            132
+          ],
+          [
+            11,
+            119,
+            155
+          ],
+          [
+            14,
+            136,
+            178
+          ],
+          [
+            17,
+            153,
+            201
+          ],
+          [
+            20,
+            170,
+            224
+          ],
+          [
+            23,
+            187,
+            247
+          ],
+          [
+            26,
+            204,
+            14
+          ]
+        ],
+        "curve": [
+          [
+            -4.25,
+            -4.0,
+            -3.75
+          ],
+          [
+            -3.5,
+            -3.25,
+            -3.0
+          ],
+          [
+            -2.75,
+            -2.5,
+            -2.25
+          ],
+          [
+            -2.0,
+            -1.75,
+            -1.5
+          ]
+        ],
+        "reservations": [
+          {
+            "key": 3,
+            "encodedPath": 1,
+            "amount": 4
+          },
+          {
+            "key": 4,
+            "encodedPath": 3,
+            "amount": 5
+          },
+          {
+            "key": 5,
+            "encodedPath": 5,
+            "amount": 6
+          }
+        ],
+        "field1c8": 13580,
+        "field1ca": 4386,
+        "connectionType1cc": 13584,
+        "field1ce": 4386
+      },
+      "defaults": {
+        "sourceReference": [
+          4294967293,
+          24
+        ],
+        "routeOrigin": [
+          -100,
+          200,
+          -0.125
+        ]
+      },
+      "expected": {
+        "attribute34": 0.0,
+        "attribute38": 0.0,
+        "inverse38": -7.5,
+        "currentSpeed": 0.0,
+        "targetSpeed": 0.0,
+        "field164": 0.0,
+        "speedChange": 0.0,
+        "field16c": 0.0,
+        "field170": 0.0,
+        "stopDistance174": 0.0,
+        "field178": 0.0,
+        "field17c": 0.0,
+        "stopCountdown": 5.0,
+        "stoppedTime": 0.0,
+        "field188": 3.4028234663852886e+38,
+        "field18c": 3.4028234663852886e+38,
+        "field190": 3.4028234663852886e+38,
+        "field194": 0.0,
+        "field198": 0.0,
+        "laneBias": 0.5,
+        "field1a0": -1.0,
+        "field1a4": 0.0,
+        "field1a8": 0.0,
+        "field1ac": 0.0,
+        "field1b0": 0.0,
+        "field1b4": 0.0,
+        "field1b8": 0.0,
+        "field1bc": 1.0,
+        "target44": -1,
+        "sourceDefinition48": -1,
+        "sourceInstance54": -1,
+        "field58": 0,
+        "backupEntry60": -1,
+        "field1c0": -1,
+        "resourceBudget": 1,
+        "flags": 0,
+        "sourceReference": [
+          4294967293,
+          24
+        ],
+        "flag5c": 0,
+        "controlByte": 8,
+        "field1d3": 0,
+        "laneBytes": [
+          0,
+          0,
+          0
+        ],
+        "routeState": {
+          "words": [
+            4294967295,
+            0,
+            0,
+            0,
+            0,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            0,
+            0,
+            3267887104,
+            1128792064,
+            3187671040
+          ]
+        },
+        "rows": [
+          [
+            -1,
+            17,
+            17
+          ],
+          [
+            -1,
+            34,
+            40
+          ],
+          [
+            -1,
+            51,
+            63
+          ],
+          [
+            -1,
+            68,
+            86
+          ],
+          [
+            -1,
+            85,
+            109
+          ],
+          [
+            -1,
+            102,
+            132
+          ],
+          [
+            -1,
+            119,
+            155
+          ],
+          [
+            -1,
+            136,
+            178
+          ],
+          [
+            -1,
+            153,
+            201
+          ],
+          [
+            -1,
+            170,
+            224
+          ],
+          [
+            -1,
+            187,
+            247
+          ],
+          [
+            -1,
+            204,
+            14
+          ]
+        ],
+        "curve": [
+          [
+            -4.25,
+            -4.0,
+            -3.75
+          ],
+          [
+            -3.5,
+            -3.25,
+            -3.0
+          ],
+          [
+            -2.75,
+            -2.5,
+            -2.25
+          ],
+          [
+            -2.0,
+            -1.75,
+            -1.5
+          ]
+        ],
+        "reservations": [],
+        "field1c8": -1,
+        "field1ca": -1,
+        "connectionType1cc": 0,
+        "field1ce": 0
+      },
+      "calls": [
+        [
+          "detach",
+          0,
+          0
+        ],
+        [
+          "notify",
+          true,
+          305419896
+        ]
+      ]
+    }
+  ],
+  "startingCases": [
+    {
+      "input": {
+        "id": 0,
+        "entryBefore": -1,
+        "entryAfter": 0,
+        "spawn": false,
+        "count": 0,
+        "hasCapacity": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            0,
+            -1
+          ],
+          [
+            "spawn",
+            0
+          ]
+        ],
+        "entryIndex": 0,
+        "counts": [
+          0,
+          0
+        ],
+        "ids": []
+      }
+    },
+    {
+      "input": {
+        "id": 0,
+        "entryBefore": -1,
+        "entryAfter": 0,
+        "spawn": false,
+        "count": 0,
+        "hasCapacity": true
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            0,
+            -1
+          ],
+          [
+            "spawn",
+            0
+          ]
+        ],
+        "entryIndex": 0,
+        "counts": [
+          0,
+          0
+        ],
+        "ids": []
+      }
+    },
+    {
+      "input": {
+        "id": 0,
+        "entryBefore": -1,
+        "entryAfter": 0,
+        "spawn": false,
+        "count": 4294967295,
+        "hasCapacity": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            0,
+            -1
+          ],
+          [
+            "spawn",
+            0
+          ]
+        ],
+        "entryIndex": 0,
+        "counts": [
+          4294967295,
+          4294967295
+        ],
+        "ids": []
+      }
+    },
+    {
+      "input": {
+        "id": 0,
+        "entryBefore": -1,
+        "entryAfter": 0,
+        "spawn": false,
+        "count": 4294967295,
+        "hasCapacity": true
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            0,
+            -1
+          ],
+          [
+            "spawn",
+            0
+          ]
+        ],
+        "entryIndex": 0,
+        "counts": [
+          4294967295,
+          4294967295
+        ],
+        "ids": []
+      }
+    },
+    {
+      "input": {
+        "id": 0,
+        "entryBefore": -1,
+        "entryAfter": 0,
+        "spawn": true,
+        "count": 0,
+        "hasCapacity": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            0,
+            -1
+          ],
+          [
+            "spawn",
+            0
+          ]
+        ],
+        "entryIndex": 0,
+        "counts": [
+          1,
+          0
+        ],
+        "ids": [
+          0
+        ]
+      }
+    },
+    {
+      "input": {
+        "id": 0,
+        "entryBefore": -1,
+        "entryAfter": 0,
+        "spawn": true,
+        "count": 0,
+        "hasCapacity": true
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            0,
+            -1
+          ],
+          [
+            "spawn",
+            0
+          ]
+        ],
+        "entryIndex": 0,
+        "counts": [
+          1,
+          0
+        ],
+        "ids": [
+          0
+        ]
+      }
+    },
+    {
+      "input": {
+        "id": 0,
+        "entryBefore": -1,
+        "entryAfter": 0,
+        "spawn": true,
+        "count": 4294967295,
+        "hasCapacity": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            0,
+            -1
+          ],
+          [
+            "spawn",
+            0
+          ]
+        ],
+        "entryIndex": 0,
+        "counts": [
+          0,
+          4294967295
+        ],
+        "ids": [
+          0
+        ]
+      }
+    },
+    {
+      "input": {
+        "id": 0,
+        "entryBefore": -1,
+        "entryAfter": 0,
+        "spawn": true,
+        "count": 4294967295,
+        "hasCapacity": true
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            0,
+            -1
+          ],
+          [
+            "spawn",
+            0
+          ]
+        ],
+        "entryIndex": 0,
+        "counts": [
+          0,
+          4294967295
+        ],
+        "ids": [
+          0
+        ]
+      }
+    },
+    {
+      "input": {
+        "id": 0,
+        "entryBefore": -1,
+        "entryAfter": 1,
+        "spawn": false,
+        "count": 0,
+        "hasCapacity": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            0,
+            -1
+          ],
+          [
+            "spawn",
+            0
+          ]
+        ],
+        "entryIndex": 1,
+        "counts": [
+          0,
+          0
+        ],
+        "ids": []
+      }
+    },
+    {
+      "input": {
+        "id": 0,
+        "entryBefore": -1,
+        "entryAfter": 1,
+        "spawn": false,
+        "count": 0,
+        "hasCapacity": true
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            0,
+            -1
+          ],
+          [
+            "spawn",
+            0
+          ]
+        ],
+        "entryIndex": 1,
+        "counts": [
+          0,
+          0
+        ],
+        "ids": []
+      }
+    },
+    {
+      "input": {
+        "id": 0,
+        "entryBefore": -1,
+        "entryAfter": 1,
+        "spawn": false,
+        "count": 4294967295,
+        "hasCapacity": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            0,
+            -1
+          ],
+          [
+            "spawn",
+            0
+          ]
+        ],
+        "entryIndex": 1,
+        "counts": [
+          4294967295,
+          4294967295
+        ],
+        "ids": []
+      }
+    },
+    {
+      "input": {
+        "id": 0,
+        "entryBefore": -1,
+        "entryAfter": 1,
+        "spawn": false,
+        "count": 4294967295,
+        "hasCapacity": true
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            0,
+            -1
+          ],
+          [
+            "spawn",
+            0
+          ]
+        ],
+        "entryIndex": 1,
+        "counts": [
+          4294967295,
+          4294967295
+        ],
+        "ids": []
+      }
+    },
+    {
+      "input": {
+        "id": 0,
+        "entryBefore": -1,
+        "entryAfter": 1,
+        "spawn": true,
+        "count": 0,
+        "hasCapacity": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            0,
+            -1
+          ],
+          [
+            "spawn",
+            0
+          ]
+        ],
+        "entryIndex": 1,
+        "counts": [
+          0,
+          1
+        ],
+        "ids": [
+          0
+        ]
+      }
+    },
+    {
+      "input": {
+        "id": 0,
+        "entryBefore": -1,
+        "entryAfter": 1,
+        "spawn": true,
+        "count": 0,
+        "hasCapacity": true
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            0,
+            -1
+          ],
+          [
+            "spawn",
+            0
+          ]
+        ],
+        "entryIndex": 1,
+        "counts": [
+          0,
+          1
+        ],
+        "ids": [
+          0
+        ]
+      }
+    },
+    {
+      "input": {
+        "id": 0,
+        "entryBefore": -1,
+        "entryAfter": 1,
+        "spawn": true,
+        "count": 4294967295,
+        "hasCapacity": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            0,
+            -1
+          ],
+          [
+            "spawn",
+            0
+          ]
+        ],
+        "entryIndex": 1,
+        "counts": [
+          4294967295,
+          0
+        ],
+        "ids": [
+          0
+        ]
+      }
+    },
+    {
+      "input": {
+        "id": 0,
+        "entryBefore": -1,
+        "entryAfter": 1,
+        "spawn": true,
+        "count": 4294967295,
+        "hasCapacity": true
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            0,
+            -1
+          ],
+          [
+            "spawn",
+            0
+          ]
+        ],
+        "entryIndex": 1,
+        "counts": [
+          4294967295,
+          0
+        ],
+        "ids": [
+          0
+        ]
+      }
+    },
+    {
+      "input": {
+        "id": 0,
+        "entryBefore": 0,
+        "entryAfter": 0,
+        "spawn": false,
+        "count": 0,
+        "hasCapacity": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            0,
+            -1
+          ],
+          [
+            "spawn",
+            0
+          ]
+        ],
+        "entryIndex": 0,
+        "counts": [
+          0,
+          0
+        ],
+        "ids": []
+      }
+    },
+    {
+      "input": {
+        "id": 0,
+        "entryBefore": 0,
+        "entryAfter": 0,
+        "spawn": false,
+        "count": 0,
+        "hasCapacity": true
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            0,
+            -1
+          ],
+          [
+            "spawn",
+            0
+          ]
+        ],
+        "entryIndex": 0,
+        "counts": [
+          0,
+          0
+        ],
+        "ids": []
+      }
+    },
+    {
+      "input": {
+        "id": 0,
+        "entryBefore": 0,
+        "entryAfter": 0,
+        "spawn": false,
+        "count": 4294967295,
+        "hasCapacity": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            0,
+            -1
+          ],
+          [
+            "spawn",
+            0
+          ]
+        ],
+        "entryIndex": 0,
+        "counts": [
+          4294967295,
+          4294967295
+        ],
+        "ids": []
+      }
+    },
+    {
+      "input": {
+        "id": 0,
+        "entryBefore": 0,
+        "entryAfter": 0,
+        "spawn": false,
+        "count": 4294967295,
+        "hasCapacity": true
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            0,
+            -1
+          ],
+          [
+            "spawn",
+            0
+          ]
+        ],
+        "entryIndex": 0,
+        "counts": [
+          4294967295,
+          4294967295
+        ],
+        "ids": []
+      }
+    },
+    {
+      "input": {
+        "id": 0,
+        "entryBefore": 0,
+        "entryAfter": 0,
+        "spawn": true,
+        "count": 0,
+        "hasCapacity": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            0,
+            -1
+          ],
+          [
+            "spawn",
+            0
+          ]
+        ],
+        "entryIndex": 0,
+        "counts": [
+          1,
+          0
+        ],
+        "ids": [
+          0
+        ]
+      }
+    },
+    {
+      "input": {
+        "id": 0,
+        "entryBefore": 0,
+        "entryAfter": 0,
+        "spawn": true,
+        "count": 0,
+        "hasCapacity": true
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            0,
+            -1
+          ],
+          [
+            "spawn",
+            0
+          ]
+        ],
+        "entryIndex": 0,
+        "counts": [
+          1,
+          0
+        ],
+        "ids": [
+          0
+        ]
+      }
+    },
+    {
+      "input": {
+        "id": 0,
+        "entryBefore": 0,
+        "entryAfter": 0,
+        "spawn": true,
+        "count": 4294967295,
+        "hasCapacity": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            0,
+            -1
+          ],
+          [
+            "spawn",
+            0
+          ]
+        ],
+        "entryIndex": 0,
+        "counts": [
+          0,
+          4294967295
+        ],
+        "ids": [
+          0
+        ]
+      }
+    },
+    {
+      "input": {
+        "id": 0,
+        "entryBefore": 0,
+        "entryAfter": 0,
+        "spawn": true,
+        "count": 4294967295,
+        "hasCapacity": true
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            0,
+            -1
+          ],
+          [
+            "spawn",
+            0
+          ]
+        ],
+        "entryIndex": 0,
+        "counts": [
+          0,
+          4294967295
+        ],
+        "ids": [
+          0
+        ]
+      }
+    },
+    {
+      "input": {
+        "id": 0,
+        "entryBefore": 0,
+        "entryAfter": 1,
+        "spawn": false,
+        "count": 0,
+        "hasCapacity": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            0,
+            -1
+          ],
+          [
+            "spawn",
+            0
+          ]
+        ],
+        "entryIndex": 1,
+        "counts": [
+          0,
+          0
+        ],
+        "ids": []
+      }
+    },
+    {
+      "input": {
+        "id": 0,
+        "entryBefore": 0,
+        "entryAfter": 1,
+        "spawn": false,
+        "count": 0,
+        "hasCapacity": true
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            0,
+            -1
+          ],
+          [
+            "spawn",
+            0
+          ]
+        ],
+        "entryIndex": 1,
+        "counts": [
+          0,
+          0
+        ],
+        "ids": []
+      }
+    },
+    {
+      "input": {
+        "id": 0,
+        "entryBefore": 0,
+        "entryAfter": 1,
+        "spawn": false,
+        "count": 4294967295,
+        "hasCapacity": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            0,
+            -1
+          ],
+          [
+            "spawn",
+            0
+          ]
+        ],
+        "entryIndex": 1,
+        "counts": [
+          4294967295,
+          4294967295
+        ],
+        "ids": []
+      }
+    },
+    {
+      "input": {
+        "id": 0,
+        "entryBefore": 0,
+        "entryAfter": 1,
+        "spawn": false,
+        "count": 4294967295,
+        "hasCapacity": true
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            0,
+            -1
+          ],
+          [
+            "spawn",
+            0
+          ]
+        ],
+        "entryIndex": 1,
+        "counts": [
+          4294967295,
+          4294967295
+        ],
+        "ids": []
+      }
+    },
+    {
+      "input": {
+        "id": 0,
+        "entryBefore": 0,
+        "entryAfter": 1,
+        "spawn": true,
+        "count": 0,
+        "hasCapacity": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            0,
+            -1
+          ],
+          [
+            "spawn",
+            0
+          ]
+        ],
+        "entryIndex": 1,
+        "counts": [
+          0,
+          1
+        ],
+        "ids": [
+          0
+        ]
+      }
+    },
+    {
+      "input": {
+        "id": 0,
+        "entryBefore": 0,
+        "entryAfter": 1,
+        "spawn": true,
+        "count": 0,
+        "hasCapacity": true
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            0,
+            -1
+          ],
+          [
+            "spawn",
+            0
+          ]
+        ],
+        "entryIndex": 1,
+        "counts": [
+          0,
+          1
+        ],
+        "ids": [
+          0
+        ]
+      }
+    },
+    {
+      "input": {
+        "id": 0,
+        "entryBefore": 0,
+        "entryAfter": 1,
+        "spawn": true,
+        "count": 4294967295,
+        "hasCapacity": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            0,
+            -1
+          ],
+          [
+            "spawn",
+            0
+          ]
+        ],
+        "entryIndex": 1,
+        "counts": [
+          4294967295,
+          0
+        ],
+        "ids": [
+          0
+        ]
+      }
+    },
+    {
+      "input": {
+        "id": 0,
+        "entryBefore": 0,
+        "entryAfter": 1,
+        "spawn": true,
+        "count": 4294967295,
+        "hasCapacity": true
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            0,
+            -1
+          ],
+          [
+            "spawn",
+            0
+          ]
+        ],
+        "entryIndex": 1,
+        "counts": [
+          4294967295,
+          0
+        ],
+        "ids": [
+          0
+        ]
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "entryBefore": -1,
+        "entryAfter": 0,
+        "spawn": false,
+        "count": 0,
+        "hasCapacity": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            7,
+            -1
+          ],
+          [
+            "spawn",
+            7
+          ]
+        ],
+        "entryIndex": 0,
+        "counts": [
+          0,
+          0
+        ],
+        "ids": []
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "entryBefore": -1,
+        "entryAfter": 0,
+        "spawn": false,
+        "count": 0,
+        "hasCapacity": true
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            7,
+            -1
+          ],
+          [
+            "spawn",
+            7
+          ]
+        ],
+        "entryIndex": 0,
+        "counts": [
+          0,
+          0
+        ],
+        "ids": []
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "entryBefore": -1,
+        "entryAfter": 0,
+        "spawn": false,
+        "count": 4294967295,
+        "hasCapacity": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            7,
+            -1
+          ],
+          [
+            "spawn",
+            7
+          ]
+        ],
+        "entryIndex": 0,
+        "counts": [
+          4294967295,
+          4294967295
+        ],
+        "ids": []
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "entryBefore": -1,
+        "entryAfter": 0,
+        "spawn": false,
+        "count": 4294967295,
+        "hasCapacity": true
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            7,
+            -1
+          ],
+          [
+            "spawn",
+            7
+          ]
+        ],
+        "entryIndex": 0,
+        "counts": [
+          4294967295,
+          4294967295
+        ],
+        "ids": []
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "entryBefore": -1,
+        "entryAfter": 0,
+        "spawn": true,
+        "count": 0,
+        "hasCapacity": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            7,
+            -1
+          ],
+          [
+            "spawn",
+            7
+          ]
+        ],
+        "entryIndex": 0,
+        "counts": [
+          1,
+          0
+        ],
+        "ids": [
+          7
+        ]
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "entryBefore": -1,
+        "entryAfter": 0,
+        "spawn": true,
+        "count": 0,
+        "hasCapacity": true
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            7,
+            -1
+          ],
+          [
+            "spawn",
+            7
+          ]
+        ],
+        "entryIndex": 0,
+        "counts": [
+          1,
+          0
+        ],
+        "ids": [
+          7
+        ]
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "entryBefore": -1,
+        "entryAfter": 0,
+        "spawn": true,
+        "count": 4294967295,
+        "hasCapacity": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            7,
+            -1
+          ],
+          [
+            "spawn",
+            7
+          ]
+        ],
+        "entryIndex": 0,
+        "counts": [
+          0,
+          4294967295
+        ],
+        "ids": [
+          7
+        ]
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "entryBefore": -1,
+        "entryAfter": 0,
+        "spawn": true,
+        "count": 4294967295,
+        "hasCapacity": true
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            7,
+            -1
+          ],
+          [
+            "spawn",
+            7
+          ]
+        ],
+        "entryIndex": 0,
+        "counts": [
+          0,
+          4294967295
+        ],
+        "ids": [
+          7
+        ]
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "entryBefore": -1,
+        "entryAfter": 1,
+        "spawn": false,
+        "count": 0,
+        "hasCapacity": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            7,
+            -1
+          ],
+          [
+            "spawn",
+            7
+          ]
+        ],
+        "entryIndex": 1,
+        "counts": [
+          0,
+          0
+        ],
+        "ids": []
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "entryBefore": -1,
+        "entryAfter": 1,
+        "spawn": false,
+        "count": 0,
+        "hasCapacity": true
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            7,
+            -1
+          ],
+          [
+            "spawn",
+            7
+          ]
+        ],
+        "entryIndex": 1,
+        "counts": [
+          0,
+          0
+        ],
+        "ids": []
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "entryBefore": -1,
+        "entryAfter": 1,
+        "spawn": false,
+        "count": 4294967295,
+        "hasCapacity": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            7,
+            -1
+          ],
+          [
+            "spawn",
+            7
+          ]
+        ],
+        "entryIndex": 1,
+        "counts": [
+          4294967295,
+          4294967295
+        ],
+        "ids": []
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "entryBefore": -1,
+        "entryAfter": 1,
+        "spawn": false,
+        "count": 4294967295,
+        "hasCapacity": true
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            7,
+            -1
+          ],
+          [
+            "spawn",
+            7
+          ]
+        ],
+        "entryIndex": 1,
+        "counts": [
+          4294967295,
+          4294967295
+        ],
+        "ids": []
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "entryBefore": -1,
+        "entryAfter": 1,
+        "spawn": true,
+        "count": 0,
+        "hasCapacity": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            7,
+            -1
+          ],
+          [
+            "spawn",
+            7
+          ]
+        ],
+        "entryIndex": 1,
+        "counts": [
+          0,
+          1
+        ],
+        "ids": [
+          7
+        ]
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "entryBefore": -1,
+        "entryAfter": 1,
+        "spawn": true,
+        "count": 0,
+        "hasCapacity": true
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            7,
+            -1
+          ],
+          [
+            "spawn",
+            7
+          ]
+        ],
+        "entryIndex": 1,
+        "counts": [
+          0,
+          1
+        ],
+        "ids": [
+          7
+        ]
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "entryBefore": -1,
+        "entryAfter": 1,
+        "spawn": true,
+        "count": 4294967295,
+        "hasCapacity": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            7,
+            -1
+          ],
+          [
+            "spawn",
+            7
+          ]
+        ],
+        "entryIndex": 1,
+        "counts": [
+          4294967295,
+          0
+        ],
+        "ids": [
+          7
+        ]
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "entryBefore": -1,
+        "entryAfter": 1,
+        "spawn": true,
+        "count": 4294967295,
+        "hasCapacity": true
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            7,
+            -1
+          ],
+          [
+            "spawn",
+            7
+          ]
+        ],
+        "entryIndex": 1,
+        "counts": [
+          4294967295,
+          0
+        ],
+        "ids": [
+          7
+        ]
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "entryBefore": 0,
+        "entryAfter": 0,
+        "spawn": false,
+        "count": 0,
+        "hasCapacity": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            7,
+            -1
+          ],
+          [
+            "spawn",
+            7
+          ]
+        ],
+        "entryIndex": 0,
+        "counts": [
+          0,
+          0
+        ],
+        "ids": []
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "entryBefore": 0,
+        "entryAfter": 0,
+        "spawn": false,
+        "count": 0,
+        "hasCapacity": true
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            7,
+            -1
+          ],
+          [
+            "spawn",
+            7
+          ]
+        ],
+        "entryIndex": 0,
+        "counts": [
+          0,
+          0
+        ],
+        "ids": []
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "entryBefore": 0,
+        "entryAfter": 0,
+        "spawn": false,
+        "count": 4294967295,
+        "hasCapacity": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            7,
+            -1
+          ],
+          [
+            "spawn",
+            7
+          ]
+        ],
+        "entryIndex": 0,
+        "counts": [
+          4294967295,
+          4294967295
+        ],
+        "ids": []
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "entryBefore": 0,
+        "entryAfter": 0,
+        "spawn": false,
+        "count": 4294967295,
+        "hasCapacity": true
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            7,
+            -1
+          ],
+          [
+            "spawn",
+            7
+          ]
+        ],
+        "entryIndex": 0,
+        "counts": [
+          4294967295,
+          4294967295
+        ],
+        "ids": []
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "entryBefore": 0,
+        "entryAfter": 0,
+        "spawn": true,
+        "count": 0,
+        "hasCapacity": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            7,
+            -1
+          ],
+          [
+            "spawn",
+            7
+          ]
+        ],
+        "entryIndex": 0,
+        "counts": [
+          1,
+          0
+        ],
+        "ids": [
+          7
+        ]
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "entryBefore": 0,
+        "entryAfter": 0,
+        "spawn": true,
+        "count": 0,
+        "hasCapacity": true
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            7,
+            -1
+          ],
+          [
+            "spawn",
+            7
+          ]
+        ],
+        "entryIndex": 0,
+        "counts": [
+          1,
+          0
+        ],
+        "ids": [
+          7
+        ]
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "entryBefore": 0,
+        "entryAfter": 0,
+        "spawn": true,
+        "count": 4294967295,
+        "hasCapacity": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            7,
+            -1
+          ],
+          [
+            "spawn",
+            7
+          ]
+        ],
+        "entryIndex": 0,
+        "counts": [
+          0,
+          4294967295
+        ],
+        "ids": [
+          7
+        ]
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "entryBefore": 0,
+        "entryAfter": 0,
+        "spawn": true,
+        "count": 4294967295,
+        "hasCapacity": true
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            7,
+            -1
+          ],
+          [
+            "spawn",
+            7
+          ]
+        ],
+        "entryIndex": 0,
+        "counts": [
+          0,
+          4294967295
+        ],
+        "ids": [
+          7
+        ]
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "entryBefore": 0,
+        "entryAfter": 1,
+        "spawn": false,
+        "count": 0,
+        "hasCapacity": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            7,
+            -1
+          ],
+          [
+            "spawn",
+            7
+          ]
+        ],
+        "entryIndex": 1,
+        "counts": [
+          0,
+          0
+        ],
+        "ids": []
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "entryBefore": 0,
+        "entryAfter": 1,
+        "spawn": false,
+        "count": 0,
+        "hasCapacity": true
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            7,
+            -1
+          ],
+          [
+            "spawn",
+            7
+          ]
+        ],
+        "entryIndex": 1,
+        "counts": [
+          0,
+          0
+        ],
+        "ids": []
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "entryBefore": 0,
+        "entryAfter": 1,
+        "spawn": false,
+        "count": 4294967295,
+        "hasCapacity": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            7,
+            -1
+          ],
+          [
+            "spawn",
+            7
+          ]
+        ],
+        "entryIndex": 1,
+        "counts": [
+          4294967295,
+          4294967295
+        ],
+        "ids": []
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "entryBefore": 0,
+        "entryAfter": 1,
+        "spawn": false,
+        "count": 4294967295,
+        "hasCapacity": true
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            7,
+            -1
+          ],
+          [
+            "spawn",
+            7
+          ]
+        ],
+        "entryIndex": 1,
+        "counts": [
+          4294967295,
+          4294967295
+        ],
+        "ids": []
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "entryBefore": 0,
+        "entryAfter": 1,
+        "spawn": true,
+        "count": 0,
+        "hasCapacity": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            7,
+            -1
+          ],
+          [
+            "spawn",
+            7
+          ]
+        ],
+        "entryIndex": 1,
+        "counts": [
+          0,
+          1
+        ],
+        "ids": [
+          7
+        ]
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "entryBefore": 0,
+        "entryAfter": 1,
+        "spawn": true,
+        "count": 0,
+        "hasCapacity": true
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            7,
+            -1
+          ],
+          [
+            "spawn",
+            7
+          ]
+        ],
+        "entryIndex": 1,
+        "counts": [
+          0,
+          1
+        ],
+        "ids": [
+          7
+        ]
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "entryBefore": 0,
+        "entryAfter": 1,
+        "spawn": true,
+        "count": 4294967295,
+        "hasCapacity": false
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            7,
+            -1
+          ],
+          [
+            "spawn",
+            7
+          ]
+        ],
+        "entryIndex": 1,
+        "counts": [
+          4294967295,
+          0
+        ],
+        "ids": [
+          7
+        ]
+      }
+    },
+    {
+      "input": {
+        "id": 7,
+        "entryBefore": 0,
+        "entryAfter": 1,
+        "spawn": true,
+        "count": 4294967295,
+        "hasCapacity": true
+      },
+      "expected": {
+        "calls": [
+          [
+            "prepare",
+            7,
+            -1
+          ],
+          [
+            "spawn",
+            7
+          ]
+        ],
+        "entryIndex": 1,
+        "counts": [
+          4294967295,
+          0
+        ],
+        "ids": [
+          7
+        ]
+      }
+    }
+  ]
+}

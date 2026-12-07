@@ -1,4 +1,5 @@
 import {nativeInitializeTransportActorAttributes,nativeInitializeCarSink} from './car-actor-initialization.js';
+import {nativeCarPrepareSpawnPose} from './car-source-attachment.js';
 const f=Math.fround,word=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff,signed=n=>Number.isInteger(n)&&n>=-0x80000000&&n<=0x7fffffff;
 
 // Complete 007242d0. Each reservation is the original three-word record:
@@ -69,4 +70,20 @@ export function nativePrepareCarActor(common,id,providers){
   }
  }
  return actor;
+}
+
+// Complete 00727530, called by actual handler startup. Actor initialization
+// precedes optional visual-spawn consumption. Only a consumed spawn point
+// increments the entry count/list here; ordinary unit admission happens later.
+export function nativePrepareStartingCar(state,common,id,providers){
+ if(!Array.isArray(state?.entries)||!signed(common?.entryIndex)||!signed(id)||id<0||!providers)throw Error('Original starting car state required');
+ if(providers.prepareActor!==undefined&&typeof providers.prepareActor!=='function'||providers.prepareSpawnPose!==undefined&&typeof providers.prepareSpawnPose!=='function')throw Error('Original starting car consumers required');
+ if(providers.prepareActor)providers.prepareActor(id,-1);else nativePrepareCarActor(common,id,providers);
+ const spawned=providers.prepareSpawnPose?providers.prepareSpawnPose(id):nativeCarPrepareSpawnPose(common,id,providers);
+ if(typeof spawned!=='boolean')throw Error('Original starting car spawn result required');
+ if(!spawned)return false;
+ const entry=state.entries[common.entryIndex];
+ if(!word(entry?.count)||!Array.isArray(entry.ids)||entry.ids.length>=100000)throw Error('Original starting car entry count/list required');
+ entry.count=(entry.count+1)>>>0;entry.ids.push(id);
+ return true;
 }
