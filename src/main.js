@@ -1,5 +1,5 @@
 import {nativeServiceCategory,nativeCategoryItems,nativeCategoryAssets} from './native-menu-navigation.js';
-import {mountNativeSpeedPanel} from './native-speed-panel.js';
+import {mountNativeCityUI} from './native-city-ui.js';
 import {appendFreeformAnchor} from './road-freeform-fit.js';
 import {nativeShortcut,constrainedRoadShape} from './native-shortcuts.js';
 import {mountOriginalPalettes} from './native-palettes.js';
@@ -541,8 +541,10 @@ function toast(message) {
   toastUntil = performance.now() + 4000;
 }
 function currentRoadShape(){return constrainedRoadShape(roadShape,roadShiftConstrain);}
-function showCityOptions(){setTool('inspect');nativePalettes?.showCity();$('tool-title').textContent='City budget and map views';$('tool-description').textContent='Taxes, original terrain information and city totals.';$('tool-hint').textContent='The current global tax and utility simulation remain provisional.';}
+function showMapOptions(){setTool('inspect');nativePalettes?.showCity();$('tool-title').textContent='City map views';$('tool-description').textContent='Original terrain and resource information.';$('tool-hint').textContent='These maps show the original starting conditions.';}
+function showCityOptions(){nativeSpeedPanel?.openPanel('budget');}
 function setTool(next) {
+  nativeSpeedPanel?.closePanel();
   tool = next;
   nativePalettes?.showTool(tool);
   $("native-city-menu")?.removeAttribute("open");
@@ -1181,7 +1183,7 @@ function persistRecovery(){
   }catch(error){$('connection-status').textContent='Browser recovery storage is full or unavailable. Keep this tab open and export pending work.';$('export-recovery').hidden=false;}
 }
 function updateConnectionStatus(){
-  if(!regionClient)return;
+  if(!regionClient){$('connection-panel').hidden=!shared;return;}
   $('connection-status').textContent=regionClient.lastError?.status===401?'This guest session is unavailable. Cached work is retained under its original identity; use your previous guest identity to reconnect.':regionClient.connectionState==='checking'?'Checking the region connection. Cached cities are ready to play.':recoveryConflict?'Cloud city changed or edit access was revoked. Offline work is retained; it will not overwrite the cloud. Export pending work or reopen after resolving the conflict.':!regionClient.online?'Region service unavailable. Cached cities remain playable; pending work stays in this browser and syncs on reconnection.':offlinePending?'Connected. Pending offline work is ready to sync.':'Online region connected. Save manually or enable 5-minute autosave.';
   $('connect-online').hidden=!independentFrontend;
   $('retry-online').hidden=regionClient.online&&!offlinePending&&!recoveryConflict;
@@ -1279,6 +1281,7 @@ function updateHud() {
   $("jobs").textContent = `${s.jobs.toLocaleString()} open / ${(s.jobCapacity??s.jobs).toLocaleString()} est. job slots`;
   $("clock").textContent =
     `Day ${Math.floor(city.minute / 1440) + 1} · ${String(Math.floor((city.minute % 1440) / 60)).padStart(2, "0")}:${String(Math.floor(city.minute % 60)).padStart(2, "0")}`;
+  nativeSpeedPanel?.update(city,{name:document.querySelector('.city-name').textContent,editable:(!shared||mine)&&!pendingCommand,cityKey:speedCityKey()});
 }
 function gamepad(dt) {
   const input = pad.sample(navigator.getGamepads?.() || []);
@@ -1479,8 +1482,8 @@ function frame(now) {
 }
 (async () => {
   try {
-    const [catalog, economyRules, definitions, clock, unitControls,menus,hud] = await Promise.all(
-      ["catalog.json", "rules/economy.json", "regions/catalog.json", "rules/clock.json", "rules/unit-controls.json","ui/native-menus/catalog.json","ui/native-hud/catalog.json"].map(
+    const [catalog, economyRules, definitions, clock, unitControls,menus] = await Promise.all(
+      ["catalog.json", "rules/economy.json", "regions/catalog.json", "rules/clock.json", "rules/unit-controls.json","ui/native-menus/catalog.json"].map(
         async (path) => {
           const response = await fetch(assetUrl(`./assets/${path}`));
           if (!response.ok)
@@ -1499,8 +1502,8 @@ function frame(now) {
     populateCivicInventory();
     mountOriginalToolbar($('construction-menu'),{assetUrl,menus:nativeMenus,editable:()=>!shared||mine,select:(target,category)=>{setTool(target);if(category)setCivicCategory(category);}});
     $('game').append($('construction-menu'));
-    nativePalettes=mountOriginalPalettes({assetUrl,roads:BUILDABLE_ROADS,onRoadType:entry=>{roadEntry=entry;updateRoadChoice();},onRoadAction:setRoadAction,onRoadShape:setRoadShape,onCancel:()=>setTool('inspect'),onCityInfo:showCityOptions});
-    nativeSpeedPanel=mountNativeSpeedPanel(document.querySelector('.time'),hud,{assetUrl,onSelect:setSpeed});
+    nativePalettes=mountOriginalPalettes({assetUrl,roads:BUILDABLE_ROADS,onRoadType:entry=>{roadEntry=entry;updateRoadChoice();},onRoadAction:setRoadAction,onRoadShape:setRoadShape,onCancel:()=>setTool('inspect'),onCityInfo:showCityOptions,onMapInfo:showMapOptions});
+    nativeSpeedPanel=mountNativeCityUI({assetUrl,onSelect:setSpeed,onTax:value=>{if(shared&&(!mine||pendingCommand))return;$('tax').value=String(value);$('tax').oninput({target:$('tax')});},onPanelOpen:()=>setTool('inspect'),onKey:message=>window.dispatchEvent(new KeyboardEvent(message.event==='keyup'?'keyup':'keydown',{key:message.key,code:message.code,shiftKey:!!message.shiftKey,ctrlKey:!!message.ctrlKey,altKey:!!message.altKey,metaKey:!!message.metaKey,repeat:!!message.repeat,bubbles:true,cancelable:true})),onSound:()=>{},onError:message=>toast('Original interface: '+message)});
     syncSpeedControls();
     setTool(tool);
     view = new CityView(canvas, catalog);

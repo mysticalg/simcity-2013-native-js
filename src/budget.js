@@ -1,6 +1,15 @@
 import {ResourceBins, INT32_MAX, budgetBinDeclaration, settleAdjustedBudget} from './bin-rules.js';
 import {runUnitRule,runUnitRuleChain} from './unit-rules.js';
 
+// Presentation groups for the current city economy. These name the existing
+// zone/service totals; they do not replace native budget resource categories.
+export function cityBudgetGroup(lot,asset){
+  if(['r','c','i'].includes(lot.category))return lot.category;
+  if(lot.category==='power')return 'Power';
+  if(lot.category==='water')return 'Water';
+  return ['Sewage','Government','Waste Disposal','Fire','Health','Police','Education','Mass Transit','Parks'].includes(asset.buildGroup)?asset.buildGroup:'City Specialization';
+}
+
 // The city still supplies provisional income/expense totals and hourly timing.
 // The original chain below resets adjusted bins, copies raw totals and cancels
 // the matching amounts. Only the resulting net side reaches the treasury pair.

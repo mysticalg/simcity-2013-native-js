@@ -1,0 +1,89 @@
+/*---------------------------------------------------------------------------*/
+/* WindowStyles.css
+/*      This file contains all window styles recognized by the editor. It also
+/*      contains one dummy element at the top that helps the program to
+/*      correctly identify this file
+/*---------------------------------------------------------------------------*/
+
+/* This style marks this file. Do not change it. Do not insert anything above it. Do not move it. */
+.windowNineSliceStyles {}
+
+/* Add all user styles here */
+.windowTilingWhite.customData      { border-width:12px; }
+.windowTilingWhite.pinTopLeft      { left:0px;   width:12px; top:0px;    height:12px; background-image:url("../resources/2f7d0004-00000000-d195245f-1e9b73bde9e3.png"); }
+.windowTilingWhite.pinTop          { left:12px;  right:12px; top:0px;    height:12px; background-image:url("../resources/2f7d0004-00000000-f33d34ba-d67d61214ecd.png"); }
+.windowTilingWhite.pinTopRight     { width:12px; right:0px;  top:0px;    height:12px; background-image:url("../resources/2f7d0004-00000000-e07d3696-f978e3cab157.png"); }
+.windowTilingWhite.pinRight        { width:12px; right:0px;  top:12px;   bottom:12px; background-image:url("../resources/2f7d0004-00000000-f33d34bc-899155db5c5d.png"); }
+.windowTilingWhite.pinBottomRight  { width:12px; right:0px;  bottom:0px; height:12px; background-image:url("../resources/2f7d0004-00000000-90c255a0-fae34d8bada4.png"); }
+.windowTilingWhite.pinBottom       { left:12px;  right:12px; bottom:0px; height:12px; background-image:url("../resources/2f7d0004-00000000-f33d34ac-50e12a96b56c.png"); }
+.windowTilingWhite.pinBottomLeft   { left:0px;   width:12px; bottom:0px; height:12px; background-image:url("../resources/2f7d0004-00000000-6194ec4d-7400b369b638.png"); }
+.windowTilingWhite.pinLeft         { left:0px;   width:12px; top:12px;   bottom:12px; background-image:url("../resources/2f7d0004-00000000-f33d34a2-acc863f63fb3.png"); }
+.windowTilingWhite.pinCenter       { left:12px;  right:12px; top:12px;   bottom:12px; background-image:url("../resources/2f7d0004-00000000-f33d34a3-0e715401db52.png"); }
+
+.windowTilingDarkGrayBlue.customData      { border-width:6px; }
+.windowTilingDarkGrayBlue.pinTopLeft      { left:0px;   width:6px;  top:0px;    height:6px; background-image:url("../resources/2f7d0004-00000000-9657c56d-ee3d7f72a257.png"); }
+.windowTilingDarkGrayBlue.pinTop          { left:6px;   right:6px;  top:0px;    height:6px; background-image:url("../resources/2f7d0004-00000000-aa76574c-405a6c079582.png"); }
+.windowTilingDarkGrayBlue.pinTopRight     { width:6px;  right:0px;  top:0px;    height:6px; background-image:url("../resources/2f7d0004-00000000-c5852ec0-c1e124d6248a.png"); }
+.windowTilingDarkGrayBlue.pinRight        { width:6px;  right:0px;  top:6px;    bottom:6px; background-image:url("../resources/2f7d0004-00000000-aa76574a-405a6c079582.png"); }
+.windowTilingDarkGrayBlue.pinBottomRight  { width:6px;  right:0px;  bottom:0px; height:6px; background-image:url("../resources/2f7d0004-00000000-15400fb6-35871cb73e81.png"); }
+.windowTilingDarkGrayBlue.pinBottom       { left:6px;   right:6px;  bottom:0px; height:6px; background-image:url("../resources/2f7d0004-00000000-aa76575a-405a6c079582.png"); }
+.windowTilingDarkGrayBlue.pinBottomLeft   { left:0px;   width:6px;  bottom:0px; height:6px; background-image:url("../resources/2f7d0004-00000000-0657fd7f-5f41525294dd.png"); }
+.windowTilingDarkGrayBlue.pinLeft         { left:0px;   width:6px;  top:6px;    bottom:6px; background-image:url("../resources/2f7d0004-00000000-aa765754-405a6c079582.png"); }
+.windowTilingDarkGrayBlue.pinCenter       { left:6px;   right:6px;  top:6px;    bottom:6px; background-image:url("../resources/2f7d0004-00000000-aa765755-405a6c079582.png"); }
+
+.windowTilingDarkBlue.customData      { border-width:6px; }
+.windowTilingDarkBlue.pinTopLeft      { left:0px;   width:6px;  top:0px;    height:6px; background-image:url("../resources/2f7d0004-00000000-2bab5c34-60db1eba1a27.png"); }
+.windowTilingDarkBlue.pinTop          { left:6px;   right:6px;  top:0px;    height:6px; background-image:url("../resources/2f7d0004-00000000-73b53f4d-4b656789c7d7.png"); }
+.windowTilingDarkBlue.pinTopRight     { width:6px;  right:0px;  top:0px;    height:6px; background-image:url("../resources/2f7d0004-00000000-4cec37fd-c10f05f4a12c.png"); }
+.windowTilingDarkBlue.pinRight        { width:6px;  right:0px;  top:6px;    bottom:6px; background-image:url("../resources/2f7d0004-00000000-73b53f4b-4b656789c7d7.png"); }
+.windowTilingDarkBlue.pinBottomRight  { width:6px;  right:0px;  bottom:0px; height:6px; background-image:url("../resources/2f7d0004-00000000-fe1f0ccb-cb25e2419ef3.png"); }
+.windowTilingDarkBlue.pinBottom       { left:6px;   right:6px;  bottom:0px; height:6px; background-image:url("../resources/2f7d0004-00000000-73b53f5b-4b656789c7d7.png"); }
+.windowTilingDarkBlue.pinBottomLeft   { left:0px;   width:6px;  bottom:0px; height:6px; background-image:url("../resources/2f7d0004-00000000-2cfcc40e-5ec5922b78e4.png"); }
+.windowTilingDarkBlue.pinLeft         { left:0px;   width:6px;  top:6px;    bottom:6px; background-image:url("../resources/2f7d0004-00000000-73b53f55-4b656789c7d7.png"); }
+.windowTilingDarkBlue.pinCenter       { left:6px;   right:6px;  top:6px;    bottom:6px; background-image:url("../resources/2f7d0004-00000000-73b53f54-4b656789c7d7.png"); }
+
+.windowTilingPaleBlue.customData      { border-width:6px; }
+.windowTilingPaleBlue.pinTopLeft      { left:0px;   width:6px;  top:0px;    height:6px; background-image:url("../resources/2f7d0004-00000000-67ffdc00-210a6fdde533.png"); }
+.windowTilingPaleBlue.pinTop          { left:6px;   right:6px;  top:0px;    height:6px; background-image:url("../resources/2f7d0004-00000000-1e6898e9-8b8bef56fa20.png"); }
+.windowTilingPaleBlue.pinTopRight     { width:6px;  right:0px;  top:0px;    height:6px; background-image:url("../resources/2f7d0004-00000000-38b5f0b1-57ba34d2cd99.png"); }
+.windowTilingPaleBlue.pinRight        { width:6px;  right:0px;  top:6px;    bottom:6px; background-image:url("../resources/2f7d0004-00000000-1e6898ef-8b8bef56fa20.png"); }
+.windowTilingPaleBlue.pinBottomRight  { width:6px;  right:0px;  bottom:0px; height:6px; background-image:url("../resources/2f7d0004-00000000-b6bcdef7-e627bab94f21.png"); }
+.windowTilingPaleBlue.pinBottom       { left:6px;   right:6px;  bottom:0px; height:6px; background-image:url("../resources/2f7d0004-00000000-1e6898ff-8b8bef56fa20.png"); }
+.windowTilingPaleBlue.pinBottomLeft   { left:0px;   width:6px;  bottom:0px; height:6px; background-image:url("../resources/2f7d0004-00000000-95ada072-cd706dfffec1.png"); }
+.windowTilingPaleBlue.pinLeft         { left:0px;   width:6px;  top:6px;    bottom:6px; background-image:url("../resources/2f7d0004-00000000-1e6898f1-8b8bef56fa20.png"); }
+.windowTilingPaleBlue.pinCenter       { left:6px;   right:6px;  top:6px;    bottom:6px; background-image:url("../resources/2f7d0004-00000000-1e6898f0-8b8bef56fa20.png"); }
+
+.windowTilingLtBlue.customData      { border-width:6px; }
+.windowTilingLtBlue.pinTopLeft      { left:0px;   width:6px;  top:0px;    height:6px; background-image:url("../resources/2f7d0004-00000000-dc0f5e45-49aa1fc298c3.png"); }
+.windowTilingLtBlue.pinTop          { left:6px;   right:6px;  top:0px;    height:6px; background-image:url("../resources/2f7d0004-00000000-9532c54d-2dea30db6ed7.png"); }
+.windowTilingLtBlue.pinTopRight     { width:6px;  right:0px;  top:0px;    height:6px; background-image:url("../resources/2f7d0004-00000000-c88ecaf0-4300183c37be.png"); }
+.windowTilingLtBlue.pinRight        { width:6px;  right:0px;  top:6px;    bottom:6px; background-image:url("../resources/2f7d0004-00000000-6e98dd5a-a574c6191458.png"); }
+.windowTilingLtBlue.pinBottomRight  { width:6px;  right:0px;  bottom:0px; height:6px; background-image:url("../resources/2f7d0004-00000000-a16d13bc-f33bb3a081b9.png"); }
+.windowTilingLtBlue.pinBottom       { left:6px;   right:6px;  bottom:0px; height:6px; background-image:url("../resources/2f7d0004-00000000-bad00c81-52bbf645ce41.png"); }
+.windowTilingLtBlue.pinBottomLeft   { left:0px;   width:6px;  bottom:0px; height:6px; background-image:url("../resources/2f7d0004-00000000-ab15a4c9-06f6189879a7.png"); }
+.windowTilingLtBlue.pinLeft         { left:0px;   width:6px;  top:6px;    bottom:6px; background-image:url("../resources/2f7d0004-00000000-a6a82ab7-64648197bb03.png"); }
+.windowTilingLtBlue.pinCenter       { left:6px;   right:6px;  top:6px;    bottom:6px; background-image:url("../resources/2f7d0004-00000000-9d2d5eef-397de57dd93c.png"); }
+
+/* custom pop up has rounded corners at top edge only */
+.windowPopupDarkBlue.customData      { border-width:6px; }
+.windowPopupDarkBlue.pinTopLeft      { left:0px;   width:6px;  top:0px;    height:6px; background-image:url("../resources/2f7d0004-00000000-2bab5c34-60db1eba1a27.png"); }
+.windowPopupDarkBlue.pinTop          { left:6px;   right:6px;  top:0px;    height:6px; background-image:url("../resources/2f7d0004-00000000-73b53f4d-4b656789c7d7.png"); }
+.windowPopupDarkBlue.pinTopRight     { width:6px;  right:0px;  top:0px;    height:6px; background-image:url("../resources/2f7d0004-00000000-4cec37fd-c10f05f4a12c.png"); }
+.windowPopupDarkBlue.pinRight        { width:6px;  right:0px;  top:6px;    bottom:6px; background-image:url("../resources/2f7d0004-00000000-73b53f4b-4b656789c7d7.png"); }
+.windowPopupDarkBlue.pinBottomRight  { width:6px;  right:0px;  bottom:0px; height:6px; background-image:url("../resources/2f7d0004-00000000-73b53f5b-4b656789c7d7.png"); }
+.windowPopupDarkBlue.pinBottom       { left:6px;   right:6px;  bottom:0px; height:6px; background-image:url("../resources/2f7d0004-00000000-73b53f5b-4b656789c7d7.png"); }
+.windowPopupDarkBlue.pinBottomLeft   { left:0px;   width:6px;  bottom:0px; height:6px; background-image:url("../resources/2f7d0004-00000000-73b53f5b-4b656789c7d7.png"); }
+.windowPopupDarkBlue.pinLeft         { left:0px;   width:6px;  top:6px;    bottom:6px; background-image:url("../resources/2f7d0004-00000000-73b53f55-4b656789c7d7.png"); }
+.windowPopupDarkBlue.pinCenter       { left:6px;   right:6px;  top:6px;    bottom:6px; background-image:url("../resources/2f7d0004-00000000-73b53f54-4b656789c7d7.png"); }
+
+/* These defaults are required by the editor. Do not remove them. */
+.windowTilingDefault.customData      { border-width:12px; }
+.windowTilingDefault.pinTopLeft      { left:0px;   width:12px; top:0px;    height:12px; background-image:url("../resources/2f7d0004-00000000-88262baa-8a74133f4557.png"); }
+.windowTilingDefault.pinTop          { left:12px;  right:12px; top:0px;    height:12px; background-image:url("../resources/2f7d0004-00000000-3d6518e2-22c40eea6d16.png"); }
+.windowTilingDefault.pinTopRight     { width:12px; right:0px;  top:0px;    height:12px; background-image:url("../resources/2f7d0004-00000000-88262bb4-a9aa45f29d8f.png"); }
+.windowTilingDefault.pinRight        { width:12px; right:0px;  top:12px;   bottom:12px; background-image:url("../resources/2f7d0004-00000000-3d6518e4-0d7f01ed1533.png"); }
+.windowTilingDefault.pinBottomRight  { width:12px; right:0px;  bottom:0px; height:12px; background-image:url("../resources/2f7d0004-00000000-9a26486e-2c33171bae52.png"); }
+.windowTilingDefault.pinBottom       { left:12px;  right:12px; bottom:0px; height:12px; background-image:url("../resources/2f7d0004-00000000-3d6518f4-e22f599a162d.png"); }
+.windowTilingDefault.pinBottomLeft   { left:0px;   width:12px; bottom:0px; height:12px; background-image:url("../resources/2f7d0004-00000000-9a264870-75b93e7ab762.png"); }
+.windowTilingDefault.pinLeft         { left:0px;   width:12px; top:12px;   bottom:12px; background-image:url("../resources/2f7d0004-00000000-3d6518fa-b6aebb542c7b.png"); }
+.windowTilingDefault.pinCenter       { left:12px;  right:12px; top:12px;   bottom:12px; background-image:url("../resources/2f7d0004-00000000-3d6518fb-e3bda8cb72c3.png"); }

@@ -800,9 +800,21 @@ body.native-interface,.native-interface button,.native-interface input,.native-i
 #native-city-hud .native-speed-panel button[aria-pressed=true]:disabled,#native-city-hud .native-speed-panel button[data-native-selected=true]:disabled{background-image:var(--native-speed-selectedDisabled)}
 #native-city-hud .native-speed-panel button:focus-visible{outline:2px solid #1bb7e9;outline-offset:1px}
 #native-city-hud .native-speed-panel img{position:absolute;max-width:none;max-height:none;object-fit:contain;pointer-events:none}
+/* Original SCRUI documents own the actual HUD and panel visuals. */
+.native-ui-legacy[hidden]{display:none!important}
+#native-city-hud{height:var(--native-hud-height,55px);padding:0;display:block;border:0;background:none;pointer-events:none;overflow:visible}
+.native-hud-document{position:absolute;bottom:0;left:0;border:0;background:transparent;transform-origin:left bottom;pointer-events:auto}
+#game>.native-service-toolbar{bottom:var(--native-hud-height,55px)}
+.native-interface #tool-panel.native-palette{bottom:calc(var(--native-hud-height,55px) + 49px)}
+#native-city-panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:19}
+.native-panel-document{display:block;border:0;background:transparent;transform-origin:left top}
+.native-city-extra-status{padding:8px;color:#265e94;font-size:12px;display:grid;gap:5px}
+.native-city-extra-status>div{display:grid;gap:3px}.native-city-extra-status small{font-size:10px}
+.native-city-extra-status #creator-name{font-size:11px}
 @media(max-width:650px){#native-zone-palette:not([hidden]){bottom:91px}}
 @media(max-width:430px){#native-city-hud .city-name{display:none}}
 #game>.native-layout-category-buttons #native-zone-palette button[data-tool=r]{background:linear-gradient(#b5ee87,#4e9a30)}
 #game>.native-layout-category-buttons #native-zone-palette button[data-tool=c]{background:linear-gradient(#81d6f4,#2889bf)}
 #game>.native-layout-category-buttons #native-zone-palette button[data-tool=i]{background:linear-gradient(#f4df7e,#bf9b25)}
 @media(max-width:650px){#game>.native-service-toolbar.native-layout-category-buttons button{width:31px;height:31px;flex-basis:31px;margin:0 1px}}
+#native-zone-palette:not([hidden]){bottom:calc(var(--native-hud-height,55px) + 51px)}

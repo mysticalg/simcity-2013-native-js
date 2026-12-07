@@ -1,6 +1,6 @@
 // Browser bindings around original menu images. Unsupported native systems
 // remain explicit; these controls dispatch the existing editable city commands.
-export function mountOriginalPalettes({assetUrl,roads,onRoadType,onRoadAction,onRoadShape,onCancel,onCityInfo}){
+export function mountOriginalPalettes({assetUrl,roads,onRoadType,onRoadAction,onRoadShape,onCancel,onCityInfo,onMapInfo}){
  const $=id=>document.getElementById(id),game=$('game'),panel=$('tool-panel');
  panel.classList.add('native-palette');panel.hidden=true;panel.dataset.view='tool';
  const close=document.createElement('button');close.id='native-palette-close';close.type='button';close.textContent='×';close.title='Close palette / cancel tool';close.setAttribute('aria-label','Close construction palette');close.onclick=onCancel;panel.append(close);panel.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();event.stopPropagation();onCancel();}});
@@ -26,7 +26,9 @@ export function mountOriginalPalettes({assetUrl,roads,onRoadType,onRoadAction,on
  }roadOptions.append(shapes);
  const settings=document.createElement('details');settings.id='native-city-menu';const summary=document.createElement('summary');summary.textContent='City';settings.append(summary);settings.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();event.stopPropagation();settings.open=false;summary.focus();}});
  const oldActions=document.querySelector('.header-actions');settings.append(oldActions);document.querySelector('header').append(settings);
- const cityInfo=document.createElement('button');cityInfo.type='button';cityInfo.textContent='Budget and map views';cityInfo.onclick=()=>{onCityInfo();settings.open=false;};oldActions.append(cityInfo);
+ const cityInfo=document.createElement('button');cityInfo.type='button';cityInfo.textContent='Budget';cityInfo.onclick=()=>{onCityInfo();settings.open=false;};oldActions.append(cityInfo);
+ const mapInfo=document.createElement('button');mapInfo.type='button';mapInfo.textContent='Map views';mapInfo.onclick=()=>{onMapInfo();settings.open=false;};oldActions.append(mapInfo);
+ $('tax-label').hidden=true;
  const link=$('connect-online');if(link)oldActions.append(link);
  const exportCopy=document.createElement('button');exportCopy.id='native-export-pending';exportCopy.type='button';exportCopy.textContent='Export pending work';exportCopy.onclick=()=>{ $('export-recovery').click();settings.open=false;};oldActions.append(exportCopy);
  const hud=document.createElement('div');hud.id='native-city-hud';hud.append(document.querySelector('.time'),document.querySelector('.city-name'),$('creator-name'),document.querySelector('.status'));game.append(hud);

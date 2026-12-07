@@ -1,0 +1,66 @@
+/*-----------------------------------------------------------------------------------*
+ * General Themes for SimCity UI
+ *-----------------------------------------------------------------------------------*/
+
+::-webkit-scrollbar {
+    width: 15px;
+    height: 15px;
+}
+
+/* Buttons */
+::-webkit-scrollbar-button:horizontal:start {
+    background-image:url("../resources/2f7d0004-00000000-cb4a6e6f-dc4ee37a59e5.png");
+    width:15px;
+}
+::-webkit-scrollbar-button:horizontal:end {
+    background-image:url("../resources/2f7d0004-00000000-d2bc16b2-b006c813d08a.png");
+    width:15px;
+}
+::-webkit-scrollbar-button:vertical:start {
+    background-image:url("../resources/2f7d0004-00000000-95001055-b6f6a0a8d837.png");
+    height:15px;
+}
+::-webkit-scrollbar-button:vertical:end {
+    background-image:url("../resources/2f7d0004-00000000-0cd32add-6b653e19715b.png");
+    height:15px;
+}
+
+/* Track */
+/* Unused
+::-webkit-scrollbar-track {
+}
+*/
+::-webkit-scrollbar-track-piece:horizontal {
+    -webkit-border-image:url("../resources/2f7d0004-00000000-18b263ed-10c132a903a8.png") 0 6 0 6;
+    border-color: transparent;
+    border-style:solid;
+    border-width: 0px 6px 0px 6px;
+}
+
+::-webkit-scrollbar-track-piece:vertical {
+    -webkit-border-image:url("../resources/2f7d0004-00000000-02c5bfc3-4c0da25a21c7.png") 6 0 6 0;
+    border-color: transparent;
+    border-style:solid;
+    border-width: 6px 0px 6px 0px;
+}
+
+::-webkit-scrollbar-thumb:horizontal {
+    -webkit-border-image:url("../resources/2f7d0004-00000000-98382d1a-80743cd779fb.png") 0 7 0 7;
+    border-color: transparent;
+    border-style:solid;
+    border-width: 0px 7px 0px 7px;
+    min-width: 20px;
+}
+
+::-webkit-scrollbar-thumb:vertical {
+    -webkit-border-image:url("../resources/2f7d0004-00000000-62d40018-c14439b906f4.png") 7 0 7 0;
+    border-color: transparent;
+    border-style:solid;
+    border-width: 7px 0px 7px 0px;
+    min-height: 20px;
+}
+
+/* Corner */
+::-webkit-scrollbar-corner {
+    background-color: rgb(86, 143, 215);
+}

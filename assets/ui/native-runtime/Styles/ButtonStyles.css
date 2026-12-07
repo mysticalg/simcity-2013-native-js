@@ -1,0 +1,1283 @@
+/*---------------------------------------------------------------------------*/
+/* ButtonStyles.css
+/*        This file contains all styles recognized by the editor. It also
+/*        contains one dummy element at the top that helps the program to
+/*        correctly identify this file
+/*---------------------------------------------------------------------------*/
+
+/* This style marks this file. Do not change it. Do not insert anything above it. Do not move it. */
+.buttonStyles {}
+
+
+
+	.FE_DropDownButton_Normal {
+	border: solid 1px rgb(200,200,200);
+    background: -moz-linear-gradient(top, rgba(250,250,250,1) 0%, rgba(220,220,220,1) 75%, rgba(235,235,235,1) 100%); /* FF3.6+ */
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(250,250,250,1)), color-stop(75%,rgba(220,220,220,1)), color-stop(100%,rgba(235,235,235,1))); /* Chrome,Safari4+ */
+}
+	.FE_DropDownButton_Highlighted {
+	border: solid 1px rgb(200,200,200);
+    background: -moz-linear-gradient(top, rgba(255,255,255,1) 0%, rgba(245,245,245,1) 75%, rgba(255,255,255,1) 100%); /* FF3.6+ */
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(255,255,255,1)), color-stop(75%,rgba(245,245,245,1)), color-stop(100%,rgba(255,255,255,1))); /* Chrome,Safari4+ */
+}
+	.FE_DropDownButton_Down {
+	border: solid 1px rgb(200,200,200);
+    background: -moz-linear-gradient(top, rgba(255,255,255,1) 0%, rgba(230,230,230,1) 25%, rgba(255,255,255,1) 100%); /* FF3.6+ */
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(255,255,255,1)), color-stop(25%,rgba(230,230,230,1)), color-stop(100%,rgba(255,255,255,1))); /* Chrome,Safari4+ */
+}
+	.FE_DropDownButton_Disabled {
+	border: solid 1px rgb(200,200,200);
+    background: -moz-linear-gradient(top, rgba(170,170,170,1) 0%, rgba(140,140,140,1) 75%, rgba(160,160,160,1) 100%); /* FF3.6+ */
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(170,170,170,1)), color-stop(75%,rgba(140,140,140,1)), color-stop(100%,rgba(160,160,160,1))); /* Chrome,Safari4+ */
+}
+	.FE_DropDownButton_Item {
+	margin-left:-3px;
+	margin-top:-1px;
+	background: 		-moz-linear-gradient(top, rgba(240,240,240,1) 0%, rgba(220,220,220,1) 60%, rgba(230,230,230,1) 100%); /* FF3.6+ */
+    background: 		-webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(240,240,240,1)), color-stop(60%,rgba(220,220,220,1)), color-stop(100%,rgba(230,230,230,1))); /* Chrome,Safari4+ */
+	-moz-box-shadow: 	0px 0px 4px rgba(0,0,0,1);
+    -webkit-box-shadow: 0px 0px 4px rgba(0,0,0,1);
+	box-shadow: 		0px 0px 4px rgba(0,0,0,1);
+	border-style: solid;
+	border-width: 1px;
+    border-color: rgba(100,100,100,0.9);
+}
+	.FE_DropDownButton_ItemHighlighted {
+	margin-left:-3px;
+	margin-top:-1px;
+	background: 		-moz-linear-gradient(top, rgba(250,250,250,1) 0%, rgba(230,230,230,1) 60%, rgba(250,250,250,1) 100%); /* FF3.6+ */
+    background: 		-webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(250,250,250,1)), color-stop(60%,rgba(230,230,230,1)), color-stop(100%,rgba(250,250,250,1))); /* Chrome,Safari4+ */
+	-moz-box-shadow: 	0px 0px 4px rgba(0,0,0,1);
+    -webkit-box-shadow: 0px 0px 4px rgba(0,0,0,1);
+	box-shadow: 		0px 0spx 4px rgba(0,0,0,1);
+	border-style: solid;
+	border-width: 1px;
+    border-color: rgba(100,100,100,0.9);
+}
+	
+	.FE_DropDownButtonEntry_Selected {
+	background: 		-moz-linear-gradient(top, rgba(0,200,255,1) 0%, rgba(0,120,255,1) 100%); /* FF3.6+ */
+    background: 		-webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(0,200,255,1)), color-stop(100%,rgba(0,120,255,1))); /* Chrome,Safari4+ */
+	-moz-box-shadow: 	0px 0px 4px rgba(0,0,0,1);
+    -webkit-box-shadow: 0px 0px 4px rgba(0,0,0,1);
+	box-shadow: 		0px 0px 4px rgba(0,0,0,1);
+}
+	.FE_DropDownButtonEntry_Normal {
+	background: 		-moz-linear-gradient(top, rgba(250,250,250,1) 0%, rgba(240,240,240,1) 100%); /* FF3.6+ */
+    background: 		-webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(250,250,250,1)), color-stop(100%,rgba(240,240,240,1))); /* Chrome,Safari4+ */
+	-moz-box-shadow: 	0px 0px 4px rgba(0,0,0,1);
+	-moz-box-shadow: 	0px 0px 4px rgba(0,0,0,1);
+    -webkit-box-shadow: 0px 0px 4px rgba(0,0,0,1);
+	box-shadow: 		0px 0px 4px rgba(0,0,0,1);
+}
+	.FE_Accordion_Off_Normal {
+	background: 		-moz-linear-gradient(top, rgba(240,240,240,1) 0%, rgba(190,190,190,1) 75%, rgba(240,240,240,1) 100%); /* FF3.6+ */
+    background: 		-webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(255,255,255,1)), color-stop(75%,rgba(190,190,190,1)), color-stop(100%,rgba(255,255,255,1))); /* Chrome,Safari4+ */
+	#-moz-box-shadow: 	0px 1px 8px rgba(0,0,0,0.7);
+    #-webkit-box-shadow: 0px 1px 8px rgba(0,0,0,0.7);
+	#box-shadow: 		0px 1px 8px rgba(0,0,0,0.7);
+}
+
+	.Map_Thumbnail_Rollover{
+	-moz-box-shadow: inset 0px 0px 15px rgba(255,255,255,255);
+    -webkit-box-shadow: inset 0px 0px 15px rgba(255,255,255,255);
+	box-shadow: inset 0px 0px 15px rgb(255,255,255,255);
+}
+
+	.FE_Accordion_Off_Over {
+	background: 		-moz-linear-gradient(top, rgba(255,255,255,1) 0%, rgba(230,230,230,1) 75%, rgba(250,250,250,1) 100%); /* FF3.6+ */
+    background: 		-webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(255,255,255,1)), color-stop(75%,rgba(230,230,230,1)), color-stop(100%,rgba(250,250,250,1))); /* Chrome,Safari4+ */
+	#-moz-box-shadow: 	0px 1px 8px rgba(0,0,0,0.7);
+    #-webkit-box-shadow: 0px 1px 8px rgba(0,0,0,0.7);
+	#box-shadow: 		0px 1px 8px rgba(0,0,0,0.7);
+	#-moz-box-shadow:    inset 0 10 10px rgba(255,255,255,0.7);
+	#-webkit-box-shadow: inset 0 10 10px rgba(255,255,255,0.7);
+	#box-shadow:         inset 0 10 10px rgba(255,255,255,0.7);
+}
+
+	.FE_Accordion_On_Normal {
+	background: 		-moz-linear-gradient(top, rgba(0,200,255,1) 0%, rgba(0,120,255,1) 100%); /* FF3.6+ */
+    background: 		-webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(0,200,255,1)), color-stop(100%,rgba(0,120,255,1))); /* Chrome,Safari4+ */
+	#-moz-box-shadow: 	0px 1px 8px rgba(0,0,0,0.7);
+    #-webkit-box-shadow: 0px 1px 8px rgba(0,0,0,0.7);
+	#box-shadow: 		0px 1px 8px rgba(0,0,0,0.7);
+}
+
+	.FE_Accordion_On_Over {
+	background: 		-moz-linear-gradient(top, rgba(0,200,255,1) 0%, rgba(0,120,255,1) 100%); /* FF3.6+ */
+    background: 		-webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(0,200,255,1)), color-stop(100%,rgba(0,120,255,1))); /* Chrome,Safari4+ */
+	#-moz-box-shadow: 	0px 1px 8px rgba(0,0,0,0.7);
+    #-webkit-box-shadow: 0px 1px 8px rgba(0,0,0,0.7);
+	#box-shadow: 		0px 1px 8px rgba(0,0,0,0.7);
+	-moz-box-shadow:    inset 0 0 10px rgba(255,255,255,0.7);
+	-webkit-box-shadow: inset 0 0 10px rgba(255,255,255,0.7);
+	box-shadow:         inset 0 0 10px rgba(255,255,255,0.7);
+}
+
+	.FE_CityLog_Popup_Normal {
+	border-radius: 12px 12px 12px 12px;
+	border-style: solid;
+	border-width: 1px;
+    border-color: rgba(100,100,100,0.9);
+	background: rgba(50,50,50,0.9);
+	-moz-box-shadow: 	0px 1px 8px rgba(0,0,0,0.1);
+    -webkit-box-shadow: 0px 1px 8px rgba(0,0,0,0.1);
+	box-shadow: 		0px 1px 8px rgba(0,0,0,0.1);
+}
+
+	.FE_CityLog_Popup_Over {
+	border-radius: 12px 12px 12px 12px;
+	background: rgba(50,50,50,0.9);
+    border-style: solid;
+	border-width: 1px;
+    border-color: rgba(100,100,100,0.9);
+	-moz-box-shadow:    inset 0 0 10px rgba(255,255,255,0.7);
+	-webkit-box-shadow: inset 0 0 10px rgba(255,255,255,0.7);
+	box-shadow:         inset 0 0 10px rgba(255,255,255,0.7);
+}
+
+	.FE_PlayerName_Off_Normal {
+	#border-style: solid;
+	#border-width: 1px;
+    #border-color: rgba(255,255,255,0.1);
+	background: rgba(200,200,200,0.1)
+	-moz-box-shadow: 	0px 1px 8px rgba(0,0,0,0.1);
+    -webkit-box-shadow: 0px 1px 8px rgba(0,0,0,0.1);
+	box-shadow: 		0px 1px 8px rgba(0,0,0,0.1);
+}
+
+	.FE_PlayerName_Off_Over {
+	#border-style: solid;
+	#border-width: 1px;
+    #border-color: rgba(255,255,255,0.2);
+	background: rgba(200,200,200,0.1)
+	#-moz-box-shadow: 	0px 1px 8px rgba(0,0,0,0.1);
+    #-webkit-box-shadow: 0px 1px 8px rgba(0,0,0,0.1);
+	#box-shadow: 		0px 1px 8px rgba(0,0,0,0.1);
+}
+
+	.FE_PlayerName_On_Normal {
+	#border-style: solid;
+	#border-width: 1px;
+    #border-color: rgba(255,255,255,0.5);
+	background: rgba(200,200,200,0.5)
+	#-moz-box-shadow: 	0px 1px 8px rgba(0,0,0,0.5);
+    #-webkit-box-shadow: 0px 1px 8px rgba(0,0,0,0.5);
+	#box-shadow: 		0px 1px 8px rgba(0,0,0,0.5);
+}
+
+	.FE_PlayerName_On_Over {
+	#border-style: solid;
+	#border-width: 1px;
+   # border-color: rgba(255,255,255,0.7);
+	background: rgba(200,200,200,0.5)
+	-moz-box-shadow: 	0px 1px 8px rgba(0,0,0,0.5);
+    -webkit-box-shadow: 0px 1px 8px rgba(0,0,0,0.5);
+	box-shadow: 		0px 1px 8px rgba(0,0,0,0.5);
+}
+
+.FE_Challenges_Image_Border {
+    border: solid 4px rgba(255,255,255,1);
+    -moz-box-shadow:  0px 1px 6px -1px rgba(0,0,0,0.7), inset 0px 1px 6px -1px rgba(0,0,0,0.7);
+    -webkit-box-shadow: 0px 1px 6px -1px rgba(0,0,0,0.7), inset 0px 1px 6px -1px rgba(0,0,0,0.7);
+    box-shadow: 0px 1px 6px -1px rgba(0,0,0,0.7), inset 0px 1px 6px -1px rgba(0,0,0,0.7);
+}
+
+
+.FE_Challenges_Image_Border_Hover {
+	border: solid 4px rgba(0,175,255,1);
+    -moz-box-shadow:  0px 1px 6px -1px rgba(0,0,0,0.7), inset 0px 1px 6px -1px rgba(0,0,0,0.7);
+    -webkit-box-shadow: 0px 1px 6px -1px rgba(0,0,0,0.7), inset 0px 1px 6px -1px rgba(0,0,0,0.7);
+    box-shadow: 0px 1px 6px -1px rgba(0,0,0,0.7), inset 0px 1px 6px -1px rgba(0,0,0,0.7);
+}
+
+	.Tab_Btm_Over_Rounded{
+	border-radius:  12px 12px 12px 12px;
+	background:-moz-linear-gradient(49.9999% 100% 90deg,
+	rgba(230, 230, 230, 1) 0%,
+	rgba(231, 231, 231, 1) 0.790912%,
+	rgba(244, 244, 244, 1) 23.1539%,
+	rgba(253, 253, 253, 1) 50.872%,
+	rgba(255, 255, 255, 1) 100%);
+	background:-webkit-gradient(linear,49.9999% 100%,49.9999% -0%,
+	color-stop(0, rgba(230, 230, 230, 1)),
+	color-stop(0.00790912, rgba(231, 231, 231, 1)),
+	color-stop(0.231539, rgba(244, 244, 244, 1)),
+	color-stop(0.50872, rgba(253, 253, 253, 1)),
+	color-stop(1, rgba(255, 255, 255, 1)));
+}
+
+.Tab_Btm_Normal_Rounded{
+	border-radius:  12px 12px 12px 12px;
+	background:-moz-linear-gradient(50% 100% 90deg,
+	rgba(217, 217, 217, 1) 0%,
+	rgba(221, 221, 221, 1) 10.2339%,
+	rgba(230, 230, 230, 1) 42.6148%,
+	rgba(232, 232, 232, 1) 100%);
+	background:-webkit-gradient(linear,50% 100%,50% -0%,
+	color-stop(0, rgba(217, 217, 217, 1)),
+	color-stop(0.102339, rgba(221, 221, 221, 1)),
+	color-stop(0.426148, rgba(230, 230, 230, 1)),
+	color-stop(1, rgba(232, 232, 232, 1)));
+}
+
+.Tab_Btm_Normal_Rounded2{
+	border-radius:  12px 12px 12px 12px;
+        background: -moz-linear-gradient(top, rgba(157, 157, 157, 1) 0%, rgba(250, 250, 250, 1) 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(250,250,250,1)), color-stop(100%,rgba(157,157,157,1))); /* Chrome,Safari4+ */
+	
+}
+
+.Tab_Btm_On_Rounded{
+	border-radius:  12px 12px 12px 12px;
+	background:-moz-linear-gradient(49.9996% 100% 90deg,
+	rgba(92, 180, 240, 1) 0%,
+	rgba(100, 182, 242, 1) 29.8153%,
+	rgba(40, 167, 229, 1) 61.2977%,
+	rgba(17, 161, 224, 1) 76.3636%,
+	rgba(17, 191, 235, 1) 100%);
+	background:-webkit-gradient(linear,49.9996% 100%,49.9996% -0%,
+	color-stop(0, rgba(92,180,240,1)),
+	color-stop(0.298153, rgba(100, 182, 242, 1)),
+	color-stop(0.612977, rgba(40, 167, 229, 1)),
+	color-stop(0.763636, rgba(17, 161, 224, 1)),
+	color-stop(1, rgba(17, 191, 235, 1)));
+}
+
+.Tab_Btm_On_Over_Rounded{
+	border-radius:  12px 12px 12px 12px;
+	background:-moz-linear-gradient(49.9996% 100% 90deg,
+	rgba(92, 180, 240, 1) 0%,
+	rgba(100, 182, 242, 1) 29.8153%,
+	rgba(40, 167, 229, 1) 61.2977%,
+	rgba(17, 161, 224, 1) 76.3636%,
+	rgba(17, 191, 235, 1) 100%);
+	background:-webkit-gradient(linear,49.9996% 100%,49.9996% -0%,
+	color-stop(0, rgba(92,180,240,1)),
+	color-stop(0.298153, rgba(100, 182, 242, 1)),
+	color-stop(0.612977, rgba(40, 167, 229, 1)),
+	color-stop(0.763636, rgba(17, 161, 224, 1)),
+	color-stop(1, rgba(17, 191, 235, 1)));
+	-moz-box-shadow:    inset 0 0 10px rgba(255,255,255,0.7);
+	-webkit-box-shadow: inset 0 0 10px rgba(255,255,255,0.7);
+	box-shadow:         inset 0 0 10px rgba(255,255,255,0.7);
+}
+
+
+.Tab_Btm_Off_Rounded{
+	border-radius:  12px 12px 12px 12px;
+	background: -moz-linear-gradient(top, rgba(80,80,80,1) 0%, rgba(65,65,65,1) 100%); /* FF3.6+ */
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(80,80,80,1)), color-stop(100%,rgba(65,65,65,1))); /* Chrome,Safari4+ */
+}
+
+
+	.Tab_Btm_Over{
+	border-radius:  0px 0px 12px 12px;
+	background:-moz-linear-gradient(49.9999% 100% 90deg,
+	rgba(230, 230, 230, 1) 0%,
+	rgba(231, 231, 231, 1) 0.790912%,
+	rgba(244, 244, 244, 1) 23.1539%,
+	rgba(253, 253, 253, 1) 50.872%,
+	rgba(255, 255, 255, 1) 100%);
+	background:-webkit-gradient(linear,49.9999% 100%,49.9999% -0%,
+	color-stop(0, rgba(230, 230, 230, 1)),
+	color-stop(0.00790912, rgba(231, 231, 231, 1)),
+	color-stop(0.231539, rgba(244, 244, 244, 1)),
+	color-stop(0.50872, rgba(253, 253, 253, 1)),
+	color-stop(1, rgba(255, 255, 255, 1)));
+}
+
+.Tab_Btm_Normal{
+	border-radius:  0px 0px 12px 12px;
+	background:-moz-linear-gradient(50% 100% 90deg,
+	rgba(217, 217, 217, 1) 0%,
+	rgba(221, 221, 221, 1) 10.2339%,
+	rgba(230, 230, 230, 1) 42.6148%,
+	rgba(232, 232, 232, 1) 100%);
+	background:-webkit-gradient(linear,50% 100%,50% -0%,
+	color-stop(0, rgba(217, 217, 217, 1)),
+	color-stop(0.102339, rgba(221, 221, 221, 1)),
+	color-stop(0.426148, rgba(230, 230, 230, 1)),
+	color-stop(1, rgba(232, 232, 232, 1)));
+}
+
+
+.Tab_Btm_On{
+	border-radius:  0px 0px 12px 12px;
+	background:-moz-linear-gradient(49.9996% 100% 90deg,
+	rgba(92, 180, 240, 1) 0%,
+	rgba(100, 182, 242, 1) 29.8153%,
+	rgba(40, 167, 229, 1) 61.2977%,
+	rgba(17, 161, 224, 1) 76.3636%,
+	rgba(17, 191, 235, 1) 100%);
+	background:-webkit-gradient(linear,49.9996% 100%,49.9996% -0%,
+	color-stop(0, rgba(92,180,240,1)),
+	color-stop(0.298153, rgba(100, 182, 242, 1)),
+	color-stop(0.612977, rgba(40, 167, 229, 1)),
+	color-stop(0.763636, rgba(17, 161, 224, 1)),
+	color-stop(1, rgba(17, 191, 235, 1)));
+}
+
+.Tab_Btm_Off{
+	border-radius:  0px 0px 12px 12px;
+	background: -moz-linear-gradient(top, rgba(80,80,80,1) 0%, rgba(65,65,65,1) 100%); /* FF3.6+ */
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(80,80,80,1)), color-stop(100%,rgba(65,65,65,1))); /* Chrome,Safari4+ */
+}
+	
+.Tab_Center_Over{
+	border-radius: 0px 0px 0px 0px;
+	background:-moz-linear-gradient(49.9999% 100% 90deg,
+	rgba(230, 230, 230, 1) 0%,
+	rgba(231, 231, 231, 1) 0.790912%,
+	rgba(244, 244, 244, 1) 23.1539%,
+	rgba(253, 253, 253, 1) 50.872%,
+	rgba(255, 255, 255, 1) 100%);
+	background:-webkit-gradient(linear,49.9999% 100%,49.9999% -0%,
+	color-stop(0, rgba(230, 230, 230, 1)),
+	color-stop(0.00790912, rgba(231, 231, 231, 1)),
+	color-stop(0.231539, rgba(244, 244, 244, 1)),
+	color-stop(0.50872, rgba(253, 253, 253, 1)),
+	color-stop(1, rgba(255, 255, 255, 1)));
+}
+
+.Tab_Center_Normal{
+	border-radius: 0px 0px 0px 0px;
+	background:-moz-linear-gradient(50% 100% 90deg,
+	rgba(217, 217, 217, 1) 0%,
+	rgba(221, 221, 221, 1) 10.2339%,
+	rgba(230, 230, 230, 1) 42.6148%,
+	rgba(232, 232, 232, 1) 100%);
+	background:-webkit-gradient(linear,50% 100%,50% -0%,
+	color-stop(0, rgba(217, 217, 217, 1)),
+	color-stop(0.102339, rgba(221, 221, 221, 1)),
+	color-stop(0.426148, rgba(230, 230, 230, 1)),
+	color-stop(1, rgba(232, 232, 232, 1)));
+}
+
+
+.Tab_Center_On{
+	border-radius: 0px 0px 0px 0px;
+	background:-moz-linear-gradient(49.9996% 100% 90deg,
+	rgba(92, 180, 240, 1) 0%,
+	rgba(100, 182, 242, 1) 29.8153%,
+	rgba(40, 167, 229, 1) 61.2977%,
+	rgba(17, 161, 224, 1) 76.3636%,
+	rgba(17, 191, 235, 1) 100%);
+	background:-webkit-gradient(linear,49.9996% 100%,49.9996% -0%,
+	color-stop(0, rgba(92,180,240,1)),
+	color-stop(0.298153, rgba(100, 182, 242, 1)),
+	color-stop(0.612977, rgba(40, 167, 229, 1)),
+	color-stop(0.763636, rgba(17, 161, 224, 1)),
+	color-stop(1, rgba(17, 191, 235, 1)));
+}
+
+.Tab_Center_Off{
+	border-radius:  0px 0px 0px 0px;
+	background: -moz-linear-gradient(top, rgba(80,80,80,1) 0%, rgba(65,65,65,1) 100%); /* FF3.6+ */
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(80,80,80,1)), color-stop(100%,rgba(65,65,65,1))); /* Chrome,Safari4+ */
+}
+
+.Tab_Over{
+	border-radius: 12px 12px 0px 0px;
+	background:-moz-linear-gradient(49.9999% 100% 90deg,
+	rgba(230, 230, 230, 1) 0%,
+	rgba(231, 231, 231, 1) 0.790912%,
+	rgba(244, 244, 244, 1) 23.1539%,
+	rgba(253, 253, 253, 1) 50.872%,
+	rgba(255, 255, 255, 1) 100%);
+	background:-webkit-gradient(linear,49.9999% 100%,49.9999% -0%,
+	color-stop(0, rgba(230, 230, 230, 1)),
+	color-stop(0.00790912, rgba(231, 231, 231, 1)),
+	color-stop(0.231539, rgba(244, 244, 244, 1)),
+	color-stop(0.50872, rgba(253, 253, 253, 1)),
+	color-stop(1, rgba(255, 255, 255, 1)));
+}
+
+.Tab_Normal{
+	border-radius: 12px 12px 0px 0px;
+	background:-moz-linear-gradient(50% 100% 90deg,
+	rgba(217, 217, 217, 1) 0%,
+	rgba(221, 221, 221, 1) 10.2339%,
+	rgba(230, 230, 230, 1) 42.6148%,
+	rgba(232, 232, 232, 1) 100%);
+	background:-webkit-gradient(linear,50% 100%,50% -0%,
+	color-stop(0, rgba(217, 217, 217, 1)),
+	color-stop(0.102339, rgba(221, 221, 221, 1)),
+	color-stop(0.426148, rgba(230, 230, 230, 1)),
+	color-stop(1, rgba(232, 232, 232, 1)));
+}
+
+
+.Tab_On{
+	border-radius: 12px 12px 0px 0px;
+	background:-moz-linear-gradient(49.9996% 100% 90deg,
+	rgba(92, 180, 240, 1) 0%,
+	rgba(100, 182, 242, 1) 29.8153%,
+	rgba(40, 167, 229, 1) 61.2977%,
+	rgba(17, 161, 224, 1) 76.3636%,
+	rgba(17, 191, 235, 1) 100%);
+	background:-webkit-gradient(linear,49.9996% 100%,49.9996% -0%,
+	color-stop(0, rgba(92,180,240,1)),
+	color-stop(0.298153, rgba(100, 182, 242, 1)),
+	color-stop(0.612977, rgba(40, 167, 229, 1)),
+	color-stop(0.763636, rgba(17, 161, 224, 1)),
+	color-stop(1, rgba(17, 191, 235, 1)));
+}
+
+.Tab_Off{
+	border-radius:  12px 12px 0px 0px;
+	background: -moz-linear-gradient(top, rgba(80,80,80,1) 0%, rgba(65,65,65,1) 100%); /* FF3.6+ */
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(80,80,80,1)), color-stop(100%,rgba(65,65,65,1))); /* Chrome,Safari4+ */
+}
+
+.NewsWireCardButton {
+    background: -moz-linear-gradient(top,  rgba(239,244,246,1) 0%, rgba(220,230,250,1) 100%);
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(239,244,246,1)), color-stop(100%,rgba(220,230,250,1)));
+    border-radius: 4px;
+    background-color: rgba(255,255,255,1);
+    -moz-box-shadow: 0px 0px 15px #000000;
+    -webkit-box-shadow: 0px 0px 15px #000000;
+}
+.NewsWireCardButtonHover {
+    background: -moz-linear-gradient(top,  rgba(239,244,246,1) 0%, rgba(220,230,250,1) 100%);
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(239,244,246,1)), color-stop(100%,rgba(220,230,250,1)));
+    border-radius: 6px;
+    background-color: rgba(255,255,255,1);
+    -moz-box-shadow: 0px 0px 15px #000000;
+    -webkit-box-shadow: 0px 0px 15px #000000;
+}
+
+.HUDMenuButton {
+    border-radius: 35px; /* makes sure the div will always be round when scaled up */
+    border: solid 1px #3f4449;
+	background: -moz-linear-gradient(bottom,  rgba(155,205,224,.8) 0%, rgba(255,255,255,.8) 50%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(155,205,224,.8)), color-stop(50%,rgba(255,255,255,.8)));
+	
+}
+
+.HUDMenuButtonHover {
+    border-radius: 35px;
+    border: solid 1px #3f4449;
+	background: none;
+    background-color: white;
+    opacity: 1;	
+}
+
+.HUDMenuButtonSelect {
+    border-radius: 35px;
+    border: solid 1px #3f4449;
+	background: -moz-linear-gradient(bottom,  rgba(58,162,207,1) 0%, rgba(0,180,255,1) 40%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(58,162,207,1)), color-stop(40%,rgba(0,180,255,1)));
+	box-shadow: 0px 0px 2px rgba(0,0,0,.4);
+}
+
+.HUDMenuButtonDisabled {
+    border-radius: 35px; /* makes sure the div will always be round when scaled up */
+    border: solid 1px #3f4449;
+    background: -moz-linear-gradient(bottom,  rgba(20,210,255,.6) 0%, rgba(255,255,255,.6) 40%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(20,210,255,.6)), color-stop(40%,rgba(255,255,255,.6)));
+	opacity: .3;
+}
+
+.HUDMenuButtonSelectHover {
+    border-radius: 35px;
+    border: solid 1px #3f4449;
+	background: none;
+	background-color: rgba(52,205,255,1);
+}
+
+.HUDMenuButtonSelectSelected {
+    border-radius: 35px; 
+    border: solid 1px #3f4449;
+    background: -moz-linear-gradient(bottom,  rgba(58,162,207,1) 0%, rgba(0,180,255,1) 40%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(58,162,207,1)), color-stop(40%,rgba(0,180,255,1)));
+    box-shadow: 0px 0px 2px rgba(0,0,0,.4);
+}
+
+.HUDMenuButtonSelectDisabled {
+    border-radius: 35px;
+    border: solid 1px #3f4449;
+    background: none;
+    background-color: rgba(52,205,255,1);
+	opacity: .3;
+}
+
+.HUDMenuButtonRtSquare {
+    border-radius: 35px 0px 0px 35px;
+    border: solid 1px #3f4449;
+	background: -moz-linear-gradient(bottom,  rgba(141,219,252,1) 0%, rgba(211,240,253,1) 50%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(141,219,252,1)), color-stop(50%,rgba(211,240,253,1)));
+    opacity: 1;
+}
+
+.HUDMenuButtonRtSquareHover {
+    border-radius: 35px 0px 0px 35px;
+    border: solid 1px #3f4449;
+	background: none;
+    background-color: white;
+    opacity: 1;	
+}
+
+.HUDMenuButtonRtSquareSelected {
+    border-radius: 35px 0px 0px 35px;
+    border: solid 1px #3f4449;
+	background: -moz-linear-gradient(bottom,  rgba(58,162,207,1) 0%, rgba(0,180,255,1) 40%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(58,162,207,1)), color-stop(40%,rgba(0,180,255,1)));
+}
+
+.HUDMenuButtonRtSquareDisabled {
+    border-radius: 35px 0px 0px 35px;
+    border: solid 1px #3f4449;
+    background: -moz-linear-gradient(bottom,  rgba(20,210,255,.6) 0%, rgba(255,255,255,.6) 40%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(20,210,255,.6)), color-stop(40%,rgba(255,255,255,.6)));
+    opacity: .3;
+}
+
+.HUDMenuButtonRtSquareSelectedHover {
+    border-radius: 35px 0px 0px 35px;
+    border: solid 1px #3f4449;
+	background: -moz-linear-gradient(bottom,  rgba(58,162,207,1) 0%, rgba(0,180,255,1) 40%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(58,162,207,1)), color-stop(40%,rgba(0,180,255,1)));
+}
+
+.HUDMenuButtonRtSquareRed {
+    border-radius: 35px 0px 0px 35px;
+    border: solid 1px #3f4449;
+	background: -moz-linear-gradient(bottom,  rgba(208,0,0,1) 0%, rgba(208,0,0,.8) 50%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(208,0,0,1)), color-stop(50%,rgba(208,0,0,.8)));
+    opacity: .85;
+}
+
+.HUDMenuButtonLftSquare {
+    border-radius: 0px 35px 35px 0px; 
+    border: solid 1px #3f4449;
+	background: -moz-linear-gradient(bottom,  rgba(141,219,252,1) 0%, rgba(211,240,253,1) 50%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(141,219,252,1)), color-stop(50%,rgba(211,240,253,1)));
+    opacity: 1;
+}
+
+.HUDMenuButtonLftSquareHover {
+    border-radius: 0px 35px 35px 0px; 
+    border: solid 1px #3f4449;
+	background: none;
+    background-color: white;
+    opacity: 1;	
+}
+
+.HUDMenuButtonLftSquareSelected {
+    border-radius: 0px 35px 35px 0px;
+    border: solid 1px #3f4449;
+	background: -moz-linear-gradient(bottom,  rgba(58,162,207,1) 0%, rgba(0,180,255,1) 40%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(58,162,207,1)), color-stop(40%,rgba(0,180,255,1)));
+    opacity: 1;
+}
+
+.HUDMenuButtonLftSquareDisabled {
+    border-radius: 0px 35px 35px 0px; 
+    border: solid 1px #3f4449;
+    background: -moz-linear-gradient(bottom,  rgba(20,210,255,.8) 0%, rgba(255,255,255,.8) 40%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(20,210,255,.8)), color-stop(40%,rgba(255,255,255,.8)));
+    opacity: .3;
+}
+
+.HUDMenuButtonLftSquareSelectedHover {
+    border-radius: 0px 35px 35px 0px;
+    border: solid 1px #3f4449;
+	background: -moz-linear-gradient(bottom,  rgba(58,162,207,1) 0%, rgba(0,180,255,1) 40%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(58,162,207,1)), color-stop(40%,rgba(0,180,255,1)));
+}
+
+.HUDMenuButton2RtSquare {
+    border-radius: 8px 0px 0px 8px;
+    border: solid 1px #8b8b8b;
+	background: -moz-linear-gradient(bottom,  rgba(184,204,213,1) 0%, rgba(226,234,237,1) 50%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(184,204,213,1)), color-stop(50%,rgba(226,234,237,1)));
+    opacity: 1;
+}
+
+.HUDMenuButton2RtSquareHover {
+    border-radius: 8px 0px 0px 8px;
+    border: solid 1px #8b8b8b;
+	background: none;
+    background-color: white;
+    opacity: 1;	
+}
+
+.HUDMenuButton2RtSquareSelected {
+    border-radius: 8px 0px 0px 8px;
+    border: solid 1px #8b8b8b;
+	background: -moz-linear-gradient(bottom,  rgba(58,162,207,1) 0%, rgba(0,180,255,1) 40%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(58,162,207,1)), color-stop(40%,rgba(0,180,255,1)));
+}
+
+.HUDMenuButton2RtSquareDisabled {
+    border-radius: 8px 0px 0px 8px;
+    border: solid 1px #8b8b8b;
+    background: -moz-linear-gradient(bottom,  rgba(20,210,255,.6) 0%, rgba(255,255,255,.6) 40%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(20,210,255,.6)), color-stop(40%,rgba(255,255,255,.6)));
+    opacity: .3;
+}
+
+.HUDMenuButton2RtSquareSelectedHover {
+    border-radius: 8px 0px 0px 8px;
+    border: solid 1px #8b8b8b;
+	background: -moz-linear-gradient(bottom,  rgba(58,162,207,1) 0%, rgba(0,180,255,1) 40%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(58,162,207,1)), color-stop(40%,rgba(0,180,255,1)));
+}
+
+.HUDMenuButton2LftSquare {
+    border-radius: 0px 8px 8px 0px; 
+    border: solid 1px #8b8b8b;
+	background: -moz-linear-gradient(bottom,  rgba(184,204,213,1) 0%, rgba(226,234,237,1) 50%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(184,204,213,1)), color-stop(50%,rgba(226,234,237,1)));
+    opacity: 1;
+}
+
+.HUDMenuButton2LftSquareHover {
+    border-radius: 0px 8px 8px 0px; 
+    border: solid 1px #8b8b8b;
+	background: none;
+    background-color: white;
+    opacity: 1;	
+}
+
+.HUDMenuButton2LftSquareSelected {
+    border-radius: 0px 8px 8px 0px;
+    border: solid 1px #8b8b8b;
+	background: -moz-linear-gradient(bottom,  rgba(58,162,207,1) 0%, rgba(0,180,255,1) 40%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(58,162,207,1)), color-stop(40%,rgba(0,180,255,1)));
+    opacity: 1;
+}
+
+.HUDMenuButton2LftSquareDisabled {
+    border-radius: 0px 8px 8px 0px; 
+    border: solid 1px #8b8b8b;
+    background: -moz-linear-gradient(bottom,  rgba(20,210,255,.8) 0%, rgba(255,255,255,.8) 40%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(20,210,255,.8)), color-stop(40%,rgba(255,255,255,.8)));
+    opacity: .3;
+}
+
+.HUDMenuButton2LftSquareSelectedHover {
+    border-radius: 0px 8px 8px 0px;
+    border: solid 1px #8b8b8b;
+	background: -moz-linear-gradient(bottom,  rgba(58,162,207,1) 0%, rgba(0,180,255,1) 40%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(58,162,207,1)), color-stop(40%,rgba(0,180,255,1)));
+}
+
+.HUDMenuButtonCenterSquare {
+    border-radius: 0px 0px 0px 0px; 
+    border: solid 1px #8b8b8b;
+	background: -moz-linear-gradient(bottom,  rgba(184,204,213,1) 0%, rgba(226,234,237,1) 50%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(184,204,213,1)), color-stop(50%,rgba(226,234,237,1)));
+    opacity: 1;
+}
+
+.HUDMenuButtonCenterSquareHover {
+    border-radius: 0px 0px 0px 0px; 
+    border: solid 1px #8b8b8b;
+	background: none;
+    background-color: white;
+    opacity: 1;	
+}
+
+.HUDMenuButtonCenterSquareSelected {
+    border-radius: 0px 0px 0px 0px;
+    border: solid 1px #8b8b8b;
+	background: -moz-linear-gradient(bottom,  rgba(58,162,207,1) 0%, rgba(0,180,255,1) 40%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(58,162,207,1)), color-stop(40%,rgba(0,180,255,1)));
+    opacity: 1;
+}
+
+.HUDMenuButtonCenterSquareDisabled {
+    border-radius: 0px 0px 0px 0px; 
+    border: solid 1px #8b8b8b;
+    background: -moz-linear-gradient(bottom,  rgba(20,210,255,.8) 0%, rgba(255,255,255,.8) 40%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(20,210,255,.8)), color-stop(40%,rgba(255,255,255,.8)));
+    opacity: .3;
+}
+
+.HUDMenuButtonCenterSquareSelectedHover {
+    border-radius: 0px 0px 0px 0px;
+    border: solid 1px #8b8b8b;
+	background: -moz-linear-gradient(bottom,  rgba(58,162,207,1) 0%, rgba(0,180,255,1) 40%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(58,162,207,1)), color-stop(40%,rgba(0,180,255,1)));
+}
+
+.HUDMenuButtonCenterRounded {
+    border-radius: 8px 8px 8px 8px; 
+    border: solid 1px #8b8b8b;
+	background: -moz-linear-gradient(bottom,  rgba(184,204,213,1) 0%, rgba(226,234,237,1) 50%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(184,204,213,1)), color-stop(50%,rgba(226,234,237,1)));
+    opacity: 1;
+}
+
+.HUDMenuButtonCenterRoundedHover {
+    border-radius: 8px 8px 8px 8px; 
+    border: solid 1px #8b8b8b;
+	background: none;
+    background-color: white;
+    opacity: 1;	
+}
+
+.HUDMenuButtonCenterRoundedSelected {
+    border-radius: 8px 8px 8px 8px;
+    border: solid 1px #8b8b8b;
+	background: -moz-linear-gradient(bottom,  rgba(58,162,207,1) 0%, rgba(0,180,255,1) 40%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(58,162,207,1)), color-stop(40%,rgba(0,180,255,1)));
+    opacity: 1;
+}
+
+.HUDMenuButtonCenterRoundedDisabled {
+    border-radius: 8px 8px 8px 8px; 
+    border: solid 1px #8b8b8b;
+    background: -moz-linear-gradient(bottom,  rgba(20,210,255,.8) 0%, rgba(255,255,255,.8) 40%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(20,210,255,.8)), color-stop(40%,rgba(255,255,255,.8)));
+    opacity: .3;
+}
+
+.HUDMenuButtonCenterRoundedSelectedHover {
+    border-radius: 8px 8px 8px 8px;
+    border: solid 1px #8b8b8b;
+	background: -moz-linear-gradient(bottom,  rgba(58,162,207,1) 0%, rgba(0,180,255,1) 40%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(58,162,207,1)), color-stop(40%,rgba(0,180,255,1)));
+}
+
+.DialogButton { 
+    border-radius: 6px;
+    border: solid 1px #3f4449;
+	background: -moz-linear-gradient(bottom,  #8eabbc 0%, #d4dfe5 50%, #ffffff 100%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,#8eabbc), color-stop(50%,#d4dfe5), color-stop(100%,#ffffff));
+}
+
+.DialogButtonRed { 
+    border-radius: 6px;
+    border: solid 1px #3f4449;
+	background: -moz-linear-gradient(bottom,  #df8f7a 0%, #ffffff 100%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,#df8f7a), color-stop(100%,#ffffff));
+}
+
+.DialogButtonRedHover { 
+    border-radius: 6px;
+    border: solid 1px #3f4449;
+	background: -moz-linear-gradient(bottom,  #edad9c 0%, #ffffff 100%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,#edad9c), color-stop(100%,#ffffff));
+}
+
+.DialogButtonGreen { 
+    border-radius: 6px;
+    border: solid 1px #3f4449;
+	background: -moz-linear-gradient(bottom,  #7fbe85 0%, #ffffff 100%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,#7fbe85), color-stop(100%,#ffffff));
+}
+
+.DialogButtonGreenHover { 
+    border-radius: 6px;
+    border: solid 1px #3f4449;
+	background: -moz-linear-gradient(bottom,  #9ad09f 0%, #ffffff 100%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,#9ad09f), color-stop(100%,#ffffff));
+}
+
+.DialogButtonRedRounded { 
+    border-radius: 35px;
+    border: solid 1px #3f4449;
+	background: -moz-linear-gradient(bottom,  #df8f7a 0%, #ffffff 100%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,#df8f7a), color-stop(100%,#ffffff));
+	
+}
+
+.DialogButtonGreenRounded { 
+    border-radius: 35px; /* makes sure the div will always be round when scaled up */
+    border: solid 1px #3f4449;
+	background: -moz-linear-gradient(bottom,  #7fbe85 0%, #ffffff 100%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,#7fbe85), color-stop(100%,#ffffff));
+	
+}
+
+.DialogButtonRoundedDisabled { 
+    border-radius: 35px;
+    border: solid 1px #3f4449;
+	background: -moz-linear-gradient(bottom,  #979797 0%, #ffffff 100%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,#979797), color-stop(100%,#ffffff));
+}
+
+.DialogButtonRoundedHover { 
+    border-radius: 35px;
+    border: solid 1px #3f4449;
+	background-color: #fff;
+}
+
+.DialogButtonRoundedSelected { 
+    border-radius: 35px;
+    border: solid 1px #3f4449;
+   	background: -moz-linear-gradient(bottom,  rgba(58,162,207,1) 0%, rgba(0,180,255,1) 40%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(58,162,207,1)), color-stop(40%,rgba(0,180,255,1)));
+	
+}
+
+.DialogButtonRedGreenDisabled { 
+    border-radius: 6px;
+    border: solid 1px #3f4449;
+	background: -moz-linear-gradient(bottom,  #979797 0%, #ffffff 100%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,#979797), color-stop(100%,#ffffff));
+}
+
+.DialogButtonHover { 
+    border-radius: 6px;
+    border: solid 1px #3f4449;
+	background-color: #fff;
+}
+
+.DialogButtonSelected { 
+    border-radius: 6px;
+    border: solid 1px #3f4449;
+    background-color: #8eabbc;
+}
+
+.DialogButtonDisabled { 
+    border-radius: 6px;
+    border: solid 1px #3f4449;
+    background-color: #8eabbc;
+	opacity: .3;
+}
+
+.WhiteButton {
+    border-radius: 35px; 
+    border: solid 1px #3f4449;
+	background: -moz-linear-gradient(bottom,  rgba(20,210,255,.9) 0%, rgba(255,255,255,.9) 40%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(20,210,255,.9)), color-stop(40%,rgba(255,255,255,.9)));
+}
+
+.WhiteButtonHover {
+    border-radius: 35px; 
+    border: solid 1px #3f4449;
+	background: none;
+    background-color: white;
+}
+
+.WhiteButtonSelected {
+    border-radius: 35px; 
+    border: solid 1px #3f4449;
+	background: -moz-linear-gradient(bottom,  rgba(58,162,207,1) 0%, rgba(0,180,255,1) 40%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(58,162,207,1)), color-stop(40%,rgba(0,180,255,1)));
+}
+
+.WhiteButtonDisabled {
+    border-radius: 35px; 
+    border: solid 1px #3f4449;
+    background: -moz-linear-gradient(bottom,  rgba(20,210,255,.9) 0%, rgba(255,255,255,.9) 40%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(20,210,255,.9)), color-stop(40%,rgba(255,255,255,.9)));
+	opacity: .3;
+}
+
+.SimCityWorldButtonNormal {
+    border-radius: 0px 8px 0px 8px; 
+    border: none;
+    background: #478d85
+}
+
+.SimCityWorldButtonHover {
+    border-radius: 0px 8px 0px 8px; 
+    border: none;
+    background: #a6c2db
+}
+
+.SimCityWorldButtonSelected {
+    border-radius: 0px 8px 0px 8px; 
+    border: none;
+    background: #608db6
+}
+
+.SimCityWorldButtonDisabled {
+    border-radius: 0px 8px 0px 8px; 
+    border: none;
+    background: #c0c0c0
+}
+
+.FrontEndButtonDisabled {
+    background: -moz-linear-gradient(top,  rgba(239,244,246,1) 0%, rgba(220,230,250,1) 100%);
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(239,244,246,1)), color-stop(100%,rgba(220,230,250,1)));
+    overflow: hidden;
+    border: solid 1px #aebbde;
+    border-radius: 36px 36px 36px 36px;
+}
+
+.FrontEndButtonActivated {
+    background: -moz-linear-gradient(top,  rgba(141, 168, 207,1) 0%, rgba(207,226,255,1) 100%);
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(141, 168, 207,1)), color-stop(100%,rgba(207,226,255,1)));
+    overflow: hidden;
+    border: solid 1px #aebbde;
+    border-radius: 36px 36px 36px 36px;
+}
+
+
+.StylesPastThisAreOLD {};
+.StylesPastThisAreOLD {};
+.StylesPastThisAreOLD {};
+
+/* Add all user styles here. please start all style names with 'button' */
+.buttonTestStyle { border-radius: 5px; box-shadow: 3px 3px 3px #ccc; -webkit-box-shadow: 3px 3px 3px #ccc; border: solid 1px rgba(0,0,0,.5); background-color: rgba(0,0,255,.5); }
+.buttonTestStyle2 { border-radius: 5px; box-shadow: 3px 3px 3px #ccc; -webkit-box-shadow: 3px 3px 3px #ccc; border: solid 1px rgba(0,0,0,.5); background-color: rgba(255,0,255,.5); }
+
+.inputButton {
+    background-color: #A2D1EB;
+    border: 1px solid #01203E;
+    border-radius: 5px 5px 5px 5px;
+}
+.inputButton:hover {
+    background-color: #ffcc00;
+    border: 1px solid #01203E;
+    border-radius: 5px 5px 5px 5px;
+}
+.inputButton:active {
+    background-color: #A2D1EB;
+    border: 1px solid #ffcc00;
+    border-radius: 5px 5px 5px 5px;
+}
+
+.RegionChatButton {
+    border-radius: 35px; /* makes sure the div will always be round when scaled up */
+    border: solid 1px #7d7d7d;
+    background: -moz-linear-gradient(bottom,  rgba(155,205,224,.8) 0%, rgba(255,255,255,.8) 50%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(155,205,224,.8)), color-stop(50%,rgba(255,255,255,.8)));
+}
+
+/* Start -- New SimCityWorld styles */
+.SimCityWorldHeaderBtn_Normal {
+    border: 2px solid #F2F2F2;
+    border-radius: 11px;
+    background: -moz-linear-gradient(top,  rgba(196,222,237,1) 0%, rgba(138,176,217,1) 100%); /* FF3.6+ */
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(196,222,237,1)), color-stop(100%,rgba(138,176,217,1))); /* Chrome,Safari4+ */
+    background: -webkit-linear-gradient(top,  rgba(196,222,237,1) 0%,rgba(138,176,217,1) 100%); /* Chrome10+,Safari5.1+ */
+    background: -o-linear-gradient(top,  rgba(196,222,237,1) 0%,rgba(138,176,217,1) 100%); /* Opera 11.10+ */
+    background: -ms-linear-gradient(top,  rgba(196,222,237,1) 0%,rgba(138,176,217,1) 100%); /* IE10+ */
+    background: linear-gradient(top,  rgba(196,222,237,1) 0%,rgba(138,176,217,1) 100%); /* W3C */
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#FFAD00', endColorstr='#FF6900',GradientType=0 ); /* IE6-9 */
+}
+.SimCityWorldHeaderBtn_Highlight {
+    border: 2px solid #F2F2F2;
+    border-radius: 11px;
+    box-shadow: 0px 2px 1px rgba(0, 0, 0, .4);
+    -webkit-box-shadow: 0px 2px 1px rgba(0, 0, 0, .4);
+    background: -moz-linear-gradient(top,  rgba(196,222,237,1) 0%, rgba(138,176,217,1) 100%); /* FF3.6+ */
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(196,222,237,1)), color-stop(100%,rgba(138,176,217,1))); /* Chrome,Safari4+ */
+    background: -webkit-linear-gradient(top,  rgba(196,222,237,1) 0%,rgba(138,176,217,1) 100%); /* Chrome10+,Safari5.1+ */
+    background: -o-linear-gradient(top,  rgba(196,222,237,1) 0%,rgba(138,176,217,1) 100%); /* Opera 11.10+ */
+    background: -ms-linear-gradient(top,  rgba(196,222,237,1) 0%,rgba(138,176,217,1) 100%); /* IE10+ */
+    background: linear-gradient(top,  rgba(196,222,237,1) 0%,rgba(138,176,217,1) 100%); /* W3C */
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#FFAD00', endColorstr='#FF6900',GradientType=0 ); /* IE6-9 */
+   	-moz-box-shadow: inset 0 0 10px 0 rgba(255,255,255, 1);
+	-webkit-box-shadow: inset 0 0 10px 0 rgba(255,255,255, 1);
+	box-shadow: inset 0px 0px 10px 0px rgba(255, 255, 255, 1);
+}
+
+.SimCityWorldHeaderBtn_Selected {
+	margin-left: 2px; margin-top: 2px; 
+    border-radius: 11px;
+    background: #27AAE1;
+}
+
+.SimCityWorldHeaderBtn_Disabled {
+	margin-left: 2px; margin-top: 2px; 
+    border-radius: 35px;
+    background: #8a8a8a;
+}
+.LeaderboardBtn_Normal {
+    border: 1px solid rgba(120, 120, 120, 0.7);
+    border-radius: 35px;
+    background: -moz-linear-gradient(bottom,  rgba(170,170,170,255) 0%, rgba(240,240,240,255) 50%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(20%,rgba(200,200,200,255)), color-stop(60%,rgba(245,245,245,255)));
+    background: -webkit-linear-gradient(top,  rgba(155,205,224,255) 0%,rgba(240,240,255,255) 100%); /* Chrome10+,Safari5.1+ */
+    background: -o-linear-gradient(top,  rgba(155,205,224,255) 0%,rgba(240,240,255,255) 100%); /* Opera 11.10+ */
+    background: -ms-linear-gradient(top,  rgba(155,205,224,255) 0%,rgba(240,240,255,255) 100%); /* IE10+ */
+    background: linear-gradient(top,  rgba(155,205,224,255) 0%,rgba(240,240,255,255) 100%); /* W3C */
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#FFAD00', endColorstr='#FF6900',GradientType=0 ); /* IE6-9 */
+   	-moz-box-shadow: inset 0 0 6px 0 rgba(155,205,224,0.9);
+	-webkit-box-shadow: inset 0 0 6px 0 rgba(155,155,155,0.9);
+	box-shadow: inset 0px 0px 6px 0px rgba(155,205,224,0.9);
+}
+.LeaderboardBtn_Highlight {
+    border: 2px solid rgba(0, 160, 225, 1);
+	margin:-1px -1px;
+    border-radius: 35px;
+    background: -moz-linear-gradient(bottom,  rgba(170,170,170,255) 0%, rgba(240,240,240,255) 50%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(20%,rgba(200,200,200,255)), color-stop(60%,rgba(245,245,245,255)));
+    background: -webkit-linear-gradient(top,  rgba(155,205,224,255) 0%,rgba(240,240,255,255) 100%); /* Chrome10+,Safari5.1+ */
+    background: -o-linear-gradient(top,  rgba(155,205,224,255) 0%,rgba(240,240,255,255) 100%); /* Opera 11.10+ */
+    background: -ms-linear-gradient(top,  rgba(155,205,224,255) 0%,rgba(240,240,255,255) 100%); /* IE10+ */
+    background: linear-gradient(top,  rgba(155,205,224,255) 0%,rgba(240,240,255,255) 100%); /* W3C */
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#FFAD00', endColorstr='#FF6900',GradientType=0 ); /* IE6-9 */
+	-moz-box-shadow: inset 0 0 25px 0 rgba(255,255,255, 1);
+	-webkit-box-shadow: inset 0 0 25px 0 rgba(255,255,255, 1);
+	box-shadow: inset 0px 0px 25px 0px rgba(255, 255, 255, 1);
+}
+
+.LeaderboardBtn_Selected {
+    border-radius: 35px;
+    background: #27AAE1;
+    color:#ffffff;
+    -moz-box-shadow: inset 0 0, 10px 0 rgba(0,0,0, 0.5);
+	-webkit-box-shadow: inset 0 0 10px 0 rgba(0,0,0, 0.5);
+	box-shadow: inset 0px 0px 10px 0px rgba(0, 0, 0, 0.5);
+}
+}
+
+.LeaderboardBtn_Red {
+    border: 1px solid rgba(135, 158, 202, 255);
+    border-radius: 35px;
+    background: -moz-linear-gradient(bottom,  rgba(255,243,240,1) 0%, rgba(224,163,155,.8) 50%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(255,243,240,1)), color-stop(50%,rgba(224,163,155,.8)));
+   	-moz-box-shadow: inset 0 0 7px 0 rgba(255,243,240,1);
+	-webkit-box-shadow: inset 0 0 7px 0 rgba(255,243,240,1);
+	box-shadow: inset 0px 0px 7px 0px rgba(255,243,240,1);
+}
+
+.LeaderboardBtn_Off {
+    border-radius: 35px;
+    background: rgba(92, 92, 92, .3);
+}
+
+/* End   -- New SimCityWorld styles */
+
+/* Start -- New FE HUB styles */
+.HUB_Btn_Normal {
+    border: 1px solid #F2F2F2;
+    border-radius: 8px;
+    box-shadow: 0px 6px 6px -2px rgba(0, 0, 0, .5);
+    -webkit-box-shadow: 0px 2px 3px rgba(0, 0, 0, .4);
+    background: -moz-linear-gradient(top,  rgba(130,212,237,1) 0%, rgba(90,146,217,1) 100%); /* FF3.6+ */
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(130,212,237,1)), color-stop(100%,rgba(90,146,217,1))); /* Chrome,Safari4+ */
+    background: -webkit-linear-gradient(top,  rgba(130,212,237,1) 0%,rgba(90,146,217,1) 100%); /* Chrome10+,Safari5.1+ */
+    background: -o-linear-gradient(top,  rgba(130,212,237,1) 0%,rgba(90,146,217,1) 100%); /* Opera 11.10+ */
+    background: -ms-linear-gradient(top,  rgba(130,212,237,1) 0%,rgba(90,146,217,1) 100%); /* IE10+ */
+    background: linear-gradient(top,  rgba(130,212,237,1) 0%,rgba(90,146,217,1) 100%); /* W3C */
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#FFAD00', endColorstr='#FF6900',GradientType=0 ); /* IE6-9 */
+}
+.HUB_Btn_Highlight {
+    border: 2px solid #F2F2F2;
+    border-radius: 8px;
+    margin:-1px -1px;
+    box-shadow: 0px 6px 6px -2px rgba(0, 0, 0, .5);
+    -webkit-box-shadow: 0px 2px 1px rgba(0, 0, 0, .4);
+    background: -moz-linear-gradient(top,  rgba(130,212,237,1) 0%, rgba(90,146,217,1) 100%); /* FF3.6+ */
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(130,212,237,1)), color-stop(100%,rgba(90,146,217,1))); /* Chrome,Safari4+ */
+    background: -webkit-linear-gradient(top,  rgba(130,212,237,1) 0%,rgba(90,146,217,1) 100%); /* Chrome10+,Safari5.1+ */
+    background: -o-linear-gradient(top,  rgba(130,212,237,1) 0%,rgba(90,146,217,1) 100%); /* Opera 11.10+ */
+    background: -ms-linear-gradient(top,  rgba(130,212,237,1) 0%,rgba(90,146,217,1) 100%); /* IE10+ */
+    background: linear-gradient(top,  rgba(130,212,237,1) 0%,rgba(90,146,217,1) 100%); /* W3C */
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#FFAD00', endColorstr='#FF6900',GradientType=0 ); /* IE6-9 */
+	-moz-box-shadow: inset 0 0 20px rgba(255,255,255, 1);
+	-webkit-box-shadow: inset 0 0 20px rgba(255,255,255, 1);
+	box-shadow: inset 0px 0px 20px 0px rgba(255, 255, 255, 1);
+}
+.HUB_Btn_Down {
+    border: 2px solid #F2F2F2;
+    border-radius: 8px;
+    box-shadow: 0px 6px 6px -2px rgba(0, 0, 0, .5);
+    -webkit-box-shadow: 0px 6px 6px -2px rgba(0, 0, 0, .5);
+    background: #27AAE1;
+}
+.HUB_Btn_Pulse {
+    border: 1px solid #F2F2F2;
+    border-radius: 8px;
+    background: -moz-linear-gradient(top,  rgba(130,212,237,1) 0%, rgba(90,180,245,1) 100%); /* FF3.6+ */
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(130,212,237,1)), color-stop(100%,rgba(90,180,245,1))); /* Chrome,Safari4+ */
+    background: -webkit-linear-gradient(top,  rgba(130,212,237,1) 0%,rgba(90,180,245,1) 100%); /* Chrome10+,Safari5.1+ */
+    background: -o-linear-gradient(top,  rgba(130,212,237,1) 0%,rgba(90,180,245,1) 100%); /* Opera 11.10+ */
+    background: -ms-linear-gradient(top,  rgba(130,212,237,1) 0%,rgba(90,180,245,1) 100%); /* IE10+ */
+    background: linear-gradient(top,  rgba(130,212,237,1) 0%,rgba(90,180,245,1) 100%); /* W3C */
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#FFAD00', endColorstr='#FF6900',GradientType=0 ); /* IE6-9 */
+   	-moz-box-shadow: inset 0 0 20px rgba(255,255,255, 1);
+	-webkit-box-shadow: inset 0 0 20px rgba(255,255,255, 1);
+	box-shadow: inset 0px 0px 20px 0px rgba(255, 255, 255, 1);
+}
+.HUB_Resume_Btn_Normal {
+    ##border: 1px solid rgba(0, 255, 100, 1);
+    border-radius: 8px;
+    box-shadow: 0px 6px 6px -2px rgba(0, 0, 0, .5);
+    -webkit-box-shadow: 0px 6px 6px -2px rgba(0, 0, 0, .5);
+    background: -moz-linear-gradient(top,  rgba(79,149,158,1) 0%, rgba(125,188,196,1) 100%); /* FF3.6+ */
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(79,149,158,1)), color-stop(100%,rgba(125,188,196,1))); /* Chrome,Safari4+ */
+    background: -webkit-linear-gradient(top,  rgba(79,149,158,1) 0%,rgba(125,188,196,1) 100%); /* Chrome10+,Safari5.1+ */
+    background: -o-linear-gradient(top,  rgba(79,149,158,1) 0%,rgba(125,188,196,1) 100%); /* Opera 11.10+ */
+    background: -ms-linear-gradient(top,  rgba(79,149,158,1) 0%,rgba(125,188,196,1) 100%); /* IE10+ */
+    background: linear-gradient(top,  rgba(79,149,158,1) 0%,rgba(125,188,196,1) 100%); /* W3C */
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#4f959e', endColorstr='#7dbcc4',GradientType=0 ); /* IE6-9 */
+}
+.HUB_Resume_Btn_Highlight {
+    border: 2px solid rgba(0, 255, 100, 1);
+    border-radius: 8px;
+    margin:-1px -1px;
+    box-shadow: 0px 6px 6px -2px rgba(0, 0, 0, .5);
+    -webkit-box-shadow: 0px 6px 6px -2px rgba(0, 0, 0, .5);
+    background: -moz-linear-gradient(top,  rgba(79,149,158,1) 0%, rgba(125,188,196,1) 100%); /* FF3.6+ */
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(79,149,158,1)), color-stop(100%,rgba(125,188,196,1))); /* Chrome,Safari4+ */
+    background: -webkit-linear-gradient(top,  rgba(79,149,158,1) 0%,rgba(125,188,196,1) 100%); /* Chrome10+,Safari5.1+ */
+    background: -o-linear-gradient(top,  rgba(79,149,158,1) 0%,rgba(125,188,196,1) 100%); /* Opera 11.10+ */
+    background: -ms-linear-gradient(top,  rgba(79,149,158,1) 0%,rgba(125,188,196,1) 100%); /* IE10+ */
+    background: linear-gradient(top,  rgba(79,149,158,1) 0%,rgba(125,188,196,1) 100%); /* W3C */
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#4f959e', endColorstr='#7dbcc4',GradientType=0 ); /* IE6-9 */
+	-moz-box-shadow: inset 0 0 20px rgba(255,255,255, 1);
+	-webkit-box-shadow: inset 0 0 20px rgba(255,255,255, 1);
+	box-shadow: inset 0px 0px 20px 0px rgba(255, 255, 255, 1);
+}
+.HUB_Resume_Btn_Down {
+    border: 2px solid rgba(0, 255, 100, 1);
+    margin:-1px -1px;
+    border-radius: 8px;
+    box-shadow: 0px 6px 6px -2px rgba(0, 0, 0, .5);
+    -webkit-box-shadow: 0px 6px 6px -2px rgba(0, 0, 0, .5);
+    background: #27AAE1;
+}
+.Leaderboard_Select_Btn_Normal {
+    border: 1px solid #F2F2F2;
+    border-radius: 25px;
+    box-shadow: 0px 4px 4px -2px rgba(0, 0, 0, .5);
+    -webkit-box-shadow: 0px 4px 4px -2px rgba(0, 0, 0, .5);
+    background: -moz-linear-gradient(top,  rgba(100,199,225,1) 0%, rgba(30,90,225,1) 100%); /* FF3.6+ */
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(100,199,225,1)), color-stop(100%,rgba(30,90,225,1))); /* Chrome,Safari4+ */
+    background: -webkit-linear-gradient(top,  rgba(100,199,225,1) 0%,rgba(30,90,225,1) 100%); /* Chrome10+,Safari5.1+ */
+    background: -o-linear-gradient(top,  rgba(100,199,225,1) 0%,rgba(30,90,225,1) 100%); /* Opera 11.10+ */
+    background: -ms-linear-gradient(top,  rgba(100,199,225,1) 0%,rgba(30,90,225,1) 100%); /* IE10+ */
+    background: linear-gradient(top,  rgba(100,199,225,1) 0%,rgba(30,90,225,1) 100%); /* W3C */
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#64c7e1', endColorstr='#1e5ae1',GradientType=0 ); /* IE6-9 */
+}
+.Leaderboard_Select_Btn_Highlight {
+    border: 1px solid #F2F2F2;
+    border-radius: 25px;
+    box-shadow: 0px 6px 6px -2px rgba(0, 0, 0, .5);
+    background: -moz-linear-gradient(top,  rgba(100,199,225,1) 0%, rgba(30,90,225,1) 100%); /* FF3.6+ */
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(100,199,225,1)), color-stop(100%,rgba(30,90,225,1))); /* Chrome,Safari4+ */
+    background: -webkit-linear-gradient(top,  rgba(100,199,225,1) 0%,rgba(30,90,225,1) 100%); /* Chrome10+,Safari5.1+ */
+    background: -o-linear-gradient(top,  rgba(100,199,225,1) 0%,rgba(30,90,225,1) 100%); /* Opera 11.10+ */
+    background: -ms-linear-gradient(top,  rgba(100,199,225,1) 0%,rgba(30,90,225,1) 100%); /* IE10+ */
+    background: linear-gradient(top,  rgba(100,199,225,1) 0%,rgba(30,90,225,1) 100%); /* W3C */
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#64c7e1', endColorstr='#1e5ae1',GradientType=0 ); /* IE6-9 */
+	-moz-box-shadow: inset 0 0 10px rgba(255,255,255, 1);
+	-webkit-box-shadow: inset 0 0 10px rgba(255,255,255, 1);
+	box-shadow: inset 0px 0px 10px 0px rgba(255, 255, 255, 1);
+}
+.Help_Btn_Normal {
+    border-radius: 10px;
+    background: -moz-linear-gradient(top,  rgba(100,199,225,1) 0%, rgba(30,90,225,1) 100%); /* FF3.6+ */
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(100,199,225,1)), color-stop(100%,rgba(30,90,225,1))); /* Chrome,Safari4+ */
+    background: -webkit-linear-gradient(top,  rgba(100,199,225,1) 0%,rgba(30,90,225,1) 100%); /* Chrome10+,Safari5.1+ */
+    background: -o-linear-gradient(top,  rgba(100,199,225,1) 0%,rgba(30,90,225,1) 100%); /* Opera 11.10+ */
+    background: -ms-linear-gradient(top,  rgba(100,199,225,1) 0%,rgba(30,90,225,1) 100%); /* IE10+ */
+    background: linear-gradient(top,  rgba(100,199,225,1) 0%,rgba(30,90,225,1) 100%); /* W3C */
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#64c7e1', endColorstr='#1e5ae1',GradientType=0 ); /* IE6-9 */
+}
+.Help_Btn_Highlight {
+    border-radius: 10px;
+    background: -moz-linear-gradient(top,  rgba(100,199,225,1) 0%, rgba(30,90,225,1) 100%); /* FF3.6+ */
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(100,199,225,1)), color-stop(100%,rgba(30,90,225,1))); /* Chrome,Safari4+ */
+    background: -webkit-linear-gradient(top,  rgba(100,199,225,1) 0%,rgba(30,90,225,1) 100%); /* Chrome10+,Safari5.1+ */
+    background: -o-linear-gradient(top,  rgba(100,199,225,1) 0%,rgba(30,90,225,1) 100%); /* Opera 11.10+ */
+    background: -ms-linear-gradient(top,  rgba(100,199,225,1) 0%,rgba(30,90,225,1) 100%); /* IE10+ */
+    background: linear-gradient(top,  rgba(100,199,225,1) 0%,rgba(30,90,225,1) 100%); /* W3C */
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#64c7e1', endColorstr='#1e5ae1',GradientType=0 ); /* IE6-9 */
+	-moz-box-shadow: inset 0 0 10px rgba(255,255,255, 1);
+	-webkit-box-shadow: inset 0 0 10px rgba(255,255,255, 1);
+	box-shadow: inset 0px 0px 10px 0px rgba(255, 255, 255, 1);
+}
+.Leaderboard_Select_Btn_Down {
+    border: 1px solid #F2F2F2;
+    border-radius: 25px;
+    background: #27AAE1;
+}
+.Hub_FriendsList_Btn_Normal  {
+	background-color: rgba(255,255,255,0.5);
+}
+.Hub_FriendsList_Btn_Highlight  {
+	background-color: rgba(60,60,60,1);
+}
+.Hub_FriendsList_Btn_Down  {
+	background: #27AAE1;
+}
+
+.PopuoWindowBtn_Normal {
+    border: 2px solid #ffffff;
+    border-radius: 35px;
+    background: -moz-linear-gradient(bottom,  rgba(113,140,209,1) 0%, rgba(156,179,225,1) 100%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(113,140,209,1)), color-stop(100%,rgba(156,179,225,1)));
+    -webkit-box-shadow: 0 8px 8px -7px black;
+	-moz-box-shadow: 0 8px 8px -7px black;
+	box-shadow: 0 8px 8px -7px black;
+}
+
+.PopuoWindowBtn_Highlight {
+    border: 1px solid rgba(239,239,239,1);
+    border-radius: 35px;
+    background: -moz-linear-gradient(bottom,  rgba(113,140,209,1) 0%, rgba(156,179,225,1) 100%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(113,140,209,1)), color-stop(100%,rgba(156,179,225,1)));
+}
+
+.MapTile_Normal {    
+    overflow: hidden;
+    border-radius: 8px 8px 0px 0px;
+    background: -moz-linear-gradient(bottom,  #ffffff 0%, #ffffff 87%, rgba(138,176,217,1) 87% ,rgba(196,222,237,1) 100%);    
+    background: -webkit-gradient(linear, left bottom, left top, from(#ffffff), color-stop(87%, #ffffff), color-stop(87%,rgba(138,176,217,1)) ,to(rgba(196,222,237,1)));
+}
+
+.MapTile_Selected {    
+    overflow: hidden;
+    border-radius: 8px 8px 0px 0px;
+    background: -moz-linear-gradient(bottom,  rgba(0,181,245,1) 0%, rgba(0,232,255,1) 100%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(0%,rgba(0,181,245,1)), color-stop(100%,rgba(0,232,255,1)));
+}
+
+.LeaderboardBtn_Normal_SquareCorner {
+    ##border: 1px solid rgba(135, 158, 202, 150);
+    background: -moz-linear-gradient(bottom,  rgba(170,170,170,.8) 0%, rgba(240,240,240,255) 50%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(20%,rgba(200,200,200,255)), color-stop(60%,rgba(245,245,245,255)));
+    background: -webkit-linear-gradient(top,  rgba(155,205,224,.8) 0%,rgba(240,240,255,255) 100%); /* Chrome10+,Safari5.1+ */
+    background: -o-linear-gradient(top,  rgba(155,205,224,.8) 0%,rgba(240,240,255,255) 100%); /* Opera 11.10+ */
+    background: -ms-linear-gradient(top,  rgba(155,205,224,.8) 0%,rgba(240,240,255,255) 100%); /* IE10+ */
+    background: linear-gradient(top,  rgba(155,205,224,.8) 0%,rgba(240,240,255,255) 100%); /* W3C */
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#FFAD00', endColorstr='#FF6900',GradientType=0 ); /* IE6-9 */
+   	-moz-box-shadow: inset 0 0 7px 0 rgba(155,205,224,1);
+	-webkit-box-shadow: inset 0 0 7px 0 rgba(155,155,155,1);
+	box-shadow: inset 0px 0px 7px 0px rgba(155,205,224,1);
+}
+.LeaderboardBtn_Highlight_SquareCorner {
+    background: -moz-linear-gradient(bottom,  rgba(170,170,170,.8) 0%, rgba(240,240,240,255) 50%);
+    background: -webkit-gradient(linear, left bottom, left top, color-stop(20%,rgba(200,200,200,255)), color-stop(60%,rgba(245,245,245,255)));
+    background: -webkit-linear-gradient(top,  rgba(155,205,224,.8) 0%,rgba(240,240,255,255) 100%); /* Chrome10+,Safari5.1+ */
+    background: -o-linear-gradient(top,  rgba(155,205,224,.8) 0%,rgba(240,240,255,255) 100%); /* Opera 11.10+ */
+    background: -ms-linear-gradient(top,  rgba(155,205,224,.8) 0%,rgba(240,240,255,255) 100%); /* IE10+ */
+    background: linear-gradient(top,  rgba(155,205,224,.8) 0%,rgba(240,240,255,255) 100%); /* W3C */
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#FFAD00', endColorstr='#FF6900',GradientType=0 ); /* IE6-9 */
+	-moz-box-shadow: inset 0 0 15px 0 rgba(255,255,255, 1);
+	-webkit-box-shadow: inset 0 0 15px 0 rgba(255,255,255, 1);
+	box-shadow: inset 0px 0px 15px 0px rgba(255, 255, 255, 1);
+}
+
+.LeaderboardBtn_Selected_SquareCorner {
+    background: #27AAE1;
+    color:#ffffff;
+}
+.Profile_FriendsFrame_White {
+    border-radius: 8px 8px 8px 8px;
+	border: 1px solid rgba(255, 255, 225, 0.5);
+}
+.Profile_FriendsFrame_Blue {
+	margin:-1px -1px;
+    border-radius: 8px 8px 8px 12px;
+	border: 2px solid rgba(0, 160, 225, 1); 
+	-moz-box-shadow: inset 0 0 25px 0 rgba(255,255,255, 1);
+	-webkit-box-shadow: inset 0 0 25px 0 rgba(255,255,255, 1);
+	box-shadow: inset 0px 0px 25px 0px rgba(255, 255, 255, 1);
+}
+
+.Updater_Panel_Button {
+    border-radius: 8px 8px 8px 8px;
+	background: -moz-linear-gradient(top, rgba(250,250,250,0.9) 0%, rgba(243,243,243,0.9) 100%); /* FF3.6+ */
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(250,250,250,0.9)), color-stop(100%,rgba(243,243,243,0.9))); /* Chrome,Safari4+ */
+}
+
+.Updater_Panel_Button_Selected {
+	border-radius: 8px 8px 8px 8px;
+	background: #27AAE1;
+    color:#ffffff;
+}
+/* End   -- New FE HUB styles */
+

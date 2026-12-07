@@ -16,7 +16,7 @@ import { initialCityMinute } from "./sim-clock.js";
 import { buildRoadNetwork } from "./road-network.js";
 import { roadWidth, STREET_ENTRY, BUILDABLE_ROADS } from "./road-surfaces.js";
 import { initialBudgetCash } from "./bin-rules.js";
-import { stageConstruction,settleCityBudget } from "./budget.js";
+import { stageConstruction,settleCityBudget,cityBudgetGroup } from "./budget.js";
 import {containsLot,lotsOverlap} from "./lot-footprint.js";
 export const CITY_HALF = 1024;
 export const snap = (n, step = 8) => Math.round(n / step) * step;
@@ -610,9 +610,11 @@ export class City {
       water = 0,
       powerNeed = 0,
       waterNeed = 0;
+    const budgetCategories={};
     for (const l of this.lots) {
       const a = this.asset(l);
       if (!l.grown || l.abandoned) continue;
+      const group=cityBudgetGroup(l,a),ledger=budgetCategories[group]??=({income:0,expenses:0});
       if (l.category === "r") {
         population += getProp(a, "0a7917cb") * l.occupancy;
         const roles = residentialRoles(a);
@@ -622,7 +624,7 @@ export class City {
       }
       const units=['civic','power','water'].includes(l.category)?this.constructionUnits(a):[a];
       const slots=this.jobSlots(l);jobs+=slots.open;jobCapacity+=slots.capacity;
-      expenses+=this.maintenanceCost(l);
+      const maintenance=this.maintenanceCost(l);expenses+=maintenance;ledger.expenses+=maintenance;
       if (l.connected) {
         powerNeed +=
           units.reduce((sum,unit)=>sum+getProp(unit,"0b88904e")/Math.max(1,getProp(unit,"0afb9882",72)),0) *
@@ -636,8 +638,10 @@ export class City {
         if (l.category === "water" && this.unitIsOpen(l))
           water +=
             units.reduce((sum,unit)=>sum+(unit.waterProducer===false?0:getProp(unit,"0cd9c693"))/Math.max(1,getProp(unit,"0c09da83",2)),0);
-        if (["r", "c", "i"].includes(l.category))
-          income += (getProp(a, "0a7917c4", 10) * l.occupancy * this.tax) / 9;
+        if (["r", "c", "i"].includes(l.category)){
+          const tax=(getProp(a, "0a7917c4", 10) * l.occupancy * this.tax) / 9;
+          income+=tax;ledger.income+=tax;
+        }
       }
     }
     for (const l of this.lots) {
@@ -665,6 +669,7 @@ export class City {
       jobCapacity:Math.floor(jobCapacity),
       income,
       expenses,
+      budgetCategories,
       power,
       water,
       powerNeed,
