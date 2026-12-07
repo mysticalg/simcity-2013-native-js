@@ -1,6 +1,7 @@
 import { countBinRule, runBinRule, INT32_MAX, substituteBinOperand } from "./bin-rules.js";
 import { validateUnitEvents, prepareUnitEvents, emitUnitEvents } from "./unit-events.js";
 import { specializeResourceProperties } from "./resource-properties.js";
+import { specializeRuleApplicationLimits } from "./rule-application-limits.js";
 const scopes = ["local", "nearby", "map", "global"];
 export const AGENT_RESOURCE_FLAG = 0x02000000;
 export const CONNECTED_RESOURCE_FLAG = 0x80000000;
@@ -44,6 +45,8 @@ const word = (words) =>
 // This does not initialize bins or schedule a rule.
 export function specializeUnitRule(rule, context) {
   validateAgentScope(rule,context);
+  if (context.floatProperties !== undefined)
+    rule = specializeRuleApplicationLimits(rule,context.floatProperties,{complete:context.completeFloatProperties===true});
   if (context.floatProperties !== undefined || context.keyProperties !== undefined)
     rule = specializeResourceProperties(rule, context.floatProperties??{}, {complete:context.completeFloatProperties===true,keyProperties:context.keyProperties,completeKeys:context.completeKeyProperties===true});
   if (!rule.fromBinCount) return rule;

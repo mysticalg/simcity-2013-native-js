@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { ResourceBins } from "../src/bin-rules.js";
 import { runUnitRule } from "../src/unit-rules.js";
-import { validateUnitEvents, prepareUnitEvents, emitUnitEvents } from "../src/unit-events.js";
+import { validateUnitEvents, prepareUnitEvents, emitUnitEvents,unitUIEventVisible } from "../src/unit-events.js";
 const worker = JSON.parse(readFileSync(new URL("./fixtures/worker-minimum-rule.json", import.meta.url)));
 const evidence = JSON.parse(readFileSync(new URL("../assets/rules/events.json", import.meta.url)));
 const context = amount => ({ floatProperties: { "0a7917c8": 5 }, localFlags: 540672n,
@@ -57,5 +57,23 @@ test("independently named UI events preserve order at the isolated dispatch boun
   const batch = prepareUnitEvents(rule, true, 1, state);
   emitUnitEvents(batch, rule, true, 1, state);
   assert.deepEqual(received, ui.map(row => row.event.value));
-  assert.throws(() => prepareUnitEvents(rule, true, 2, state), /repeated/);
+  const multiple=prepareUnitEvents(rule,true,20,state);assert.equal(multiple.length,ui.length,'native callback emits each UI record once per successful batch');
+});
+
+test('worker UI-event flags match 64 executions of the current native filter, including both slot and lifetime stamp',()=>{
+ const fixture=JSON.parse(readFileSync(new URL('./fixtures/native-unit-ui-event.json',import.meta.url)));
+ assert.equal(fixture.routine,'0076c310');assert.equal(fixture.cases.length,64);
+ for(const row of fixture.cases){
+  const event={type:132,flags:row.flags,value:0x39f1ddd6,parameter:0xffffffff};
+  assert.equal(unitUIEventVisible(event,row),row.posted,JSON.stringify(row));
+ }
+});
+
+test('selected-unit worker event is conditional notification, with mandatory explicit state and unchanged departure gates',()=>{
+ const source=JSON.parse(readFileSync(new URL('../assets/rules/commuters.json',import.meta.url))).rules['751b1a2c'];
+ const event=source.successEvents[0],received=[],context={emitEvent:e=>received.push(e),uiEventState:{suppressed:false,unitRef:{slot:7,stamp:19},selectedUnitRef:null}};
+ validateUnitEvents(source);assert.deepEqual(prepareUnitEvents(source,true,10,context),[]);
+ context.uiEventState.selectedUnitRef={slot:7,stamp:19};const events=prepareUnitEvents(source,true,10,context);assert.equal(events.length,1);emitUnitEvents(events,source,true,10,context);assert.deepEqual(received,[event]);
+ assert.throws(()=>prepareUnitEvents(source,true,1,{emitEvent:()=>{}}),/unit-reference state/);
+ assert.throws(()=>runUnitRule(source,context),/Unsupported/,'event recovery alone does not satisfy transport, resources or agent tests');
 });

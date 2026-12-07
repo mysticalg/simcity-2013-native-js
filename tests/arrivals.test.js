@@ -22,11 +22,15 @@ test('original arrival resource leaf consumes only the registered bin and return
  const result=runUnitRule(rule,context);assert.equal(result.ok,true);assert.equal(result.applied,1);assert.equal(context.local.get(resource).amount,1);assert.equal(context.local.get(123).amount,4);assert.equal(result.nextRule,rule.onSuccessRule);
  context.local.get(resource).amount=0;assert.equal(runUnitRule(rule,context).ok,false);assert.equal(context.local.get(resource).amount,0);
 });
-test('arrival entry with unimplemented UI event flags cannot be treated as successful delivery',()=>{
+test('arrival UI notification requires explicit receiver and selected-unit state, and retains the remaining delivery continuation',()=>{
  assert.equal(arrivals.rules.c76a1165.agentTests.length,0);
  assert.equal(arrivals.rules.c76a1165.successEvents[0].type,0x84);
  assert.equal(arrivals.rules.c76a1165.successEvents[0].flags,1);
  const context={localFlags:0n,local:new ResourceBins([[1943516869,2,5]])};
- assert.throws(()=>runUnitRule(arrivals.rules.c76a1165,context),/Unsupported native unit/);
+ assert.throws(()=>runUnitRule(arrivals.rules.c76a1165,context),/Missing native unit event receiver/);
  assert.equal(context.local.get(1943516869).amount,2);assert.equal(context.localFlags,0n);
+ const received=[];context.emitEvent=event=>received.push(event);assert.throws(()=>runUnitRule(arrivals.rules.c76a1165,context),/unit-reference state/);
+ context.uiEventState={suppressed:false,unitRef:{slot:7,stamp:19},selectedUnitRef:null};
+ const result=runUnitRule(arrivals.rules.c76a1165,context);assert.equal(result.ok,true);assert.equal(result.nextRule,'57ea9ae6');assert.deepEqual(received,[]);
+ assert.equal(context.local.get(1943516869).amount,2,'notification alone does not complete the arrival resource transfer');
 });

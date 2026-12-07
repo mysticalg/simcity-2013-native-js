@@ -1,0 +1,817 @@
+{
+  "format": 1,
+  "routine": "0076c310",
+  "successCallback": "0076fe50",
+  "failureCallback": "0076fee0",
+  "sourceExecutableSha256": "4e5f136a7bf58a52c4b97ed9c9a615a118d4a696e13aa8caa6a0a51fd4516d35",
+  "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+  "sourceReadOnlySha256": "b2fef977d2d5fdbefd0ec14fd43bef62d0546c409e148de6e63c97efbc495ceb",
+  "providerBoundaries": [
+    "explicit UI suppression predicate",
+    "explicit original slot/stamp unit references",
+    "structured-message construction/receiver begins at 0076c40b"
+  ],
+  "scope": "Complete ordinary parameterless worker UI-event suppression and selected-unit filters. No filter/comparison instruction is hooked. Special event identities, parameter payloads and later message serialization are outside this fixture.",
+  "cases": [
+    {
+      "flags": 0,
+      "suppressed": false,
+      "unitRef": null,
+      "selectedUnitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "posted": true,
+      "suppressionQueries": 1
+    },
+    {
+      "flags": 0,
+      "suppressed": false,
+      "unitRef": null,
+      "selectedUnitRef": {
+        "slot": 8,
+        "stamp": 19
+      },
+      "posted": true,
+      "suppressionQueries": 1
+    },
+    {
+      "flags": 0,
+      "suppressed": false,
+      "unitRef": null,
+      "selectedUnitRef": {
+        "slot": 7,
+        "stamp": 20
+      },
+      "posted": true,
+      "suppressionQueries": 1
+    },
+    {
+      "flags": 0,
+      "suppressed": false,
+      "unitRef": null,
+      "selectedUnitRef": {
+        "slot": -1,
+        "stamp": 0
+      },
+      "posted": true,
+      "suppressionQueries": 1
+    },
+    {
+      "flags": 0,
+      "suppressed": false,
+      "unitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "selectedUnitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "posted": true,
+      "suppressionQueries": 1
+    },
+    {
+      "flags": 0,
+      "suppressed": false,
+      "unitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "selectedUnitRef": {
+        "slot": 8,
+        "stamp": 19
+      },
+      "posted": true,
+      "suppressionQueries": 1
+    },
+    {
+      "flags": 0,
+      "suppressed": false,
+      "unitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "selectedUnitRef": {
+        "slot": 7,
+        "stamp": 20
+      },
+      "posted": true,
+      "suppressionQueries": 1
+    },
+    {
+      "flags": 0,
+      "suppressed": false,
+      "unitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "selectedUnitRef": {
+        "slot": -1,
+        "stamp": 0
+      },
+      "posted": true,
+      "suppressionQueries": 1
+    },
+    {
+      "flags": 0,
+      "suppressed": true,
+      "unitRef": null,
+      "selectedUnitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "posted": false,
+      "suppressionQueries": 1
+    },
+    {
+      "flags": 0,
+      "suppressed": true,
+      "unitRef": null,
+      "selectedUnitRef": {
+        "slot": 8,
+        "stamp": 19
+      },
+      "posted": false,
+      "suppressionQueries": 1
+    },
+    {
+      "flags": 0,
+      "suppressed": true,
+      "unitRef": null,
+      "selectedUnitRef": {
+        "slot": 7,
+        "stamp": 20
+      },
+      "posted": false,
+      "suppressionQueries": 1
+    },
+    {
+      "flags": 0,
+      "suppressed": true,
+      "unitRef": null,
+      "selectedUnitRef": {
+        "slot": -1,
+        "stamp": 0
+      },
+      "posted": false,
+      "suppressionQueries": 1
+    },
+    {
+      "flags": 0,
+      "suppressed": true,
+      "unitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "selectedUnitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "posted": false,
+      "suppressionQueries": 1
+    },
+    {
+      "flags": 0,
+      "suppressed": true,
+      "unitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "selectedUnitRef": {
+        "slot": 8,
+        "stamp": 19
+      },
+      "posted": false,
+      "suppressionQueries": 1
+    },
+    {
+      "flags": 0,
+      "suppressed": true,
+      "unitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "selectedUnitRef": {
+        "slot": 7,
+        "stamp": 20
+      },
+      "posted": false,
+      "suppressionQueries": 1
+    },
+    {
+      "flags": 0,
+      "suppressed": true,
+      "unitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "selectedUnitRef": {
+        "slot": -1,
+        "stamp": 0
+      },
+      "posted": false,
+      "suppressionQueries": 1
+    },
+    {
+      "flags": 1,
+      "suppressed": false,
+      "unitRef": null,
+      "selectedUnitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "posted": true,
+      "suppressionQueries": 1
+    },
+    {
+      "flags": 1,
+      "suppressed": false,
+      "unitRef": null,
+      "selectedUnitRef": {
+        "slot": 8,
+        "stamp": 19
+      },
+      "posted": true,
+      "suppressionQueries": 1
+    },
+    {
+      "flags": 1,
+      "suppressed": false,
+      "unitRef": null,
+      "selectedUnitRef": {
+        "slot": 7,
+        "stamp": 20
+      },
+      "posted": true,
+      "suppressionQueries": 1
+    },
+    {
+      "flags": 1,
+      "suppressed": false,
+      "unitRef": null,
+      "selectedUnitRef": {
+        "slot": -1,
+        "stamp": 0
+      },
+      "posted": true,
+      "suppressionQueries": 1
+    },
+    {
+      "flags": 1,
+      "suppressed": false,
+      "unitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "selectedUnitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "posted": true,
+      "suppressionQueries": 1
+    },
+    {
+      "flags": 1,
+      "suppressed": false,
+      "unitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "selectedUnitRef": {
+        "slot": 8,
+        "stamp": 19
+      },
+      "posted": false,
+      "suppressionQueries": 1
+    },
+    {
+      "flags": 1,
+      "suppressed": false,
+      "unitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "selectedUnitRef": {
+        "slot": 7,
+        "stamp": 20
+      },
+      "posted": false,
+      "suppressionQueries": 1
+    },
+    {
+      "flags": 1,
+      "suppressed": false,
+      "unitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "selectedUnitRef": {
+        "slot": -1,
+        "stamp": 0
+      },
+      "posted": false,
+      "suppressionQueries": 1
+    },
+    {
+      "flags": 1,
+      "suppressed": true,
+      "unitRef": null,
+      "selectedUnitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "posted": false,
+      "suppressionQueries": 1
+    },
+    {
+      "flags": 1,
+      "suppressed": true,
+      "unitRef": null,
+      "selectedUnitRef": {
+        "slot": 8,
+        "stamp": 19
+      },
+      "posted": false,
+      "suppressionQueries": 1
+    },
+    {
+      "flags": 1,
+      "suppressed": true,
+      "unitRef": null,
+      "selectedUnitRef": {
+        "slot": 7,
+        "stamp": 20
+      },
+      "posted": false,
+      "suppressionQueries": 1
+    },
+    {
+      "flags": 1,
+      "suppressed": true,
+      "unitRef": null,
+      "selectedUnitRef": {
+        "slot": -1,
+        "stamp": 0
+      },
+      "posted": false,
+      "suppressionQueries": 1
+    },
+    {
+      "flags": 1,
+      "suppressed": true,
+      "unitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "selectedUnitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "posted": false,
+      "suppressionQueries": 1
+    },
+    {
+      "flags": 1,
+      "suppressed": true,
+      "unitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "selectedUnitRef": {
+        "slot": 8,
+        "stamp": 19
+      },
+      "posted": false,
+      "suppressionQueries": 1
+    },
+    {
+      "flags": 1,
+      "suppressed": true,
+      "unitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "selectedUnitRef": {
+        "slot": 7,
+        "stamp": 20
+      },
+      "posted": false,
+      "suppressionQueries": 1
+    },
+    {
+      "flags": 1,
+      "suppressed": true,
+      "unitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "selectedUnitRef": {
+        "slot": -1,
+        "stamp": 0
+      },
+      "posted": false,
+      "suppressionQueries": 1
+    },
+    {
+      "flags": 2,
+      "suppressed": false,
+      "unitRef": null,
+      "selectedUnitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "posted": true,
+      "suppressionQueries": 0
+    },
+    {
+      "flags": 2,
+      "suppressed": false,
+      "unitRef": null,
+      "selectedUnitRef": {
+        "slot": 8,
+        "stamp": 19
+      },
+      "posted": true,
+      "suppressionQueries": 0
+    },
+    {
+      "flags": 2,
+      "suppressed": false,
+      "unitRef": null,
+      "selectedUnitRef": {
+        "slot": 7,
+        "stamp": 20
+      },
+      "posted": true,
+      "suppressionQueries": 0
+    },
+    {
+      "flags": 2,
+      "suppressed": false,
+      "unitRef": null,
+      "selectedUnitRef": {
+        "slot": -1,
+        "stamp": 0
+      },
+      "posted": true,
+      "suppressionQueries": 0
+    },
+    {
+      "flags": 2,
+      "suppressed": false,
+      "unitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "selectedUnitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "posted": true,
+      "suppressionQueries": 0
+    },
+    {
+      "flags": 2,
+      "suppressed": false,
+      "unitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "selectedUnitRef": {
+        "slot": 8,
+        "stamp": 19
+      },
+      "posted": true,
+      "suppressionQueries": 0
+    },
+    {
+      "flags": 2,
+      "suppressed": false,
+      "unitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "selectedUnitRef": {
+        "slot": 7,
+        "stamp": 20
+      },
+      "posted": true,
+      "suppressionQueries": 0
+    },
+    {
+      "flags": 2,
+      "suppressed": false,
+      "unitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "selectedUnitRef": {
+        "slot": -1,
+        "stamp": 0
+      },
+      "posted": true,
+      "suppressionQueries": 0
+    },
+    {
+      "flags": 2,
+      "suppressed": true,
+      "unitRef": null,
+      "selectedUnitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "posted": true,
+      "suppressionQueries": 0
+    },
+    {
+      "flags": 2,
+      "suppressed": true,
+      "unitRef": null,
+      "selectedUnitRef": {
+        "slot": 8,
+        "stamp": 19
+      },
+      "posted": true,
+      "suppressionQueries": 0
+    },
+    {
+      "flags": 2,
+      "suppressed": true,
+      "unitRef": null,
+      "selectedUnitRef": {
+        "slot": 7,
+        "stamp": 20
+      },
+      "posted": true,
+      "suppressionQueries": 0
+    },
+    {
+      "flags": 2,
+      "suppressed": true,
+      "unitRef": null,
+      "selectedUnitRef": {
+        "slot": -1,
+        "stamp": 0
+      },
+      "posted": true,
+      "suppressionQueries": 0
+    },
+    {
+      "flags": 2,
+      "suppressed": true,
+      "unitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "selectedUnitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "posted": true,
+      "suppressionQueries": 0
+    },
+    {
+      "flags": 2,
+      "suppressed": true,
+      "unitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "selectedUnitRef": {
+        "slot": 8,
+        "stamp": 19
+      },
+      "posted": true,
+      "suppressionQueries": 0
+    },
+    {
+      "flags": 2,
+      "suppressed": true,
+      "unitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "selectedUnitRef": {
+        "slot": 7,
+        "stamp": 20
+      },
+      "posted": true,
+      "suppressionQueries": 0
+    },
+    {
+      "flags": 2,
+      "suppressed": true,
+      "unitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "selectedUnitRef": {
+        "slot": -1,
+        "stamp": 0
+      },
+      "posted": true,
+      "suppressionQueries": 0
+    },
+    {
+      "flags": 3,
+      "suppressed": false,
+      "unitRef": null,
+      "selectedUnitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "posted": true,
+      "suppressionQueries": 0
+    },
+    {
+      "flags": 3,
+      "suppressed": false,
+      "unitRef": null,
+      "selectedUnitRef": {
+        "slot": 8,
+        "stamp": 19
+      },
+      "posted": true,
+      "suppressionQueries": 0
+    },
+    {
+      "flags": 3,
+      "suppressed": false,
+      "unitRef": null,
+      "selectedUnitRef": {
+        "slot": 7,
+        "stamp": 20
+      },
+      "posted": true,
+      "suppressionQueries": 0
+    },
+    {
+      "flags": 3,
+      "suppressed": false,
+      "unitRef": null,
+      "selectedUnitRef": {
+        "slot": -1,
+        "stamp": 0
+      },
+      "posted": true,
+      "suppressionQueries": 0
+    },
+    {
+      "flags": 3,
+      "suppressed": false,
+      "unitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "selectedUnitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "posted": true,
+      "suppressionQueries": 0
+    },
+    {
+      "flags": 3,
+      "suppressed": false,
+      "unitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "selectedUnitRef": {
+        "slot": 8,
+        "stamp": 19
+      },
+      "posted": false,
+      "suppressionQueries": 0
+    },
+    {
+      "flags": 3,
+      "suppressed": false,
+      "unitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "selectedUnitRef": {
+        "slot": 7,
+        "stamp": 20
+      },
+      "posted": false,
+      "suppressionQueries": 0
+    },
+    {
+      "flags": 3,
+      "suppressed": false,
+      "unitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "selectedUnitRef": {
+        "slot": -1,
+        "stamp": 0
+      },
+      "posted": false,
+      "suppressionQueries": 0
+    },
+    {
+      "flags": 3,
+      "suppressed": true,
+      "unitRef": null,
+      "selectedUnitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "posted": true,
+      "suppressionQueries": 0
+    },
+    {
+      "flags": 3,
+      "suppressed": true,
+      "unitRef": null,
+      "selectedUnitRef": {
+        "slot": 8,
+        "stamp": 19
+      },
+      "posted": true,
+      "suppressionQueries": 0
+    },
+    {
+      "flags": 3,
+      "suppressed": true,
+      "unitRef": null,
+      "selectedUnitRef": {
+        "slot": 7,
+        "stamp": 20
+      },
+      "posted": true,
+      "suppressionQueries": 0
+    },
+    {
+      "flags": 3,
+      "suppressed": true,
+      "unitRef": null,
+      "selectedUnitRef": {
+        "slot": -1,
+        "stamp": 0
+      },
+      "posted": true,
+      "suppressionQueries": 0
+    },
+    {
+      "flags": 3,
+      "suppressed": true,
+      "unitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "selectedUnitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "posted": true,
+      "suppressionQueries": 0
+    },
+    {
+      "flags": 3,
+      "suppressed": true,
+      "unitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "selectedUnitRef": {
+        "slot": 8,
+        "stamp": 19
+      },
+      "posted": false,
+      "suppressionQueries": 0
+    },
+    {
+      "flags": 3,
+      "suppressed": true,
+      "unitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "selectedUnitRef": {
+        "slot": 7,
+        "stamp": 20
+      },
+      "posted": false,
+      "suppressionQueries": 0
+    },
+    {
+      "flags": 3,
+      "suppressed": true,
+      "unitRef": {
+        "slot": 7,
+        "stamp": 19
+      },
+      "selectedUnitRef": {
+        "slot": -1,
+        "stamp": 0
+      },
+      "posted": false,
+      "suppressionQueries": 0
+    }
+  ]
+}
