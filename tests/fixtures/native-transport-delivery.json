@@ -1,0 +1,4303 @@
+{
+  "format": 1,
+  "blockStart": "00623a1d",
+  "blockEndExclusive": "00623a9a",
+  "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+  "sourceReadOnlySha256": "b2fef977d2d5fdbefd0ec14fd43bef62d0546c409e148de6e63c97efbc495ceb",
+  "scope": "Complete property selection block with unchanged40b990 Boolean storage access. Only property-container lookup and lazy fallback-container retrieval are interfaces. This does not infer which live registry supplies each container or other constructor fields.",
+  "cases": [
+    {
+      "input": {
+        "primary": null,
+        "fallback": null
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "fallback"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": null,
+        "fallback": {
+          "property": null
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "fallback"
+          ],
+          [
+            "property",
+            "fallback",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": null,
+        "fallback": {
+          "property": {
+            "type": 9,
+            "flags": 0,
+            "value": 1
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "fallback"
+          ],
+          [
+            "property",
+            "fallback",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": null,
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 0
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "fallback"
+          ],
+          [
+            "property",
+            "fallback",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": null,
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 1
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "fallback"
+          ],
+          [
+            "property",
+            "fallback",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": null,
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 255
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "fallback"
+          ],
+          [
+            "property",
+            "fallback",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": null,
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              0
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "fallback"
+          ],
+          [
+            "property",
+            "fallback",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": null,
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              1
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "fallback"
+          ],
+          [
+            "property",
+            "fallback",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": null,
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              255
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "fallback"
+          ],
+          [
+            "property",
+            "fallback",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": null,
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              0
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "fallback"
+          ],
+          [
+            "property",
+            "fallback",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": null,
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              1
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "fallback"
+          ],
+          [
+            "property",
+            "fallback",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": null,
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              255
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "fallback"
+          ],
+          [
+            "property",
+            "fallback",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": null
+        },
+        "fallback": null
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ],
+          [
+            "fallback"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": null
+        },
+        "fallback": {
+          "property": null
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ],
+          [
+            "fallback"
+          ],
+          [
+            "property",
+            "fallback",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": null
+        },
+        "fallback": {
+          "property": {
+            "type": 9,
+            "flags": 0,
+            "value": 1
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ],
+          [
+            "fallback"
+          ],
+          [
+            "property",
+            "fallback",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": null
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 0
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ],
+          [
+            "fallback"
+          ],
+          [
+            "property",
+            "fallback",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": null
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 1
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ],
+          [
+            "fallback"
+          ],
+          [
+            "property",
+            "fallback",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": null
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 255
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ],
+          [
+            "fallback"
+          ],
+          [
+            "property",
+            "fallback",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": null
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              0
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ],
+          [
+            "fallback"
+          ],
+          [
+            "property",
+            "fallback",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": null
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              1
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ],
+          [
+            "fallback"
+          ],
+          [
+            "property",
+            "fallback",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": null
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              255
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ],
+          [
+            "fallback"
+          ],
+          [
+            "property",
+            "fallback",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": null
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              0
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ],
+          [
+            "fallback"
+          ],
+          [
+            "property",
+            "fallback",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": null
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              1
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ],
+          [
+            "fallback"
+          ],
+          [
+            "property",
+            "fallback",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": null
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              255
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ],
+          [
+            "fallback"
+          ],
+          [
+            "property",
+            "fallback",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 9,
+            "flags": 0,
+            "value": 1
+          }
+        },
+        "fallback": null
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ],
+          [
+            "fallback"
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 9,
+            "flags": 0,
+            "value": 1
+          }
+        },
+        "fallback": {
+          "property": null
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ],
+          [
+            "fallback"
+          ],
+          [
+            "property",
+            "fallback",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 9,
+            "flags": 0,
+            "value": 1
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 9,
+            "flags": 0,
+            "value": 1
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ],
+          [
+            "fallback"
+          ],
+          [
+            "property",
+            "fallback",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 9,
+            "flags": 0,
+            "value": 1
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 0
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ],
+          [
+            "fallback"
+          ],
+          [
+            "property",
+            "fallback",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 9,
+            "flags": 0,
+            "value": 1
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 1
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ],
+          [
+            "fallback"
+          ],
+          [
+            "property",
+            "fallback",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 9,
+            "flags": 0,
+            "value": 1
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 255
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ],
+          [
+            "fallback"
+          ],
+          [
+            "property",
+            "fallback",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 9,
+            "flags": 0,
+            "value": 1
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              0
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ],
+          [
+            "fallback"
+          ],
+          [
+            "property",
+            "fallback",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 9,
+            "flags": 0,
+            "value": 1
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              1
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ],
+          [
+            "fallback"
+          ],
+          [
+            "property",
+            "fallback",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 9,
+            "flags": 0,
+            "value": 1
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              255
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ],
+          [
+            "fallback"
+          ],
+          [
+            "property",
+            "fallback",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 9,
+            "flags": 0,
+            "value": 1
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              0
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ],
+          [
+            "fallback"
+          ],
+          [
+            "property",
+            "fallback",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 9,
+            "flags": 0,
+            "value": 1
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              1
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ],
+          [
+            "fallback"
+          ],
+          [
+            "property",
+            "fallback",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 9,
+            "flags": 0,
+            "value": 1
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              255
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ],
+          [
+            "fallback"
+          ],
+          [
+            "property",
+            "fallback",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 0
+          }
+        },
+        "fallback": null
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 0
+          }
+        },
+        "fallback": {
+          "property": null
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 0
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 9,
+            "flags": 0,
+            "value": 1
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 0
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 0
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 0
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 1
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 0
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 255
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 0
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              0
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 0
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              1
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 0
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              255
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 0
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              0
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 0
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              1
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 0
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              255
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 1
+          }
+        },
+        "fallback": null
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 1
+          }
+        },
+        "fallback": {
+          "property": null
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 1
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 9,
+            "flags": 0,
+            "value": 1
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 1
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 0
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 1
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 1
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 1
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 255
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 1
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              0
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 1
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              1
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 1
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              255
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 1
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              0
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 1
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              1
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 1
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              255
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 255
+          }
+        },
+        "fallback": null
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 255
+          }
+        },
+        "fallback": {
+          "property": null
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 255
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 9,
+            "flags": 0,
+            "value": 1
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 255
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 0
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 255
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 1
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 255
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 255
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 255
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              0
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 255
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              1
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 255
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              255
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 255
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              0
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 255
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              1
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 255
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              255
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              0
+            ]
+          }
+        },
+        "fallback": null
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              0
+            ]
+          }
+        },
+        "fallback": {
+          "property": null
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              0
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 9,
+            "flags": 0,
+            "value": 1
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              0
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 0
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              0
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 1
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              0
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 255
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              0
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              0
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              0
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              1
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              0
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              255
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              0
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              0
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              0
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              1
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              0
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              255
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              1
+            ]
+          }
+        },
+        "fallback": null
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              1
+            ]
+          }
+        },
+        "fallback": {
+          "property": null
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              1
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 9,
+            "flags": 0,
+            "value": 1
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              1
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 0
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              1
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 1
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              1
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 255
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              1
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              0
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              1
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              1
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              1
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              255
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              1
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              0
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              1
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              1
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              1
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              255
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              255
+            ]
+          }
+        },
+        "fallback": null
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              255
+            ]
+          }
+        },
+        "fallback": {
+          "property": null
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              255
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 9,
+            "flags": 0,
+            "value": 1
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              255
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 0
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              255
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 1
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              255
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 255
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              255
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              0
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              255
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              1
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              255
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              255
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              255
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              0
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              255
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              1
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              255
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              255
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              0
+            ]
+          }
+        },
+        "fallback": null
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              0
+            ]
+          }
+        },
+        "fallback": {
+          "property": null
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              0
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 9,
+            "flags": 0,
+            "value": 1
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              0
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 0
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              0
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 1
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              0
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 255
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              0
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              0
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              0
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              1
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              0
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              255
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              0
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              0
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              0
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              1
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              0
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              255
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 0,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              1
+            ]
+          }
+        },
+        "fallback": null
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              1
+            ]
+          }
+        },
+        "fallback": {
+          "property": null
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              1
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 9,
+            "flags": 0,
+            "value": 1
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              1
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 0
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              1
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 1
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              1
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 255
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              1
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              0
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              1
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              1
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              1
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              255
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              1
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              0
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              1
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              1
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              1
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              255
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 1,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              255
+            ]
+          }
+        },
+        "fallback": null
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              255
+            ]
+          }
+        },
+        "fallback": {
+          "property": null
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              255
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 9,
+            "flags": 0,
+            "value": 1
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              255
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 0
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              255
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 1
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              255
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 0,
+            "value": 255
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              255
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              0
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              255
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              1
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              255
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 16,
+            "value": [
+              255
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              255
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              0
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              255
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              1
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "primary": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              255
+            ]
+          }
+        },
+        "fallback": {
+          "property": {
+            "type": 1,
+            "flags": 32,
+            "value": [
+              255
+            ]
+          }
+        }
+      },
+      "expected": {
+        "value": 255,
+        "calls": [
+          [
+            "property",
+            "primary",
+            182300991
+          ]
+        ]
+      }
+    }
+  ]
+}

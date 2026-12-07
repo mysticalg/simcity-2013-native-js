@@ -4,6 +4,15 @@ function validate(row){
  if(!row||!uint(row.kind)||!index(row.transaction)||row.transaction<0||!uint(row.stamp)||!index(row.ruleIndex)||!index(row.targetUnit)||!uint(row.targetStamp))throw Error('Original six-word transaction queue record required');
 }
 
+// Complete 005db4f0 -> 005db360 completion record. Completion is deferred;
+// it does not release inventory or change a lifetime stamp at this point.
+export function nativeQueueCoreTransactionCompletion(state,id){
+ if(!state||!Number.isInteger(state.suppressDeferredByte)||state.suppressDeferredByte<0||state.suppressDeferredByte>255||!index(id)||id<0)throw Error('Original deferred completion guard/ID required');
+ if(state.suppressDeferredByte)return;
+ const stamp=state.transactionGenerations?.[id];if(!uint(stamp)||!Array.isArray(state.deferred)||state.deferred.length>=100000)throw Error('Original deferred completion ownership required');
+ state.deferred.push({kind:1,transaction:id,stamp,ruleIndex:-1,targetUnit:-1,targetStamp:0});
+}
+
 // Complete 005e6450: stable lifetime stamps, all four dispatch paths, and
 // records appended by dispatch callbacks are processed in this same pass.
 // The callbacks are the corresponding core routines, not actor substitutes.

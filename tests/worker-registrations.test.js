@@ -21,7 +21,10 @@ import {nativePrepareCarQueueRecord,nativeCarHasUsableRoute} from '../src/car-qu
 import {nativeCarUnitExitStopDistance} from '../src/unit-exit-stop-distance.js';
 import {nativePlanCarUnitQueue} from '../src/unit-queue-planning.js';
 import {nativeMoveCarOutboundUnitStorage} from '../src/unit-departure-movement.js';
-import {nativeVehicleInitializeRouteCache} from '../src/vehicle-route-cache.js';
+import {nativeInitializeCarRouteCache} from '../src/car-route-cache.js';
+import {nativeRouteContextConstruct,nativeRouteContextConfigure} from '../src/route-context-setup.js';
+import {nativeRouteContextResizeTables} from '../src/route-context-tables.js';
+import {nativeRouteCostChangeCount,nativeRouteCostProcess} from '../src/route-cost-update.js';
 import {nativeVehicleQueueInsertion} from '../src/vehicle-queue-insert.js';
 import {nativeGraphPathCurve} from '../src/graph-construction.js';
 import {nativeLaneCurveSamples} from '../src/lane-distance.js';
@@ -94,7 +97,12 @@ test('native home completion and workplace registration supply a combined worker
   consumeSpawnPose(value,sink){assert.equal(value,unit);return value.spawnPoints.get(sink)?.shift()??null;},
  };
  const core={busy:0,observers:[],handlers:[(id,tx)=>{
-  const actor=structuredClone(actorSource.initial);actor.reservations=[];actors.set(id,actor);
+  const actor=structuredClone(actorSource.initial);actor.reservations=[];
+  // Controlled preallocated +130..+158 storage. The base-reset reference
+  // fixture does not cover the allocator/constructor that initializes this
+  // separate entry-curve sample array. Never derive it from the private
+  // unit curve or add a production default to make reservations succeed.
+  actor.curveSamples=Array(10).fill(0);actors.set(id,actor);
   handlerState.records.set(id,nativeConstructCommonAgent(defaults));
   nativeStartTransportHandler(handlerState,id,tx,{
    initializeCommon:(slot,transaction)=>nativeInitializeCarCommonAgent(handlerState,slot,transaction,{rule:worker.rules[tx.rule],definitionForEntry:()=>({maxSpeed:12,speedVariance:2}),sinkIndex:key=>sinkTypes.get(key)??-1,
@@ -123,18 +131,26 @@ test('native home completion and workplace registration supply a combined worker
  assert.equal(context.local.get(0xc34ce87f).amount+started.reduce((n,tx)=>n+tx.bins.get(0xc86636f4).amount,0),40,'preparation, source admission and waiting preserve carried Sims');
  // Continue the same real carried worker through native outbound movement,
  // empty-road clearance, full actor re-preparation and road admission. The
- // route-context/reservation interfaces remain explicit; this terminal cache
- // proves the transfer semantics, not a completed or normal-city journey.
- const roadGraph={pathSlots:[0],paths:[{nodes:[0,1],tangents:[-1,-1],ringNext:[0,1],nodeRecord:0}],nodePositions:[[0,-240,5],[500,-240,5]],tangents:[],tangentCount:0,nodeFirstEncoded:[0,1],pathLengths:[500]},controls=nativeGraphPathCurve(roadGraph,0),road={samples:nativeLaneCurveSamples(controls),queues:[[],[]]},routeContext={capacity30:7,distance78:0},routeEntries=[];
- const movement={...step,identity30:0x54abdf8c,leftHandTraffic:false,roadGraph,primary:[road],secondary:[{queues:[[],[]]}],nodeConnections:new Map(),pathProfiles:[{styleIndex:0}],roadStyles:[{laneCount:3,width:3,offset:-4.5,variation:0}],laneIntervals:[{minimum:[0,0,0,0],maximum:[1,1,1,1]}],random:{word:7},curveRandom:{word:19}};
+ // road network is controlled, but its real destination counts now propagate
+ // through the native context/query/selector/classifier/reservation pipeline.
+ // It remains a test topology, not a captured city or a completed journey.
+ const count=16,nodePositions=[[0,-240,5],[500,-240,5],...Array.from({length:7},(_,i)=>[500,100+i*100,5]),...Array.from({length:7},(_,i)=>[0,700-i*100,5])],roadGraph={pathSlots:Array(count).fill(0),paths:Array.from({length:count},(_,i)=>({nodes:[i,(i+1)%count],tangents:[-1,-1],ringNext:[((i+count-1)%count)*2+1,((i+1)%count)*2],nodeRecord:0})),nodePositions,tangents:[],tangentCount:0,nodeFirstEncoded:Array.from({length:count},(_,i)=>i*2),pathLengths:nodePositions.map((v,i)=>Math.hypot(...v.map((x,k)=>x-nodePositions[(i+1)%count][k]))),nodeSlots:[0],nodeKinds:[0]},roads=roadGraph.paths.map((_,path)=>({samples:nativeLaneCurveSamples(nativeGraphPathCurve(roadGraph,path)),queues:[[],[]]})),road=roads[0],costs=nativeRouteContextConstruct(),geometry={graph:roadGraph,nodes:new Map(),specialPaths:new Map(),transitions:[]},hasNodeRecord=node=>geometry.nodes.has(node),routeDefinitions={definitionCount:()=>1,getDefinition:()=>({properties:null}),getProperty:()=>{throw Error('No properties in the controlled road definition');}};
+ nativeRouteContextConfigure(costs,{graph:roadGraph,definitions:routeDefinitions,pathWeights:[Array(count).fill(0),Array(count).fill(0)],allowedKinds:[1,0,0,0,0,0,0,0],modeByte:0,directionInput:0},null);nativeRouteContextResizeTables(costs,count,routeDefinitions);nativeRouteCostChangeCount(costs,7,0,7,{hasNodeRecord});nativeRouteCostProcess(costs,1000,{hasNodeRecord});assert.equal(costs.heap.entries.length,0);
+ const routeContext={capacity30:7,distance78:0,routeState:costs,randomState:{word:19},hasNodeRecord,nodePathPredicate:()=>{throw Error('The controlled topology has no junction records');},isSpecialPath:path=>geometry.specialPaths.has(path),directional:[Array.from({length:count},(_,path)=>({count:path===7?7:0,records:path===7?[{key:0,parameter:.5}]:[]})),Array.from({length:count},()=>({count:0,records:[]}))],searching105:0},counter={directionByte:0,amount:0},routeEntries=[];
+ const movement={...step,identity30:0x54abdf8c,leftHandTraffic:false,roadGraph,primary:roads,secondary:[{queues:[[],[]]}],nodeConnections:new Map(),pathStates:Array.from({length:count},()=>({flags:0})),pathProfiles:Array.from({length:count},()=>({styleIndex:0})),roadStyles:[{laneCount:3,width:3,offset:-4.5,variation:0}],laneIntervals:Array.from({length:count},()=>({minimum:[0,0,0,0],maximum:[1,1,1,1]})),random:{word:7},curveRandom:{word:19}};
+ const routing={contextForSink:()=>routeContext,routeGeometry:geometry,reservationTarget:key=>{assert.equal(key,0);return {unitIndex:11,ruleIndex:0,capacity:7};},reservationCounter:key=>{assert.equal(key,0);return counter;},refreshContext:()=>{},sweepContext:(context,budget)=>{assert.equal(context,routeContext);nativeRouteCostProcess(costs,budget,{hasNodeRecord});},routeExtension:{getPathProperties:()=>null,getProperty:()=>{throw Error('No controlled path properties');}}};
  const raw=nativeCarQueueRecordView(queue[0]);Object.assign(raw,record);
- nativeMoveCarOutboundUnitStorage(movement,queue,0,{...preparation,...providers,contextForSink:()=>routeContext,
+ nativeMoveCarOutboundUnitStorage(movement,queue,0,{...preparation,...providers,...routing,notifyRouteChange:(context,path)=>{assert.equal(context,routeContext);assert.equal(path,7);},
   findViableRoad:()=>({segmentIndex:0,parameter:.25}),roadDirection:()=>0,
-  initializeRoute(car,value,entry,path,direction,flag){return nativeVehicleInitializeRouteCache(car,value,entry,path,direction,flag,{isActivePath:path=>path===0,getRouteContext:()=>routeContext,enterPath:(...args)=>routeEntries.push(args.slice(2)),extendCache:(car,cursor,index)=>{car.rows[index]=[-1,3,0];cursor.encoded=-1;}});},
+  initializeRoute(car,value,entry,path,direction,flag){const result=nativeInitializeCarRouteCache(movement,car,value,entry,path,direction,flag,routing);routeEntries.push({id:entry.agentId,path,direction,counter:counter.amount,reservations:structuredClone(car.reservations)});return result;},
   enqueue(car,entry,path,direction){const target=road.queues[direction],bits=n=>{const v=new DataView(new ArrayBuffer(4));v.setFloat32(0,n,true);return v.getUint32(0,true);},result=nativeVehicleQueueInsertion({records:target,record:[bits(entry.previousParameter),bits(entry.nextParameter),bits(entry.previousLane),bits(entry.nextLane),entry.agentId],flags:car.flags,storedContext:car.backupEntry60,displayContext:handlerState.records.get(entry.agentId).entryIndex,pathIndex:path,pathFlags:0,contextIndex:-1});assert.deepEqual(result.sceneChanges,[]);car.flags=result.flags;if(result.inserted)target.push(result.record);},
   requestRemoval(){throw Error('A valid empty-road transfer must not remove this worker');},
  });
  assert.equal(raw.agentId,-1,'the source queue now carries the actual retirement marker');assert.equal(road.queues[0].length,1);assert.equal(road.queues[0][0][4],record.agentId);assert.equal(road.queues[1].length,0);assert.equal(sourceState.waiting.length,6);
- assert.equal(handlerState.records.get(record.agentId).queueIdentity,0);assert.equal(actor.flags&0x02020000,0x20000);assert.equal(actor.rows[0][0],0);assert.equal(actor.rows[1][0],0,'the entry curve consumes only a real first cache word');assert.ok(actor.rows.slice(2).every(row=>row[0]===-1));assert.equal(routeEntries.length,2,'both native route initialization calls reached the reservation interface');
+ assert.equal(handlerState.records.get(record.agentId).queueIdentity,0);assert.equal(actor.flags&0x02020000,0x20000);assert.equal(actor.rows[0][0],0);assert.equal(actor.rows[1][0],0,'the entry curve overwrites row1 with the actual current path');assert.deepEqual(actor.rows.slice(2).map(row=>row[0]),Array.from({length:10},(_,i)=>(i+2)*2));assert.equal(routeEntries.length,2,'both native route initialization calls reached the reservation pipeline');
+ assert.equal(nativeCarHasUsableRoute(actor),true);
+ for(const entry of routeEntries){assert.deepEqual(entry.reservations,[{key:0,encodedPath:14,amount:1}]);assert.equal(entry.counter,1);}
+ assert.deepEqual(actor.reservations,[],'native outbound movement releases the admission reservations before traversing its entry curve');assert.equal(counter.amount,0);assert.equal(actor.resourceBudget,1);
+ const admitted=nativeCarQueueRecordView(road.queues[0][0]);nativePrepareCarQueueRecord(step,admitted,0,0,{getActor:id=>actors.get(id),getCommon:id=>handlerState.records.get(id),tryRetire:()=>{throw Error('The genuine route cache must survive normal planning');},requestRemoval:()=>{throw Error('A valid worker route must not be discarded');}});assert.equal(admitted.agentId,record.agentId);
  assert.ok(actor.curveSamples[9]>0);assert.deepEqual(actor.curve[0],handlerState.records.get(record.agentId).position);assert.equal(context.local.get(0xc34ce87f).amount+started.reduce((n,tx)=>n+tx.bins.get(0xc86636f4).amount,0),40,'the real building-to-road transfer preserves all carried workers');
 });
