@@ -21,10 +21,12 @@ export function nativeVehicleStepRoadRecord(state,path,direction,samples,delta,c
   else record.nextParameter=outputs.nextParameter;
   return outputs;
  }
+ const pose=state.pose;
  const motion=nativeVehicleLaneTravel({...agent,acceleration:agent.acceleration,elapsed:common.elapsed,lifetime:common.lifetime,
-  parameter:record.previousParameter,direction,samples,delta});
+  parameter:record.previousParameter,direction,samples,delta,record,leftHandTraffic:pose?.leftHandTraffic,laneWidth:pose?.laneWidth});
  Object.assign(agent,{currentSpeed:motion.currentSpeed,stopCountdown:motion.stopCountdown,stoppedTime:motion.stoppedTime});
  common.elapsed=motion.elapsed;
+ if(motion.field198!==undefined)Object.assign(agent,{flags:motion.flags,field198:motion.field198,angle194:motion.angle194});
  const outputs={removeOld:false,queueIdentity:-1};
  if(motion.overflow>0)nativeVehicleAdvanceFurther({agent,record,outputs},path,direction,motion.overflow,context);
  if(outputs.removeOld){record.agentId=-1;common.queueIdentity=outputs.queueIdentity;}

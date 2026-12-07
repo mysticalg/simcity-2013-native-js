@@ -36,7 +36,7 @@ export function nativeVehicleCommitRoadPoses(state) {
     if (record.agentId<0) {result=false;continue;}
     const agent=state.getAgent(record.agentId), common=state.getCommon(record.agentId);
     if (!Number.isInteger(agent?.flags) || agent.flags<0 || agent.flags>0xffffffff ||
-        agent.flags&((1<<10)|(1<<22)) || agent.angle194!==0 || !finite(agent.stoppedTime) ||
+        agent.flags&((1<<10)|(1<<22)) || !finite(agent.angle194) || !finite(agent.stoppedTime) ||
         !common || !vector(common.position) || !vector(common.direction)) throw Error('Original ordinary-road vehicle pose state required');
     const entry=(agent.flags&(1<<17))!==0;
     if(entry&&(!Number.isInteger(state.handlerIdentity)||state.handlerIdentity<0||state.handlerIdentity>0xffffffff||state.handlerIdentity===0xcad37bd0||!finite(agent.field178)))throw Error('Original non-drone entry-curve pose state required');
@@ -53,6 +53,12 @@ export function nativeVehicleCommitRoadPoses(state) {
     const lateral=mul(mul(add(mul(f(record.nextLane),f(state.laneWidth)),f(state.laneOffset)),state.leftHandTraffic?-1:1),sign);
     position=[add(mul(mul(perpendicularX,lateralInverse),lateral),position[0]),add(position[1],mul(mul(perpendicularY,lateralInverse),lateral)),add(mul(mul(lateralInverse,0),lateral),position[2])];
     }else agent.angle1a4=0;
+    if(f(agent.angle194)!==0){
+      // 0072ae80 rotates the heading after applying lateral position. Its
+      // other two Euler angles are explicitly zero in this branch.
+      const sine=f(Math.sin(f(agent.angle194))),cosine=f(Math.cos(f(agent.angle194))),x=direction[0],y=direction[1];
+      direction=[add(mul(cosine,x),mul(f(-sine),y)),add(mul(cosine,y),mul(sine,x)),direction[2]];
+    }
     for(let i=0;i<3;i++){
       common.position[i]=position[i];
       common.direction[i]=mul(direction[i],entry?1:sign);

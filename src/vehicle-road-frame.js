@@ -49,7 +49,7 @@ export function nativeVehicleStepRoadFrame(input,delta){
   for(let index=0;index<count;index++){
    const words=records[index],record=decode(words);
    if(record.agentId<0||record.previousParameter!==record.nextParameter)continue;
-   nativeVehicleStepRoadRecord({record,agent:getAgent(record.agentId),common:getCommon(record.agentId)},path,direction,road.samples,delta,context);
+   nativeVehicleStepRoadRecord({record,agent:getAgent(record.agentId),common:getCommon(record.agentId),pose:road.pose},path,direction,road.samples,delta,context);
    encode(record,words);
   }
  }

@@ -1,19 +1,25 @@
 import{nativeVehicleIntegrateSpeed}from'./vehicle-speed-integration.js';
 import{nativeLaneAdvance}from'./lane-distance.js';
+import{nativeAdvanceCarLaneChange}from'./car-lane-change.js';
 const f=Math.fround,finite=n=>Number.isFinite(n)&&Number.isFinite(f(n));
 // Ordinary-car travel phase of 007339e0, with existing planned target/change.
 // Exposes excess travel for original 0072acd0 continuation; it does not apply
 // that routine's route/queue effects. The guarded wrapper below rejects it.
 export function nativeVehicleLaneTravel(input){
- if(!input||!Number.isInteger(input.flags)||input.flags<0||input.flags>3||!finite(input.lifetime)||input.lifetime<0||!finite(input.stopCountdown)||input.stopCountdown<=0||!finite(input.parameter)||input.parameter<0||input.parameter>1||input.samples===null)throw Error('Original lane lifecycle or special flag state required');
+ if(!input||!Number.isInteger(input.flags)||input.flags<0||input.flags>0xffffffff||(input.flags&0xffffcffc)||!finite(input.lifetime)||input.lifetime<0||!finite(input.stopCountdown)||input.stopCountdown<=0||!finite(input.parameter)||input.parameter<0||input.parameter>1||input.samples===null)throw Error('Original lane lifecycle or special flag state required');
  const integrated=nativeVehicleIntegrateSpeed(input);
  if(integrated.elapsed>f(input.lifetime))throw Error('Original vehicle expiry state required');
  // The native snap occurs after timer integration, before computing travel.
  // A nearly stopped car therefore resets its timers this step, then reaches
  // zero; the next step starts counting stopped time.
  if((input.flags&1)&&integrated.currentSpeed<=.5)integrated.currentSpeed=0;
- const travel=f(integrated.currentSpeed*f(input.delta)),next=nativeLaneAdvance(input.samples,{parameter:input.parameter,direction:input.direction,travel});
- return {flags:input.flags,...integrated,nextParameter:next.parameter,overflow:next.overflow};
+ const travel={value:f(integrated.currentSpeed*f(input.delta))},laneMotion={};
+ if(input.flags&0x3000){
+  const actor={...input,...integrated};nativeAdvanceCarLaneChange(input,actor,input.record,travel,input.laneWidth);
+  Object.assign(laneMotion,{flags:actor.flags,field198:actor.field198,angle194:actor.angle194});
+ }
+ const next=nativeLaneAdvance(input.samples,{parameter:input.parameter,direction:input.direction,travel:travel.value});
+ return {flags:input.flags,...integrated,...laneMotion,nextParameter:next.parameter,overflow:next.overflow};
 }
 export function nativeVehicleLaneMotion(input){
  const {overflow,...motion}=nativeVehicleLaneTravel(input);

@@ -17,16 +17,17 @@ export function nativeVehicleStepRoadQueue(state, delta) {
     if (record.previousParameter !== record.nextParameter || record.agentId < 0) continue;
     const agent = state.getAgent(record.agentId), common = state.getCommon(record.agentId);
     if (!agent || !common) throw Error('Original vehicle agent/common record required');
-    const motion = nativeVehicleLaneMotion({flags: agent.flags, samples: state.samples,
+    const motion = nativeVehicleLaneMotion({...agent,flags: agent.flags, samples: state.samples,
       parameter: record.previousParameter, direction: state.direction, delta,
       currentSpeed: agent.currentSpeed, targetSpeed: agent.targetSpeed,
       speedChange: agent.speedChange, acceleration: agent.acceleration,
       stopCountdown: agent.stopCountdown, stoppedTime: agent.stoppedTime,
-      elapsed: common.elapsed, lifetime: common.lifetime});
+      elapsed: common.elapsed, lifetime: common.lifetime,record,leftHandTraffic:state.leftHandTraffic,laneWidth:state.laneWidth});
     agent.currentSpeed = motion.currentSpeed;
     agent.stoppedTime = motion.stoppedTime;
     agent.stopCountdown = motion.stopCountdown;
     common.elapsed = motion.elapsed;
+    if(motion.field198!==undefined)Object.assign(agent,{flags:motion.flags,field198:motion.field198,angle194:motion.angle194});
     record.nextParameter = motion.nextParameter;
   }
   return nativeVehicleCommitRoadPoses(state);

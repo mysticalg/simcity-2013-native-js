@@ -21,7 +21,9 @@ import {nativePrepareCarQueueRecord,nativeCarHasUsableRoute} from '../src/car-qu
 import {nativeCarUnitExitStopDistance} from '../src/unit-exit-stop-distance.js';
 import {nativePlanCarUnitQueue} from '../src/unit-queue-planning.js';
 import {nativeMoveCarOutboundUnitStorage} from '../src/unit-departure-movement.js';
-import {nativeInitializeCarRouteCache} from '../src/car-route-cache.js';
+import {nativeInitializeCarRouteCache,nativeShiftCarRouteCache} from '../src/car-route-cache.js';
+import {nativeVehicleCachedPathAt} from '../src/vehicle-cache-query.js';
+import {nativeVehicleRequiresCurveTransition} from '../src/vehicle-route-geometry.js';
 import {nativeRouteContextConstruct,nativeRouteContextConfigure} from '../src/route-context-setup.js';
 import {nativeRouteContextResizeTables} from '../src/route-context-tables.js';
 import {nativeRouteCostChangeCount,nativeRouteCostProcess} from '../src/route-cost-update.js';
@@ -163,7 +165,7 @@ test('native home completion and workplace registration supply a combined worker
  // world. No numeric road-query answers are substituted. Normal-city table
  // production and journey ownership are not implemented by this test.
  const common=handlerState.records.get(record.agentId),beforePosition=[...common.position],beforeElapsed=common.elapsed,queryCalls=[];
- const publicPlanning={getActor:id=>actors.get(id),getCommon:id=>handlerState.records.get(id),routeGeometry:geometry,contextForSink:routing.contextForSink,
+ const publicPlanning={...routing,getActor:id=>actors.get(id),getCommon:id=>handlerState.records.get(id),routeGeometry:geometry,contextForSink:routing.contextForSink,
   pathSpeedLimit(path,direction,start,end,output){assert.equal(actor.targetSpeed,common.maxSpeed,'the original planner stored its genuine speed request before real lookahead');queryCalls.push('limit');nativeVehiclePathSpeedLimit(movement,path,direction,start,end,output);},
  };
  // Explicit controlled per-road limit data now flows through complete native
@@ -188,7 +190,31 @@ test('native home completion and workplace registration supply a combined worker
  let frames=8;
  while(actor.flags&0x20000){assert.ok(frames++<5000,'native entry movement must finish its genuine sampled curve');nativeVehicleStepRoadFrame(frame,delta);assert.equal(context.local.get(0xc34ce87f).amount+started.reduce((n,tx)=>n+tx.bins.get(0xc86636f4).amount,0),40);}
  assert.equal(handoffAttempts,1);assert.equal(routeInitializations,1);assert.equal(road.queues[0].length,1,'native duplicate suppression retains the existing same-road record');assert.equal(admitted.agentId,record.agentId);assert.equal(common.queueIdentity,0);assert.ok(admitted.nextParameter>.27&&admitted.nextParameter<1);assert.equal(nativeCarHasUsableRoute(actor),true);assert.deepEqual(actor.reservations,[{key:0,encodedPath:14,amount:1}]);assert.equal(counter.amount,1);assert.equal(actor.resourceBudget,0);assert.equal(pool.transactions.size,7);assert.equal(sourceState.waiting.length,6);
- // This stops at the real entry->ordinary-road transition. Continuing the
- // next frame requires actual reservation validation and moving-road
- // destination traversal; these are not bypassed to claim a complete commute.
+ // Continue THIS carried worker with its acquired job reservation through
+ // real public-road planning, lane admission/action, separate curve motion
+ // and world pose. Basis vectors are explicit controlled topology inputs,
+ // not assertions about the original executable's mutable initialization.
+ movement.laneChangeBasis={origin:[0,0,0],direction:[1,0,0],lateral:[0,1,0]};
+ const enteredAt=[...common.position],enteredParameter=admitted.nextParameter;
+ let laneFrames=0,changing=false;
+ while(actor.laneBytes[2]!==2||(actor.flags&0x3000)){
+  assert.ok(laneFrames++<1000,'the native planner must finish its genuine rightward lane changes');
+  nativeVehicleStepRoadFrame(frame,delta);changing||=!!(actor.flags&0x3000);
+  assert.deepEqual(actor.reservations,[{key:0,encodedPath:14,amount:1}]);assert.equal(counter.amount,1);assert.equal(actor.resourceBudget,0);
+  assert.equal(context.local.get(0xc34ce87f).amount+started.reduce((n,tx)=>n+tx.bins.get(0xc86636f4).amount,0),40);
+ }
+ assert.ok(changing,'actual lane-change flags occur during the commute');assert.deepEqual(actor.laneBytes,[2,2,2]);assert.equal(actor.angle194,0);
+ assert.ok(admitted.nextParameter>enteredParameter);assert.notDeepEqual(common.position,enteredAt);assert.equal(pool.transactions.size,7);assert.equal(sourceState.waiting.length,6);
+ Object.assign(frame.context,{
+  routePathAt:(car,id,index)=>nativeVehicleCachedPathAt(movement,car,id,index,publicPlanning),pathLength:path=>roadGraph.pathLengths[path],requiresCurveTransition:path=>nativeVehicleRequiresCurveTransition(geometry,path),
+  curveTransition(){throw Error('The controlled road world has no registered special paths');},sampleTable:path=>roads[path].samples,
+  shiftRoute:(car,entry,path,direction)=>nativeShiftCarRouteCache(movement,car,common,entry,path,direction,routing),enqueue:roadEntry.enqueue,
+ });
+ let roadFrames=0;
+ while(common.queueIdentity===0){assert.ok(roadFrames++<10000,'the genuine ordinary-road journey must reach its next road');nativeVehicleStepRoadFrame(frame,delta);assert.equal(counter.amount,1);assert.equal(context.local.get(0xc34ce87f).amount+started.reduce((n,tx)=>n+tx.bins.get(0xc86636f4).amount,0),40);}
+ assert.equal(common.queueIdentity,2);assert.equal(admitted.agentId,-1,'source queue has its actual consumed marker until next cleanup');
+ assert.equal(roads[1].queues[0].length,1);assert.equal(roads[1].queues[0][0][4],record.agentId);assert.equal(actor.rows[0][0],2,'the next road is authoritative after actual cache shift/refill');
+ assert.equal(actor.reservations[0].key,0);assert.equal(pool.transactions.size,7);
+ // The trip remains live. Completing its destination approach, arrival and
+ // retirement is separate work, as is normal-city scheduling/rendering.
 });

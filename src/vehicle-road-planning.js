@@ -5,6 +5,8 @@ import {nativeCarCrossRoadBlocker} from './car-road-clearance.js';
 import {nativeVehicleSpeedLookahead} from './vehicle-speed-lookahead.js';
 import {nativeCarDestinationDistance} from './car-destination-distance.js';
 import {nativeCarRoadObstruction} from './car-road-obstruction.js';
+import {nativeCarReservationNeedsRefresh} from './car-reservation-validation.js';
+import {nativeBeginCarLaneChange} from './car-lane-change.js';
 const f=Math.fround,MAX=f(3.4028234663852886e38),finite=n=>Number.isFinite(n)&&Number.isFinite(f(n)),signed=n=>Number.isInteger(n)&&n>=-0x80000000&&n<=0x7fffffff,word=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff,byte=n=>Number.isInteger(n)&&n>=0&&n<=255;
 const call=(p,key,...args)=>{if(typeof p?.[key]!=='function')throw Error('Original road planning consumer required: '+key);return p[key](...args);};
 function truth(p,key,...args){const result=call(p,key,...args);if(typeof result!=='boolean')throw Error('Original road planning Boolean required: '+key);return result;}
@@ -14,6 +16,7 @@ function flags(actor,value){actor.flags=value>>>0;}
 function lane(actor,index=2){const value=actor.laneBytes?.[index];if(!byte(value)||(value<<24>>24)<0||(value<<24>>24)>3)throw Error('Original four-lane planning index required');return value<<24>>24;}
 function commonFor(p,id){const value=call(p,'getCommon',id);if(!signed(value?.sinkIndex)||!finite(value.maxSpeed))throw Error('Original road planning common state required');return value;}
 function change(state,p,record,actor,next,path,direction,scratch){return p?.tryChangeLane!==undefined?truth(p,'tryChangeLane',record,actor,next,path,direction,scratch):nativeTryCarRoadLaneChange(state,record,actor,next,path,direction,scratch,p);}
+function beginChange(state,p,actor,id,path,right){const key=right?'beginRightLaneChange':'beginLeftLaneChange';return p?.[key]!==undefined?call(p,key,actor,id,path):nativeBeginCarLaneChange(state,actor,id,path,right,p);}
 
 // Complete 00731dc0. Entry/turn lifecycle flags reject BEFORE querying the
 // neighboring lane. A clear forward lane still requires actual rear clearance.
@@ -37,7 +40,7 @@ function fallback(state,actor,common,record,path,direction,laneCount,scratch,p){
  if(!(actor.flags&2)){
   const next=lane(actor)+1;
   if(next<laneCount&&change(state,p,record,actor,next,path,direction,scratch)){
-   call(p,'beginRightLaneChange',actor,record.agentId,path);flags(actor,actor.flags&0xfffffffe);
+   beginChange(state,p,actor,record.agentId,path,true);flags(actor,actor.flags&0xfffffffe);
   }else{flags(actor,actor.flags&0xffe3ffea);actor.speedChange=0;}
   return;
  }
@@ -54,11 +57,11 @@ function obstructed(state,actor,common,record,path,direction,laneCount,scratch,l
  const aheadSpawn=scratch[laneIndex].actor===null?false:!!(scratch[laneIndex].actor.flags&2),other=commonFor(p,actor.field1c0);
  if(((actor.controlByte&2)||aheadSpawn||f(common.maxSpeed)>f(other.maxSpeed))&&lane(actor)!==0&&!(actor.controlByte&64)){
   const changed=change(state,p,record,actor,lane(actor)-1,path,direction,scratch);actor.controlByte|=64;
-  if(changed){call(p,'beginLeftLaneChange',actor,record.agentId,path);flags(actor,actor.flags&0xffe3ffef);actor.stopDistance174=stop;return;}
+  if(changed){beginChange(state,p,actor,record.agentId,path,false);flags(actor,actor.flags&0xffe3ffef);actor.stopDistance174=stop;return;}
  }
  const next=lane(actor)+1;
  if(!(!(actor.controlByte&2)&&!aheadSpawn&&f(other.maxSpeed)<=f(common.maxSpeed))&&next<laneCount&&change(state,p,record,actor,next,path,direction,scratch)){
-  call(p,'beginRightLaneChange',actor,record.agentId,path);flags(actor,actor.flags&0xffe3ffef);actor.stopDistance174=stop;
+  beginChange(state,p,actor,record.agentId,path,true);flags(actor,actor.flags&0xffe3ffef);actor.stopDistance174=stop;
  }else{flags(actor,(actor.flags|5)&0xffe3ffef);actor.stopDistance174=stop;}
 }
 
@@ -99,7 +102,8 @@ export function nativePlanCarRoadQueue(state,records,path,direction,laneCount,p)
    const obstruction=!(actor.flags&0x400)&&ahead.id!==-1?distance(p,'followingObstruction',record,actor,ahead.actor,ahead.id,ahead.parameter,path,direction,output):roadDistance(state,p,'roadObstruction',record,actor,currentLane,path,direction,output);
    const pending=f(actor.field188),special=(actor.flags&0x300)&&truth(p,'specialStop',record,actor,path,direction,false)?0:MAX;
    let stop;
-   if(!actor.reservations.length||truth(p,'reservationActive',actor,common,record,path,direction)){stop=p?.destinationDistance!==undefined?distance(p,'destinationDistance',record,actor,common,path,direction):nativeCarDestinationDistance(actor);actor.field1a0=stop;}
+   const needsRefresh=!actor.reservations.length||(p?.reservationActive!==undefined?truth(p,'reservationActive',actor,common,record,path,direction):nativeCarReservationNeedsRefresh(state,actor,common,record,path,direction,p));
+   if(needsRefresh){stop=p?.destinationDistance!==undefined?distance(p,'destinationDistance',record,actor,common,path,direction):nativeCarDestinationDistance(actor);actor.field1a0=stop;}
    else stop=f(actor.currentSpeed)===0?MAX:f(actor.field1a0);
    if(actor.reservations.length&&stop>f(actor.field164))stop=MAX;
    if(obstruction!==MAX&&obstruction<special&&obstruction<pending&&obstruction<stop)obstructed(state,actor,common,record,path,direction,laneCount,scratch,currentLane,obstruction,p);
