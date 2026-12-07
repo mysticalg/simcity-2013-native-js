@@ -1163,8 +1163,8 @@
     },
     "catalog.json": {
       "tgi": "67771f5c:0b074e5a:90d2cccc",
-      "sha256": "c5f6d585dbd587231dd3a40f4da54a7f3e51cf583a1bdb3db42ad597a7658f59",
-      "bytes": 537417
+      "sha256": "c17d2c62759dbf10cfdadf33f387d39192b3caed1d0505f196695fb5ed4a9049",
+      "bytes": 545439
     }
   },
   "sources": {
@@ -2437,6 +2437,11 @@
       "package": "SimCity_Game.package",
       "sha256": "45acf7a0cd9e0fd652f4ee9443eb7d4f0d4a944a499b9fd80099e27ab5dc24a5",
       "bytes": 4508
+    },
+    "67771f5c:40464200:7ccc548c": {
+      "package": "SimCity_Game.package",
+      "sha256": "64663354fabd086c7dd8e02cc2f9ad317f0a1de5332ec0fddd173bf283771f37",
+      "bytes": 3383719
     }
   },
   "missingImages": [

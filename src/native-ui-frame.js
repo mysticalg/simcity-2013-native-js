@@ -151,10 +151,10 @@ function updateBudget(){
 function updatePopulation(){
  if(!state)return;
  text(237979511,number(state.population));text(243425051,'—');text(243427998,'—');
- // Source cPopulationUI binds these cells to total resident workers and
- // shoppers. Current city role totals are available; wealth/commute bins
- // are not. Leave those separate cells unknown.
- text(239896276,number(state.workers));text(244923935,number(state.shoppers));
+ // Use recovered controller bindings. PopulationUI2 also contains an older
+ // hidden report with different IDs; its totals are not the visible table.
+ const known={'residential.data.totalWorkers.value':state.workers,'residential.data.totalShoppers.value':state.shoppers,'residential.data.totalKids.value':state.children};
+ for(const [id,path]of Object.entries(source.populationBindings))if(Object.hasOwn(known,path))text(Number(id),number(known[path]));
  const title=cid(244808270);if(title){title.mDisallowHTMLEntities=true;title.UpdateLocaleText({city:state.name});}
  text(245522673,'Current population and resident role totals. Wealth, commute and population-history data are not available yet.');
  text(205505356,'Current population and resident role totals. Wealth, commute and population-history data are not available yet.');

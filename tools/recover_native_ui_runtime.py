@@ -104,7 +104,11 @@ def recover(root,output):
                 name=ref['tableID'];key=(0x0a98eaf0,0x02fabf01,identity(PurePosixPath(name).stem));tables[name]=json.loads(read(key,locale).decode('utf-8-sig'))
         for child in node.get('children',[]):hud_visit(child)
     hud_visit(global_ui)
-    result=dict(format=1,engine='SCRUI_min.js',styles=css,layouts=layouts,locale=tables,images=images,missingImages=sorted(missing),sources=sources,
+    controller_key=(0x67771f5c,0x40464200,0x7ccc548c)
+    controller=read(controller_key).decode('utf-8-sig')
+    population_bindings=dict(re.findall(r'b=a\.FindControlByID\((\d+)\);\s*b\.UpdateLocaleText\(\{pop_info:c\.([A-Za-z0-9_.]+)\}\)',controller))
+    if population_bindings.get('253718205')!='residential.data.totalWorkers.value' or population_bindings.get('253718820')!='residential.data.totalShoppers.value':raise ValueError('Unsupported original population controller bindings')
+    result=dict(format=1,engine='SCRUI_min.js',styles=css,layouts=layouts,locale=tables,images=images,populationBindings=population_bindings,missingImages=sorted(missing),sources=sources,
         limitations=['Original SCRUI framework and original panel/sub-layouts, skin and English strings. Browser resource URLs and the bounded HUD root are adaptations; original source hashes are retained.',
         'The extracted layouts alone do not implement finance, cohorts, loans, history, demand, native simulation callbacks or traffic. Unsupported data/actions must not display authored sample values as live state.'])
     save('catalog.json',(json.dumps(result,separators=(',',':'))+'\n').encode(),global_key)

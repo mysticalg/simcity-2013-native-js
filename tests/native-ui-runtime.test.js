@@ -31,4 +31,7 @@ test('every original panel layout image, nested layout and English locale refere
  }
  Object.values(catalog.layouts).forEach(visit);
  assert.ok(images>90);assert.ok(layouts>10);assert.ok(locales>100);
+ assert.equal(catalog.populationBindings['253718205'],'residential.data.totalWorkers.value');
+ assert.equal(catalog.populationBindings['253718820'],'residential.data.totalShoppers.value');
+ assert.equal(catalog.populationBindings['253721545'],'residential.data.totalKids.value');
 });
