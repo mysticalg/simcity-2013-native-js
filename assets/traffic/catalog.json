@@ -114,7 +114,32 @@
     "runtimeSha256": "2d432efc8fbd5ccdb012fee9f83f28a333d473d7a228646a72e79954d9c1ac88"
   },
   "limitations": [
-    "Original mesh-table order is retained; LOD/variant selection is not inferred.",
+    "Mesh order and original indexed-instance LOD inputs are retained; appearance variants and camera-scale producers are not inferred.",
     "Paint coordinate must come from instance state. No default paint, departure, movement, lighting or pedestrian behavior is fabricated."
-  ]
+  ],
+  "selection": {
+    "routine": "00c14d50",
+    "loader": "00780e00",
+    "thresholdsProperty": "02e33a81",
+    "thresholds": [
+      300.0,
+      600.0,
+      1000.0
+    ],
+    "maximumDistanceProperty": "0ee7248c",
+    "maximumDistanceOverride": null,
+    "maximumDistance": 4000.0,
+    "boundsProperty": "00f9efba",
+    "bounds": [
+      [
+        -1.1696829795837402,
+        -1.770421028137207,
+        0.0,
+        1.1696829795837402,
+        4.135371208190918,
+        1.9389209747314453
+      ]
+    ],
+    "maximumDistanceDerivation": "last threshold times captured00cf8d58=4"
+  }
 }

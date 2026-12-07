@@ -1,5 +1,5 @@
 """Recover the original generic car appearance chain, meshes and material helpers."""
-import argparse,hashlib,json
+import argparse,hashlib,json,struct
 from pathlib import Path
 from dbpf import Package
 from properties import props
@@ -39,7 +39,15 @@ def recover(root,out):
  if b'lerp( paintColor, diffuseTex.rgb, diffuseTex.a )'not in clips['diffuse']['text'].encode()or b'normalMap.ga * 2.0f - 0.9985f'not in clips['normal']['text'].encode():raise ValueError('Original vehicle shader changed')
  shader='// Original vehicle paint blend and GA normal decode. Lighting is external.\nvec3 scVehicleDiffuse(vec3 paint,vec4 diffuseTex){return mix(paint,diffuseTex.rgb,diffuseTex.a);}\nvec3 scVehicleNormal(vec4 sampled){vec2 xy=sampled.ga*2.0-.9985;return vec3(xy,sqrt(clamp(1.0-dot(xy,xy),0.0,1.0)));}\n'
  (out/'vehicle-material.glsl').write_text(shader,encoding='utf-8',newline='\n')
+ thresholds=appearance.get('02e33a81',[]);override=appearance.get('0ee7248c')
+ # Actual 00780e00 reads these thresholds and derives the culling distance.
+ # This extractor targets this generic car, whose native LOD table is present.
+ if not thresholds and override is None:raise ValueError('Generic car requires recovered native LOD/culling inputs')
+ f=lambda n:struct.unpack('<f',struct.pack('<f',n))[0]
+ selection=dict(routine='00c14d50',loader='00780e00',thresholdsProperty='02e33a81',thresholds=thresholds,maximumDistanceProperty='0ee7248c',maximumDistanceOverride=override,maximumDistance=f(override)if override is not None else f(f(thresholds[-1])*4),boundsProperty='00f9efba',bounds=appearance.get('00f9efba'),maximumDistanceDerivation='property override'if override is not None else 'last threshold times captured00cf8d58=4')
  result={'format':1,'visual':':'.join(f'{n:08x}'for n in visual_key),'appearance':':'.join(f'{n:08x}'for n in appearance_key),'appearanceProperty':'0d8c29c3','modelsProperty':'0d897169','models':rows,'sources':sources,'shader':{'package':app.path.name,'tgi':':'.join(f'{n:08x}'for n in key),'sha256':hashlib.sha256(raw).hexdigest(),'clips':clips,'runtimeFile':'vehicle-material.glsl','runtimeSha256':hashlib.sha256(shader.encode()).hexdigest()},'limitations':['Original mesh-table order is retained; LOD/variant selection is not inferred.','Paint coordinate must come from instance state. No default paint, departure, movement, lighting or pedestrian behavior is fabricated.']}
+ result['selection']=selection
+ result['limitations'][0]='Mesh order and original indexed-instance LOD inputs are retained; appearance variants and camera-scale producers are not inferred.'
  (out/'catalog.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8',newline='\n');return result
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--game-root',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();r=recover(a.game_root,a.output);print('Recovered original car models:',len(r['models']))
