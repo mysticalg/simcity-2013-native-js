@@ -13,7 +13,7 @@ test('three intact native worker records match 36 original eligibility/applicati
   const result=runWorkerDeparture(rule,context,{definitions,pool,sourceUnit:row.sourceUnit,sourceStamp:row.sourceStamp,sourceRuleIndex:row.sourceRuleIndex,canReach:()=>row.pathAllowed});
   assert.equal(result.ok,row.eligible);assert.equal(result.applied,row.applied);assert.deepEqual(snapshot(context.local),row.expectedLocal);assert.deepEqual(snapshot(context.global),row.expectedGlobal);
   assert.deepEqual(result.transactions.map(tx=>({sourceRuleIndex:tx.sourceRuleIndex,handler:tx.handler,bins:snapshot(tx.bins)})),row.transactions);
-  assert.deepEqual(pool.queue.map(q=>[q.kind,q.transaction,q.stamp,q.sink>>>0,q.sinkRule>>>0,q.sinkStamp]),row.queue);
+  assert.deepEqual(pool.queue.map(q=>[q.kind,q.transaction,q.stamp,q.ruleIndex>>>0,q.targetUnit>>>0,q.targetStamp]),row.queue);
   assert.equal(pool.transactions.size,row.transactions.length);assert.equal(result.nextRule,row.eligible?rule.onSuccessRule:rule.onFailRule);assert.deepEqual(rule,before);
  }
 });

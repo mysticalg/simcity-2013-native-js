@@ -1,0 +1,247 @@
+{
+  "format": 1,
+  "routine": "005e6450",
+  "dispatchTargets": [
+    "005d4dd0",
+    "005e5bc0",
+    "005e1f30",
+    "005e5d20"
+  ],
+  "sourceExecutableSha256": "4e5f136a7bf58a52c4b97ed9c9a615a118d4a696e13aa8caa6a0a51fd4516d35",
+  "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+  "providerBoundaries": [
+    "the four core dispatch callees; their internals are separate",
+    "explicit stamp tables, preallocated queue, reentrant append and lifetime invalidation"
+  ],
+  "scope": "Complete original queue traversal, lifetime filtering, target invalidation, appended-record processing and final queue clearing. Does not create a vehicle actor.",
+  "rows": [
+    [
+      0,
+      0,
+      10,
+      -1,
+      -1,
+      0
+    ],
+    [
+      1,
+      1,
+      11,
+      -1,
+      -1,
+      0
+    ],
+    [
+      2,
+      2,
+      12,
+      -1,
+      -1,
+      0
+    ],
+    [
+      3,
+      3,
+      13,
+      99,
+      0,
+      20
+    ],
+    [
+      3,
+      4,
+      14,
+      100,
+      1,
+      999
+    ],
+    [
+      4,
+      5,
+      15,
+      -1,
+      -1,
+      0
+    ],
+    [
+      0,
+      6,
+      0,
+      -1,
+      -1,
+      0
+    ]
+  ],
+  "cases": [
+    {
+      "append": false,
+      "invalidate": false,
+      "calls": [
+        {
+          "kind": 0,
+          "args": [
+            0
+          ]
+        },
+        {
+          "kind": 1,
+          "args": [
+            1
+          ]
+        },
+        {
+          "kind": 2,
+          "args": [
+            2,
+            1
+          ]
+        },
+        {
+          "kind": 3,
+          "args": [
+            3,
+            0,
+            99
+          ]
+        },
+        {
+          "kind": 3,
+          "args": [
+            4,
+            -1,
+            100
+          ]
+        }
+      ],
+      "remaining": 0
+    },
+    {
+      "append": false,
+      "invalidate": true,
+      "calls": [
+        {
+          "kind": 0,
+          "args": [
+            0
+          ]
+        },
+        {
+          "kind": 2,
+          "args": [
+            2,
+            1
+          ]
+        },
+        {
+          "kind": 3,
+          "args": [
+            3,
+            0,
+            99
+          ]
+        },
+        {
+          "kind": 3,
+          "args": [
+            4,
+            -1,
+            100
+          ]
+        }
+      ],
+      "remaining": 0
+    },
+    {
+      "append": true,
+      "invalidate": false,
+      "calls": [
+        {
+          "kind": 0,
+          "args": [
+            0
+          ]
+        },
+        {
+          "kind": 1,
+          "args": [
+            1
+          ]
+        },
+        {
+          "kind": 2,
+          "args": [
+            2,
+            1
+          ]
+        },
+        {
+          "kind": 3,
+          "args": [
+            3,
+            0,
+            99
+          ]
+        },
+        {
+          "kind": 3,
+          "args": [
+            4,
+            -1,
+            100
+          ]
+        },
+        {
+          "kind": 2,
+          "args": [
+            7,
+            1
+          ]
+        }
+      ],
+      "remaining": 0
+    },
+    {
+      "append": true,
+      "invalidate": true,
+      "calls": [
+        {
+          "kind": 0,
+          "args": [
+            0
+          ]
+        },
+        {
+          "kind": 2,
+          "args": [
+            2,
+            1
+          ]
+        },
+        {
+          "kind": 3,
+          "args": [
+            3,
+            0,
+            99
+          ]
+        },
+        {
+          "kind": 3,
+          "args": [
+            4,
+            -1,
+            100
+          ]
+        },
+        {
+          "kind": 2,
+          "args": [
+            7,
+            1
+          ]
+        }
+      ],
+      "remaining": 0
+    }
+  ]
+}

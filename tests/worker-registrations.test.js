@@ -7,6 +7,7 @@ import {initializeResourceBins} from '../src/resource-init.js';
 import {selectedGlobalBins} from '../src/global-bins.js';
 import {singleConnectedUnitContext,runUnitRuleChain} from '../src/unit-rules.js';
 import {runWorkerDeparture,createWorkerTransactionQueue} from '../src/worker-departures.js';
+import {nativeDispatchTransactionQueue} from '../src/deferred-transaction-dispatch.js';
 const bytes=p=>readFileSync(new URL('../'+p,import.meta.url)),json=p=>JSON.parse(bytes(p));
 const registration=json('assets/rules/worker-registrations.json'),completion=json('assets/rules/home-completion.json'),initial=json('assets/rules/resource-init.json');
 const worker=json('tests/fixtures/native-worker-departure.json'),definitions={format:1,transports:{'66b91bdf':worker.prototype}};
@@ -49,4 +50,7 @@ test('native home completion and workplace registration supply a combined worker
  assert.equal(result.ok,true,JSON.stringify(result));assert.equal(result.applied,7);assert.equal(result.transactions.length,7);
  assert.equal(context.local.get(0xc34ce87f).amount,33);assert.equal(global.get(0xb1731656).amount,0);
  assert.equal(result.transactions.reduce((n,tx)=>n+tx.bins.get(0xc86636f4).amount,0)+context.local.get(0xc34ce87f).amount,40);
+ const started=[];
+ nativeDispatchTransactionQueue(pool.queue,{transactionStamp:id=>pool.transactions.get(id)?.stamp,unitStamp:()=>{throw Error('Worker startup does not inspect target-unit lifetime');},dispatch:[id=>started.push(pool.transactions.get(id)),...Array.from({length:3},()=>()=>{throw Error('Unexpected worker startup dispatch kind');})]});
+ assert.deepEqual(started.map(tx=>tx.id),result.transactions.map(tx=>tx.id));assert.equal(pool.queue.length,0);assert.equal(pool.transactions.size,7,'dispatching startup does not retire carried workers');
 });

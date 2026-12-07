@@ -73,7 +73,7 @@ export function runWorkerDeparture(source,context,{definitions,canReach,sourceUn
  }
  for(const transaction of pending){
   pool.transactions.set(transaction.id,transaction);
-  pool.queue.push({kind:0,transaction:transaction.id,stamp:transaction.stamp,sink:-1,sinkRule:-1,sinkStamp:0});
+  pool.queue.push({kind:0,transaction:transaction.id,stamp:transaction.stamp,ruleIndex:-1,targetUnit:-1,targetStamp:0});
  }
  pool.nextId+=count;pool.nextStamp+=count;
  emitUnitEvents(events,rule,true,count,context);
