@@ -82,7 +82,7 @@ test('queued admission uses original source support, spawn and attachment by def
 });
 
 test('missing geometry and unknown runtime spawn sentinel cannot silently admit or overwrite an actor',()=>{
- assert.throws(()=>nativeCarAttachToSource(initial(),2,4,-1,1,true,true,{getBaseActor:()=>({}),unitForIndex:()=>({})}),/providers/);
+ assert.throws(()=>nativeCarAttachToSource(initial(),2,4,-1,1,true,true,{getBaseActor:()=>({}),unitForIndex:()=>({})}),/unit attachment/);
  const common=initial(),before=structuredClone(common);
  assert.throws(()=>nativeCarPrepareSpawnPose(common,2,{transactionUnitIndex:()=>4,visualUnitForIndex:()=>({}),sinkForIndex:()=>({identity:99}),consumeSpawnPose:()=>({position:[0,0,0],direction:[1,0,0]})}),/sentinel/);
  assert.deepEqual(common,before);

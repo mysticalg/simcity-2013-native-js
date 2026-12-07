@@ -1,5 +1,6 @@
 import {nativeRoadKeyArray} from './road-connection-mask.js';
 import {nativeCarAttachUnitGeometry} from './car-unit-attachment.js';
+import {nativeCarCommitAttachedPose} from './car-unit-pose.js';
 const f=Math.fround,signed=n=>Number.isInteger(n)&&n>=-0x80000000&&n<=0x7fffffff,word=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff;
 const vector=v=>Array.isArray(v)&&v.length===3&&v.every(n=>Number.isFinite(n)&&Number.isFinite(f(n)));
 const predicate=n=>{if(typeof n!=='boolean')throw Error('Original attachment predicate required');return n;};
@@ -75,18 +76,19 @@ export function nativeCarPrepareSpawnPose(common,id,providers){
 
 // Complete 0083cac0. Vehicle's +120 method is the verified 0058ec50 RET8,
 // so there is no invented notification. Unit geometry uses the recovered
-// body by default; attached-pose commit remains an actual consumer.
+// body and attached-pose commit by default, with actual frame resolution.
 export function nativeCarAttachToSource(common,id,sourceUnit,target,arg4,setTarget,commitPose,providers){
  if(!signed(id)||id<0||!signed(sourceUnit)||!signed(target)||!signed(arg4)||typeof setTarget!=='boolean'||typeof commitPose!=='boolean'||!signed(common?.sinkIndex))throw Error('Original source attachment arguments required');
  if(sourceUnit<0||common.sinkIndex<0)return false;
- consumers(providers,['getBaseActor','unitForIndex','commitAttachedPose']);
+ consumers(providers,['getBaseActor','unitForIndex']);
  if(providers.attachUnitGeometry!==undefined&&typeof providers.attachUnitGeometry!=='function')throw Error('Original unit geometry consumer required');
+ if(providers.commitAttachedPose!==undefined&&typeof providers.commitAttachedPose!=='function')throw Error('Original attached pose consumer required');
  const actor=providers.getBaseActor(id),unit=providers.unitForIndex(sourceUnit),kind={value:0x5dfe4d8c};
  if(!actor||typeof actor!=='object')throw Error('Original attachment base actor required');
  const attached=providers.attachUnitGeometry?providers.attachUnitGeometry(kind,unit,id,sourceUnit,common.sinkIndex,arg4,setTarget,actor):nativeCarAttachUnitGeometry(providers.unitPathState,kind,unit,id,sourceUnit,common.sinkIndex,arg4,setTarget,actor,providers);
  if(!predicate(attached))return false;
  if(!word(kind.value))throw Error('Original attachment kind required');
  if(setTarget)actor.target44=target;
- if(setTarget&&commitPose)providers.commitAttachedPose(actor,id,arg4,kind.value);
+ if(setTarget&&commitPose){if(providers.commitAttachedPose)providers.commitAttachedPose(actor,id,arg4,kind.value);else nativeCarCommitAttachedPose(providers.unitPathState,actor,common,id,arg4,kind.value,providers);}
  return true;
 }
