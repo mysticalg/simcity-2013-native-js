@@ -31,3 +31,8 @@ test('missing route producers cannot be interpreted as a viable destination',()=
  assert.throws(()=>nativeCarFindViableRoad(state,actor,common,providers),/consumers/);
  assert.deepEqual({actor,common},before);
 });
+test('a rejected nearest hit retains its native output-pointer writes without reporting a viable context',()=>{
+ const {state,actor,common,providers}=run(fixture.cases[0].input),output={parameter:17,segmentIndex:-1};
+ common.candidates=[0];providers.contextForSink=()=>({capacity30:0});providers.nearestRoad=()=>({segmentIndex:4,parameter:.75});providers.allowEmptySink=()=>false;
+ assert.equal(nativeCarFindViableRoad(state,actor,common,providers,output),null);assert.deepEqual(output,{parameter:.75,segmentIndex:4});
+});

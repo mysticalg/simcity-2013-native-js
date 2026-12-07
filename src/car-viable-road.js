@@ -4,7 +4,7 @@ const required=['contextForSink','nearestRoad','refreshContext','allowEmptySink'
 
 // Complete 0071edb0. This is context viability, not nearest-building trip
 // selection. Costs and sink definitions belong to the actual route owner.
-export function nativeCarFindViableRoad(state,actor,common,providers){
+export function nativeCarFindViableRoad(state,actor,common,providers,output){
  if(!state||!Array.isArray(state.shapes)||!finite(state.nearestRadius)||state.nearestRadius<0||!signed(actor?.candidateIndex58)||!Array.isArray(common?.candidates)||common.candidates.length>100000||!common.candidates.every(n=>signed(n)&&n>=0)||!signed(common.sinkIndex)||!vector(common.position)||!signed(common.entryIndex)||common.entryIndex<0||common.entryIndex>=state.shapes.length||!providers||required.some(key=>typeof providers[key]!=='function'))throw Error('Original car candidate contexts and viability consumers required');
  const competition=state.shapes[common.entryIndex]?.competition38;
  if(!Number.isInteger(competition)||competition<0||competition>255)throw Error('Original transport shape competition byte required');
@@ -13,6 +13,9 @@ export function nativeCarFindViableRoad(state,actor,common,providers){
   if(!context||typeof context!=='object')throw Error('Original candidate route context required');
   const hit=providers.nearestRoad(common.position,state.nearestRadius,context);if(hit===null)continue;
   if(!Number.isInteger(hit?.segmentIndex)||hit.segmentIndex<0||!Number.isFinite(hit.parameter))throw Error('Original candidate nearest-curve result required');
+  // The native nearest-curve call writes its output pointers before the
+  // context/capacity/cost gates. Rejected hits still leave these outputs.
+  if(output!==undefined){if(!output||typeof output!=='object')throw Error('Original nearest-road output storage required');output.segmentIndex=hit.segmentIndex;output.parameter=f(hit.parameter);}
   context.searching105=1;providers.refreshContext(context);
   if(!signed(context.capacity30))throw Error('Original refreshed candidate capacity required');
   let override=false;

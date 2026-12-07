@@ -1,3 +1,4 @@
+import {nativeBindCarActorViews} from './car-actor-views.js';
 const f=Math.fround,uint=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff;
 const finite=n=>Number.isFinite(n)&&Number.isFinite(f(n));
 const bits=n=>{const view=new DataView(new ArrayBuffer(4));view.setFloat32(0,n,true);return view.getUint32(0,true);};
@@ -29,5 +30,5 @@ export function nativeResetCarActor(actor,defaults,providers){
   currentSpeed:0,targetSpeed:0,field164:0,speedChange:0,field194:0,field16c:0,field170:0,stopDistance174:0,field178:0,field17c:0,stoppedTime:0,field198:0,laneBias:.5,
   field1a4:0,field1a8:0,field1ac:0,field1b0:0,field1b4:0,field1b8:0,field1a0:-1,field1bc:1,field1c0:-1,field1c8:-1,field1ca:-1,connectionType1cc:0,field1ce:0,
   laneBytes:[0,0,0],field1d3:0,resourceBudget:1,controlByte:8});
- return actor;
+ return nativeBindCarActorViews(actor);
 }
