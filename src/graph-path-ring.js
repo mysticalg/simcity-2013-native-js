@@ -24,3 +24,11 @@ export function nativeGraphConnectedPaths(graph,node,capacity){
  const following=nativeGraphPathRing(graph,first>>1,first&1,0,capacity>0?capacity-1:capacity);
  return {count:following.count+1,encoded:capacity>0?[first,...following.encoded]:following.encoded};
 }
+// Complete 0060b2c0. A continuation requires exactly one other incident path
+// AND the same metadata record, not just the same connection kind.
+export function nativeGraphNextAuthoredPath(graph,path,direction){
+ const ring=nativeGraphPathRing(graph,path,direction,1,1);if(ring.count!==1)return -1;
+ const next=ring.encoded[0]>>1,a=pathRecord(graph,path).nodeRecord,b=pathRecord(graph,next).nodeRecord;
+ if(!integer(a,-0x80000000,0x7fffffff)||!integer(b,-0x80000000,0x7fffffff))throw Error('Original authored path metadata required');
+ return a===b?next:-1;
+}
