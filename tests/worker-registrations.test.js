@@ -29,6 +29,9 @@ import {nativeVehicleQueueInsertion} from '../src/vehicle-queue-insert.js';
 import {nativeGraphPathCurve} from '../src/graph-construction.js';
 import {nativeLaneCurveSamples} from '../src/lane-distance.js';
 import {nativeCarQueueRecordView} from '../src/car-queue-record.js';
+import {nativePlanCarRoadStorage} from '../src/vehicle-road-planning.js';
+import {nativeVehicleStepRoadFrame} from '../src/vehicle-road-frame.js';
+import {vehicleOrientationReference,vehicleVerticalFallback} from '../src/native-runtime-constants.js';
 const bytes=p=>readFileSync(new URL('../'+p,import.meta.url)),json=p=>JSON.parse(bytes(p));
 const registration=json('assets/rules/worker-registrations.json'),completion=json('assets/rules/home-completion.json'),initial=json('assets/rules/resource-init.json');
 const worker=json('tests/fixtures/native-worker-departure.json'),definitions={format:1,transports:{'66b91bdf':worker.prototype}};
@@ -153,4 +156,23 @@ test('native home completion and workplace registration supply a combined worker
  assert.deepEqual(actor.reservations,[],'native outbound movement releases the admission reservations before traversing its entry curve');assert.equal(counter.amount,0);assert.equal(actor.resourceBudget,1);
  const admitted=nativeCarQueueRecordView(road.queues[0][0]);nativePrepareCarQueueRecord(step,admitted,0,0,{getActor:id=>actors.get(id),getCommon:id=>handlerState.records.get(id),tryRetire:()=>{throw Error('The genuine route cache must survive normal planning');},requestRemoval:()=>{throw Error('A valid worker route must not be discarded');}});assert.equal(admitted.agentId,record.agentId);
  assert.ok(actor.curveSamples[9]>0);assert.deepEqual(actor.curve[0],handlerState.records.get(record.agentId).position);assert.equal(context.local.get(0xc34ce87f).amount+started.reduce((n,tx)=>n+tx.bins.get(0xc86636f4).amount,0),40,'the real building-to-road transfer preserves all carried workers');
+ // Continue THIS carried worker through actual public planning and the raw
+ // all-road movement/pose frame. Lower obstruction/destination/lookahead
+ // owners are explicitly controlled empty-road inputs for this composition;
+ // normal-city ownership of those queries is not implemented by this test.
+ const common=handlerState.records.get(record.agentId),beforePosition=[...common.position],beforeElapsed=common.elapsed,queryCalls=[];
+ const publicPlanning={getActor:id=>actors.get(id),getCommon:id=>handlerState.records.get(id),
+  roadObstruction(value,car,lane,path,direction){assert.equal(value.agentId,record.agentId);assert.equal(car,actor);assert.deepEqual([lane,path,direction],[0,0,0]);queryCalls.push('road');return Math.fround(3.4028234663852886e38);},
+  destinationDistance(value,car,owner,path,direction){assert.equal(car,actor);assert.equal(owner,common);assert.deepEqual([path,direction],[0,0]);queryCalls.push('destination');return Math.fround(3.4028234663852886e38);},
+  lookahead(value,car){assert.equal(car,actor);assert.equal(car.targetSpeed,common.maxSpeed,'the original planner stored its genuine speed request before lookahead');queryCalls.push('lookahead');return {speed:Math.fround(3.4028234663852886e38),distance:Math.fround(3.4028234663852886e38)};},
+ };
+ for(const [path,road]of roads.entries())road.pose={controls:nativeGraphPathCurve(roadGraph,path),handlerIdentity:0x54abdf8c,leftHandTraffic:false,laneWidth:3,laneOffset:-4.5,stoppedTimeLimit:5,orientationReference:vehicleOrientationReference,verticalFallback:vehicleVerticalFallback};
+ const delta=Math.fround(Math.min(.1,actor.curveSamples[9]/(common.maxSpeed*32)));
+ const frame={primary:roads,secondary:movement.secondary,getAgent:id=>actors.get(id),getCommon:publicPlanning.getCommon,context:{},prepare(){for(const [path,road]of roads.entries())for(const direction of[0,1]){for(const raw of road.queues[direction])nativePrepareCarQueueRecord({...step,delta},nativeCarQueueRecordView(raw),path,direction,publicPlanning);nativePlanCarRoadStorage({delta,laneIntervals:movement.laneIntervals},road.queues[direction],path,direction,3,publicPlanning);}},retirement:{attempts:()=>{throw Error('A newly moving worker cannot expire in this bounded entry-curve composition');},drawIndex:()=>{throw Error('No retirement draw expected');},removeAgent:()=>{throw Error('No carried worker can be silently removed');}}};
+ for(let i=0;i<8;i++){
+  nativeVehicleStepRoadFrame(frame,delta);
+  assert.ok(actor.currentSpeed>0);assert.ok(actor.field178>0&&actor.field178<1);assert.equal(actor.flags&0x20000,0x20000);assert.equal(admitted.agentId,record.agentId);
+  assert.equal(context.local.get(0xc34ce87f).amount+started.reduce((n,tx)=>n+tx.bins.get(0xc86636f4).amount,0),40);
+ }
+ assert.notDeepEqual(common.position,beforePosition,'the actual admitted worker advances in world space through native pose commits');assert.ok(common.elapsed>beforeElapsed);assert.deepEqual(queryCalls,Array.from({length:8},()=>['road','destination','lookahead']).flat());assert.equal(pool.transactions.size,7);assert.equal(sourceState.waiting.length,6);
 });

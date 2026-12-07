@@ -23,9 +23,15 @@ export function nativeVehicleSpeedRequest(input){
  return {flags,targetSpeed,speedChange};
 }
 export function nativeVehicleSpeedPlan(input){
+ return nativeVehicleSpeedLimits(input,nativeVehicleSpeedRequest(input));
+}
+// The road planner stores its initial request before invoking native lookahead.
+// Exposing the remaining block preserves that callback's actual observations
+// and mutations without recomputing an earlier request after the callback.
+export function nativeVehicleSpeedLimits(input,request){
  const fields=['lookaheadSpeed','lookaheadDistance','storedLimitSpeed','storedLimitDistance'];
- if(!input||!fields.every(key=>finite(input[key]))||input.lookaheadSpeed<0||input.storedLimitSpeed<0)throw Error('Missing original vehicle lookahead state');
- const request=nativeVehicleSpeedRequest(input),speed=f(input.currentSpeed),delta=f(input.delta),rate=f(input.rate),storedSpeed=f(input.storedLimitSpeed);
+ if(!input||!fields.every(key=>finite(input[key]))||!['currentSpeed','delta','rate','desiredSpeed'].every(key=>finite(input[key]))||!request||!Number.isInteger(request.flags)||request.flags<0||request.flags>0xffffffff||![request.targetSpeed,request.speedChange].every(finite)||input.lookaheadSpeed<0||input.storedLimitSpeed<0)throw Error('Missing original vehicle lookahead state');
+ const speed=f(input.currentSpeed),delta=f(input.delta),rate=f(input.rate),storedSpeed=f(input.storedLimitSpeed);
  let limit=f(input.lookaheadSpeed),distance=f(input.lookaheadDistance),targetSpeed=request.targetSpeed,speedChange=request.speedChange;
  if(limit>storedSpeed){limit=storedSpeed;distance=f(input.storedLimitDistance);}
  if(targetSpeed>limit&&!(request.flags&1)&&distance>0)speedChange=f(mul(Math.abs(f(mul(limit,limit)-mul(speed,speed))),delta)/mul(distance,2));
