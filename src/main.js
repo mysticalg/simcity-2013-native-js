@@ -63,6 +63,7 @@ async function loadTerrainSite(uid, template = selectedTemplate) {
         return {
           terrain: new HeightField(buffer, site.terrain, manifest),
           roads: bootstrapRoads(paths.curves),
+          curves:paths.curves,
           authoredRoadCurves:indexAuthoredRoadCurves(paths.curves),
           units: paths.units,
           surroundings,
@@ -141,7 +142,7 @@ async function refreshCity() {
   city.roadTypes = view.roadTypes;
   if (terrainSite !== terrainKey) {
     if(openingSite)await cityLoading('Preparing terrain textures and transport…');
-    const [material] = await Promise.all([terrainMaterial(layout, view.renderer), view.interchanges.prepare(layout.units), view.highways.prepare(regionView.curves,layout.site.origin), view.railways.prepare(regionView.curves,layout.site.origin)]);
+    const [material] = await Promise.all([terrainMaterial(layout, view.renderer), view.interchanges.prepare(layout.units), view.highways.prepare(layout.curves,[0,0]), view.railways.prepare(layout.curves,[0,0])]);
     const surroundings = new SurroundingsField(layout.surroundings,layout.site.surroundings,layout.terrain);
     if(regionView.folder!==template||!regionView.ready){material.dispose();return;}
     const surroundingsMaterial = await terrainMaterial({terrain:surroundings,ecology:regionView.ecology,manifest:layout.manifest,
@@ -159,8 +160,9 @@ async function refreshCity() {
     view.setTerrain(layout.terrain, layout.roads, material);
     view.interchanges.set(layout.units, layout.manifest.seaZ);
     view.setSurroundings(surroundings,surroundingsMaterial);
-    view.highways.set(regionView.curves,layout.site.origin,layout.manifest.seaZ,terrainKey);
-    view.railways.set(regionView.curves,layout.site.origin,layout.manifest.seaZ,terrainKey);
+    view.highways.set(layout.curves,[0,0],layout.manifest.seaZ,terrainKey);
+    view.railways.set(layout.curves,[0,0],layout.manifest.seaZ,terrainKey);
+    view.regionalConnections.set(layout.curves,layout.manifest.seaZ,view.roadTypes,terrainKey);
     terrainSite = terrainKey;
     setMapOverlay(view.overlayMode ?? 0);
   }

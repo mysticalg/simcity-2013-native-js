@@ -33,10 +33,11 @@ function clip(poly,axis,bound,sign){
   }
   return out;
 }
-const strips=[[-1536,-1024,-1536,1536],[1024,1536,-1536,1536],[-1024,1024,-1536,-1024],[-1024,1024,1024,1536]];
-export function clipHighwayTriangle(triangle){
+const ringStrips=[[-1536,-1024,-1536,1536],[1024,1536,-1536,1536],[-1024,1024,-1536,-1024],[-1024,1024,1024,1536]];
+export function clipHighwayTriangle(triangle,{includeCity=false}={}){
+  const strips=includeCity?[[-1536,1536,-1536,1536]]:ringStrips;
   const xs=triangle.map(p=>p[0]),ys=triangle.map(p=>p[1]),xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(...ys),ymax=Math.max(...ys);
-  if(xmax < -1536 || xmin > 1536 || ymax < -1536 || ymin > 1536 || (xmin > -1024 && xmax < 1024 && ymin > -1024 && ymax < 1024))return [];
+  if(xmax < -1536 || xmin > 1536 || ymax < -1536 || ymin > 1536 || (!includeCity&&xmin > -1024 && xmax < 1024 && ymin > -1024 && ymax < 1024))return [];
   const [a,b,c]=triangle,u=b.slice(0,3).map((v,j)=>v-a[j]),v=c.slice(0,3).map((v,j)=>v-a[j]);
   if(Math.hypot(u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0])<=1e-8)return [];
   // Most eight-metre faces are wholly inside one display strip. Preserve
@@ -90,11 +91,11 @@ export function ribbonEdges(ribbon){
 }
 // Source widths, offsets, rotations, mesh vertices and authored 3D splines.
 // Eight-metre tessellation, clip band and lighting normals are browser adaptations.
-export function regionalPathGeometry(records,origin,seaZ,definition){
+export function regionalPathGeometry(records,origin,seaZ,definition,{includeCity=false}={}){
   if(definition?.format!==1||!Number.isInteger(definition.entry)||definition.entry<=0||!Number.isFinite(seaZ))throw Error("Missing original freeway definition");
   const batches=new Map();
   const add=(texture,tag,triangle)=>{
-    const clipped=clipHighwayTriangle(triangle);if(!clipped.length)return;
+    const clipped=clipHighwayTriangle(triangle,{includeCity});if(!clipped.length)return;
     let batch=batches.get(texture);if(!batch)batches.set(texture,batch={positions:[],uv:[],indices:[],vertices:new Map()});
     for(const tri of clipped)for(const p of tri){
       const key=tag+':'+p.map(v=>v.toFixed(7)).join(':');let index=batch.vertices.get(key);
@@ -110,7 +111,7 @@ export function regionalPathGeometry(records,origin,seaZ,definition){
     const frames=new Map();
     const frame=d=>{d=Math.max(0,Math.min(length,d));const key=d.toFixed(7);if(frames.has(key))return frames.get(key);
       const t=d/length,p=path.getPointAt(t),v=path.getTangentAt(t),norm=Math.hypot(v.x,v.y)||1,f={p,nx:v.y/norm,ny:-v.x/norm};frames.set(key,f);return f;};
-    const outside=(a,b)=>!intersects([[a.p.x,a.p.y],[b.p.x,b.p.y]])||[a,b].every(f=>Math.abs(f.p.x)<960&&Math.abs(f.p.y)<960);
+    const outside=(a,b)=>!intersects([[a.p.x,a.p.y],[b.p.x,b.p.y]])||(!includeCity&&[a,b].every(f=>Math.abs(f.p.x)<960&&Math.abs(f.p.y)<960));
     for(const ribbon of definition.ribbons){
       const {period,reflected,edges}=ribbonEdges(ribbon);
       const at=(d,side)=>{const f=frame(d),[lateral,forward,z]=edges[side];

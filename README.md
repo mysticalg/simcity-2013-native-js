@@ -1,5 +1,7 @@
 # SimCity (2013) â€” native browser reconstruction
 
+Version 0.2.72 restores the original approach avenues missing between city entrances and regional highways, and the original city-side railway sections that were incorrectly clipped away. It uses the selected city's original curves and shared native road artwork while preserving saved streets, buildings and pending edits. [Connection geometry and remaining simulation gaps](docs/city-region-connections.md). This fixes rendering; moving traffic, walking Sims and native regional journeys remain unfinished.
+
 Version 0.2.71 restores a visible Info / Inspect button using the original info icon. It remains available for visiting cities and exits construction before selecting buildings or roads. Existing building details, density information and utility shutdown/reopen controls remain available. The inspector code had survived the toolbar migration, but its visible entry had been dropped.
 
 Version 0.2.70 adds original SCRUI construction palettes for all eleven existing building services, including original item cards, paging, Parks/transit submenu buttons, selected/disabled states and reveal animations. They dispatch the existing placement path, replace the duplicate building overlay and retain rotation, snapping and auto-demolition controls. Native HUD, budget and population panels remain in use. [Coverage and validation](docs/native-city-ui.md). Moving traffic, walking Sims and full original-interface fidelity remain unfinished.

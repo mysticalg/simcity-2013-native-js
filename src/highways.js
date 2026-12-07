@@ -2,7 +2,7 @@ import * as THREE from "three";
 import {assetUrl} from "./assets.js";
 import {FREEWAY_ENTRY,hasRegionalPath,regionalPathGeometry} from "./highway-geometry.js";
 export class RegionalPaths {
-  constructor(scene,roadMaterials,{entry=FREEWAY_ENTRY,resource="highways",name="original-regional-freeways"}={}){this.entry=entry;this.resource=resource;this.group=new THREE.Group();this.group.name=name;scene.add(this.group);this.roadMaterials=roadMaterials;this.materials=new Map();this.cache=new Map();this.cacheHits=0;this.cacheMisses=0;}
+  constructor(scene,roadMaterials,{entry=FREEWAY_ENTRY,resource="highways",name="original-regional-freeways",includeCity=false}={}){this.entry=entry;this.resource=resource;this.includeCity=includeCity;this.group=new THREE.Group();this.group.name=name;scene.add(this.group);this.roadMaterials=roadMaterials;this.materials=new Map();this.cache=new Map();this.cacheHits=0;this.cacheMisses=0;}
   async prepare(records,origin){
     if(!hasRegionalPath(records,origin,this.entry))return;
     if(!this.loading)this.loading=this.load().catch(error=>{this.loading=null;throw error});
@@ -26,7 +26,7 @@ export class RegionalPaths {
     if(typeof layoutKey!=="string"||!layoutKey)throw Error("Missing original regional path layout identity");
     let batches=this.cache.get(layoutKey);
     if(batches){this.cacheHits++;}else{
-      this.cacheMisses++;batches=relevant?regionalPathGeometry(records,origin,seaZ,this.definition):new Map();
+      this.cacheMisses++;batches=relevant?regionalPathGeometry(records,origin,seaZ,this.definition,{includeCity:this.includeCity}):new Map();
       for(const batch of batches.values()){
         batch.positions=new Float32Array(batch.positions);batch.uv=new Float32Array(batch.uv);
         batch.indices=batch.positions.length/3<=65535?new Uint16Array(batch.indices):new Uint32Array(batch.indices);

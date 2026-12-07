@@ -1,6 +1,7 @@
 import {RenderCadence} from "./render-cadence.js";
 import {constructionGrid,snapInFrame} from "./construction-grid.js";
 import { RegionalHighways, RegionalPaths } from "./highways.js";
+import {OriginalCityRegionConnections} from './city-region-connections.js';
 import { surroundingsGeometry } from "./surroundings.js";
 import { Interchanges } from "./interchanges.js";
 import { WindRotors } from "./wind-rotors.js";
@@ -105,7 +106,8 @@ export class CityView {
     this.scene.add(this.roads, this.lots);
     this.interchanges = new Interchanges(this.scene);
     this.highways = new RegionalHighways(this.scene,()=>this.roadMaterials);
-    this.railways = new RegionalPaths(this.scene,()=>this.roadMaterials,{entry:0x7b7a0394,resource:"railways",name:"original-regional-railways"});
+    this.railways = new RegionalPaths(this.scene,()=>this.roadMaterials,{entry:0x7b7a0394,resource:"railways",name:"original-regional-railways",includeCity:true});
+    this.regionalConnections = new OriginalCityRegionConnections(this.scene,()=>this.roadMaterials);
     this.lotTrees = new LotTrees(this.scene,()=>{this.lastRevision=-1;this.dirty=true});
     this.windRotors=new WindRotors(this.scene,this.catalog,slots=>this.material(slots),()=>{this.lastRevision=-1;this.dirty=true;this.renderer.shadowMap.needsUpdate=true});
     this.cityActive = false;

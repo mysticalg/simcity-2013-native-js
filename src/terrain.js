@@ -96,13 +96,14 @@ export class HeightField {
 export function bootstrapRoads(curves) {
   return bootstrapRoadData(curves).roads;
 }
+export const BOOTSTRAP_AVENUE_ENTRIES=Object.freeze([0x82e62ca6,0x173e62c1,0x6f3f4505,0x61dc7636]);
 // Keep the existing sampled city-road layout byte-for-byte compatible, while
 // retaining its exact correspondence to the authored three-dimensional curves.
 export function bootstrapRoadData(curves) {
   const roads = [];
   const sources=[];
   // Original visible city avenues and their authored entrance sections.
-  const entries = new Set([0x82e62ca6, 0x173e62c1, 0x6f3f4505, 0x61dc7636]);
+  const entries = new Set(BOOTSTRAP_AVENUE_ENTRIES);
   for (const [curveIndex,curve] of curves.entries()) {
     if (!entries.has(curve.entryId)) continue;
     const p = curve.controls;
