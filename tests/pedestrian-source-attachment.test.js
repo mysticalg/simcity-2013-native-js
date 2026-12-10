@@ -28,6 +28,3 @@ test('absent original source scene produces no queue, speed or pose',()=>{
 test('initial private pose needs both native booleans; source notification remains source-owned',()=>{
  const{state,common,actor,p}=setup();assert.equal(nativeAttachPedestrianToSource(state,common,7,4,99,1,true,false,p),true);assert.equal(actor.target44,99);assert.deepEqual(common.position,[0,0,0]);assert.ok(actor.maxSpeed144>0);assert.equal(state.unitPathState.sourceStates.get(4).pathRows[2].queues[1][0][4],7);
 });
-
-
-

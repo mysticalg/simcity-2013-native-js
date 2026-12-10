@@ -34,4 +34,3 @@ export function nativePedestrianPrivateBoundary(common,actor,record,path,directi
  if(!predicate(providers.canAcceptTransaction(id,destination.word4,destination.word8)))return false;providers.acceptTransaction(id,destination.word4,destination.word8);record.agentId=-1;
  if(!signed(actor.field150))throw Error('Original pedestrian target membership index required');if(actor.field150>=0){required(providers,['removeTargetMembership']);providers.removeTargetMembership(id);}providers.removePendingId(id);actor.queueIndex6c=-1;return true;
 }
-

@@ -14,4 +14,3 @@ test('private boundary uses same-metadata continuation and does not resolve a so
 test('shared83c710 fallback precedes queue removal and saves the previous identity across mutation',()=>{
  for(const admitted of[false,true]){const common={queueIdentity:3},calls=[],result=nativeReleasePedestrianPrivateSource(common,7,{fallbackAdmission:(id,spawn)=>{calls.push(['admit',id,spawn]);common.queueIdentity=8;return admitted;},removePrivateQueue:(id,previous)=>{calls.push(['remove',id,previous]);return true;}});assert.equal(result,admitted);assert.deepEqual(calls,admitted?[['admit',7,false],['remove',7,3]]:[['admit',7,false]]);}
 });
-
