@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "sourceExecutableSha256": "4e5f136a7bf58a52c4b97ed9c9a615a118d4a696e13aa8caa6a0a51fd4516d35",
+  "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+  "sourceReceiptSha256": "dd1b69f69c8c800552a4f43fc7df9fb7ef40ffcf13de5dad39eae355860943cf",
+  "capturedUTC": "2026-12-10T17:49:43.812064+00:00",
+  "fields": {
+    "unitEntryOrigin": {
+      "sourceAddress": "00fe40bc",
+      "bytes": "000000000000000000000000",
+      "dataType": "float32",
+      "purpose": "006c53c0 generated connector frame initial position",
+      "floats": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "unitEntryAxes": {
+      "sourceAddress": "00dfebe8",
+      "bytes": "0000803f0000000000000000000000000000803f0000000000000000000000000000803f",
+      "dataType": "float32",
+      "purpose": "006c53c0 generated connector frame initial axes",
+      "floats": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "values": {
+    "unitEntryOrigin": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "unitEntryAxes": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  }
+}

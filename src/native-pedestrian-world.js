@@ -2,6 +2,9 @@ import {nativeConstructCommonAgent,nativeInitializeCarCommonAgent,nativeResetCom
 import {nativeStartTransportHandler} from './transport-handler-start.js';
 import {nativeTransportHandlerFrame} from './transport-handler-frame.js';
 import {nativePedestrianWorldFrame} from './pedestrian-world-frame.js';
+import {nativeStepPrivatePedestrianMode3} from './pedestrian-private-step.js';
+import {nativePrepareOrdinaryPrivatePedestrianSteering,nativePedestrianPrivateSteeringTuning} from './pedestrian-private-steering.js';
+import {nativeCarQueueRecordView} from './car-queue-record.js';
 import {nativePrepareStartingPedestrian} from './pedestrian-actor-state.js';
 import {nativeAdmitQueuedPedestrian} from './pedestrian-admission.js';
 import {nativeAttachPedestrianToSource} from './pedestrian-source-attachment.js';
@@ -43,6 +46,7 @@ export class NativePedestrianWorld{
   this.sinkIndices=new Map(sinkIds.map((identity,index)=>[identity,index]));
   this.random=random;
   this.roadRandom=roadRandom;
+  this.privateSteering={lateralRandom:random,tuning:nativePedestrianPrivateSteeringTuning};
   this.unitPathState=unitPathState;
   this.roadStyles=roadStyles;
   this.publicProfiles=publicProfiles;
@@ -131,6 +135,41 @@ export class NativePedestrianWorld{
 
  commitPrivatePoses(){
   return nativeCommitPrivatePedestrianPoses(this,this.providers);
+ }
+
+ // 73f840's canonical current private queue lookup uses actor+88/+6c.
+ // The movement phase sets queueIndex6c before stepping. No record is added
+ // and an absent/stale entry cannot become an authored preview path.
+ privateMotionRecord(actor){
+  requireOwners(this.providers,['unitReferenceIndex'],'pedestrian private source');
+  const sourceIndex=this.providers.unitReferenceIndex(actor.sourceReference);
+  const source=this.unitPathState.sourceStates.get(sourceIndex),encoded=actor.encodedPath88;
+  if(!source||!Number.isInteger(encoded)||encoded<0||!Number.isInteger(actor.queueIndex6c)||actor.queueIndex6c<0)return null;
+  const raw=source.pathRows[encoded>>1]?.queues?.[encoded&1]?.[actor.queueIndex6c];
+  return raw?nativeCarQueueRecordView(raw):null;
+ }
+
+ // The actual private-world phase calls this after its path/steering owners
+ // have supplied the real motion mode and registered dimensions/boundary.
+ stepPrivateRecord(id,delta,motion){
+  const actor=this.actors.get(id),common=this.handler.records.get(id);
+  if(!actor||!common)throw Error('Original started private pedestrian required');
+  let prepareSteering=motion?.prepareSteering;
+  if(prepareSteering===undefined&&this.privateSteering){
+   prepareSteering=(actualCommon,actualActor,record,elapsed,mode)=>
+    nativePrepareOrdinaryPrivatePedestrianSteering(actualCommon,actualActor,record,elapsed,mode,{
+     roadRandom:this.roadRandom,lateralRandom:this.privateSteering.lateralRandom,
+     tuning:this.privateSteering.tuning,currentRecord:current=>this.privateMotionRecord(current),
+    });
+  }
+  return nativeStepPrivatePedestrianMode3(common,actor,delta,{
+   ...motion,prepareSteering,currentRecord:actual=>this.privateMotionRecord(actual),
+  });
+ }
+
+ bindPrivateSteering({lateralRandom=this.random,tuning=nativePedestrianPrivateSteeringTuning}={}){
+  this.privateSteering={lateralRandom,tuning};
+  return this;
  }
 
  bindMovement(state,providers){

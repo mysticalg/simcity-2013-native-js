@@ -27,13 +27,17 @@ export class NativeHiddenUnits{
   const local=new ResourceBins([],{allowOverCapacity:true}),seen=new Set();
   for(const row of data.bins){if(!Array.isArray(row)||row.length!==3||!word(row[0])||seen.has(row[0]))throw Error('Invalid hidden Unit resource snapshot');seen.add(row[0]);local.set(...row);}
   const clocks=data.clocks.map((row,i)=>{if(row?.rule!==profile.periodic[i].rule||!Array.isArray(row.clock)||row.clock.length!==7||!row.clock.every(int))throw Error('Invalid hidden Unit periodic clock');return{rule:row.rule,clock:[...row.clock]};});
-  let countCache;
+  let countCache,ruleInstances;
+  if(data.ruleInstances!==undefined||data.countCache!==undefined){
+   ruleInstances=data.ruleInstances??profile.periodic.map(row=>row.rule);
+   if(!Array.isArray(ruleInstances)||ruleInstances.length<profile.periodic.length||ruleInstances.length>65536||ruleInstances.some((id,i)=>typeof id!=='string'||!this.definitions.rules[id]||i<profile.periodic.length&&id!==profile.periodic[i].rule))throw Error('Invalid hidden Unit rule instances/count cache');
+  }
   if(data.countCache!==undefined){
-   if(!Array.isArray(data.countCache)||data.countCache.length!==profile.periodic.length||data.countCache.some(row=>!Array.isArray(row)||row.length!==3||!row.every(int)))throw Error('Invalid hidden Unit periodic count cache');
+   if(!Array.isArray(data.countCache)||data.countCache.length!==ruleInstances.length||data.countCache.some(row=>!Array.isArray(row)||row.length!==3||!row.every(int)))throw Error('Invalid hidden Unit periodic count cache');
    countCache=data.countCache.map(row=>[...row]);
   }
   const root={id:0,asset:data.definition,unitId:profile.unit,parent:null,attachment:null,local,localFlags:BigInt('0x'+data.flags),children:[],connected:[],runtime:structuredClone(data.runtime)};
-  return{definition:data.definition,asset:data.definition,uid:data.uid,zoneIndex:data.zoneIndex,boundTransaction:data.boundTransaction,graphicsGroup:data.graphicsGroup,normalizedPosition:data.normalizedPosition.map(Math.fround),transform:transform(data.transform),bytes:byteState(data.bytes),clocks,...(countCache===undefined?{}:{countCache}),root,nodes:[root]};
+  return{definition:data.definition,asset:data.definition,uid:data.uid,zoneIndex:data.zoneIndex,boundTransaction:data.boundTransaction,graphicsGroup:data.graphicsGroup,normalizedPosition:data.normalizedPosition.map(Math.fround),transform:transform(data.transform),bytes:byteState(data.bytes),clocks,...(countCache===undefined?{}:{countCache}),...(ruleInstances===undefined?{}:{ruleInstances:[...ruleInstances]}),root,nodes:[root]};
  }
  initializeClocks(profile,createdTick,currentTick){
   const periods=nativeCorePeriodsFromClock(this.clock);
@@ -60,10 +64,13 @@ export class NativeHiddenUnits{
  }
  get(reference){return this.pool.resolve(reference)>=0&&this.records.get(reference.slot)?.root.runtime.reference.stamp===reference.stamp?this.records.get(reference.slot):null;}
  countCacheWord(reference,instance){const record=this.get(reference);if(!record||!Number.isInteger(instance)||instance<0||!Array.isArray(record.countCache)||!record.countCache[instance])throw Error('Current hidden Unit periodic count-cache coverage required');return record.countCache[instance][0];}
+ //0061E490 appends a resolved rule registration and a three-word cache.
+ //It does NOT append a periodic clock; those remain the definition's prefix.
+ appendRuleInstance(reference,rule){const record=this.get(reference);if(!record||!Array.isArray(record.ruleInstances)||!Array.isArray(record.countCache)||!this.definitions.rules[rule]||record.ruleInstances.length>=65536)throw Error('Current hidden Unit rule registration/cache ownership required');const index=record.ruleInstances.length;record.ruleInstances.push(rule);record.countCache.push(nativeInitialUnitRuleCountCache());return index;}
  snapshot(){
   if(!word(this.nextUid))throw Error('Original hidden Unit UID counter required');
   const records=[...this.records.values()].map(record=>{
-   const data={definition:record.definition,uid:record.uid,zoneIndex:record.zoneIndex,boundTransaction:record.boundTransaction,graphicsGroup:record.graphicsGroup,normalizedPosition:record.normalizedPosition,transform:record.transform,bytes:record.bytes,clocks:record.clocks,...(record.countCache===undefined?{}:{countCache:record.countCache}),runtime:record.root.runtime,flags:flags(record.root.localFlags),bins:[...record.root.local.bins].map(([id,row])=>[id,row.amount,row.capacity])};this.makeRecord(data);return structuredClone(data);
+   const data={definition:record.definition,uid:record.uid,zoneIndex:record.zoneIndex,boundTransaction:record.boundTransaction,graphicsGroup:record.graphicsGroup,normalizedPosition:record.normalizedPosition,transform:record.transform,bytes:record.bytes,clocks:record.clocks,...(record.countCache===undefined?{}:{countCache:record.countCache}),...(record.ruleInstances===undefined?{}:{ruleInstances:record.ruleInstances}),runtime:record.root.runtime,flags:flags(record.root.localFlags),bins:[...record.root.local.bins].map(([id,row])=>[id,row.amount,row.capacity])};this.makeRecord(data);return structuredClone(data);
   });
   return{format:1,origin:{site:this.site.key,sha256:this.site.source.decompressedSha256},nextUid:this.nextUid,records};
  }

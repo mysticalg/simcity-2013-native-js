@@ -57,6 +57,15 @@ function setup() {
   return {city, hidden, pool, core, world, create, rules, entries, setReachable: value => {reachable = value;}};
 }
 
+test('source-disabled force-new roots follow real failure continuations without inventory, route or transaction work',()=>{
+ const state=setup(),record=state.create(),slot=record.root.runtime.reference.slot;
+ const before=state.hidden.snapshot(),globals=state.city.nativeGlobals.snapshot();
+ state.world.owners.canReach=()=>{assert.fail('The original control predicate returns before any route test');};
+ const result=state.world.runRule(slot,'8a509bf9');
+ assert.deepEqual(result.trace.map(row=>[row.id,row.reason,row.applied]),[['8a509bf9','control-flags',0],['550f1ff0','control-flags',0]]);
+ assert.deepEqual(state.hidden.snapshot(),before);assert.deepEqual(state.city.nativeGlobals.snapshot(),globals);assert.equal(state.pool.transactions.size,0);
+});
+
 test('genuine freshly created regional Units depart through the shared core pool and stamped Vehicle startup queue', () => {
   const state = setup();
   state.create();

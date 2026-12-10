@@ -126,6 +126,11 @@ export class NativeUnitPeriodicWorld {
       if (bytes['65'] !== 0 || bytes['64'] === 0) continue;
       for (let instance = 0; instance < record.clocks.length; instance++) {
         const binding = profile.periodic[instance], storage = record.clocks[instance];
+        // A bounded source-backed owner can expose selected registrations,
+        // retaining their actual original Unit instance numbers in the one
+        // shared queue. Hidden owners continue to use their complete prefix.
+        const sourceInstance=binding.sourceInstance??instance;
+        if(!index(sourceInstance))throw Error('Original periodic source instance required');
         const rule = rules?.[binding.rule], schedule = unit.scheduleFor(instance);
         if (storage.rule !== binding.rule || rule?.id !== binding.rule) throw Error('Original periodic registration identity required');
         if (!nativeUnitPeriodicEligible(storage.clock, schedule, rule, this.core, {
@@ -133,7 +138,7 @@ export class NativeUnitPeriodicWorld {
         })) continue;
         const stamp = this.owners.unitStamp(unitIndex);
         if (!word(stamp)) throw Error('Original periodic candidate generation required');
-        this.state.queue.push({priority: nativeUnitPeriodicPriority(schedule.priority, this.owners.cacheWord(unitIndex, instance)), unit: unitIndex, instance, stamp});
+        this.state.queue.push({priority: nativeUnitPeriodicPriority(schedule.priority, this.owners.cacheWord(unitIndex, sourceInstance)), unit: unitIndex, instance:sourceInstance, stamp});
       }
     }
     const added = sortCandidates(this.state.queue.splice(retained));

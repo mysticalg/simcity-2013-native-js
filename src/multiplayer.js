@@ -1,6 +1,7 @@
 import { RegionCache } from "./offline-city.js";
 import { mergeSnapshot } from "./snapshots.js";
-/** Guest region transport. Authoritative city commands are replayed by the server. */
+/** Guest region transport. Edits use commands; live native simulation saves a
+ * validated checkpoint because frame timing cannot be replayed as coarse ticks. */
 export class RegionClient extends EventTarget {
   constructor(base = new URL("./", location.href),{token,identity,storage}={}) {
     super();
@@ -21,16 +22,22 @@ export class RegionClient extends EventTarget {
     catch(error){this.lastError=error;if(!error.status||error.status>=500||error.status===401||error.code==='non_json_response')this.connection(false);throw error;}
   }
   async performRequest(path, body) {
+    let payload=body===undefined?undefined:JSON.stringify(body),compressed=false;
+    if(body?.state&&path.endsWith('/save')&&payload.length>4096&&typeof CompressionStream==='function'){
+      payload=new Uint8Array(await new Response(new Blob([payload]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+      compressed=true;
+    }
     const response = await fetch(new URL(`api/${path}`, this.base), {
       method: body === undefined ? "GET" : "POST",
       credentials: this.crossOrigin?"omit":"same-origin",
       signal:AbortSignal.timeout(5000),
       headers: {
         "Content-Type": "application/json",
+        ...(compressed?{'Content-Encoding':'gzip'}:{}),
         ...(this.token?{Authorization:`Bearer ${this.token}`} : {}),
         ...(path === "regions" ? { "X-SimCity-Region-Templates": "1" } : {}),
       },
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body:payload,
     });
     // Reverse proxies can return HTML error pages before the API is reached.
     // Decode deliberately so those failures retain a useful status, not a JSON
@@ -114,6 +121,7 @@ export class RegionClient extends EventTarget {
     return result;
   }
   command(region, uid, revision, command, id = crypto.randomUUID()) {
+    if(command.type==='snapshot')return this.request(`${this.path(region,uid)}/save`,{state:command.state,revision,id});
     return this.request(`${this.path(region, uid)}/commands`, {
       ...command,
       revision,

@@ -122,7 +122,8 @@ export class RegionStore {
         .get(region, uid) ?? null
     );
   }
-  // Called only with a server-validated simulation command, never an uploaded browser save.
+  // Called with server-validated commands or a canonical, validated simulation
+  // checkpoint. Revision, identity and permissions apply to both paths.
   edit(region, uid, guest, revision, actionId, apply, {ownerOnly=false}={}) {
     if (typeof actionId !== "string" || !/^[a-zA-Z0-9_-]{8,80}$/.test(actionId))
       return { ok: false, code: "invalid_action_id" };

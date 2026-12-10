@@ -2,6 +2,7 @@ import {ResourceBins} from './bin-rules.js';
 import {initializeResourceBins} from './resource-init.js';
 import {runUnitRuleChain,countUnitRule} from './unit-rules.js';
 import {dispatchNativeCreationEvents} from './native-unit-event-dispatch.js';
+import {nativeUnitNormalizedPosition} from './native-hidden-unit-phase.js';
 const word=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff;
 const clone=bins=>new ResourceBins([...bins.bins].map(([resource,row])=>[resource,row.amount,row.capacity]),{allowOverCapacity:true});
 const supported=new Set(['unit-a9c0518d','unit-0bae5713']);
@@ -29,12 +30,13 @@ function busyPhase(core,callbacks,record){const old=core.busy;core.busy=1;try{fo
 // this adapter performs setup lifetimes, UID assignment and slots0/1 in the
 // original order. Spatial/handler/journal and observer/postplacement consumers
 // are required actual owners, rather than silently omitted callbacks.
-export function createFreshNativeRegionalUnit({city,hidden,core,definition,transform,initialNormalizedPosition,creationTick,owners}){
+export function createFreshNativeRegionalUnit({city,hidden,core,definition,transform,initialNormalizedPosition,playArea,creationTick,owners}){
  const profile=profileFor(hidden,definition),global=city?.nativeGlobals?.bins,pool=hidden?.pool;
  if(!global||pool!==city?.nativeUnits?.pool||!word(creationTick)||core?.word17a0!==creationTick||!Number.isInteger(core.busy)||core.busy<0||core.busy>255||!Array.isArray(core.handlers)||!Array.isArray(initialNormalizedPosition)||initialNormalizedPosition.length!==2||!initialNormalizedPosition.every(n=>Number.isFinite(n)&&Number.isFinite(Math.fround(n)))||!word(hidden.nextUid)||
     !owners||['journalCreated','registerHandlers','publishSpatial','afterPlacement'].some(name=>typeof owners[name]!=='function')||['beforeCreation','afterCreation'].some(name=>!Array.isArray(owners[name])||owners[name].some(callback=>typeof callback!=='function')))
   throw Error('Actual regional City/pool/core and original creation consumers required');
  if(core.busy)return{ok:false,result:-1,slots:[]};
+ const normalizedAfterFill=playArea===undefined?null:nativeUnitNormalizedPosition(transform?.position,playArea);
  //These source profiles have no slot0 registration. Keep the declaration
  //check explicit so a future catalogue change cannot bypass original gates.
  if(profile.eventRegistrations['0'].length)throw Error('Regional definition eligibility owner is not bound');
@@ -45,6 +47,9 @@ export function createFreshNativeRegionalUnit({city,hidden,core,definition,trans
  const before=pool.snapshot(),slot=pool.allocate(),reference=pool.finishSetup(slot);let record;
  try{record=hidden.addFresh(definition,{reference,uid:0,creationTick,currentTick:core.word17a0,transform,normalizedPosition:initialNormalizedPosition,zoneIndex:-1,graphicsGroup:0,propertySelector:0,boundTransaction:-1});}
  catch(error){for(const name of ['stamps574','stamps584','free'])pool[name].splice(0,pool[name].length,...before[name]);throw error;}
+ //00621D50 ends by invoking0061D560 after the copied source transform.
+ //The reset pair is overwritten before any creation observer reads it.
+ if(normalizedAfterFill!==null)record.normalizedPosition=normalizedAfterFill;
  //00620A60 would query slot0 here, before creation observers and UID. The
  //absence above is the actual supported-profile result, not a forced pass.
  const context=ruleContext(profile,record.root,global);
@@ -57,6 +62,6 @@ export function createFreshNativeRegionalUnit({city,hidden,core,definition,trans
  busyPhase(core,owners.afterCreation,record);
  const result=dispatch(hidden,record,global);
  if(!result.ok)return{...result,record};
- owners.afterPlacement(record,slot);record.root.runtime.phase='created';
+ owners.afterPlacement(record,slot,result);record.root.runtime.phase='created';
  return{...result,record};
 }

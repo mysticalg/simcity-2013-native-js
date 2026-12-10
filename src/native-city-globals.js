@@ -17,13 +17,17 @@ export class NativeCityGlobals{
   const {resources,origin}=validateDefinitions(definitions,bootstrap);
   this.definitions=definitions;this.resources=resources.slice();this.origin=origin;
   this.bins=selectedGlobalBins(definitions.declarations,bootstrap.snapshot,resources);
+  const controls=bootstrap.snapshot.controlWords;
+  if(!Array.isArray(controls)||controls.length!==2||!controls.every(uint))throw Error('Original global control words required');
+  this.controlWords=[...controls];
  }
  snapshot(){
   if(this.bins.bins.size!==this.resources.length)throw Error('Unregistered native global resource cannot be saved');
   const rows=this.resources.map(resource=>{const bin=this.bins.get(resource);if(!bin)throw Error('Missing owned native global resource');return [resource,bin.amount,bin.capacity];});
   // Validate even if a caller changed a mutable bin directly.
   this.validateRows(rows);
-  return {format:1,origin:{...this.origin},resources:this.resources.slice(),bins:rows};
+  if(this.controlWords!==undefined&&(!Array.isArray(this.controlWords)||this.controlWords.length!==2||!this.controlWords.every(uint)))throw Error('Invalid owned global control words');
+  return {format:1,origin:{...this.origin},resources:this.resources.slice(),bins:rows,...(this.controlWords===undefined?{}:{controlWords:[...this.controlWords]})};
  }
  validateRows(rows,resources=this.resources){
   if(!Array.isArray(resources)||!resources.length||resources.length>this.definitions.selected.resources.length||!resources.every(uint)||new Set(resources).size!==resources.length||resources.some(resource=>!this.definitions.selected.resources.includes(resource))||!Array.isArray(rows)||rows.length!==resources.length)throw Error('Native global snapshot coverage differs');
@@ -38,6 +42,10 @@ export class NativeCityGlobals{
  }
  restore(snapshot){
   if(snapshot?.format!==1||snapshot.origin?.site!==this.origin.site||snapshot.origin?.sha256!==this.origin.sha256)throw Error('Native global snapshot belongs to another original site');
-  const pending=this.validateRows(snapshot.bins,snapshot.resources);this.bins=pending;this.resources=snapshot.resources.slice();return this;
+  const pending=this.validateRows(snapshot.bins,snapshot.resources),controls=snapshot.controlWords;
+  if(controls!==undefined&&(!Array.isArray(controls)||controls.length!==2||!controls.every(uint)))throw Error('Invalid native global control word snapshot');
+  this.bins=pending;this.resources=snapshot.resources.slice();
+  if(controls===undefined)delete this.controlWords;else this.controlWords=[...controls];
+  return this;
  }
 }

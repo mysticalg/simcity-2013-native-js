@@ -1,0 +1,257 @@
+{
+  "format": 1,
+  "sourceExecutableSha256": "4e5f136a7bf58a52c4b97ed9c9a615a118d4a696e13aa8caa6a0a51fd4516d35",
+  "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+  "sourceReceiptSha256": "2aa8dbd59624485189df670411239ef9c30c54b79706847e66ca6df0dcf29c02",
+  "capturedUTC": "2026-12-10T16:53:09.396085+00:00",
+  "fields": {
+    "unitNormalizedInitialPosition": {
+      "sourceAddress": "00fdfc50",
+      "bytes": "0000000000000000",
+      "dataType": "float32",
+      "purpose": "006220d0 Unit constructor normalized coordinate pair",
+      "floats": [
+        0.0,
+        0.0
+      ]
+    },
+    "coreTargetInitialPosition": {
+      "sourceAddress": "00fe0550",
+      "bytes": "000000000000000000000000",
+      "dataType": "float32",
+      "purpose": "00623990 target record constructor position",
+      "floats": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "pedestrianStopProbability": {
+      "sourceAddress": "00fe5f6c",
+      "bytes": "cdcccc3d",
+      "dataType": "float32",
+      "purpose": "00736e10 ordinary subtype zero stop probability",
+      "floats": [
+        0.10000000149011612
+      ]
+    },
+    "pedestrianLateralJitterScale": {
+      "sourceAddress": "00e01614",
+      "bytes": "9a99993e",
+      "dataType": "float32",
+      "purpose": "00745a10 lateral jitter scale",
+      "floats": [
+        0.30000001192092896
+      ]
+    },
+    "roadNodeFrameCandidate0": {
+      "sourceAddress": "00dfeb68",
+      "bytes": "0000803f0000000000000000",
+      "dataType": "float32",
+      "purpose": "006c5b00 candidate reference vector zero",
+      "floats": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "roadNodeFrameCandidate1": {
+      "sourceAddress": "00dfeb74",
+      "bytes": "000000000000803f00000000",
+      "dataType": "float32",
+      "purpose": "006c5b00 candidate reference vector one",
+      "floats": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "roadNodeFrameCandidate2": {
+      "sourceAddress": "00dfeb80",
+      "bytes": "00000000000000000000803f",
+      "dataType": "float32",
+      "purpose": "006c5b00 candidate reference vector two",
+      "floats": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "roadNodeFrameFallbackNormal": {
+      "sourceAddress": "00fe4310",
+      "bytes": "3acd133f",
+      "dataType": "float32",
+      "purpose": "006c5b00 fallback normal components",
+      "floats": [
+        0.5773502588272095
+      ]
+    },
+    "roadNodeFrameFallbackReferenceXZ": {
+      "sourceAddress": "00fe4258",
+      "bytes": "ec05d13e",
+      "dataType": "float32",
+      "purpose": "006c5b00 fallback reference X/Z components (negated)",
+      "floats": [
+        0.40824830532073975
+      ]
+    },
+    "roadNodeFrameFallbackReferenceY": {
+      "sourceAddress": "00fe4268",
+      "bytes": "ec05513f",
+      "dataType": "float32",
+      "purpose": "006c5b00 fallback reference Y component",
+      "floats": [
+        0.8164966106414795
+      ]
+    },
+    "roadNodeDefaultAngle": {
+      "sourceAddress": "00dfeb50",
+      "bytes": "db0fc93f",
+      "dataType": "float32",
+      "purpose": "006ce5e0 source fallback angle",
+      "floats": [
+        1.5707963705062866
+      ]
+    },
+    "roadNodeHalfAngle": {
+      "sourceAddress": "00dfeb54",
+      "bytes": "db0f4940",
+      "dataType": "float32",
+      "purpose": "006ce5e0 source half angle",
+      "floats": [
+        3.1415927410125732
+      ]
+    },
+    "roadNodeAnglePeriod": {
+      "sourceAddress": "00dfeb58",
+      "bytes": "db0fc940",
+      "dataType": "float32",
+      "purpose": "006ce5e0 source angle period",
+      "floats": [
+        6.2831854820251465
+      ]
+    },
+    "roadNodeEmptyCurve": {
+      "sourceAddress": "00fe40c8",
+      "bytes": "00000000000000000000000000000000",
+      "dataType": "float32",
+      "purpose": "006ce5e0 source empty curve row",
+      "floats": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "roadNodeCornerEmptyCurve": {
+      "sourceAddress": "00fef0c0",
+      "bytes": "00000000000000000000000000000000",
+      "dataType": "float32",
+      "purpose": "006ce5e0 source corner empty curve row",
+      "floats": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "roadNodeCornerRotationAxis": {
+      "sourceAddress": "00fef1bc",
+      "bytes": "00000000000000000000803f",
+      "dataType": "float32",
+      "purpose": "006ce5e0 corner rotation axis",
+      "floats": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "roadNodeCornerReferenceVector": {
+      "sourceAddress": "00fef24c",
+      "bytes": "000000000000803f00000000",
+      "dataType": "float32",
+      "purpose": "006ce5e0 corner reference vector",
+      "floats": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "roadNodeLaneAngleThreshold": {
+      "sourceAddress": "00e00fd0",
+      "bytes": "db0fc93f",
+      "dataType": "float32",
+      "purpose": "006c6b60 lane projection angle threshold",
+      "floats": [
+        1.5707963705062866
+      ]
+    },
+    "roadNodeLaneHalfPeriod": {
+      "sourceAddress": "00e00fd4",
+      "bytes": "db0f4940",
+      "dataType": "float32",
+      "purpose": "006c6b60 lane projection half period",
+      "floats": [
+        3.1415927410125732
+      ]
+    }
+  },
+  "values": {
+    "unitNormalizedInitialPosition": [
+      0.0,
+      0.0
+    ],
+    "coreTargetInitialPosition": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pedestrianStopProbability": 0.10000000149011612,
+    "pedestrianLateralJitterScale": 0.30000001192092896,
+    "roadNodeFrameCandidate0": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "roadNodeFrameCandidate1": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "roadNodeFrameCandidate2": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "roadNodeFrameFallbackNormal": 0.5773502588272095,
+    "roadNodeFrameFallbackReferenceXZ": 0.40824830532073975,
+    "roadNodeFrameFallbackReferenceY": 0.8164966106414795,
+    "roadNodeDefaultAngle": 1.5707963705062866,
+    "roadNodeHalfAngle": 3.1415927410125732,
+    "roadNodeAnglePeriod": 6.2831854820251465,
+    "roadNodeEmptyCurve": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "roadNodeCornerEmptyCurve": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "roadNodeCornerRotationAxis": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "roadNodeCornerReferenceVector": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "roadNodeLaneAngleThreshold": 1.5707963705062866,
+    "roadNodeLaneHalfPeriod": 3.1415927410125732
+  }
+}

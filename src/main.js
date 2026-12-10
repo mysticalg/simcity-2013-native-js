@@ -89,6 +89,7 @@ const connectionKey='simcity-connection:'+backendBase.href;
 let savedConnection={};try{savedConnection=JSON.parse(localStorage.getItem(connectionKey)||'{}');}catch{}
 let releaseCityLock,lockedCity;
 let offlinePending=false,reconnectFlight=false,recoveryConflict=false,retryBatchState;
+let nativeFrameVersion=0,lastRecoveryWrite=-Infinity;
 let regionClient,
   selectedSite,
   serverRevision = 0,
@@ -119,7 +120,8 @@ async function refreshCity() {
   ownsCity=snapshot.mine;mine=(snapshot.mine||snapshot.editable)&&!previewMode;
   city.trafficRules = view.trafficRules;
   city.drawingRules = view.drawingRules;
-  if (snapshot.state) city.restore(snapshot.state,{nativeGlobalBootstrap:layout.nativeGlobalBootstrap,nativeMapBootstrap:layout.nativeMapBootstrap});
+  const restoreSite={nativeGlobalBootstrap:layout.nativeGlobalBootstrap,nativeMapBootstrap:layout.nativeMapBootstrap,terrain:layout.terrain,authoredRoadCurves:layout.authoredRoadCurves};
+  if (snapshot.state) city.restore(snapshot.state,restoreSite);
   else
     city.restore(
       new City(city.catalog, city.economyRules, {
@@ -138,7 +140,7 @@ async function refreshCity() {
         nativeMapDefinitions:city.nativeMapDefinitions,
         nativeMapBootstrap:layout.nativeMapBootstrap,
       }).serialize(),
-      {nativeGlobalBootstrap:layout.nativeGlobalBootstrap,nativeMapBootstrap:layout.nativeMapBootstrap},
+      restoreSite,
     );
   city.developmentPolicy=1;
   city.terrain=layout.terrain;city.roadTypes=view.roadTypes;
@@ -148,7 +150,8 @@ async function refreshCity() {
     if(recovery.revision!==snapshot.revision)throw Error('The cached city and pending revision differ. Your recovery data is retained.');
     draft=structuredClone(recovery.draft);offlinePending=recovery.offlinePending===true||snapshot.offline===true;
     const batch=regionClient.cache.read('batch',region,site);retryBatch=batch?.batch;retryBatchState=batch?.state;
-    for(const command of draft)replayCityCommand(city,command);
+    if(recovery.state)city.restore(recovery.state,restoreSite);
+    else for(const command of draft)replayCityCommand(city,command);
     recoveryConflict=snapshot.remoteRevision!==undefined&&(snapshot.remoteRevision!==serverRevision||snapshot.remoteEditable===false);
   }
   city.terrain = layout.terrain;
@@ -287,15 +290,20 @@ async function saveRegion() {
   if(resetFlight||$("reset-dialog").open)return;
   if (!mine || !selectedSite || !draft.length) return;
   retryBatch ??= {
-    type: "batch",
+    type: typeof city.nativeTraffic?.advanceFrame==='function'?'snapshot':"batch",
     development:1,
     maintenance:city.maintenancePolicy,
     actions: structuredClone(draft),
     id: crypto.randomUUID(),
+    frameVersion:nativeFrameVersion,
   };
   const batch = retryBatch;
   retryBatchState??=JSON.parse(city.serialize());
-  try{regionClient.cache?.write('batch',{batch,state:retryBatchState},selectedRegion,selectedSite);}catch(error){toast('Recovery cache could not be written: '+error.message);}
+  if(batch.type==='snapshot')batch.state=retryBatchState;
+  // The immutable retry state has one durable copy, even when the wire
+  // request itself carries a full native simulation checkpoint.
+  const {state:wireState,...cachedBatch}=batch;
+  try{regionClient.cache?.write('batch',{batch:cachedBatch,state:retryBatchState},selectedRegion,selectedSite);}catch(error){toast('Recovery cache could not be written: '+error.message);}
   saveFlight = (async () => {
     pendingCommand = true;
     try {
@@ -324,9 +332,10 @@ async function saveRegion() {
           draft[0].value -= action.value;
         else draft.shift();
       }
+      if(batch.type==='snapshot'&&nativeFrameVersion!==batch.frameVersion&&!draft.length)draft.push({type:'native-frame'});
       const committedSnapshot={uid:selectedSite,name:document.querySelector('.city-name').textContent.split(' · ')[0],creatorName:$("creator-name").textContent.replace(/^Built by /,''),mine:ownsCity,editable:true,protected:$("city-permission").dataset.protected==="true",claimed:true,revision:serverRevision,state:retryBatchState};
       retryBatch = null;retryBatchState=null;offlinePending=false;recoveryConflict=false;
-      regionClient.cache?.commit(selectedRegion,selectedSite,committedSnapshot,draft.length?{revision:serverRevision,draft,offlinePending:false,maintenancePolicy:city.maintenancePolicy}:null);updateConnectionStatus();
+      regionClient.cache?.commit(selectedRegion,selectedSite,committedSnapshot,draft.length?{revision:serverRevision,draft,offlinePending:false,maintenancePolicy:city.maintenancePolicy,...(typeof city.nativeTraffic?.advanceFrame==='function'?{state:JSON.parse(city.serialize())}:{})}:null);updateConnectionStatus();
       $("save").textContent = draft.length ? "Save city *" : "Save city";
       if(!draft.length&&city.maintenancePolicy===0){city.maintenancePolicy=1;city.recompute();updateHud();}
       toast("City saved to the region.");
@@ -1202,7 +1211,7 @@ $("load").onclick = () => {
 };
 document.addEventListener("visibilitychange", () => {
   if (!shared || !regionClient) return;
-  if (document.hidden) regionClient.watch(null, null, true);
+  if (document.hidden){persistRecovery(true);regionClient.watch(null, null, true);}
   else {
     regionClient.watch(
       started ? selectedRegion : null,
@@ -1232,11 +1241,14 @@ function rememberConnection(){
   localStorage.setItem(connectionKey,JSON.stringify(savedConnection));
   if(regionClient.displayName)$('display-name').value=regionClient.displayName;
 }
-function persistRecovery(){
+function persistRecovery(force=false){
   if(!regionClient?.cache?.identity||!selectedSite)return;
+  const nativeFrame=typeof city.nativeTraffic?.advanceFrame==='function';
+  if(nativeFrame&&!force&&performance.now()-lastRecoveryWrite<2000)return;
   try{
-    if(draft.length)regionClient.cache.write('draft',{revision:serverRevision,draft,offlinePending,maintenancePolicy:city.maintenancePolicy},selectedRegion,selectedSite);
+    if(draft.length)regionClient.cache.write('draft',{revision:serverRevision,draft,offlinePending,maintenancePolicy:city.maintenancePolicy,...(nativeFrame?{state:JSON.parse(city.serialize())}:{})},selectedRegion,selectedSite);
     else regionClient.cache.remove('draft',selectedRegion,selectedSite);
+    lastRecoveryWrite=performance.now();
   }catch(error){$('connection-status').textContent='Browser recovery storage is full or unavailable. Keep this tab open and export pending work.';$('export-recovery').hidden=false;}
 }
 function updateConnectionStatus(){
@@ -1469,7 +1481,19 @@ function frame(now) {
       ((keys.has("KeyD") ? 1 : 0) - (keys.has("KeyA") ? 1 : 0)) * dt * 240,
       ((keys.has("KeyW") ? 1 : 0) - (keys.has("KeyS") ? 1 : 0)) * dt * 240,
     );
-    if(!shared||mine)accumulator += dt * city.speed * city.clock.tickRate;
+    if((!shared||mine)&&typeof city.nativeTraffic?.advanceFrame==='function'){
+      if(city.speed>0){
+        const before=city.lots.filter(lot=>lot.grown).length;
+        const result=city.advanceFrame(dt*city.speed);nativeFrameVersion++;
+        if(shared&&mine){
+          if(!draft.length)recordDraft({type:'native-frame'});
+          if(result.ticks)recordDraft({type:'ticks',value:result.ticks});
+          persistRecovery();
+        }
+        if(city.lots.filter(lot=>lot.grown).length>before)sound('objective');
+      }
+      accumulator=0;
+    }else if(!shared||mine)accumulator += dt * city.speed * city.clock.tickRate;
     let ticks = 0;
     while (accumulator >= 1 && ticks < 20) {
       const before = city.lots.filter((l) => l.grown).length;
@@ -1651,7 +1675,8 @@ $("autosave").onchange = (event) => {
 };
 window.addEventListener("beforeunload", (event) => {
   if (draft.length) {
-    persistRecovery();event.preventDefault();
+    persistRecovery(true);event.preventDefault();
     event.returnValue = "";
   }
 });
+window.addEventListener('pagehide',()=>persistRecovery(true));

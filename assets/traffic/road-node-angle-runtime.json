@@ -1,0 +1,103 @@
+{
+  "format": 1,
+  "sourceExecutableSha256": "4e5f136a7bf58a52c4b97ed9c9a615a118d4a696e13aa8caa6a0a51fd4516d35",
+  "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+  "receipts": [
+    {
+      "sha256": "9836f5dc1c7598f7c1879ef4674f4efe641b636573d10ba43a2ab4889dd6cf3e",
+      "capturedUTC": "2026-12-10T17:15:11.235747+00:00"
+    },
+    {
+      "sha256": "6fc5cbe436bf0eec52e852b679acfb5de6715ce2233bb880a7ab4208bce622db",
+      "capturedUTC": "2026-12-10T17:10:27.582368+00:00"
+    },
+    {
+      "sha256": "697683e7b7bc08ca54d8e437053d64f308e921cd40286b97ae8fe40fde55bac8",
+      "capturedUTC": "2026-12-10T17:19:25.430865+00:00"
+    }
+  ],
+  "fields": {
+    "roadArmQuarterAngle": {
+      "sourceAddress": "00e0a6bc",
+      "bytes": "db0fc93f",
+      "dataType": "float32",
+      "purpose": "00829600 arm layout quarter angle",
+      "floats": [
+        1.5707963705062866
+      ]
+    },
+    "roadArmHalfAngle": {
+      "sourceAddress": "00e0a6c0",
+      "bytes": "db0f4940",
+      "dataType": "float32",
+      "purpose": "00829600 arm layout half angle",
+      "floats": [
+        3.1415927410125732
+      ]
+    },
+    "roadArmFullAngle": {
+      "sourceAddress": "00e0a6c4",
+      "bytes": "db0fc940",
+      "dataType": "float32",
+      "purpose": "00829600 arm layout full angle",
+      "floats": [
+        6.2831854820251465
+      ]
+    },
+    "roadOrientedFullAngle": {
+      "sourceAddress": "00decbc0",
+      "bytes": "db0fc940",
+      "dataType": "float32",
+      "purpose": "0051e110 oriented angle full period",
+      "floats": [
+        6.2831854820251465
+      ]
+    },
+    "roadDistanceHalfAngle": {
+      "sourceAddress": "00decbbc",
+      "bytes": "db0f4940",
+      "dataType": "float32",
+      "purpose": "0051d2f0 angle distance half period",
+      "floats": [
+        3.1415927410125732
+      ]
+    },
+    "roadNodeMissingMetadataIndex": {
+      "sourceAddress": "00dfeb44",
+      "bytes": "ffffffff",
+      "dataType": "int32",
+      "purpose": "006ce5e0 missing arm metadata index",
+      "int32": [
+        -1
+      ]
+    },
+    "roadNodeMissingMetadataGeneration": {
+      "sourceAddress": "00dfeb48",
+      "bytes": "ffffffff",
+      "dataType": "int32",
+      "purpose": "006ce5e0 missing arm metadata generation",
+      "int32": [
+        -1
+      ]
+    },
+    "roadNodeTurnAngle": {
+      "sourceAddress": "00dfeb4c",
+      "bytes": "db0f493f",
+      "dataType": "float32",
+      "purpose": "006ca0d0 junction turn classification threshold",
+      "floats": [
+        0.7853981852531433
+      ]
+    }
+  },
+  "values": {
+    "roadArmQuarterAngle": 1.5707963705062866,
+    "roadArmHalfAngle": 3.1415927410125732,
+    "roadArmFullAngle": 6.2831854820251465,
+    "roadOrientedFullAngle": 6.2831854820251465,
+    "roadDistanceHalfAngle": 3.1415927410125732,
+    "roadNodeMissingMetadataIndex": -1,
+    "roadNodeMissingMetadataGeneration": -1,
+    "roadNodeTurnAngle": 0.7853981852531433
+  }
+}

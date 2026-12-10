@@ -7,6 +7,7 @@ import { City } from "../src/simulation.js";
 import { WebSocketServer } from "ws";
 import { HeightField, bootstrapRoads,indexAuthoredRoadCurves } from "../src/terrain.js";
 import { encodeSnapshot } from "./snapshots.js";
+import {readCitySaveBody,validateCitySave} from './city-save-body.js';
 import {loadNativeCityMaps} from '../src/native-city-maps.js';
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -159,7 +160,7 @@ export async function createRegionServer({
         res.setHeader('Access-Control-Allow-Origin',pagesOrigin);
         res.setHeader('Vary','Origin');
         if(req.method==='OPTIONS'){
-          res.writeHead(204,{'Access-Control-Allow-Methods':'GET, POST','Access-Control-Allow-Headers':'Content-Type, Authorization, X-SimCity-Region-Templates','Access-Control-Max-Age':'3600'});return res.end();
+          res.writeHead(204,{'Access-Control-Allow-Methods':'GET, POST','Access-Control-Allow-Headers':'Content-Type, Content-Encoding, Authorization, X-SimCity-Region-Templates','Access-Control-Max-Age':'3600'});return res.end();
         }
       }
       if (!path.startsWith("/api/")) {
@@ -256,7 +257,7 @@ export async function createRegionServer({
             ),
         );
       const match = path.match(
-        /^\/api\/regions\/([a-z0-9-]+)\/cities\/(\d+)(?:\/(claim|commands|reset|permissions))?$/,
+        /^\/api\/regions\/([a-z0-9-]+)\/cities\/(\d+)(?:\/(claim|commands|save|reset|permissions))?$/,
       );
       if (!match) return send(res, 404, { error: "not_found" });
       const [, regionId, uidString, action] = match,
@@ -297,6 +298,15 @@ export async function createRegionServer({
           });
         }
         return send(res, 200, result);
+      }
+      if(action==='save'){
+        const checkpoint=await readCitySaveBody(req);
+        if(!Number.isSafeInteger(checkpoint?.revision)||checkpoint.revision<0)throw Error('invalid_command');
+        const result=store.edit(regionId,uid,session.guest,checkpoint.revision,checkpoint.id,state=>({
+          state:validateCitySave(state,checkpoint.state,next=>makeCity(next,uid,regionId)),result:{ok:true},
+        }));
+        if(result.ok)notify({type:'city_changed',region:regionId,uid,revision:result.revision});
+        return send(res,200,result);
       }
       if (!["commands","reset","permissions"].includes(action)) return send(res, 404, { error: "not_found" });
       let body = "";
@@ -450,6 +460,7 @@ export async function createRegionServer({
         });
       return send(res, 200, result);
     } catch (error) {
+      if([400,413,415].includes(error.status))return send(res,error.status,{error:error.message});
       if (error.code === "ENOENT")
         return send(res, 404, { error: "not_found" });
       if (error instanceof SyntaxError || error.message === "invalid_command")

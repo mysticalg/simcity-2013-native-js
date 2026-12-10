@@ -1,0 +1,21 @@
+// Named original runtime constants; see assets/traffic/city-transport-runtime.json.
+export const nativeCityTransportRuntimeSource=Object.freeze({"sourceExecutableSha256":"4e5f136a7bf58a52c4b97ed9c9a615a118d4a696e13aa8caa6a0a51fd4516d35","sourceCodeSha256":"d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39","sourceReceiptSha256":"2aa8dbd59624485189df670411239ef9c30c54b79706847e66ca6df0dcf29c02","capturedUTC":"2026-12-10T16:53:09.396085+00:00"});
+export const unitNormalizedInitialPosition=Object.freeze([0.0,0.0]);
+export const coreTargetInitialPosition=Object.freeze([0.0,0.0,0.0]);
+export const pedestrianStopProbability=0.10000000149011612;
+export const pedestrianLateralJitterScale=0.30000001192092896;
+export const roadNodeFrameCandidate0=Object.freeze([1.0,0.0,0.0]);
+export const roadNodeFrameCandidate1=Object.freeze([0.0,1.0,0.0]);
+export const roadNodeFrameCandidate2=Object.freeze([0.0,0.0,1.0]);
+export const roadNodeFrameFallbackNormal=0.5773502588272095;
+export const roadNodeFrameFallbackReferenceXZ=0.40824830532073975;
+export const roadNodeFrameFallbackReferenceY=0.8164966106414795;
+export const roadNodeDefaultAngle=1.5707963705062866;
+export const roadNodeHalfAngle=3.1415927410125732;
+export const roadNodeAnglePeriod=6.2831854820251465;
+export const roadNodeEmptyCurve=Object.freeze([0.0,0.0,0.0,0.0]);
+export const roadNodeCornerEmptyCurve=Object.freeze([0.0,0.0,0.0,0.0]);
+export const roadNodeCornerRotationAxis=Object.freeze([0.0,0.0,1.0]);
+export const roadNodeCornerReferenceVector=Object.freeze([0.0,1.0,0.0]);
+export const roadNodeLaneAngleThreshold=1.5707963705062866;
+export const roadNodeLaneHalfPeriod=3.1415927410125732;

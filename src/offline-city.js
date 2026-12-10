@@ -1,5 +1,6 @@
 // Browser recovery belongs to the same authenticated shared city and revision.
-// No cached state is accepted as a replacement for the server's command replay.
+// Native live-frame checkpoints retain exact actor/RNG/resource state; the
+// server validates those at the same revision instead of replaying coarse time.
 export class RegionCache {
   constructor(storage,namespace,identity){this.storage=storage;this.namespace=namespace;this.identity=identity;this.generations=new Map();}
   key(kind,region='',uid=''){if(!this.identity)throw Error('No verified city identity');return `simcity-recovery-v1:${this.namespace}:${this.identity}:${kind}:${region}:${uid}`;}

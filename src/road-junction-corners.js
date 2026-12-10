@@ -45,14 +45,18 @@ function fallbackLineIntersection(a,b,c,d){
   const t=div(sub(mul(wy,sx),mul(wx,sy)),det);
   return {kind:1,first:[add(a[0],mul(rx,t)),add(mul(ry,t),a[1])],second:null};
 }
-export function nativeJunctionCorners({center,angles,chains,widths},{angleConstants,emptyCurveRow,rotationAxis,referenceVector,trailingCurve,withLimits=true,repairKnownDefects=true}={}){
+export function nativeJunctionCorners({center,angles,chains,widths},{angleConstants,emptyCurveRow,rotationAxis,referenceVector,trailingCurve,trailingCurvePresent,withLimits=true,repairKnownDefects=true}={}){
   const n=angles?.length;
-  if(!vec(center)||!Number.isInteger(n)||n>4||!Array.isArray(angles)||!angles.every(finite)||!Array.isArray(chains)||chains.length!==n||chains.some(c=>!Array.isArray(c)||c.length!==4||!c.every(validCurve))||!Array.isArray(widths)||widths.length!==n||!widths.every(finite)||!Array.isArray(emptyCurveRow)||emptyCurveRow.length!==4||!emptyCurveRow.every(finite)||![rotationAxis,referenceVector].every(vec)||!validCurve(trailingCurve)||typeof withLimits!=='boolean'||typeof repairKnownDefects!=='boolean')throw Error('Invalid native junction corner inputs');
+  if(!vec(center)||!Number.isInteger(n)||n>4||!Array.isArray(angles)||!angles.every(finite)||!Array.isArray(chains)||chains.length!==n||chains.some(c=>!Array.isArray(c)||c.length!==4||!c.every(validCurve))||!Array.isArray(widths)||widths.length!==n||!widths.every(finite)||!Array.isArray(emptyCurveRow)||emptyCurveRow.length!==4||!emptyCurveRow.every(finite)||![rotationAxis,referenceVector].every(vec)||(trailingCurvePresent===undefined?!validCurve(trailingCurve):typeof trailingCurvePresent!=='boolean')||typeof withLimits!=='boolean'||typeof repairKnownDefects!=='boolean')throw Error('Invalid native junction corner inputs');
   if(!angleConstants||!['quarterTurn','halfTurn','fullTurn','anglePi','orientedFullTurn'].every(k=>finite(angleConstants[k])&&f(angleConstants[k])>0))throw Error('Missing native corner angle constants');
-  center=center.map(f);angles=angles.map(f);widths=widths.map(f);chains=chains.map(c=>c.map(rounded));emptyCurveRow=emptyCurveRow.map(f);rotationAxis=rotationAxis.map(f);referenceVector=referenceVector.map(f);trailingCurve=rounded(trailingCurve);
+  center=center.map(f);angles=angles.map(f);widths=widths.map(f);chains=chains.map(c=>c.map(rounded));emptyCurveRow=emptyCurveRow.map(f);rotationAxis=rotationAxis.map(f);referenceVector=referenceVector.map(f);if(trailingCurvePresent===undefined)trailingCurve=rounded(trailingCurve);
   const c=Object.fromEntries(['quarterTurn','halfTurn','fullTurn','anglePi','orientedFullTurn'].map(k=>[k,f(angleConstants[k])])),points=[],limits=withLimits?widths.map(width=>({width,first:null,second:null})):null;
   const curveAt=(slot,piece)=>piece===4?(slot+1<n?chains[slot+1][0]:trailingCurve):chains[slot][piece];
   const empty=curve=>curve.every((p,i)=>p.every(v=>v===emptyCurveRow[i]));
+  // Piece four only tests the next curve's presence; its geometry is the
+  // constructed extension below. An owner may prove that predicate directly
+  // when native trailing storage contains exception-state words, not a cubic.
+  const emptyAt=(slot,piece)=>piece===4&&slot+1===n&&trailingCurvePresent!==undefined?!trailingCurvePresent:empty(curveAt(slot,piece));
   const store=(i,j,a,b)=>{if(limits){limits[i].first=a;limits[j].second=b;}};
   const extension=(slot,other)=>{
     const curve=chains[slot][0],start=curve[0],d=curve[1].map((v,i)=>mul(sub(v,start[i]),3)),scale=div(1,f(Math.sqrt(add(add(add(mul(d[2],d[2]),mul(d[1],d[1])),mul(d[0],d[0])),f(1e-8))))),distance=mul(widths[other],3);
@@ -65,9 +69,9 @@ export function nativeJunctionCorners({center,angles,chains,widths},{angleConsta
     // floats while bounding preparation to five curves per side per corner.
     const offsetFor=(side,piece,curve)=>{const cache=prepared[side];if(!cache.has(piece))cache.set(piece,offsetNativeZoningCurve(curve,mul(widths[side===0?i:j],side===0?-.5:.5)));return cache.get(piece);};
     for(let first=0;first<=4&&!found;first++){
-      if(empty(curveAt(i,first)))continue;
+      if(emptyAt(i,first))continue;
       for(let second=0;second<=4&&!found;second++){
-        if(empty(curveAt(j,second)))continue;
+        if(emptyAt(j,second))continue;
         const a=first===4?extensions[0]:chains[i][first],b=second===4?extensions[1]:chains[j][second],distance=mul(widths[i],-.5),left=offsetFor(0,first,a),right=offsetFor(1,second,b);
         // Empty virtual slots can produce a zero-length extension. Source
         // offset arithmetic becomes nonfinite; omit that pair and retain the

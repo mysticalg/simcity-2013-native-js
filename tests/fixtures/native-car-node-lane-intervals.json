@@ -1,0 +1,1925 @@
+{
+  "format": 1,
+  "routines": [
+    "006ce5e0",
+    "00723640",
+    "006c79b0",
+    "006c93f0",
+    "006c64c0",
+    "006c7880",
+    "006c6b60",
+    "006c55b0",
+    "006264b0",
+    "00624d40"
+  ],
+  "sourceExecutableSha256": "4e5f136a7bf58a52c4b97ed9c9a615a118d4a696e13aa8caa6a0a51fd4516d35",
+  "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+  "scope": "Complete original junction geometry and complete original public lane update, including native presence/boundary/angle getters and original cubic projection. Explicit preallocated storage, registered widths, Bool property getter, empty contexts, shared-map lookup and host math; path/side pre-effects supplied. No fake full-lane node bounds or substituted projection.",
+  "options": {
+    "angleConstants": {
+      "quarterTurn": 1.5707963705062866,
+      "halfTurn": 3.1415927410125732,
+      "fullTurn": 6.2831854820251465,
+      "anglePi": 3.1415927410125732,
+      "orientedFullTurn": 6.2831854820251465
+    },
+    "nodeAnglePeriod": 6.2831854820251465,
+    "frameCandidates": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "frameFallbackNormal": 0.5773502588272095,
+    "frameFallbackReferenceX": 0.40824830532073975,
+    "frameFallbackReferenceY": 0.8164966106414795,
+    "emptyCurveRow": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cornerEmptyCurveRow": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cornerRotationAxis": [
+      0,
+      0,
+      1
+    ],
+    "cornerReferenceVector": [
+      0,
+      1,
+      0
+    ],
+    "trailingCurve": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "quarterAngle": 1.5707963705062866,
+    "halfAngle": 3.1415927410125732,
+    "anglePeriod": 6.2831854820251465,
+    "metadataSentinel": [
+      -1,
+      -1
+    ]
+  },
+  "cases": [
+    {
+      "node": {
+        "center": [
+          13,
+          -27,
+          19
+        ],
+        "arms": [
+          {
+            "tangent": [
+              100.0,
+              0.0,
+              -5.0
+            ],
+            "width": 3,
+            "offset": 9,
+            "definitionWidth": 24,
+            "reverse": false
+          },
+          {
+            "tangent": [
+              -100.0,
+              1.2246467572939613e-14,
+              -5.0
+            ],
+            "width": 4,
+            "offset": 10,
+            "definitionWidth": 28,
+            "reverse": false
+          }
+        ]
+      },
+      "oneSided": false,
+      "style": {
+        "laneCount": 1,
+        "width": 3.200000047683716,
+        "offset": 0.5
+      },
+      "expected": {
+        "minimum": [
+          0.12967579066753387,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "oppositeMinimum": [
+          0.12967579066753387,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "oppositeMaximum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "node": {
+        "center": [
+          13,
+          -27,
+          19
+        ],
+        "arms": [
+          {
+            "tangent": [
+              98.55847930908203,
+              16.918235778808594,
+              0.0
+            ],
+            "width": 3,
+            "offset": 9,
+            "definitionWidth": 24,
+            "reverse": true
+          },
+          {
+            "tangent": [
+              -98.55847930908203,
+              -16.918235778808594,
+              0.0
+            ],
+            "width": 4,
+            "offset": 10,
+            "definitionWidth": 28,
+            "reverse": true
+          }
+        ]
+      },
+      "oneSided": false,
+      "style": {
+        "laneCount": 2,
+        "width": 3.200000047683716,
+        "offset": 0.5
+      },
+      "expected": {
+        "minimum": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          0.8704081773757935,
+          0.8705126047134399,
+          1.0,
+          1.0
+        ],
+        "oppositeMinimum": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "oppositeMaximum": [
+          0.8702709674835205,
+          0.8701664805412292,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "node": {
+        "center": [
+          13,
+          -27,
+          19
+        ],
+        "arms": [
+          {
+            "tangent": [
+              94.27546691894531,
+              33.34870910644531,
+              5.0
+            ],
+            "width": 3,
+            "offset": 9,
+            "definitionWidth": 24,
+            "reverse": false
+          },
+          {
+            "tangent": [
+              -94.27546691894531,
+              -33.34870910644531,
+              5.0
+            ],
+            "width": 4,
+            "offset": 10,
+            "definitionWidth": 28,
+            "reverse": false
+          }
+        ]
+      },
+      "oneSided": true,
+      "style": {
+        "laneCount": 3,
+        "width": 3.200000047683716,
+        "offset": 0.5
+      },
+      "expected": {
+        "minimum": [
+          0.12918606400489807,
+          0.12898343801498413,
+          0.12878082692623138,
+          0.0
+        ],
+        "maximum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "oppositeMinimum": [
+          0.1296546757221222,
+          0.12985727190971375,
+          0.13005991280078888,
+          0.0
+        ],
+        "oppositeMaximum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "node": {
+        "center": [
+          13,
+          -27,
+          19
+        ],
+        "arms": [
+          {
+            "tangent": [
+              87.27445220947266,
+              48.817726135253906,
+              -5.0
+            ],
+            "width": 3,
+            "offset": 9,
+            "definitionWidth": 24,
+            "reverse": true
+          },
+          {
+            "tangent": [
+              -87.27445220947266,
+              -48.817726135253906,
+              -5.0
+            ],
+            "width": 4,
+            "offset": 10,
+            "definitionWidth": 28,
+            "reverse": true
+          }
+        ]
+      },
+      "oneSided": true,
+      "style": {
+        "laneCount": 4,
+        "width": 3.200000047683716,
+        "offset": 0.5
+      },
+      "expected": {
+        "minimum": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          0.8703558444976807,
+          0.8703110218048096,
+          0.8702662587165833,
+          0.8702213764190674
+        ],
+        "oppositeMinimum": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "oppositeMaximum": [
+          0.8704594373703003,
+          0.8705042600631714,
+          0.8705491423606873,
+          0.8705939054489136
+        ]
+      }
+    },
+    {
+      "node": {
+        "center": [
+          13,
+          -27,
+          19
+        ],
+        "arms": [
+          {
+            "tangent": [
+              77.75727081298828,
+              62.879302978515625,
+              0.0
+            ],
+            "width": 3,
+            "offset": 9,
+            "definitionWidth": 24,
+            "reverse": false
+          },
+          {
+            "tangent": [
+              -77.75727081298828,
+              -62.879302978515625,
+              0.0
+            ],
+            "width": 4,
+            "offset": 10,
+            "definitionWidth": 28,
+            "reverse": false
+          }
+        ]
+      },
+      "oneSided": false,
+      "style": {
+        "laneCount": 1,
+        "width": 3.200000047683716,
+        "offset": 0.5
+      },
+      "expected": {
+        "minimum": [
+          0.12904997169971466,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "oppositeMinimum": [
+          0.12936906516551971,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "oppositeMaximum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "node": {
+        "center": [
+          13,
+          -27,
+          19
+        ],
+        "arms": [
+          {
+            "tangent": [
+              65.9983139038086,
+              75.12804412841797,
+              5.0
+            ],
+            "width": 3,
+            "offset": 9,
+            "definitionWidth": 24,
+            "reverse": true
+          },
+          {
+            "tangent": [
+              -65.9983139038086,
+              -75.12804412841797,
+              5.0
+            ],
+            "width": 4,
+            "offset": 10,
+            "definitionWidth": 28,
+            "reverse": true
+          }
+        ]
+      },
+      "oneSided": false,
+      "style": {
+        "laneCount": 2,
+        "width": 3.200000047683716,
+        "offset": 0.5
+      },
+      "expected": {
+        "minimum": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          0.8691983819007874,
+          0.8688666820526123,
+          1.0,
+          1.0
+        ],
+        "oppositeMinimum": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "oppositeMaximum": [
+          0.8696336150169373,
+          0.8699654340744019,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "node": {
+        "center": [
+          13,
+          -27,
+          19
+        ],
+        "arms": [
+          {
+            "tangent": [
+              52.33659362792969,
+              85.21080017089844,
+              -5.0
+            ],
+            "width": 3,
+            "offset": 9,
+            "definitionWidth": 24,
+            "reverse": false
+          },
+          {
+            "tangent": [
+              -52.33659362792969,
+              -85.21080017089844,
+              -5.0
+            ],
+            "width": 4,
+            "offset": 10,
+            "definitionWidth": 28,
+            "reverse": false
+          }
+        ]
+      },
+      "oneSided": true,
+      "style": {
+        "laneCount": 3,
+        "width": 3.200000047683716,
+        "offset": 0.5
+      },
+      "expected": {
+        "minimum": [
+          0.12950517237186432,
+          0.12956729531288147,
+          0.12962937355041504,
+          0.0
+        ],
+        "maximum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "oppositeMinimum": [
+          0.12936155498027802,
+          0.12929943203926086,
+          0.1292373538017273,
+          0.0
+        ],
+        "oppositeMaximum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "node": {
+        "center": [
+          13,
+          -27,
+          19
+        ],
+        "arms": [
+          {
+            "tangent": [
+              37.16598892211914,
+              92.83689880371094,
+              0.0
+            ],
+            "width": 3,
+            "offset": 9,
+            "definitionWidth": 24,
+            "reverse": true
+          },
+          {
+            "tangent": [
+              -37.16598892211914,
+              -92.83689880371094,
+              0.0
+            ],
+            "width": 4,
+            "offset": 10,
+            "definitionWidth": 28,
+            "reverse": true
+          }
+        ]
+      },
+      "oneSided": true,
+      "style": {
+        "laneCount": 4,
+        "width": 3.200000047683716,
+        "offset": 0.5
+      },
+      "expected": {
+        "minimum": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          0.8699416518211365,
+          0.8698912262916565,
+          0.8698407411575317,
+          0.869790256023407
+        ],
+        "oppositeMinimum": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "oppositeMaximum": [
+          0.8700584173202515,
+          0.8701089024543762,
+          0.8701593279838562,
+          0.8702097535133362
+        ]
+      }
+    },
+    {
+      "node": {
+        "center": [
+          13,
+          -27,
+          19
+        ],
+        "arms": [
+          {
+            "tangent": [
+              100.0,
+              0.0,
+              -5.0
+            ],
+            "width": 3,
+            "offset": 9,
+            "definitionWidth": 24,
+            "reverse": false
+          },
+          {
+            "tangent": [
+              -50.0,
+              86.6025390625,
+              -5.0
+            ],
+            "width": 4,
+            "offset": 10,
+            "definitionWidth": 28,
+            "reverse": false
+          },
+          {
+            "tangent": [
+              -50.0,
+              -86.6025390625,
+              -5.0
+            ],
+            "width": 5,
+            "offset": 11,
+            "definitionWidth": 32,
+            "reverse": false
+          }
+        ]
+      },
+      "oneSided": false,
+      "style": {
+        "laneCount": 1,
+        "width": 3.200000047683716,
+        "offset": 0.5
+      },
+      "expected": {
+        "minimum": [
+          0.18680517375469208,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "oppositeMinimum": [
+          0.1626809984445572,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "oppositeMaximum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "node": {
+        "center": [
+          13,
+          -27,
+          19
+        ],
+        "arms": [
+          {
+            "tangent": [
+              98.55847930908203,
+              16.918235778808594,
+              0.0
+            ],
+            "width": 3,
+            "offset": 9,
+            "definitionWidth": 24,
+            "reverse": true
+          },
+          {
+            "tangent": [
+              -63.93085861206055,
+              76.89502716064453,
+              0.0
+            ],
+            "width": 4,
+            "offset": 10,
+            "definitionWidth": 28,
+            "reverse": true
+          },
+          {
+            "tangent": [
+              -34.62761688232422,
+              -93.81326293945312,
+              0.0
+            ],
+            "width": 5,
+            "offset": 11,
+            "definitionWidth": 32,
+            "reverse": true
+          }
+        ]
+      },
+      "oneSided": false,
+      "style": {
+        "laneCount": 2,
+        "width": 3.200000047683716,
+        "offset": 0.5
+      },
+      "expected": {
+        "minimum": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          0.8415362238883972,
+          0.860069990158081,
+          1.0,
+          1.0
+        ],
+        "oppositeMinimum": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "oppositeMaximum": [
+          0.8172106146812439,
+          0.7986767888069153,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "node": {
+        "center": [
+          13,
+          -27,
+          19
+        ],
+        "arms": [
+          {
+            "tangent": [
+              94.27546691894531,
+              33.34870910644531,
+              5.0
+            ],
+            "width": 3,
+            "offset": 9,
+            "definitionWidth": 24,
+            "reverse": false
+          },
+          {
+            "tangent": [
+              -76.01856231689453,
+              64.97059631347656,
+              5.0
+            ],
+            "width": 4,
+            "offset": 10,
+            "definitionWidth": 28,
+            "reverse": false
+          },
+          {
+            "tangent": [
+              -18.25690460205078,
+              -98.31930541992188,
+              5.0
+            ],
+            "width": 5,
+            "offset": 11,
+            "definitionWidth": 32,
+            "reverse": false
+          }
+        ]
+      },
+      "oneSided": true,
+      "style": {
+        "laneCount": 3,
+        "width": 3.200000047683716,
+        "offset": 0.5
+      },
+      "expected": {
+        "minimum": [
+          0.20770131051540375,
+          0.18941453099250793,
+          0.17112770676612854,
+          0.0
+        ],
+        "maximum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "oppositeMinimum": [
+          0.24998952448368073,
+          0.26827630400657654,
+          0.28656309843063354,
+          0.0
+        ],
+        "oppositeMaximum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "node": {
+        "center": [
+          13,
+          -27,
+          19
+        ],
+        "arms": [
+          {
+            "tangent": [
+              87.27445220947266,
+              48.817726135253906,
+              -5.0
+            ],
+            "width": 3,
+            "offset": 9,
+            "definitionWidth": 24,
+            "reverse": true
+          },
+          {
+            "tangent": [
+              -85.91461181640625,
+              51.173030853271484,
+              -5.0
+            ],
+            "width": 4,
+            "offset": 10,
+            "definitionWidth": 28,
+            "reverse": true
+          },
+          {
+            "tangent": [
+              -1.3598356246948242,
+              -99.99075317382812,
+              -5.0
+            ],
+            "width": 5,
+            "offset": 11,
+            "definitionWidth": 32,
+            "reverse": true
+          }
+        ]
+      },
+      "oneSided": true,
+      "style": {
+        "laneCount": 4,
+        "width": 3.200000047683716,
+        "offset": 0.5
+      },
+      "expected": {
+        "minimum": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          0.7975882887840271,
+          0.81528240442276,
+          0.8329764604568481,
+          0.850670576095581
+        ],
+        "oppositeMinimum": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "oppositeMaximum": [
+          0.7566707730293274,
+          0.7389766573905945,
+          0.7212826013565063,
+          0.7035884857177734
+        ]
+      }
+    },
+    {
+      "node": {
+        "center": [
+          13,
+          -27,
+          19
+        ],
+        "arms": [
+          {
+            "tangent": [
+              77.75727081298828,
+              62.879302978515625,
+              0.0
+            ],
+            "width": 3,
+            "offset": 9,
+            "definitionWidth": 24,
+            "reverse": false
+          },
+          {
+            "tangent": [
+              -93.33370971679688,
+              35.90011978149414,
+              0.0
+            ],
+            "width": 4,
+            "offset": 10,
+            "definitionWidth": 28,
+            "reverse": false
+          },
+          {
+            "tangent": [
+              15.576436996459961,
+              -98.77942657470703,
+              0.0
+            ],
+            "width": 5,
+            "offset": 11,
+            "definitionWidth": 32,
+            "reverse": false
+          }
+        ]
+      },
+      "oneSided": false,
+      "style": {
+        "laneCount": 1,
+        "width": 3.200000047683716,
+        "offset": 0.5
+      },
+      "expected": {
+        "minimum": [
+          0.1873447597026825,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "oppositeMinimum": [
+          0.1631702035665512,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "oppositeMaximum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "node": {
+        "center": [
+          13,
+          -27,
+          19
+        ],
+        "arms": [
+          {
+            "tangent": [
+              65.9983139038086,
+              75.12804412841797,
+              5.0
+            ],
+            "width": 3,
+            "offset": 9,
+            "definitionWidth": 24,
+            "reverse": true
+          },
+          {
+            "tangent": [
+              -98.06195068359375,
+              19.59219741821289,
+              5.0
+            ],
+            "width": 4,
+            "offset": 10,
+            "definitionWidth": 28,
+            "reverse": true
+          },
+          {
+            "tangent": [
+              32.06363296508789,
+              -94.7202377319336,
+              5.0
+            ],
+            "width": 5,
+            "offset": 11,
+            "definitionWidth": 32,
+            "reverse": true
+          }
+        ]
+      },
+      "oneSided": false,
+      "style": {
+        "laneCount": 2,
+        "width": 3.200000047683716,
+        "offset": 0.5
+      },
+      "expected": {
+        "minimum": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          0.8968546390533447,
+          0.9003890752792358,
+          1.0,
+          1.0
+        ],
+        "oppositeMinimum": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "oppositeMaximum": [
+          0.8922157287597656,
+          0.8886813521385193,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "node": {
+        "center": [
+          13,
+          -27,
+          19
+        ],
+        "arms": [
+          {
+            "tangent": [
+              52.33659362792969,
+              85.21080017089844,
+              -5.0
+            ],
+            "width": 3,
+            "offset": 9,
+            "definitionWidth": 24,
+            "reverse": false
+          },
+          {
+            "tangent": [
+              -99.96302032470703,
+              2.7194197177886963,
+              -5.0
+            ],
+            "width": 4,
+            "offset": 10,
+            "definitionWidth": 28,
+            "reverse": false
+          },
+          {
+            "tangent": [
+              47.62642288208008,
+              -87.93022155761719,
+              -5.0
+            ],
+            "width": 5,
+            "offset": 11,
+            "definitionWidth": 32,
+            "reverse": false
+          }
+        ]
+      },
+      "oneSided": true,
+      "style": {
+        "laneCount": 3,
+        "width": 3.200000047683716,
+        "offset": 0.5
+      },
+      "expected": {
+        "minimum": [
+          0.11109092831611633,
+          0.10756517201662064,
+          0.10403941571712494,
+          0.0
+        ],
+        "maximum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "oppositeMinimum": [
+          0.11924419552087784,
+          0.12276996672153473,
+          0.12629571557044983,
+          0.0
+        ],
+        "oppositeMaximum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "node": {
+        "center": [
+          13,
+          -27,
+          19
+        ],
+        "arms": [
+          {
+            "tangent": [
+              37.16598892211914,
+              92.83689880371094,
+              0.0
+            ],
+            "width": 3,
+            "offset": 9,
+            "definitionWidth": 24,
+            "reverse": true
+          },
+          {
+            "tangent": [
+              -98.98210144042969,
+              -14.231759071350098,
+              0.0
+            ],
+            "width": 4,
+            "offset": 10,
+            "definitionWidth": 28,
+            "reverse": true
+          },
+          {
+            "tangent": [
+              61.81611633300781,
+              -78.60514068603516,
+              0.0
+            ],
+            "width": 5,
+            "offset": 11,
+            "definitionWidth": 32,
+            "reverse": true
+          }
+        ]
+      },
+      "oneSided": true,
+      "style": {
+        "laneCount": 4,
+        "width": 3.200000047683716,
+        "offset": 0.5
+      },
+      "expected": {
+        "minimum": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          0.8627740144729614,
+          0.8439643383026123,
+          0.8251546621322632,
+          0.8063450455665588
+        ],
+        "oppositeMinimum": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "oppositeMaximum": [
+          0.9062713980674744,
+          0.9250809550285339,
+          0.9438907504081726,
+          0.962700366973877
+        ]
+      }
+    },
+    {
+      "node": {
+        "center": [
+          13,
+          -27,
+          19
+        ],
+        "arms": [
+          {
+            "tangent": [
+              100.0,
+              0.0,
+              -5.0
+            ],
+            "width": 3,
+            "offset": 9,
+            "definitionWidth": 24,
+            "reverse": false
+          },
+          {
+            "tangent": [
+              6.1232337864698064e-15,
+              100.0,
+              -5.0
+            ],
+            "width": 4,
+            "offset": 10,
+            "definitionWidth": 28,
+            "reverse": false
+          },
+          {
+            "tangent": [
+              -100.0,
+              1.2246467572939613e-14,
+              -5.0
+            ],
+            "width": 5,
+            "offset": 11,
+            "definitionWidth": 32,
+            "reverse": false
+          },
+          {
+            "tangent": [
+              -1.8369701782925893e-14,
+              -100.0,
+              -5.0
+            ],
+            "width": 6,
+            "offset": 12,
+            "definitionWidth": 36,
+            "reverse": false
+          }
+        ]
+      },
+      "oneSided": false,
+      "style": {
+        "laneCount": 1,
+        "width": 3.200000047683716,
+        "offset": 0.5
+      },
+      "expected": {
+        "minimum": [
+          0.15352584421634674,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "oppositeMinimum": [
+          0.1604219675064087,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "oppositeMaximum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "node": {
+        "center": [
+          13,
+          -27,
+          19
+        ],
+        "arms": [
+          {
+            "tangent": [
+              98.55847930908203,
+              16.918235778808594,
+              0.0
+            ],
+            "width": 3,
+            "offset": 9,
+            "definitionWidth": 24,
+            "reverse": true
+          },
+          {
+            "tangent": [
+              -16.918235778808594,
+              98.55847930908203,
+              0.0
+            ],
+            "width": 4,
+            "offset": 10,
+            "definitionWidth": 28,
+            "reverse": true
+          },
+          {
+            "tangent": [
+              -98.55847930908203,
+              -16.918235778808594,
+              0.0
+            ],
+            "width": 5,
+            "offset": 11,
+            "definitionWidth": 32,
+            "reverse": true
+          },
+          {
+            "tangent": [
+              16.918235778808594,
+              -98.55847930908203,
+              0.0
+            ],
+            "width": 6,
+            "offset": 12,
+            "definitionWidth": 36,
+            "reverse": true
+          }
+        ]
+      },
+      "oneSided": false,
+      "style": {
+        "laneCount": 2,
+        "width": 3.200000047683716,
+        "offset": 0.5
+      },
+      "expected": {
+        "minimum": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          0.8408163785934448,
+          0.8460755944252014,
+          1.0,
+          1.0
+        ],
+        "oppositeMinimum": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "oppositeMaximum": [
+          0.8339135646820068,
+          0.828654408454895,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "node": {
+        "center": [
+          13,
+          -27,
+          19
+        ],
+        "arms": [
+          {
+            "tangent": [
+              94.27546691894531,
+              33.34870910644531,
+              5.0
+            ],
+            "width": 3,
+            "offset": 9,
+            "definitionWidth": 24,
+            "reverse": false
+          },
+          {
+            "tangent": [
+              -33.34870910644531,
+              94.27546691894531,
+              5.0
+            ],
+            "width": 4,
+            "offset": 10,
+            "definitionWidth": 28,
+            "reverse": false
+          },
+          {
+            "tangent": [
+              -94.27546691894531,
+              -33.34870910644531,
+              5.0
+            ],
+            "width": 5,
+            "offset": 11,
+            "definitionWidth": 32,
+            "reverse": false
+          },
+          {
+            "tangent": [
+              33.34870910644531,
+              -94.27546691894531,
+              5.0
+            ],
+            "width": 6,
+            "offset": 12,
+            "definitionWidth": 36,
+            "reverse": false
+          }
+        ]
+      },
+      "oneSided": true,
+      "style": {
+        "laneCount": 3,
+        "width": 3.200000047683716,
+        "offset": 0.5
+      },
+      "expected": {
+        "minimum": [
+          0.1734839230775833,
+          0.168236643075943,
+          0.16298936307430267,
+          0.0
+        ],
+        "maximum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "oppositeMinimum": [
+          0.1856183111667633,
+          0.19086559116840363,
+          0.19611287117004395,
+          0.0
+        ],
+        "oppositeMaximum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "node": {
+        "center": [
+          13,
+          -27,
+          19
+        ],
+        "arms": [
+          {
+            "tangent": [
+              87.27445220947266,
+              48.817726135253906,
+              -5.0
+            ],
+            "width": 3,
+            "offset": 9,
+            "definitionWidth": 24,
+            "reverse": true
+          },
+          {
+            "tangent": [
+              -48.817726135253906,
+              87.27445220947266,
+              -5.0
+            ],
+            "width": 4,
+            "offset": 10,
+            "definitionWidth": 28,
+            "reverse": true
+          },
+          {
+            "tangent": [
+              -87.27445220947266,
+              -48.817726135253906,
+              -5.0
+            ],
+            "width": 5,
+            "offset": 11,
+            "definitionWidth": 32,
+            "reverse": true
+          },
+          {
+            "tangent": [
+              48.817726135253906,
+              -87.27445220947266,
+              -5.0
+            ],
+            "width": 6,
+            "offset": 12,
+            "definitionWidth": 36,
+            "reverse": true
+          }
+        ]
+      },
+      "oneSided": true,
+      "style": {
+        "laneCount": 4,
+        "width": 3.200000047683716,
+        "offset": 0.5
+      },
+      "expected": {
+        "minimum": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          0.8265177011489868,
+          0.8317661881446838,
+          0.8370147943496704,
+          0.8422635793685913
+        ],
+        "oppositeMinimum": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "oppositeMaximum": [
+          0.8143801093101501,
+          0.8091314435005188,
+          0.8038829565048218,
+          0.7986342906951904
+        ]
+      }
+    },
+    {
+      "node": {
+        "center": [
+          13,
+          -27,
+          19
+        ],
+        "arms": [
+          {
+            "tangent": [
+              77.75727081298828,
+              62.879302978515625,
+              0.0
+            ],
+            "width": 3,
+            "offset": 9,
+            "definitionWidth": 24,
+            "reverse": false
+          },
+          {
+            "tangent": [
+              -62.879302978515625,
+              77.75727081298828,
+              0.0
+            ],
+            "width": 4,
+            "offset": 10,
+            "definitionWidth": 28,
+            "reverse": false
+          },
+          {
+            "tangent": [
+              -77.75727081298828,
+              -62.879302978515625,
+              0.0
+            ],
+            "width": 5,
+            "offset": 11,
+            "definitionWidth": 32,
+            "reverse": false
+          },
+          {
+            "tangent": [
+              62.879302978515625,
+              -77.75727081298828,
+              0.0
+            ],
+            "width": 6,
+            "offset": 12,
+            "definitionWidth": 36,
+            "reverse": false
+          }
+        ]
+      },
+      "oneSided": false,
+      "style": {
+        "laneCount": 1,
+        "width": 3.200000047683716,
+        "offset": 0.5
+      },
+      "expected": {
+        "minimum": [
+          0.15916165709495544,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "oppositeMinimum": [
+          0.16607055068016052,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "oppositeMaximum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "node": {
+        "center": [
+          13,
+          -27,
+          19
+        ],
+        "arms": [
+          {
+            "tangent": [
+              65.9983139038086,
+              75.12804412841797,
+              5.0
+            ],
+            "width": 3,
+            "offset": 9,
+            "definitionWidth": 24,
+            "reverse": true
+          },
+          {
+            "tangent": [
+              -75.12804412841797,
+              65.9983139038086,
+              5.0
+            ],
+            "width": 4,
+            "offset": 10,
+            "definitionWidth": 28,
+            "reverse": true
+          },
+          {
+            "tangent": [
+              -65.9983139038086,
+              -75.12804412841797,
+              5.0
+            ],
+            "width": 5,
+            "offset": 11,
+            "definitionWidth": 32,
+            "reverse": true
+          },
+          {
+            "tangent": [
+              75.12804412841797,
+              -65.9983139038086,
+              5.0
+            ],
+            "width": 6,
+            "offset": 12,
+            "definitionWidth": 36,
+            "reverse": true
+          }
+        ]
+      },
+      "oneSided": false,
+      "style": {
+        "laneCount": 2,
+        "width": 3.200000047683716,
+        "offset": 0.5
+      },
+      "expected": {
+        "minimum": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          0.8412274122238159,
+          0.8464773893356323,
+          1.0,
+          1.0
+        ],
+        "oppositeMinimum": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "oppositeMaximum": [
+          0.8343368172645569,
+          0.8290867805480957,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "node": {
+        "center": [
+          13,
+          -27,
+          19
+        ],
+        "arms": [
+          {
+            "tangent": [
+              52.33659362792969,
+              85.21080017089844,
+              -5.0
+            ],
+            "width": 3,
+            "offset": 9,
+            "definitionWidth": 24,
+            "reverse": false
+          },
+          {
+            "tangent": [
+              -85.21080017089844,
+              52.33659362792969,
+              -5.0
+            ],
+            "width": 4,
+            "offset": 10,
+            "definitionWidth": 28,
+            "reverse": false
+          },
+          {
+            "tangent": [
+              -52.33659362792969,
+              -85.21080017089844,
+              -5.0
+            ],
+            "width": 5,
+            "offset": 11,
+            "definitionWidth": 32,
+            "reverse": false
+          },
+          {
+            "tangent": [
+              85.21080017089844,
+              -52.33659362792969,
+              -5.0
+            ],
+            "width": 6,
+            "offset": 12,
+            "definitionWidth": 36,
+            "reverse": false
+          }
+        ]
+      },
+      "oneSided": true,
+      "style": {
+        "laneCount": 3,
+        "width": 3.200000047683716,
+        "offset": 0.5
+      },
+      "expected": {
+        "minimum": [
+          0.16374553740024567,
+          0.15007586777210236,
+          0.13640621304512024,
+          0.0
+        ],
+        "maximum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "oppositeMinimum": [
+          0.19535668194293976,
+          0.20902636647224426,
+          0.22269602119922638,
+          0.0
+        ],
+        "oppositeMaximum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "node": {
+        "center": [
+          13,
+          -27,
+          19
+        ],
+        "arms": [
+          {
+            "tangent": [
+              37.16598892211914,
+              92.83689880371094,
+              0.0
+            ],
+            "width": 3,
+            "offset": 9,
+            "definitionWidth": 24,
+            "reverse": true
+          },
+          {
+            "tangent": [
+              -92.83689880371094,
+              37.16598892211914,
+              0.0
+            ],
+            "width": 4,
+            "offset": 10,
+            "definitionWidth": 28,
+            "reverse": true
+          },
+          {
+            "tangent": [
+              -37.16598892211914,
+              -92.83689880371094,
+              0.0
+            ],
+            "width": 5,
+            "offset": 11,
+            "definitionWidth": 32,
+            "reverse": true
+          },
+          {
+            "tangent": [
+              92.83689880371094,
+              -37.16598892211914,
+              0.0
+            ],
+            "width": 6,
+            "offset": 12,
+            "definitionWidth": 36,
+            "reverse": true
+          }
+        ]
+      },
+      "oneSided": true,
+      "style": {
+        "laneCount": 4,
+        "width": 3.200000047683716,
+        "offset": 0.5
+      },
+      "expected": {
+        "minimum": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          0.8260858654975891,
+          0.8313491940498352,
+          0.8366124629974365,
+          0.8418758511543274
+        ],
+        "oppositeMinimum": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "oppositeMaximum": [
+          0.8139142394065857,
+          0.8086509108543396,
+          0.8033875823020935,
+          0.7981241941452026
+        ]
+      }
+    }
+  ]
+}

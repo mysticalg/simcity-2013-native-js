@@ -80,6 +80,6 @@ test('the actual node manager supplies no-node lane bounds and the original vehi
  assert.deepEqual(movement.laneIntervals,[{minimum:[0,0,0,0],maximum:[1,1,1,1]}]);
  const pose=world.primary[0].pose;
  configuration.routeGeometry.nodes.set(world.graph.paths[0].nodes[0],{});
- assert.throws(()=>nativeWorkerRoadMovement(world,configuration),/boundary projection/);
+ assert.throws(()=>nativeWorkerRoadMovement(world,configuration),/node-edge property container/);
  assert.equal(world.primary[0].pose,pose);
 });

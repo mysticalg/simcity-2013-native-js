@@ -22,6 +22,7 @@ import {containsLot,lotsOverlap} from "./lot-footprint.js";
 import {NativeCityUnits} from './native-city-units.js';
 import {NativeCityGlobals} from './native-city-globals.js';
 import {NativeCityMaps} from './native-city-maps.js';
+import {prepareNativeCityTraffic} from './native-city-traffic.js';
 export const CITY_HALF = 1024;
 export const snap = (n, step = 8) => Math.round(n / step) * step;
 export function nearestOnRoad(p, roads) {
@@ -85,6 +86,8 @@ export class City {
     this.nativeMapDefinitions=site.nativeMapDefinitions;this.nativeMapBootstrap=site.nativeMapBootstrap;
     this.nativeMaps=site.nativeGlobalFresh!==false&&this.nativeMapDefinitions&&this.nativeMapBootstrap?new NativeCityMaps(this.nativeMapDefinitions,this.nativeMapBootstrap.key,this.nativeMapBootstrap.fields):null;
     this.beforeNativeUnitRetire=site.beforeNativeUnitRetire;
+    this.nativeTrafficFactory=site.nativeTrafficFactory;
+    this.nativeTraffic=null;
     this.catalog = catalog;
     this.assetsById = new Map(catalog.map(asset=>[asset.id,asset]));
     this.maintenancePolicy=0;this.developmentPolicy=0;this.varietyPolicy=0;this.densityPlanCache=new WeakMap();this.roadAccessCache=new WeakMap();
@@ -123,6 +126,7 @@ export class City {
     };
     this.revision = 0;
     this.recompute();
+    prepareNativeCityTraffic(this,this.nativeTrafficFactory,this)?.attach();
   }
   assets(category) {
     return this.catalog.filter((a) => a.category === category);
@@ -704,8 +708,16 @@ export class City {
     if(reason==='Developing'&&progress>=100)reason=cachedDensityDevelopmentPlan(this,lot,near).reason||'Ready for the next simulation step';
     return {density,limit,progress,reason,paused:reason!=='Developing'&&reason!=='Ready for the next simulation step'};
   }
-  tick(minutes = 1) {
+  advanceFrame(delta){
+    if(typeof this.nativeTraffic?.advanceFrame!=='function')throw Error('Original continuous native traffic owner required');
+    const result=this.nativeTraffic.advanceFrame(delta);
+    if(!Number.isInteger(result?.ticks)||result.ticks<0)throw Error('Original native frame tick result required');
+    if(result.ticks)this.tick(result.ticks,{nativeTraffic:false});
+    return result;
+  }
+  tick(minutes = 1,{nativeTraffic=true}={}) {
     for (let n = 0; n < minutes; n++) {
+      if(nativeTraffic)this.nativeTraffic?.advanceTick();
       this.minute++;
       this.recompute();
       const active=new Set(this.lots);
@@ -754,6 +766,7 @@ export class City {
       ...(this.nativeHidden?{nativeHidden:this.nativeHidden.snapshot()}:{}),
       ...(this.nativeGlobals?{nativeGlobals:this.nativeGlobals.snapshot()}:{}),
       ...(this.nativeMaps?{nativeMaps:this.nativeMaps.snapshot()}:{}),
+      ...(this.nativeTraffic?{nativeTraffic:this.nativeTraffic.snapshot()}:{}),
       developmentPolicy:this.developmentPolicy,
       ...(this.varietyPolicy===1?{varietyPolicy:1}:{}),
       maintenancePolicy:this.maintenancePolicy,
@@ -766,7 +779,7 @@ export class City {
       lots: this.lots,
     });
   }
-  restore(text,{nativeGlobalBootstrap=this.nativeGlobalBootstrap,nativeMapBootstrap=this.nativeMapBootstrap}={}) {
+  restore(text,{nativeGlobalBootstrap=this.nativeGlobalBootstrap,nativeMapBootstrap=this.nativeMapBootstrap,terrain=this.terrain,authoredRoadCurves=this.authoredRoadCurves}={}) {
     const data = typeof text === "string" ? JSON.parse(text) : text;
     if (
       !Number.isInteger(data.nextId) ||
@@ -825,8 +838,7 @@ export class City {
       if(!this.nativeMapDefinitions||!nativeMapBootstrap)throw Error('Original native map definitions and site are required to preserve this city save');
       nativeMaps=new NativeCityMaps(this.nativeMapDefinitions,nativeMapBootstrap.key,nativeMapBootstrap.fields).restore(data.nativeMaps);
     }
-    this.densityPlanCache=new WeakMap();this.roadAccessCache=new WeakMap();
-    Object.assign(this, {
+    const nextState={
       developmentPolicy:data.developmentPolicy===1?1:0,
       varietyPolicy:data.varietyPolicy===1?1:0,
       maintenancePolicy:data.maintenancePolicy===1?1:0,
@@ -843,7 +855,14 @@ export class City {
       nativeGlobalBootstrap,
       nativeMaps,
       nativeMapBootstrap,
-    });
+      terrain,
+      authoredRoadCurves,
+    };
+    const nextTraffic=prepareNativeCityTraffic(this,this.nativeTrafficFactory,nextState,data.nativeTraffic??null);
+    this.nativeTraffic?.detach();
+    this.densityPlanCache=new WeakMap();this.roadAccessCache=new WeakMap();
+    Object.assign(this,nextState);
+    nextTraffic?.attach();
     this.revision++;
     this.recompute();
   }

@@ -83,3 +83,10 @@ test('collection removes only its consumed prefix and sorts only newly appended 
   assert.equal(state.queue[1].priority, 16);
   assert.equal(state.processed, 0);
 });
+
+test('selected home construction keeps original instance91 in the same sorted hidden/home queue',()=>{
+ const schedule={priority:0,rate:1,chance:1,windows:Array.from({length:3},()=>({start:0,end:0}))},rule={id:'427e0344',raw:[0x427e0344,0]};
+ const hidden=unit(rule,schedule,[0,-1,-1,-1,-1,-1082130432,0],3),home=unit(rule,schedule,[0,-1,-1,-1,-1,-1082130432,0],8);home.profile.periodic[0].sourceInstance=91;
+ const state={queue:[],processed:0},provider=owners([hidden,home]),seen=[];provider.cacheWord=(slot,instance)=>{seen.push([slot,instance]);return slot===8?-1:0;};provider.runRule=(slot,instance)=>seen.push(['run',slot,instance]);
+ const world=new NativeUnitPeriodicWorld({core:{word17a0:1},state,randomState:{word:1},owners:provider});world.collect();assert.deepEqual(seen,[[3,0],[8,91]]);assert.deepEqual(state.queue.map(row=>[row.unit,row.instance]),[[3,0],[8,91]]);world.processAll();assert.deepEqual(seen.slice(2),[['run',3,0],['run',8,91]]);
+});

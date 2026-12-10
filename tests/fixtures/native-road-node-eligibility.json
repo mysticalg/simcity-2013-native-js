@@ -1,0 +1,201 @@
+{
+  "routine": "006d1280",
+  "pointPredicate": "0060a220",
+  "incidentPaths": "0060a2a0",
+  "providerBoundaries": [
+    "world-graph:virtual017c",
+    "junction-candidate:0084a2d0",
+    "mask-configuration:005cc560=empty",
+    "manager-node-create:006d1150",
+    "manager-node-remove:006d0d10",
+    "path-length-window:006c9ae0"
+  ],
+  "sourceExecutableSha256": "4e5f136a7bf58a52c4b97ed9c9a615a118d4a696e13aa8caa6a0a51fd4516d35",
+  "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+  "cases": [
+    {
+      "input": {
+        "arms": 1,
+        "candidate": false
+      },
+      "events": [
+        [
+          "remove",
+          0
+        ],
+        [
+          "remove",
+          1
+        ]
+      ]
+    },
+    {
+      "input": {
+        "arms": 1,
+        "candidate": true
+      },
+      "events": [
+        [
+          "remove",
+          0
+        ],
+        [
+          "remove",
+          1
+        ]
+      ]
+    },
+    {
+      "input": {
+        "arms": 2,
+        "candidate": false
+      },
+      "events": [
+        [
+          "candidate",
+          0
+        ],
+        [
+          "remove",
+          0
+        ],
+        [
+          "remove",
+          1
+        ],
+        [
+          "remove",
+          2
+        ]
+      ]
+    },
+    {
+      "input": {
+        "arms": 2,
+        "candidate": true
+      },
+      "events": [
+        [
+          "candidate",
+          0
+        ],
+        [
+          "create",
+          0
+        ],
+        [
+          "remove",
+          1
+        ],
+        [
+          "remove",
+          2
+        ]
+      ]
+    },
+    {
+      "input": {
+        "arms": 3,
+        "candidate": false
+      },
+      "events": [
+        [
+          "create",
+          0
+        ],
+        [
+          "remove",
+          1
+        ],
+        [
+          "remove",
+          2
+        ],
+        [
+          "remove",
+          3
+        ]
+      ]
+    },
+    {
+      "input": {
+        "arms": 3,
+        "candidate": true
+      },
+      "events": [
+        [
+          "create",
+          0
+        ],
+        [
+          "remove",
+          1
+        ],
+        [
+          "remove",
+          2
+        ],
+        [
+          "remove",
+          3
+        ]
+      ]
+    },
+    {
+      "input": {
+        "arms": 4,
+        "candidate": false
+      },
+      "events": [
+        [
+          "create",
+          0
+        ],
+        [
+          "remove",
+          1
+        ],
+        [
+          "remove",
+          2
+        ],
+        [
+          "remove",
+          3
+        ],
+        [
+          "remove",
+          4
+        ]
+      ]
+    },
+    {
+      "input": {
+        "arms": 4,
+        "candidate": true
+      },
+      "events": [
+        [
+          "create",
+          0
+        ],
+        [
+          "remove",
+          1
+        ],
+        [
+          "remove",
+          2
+        ],
+        [
+          "remove",
+          3
+        ],
+        [
+          "remove",
+          4
+        ]
+      ]
+    }
+  ]
+}

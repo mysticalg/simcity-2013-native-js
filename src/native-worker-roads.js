@@ -7,7 +7,8 @@ import {NativeRoadDefinitionRegistry,nativeRoadDefinitionPropertyContainer,nativ
 import {nativeRoutePathPropertyProviders} from './route-context-inputs.js';
 import {nativeGraphNearestCurve} from './graph-nearest-curve.js';
 import {nativeRoadDefinitionWidth} from './road-definition-record.js';
-import {nativeCarHandlerRoadDefaults,nativeCarNoNodeLaneIntervals} from './car-lane-intervals.js';
+import {nativeCarHandlerRoadDefaults} from './car-lane-intervals.js';
+import {nativeCarNodeLaneIntervals} from './car-node-lane-intervals.js';
 const f=Math.fround,word=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff;
 const finite=n=>Number.isFinite(n)&&Number.isFinite(f(n));
 const hex=n=>n.toString(16).padStart(8,'0');
@@ -131,7 +132,7 @@ export function nativeWorkerRoadMovement(world,configuration){
   };
  });
  const laneIntervals=configuration.routeGeometry===undefined?null:
-  world.primary.map((road,path)=>nativeCarNoNodeLaneIntervals(world.graph,path,configuration.routeGeometry));
+  world.primary.map((road,path)=>nativeCarNodeLaneIntervals(world.graph,path,configuration.routeGeometry,{style:world.styles[world.profiles[path].styleIndex]}));
  const defaults=nativeCarHandlerRoadDefaults(configuration.handlerIdentity);
  for(let path=0;path<poses.length;path++)world.primary[path].pose=poses[path];
  return {
@@ -143,6 +144,7 @@ export function nativeWorkerRoadMovement(world,configuration){
   identity30:configuration.handlerIdentity,
   leftHandTraffic:configuration.leftHandTraffic,
   distance2a4:defaults.distance2a4,
+  ...(configuration.routeGeometry?.nodeConnections instanceof Map?{nodeConnections:configuration.routeGeometry.nodeConnections}:{}),
   ...(laneIntervals===null?{}:{laneIntervals}),
  };
 }

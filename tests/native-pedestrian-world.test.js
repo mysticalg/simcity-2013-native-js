@@ -10,6 +10,8 @@ import {nativeBuildUnitPathGraph,nativeUnitPathProperties} from '../src/unit-pat
 import {nativeSetPedestrianDefaultConnection} from '../src/pedestrian-handler-configuration.js';
 import {nativeCarShapeInputs,nativeInitializeCarShapeTable} from '../src/car-shape-table.js';
 import {nativePedestrianOptionTable} from '../src/pedestrian-appearance-selection.js';
+import {nativePedestrianPrivateBoundary} from '../src/pedestrian-private-boundary.js';
+import {nativePedestrianPathWidth} from '../src/pedestrian-path-dimensions.js';
 import {nativeCarQueueRecordView} from '../src/car-queue-record.js';
 import {vehicleSceneZeroReference,vehicleSceneInitialPosition,vehicleSceneInitialRotation} from '../src/vehicle-render-runtime.js';
 
@@ -60,7 +62,7 @@ function setup(){
   random:{word:123},roadRandom:{word:12345},unitPathState,
   roadStyles:nativeWorkerUnitPathStyles(registration,paths,Array(registration.mapping.identities.length).fill(null),0xe7565405),
   publicProfiles:[],targets:[],owners,scene});
- return {world,result,scene,removed,context,pool,unit,core};
+ return {world,result,scene,removed,context,pool,unit,core,graphScene};
 }
 
 test('accounted worker departure starts a real walker and admits it to the installed home path before registered scene output',()=>{
@@ -93,6 +95,29 @@ test('private pose consumer commits a caller-owned pending cursor into the same 
  record.nextParameter=Math.fround(.75);
  assert.equal(world.commitPrivatePoses(),1);assert.equal(common.position,position);assert.notDeepEqual(position,before);
  assert.equal(record.previousParameter,record.nextParameter);
+});
+
+test('the owned mode3 step moves an accounted walker along its installed private curve and commits the same common pose',()=>{
+ const {world,result,graphScene}=setup(),transaction=result.transactions[0];
+ world.start(transaction.id,transaction);world.admit(transaction.id,7);
+ const actor=world.actors.get(transaction.id),common=world.handler.records.get(transaction.id);
+ // 74e690 supplies this actual queue ordinal before74e0c0. This composition
+ // uses the recovered force producer and the pinned original runtime tuning.
+ actor.queueIndex6c=0;
+ const source=world.unitPathState.sourceStates.get(7),path=actor.encodedPath88>>1;
+ const record=world.privateMotionRecord(actor),beforePosition=[...common.position],beforeParameter=record.previousParameter;
+ const width=nativePedestrianPathWidth({styles:world.roadStyles,
+  definitionCount:world.providers.definitionCount,definitionForKind:world.providers.definitionForKind},actor,source.pathRows[path].ownerType);
+ const motion={motionMode:()=>3,
+  integrationOwners:()=>({length:graphScene.graph.pathLengths[path],width,profile:null,
+   boundary:(actual,actualPath,direction)=>nativePedestrianPrivateBoundary(common,actor,actual,actualPath,direction,{graphForActor:()=>graphScene.graph}),
+  }),
+ };
+ assert.equal(world.stepPrivateRecord(transaction.id,.05,motion),0);
+ assert.ok(record.nextParameter<beforeParameter);assert.equal(record.previousParameter,beforeParameter);
+ assert.equal(world.commitPrivatePoses(),1);assert.notDeepEqual(common.position,beforePosition);
+ assert.equal(record.previousParameter,record.nextParameter);
+ assert.equal(source.pathRows[path].queues[actor.encodedPath88&1][0][4],transaction.id);
 });
 
 test('pending handler frame uses the current transaction source and attaches before its supplied movement owner',()=>{

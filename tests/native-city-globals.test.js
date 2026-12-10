@@ -18,6 +18,15 @@ const nativeMapDefinitions=json('assets/rules/residential-maps.json'),nativeMapO
 const nativeMapBootstrap={key:bootstrap.key,fields:nativeMapOwner.site.fields.map(field=>({resource:field.resource,sha256:field.sha256,values:nativeMapOwner.baselines.get(field.resource)}))};
 const make=(extra={})=>new City(json('assets/catalog.json'),json('assets/rules/economy.json'),{nativeUnitDefinitions,nativeGlobalDefinitions:definitions,nativeGlobalBootstrap:bootstrap,nativeMapDefinitions,nativeMapBootstrap,roadTypes:json('assets/roads/catalog.json'),trafficRules:json('assets/roads/traffic-runtime.json'),...extra});
 
+test('owned original global control words survive saves and legacy snapshots retain absent coverage',()=>{
+ const store=new NativeCityGlobals(definitions,bootstrap);assert.deepEqual(store.controlWords,bootstrap.snapshot.controlWords);
+ store.controlWords[1]=0x80000000;const saved=store.snapshot();
+ const restored=new NativeCityGlobals(definitions,bootstrap).restore(saved);assert.deepEqual(restored.controlWords,[0,0x80000000]);
+ const before=restored.snapshot(),bad=structuredClone(saved);bad.controlWords[0]=-1;
+ assert.throws(()=>restored.restore(bad),/control word/);assert.deepEqual(restored.snapshot(),before);
+ delete saved.controlWords;restored.restore(saved);assert.equal(restored.controlWords,undefined);assert.equal(Object.hasOwn(restored.snapshot(),'controlWords'),false);
+});
+
 test('selected global closure retains source hashes and actual bootstrap coverage for all ten original sites',()=>{
  assert.equal(selected.resources.length,157);assert.ok(!selected.resources.includes(0x37964372),'Native citizen ownership must not create a second browser budget balance');
  for(const [path,sha]of Object.entries(selected.sources))assert.equal(createHash('sha256').update(bytes('assets/'+path)).digest('hex'),sha,path);

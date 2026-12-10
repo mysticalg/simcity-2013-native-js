@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "sourceExecutableSha256": "4e5f136a7bf58a52c4b97ed9c9a615a118d4a696e13aa8caa6a0a51fd4516d35",
+  "validatedLayoutCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+  "captureUTC": "2026-12-10T18:08:16.423814+00:00",
+  "captureReceipt": "work/native-runtime/unit-placement-defaults-20261210.json",
+  "scope": "Exact two named process fields; three source-named read-only PE floats. No executable or arbitrary process memory bundled.",
+  "constants": {
+    "unitPlacementOrigin": {
+      "sourceAddress": "00feca58",
+      "bytes": "000000000000000000000000",
+      "dataType": "float32",
+      "purpose": "007E4DE0 Unit placement default origin",
+      "floats": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "unitPlacementAxes": {
+      "sourceAddress": "00e07a44",
+      "bytes": "0000803f0000000000000000000000000000803f0000000000000000000000000000803f",
+      "dataType": "float32",
+      "purpose": "007E4DE0 Unit placement default axes",
+      "floats": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "unitLotSizeDefault": {
+      "sourceAddress": "00cfd2c8",
+      "bytes": "00000041",
+      "dataType": "float32",
+      "floats": [
+        8.0
+      ],
+      "purpose": "006EC380..006EC449 lot size getter defaults/clamp",
+      "source": "original-read-only-executable-rdata"
+    },
+    "unitLotSizeMinimum": {
+      "sourceAddress": "00d851a8",
+      "bytes": "cdcccc3d",
+      "dataType": "float32",
+      "floats": [
+        0.10000000149011612
+      ],
+      "purpose": "006EC380..006EC449 lot size getter defaults/clamp",
+      "source": "original-read-only-executable-rdata"
+    },
+    "unitLotSizeMinimumNegative": {
+      "sourceAddress": "00d84d0c",
+      "bytes": "cdccccbd",
+      "dataType": "float32",
+      "floats": [
+        -0.10000000149011612
+      ],
+      "purpose": "006EC380..006EC449 lot size getter defaults/clamp",
+      "source": "original-read-only-executable-rdata"
+    }
+  }
+}

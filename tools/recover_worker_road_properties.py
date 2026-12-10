@@ -3,7 +3,7 @@ import argparse,hashlib,json
 from pathlib import Path
 from dbpf import Package
 from properties import props
-FIELDS=['0db62aad','0f9b2e0f','0db613dd','0db74e1e']
+FIELDS=['0db62aad','0f9b2e0f','0db613dd','0db74e1e','0ee147fb']
 def recover(root,catalog,out):
  source=json.loads(catalog.read_text());latest=max((root/'SimCityUserData/EcoGame').glob('SimCity-Scripts_*.package'),key=lambda p:int(p.stem.rsplit('_',1)[1]));packs=[Package(latest),*[Package(root/'SimCityData'/name)for name in ['SimCity_Game.package','SimCity_Graphics.package','SimCity_App.package']]];cache={};evidence={};sources={}
  def flat(key,seen=()):

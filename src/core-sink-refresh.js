@@ -1,3 +1,5 @@
+import {nativeCoreSinkCapacity,nativeCoreSinkLimit} from './core-sink-capacity.js';
+
 const signed=n=>Number.isInteger(n)&&n>=-0x80000000&&n<=0x7fffffff;
 const call=(p,key,...args)=>{if(typeof p?.[key]!=='function')throw Error('Original sink refresh consumer required: '+key);return p[key](...args);};
 // Complete 005d4fe0 control. Refresh registered sink capacities; this is not
@@ -8,7 +10,17 @@ export function nativeRefreshCoreUnitSinks(state,unitIndex,includeLimit,provider
  for(let index=0;index<count;index++){
   const key=unit.deliveryRules[index]?.targetIndex;if(!signed(key))throw Error('Original registered sink target index required');if(key<0)continue;
   const target=state.targetRecords?.[key],binding=definition?.deliveryBindings?.[index];if(!target||!signed(target.sinkIndex)||!binding)throw Error('Original sink refresh target/definition required');
-  if(includeLimit){const value=call(providers,'sinkLimit',unitIndex,target.sinkIndex,binding);if(!signed(value))throw Error('Original refreshed sink limit required');target.limit10=value;}
-  const value=call(providers,'sinkCapacity',unitIndex,target.sinkIndex,binding);if(!signed(value))throw Error('Original refreshed sink capacity required');target.capacity=value;
+  if(includeLimit){
+   const limit=providers?.sinkLimit===undefined
+    ?nativeCoreSinkLimit(state,unitIndex,target.sinkIndex,binding,providers)
+    :call(providers,'sinkLimit',unitIndex,target.sinkIndex,binding);
+   if(!signed(limit))throw Error('Original refreshed sink limit required');
+   target.limit10=limit;
+  }
+  const capacity=providers?.sinkCapacity===undefined
+   ?nativeCoreSinkCapacity(state,unitIndex,target.sinkIndex,binding,providers)
+   :call(providers,'sinkCapacity',unitIndex,target.sinkIndex,binding);
+  if(!signed(capacity))throw Error('Original refreshed sink capacity required');
+  target.capacity=capacity;
  }
 }

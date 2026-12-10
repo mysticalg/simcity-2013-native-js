@@ -5,6 +5,8 @@ import {nativeInitializeTransactionReference} from './transaction-source-referen
 import {nativeQueueCoreTransactionCompletion} from './deferred-transaction-dispatch.js';
 import {nativeSendRuleTransaction} from './residential-construction-actions.js';
 import {NativeGenerationPool} from './zoning-pools.js';
+import {nativeUnitRuleControlEligible} from './unit-rule-control-gate.js';
+import {prepareUnitEvents,emitUnitEvents} from './unit-events.js';
 
 const word = value => Number.isInteger(value) && value >= 0 && value <= 0xffffffff;
 const index = value => Number.isInteger(value) && value >= 0 && value <= 0x7fffffff;
@@ -56,6 +58,7 @@ export class NativeImmigrationWorld {
       completeIntProperties: true,
       local: record.root.local,
       global: this.city.nativeGlobals.bins,
+      globalFlags:this.city.nativeGlobals.controlWords,
       boundTransaction: this.boundTransaction(record),
     };
     Object.defineProperty(context, 'localFlags', {
@@ -115,7 +118,9 @@ export class NativeImmigrationWorld {
 
   countDeparture(unitIndex, root) {
     const rule = this.definitions.rules[root];
-    return countImmigrationDeparture(rule, this.context(unitIndex), this.services(unitIndex));
+    const context=this.context(unitIndex);
+    if(!nativeUnitRuleControlEligible(rule,context))return{count:0,reason:'control-flags'};
+    return countImmigrationDeparture(rule, context, this.services(unitIndex));
   }
 
   runRule(unitIndex, root, {maxSteps = 64} = {}) {
@@ -140,9 +145,14 @@ export class NativeImmigrationWorld {
         const context = this.context(unitIndex);
         const departure = rule.raw[1] === 0x02800000;
         if (!departure && context.boundTransaction !== null) context.agent = context.boundTransaction.bins;
-        const result = departure
-          ? runImmigrationDeparture(rule, context, this.services(unitIndex, rule))
-          : runUnitRule(rule, context);
+        let result;
+        if(!nativeUnitRuleControlEligible(rule,context)){
+          const events=prepareUnitEvents(rule,false,0,context);emitUnitEvents(events,rule,false,0,context);
+          result={ok:false,count:0,applied:0,reason:'control-flags',transactions:[],changes:[],events,nextRule:rule.onFailRule,nextCount:rule.raw[22]};
+        }else result=departure
+          ?runImmigrationDeparture(rule,context,this.services(unitIndex,rule))
+          :runUnitRule(rule,context);
+        if(this.owners.afterRule!==undefined){if(typeof this.owners.afterRule!=='function')throw Error('Original regional rule-result owner required');this.owners.afterRule(record,rule,result);}
         trace.push({id: next, ...result});
         if (!identity(result.nextRule)) throw Error('Original regional rule yielded no continuation');
         next = result.nextRule;
