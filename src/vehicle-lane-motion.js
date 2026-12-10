@@ -4,7 +4,7 @@ import{nativeAdvanceCarLaneChange}from'./car-lane-change.js';
 const f=Math.fround,finite=n=>Number.isFinite(n)&&Number.isFinite(f(n));
 //Bit25 and bit2 pass through travel. Bits3/9/24 are consumed by the
 //record owner's separate source-order moving-junction phase.
-const passiveFlags=0x0300031c;
+const passiveFlags=0x0300c31c;
 // Ordinary-car travel phase of 007339e0, with existing planned target/change.
 // Exposes excess travel for original 0072acd0 continuation; it does not apply
 // that routine's route/queue effects. The guarded wrapper below rejects it.
