@@ -1490,13 +1490,20 @@ function frame(now) {
     if((!shared||mine)&&typeof city.nativeTraffic?.advanceFrame==='function'){
       if(city.speed>0){
         const before=city.lots.filter(lot=>lot.grown).length;
-        const result=city.advanceFrame(dt*city.speed);nativeFrameVersion++;
+        let result;
+        try{result=city.advanceFrame(dt*city.speed);nativeFrameVersion++;}
+        catch(error){
+          city.speed=0;syncSpeedControls();console.error(error);
+          toast('Simulation paused after a traffic error. Your city is retained; camera controls and Save remain available.');
+        }
+        if(result){
         if(shared&&mine){
           if(!draft.length)recordDraft({type:'native-frame'});
           if(result.ticks)recordDraft({type:'ticks',value:result.ticks});
           persistRecovery();
         }
         if(city.lots.filter(lot=>lot.grown).length>before)sound('objective');
+        }
       }
       accumulator=0;
     }else if(!shared||mine)accumulator += dt * city.speed * city.clock.tickRate;

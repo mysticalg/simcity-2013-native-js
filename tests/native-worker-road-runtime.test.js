@@ -7,6 +7,8 @@ import {createNativeWorkerWorld} from '../src/native-worker-world-factory.js';
 import {createNativeWorkerRoadRuntime} from '../src/native-worker-road-runtime.js';
 import {nativeCityRuntimeAssetPaths} from '../src/native-city-runtime-assets.js';
 import {STREET_ENTRY} from '../src/road-surfaces.js';
+import {nativeRoadFamilyMask} from '../src/road-connection-mask.js';
+import {nativeDetermineCarPreferredLane} from '../src/car-route-preferred-lane.js';
 const json=file=>JSON.parse(readFileSync(new URL('../'+file,import.meta.url)));
 const assets=Object.fromEntries(Object.entries(nativeCityRuntimeAssetPaths).map(([name,file])=>[name,json(file)]));
 const selected=json('assets/rules/city-global-resources.json'),site=selected.sites.find(row=>row.key==='CapeTrinity:1027');
@@ -27,6 +29,7 @@ function setup({roads=[],snapshot=null}={}){
 }
 test('the production road aggregate joins actual empty City birth, generated Unit connectors, sink routes and frame persistence',()=>{
  const value=setup();
+ assert.deepEqual(value.roadRuntime.movement.preferredExcludedKinds,nativeRoadFamilyMask(value.roadRuntime.registration.registry,0xb940136f));
  for(let i=0;i<40;i++)value.runtime.advanceTick();
  assert.equal(value.transport.carWorld.actors.size,0);
  assert.equal(value.city.nativeHidden.records.size,4);
@@ -39,6 +42,19 @@ test('the production road aggregate joins actual empty City birth, generated Uni
  const snapshot=value.transport.snapshot();assert.doesNotThrow(()=>JSON.stringify(snapshot));
  assert.equal(snapshot.road.registration.scheme,'unsigned-resource-identity-v1');
  assert.deepEqual(snapshot.road.primary,[]);
+});
+
+test('production lane-selection masks support original turn3 before and after road graph replacement',()=>{
+ const value=setup({roads:[{id:1,sourceEntry:STREET_ENTRY,a:{x:-1000,y:0},b:{x:0,y:0}},{id:2,sourceEntry:STREET_ENTRY,a:{x:0,y:0},b:{x:0,y:1000}}]});
+ value.city.trafficRules=assets.traffic;value.city.roadTypes=json('assets/roads/catalog.json');
+ const check=()=>{
+  const state=value.roadRuntime.movement;
+  assert.equal(state.preferredExcludedKinds.length,8);
+  assert.deepEqual(state.preferredExcludedKinds,nativeRoadFamilyMask(value.roadRuntime.registration.registry,0xb940136f));
+  const actor={reservations:[],controlByte:0,laneBytes:[0,0,0],field1d3:255,rows:Array.from({length:12},(_,i)=>[i===0?0:i===1?2:-1,3,i===1?3:0])};
+  assert.doesNotThrow(()=>nativeDetermineCarPreferredLane(state,actor,{pathLanePreferenceFlag:()=>false}));
+ };
+ check();assert.equal(value.city.changeRoad(1,'upgrade').ok,true);value.roadRuntime.advanceTick(value.transport.carWorld,0);check();
 });
 test('full City reload retains the actual graph, directional heap aliases and target registry, then advances the same original frame',()=>{
  const factory=createNativeCitizenRuntimeFactory({assets,createTransport:context=>createNativeWorkerWorld({...context,roadRuntime:createNativeWorkerRoadRuntime(context)})});
