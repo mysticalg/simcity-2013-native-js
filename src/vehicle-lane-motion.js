@@ -9,7 +9,7 @@ const passiveFlags=0x0300c31c;
 // Exposes excess travel for original 0072acd0 continuation; it does not apply
 // that routine's route/queue effects. The guarded wrapper below rejects it.
 export function nativeVehicleLaneTravel(input,integratedPhase){
- if(!input||!Number.isInteger(input.flags)||input.flags<0||input.flags>0xffffffff||(input.flags&~(0x183003|passiveFlags))||!finite(input.lifetime)||input.lifetime<0||!finite(input.stopCountdown)||input.stopCountdown<=0||!finite(input.parameter)||input.parameter<0||input.parameter>1||input.samples===null)throw Error('Original lane lifecycle or special flag state required');
+ if(!input||!Number.isInteger(input.flags)||input.flags<0||input.flags>0xffffffff||(input.flags&~(0x183003|passiveFlags))||!finite(input.lifetime)||input.lifetime<0||!finite(input.stopCountdown)||(!integratedPhase&&input.stopCountdown<=0)||!finite(input.parameter)||input.parameter<0||input.parameter>1||input.samples===null)throw Error('Original lane lifecycle or special flag state required');
  const integrated=integratedPhase??nativeVehicleIntegrateSpeed(input);
  if((input.flags&0x11)===0x11&&integrated.currentSpeed<=.5)throw Error('Original stopped-turn lifecycle owner required');
  if(integrated.elapsed>f(input.lifetime))throw Error('Original vehicle expiry state required');
@@ -30,7 +30,7 @@ export function nativeVehicleLaneTravel(input,integratedPhase){
 // cubic independently of the road cursor. Target entry on overflow belongs
 // to the approach-aware record owner, not an automatic arrival/retirement.
 export function nativeVehicleDestinationCurveTravel(input,integratedPhase){
- if(!input||!Number.isInteger(input.flags)||input.flags<0||input.flags>0xffffffff||!(input.flags&0x400000)||(input.flags&~(0x583003|passiveFlags))||!finite(input.lifetime)||input.lifetime<0||!finite(input.stopCountdown)||input.stopCountdown<=0||!finite(input.field178)||input.field178<0||input.field178>1)throw Error('Original incoming destination curve state required');
+ if(!input||!Number.isInteger(input.flags)||input.flags<0||input.flags>0xffffffff||!(input.flags&0x400000)||(input.flags&~(0x583003|passiveFlags))||!finite(input.lifetime)||input.lifetime<0||!finite(input.stopCountdown)||(!integratedPhase&&input.stopCountdown<=0)||!finite(input.field178)||input.field178<0||input.field178>1)throw Error('Original incoming destination curve state required');
  const integrated=integratedPhase??nativeVehicleIntegrateSpeed(input);if(integrated.elapsed>f(input.lifetime))throw Error('Original vehicle expiry state required');
  if((input.flags&0x11)===0x11&&integrated.currentSpeed<=.5)throw Error('Original stopped-turn lifecycle owner required');
  if((input.flags&1)&&integrated.currentSpeed<=.5)integrated.currentSpeed=0;

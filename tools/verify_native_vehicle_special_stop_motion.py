@@ -1,5 +1,5 @@
 """Whole original record/pose compositions around source pretravel72F9C0."""
-import sys
+import sys,re
 from pathlib import Path
 if '--out'not in sys.argv:sys.argv.extend(['--out',str(Path(__file__).resolve().parents[1]/'tests/fixtures/native-vehicle-special-stop-motion.json')])
 source=Path(__file__).with_name('verify_native_vehicle_passive_flags.py').read_text()
@@ -16,4 +16,6 @@ new='flags=0x100|[0,0x20000,0x400][i%3]|(i%4)|(4 if i&4 else 0)|(0x02000000 if i
 assert source.count(anchor)==1 and source.count(old)==1
 source=source.replace(anchor,hook+anchor).replace(old,new).replace('setup(source);run(',"source['stopResult']=bool(i&32);setup(source);run(")
 source=source.replace("scope='Whole original ordinary road movement and pose. Only actor lookup is supplied. Flags4/02000000 are preserved. Bits3/9/24 have separate moving-junction consumers and are not claimed passive here.'","scope='Whole original7339E0 plus72AE80 for ordinary, incoming and junction curves with source pretravel bit100. Actor lookup and actual72F9C0 stopping result are explicit owner boundaries; source integration, flag clearing and lane/curve arithmetic execute unchanged.'")
+source=source.replace("stopCountdown=f(rng.choice([1,5]))","stopCountdown=f(rng.choice([.000003,.01,1,5]))")
+source=re.sub(r"scope='[^']+'","scope='Whole original7339E0 plus72AE80 for ordinary, incoming and junction curves with source pretravel bit100, including timers crossing zero after the one speed integration. Actor lookup and actual72F9C0 stopping result are explicit owner boundaries; source flag clearing and lane/curve arithmetic execute unchanged.'",source,count=1)
 exec(compile(source,str(Path(__file__)),'exec'))
