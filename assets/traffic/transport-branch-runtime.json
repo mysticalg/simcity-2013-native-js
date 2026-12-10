@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "role": "original-transport-branch-runtime",
+  "sourceExecutableSha256": "4e5f136a7bf58a52c4b97ed9c9a615a118d4a696e13aa8caa6a0a51fd4516d35",
+  "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+  "sourceReceiptSha256": "3c813fee300bfff052a4cd6f0c3efec8e9481638bc2d30c9a1d59aff64386d95",
+  "capturedUTC": "2026-12-10T21:20:43.980017+00:00",
+  "capturedBytes": 48,
+  "fields": {
+    "carLaneChangeOrigin": {
+      "sourceAddress": "00fe5ce8",
+      "bytes": "000000000000000000000000",
+      "dataType": "float32",
+      "owner": "0071f860"
+    },
+    "carLaneChangeDirection": {
+      "sourceAddress": "00fe5e58",
+      "bytes": "0000803f0000000000000000",
+      "dataType": "float32",
+      "owner": "0071f860/00ca23f0"
+    },
+    "carLaneChangeLateral": {
+      "sourceAddress": "00fe5e84",
+      "bytes": "000000000000803f00000000",
+      "dataType": "float32",
+      "owner": "0071f860/00ca2370"
+    },
+    "pedestrianLookaheadFactor": {
+      "sourceAddress": "00e01600",
+      "bytes": "00002040",
+      "dataType": "float32",
+      "owner": "0073cd30"
+    },
+    "pedestrianPairClearanceFactor": {
+      "sourceAddress": "00e015d4",
+      "bytes": "0000003f",
+      "dataType": "float32",
+      "owner": "00736c50"
+    },
+    "pedestrianAngularDistributionSelector": {
+      "sourceAddress": "00fe5f70",
+      "bytes": "00000000",
+      "dataType": "uint32",
+      "owner": "00737090"
+    }
+  },
+  "values": {
+    "carLaneChangeOrigin": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "carLaneChangeDirection": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "carLaneChangeLateral": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "pedestrianLookaheadFactor": 2.5,
+    "pedestrianPairClearanceFactor": 0.5,
+    "pedestrianAngularDistributionSelector": 0
+  }
+}

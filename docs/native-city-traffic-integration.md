@@ -36,3 +36,11 @@ Road graph replacement while trips are active currently uses a temporary browser
 Demolition, replacement and density changes that require unintegrated native residential retirement are refused before charges or state changes. Complete original retirement is still being connected; preserved cities are not automatically reset.
 
 Walking requires genuine household intake and worker production as well as the Pedestrian handler's public/private movement owners. Existing pedestrian component tests and recovered appearance assets do not prove walking Sims in an ordinary city. Unsupported regional source branches, complete service journeys and original-game parity remain ongoing work.
+
+## Workplace-route movement checkpoint (0.2.78)
+
+The production Vehicle handler now receives the captured original71F860 local curve basis. Record movement preserves a stopped lane-change angle through canonical nonenumerable actor views, advances ongoing lane changes before junction travel, and retains the original moving turn flag until its actual stopping threshold. Source comparisons cover1024 whole junction movement/pose compositions,512 ordinary movement/pose compositions, and240 original stopped-route prefixes.
+
+The stopped timer prelude follows7339E0 before speed integration: reset the expired timer to5, release nonempty reservations through the existing7242D0 owner, then initialize the actual route cache with flag0. Entry/junction flags skip route rebuilding as in the source. Unsupported route owners still fail before mutation. No actor, trip or worker stock is inserted.
+
+In the development workplace integration, these changes allow the original gas station construction chain to reach a genuine worker vacancy after1322 frames. That workplace rule integration and walking are not activated by this release. The published change improves existing Vehicle journeys and retains the same save schema and network intervals.

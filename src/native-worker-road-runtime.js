@@ -46,6 +46,7 @@ import {nativeCarJunctionCanProceed} from './car-junction-priority.js';
 import {nativeCarSpecialCurveStop} from './car-special-curve-stop.js';
 import {nativeVehicleRoadHandoff} from './vehicle-road-handoff.js';
 import {nativeReleaseCarRouteReservations} from './car-actor-preparation.js';
+import {carLaneChangeBasis} from './transport-branch-runtime.js';
 
 const f=Math.fround,hex=n=>n.toString(16).padStart(8,'0');
 const word=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff;
@@ -92,6 +93,9 @@ export class NativeWorkerRoadRuntime{
   this.movement=nativeWorkerRoadMovement(this.roadWorld,{handlerIdentity:0x54abdf8c,leftHandTraffic,
    stoppedTimeLimit:scalar(this.configuration,0x0f1009f1,13,30),orientationReference:vehicleOrientationReference,verticalFallback:vehicleVerticalFallback,routeGeometry:this.routeGeometry});
   Object.assign(this.movement,nativeCarJunctionSpeedConfiguration(this.configuration));
+  //71F860 uses original local origin/forward/lateral globals. These are
+  //captured source inputs, not the current road's inferred world-space axes.
+  this.movement.laneChangeBasis=carLaneChangeBasis;
   //FE5CDC lies in the original PE .data zero-fill tail: RVA9DC000,
   //virtualSize268F3C, rawSize473600, byteOffset2137308. The only code writes
   //are increments71DC47/733EE8. Fresh initialization is therefore zero.

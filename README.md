@@ -1,5 +1,7 @@
 # SimCity (2013) â€” native browser reconstruction
 
+Version 0.2.78 connects original stopped-car route refresh and lane changes through junctions, using captured original curve basis vectors. These fix traffic states reached by workplace construction trips. Walking Sims and ordinary commuting remain in development.
+
 Version 0.2.77 fixes a missing original lane-selection mask that could freeze camera rendering after road upgrades. A reported simulation error now pauses while keeping the camera and save controls available.
 
 Version 0.2.76 connects original construction trucks and incoming residents' cars to the native city rules, roads and junctions, with their bundled original artwork. A normal city now creates moving cars, delivers a resident to its home, creates the home's original worker stock, and cleans up completed trips. Native progress survives shared saves and offline reload/reconnection. Walking Sims, service traffic and full game fidelity remain unfinished. [Integration evidence and current limits](docs/native-city-traffic-integration.md).

@@ -8,7 +8,7 @@ const fixture=JSON.parse(readFileSync(new URL('./fixtures/native-junction-curve-
 test('world frame plans both stores then moves and commits secondary curves once in original public/secondary order',()=>{
  const row=fixture.cases.find(row=>row.input.flags===0x400&&row.input.currentSpeed>0&&row.input.record[0]===row.input.record[1]&&row.input.record[4]===7&&row.pose.result===false),r=structuredClone(row.input),trace=[],actors=new Map(),commons=new Map();
  for(const id of[7,8]){
-  actors.set(id,nativeBindCarActorViews({field58:0,flags:r.flags,field194:0,field1a4:17,field17c:r.entryParameter,field178:r.field178,attribute34:r.acceleration,currentSpeed:r.currentSpeed,targetSpeed:r.targetSpeed,speedChange:r.speedChange,stopCountdown:r.stopCountdown,stoppedTime:r.stoppedTime,laneBias:r.laneBias,laneBytes:[r.lane,r.lane,r.lane],curve:r.curve,curveSamples:r.curveSamples,reservations:[],rows:Array.from({length:12},(_,i)=>[i===0?0:i===1?2:-1,3,0])}));
+  actors.set(id,nativeBindCarActorViews({field58:0,flags:r.flags,field194:r.initialAngle194,field1a4:17,field17c:r.entryParameter,field178:r.field178,attribute34:r.acceleration,currentSpeed:r.currentSpeed,targetSpeed:r.targetSpeed,speedChange:r.speedChange,stopCountdown:r.stopCountdown,stoppedTime:r.stoppedTime,laneBias:r.laneBias,laneBytes:[r.lane,r.lane,r.lane],curve:r.curve,curveSamples:r.curveSamples,reservations:[],rows:Array.from({length:12},(_,i)=>[i===0?0:i===1?2:-1,3,0])}));
   //The genuine sinkIndex=-1 planning branch does not consult any invented
   //obstruction or destination service in this phase-order composition.
   commons.set(id,{sinkIndex:-1,maxSpeed:12,elapsed:r.elapsed,lifetime:r.lifetime,queueIdentity:0,position:[11,22,33],direction:[1,0,0]});
