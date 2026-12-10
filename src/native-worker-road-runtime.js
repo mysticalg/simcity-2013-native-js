@@ -47,6 +47,7 @@ import {nativeCarSpecialCurveStop} from './car-special-curve-stop.js';
 import {nativeVehicleRoadHandoff} from './vehicle-road-handoff.js';
 import {nativeReleaseCarRouteReservations} from './car-actor-preparation.js';
 import {carLaneChangeBasis} from './transport-branch-runtime.js';
+import {nativeCreateCarQueue,nativeCarQueueBackingSnapshot} from './car-queue-backing.js';
 
 const f=Math.fround,hex=n=>n.toString(16).padStart(8,'0');
 const word=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff;
@@ -96,6 +97,8 @@ export class NativeWorkerRoadRuntime{
   //71F860 uses original local origin/forward/lateral globals. These are
   //captured source inputs, not the current road's inferred world-space axes.
   this.movement.laneChangeBasis=carLaneChangeBasis;
+  for(const row of this.movement.primary)row.queues=row.queues.map(queue=>nativeCreateCarQueue(queue));
+  this.queueBackingOwned=true;
   //FE5CDC lies in the original PE .data zero-fill tail: RVA9DC000,
   //virtualSize268F3C, rawSize473600, byteOffset2137308. The only code writes
   //are increments71DC47/733EE8. Fresh initialization is therefore zero.
@@ -356,6 +359,7 @@ export class NativeWorkerRoadRuntime{
  advanceTick(world,delta){
   if(this.delegate)return this.delegate.advanceTick(world,delta);
   if(world!==this.world)throw Error('Actual owned Vehicle world required');
+  this.queueBackingOwned=true;
   const live=this.observeRoadChanges();
   //TEMPORARY browser host bridge, NOT original immediate graph-remap parity:
   //already registered journeys retain their exact graph until actually empty.
@@ -437,6 +441,7 @@ export class NativeWorkerRoadRuntime{
    frameState:clone(this.frameState),frameTime:clone(this.frameTime),contextCursor:this.contextCursor,prepareBudget:this.routing.prepareBudget,
    storage:clone(this.routing.storage),admission:{activeCount:this.admissionState.activeCount,limit2ac:this.admissionState.limit2ac,limit2b0:this.admissionState.limit2b0},
    primary:clone(this.movement.primary.map(row=>row.queues)),secondary:clone(this.movement.secondary.map(row=>({queues:row.queues,pendingPaths:row.pendingPaths}))),
+   ...(this.queueBackingOwned?{primaryBacking:this.movement.primary.map(row=>row.queues.map(nativeCarQueueBackingSnapshot))}:{}),
    privateSources:clone([...this.unitPathState.sourceStates]),waitingUpdates:clone(this.unitPathState.waitingUpdates),waitingCount2bc:this.unitPathState.waitingCount2bc,
    budgetPathCache:clone([...this.movement.budgetPathCache]),
    junctionTicket:this.movement.junctionTickets.value,
@@ -455,8 +460,10 @@ export class NativeWorkerRoadRuntime{
   if(this.contexts.length||!Array.isArray(saved.primary)||saved.primary.length!==this.movement.primary.length||!Array.isArray(saved.secondary)||saved.secondary.length!==this.movement.secondary.length)
    throw Error('Canonical cold original traffic graph storage required');
   for(const key of['pathWeights','congestion'])for(const side of[0,1])this.routing.storage[key][side].splice(0,this.routing.storage[key][side].length,...clone(saved.storage[key][side]));
+  this.queueBackingOwned=Object.hasOwn(saved,'primaryBacking');
+  if(this.queueBackingOwned&&(!Array.isArray(saved.primaryBacking)||saved.primaryBacking.length!==saved.primary.length||saved.primaryBacking.some(row=>!Array.isArray(row)||row.length!==2)))throw Error('Saved primary queue backing coverage differs');
   for(let path=0;path<saved.primary.length;path++){
-   for(const side of[0,1])this.movement.primary[path].queues[side].push(...clone(saved.primary[path][side]));
+   for(const side of[0,1])this.movement.primary[path].queues[side]=nativeCreateCarQueue(saved.primary[path][side],this.queueBackingOwned?saved.primaryBacking[path][side]:undefined);
    Object.assign(this.movement.secondary[path],clone(saved.secondary[path]));
   }
   this.frameState=clone(saved.frameState);this.frameTime=clone(saved.frameTime);this.contextCursor=saved.contextCursor;this.routing.prepareBudget=saved.prepareBudget;

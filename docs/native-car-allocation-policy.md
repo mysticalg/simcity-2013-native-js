@@ -5,3 +5,9 @@ In the pinned original code (SHA-256 `d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b
 The port records the host policy on each newly allocated actor. The original constructor and reset remain unchanged. Existing actors retain their written values across repeated lookup, reset and save/restore. Restoring an unpublished snapshot with explicit unknown curve/sample/inverse storage fails before City state is committed; it never fills those saved values with zeros. Older snapshots with known numeric storage can be restored unchanged without adding a policy tag.
 
 Native comparisons prove the constructor/reset and represented copy behavior against explicit allocation inputs. They do not establish that the original Windows process happened to have zero bytes in its stack buffer, or reproduce that process's stack reuse history.
+
+## Queue backing (0.2.80)
+
+The original72C660 lane-reach query reads the first Float word at the active vector end when another car occupies a different lane. Active rows alone cannot represent this read. Primary queues now retain their inactive slots across original compaction, sorting, reuse, save and reload.512 whole-source70FF20/7C16B0/7264F0/726580 compositions compare all active and inactive words. The original lane-reach predicate remains unchanged.
+
+Fresh unwritten queue allocation explicitly uses browser zero backing, like the existing actor allocation host policy; this is not a recovered native heap constant. Old saves never owned inactive queue bytes. Their active rows remain exact, while newly allocated inactive storage follows this stated host policy. Old snapshots remain canonical until movement first owns the new storage. Once owned, primaryBacking persists and validates the policy and exact retained rows; restoration does not discard them. No actor, route, resource or completion is supplied by this policy.

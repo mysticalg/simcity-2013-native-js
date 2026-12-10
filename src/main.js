@@ -1065,6 +1065,7 @@ $("play").onclick = async (event) => {
   if(openingSite)return;
   if (shared) {
     previewMode = event?.currentTarget?.id === "preview";
+    $('loading-error').textContent='';
     openingSite = true;
     $("region-select").disabled = $("region-site").disabled = true;
     void unlockAudio().then(() => sound("select"));
@@ -1092,6 +1093,7 @@ $("play").onclick = async (event) => {
     } catch (error) {
       releaseCityLock?.();releaseCityLock=null;
       openingSite = false;
+      $('loading-error').textContent=error.message;
       toast(error.message);
       await regionChoices().catch((error) => toast(error.message));
       $("play").disabled = false;
