@@ -1,5 +1,7 @@
 # SimCity (2013) â€” native browser reconstruction
 
+Version 0.2.80 preserves inactive traffic queue slots across movement and saves, accepts timers that expire after their original speed integration, and retains original destination-query arithmetic on zero-span junctions. City-opening failures now remain visible on the region screen. Walking Sims are still in development.
+
 Version 0.2.79 fixes immediate re-pausing when an original vehicle holds or yields its preferred lane. The original flags remain intact during movement, without resetting cars or city progress.
 
 Version 0.2.78 connects original stopped-car route refresh and lane changes through junctions, using captured original curve basis vectors. These fix traffic states reached by workplace construction trips. Walking Sims and ordinary commuting remain in development.

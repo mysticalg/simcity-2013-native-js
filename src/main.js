@@ -1100,6 +1100,7 @@ $("play").onclick = async (event) => {
       $("preview").disabled = false;
       $("region-select").disabled = $("region-site").disabled = false;
       finishCityLoading();
+      $('loading-error').scrollIntoView({block:'nearest'});
       return;
     }
     openingSite = false;
