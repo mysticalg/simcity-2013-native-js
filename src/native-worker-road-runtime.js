@@ -150,7 +150,10 @@ export class NativeWorkerRoadRuntime{
   this.movement.pathStates=this.movement.pathFlags.map(flags=>({flags}));
   Object.assign(this.movement,{roadRandom:randomStates.road,routeRandom:randomStates.road,random:randomStates.scene,curveRandom:randomStates.scene,
    nearestRadius:f(scalar(this.configuration,0x0a45647b,13,2)*f(assets.maps.playArea[3]-assets.maps.playArea[0])),
-   excludedKinds:this.routing.configuration.excludedKinds,budgetPathCache:new Map(),speedLimits:[]});
+   excludedKinds:this.routing.configuration.excludedKinds,
+   //733460 copies the separate B940136F family into handler+27C.
+   //7227D0 reads it for turn transitions2/3, including after an upgrade.
+   preferredExcludedKinds:nativeRoadFamilyMask(this.registration.registry,0xb940136f),budgetPathCache:new Map(),speedLimits:[]});
   //723640 explicitly resets the per-path optional speed-range vector. No
   //external speed-range registrations have occurred in this actual owner.
   for(const row of this.movement.primary)row.speedRanges=[];

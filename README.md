@@ -1,5 +1,7 @@
 # SimCity (2013) â€” native browser reconstruction
 
+Version 0.2.77 fixes a missing original lane-selection mask that could freeze camera rendering after road upgrades. A reported simulation error now pauses while keeping the camera and save controls available.
+
 Version 0.2.76 connects original construction trucks and incoming residents' cars to the native city rules, roads and junctions, with their bundled original artwork. A normal city now creates moving cars, delivers a resident to its home, creates the home's original worker stock, and cleans up completed trips. Native progress survives shared saves and offline reload/reconnection. Walking Sims, service traffic and full game fidelity remain unfinished. [Integration evidence and current limits](docs/native-city-traffic-integration.md).
 
 Version 0.2.72 restores the original approach avenues missing between city entrances and regional highways, and the original city-side railway sections that were incorrectly clipped away. It uses the selected city's original curves and shared native road artwork while preserving saved streets, buildings and pending edits. [Connection geometry and remaining simulation gaps](docs/city-region-connections.md). This fixes rendering; moving traffic, walking Sims and native regional journeys remain unfinished.
