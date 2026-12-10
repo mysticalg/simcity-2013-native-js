@@ -25,6 +25,8 @@ Original Vehicle creation copies unwritten stack storage. Fresh browser actors u
 
 The browser keeps durable local recovery of native state. Cloud publication remains manual or opt-in five-minute autosave, with autosave off by default. Region refresh remains five minutes. Frame updates do not publish individual cars or plops.
 
+Large native checkpoints use IndexedDB with ordered, atomic local commits. The existing guest/revision/generation rules still govern recovery; older localStorage checkpoints remain readable. A fresh-browser check retained the real3.9MB city base, pending native progress and idempotent retry through reload, beyond the old localStorage quota, and rejected a failed write without replacing the prior checkpoint. This local storage creates no network synchronization.
+
 New rule/resource identities append after saved ordinal mappings. Existing transaction, target and inventory references retain their previous meaning. Missing source ownership is rejected rather than silently dropping cars or refilling resources.
 
 Pre-traffic published saves have none of the five native owner fields. Their first activation creates the selected site's original owners while preserving every existing road, lot, cash, tax, time and identifier. Partial native saves are never treated as fresh or refilled. A read-only copy of an existing55-road/398-lot city retained all player fields and an exact native save/reload. Bounded caching of repeated geometric projections reduced measured first activation from15.8seconds to5.5seconds on the test machine; original query results remain unchanged. Checkpoint requests allow30seconds for validation, without adding uploads or changing the five-minute intervals.

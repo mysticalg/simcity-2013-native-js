@@ -9,6 +9,7 @@ export class RegionClient extends EventTarget {
     this.token=token;
     this.crossOrigin=!!globalThis.location&&this.base.origin!==location.origin;
     this.identity=identity;this.cache=storage?new RegionCache(storage,this.base.origin+this.base.pathname,identity):null;this.online=false;this.connectionState="checking";
+    storage?.addEventListener?.('error',event=>this.dispatchEvent(new CustomEvent('change',{detail:{type:'cache_error',message:event.detail?.message}})));
     this.stopped = false;
     this.retry = 300000;
     this.snapshots = new Map();

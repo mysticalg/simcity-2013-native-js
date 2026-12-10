@@ -19,6 +19,7 @@ import { roadProfile, BUILDABLE_ROADS, STREET_ENTRY } from "./road-surfaces.js";
 import { CityView } from "./renderer.js";
 import { PadInput } from "./input.js";
 import { replayCityCommand } from "./offline-city.js";
+import {openCityRecoveryStorage} from './city-recovery-storage.js';
 import { RegionClient } from "./multiplayer.js";
 import {loadNativeCityRuntimeAssets} from './native-city-runtime-assets.js';
 import {createNativeCityRuntimeFactory} from './native-city-runtime.js';
@@ -1605,7 +1606,10 @@ function frame(now) {
     view.sync(city);
     updateHud();
     if (shared) {
-      regionClient=new RegionClient(backendBase,{token:savedConnection.token,identity:savedConnection.identity,storage:localStorage});
+      let recoveryStorage=localStorage;
+      try{recoveryStorage=await openCityRecoveryStorage({fallback:localStorage,scope:`simcity-recovery-v1:${backendBase.origin+backendBase.pathname}:${savedConnection.identity?savedConnection.identity+':':''}`});}
+      catch{toast('Larger city recovery storage is unavailable. Save or export pending work before closing this tab.');}
+      regionClient=new RegionClient(backendBase,{token:savedConnection.token,identity:savedConnection.identity,storage:recoveryStorage});
       regionClient.addEventListener('change',event=>{
         if(event.detail.type==='session')rememberConnection();
         if(event.detail.type==='offline'){if(draft.length)offlinePending=true;persistRecovery();updateConnectionStatus();}
