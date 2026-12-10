@@ -13,6 +13,10 @@ import {nativePedestrianVisitSceneFrames} from './pedestrian-scene-frame.js';
 import {nativeSelectPedestrianAppearance} from './pedestrian-appearance-selection.js';
 import {nativeVehicleSceneMatrix} from './vehicle-scene-matrix.js';
 import {commonAgentInitialPosition,commonAgentInitialDirection} from './worker-runtime.js';
+import {nativeRemoveTransportHandler} from './transport-handler-completion.js';
+import {nativeRemovePrivatePedestrianQueue} from './pedestrian-queue-removal.js';
+import {nativeDestroyPedestrianActor,nativeRemovePublicPedestrianQueue} from './pedestrian-completion.js';
+import {nativeSelectPedestrianSchedulingMode,nativeUpdatePedestrianQueueBudget} from './pedestrian-frame-scheduling.js';
 
 const word=value=>Number.isInteger(value)&&value>=0&&value<=0xffffffff;
 const index=value=>Number.isInteger(value)&&value>=0&&value<=0x7fffffff;
@@ -59,7 +63,7 @@ export class NativePedestrianWorld{
   this.handler.entries=this.entries;
   this.activeCount=0;
   this.providers={...owners,
-   getActor:id=>this.actors.get(id),
+   getActor:id=>this.actors.get(id)??null,
    getCommon:id=>this.handler.records.get(id),
    commonCount:()=>this.commonCount(),
    transactionReference:id=>this.reference(id),
@@ -110,6 +114,17 @@ export class NativePedestrianWorld{
   return nativeAdmitQueuedPedestrian(this,common,id,unit,this.providers);
  }
 
+ //The actual walker D26DB4+2C resolves83BE10 directly. Its +8C actor
+ //destructor73E9E0 has no Vehicle route-release wrapper or reservation body.
+ completeHandler(id){
+  const p={...this.providers,commonDefaults,
+   removePrivateQueue:(id,queue)=>nativeRemovePrivatePedestrianQueue(this.unitPathState,id,queue,this.providers),
+   removePublicQueue:(id,queue)=>nativeRemovePublicPedestrianQueue(this,id,queue,this.providers),
+   removeActor:id=>nativeDestroyPedestrianActor(this,id),
+  };
+  return nativeRemoveTransportHandler(this.handler,id,p);
+ }
+
  // 83e5a0 drains genuinely pending starts before route refresh and movement.
  // The caller supplies the real walker-specific 74eea0 movement owner.
  update(delta,frame){
@@ -140,12 +155,17 @@ export class NativePedestrianWorld{
  // 73f840's canonical current private queue lookup uses actor+88/+6c.
  // The movement phase sets queueIndex6c before stepping. No record is added
  // and an absent/stale entry cannot become an authored preview path.
- privateMotionRecord(actor){
+ privateMotionRawRecord(actor){
   requireOwners(this.providers,['unitReferenceIndex'],'pedestrian private source');
   const sourceIndex=this.providers.unitReferenceIndex(actor.sourceReference);
   const source=this.unitPathState.sourceStates.get(sourceIndex),encoded=actor.encodedPath88;
   if(!source||!Number.isInteger(encoded)||encoded<0||!Number.isInteger(actor.queueIndex6c)||actor.queueIndex6c<0)return null;
   const raw=source.pathRows[encoded>>1]?.queues?.[encoded&1]?.[actor.queueIndex6c];
+  return raw??null;
+ }
+
+ privateMotionRecord(actor){
+  const raw=this.privateMotionRawRecord(actor);
   return raw?nativeCarQueueRecordView(raw):null;
  }
 
@@ -173,7 +193,10 @@ export class NativePedestrianWorld{
  }
 
  bindMovement(state,providers){
-  this.movement={state,providers:{...providers,commitPrivatePoses:()=>this.commitPrivatePoses()}};
+  this.movement={state,providers:{
+   phase736a90:budget=>nativeSelectPedestrianSchedulingMode(state,budget),
+   phase739c80:budget=>nativeUpdatePedestrianQueueBudget(state,budget),
+   ...providers,commitPrivatePoses:()=>this.commitPrivatePoses()}};
   return this;
  }
 

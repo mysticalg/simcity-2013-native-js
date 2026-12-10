@@ -6,7 +6,7 @@ After=network.target
 Type=simple
 DynamicUser=yes
 WorkingDirectory=/opt/simcity-native/current
-ExecStart=/usr/bin/node server/app.js
+ExecStart=/usr/bin/node --max-old-space-size=192 server/app.js
 Environment=PORT=18795
 Environment=SIMCITY_DATABASE=/var/lib/simcity-native/regions.sqlite
 Environment=SIMCITY_ORIGIN=https://www.id-recordings.com

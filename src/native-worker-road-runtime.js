@@ -2,7 +2,7 @@ import {nativeWorkerRoadRegistry,nativeWorkerRoadGraph,nativeWorkerRoadMovement,
 import {NativeWorkerRoadRouting} from './native-worker-road-routing.js';
 import {nativeRoadNodeDefinitionProviders,nativeBuildRoadNodeManager,nativeRoadNodeProfiles} from './native-road-node-manager.js';
 import {nativeRoadFamilyMask} from './road-connection-mask.js';
-import {nativeGraphNearestCurve} from './graph-nearest-curve.js';
+import {NativeStaticRoadQueries} from './static-road-queries.js';
 import {nativeGraphPathCurve} from './graph-construction.js';
 import {nativeRouteCostProcess,nativeRouteCostRefreshPath,nativeRouteCostDirection,nativeRouteCostChangeCount} from './route-cost-update.js';
 import {nativeVehicleRotateContext} from './vehicle-routing-prepare.js';
@@ -43,6 +43,7 @@ import {nativeAdvanceRoadSignals,nativeRequestRoadSignalPhase,nativeRoadSignalRu
 import {nativeCarReleaseJunctionOccupancy} from './car-junction-occupancy.js';
 import {nativeCarEnterJunctionCurve} from './car-junction-entry.js';
 import {nativeCarJunctionCanProceed} from './car-junction-priority.js';
+import {nativeCarSpecialCurveStop} from './car-special-curve-stop.js';
 import {nativeVehicleRoadHandoff} from './vehicle-road-handoff.js';
 import {nativeReleaseCarRouteReservations} from './car-actor-preparation.js';
 
@@ -104,7 +105,8 @@ export class NativeWorkerRoadRuntime{
    getConfiguration:()=>this.configuration,getProperty:(owner,id)=>owner.get(id),nextContext:()=>{
     const next=nativeVehicleRotateContext(this.contexts,this.contextCursor);this.contextCursor=next.cursor;return this.contextCursor;
    }});
-  this.costProviders={hasNodeRecord:node=>this.routeGeometry.nodes.has(node)};
+  this.staticRoadQueries=new NativeStaticRoadQueries(this.roadWorld.graph);
+  this.costProviders={hasNodeRecord:node=>this.routeGeometry.nodes.has(node),nearestCurve:(position,radius,mask)=>this.staticRoadQueries.nearestCurve(position,radius,mask)};
   this.targetProjectionProviders=this.costProviders;
   this.unitGeometryDefinition=unitGeometryDefinition??(index=>{
    const asset=context.hiddenSinks.definitions[index]?.asset,record=assets.workerWorldProperties.units[asset]?.visualResource;
@@ -174,7 +176,7 @@ export class NativeWorkerRoadRuntime{
    admitToRoad:(id,spawn)=>nativeInitializeCarRoadEntry(movement,p.getCommon(id),id,spawn,p),
    queueRecords:(path,direction)=>this.roadWorld.primary[path].queues[direction],
    commitEntryPose:(actor,common,id,parameter,path,direction)=>nativeCarAcquireRouteReservations(movement,actor,common,id,parameter,path,direction,p),
-   nearestRoad:(position,radius,context)=>nativeGraphNearestCurve(this.roadWorld.graph,position,radius,context.allowedKinds,{indexFlag:1}),
+   nearestRoad:(position,radius,context)=>this.staticRoadQueries.nearestCurve(position,radius,context.allowedKinds),
    curve:path=>nativeGraphPathCurve(this.roadWorld.graph,path),
    refreshContext:context=>this.refreshContext(context),sweepContext:(context,budget)=>this.sweepContext(context,budget),
    allowEmptySink:sink=>scalar(source.sinkForIndex(sink).properties,0x0fb57fcb,1,false),
@@ -194,7 +196,7 @@ export class NativeWorkerRoadRuntime{
    queryPlanSpawn:(points,sink)=>source.graphics.consumeSpawnPose(points,sink.identity)!==null,
    enterTarget:(id,target)=>nativeCarEnterTargetUnit(p.getCommon(id),id,target,p),
    buildNodeCurve:(from,fromDirection,to,toDirection,record,actor)=>nativeCarJunctionCurve(movement,from,fromDirection,to,toDirection,record,actor,p),
-   clearStalledCar:unsupported('00735300 stalled-vehicle reset'),specialStop:unsupported('00735300 special-curve stop'),
+   clearStalledCar:unsupported('00735300 stalled-vehicle reset'),specialStop:(record,actor,path,direction,index)=>nativeCarSpecialCurveStop(movement,record,actor,path,direction,index,p),
    followingObstruction:(...args)=>nativeCarFollowingObstruction(movement,...args),
    roadJunctionClear:(...args)=>nativeCarRoadJunctionClear(movement,...args,p),junctionStopsTraffic:(node,path)=>nativeRoadJunctionStopsTraffic(this.routeGeometry,node,path,{runtime:nativeRoadSignalRuntime}),
    requestJunctionSignal:(node,path)=>nativeRequestRoadSignalPhase(this.routeGeometry,node,path),

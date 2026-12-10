@@ -1,12 +1,12 @@
 # Native city traffic integration
 
-The development branch now creates and moves original construction vehicles and incoming residents' cars in a normal Cape Trinity city. The production factory uses the city's original regional Units, global controls, maps, residential construction rules, actual road graph and target registries. It does not insert decorative actors, routes or inventories. Walking Sims and complete native city simulation remain unfinished.
+Version0.2.76 creates and moves original construction vehicles and incoming residents' cars in a normal Cape Trinity city. The production factory uses the city's original regional Units, global controls, maps, residential construction rules, actual road graph and target registries. It does not insert decorative actors, routes or inventories. Walking Sims and complete native city simulation remain unfinished.
 
 ## Verified city and save behaviour
 
-An isolated browser city at original Cape Trinity site1027 used ordinary road and residential placement commands. Three original actors moved and two original model/texture groups rendered. A manual shared save returned revision1 and preserved all three actors. Reload restored the native snapshot exactly. With API requests unavailable, the same cached city restored, retained an offline edit through another reload, and automatically saved the pending edit after reconnection. These checks used an isolated in-memory server and did not change player cities.
+An isolated browser city at original Cape Trinity site1027 used ordinary road and residential placement commands. Original actors moved and two original model/texture groups rendered. A manual shared save returned revision1 and preserved both actors still active at that checkpoint. Reload restored the native snapshot exactly. With API requests unavailable, the same cached city restored, retained an offline edit through another reload, and automatically saved the pending edit after reconnection. These checks used an isolated in-memory server and did not change player cities.
 
-A separate normal-city check built a road while a genuine trip was active. The car continued on its retained graph, entered an original temporary junction curve, and preserved its queue, route, ticket, random state and movement across save/reload. Two independently restored worlds then advanced identically. This does not establish completion of every journey or supported road topology.
+A continuous normal-city check completed36,000frames/1,200core ticks without errors, using ordinary placement commands. The original resident-intake chain filled the home's own worker capacity from0 to4; all three actual Vehicle transactions subsequently cleaned up. A separate check built a road during a genuine trip, preserved the current graph and exact mid-junction state through reload, then advanced two restored worlds identically. These checks do not establish every journey or supported road topology.
 
 ## Source and production owners
 
@@ -19,11 +19,15 @@ A separate normal-city check built a road while a genuine trip was active. The c
 
 The checked-in numerical fixtures cover original code outputs and explicit owner boundaries. The fixtures and browser runtime contain no executable, process dump or emulator. Test-only state is not used to manufacture live traffic.
 
+Original Vehicle creation copies unwritten stack storage. Fresh browser actors use an explicit deterministic zero-backing policy before the unchanged original constructor; this is a browser host input, not a recovered original numeric default. Written and saved values remain owned by their existing actor. [Allocation evidence and compatibility limits](native-car-allocation-policy.md).
+
 ## Preservation and current limits
 
 The browser keeps durable local recovery of native state. Cloud publication remains manual or opt-in five-minute autosave, with autosave off by default. Region refresh remains five minutes. Frame updates do not publish individual cars or plops.
 
 New rule/resource identities append after saved ordinal mappings. Existing transaction, target and inventory references retain their previous meaning. Missing source ownership is rejected rather than silently dropping cars or refilling resources.
+
+Pre-traffic published saves have none of the five native owner fields. Their first activation creates the selected site's original owners while preserving every existing road, lot, cash, tax, time and identifier. Partial native saves are never treated as fresh or refilled. A read-only copy of an existing55-road/398-lot city retained all player fields and an exact native save/reload. Bounded caching of repeated geometric projections reduced measured first activation from15.8seconds to5.5seconds on the test machine; original query results remain unchanged. Checkpoint requests allow30seconds for validation, without adding uploads or changing the five-minute intervals.
 
 Road graph replacement while trips are active currently uses a temporary browser storage policy: keep current trips on their exact retained graph and queue the changed graph until genuine Vehicle trips drain. This is not original immediate road graph mutation fidelity. A visible status message identifies pending graph adoption.
 

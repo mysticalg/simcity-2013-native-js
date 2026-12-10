@@ -4,6 +4,7 @@ import{nativeNotifyPedestrianSourceAttached}from'./pedestrian-source-notificatio
 import{nativeFindPedestrianAttachedRecord,nativeCommitAttachedPedestrianPose}from'./pedestrian-attached-pose.js';
 import{nativePedestrianPathStyleIndex,nativePedestrianPathWidth,nativePedestrianPathOffset}from'./pedestrian-path-dimensions.js';
 import{nativeCarQueueRecordView as nativeFiveWordQueueView}from'./car-queue-record.js';
+import{nativeConstructPedestrianPrivateSource}from'./pedestrian-private-world.js';
 const signed=n=>Number.isInteger(n)&&n>=-1&&n<=0x7fffffff;
 function requireProviders(p,names){if(!p||names.some(key=>typeof p[key]!=='function'))throw Error('Original pedestrian source attachment owners required: '+names.filter(key=>typeof p?.[key]!=='function').join(','));}
 //83cac0 for the real walker virtuals.84a20 geometry is genuinely shared;
@@ -17,7 +18,7 @@ export function nativeAttachPedestrianToSource(state,common,id,sourceUnit,target
  requireProviders(providers,['unitForIndex','unitForReference','unitReference','unitReferenceIndex','resolveUnitScene','resolveUnitSceneForUnit','sinkForIndex','connectionTypeForKey','getCommon','definitionCount','definitionForKind']);
  const actor=state.actors.get(id);if(!actor)throw Error('Original already-started pedestrian actor required');
  const unit=providers.unitForIndex(sourceUnit),kind={value:0x5dfe4d8c},pathState=state.unitPathState;
- const bound={...providers,attachUnitPath:(connection,graph,actualId,source,actualActor,direction,prepare)=>nativeAttachPedestrianUnitPath({roadStyles:state.roadStyles,roadRandom:state.roadRandom},connection,graph,actualId,source,actualActor,direction,prepare,providers)};
+ const bound={...providers,createUnitSourceState:nativeConstructPedestrianPrivateSource,attachUnitPath:(connection,graph,actualId,source,actualActor,direction,prepare)=>nativeAttachPedestrianUnitPath({roadStyles:state.roadStyles,roadRandom:state.roadRandom},connection,graph,actualId,source,actualActor,direction,prepare,providers)};
  const attached=nativeAttachUnitGeometry(pathState,kind,unit,id,sourceUnit,common.sinkIndex,mode,setTarget,actor,bound);if(!attached)return false;
  if(setTarget)actor.target44=target;
  nativeNotifyPedestrianSourceAttached(state,common,id,sourceUnit,providers);

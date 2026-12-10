@@ -37,7 +37,8 @@ export class NativeCoreTransportEntries{
  }
  entryIndex(identity){if(!word(identity))throw Error('Original core transport identity required');return this.byIdentity.get(identity)??-1;}
  definition(index){const definition=this.definitions[index];if(!definition)throw Error('Actual registered core transport definition required');return definition;}
- appearanceForEntry(index){this.definition(index);if(index<this.vehicleEntryCount)return index;return nativeCoreTransportScene(this.catalog.entries[this.entryKeys[index]].visual).appearance;}
+ appearanceForEntry(index){this.definition(index);if(index<this.vehicleEntryCount)return index;return nativeCoreTransportScene(this.catalog.entries[this.entryKeys[index]].visual,this.appearanceResolver).appearance;}
+ bindAppearanceResolver(resolver){if(typeof resolver!=='function'||this.appearanceResolver)throw Error('One actual registered scene appearance-key owner required');this.appearanceResolver=resolver;return this;}
  prototype(index){
   if(this.inventory.has(index))return this.inventory.get(index);const source=this.catalog.entries[this.entryKeys[index]],definition=this.definition(index);if(source.inventory===null)throw Error('Original unaligned transport declaration owner is not covered');const bins=initializeResourceBins(source.inventory).bins;if(!bins.bins.size)throw Error('Original output-derived transport prototype is not covered');
   const rows=[...bins.bins].map(([resource,bin])=>({resource,amount:bin.amount,capacity:bin.capacity}));const value={handler:definition.handler,bins:rows,maxSpeed:definition.maxSpeed,speedVariance:definition.speedVariance};this.inventory.set(index,value);this.transports.transports[definition.identity.toString(16).padStart(8,'0')]=value;return value;

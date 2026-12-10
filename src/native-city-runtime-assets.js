@@ -22,6 +22,8 @@ export const nativeCityRuntimeAssetPaths=Object.freeze({
  citizenUnitProperties:'assets/traffic/citizen-unit-properties.json',
  carShapeProperties:'assets/rules/car-shape-properties.json',
  carAdmissionProperties:'assets/traffic/car-admission-properties.json',
+ pedestrianCatalog:'assets/pedestrians/catalog.json',
+ pedestrianSceneProperties:'assets/pedestrians/scene-properties.json',
 });
 
 export async function loadNativeCityRuntimeAssets(readJSON){

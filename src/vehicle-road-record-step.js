@@ -5,6 +5,7 @@ import {nativeVehicleRoadHandoff} from './vehicle-road-handoff.js';
 import {nativeVehicleIntegrateSpeed} from './vehicle-speed-integration.js';
 import {nativeCarPrepareStoppedTurn} from './car-stopped-turn.js';
 import {nativeCarWaitAtJunction,nativeCarWaitTicketedJunction,nativeCarWaitSignalJunction} from './car-junction-waiting.js';
+import {nativeCarMovingJunction} from './car-moving-junction.js';
 
 function retainOutputs(agent,record,common,outputs){
  if(outputs.removeOld){record.agentId=-1;common.queueIdentity=outputs.queueIdentity;}
@@ -24,7 +25,7 @@ export function nativeVehicleStepRoadRecord(state,path,direction,samples,delta,c
  if(record.previousParameter!==record.nextParameter)return;
  let integrated;
  const lifecycle=context?.roadLifecycle;
- if(lifecycle&&((agent.flags&1)&&(agent.flags&0x40010)||!(agent.flags&0x420400)&&(agent.flags&0xe0))){
+ if(lifecycle&&((agent.flags&0x100)||(agent.flags&1)&&(agent.flags&0x40010)||!(agent.flags&0x420400)&&(agent.flags&0xe0))){
   integrated=nativeVehicleIntegrateSpeed({...agent,acceleration:agent.acceleration,elapsed:common.elapsed,delta,stopCountdown:agent.stopCountdown<=0?5:agent.stopCountdown});
   Object.assign(agent,{currentSpeed:integrated.currentSpeed,stopCountdown:integrated.stopCountdown,stoppedTime:integrated.stoppedTime});common.elapsed=integrated.elapsed;
   if((agent.flags&1)&&agent.currentSpeed<=.5){
@@ -39,6 +40,12 @@ export function nativeVehicleStepRoadRecord(state,path,direction,samples,delta,c
    wait(lifecycle.state,{record,actor:agent,common,outputs},path,direction,lifecycle.providers);
    retainOutputs(agent,record,common,outputs);return outputs;
   }
+ }
+ if(agent.flags&0x100){
+  const stop=lifecycle?.providers?.specialStop;
+  if(typeof stop!=='function')throw Error('Original pretravel special-curve stop owner required');
+  const result=stop(record,agent,path,direction,0);if(typeof result!=='boolean')throw Error('Original pretravel special-stop Boolean required');
+  if(!result)agent.flags=(agent.flags&0xfffffeff)>>>0;
  }
  if(agent.flags&0x20400){
   const move=agent.flags&0x400?nativeVehicleJunctionCurveTravel:nativeVehicleRoadEntryTravel;
@@ -58,6 +65,10 @@ export function nativeVehicleStepRoadRecord(state,path,direction,samples,delta,c
  if(motion.field198!==undefined)Object.assign(agent,{flags:motion.flags,field198:motion.field198,angle194:motion.angle194});
  const outputs={removeOld:false,queueIdentity:-1,nextParameter:motion.nextParameter,overflow:motion.overflow};
  if(agent.flags&0x180000){const owner=context?.destination;if(!owner)throw Error('Original destination approach owner required');nativeCarDestinationApproach(owner.state,agent,record,common,motion.travel,outputs,owner.providers);}
+ if(!outputs.removeOld&&!(agent.flags&0x400000)&&(agent.flags&0x01000208)){
+  if(!lifecycle)throw Error('Original moving junction state and providers required');
+  nativeCarMovingJunction(lifecycle.state,{actor:agent,record,common,outputs},path,direction,lifecycle.providers);
+ }
  if(!outputs.removeOld&&outputs.overflow>0){
   if(agent.flags&0x400000){
    agent.flags=(agent.flags&0xffbfffff)>>>0;const p=context?.destination?.providers;
@@ -66,8 +77,6 @@ export function nativeVehicleStepRoadRecord(state,path,direction,samples,delta,c
    if(target?.sinkIndex!==-1){if(typeof p.enterTarget!=='function')throw Error('Original destination unit-entry owner required');p.enterTarget(record.agentId,target);outputs.removeOld=true;}
   }else nativeVehicleAdvanceFurther({agent,record,outputs},path,direction,outputs.overflow,context);
  }
- if(outputs.removeOld){record.agentId=-1;common.queueIdentity=outputs.queueIdentity;}
- else if(agent.flags&0x400000)agent.field178=outputs.nextParameter;
- else record.nextParameter=outputs.nextParameter;
+ retainOutputs(agent,record,common,outputs);
  return outputs;
 }

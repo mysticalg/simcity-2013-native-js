@@ -50,6 +50,14 @@ rollback() {
   sudo nginx -t && sudo systemctl reload nginx || true
 }
 trap rollback ERR
+#Keep the existing city database and any WAL files together while only this
+#service is stopped. Backups stay private; rollback never replaces user data.
+if test -d /var/lib/simcity-native; then
+  if systemctl is-active --quiet simcity-native; then sudo systemctl stop simcity-native; fi
+  data_backup="$base/backups/data-$stamp"
+  sudo install -d -m700 "$data_backup"
+  sudo cp -a /var/lib/simcity-native/. "$data_backup/"
+fi
 sudo ln -sfn "$release" "$base/current"
 sudo install -m644 "$release/deploy/simcity-native.service" /etc/systemd/system/simcity-native.service
 sudo install -m644 "$release/deploy/simcity-native.nginx.conf" /etc/nginx/snippets/simcity-native.conf

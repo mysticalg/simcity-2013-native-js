@@ -11,6 +11,7 @@ import {nativeCarShapeInputs,nativeInitializeCarShapeTable} from '../src/car-sha
 import {nativeCarAdmissionProperties} from '../src/car-admission-properties.js';
 import {nativeReferenceCarSpeed} from '../src/car-common-initialization.js';
 import {nativeSceneVisualRandomWord} from '../src/scene-visual-random.js';
+import {nativeCarActorAllocationPolicy} from '../src/car-actor-allocation.js';
 const json=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url))),home='2c59d37e-e5bc6ecd',plant='b5923139-a8a8d19e';
 function setup(){
  const completion=json('assets/rules/home-completion.json'),registration=json('assets/rules/worker-registrations.json'),arrivals=json('assets/rules/worker-arrivals.json'),commuters=json('assets/rules/commuters.json'),definitions=json('assets/rules/destinations.json'),initial=json('assets/rules/resource-init.json');
@@ -33,7 +34,7 @@ test('world starts genuine accounted worker transactions with captured defaults,
  const {world,context,random,commuters}=setup(),before=context.local.get(0xc34ce87f).amount,expectedRandom={...random};
  assert.equal(world.carScene(),null);const result=world.depart(commuters.rules['751b1a2c'],context,source);assert.equal(result.applied,7);assert.equal(world.actors.size,0);assert.equal(world.visualRows.size,0);
  world.dispatch();assert.equal(world.pool.queue.length,0);assert.equal(world.actors.size,7);assert.equal(world.visualRows.size,7);
- for(const tx of result.transactions){const common=world.handler.records.get(tx.id),actor=world.actors.get(tx.id);assert.equal(common.maxSpeed,nativeReferenceCarSpeed(12,2,{slot:tx.id,stamp:tx.stamp}));assert.deepEqual(common.position,source.position);assert.deepEqual(common.direction,[0,1,0]);assert.deepEqual(actor.sourceReference,[0xffffffff,0xffffffff]);assert.deepEqual(actor.rows,Array.from({length:12},()=>[-1,null,null]));assert.deepEqual(actor.curveSamples,Array(10).fill(null));assert.equal(world.visualRows.get(tx.id).field0,nativeSceneVisualRandomWord(expectedRandom));}
+ for(const tx of result.transactions){const common=world.handler.records.get(tx.id),actor=world.actors.get(tx.id);assert.equal(common.maxSpeed,nativeReferenceCarSpeed(12,2,{slot:tx.id,stamp:tx.stamp}));assert.deepEqual(common.position,source.position);assert.deepEqual(common.direction,[0,1,0]);assert.deepEqual(actor.sourceReference,[0xffffffff,0xffffffff]);assert.deepEqual(actor.allocationPolicy,{format:1,id:nativeCarActorAllocationPolicy.id});assert.deepEqual(actor.rows,Array.from({length:12},()=>[-1,0,0]));assert.deepEqual(actor.curveSamples,Array(10).fill(0));assert.equal(world.visualRows.get(tx.id).field0,nativeSceneVisualRandomWord(expectedRandom));}
  assert.equal(random.word,expectedRandom.word);assert.equal(context.local.get(0xc34ce87f).amount+result.transactions.reduce((n,tx)=>n+tx.bins.get(0xc86636f4).amount,0),before);
  const scene=world.carScene(),saved=JSON.stringify([...world.pool.transactions].map(([id,tx])=>[id,tx.stamp,[...tx.bins.bins]])),seed=random.word;assert.equal(scene.owner,world);assert.equal(scene.visibleIds.length,7);assert.equal(scene.getActor(result.transactions[0].id),world.actors.get(result.transactions[0].id));
  for(let i=0;i<90;i++)world.carScene();assert.equal(random.word,seed);assert.equal(JSON.stringify([...world.pool.transactions].map(([id,tx])=>[id,tx.stamp,[...tx.bins.bins]])),saved);

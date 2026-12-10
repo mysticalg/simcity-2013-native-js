@@ -1,6 +1,6 @@
 import {nativeGraphConnectedPaths,nativeGraphPathRing} from './graph-path-ring.js';
 import {nativeGraphPathCurve} from './graph-construction.js';
-import {collectNativeJunctionArms,layoutNativeJunctionArms,nativeOrientedUnitAngle} from './road-junction-arms.js';
+import {collectNativeJunctionArms,layoutNativeJunctionArms,nativeOrientedAngle} from './road-junction-arms.js';
 import {prepareNativeJunctionSlots} from './road-junction-preparation.js';
 import {nativeJunctionCorners,nativeRoadCurveDerivative} from './road-junction-corners.js';
 import * as runtime from './city-transport-runtime.js';
@@ -53,18 +53,27 @@ export function nativeRoadNodeTransport(graph){
  }
  return {nodes:graph.nodePositions,tangents:graph.tangents,segments,paths:new Map()};
 }
-function referenceAngle(a,b,normal,period){return nativeOrientedUnitAngle(normalized(a),normalized(b),normal,{fullTurn:period});}
+function referenceAngle(a,b,normal,period){return nativeOrientedAngle(a,b,normal,{fullTurn:period});}
 function sortedRecordSlots(directions,widths,frame,options){
  const angles=directions.map((d,i)=>i===0?0:referenceAngle(directions[0],d,frame.orientationVector,options.anglePeriod));
- const slots=angles.map((angle,index)=>({angle,index})).sort((a,b)=>a.angle-b.angle).map(row=>row.index);
+ //006CF260..006CF2A1 keeps record0 fixed. COMISS/JBE stops the insertion
+ //on an unordered comparison as well as <=; native transient NaNs are local
+ //ordering inputs, not invalid road geometry or substituted directions.
+ const ordered=[{angle:angles[0],index:0}];
+ for(let index=1;index<angles.length;index++){
+  const angle=angles[index];let at=index;
+  while(at>1&&ordered[at-1].angle>angle){ordered[at]=ordered[at-1];at--;}
+  ordered[at]={angle,index};
+ }
+ const slots=ordered.map(row=>row.index);
  if(directions.length===2){
   const gap=sub(angles[slots[1]],angles[slots[0]]),tolerance=mul(options.quarterAngle,.5);
   if(sub(options.halfAngle,tolerance)<gap&&gap<add(tolerance,options.halfAngle))return [0,2,1,3];
-  return gap<=options.halfAngle?[0,1,2,3]:[0,2,3,1];
+  return gap>options.halfAngle?[0,2,3,1]:[0,1,2,3];
  }
  if(directions.length===3){
   const a=sub(angles[slots[1]],angles[slots[0]]),b=sub(angles[slots[2]],angles[slots[1]]),c=sub(options.anglePeriod,angles[slots[2]]);
-  let at=a<b?1:0;if(Math.max(a,b)<c)at=2;slots.splice(at+1,0,3);
+  let at=0,gap=a;if(b>a){at=1;gap=b;}if(c>gap)at=2;slots.splice(at+1,0,3);
  }
  return slots;
 }

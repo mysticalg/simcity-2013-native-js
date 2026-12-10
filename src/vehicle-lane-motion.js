@@ -2,11 +2,14 @@ import{nativeVehicleIntegrateSpeed}from'./vehicle-speed-integration.js';
 import{nativeLaneAdvance}from'./lane-distance.js';
 import{nativeAdvanceCarLaneChange}from'./car-lane-change.js';
 const f=Math.fround,finite=n=>Number.isFinite(n)&&Number.isFinite(f(n));
+//Bit25 and bit2 pass through travel. Bits3/9/24 are consumed by the
+//record owner's separate source-order moving-junction phase.
+const passiveFlags=0x0300030c;
 // Ordinary-car travel phase of 007339e0, with existing planned target/change.
 // Exposes excess travel for original 0072acd0 continuation; it does not apply
 // that routine's route/queue effects. The guarded wrapper below rejects it.
 export function nativeVehicleLaneTravel(input,integratedPhase){
- if(!input||!Number.isInteger(input.flags)||input.flags<0||input.flags>0xffffffff||(input.flags&~0x183003)||!finite(input.lifetime)||input.lifetime<0||!finite(input.stopCountdown)||input.stopCountdown<=0||!finite(input.parameter)||input.parameter<0||input.parameter>1||input.samples===null)throw Error('Original lane lifecycle or special flag state required');
+ if(!input||!Number.isInteger(input.flags)||input.flags<0||input.flags>0xffffffff||(input.flags&~(0x183003|passiveFlags))||!finite(input.lifetime)||input.lifetime<0||!finite(input.stopCountdown)||input.stopCountdown<=0||!finite(input.parameter)||input.parameter<0||input.parameter>1||input.samples===null)throw Error('Original lane lifecycle or special flag state required');
  const integrated=integratedPhase??nativeVehicleIntegrateSpeed(input);
  if(integrated.elapsed>f(input.lifetime))throw Error('Original vehicle expiry state required');
  // The native snap occurs after timer integration, before computing travel.
@@ -26,7 +29,7 @@ export function nativeVehicleLaneTravel(input,integratedPhase){
 // cubic independently of the road cursor. Target entry on overflow belongs
 // to the approach-aware record owner, not an automatic arrival/retirement.
 export function nativeVehicleDestinationCurveTravel(input,integratedPhase){
- if(!input||!Number.isInteger(input.flags)||input.flags<0||input.flags>0xffffffff||!(input.flags&0x400000)||(input.flags&~0x583003)||!finite(input.lifetime)||input.lifetime<0||!finite(input.stopCountdown)||input.stopCountdown<=0||!finite(input.field178)||input.field178<0||input.field178>1)throw Error('Original incoming destination curve state required');
+ if(!input||!Number.isInteger(input.flags)||input.flags<0||input.flags>0xffffffff||!(input.flags&0x400000)||(input.flags&~(0x583003|passiveFlags))||!finite(input.lifetime)||input.lifetime<0||!finite(input.stopCountdown)||input.stopCountdown<=0||!finite(input.field178)||input.field178<0||input.field178>1)throw Error('Original incoming destination curve state required');
  const integrated=integratedPhase??nativeVehicleIntegrateSpeed(input);if(integrated.elapsed>f(input.lifetime))throw Error('Original vehicle expiry state required');
  if((input.flags&1)&&integrated.currentSpeed<=.5)integrated.currentSpeed=0;
  const travel={value:f(integrated.currentSpeed*f(input.delta))},laneMotion={};
@@ -44,13 +47,13 @@ export function nativeVehicleLaneMotion(input){
 // Curve progress belongs to actor+178, independently of the road queue's
 // parameters. Arrival/turn/expiry branches require their actual consumers.
 export function nativeVehicleRoadEntryTravel(input,integratedPhase){
- if(!input||!Number.isInteger(input.flags)||input.flags<0||input.flags>0xffffffff||!(input.flags&0x20000)||input.flags&((1<<10)|(1<<22)|(1<<8)|(1<<12)|(1<<13))||!finite(input.lifetime)||input.lifetime<0||!finite(input.field178)||input.field178<0||input.field178>1||input.curveSamples===null)throw Error('Original road-entry lifecycle state required');
+ if(!input||!Number.isInteger(input.flags)||input.flags<0||input.flags>0xffffffff||!(input.flags&0x20000)||input.flags&((1<<10)|(1<<22)|(1<<12)|(1<<13))||!finite(input.lifetime)||input.lifetime<0||!finite(input.field178)||input.field178<0||input.field178>1||input.curveSamples===null)throw Error('Original road-entry lifecycle state required');
  return curveTravel(input,integratedPhase);
 }
 //The same734849 curve branch is selected by bit10 for a real junction.
 //The queue cursor is independently committed by72AE80 in both cases.
 export function nativeVehicleJunctionCurveTravel(input,integratedPhase){
- if(!input||!Number.isInteger(input.flags)||input.flags<0||input.flags>0xffffffff||!(input.flags&0x400)||input.flags&((1<<17)|(1<<22)|(1<<8)|(1<<12)|(1<<13))||!finite(input.lifetime)||input.lifetime<0||!finite(input.field178)||input.field178<0||input.field178>1||input.curveSamples===null)throw Error('Original junction-curve lifecycle state required');
+ if(!input||!Number.isInteger(input.flags)||input.flags<0||input.flags>0xffffffff||!(input.flags&0x400)||input.flags&((1<<17)|(1<<22)|(1<<12)|(1<<13))||!finite(input.lifetime)||input.lifetime<0||!finite(input.field178)||input.field178<0||input.field178>1||input.curveSamples===null)throw Error('Original junction-curve lifecycle state required');
  return curveTravel(input,integratedPhase);
 }
 function curveTravel(input,integratedPhase){

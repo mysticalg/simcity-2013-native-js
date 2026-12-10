@@ -110,7 +110,7 @@ export function nativeCarAttachUnitGeometry(state,kind,unit,id,sourceUnit,sinkIn
  actor.sourceReference=[...reference];actor.sourceInstance54=unit.instance2ac;
  const scene=providers.resolveUnitScene(actor.sourceReference,actor.sourceDefinition48,actor.sourceInstance54);if(scene===null)return false;
  if(!scene.graph)throw Error('Original resolved unit graph required');
- if(!state.sourceStates.has(sourceUnit))state.sourceStates.set(sourceUnit,{pathRows:[],waiting:[]});
+ if(!state.sourceStates.has(sourceUnit))state.sourceStates.set(sourceUnit,providers.createUnitSourceState?providers.createUnitSourceState():{pathRows:[],waiting:[]});
  const source=state.sourceStates.get(sourceUnit),sink=providers.sinkForIndex(sinkIndex);if(!word(sink?.identity))throw Error('Original unit attachment sink required');
  if(providers.attachUnitPath!==undefined&&typeof providers.attachUnitPath!=='function')throw Error('Original unit-path attachment consumer required');
  const attach=connection=>{

@@ -81,12 +81,13 @@ export class NativeHiddenUnitPhase{
   command(this.core,3,0,kind);nativeRoadJournalWord(this.core.stream,instance,0);
  }
 
- beforeSuccessAction(record,rule,count){
+ beforeSuccessAction(record,rule,count,instanceIndex){
   const ref=record?.root?.runtime?.reference;
   if(this.hidden.get(ref)!==record||!Array.isArray(rule?.raw)||!signed(count)||
      !Array.isArray(record.ruleInstances)||!Array.isArray(record.countCache))
    throw Error('Actual selected rule execution/count-cache owner required');
-  const instance=record.ruleInstances.indexOf(rule.id),cache=record.countCache[instance];
+  const instance=instanceIndex??record.ruleInstances.indexOf(rule.id),cache=record.countCache[instance];
+  if(record.ruleInstances[instance]!==rule.id)throw Error('Original attached success rule identity differs');
   if(instance<0||!cache)throw Error('Original attached rule instance required');
   if(cache[0]<0)cache[0]=0;
   cache[0]=(cache[0]+1)|0;
@@ -110,10 +111,11 @@ export class NativeHiddenUnitPhase{
 
  //0061F3D0 is distinct from the positive success counter: negate/threshold
  // uses signed32 wrap, including the native INT_MIN edge case.
- beforeFailureAction(record,rule){
+ beforeFailureAction(record,rule,count,instanceIndex){
   const ref=record?.root?.runtime?.reference;
   if(this.hidden.get(ref)!==record||!Array.isArray(rule?.raw)||!Array.isArray(record.ruleInstances)||!Array.isArray(record.countCache))throw Error('Actual selected rule failure/count-cache owner required');
-  const instance=record.ruleInstances.indexOf(rule.id),cache=record.countCache[instance];
+  const instance=instanceIndex??record.ruleInstances.indexOf(rule.id),cache=record.countCache[instance];
+  if(record.ruleInstances[instance]!==rule.id)throw Error('Original attached failure rule identity differs');
   if(instance<0||!cache||!signed(cache[0]))throw Error('Original attached failure rule instance required');
   if(cache[0]>0)cache[0]=0;
   cache[0]=(cache[0]-1)|0;

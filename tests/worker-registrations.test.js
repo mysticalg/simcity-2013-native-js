@@ -14,7 +14,7 @@ import {nativeConstructCommonAgent,nativeInitializeCarCommonAgent,nativeResetCom
 import {nativePrepareStartingCar,nativeReleaseCarRouteReservations} from '../src/car-actor-preparation.js';
 import {nativeResetCarActor} from '../src/car-actor-state.js';
 import {nativeGetOrCreateCarActor} from '../src/car-actor-storage.js';
-import {nativeAllocateCarActorStorage} from '../src/car-actor-allocation.js';
+import {nativeAllocateCarActorStorage,nativeCarActorAllocationPolicy} from '../src/car-actor-allocation.js';
 import {commonAgentInitialPosition,commonAgentInitialDirection,carActorSourceReference,carActorConstructorRouteOrigin,carActorResetRouteOrigin,carPrivateQueueResetReference,coreTransactionResetPosition} from '../src/worker-runtime.js';
 import {nativeCarAdmissionProperties} from '../src/car-admission-properties.js';
 import {nativeCarShapeInputs,nativeInitializeCarShapeTable} from '../src/car-shape-table.js';
@@ -33,7 +33,7 @@ import {nativeRouteContextResizeTables} from '../src/route-context-tables.js';
 import {nativeRouteCostChangeCount,nativeRouteCostProcess} from '../src/route-cost-update.js';
 import {nativeVehicleQueueInsertion} from '../src/vehicle-queue-insert.js';
 import {nativeGraphPathCurve} from '../src/graph-construction.js';
-import {nativeLaneCurveSamples} from '../src/lane-distance.js';
+import {nativeLaneCurveSamples,nativeLaneDistanceAt} from '../src/lane-distance.js';
 import {nativeCarQueueRecordView} from '../src/car-queue-record.js';
 import {nativePlanCarRoadStorage} from '../src/vehicle-road-planning.js';
 import {nativeVehicleStepRoadFrame} from '../src/vehicle-road-frame.js';
@@ -135,8 +135,9 @@ test('native home completion and workplace registration supply a combined worker
  assert.equal(queue.length,1);assert.equal(sourceState.waiting.length,6);assert.deepEqual(new Set([queue[0][4],...sourceState.waiting]),new Set(started.map(tx=>tx.id)));
  assert.ok(handlerState.records.get(queue[0][4]).position[0]>77);for(const id of sourceState.waiting)assert.deepEqual(handlerState.records.get(id).position,[0,0,-100000]);
  const record={agentId:queue[0][4],previousParameter:1,nextParameter:1,previousLane:.5,nextLane:.5},actor=actors.get(record.agentId),step={delta:Math.fround(.1),distance2a4:3};
- assert.deepEqual(actor.rows.slice(1),Array.from({length:11},()=>[-1,null,null]),'fresh source car retains actual unwritten cache bytes');
- assert.throws(()=>nativeCarHasUsableRoute(actor),/rows required/,'native private flags bypass this query until route initialization writes those bytes');
+ assert.deepEqual(actor.allocationPolicy,{format:1,id:nativeCarActorAllocationPolicy.id});
+ assert.deepEqual(actor.rows.slice(1),Array.from({length:11},()=>[-1,0,0]),'the source constructor preserves the explicitly selected fresh host-zero backing bytes');
+ assert.equal(nativeCarHasUsableRoute(actor),false,'fresh host-zero cache bytes are known but path words remain -1 until original route initialization');
  nativePrepareCarQueueRecord(step,record,0,1,{getActor:id=>actors.get(id)??null,getCommon:id=>handlerState.records.get(id)});
  assert.equal(record.agentId,queue[0][4],'the actual source-unit flag retains a fresh car before public-road routing');
  assert.ok(actor.field164>actor.field16c+3,'original acceleration/maximum speed feed the braking horizon');
@@ -166,7 +167,9 @@ test('native home completion and workplace registration supply a combined worker
  assert.equal(nativeCarHasUsableRoute(actor),true);
  for(const entry of routeEntries){assert.deepEqual(entry.reservations,[{key:0,encodedPath:14,amount:1}]);assert.equal(entry.counter,1);}
  assert.deepEqual(actor.reservations,[],'native outbound movement releases the admission reservations before traversing its entry curve');assert.equal(counter.amount,0);assert.equal(actor.resourceBudget,1);
- assert.equal(actor.field1a0,null,'unwritten constructor curve length remains unknown; admission did not substitute zero');
+ let sourceReservationDistance=Math.fround(-actor.field16c);
+ for(let path=0;path<=7;path++)sourceReservationDistance=Math.fround((nativeLaneDistanceAt(roads[path].samples,path===7?.5:1,0)-nativeLaneDistanceAt(roads[path].samples,path===0?actor.field17c:0,0))+sourceReservationDistance);
+ assert.equal(actor.field1a0,sourceReservationDistance,'original727B80 adds real road-table distances to the fresh host-zero sample length; release preserves the acquired distance');
  const admitted=nativeCarQueueRecordView(road.queues[0][0]);nativePrepareCarQueueRecord(step,admitted,0,0,{getActor:id=>actors.get(id),getCommon:id=>handlerState.records.get(id),tryRetire:()=>{throw Error('The genuine route cache must survive normal planning');},requestRemoval:()=>{throw Error('A valid worker route must not be discarded');}});assert.equal(admitted.agentId,record.agentId);
  assert.ok(actor.curveSamples[9]>0);assert.deepEqual(actor.curve[0],handlerState.records.get(record.agentId).position);assert.equal(context.local.get(0xc34ce87f).amount+started.reduce((n,tx)=>n+tx.bins.get(0xc86636f4).amount,0),40,'the real building-to-road transfer preserves all carried workers');
  // Continue THIS carried worker through actual public planning and the raw

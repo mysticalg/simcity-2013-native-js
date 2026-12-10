@@ -14,6 +14,7 @@ import {nativePedestrianPrivateBoundary} from '../src/pedestrian-private-boundar
 import {nativePedestrianPathWidth} from '../src/pedestrian-path-dimensions.js';
 import {nativeCarQueueRecordView} from '../src/car-queue-record.js';
 import {vehicleSceneZeroReference,vehicleSceneInitialPosition,vehicleSceneInitialRotation} from '../src/vehicle-render-runtime.js';
+import {nativePreparePrivatePedestrianProfiles,nativeCompactPrivatePedestrianQueues,nativeMovePrivatePedestrianQueues} from '../src/pedestrian-private-world.js';
 
 const json=path=>JSON.parse(readFileSync(new URL('../'+path,import.meta.url)));
 const departure=json('tests/fixtures/native-pedestrian-worker-departure.json');
@@ -64,6 +65,26 @@ function setup(){
   publicProfiles:[],targets:[],owners,scene});
  return {world,result,scene,removed,context,pool,unit,core,graphScene};
 }
+
+test('original private frame owners advance an accounted walker through its installed path with genuine steering',()=>{
+ const {world,result,scene}=setup(),transaction=result.transactions[0];world.start(transaction.id,transaction);world.admit(transaction.id,7);
+ scene.visualRows.set(transaction.id,{field0:12345});
+ const common=world.handler.records.get(transaction.id),start=common.position.slice(),actor=world.actors.get(transaction.id),source=world.unitPathState.sourceStates.get(7);
+ assert.equal(source.motionMode,3);assert.deepEqual(source.metadata,[]);
+ for(let i=0;i<12;i++){
+  nativePreparePrivatePedestrianProfiles(world);nativeCompactPrivatePedestrianQueues(world);nativeMovePrivatePedestrianQueues(world,1/30);world.commitPrivatePoses();
+ }
+ assert.notDeepEqual(common.position,start);assert.ok(common.elapsed>0);assert.ok(Number.isFinite(actor.acceleration70));assert.ok(world.pedestrianScene().outputs.some(row=>row.id===transaction.id));
+});
+
+test('walker completion removes its real private row and actor through83BE10 without Vehicle reservations',()=>{
+ const {world,result,pool}=setup(),transaction=result.transactions[0];world.start(transaction.id,transaction);world.admit(transaction.id,7);
+ const common=world.handler.records.get(transaction.id),actor=world.actors.get(transaction.id),source=world.unitPathState.sourceStates.get(7),path=common.queueIdentity>>1,direction=common.queueIdentity&1;
+ assert.equal('reservations' in actor,false);world.completeHandler(transaction.id);
+ assert.equal(world.actors.has(transaction.id),false);assert.ok(source.pathRows[path].queues[direction].some(row=>row[4]===0xffffffff));
+ assert.deepEqual(actor.sourceReference,[0xffffffff,0xffffffff]);assert.deepEqual(world.entries[0].ids,[-1]);assert.deepEqual(world.handler.active,[-1]);assert.deepEqual(world.handler.initialized,[]);
+ assert.equal(common.sinkIndex,-1);assert.equal(common.queueIdentity,-1);assert.equal(common.elapsed,0);assert.equal(pool.transactions.has(transaction.id),true);
+});
 
 test('accounted worker departure starts a real walker and admits it to the installed home path before registered scene output',()=>{
  const {world,result,scene,removed,pool}=setup(),transaction=result.transactions[0];

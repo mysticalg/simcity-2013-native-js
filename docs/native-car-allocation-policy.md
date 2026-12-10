@@ -1,0 +1,7 @@
+Fresh browser Vehicle storage uses policy `browser-fresh-zero-backing-v1`, format 1. An `ArrayBuffer` supplies zero backing bytes once, before the original constructor runs. This is a deterministic browser host input, not a recovered SimCity constructor default or a replacement for road, trip or reservation behavior.
+
+In the pinned original code (SHA-256 `d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39`), `00728E30` constructs the temporary Vehicle at `ESP+1F0` without initializing the local stack buffer. `00725FA0` preserves the curve, samples, inverse scale and trailing cache bytes. `00725370` copies those bytes, including the sample at `+158` later consumed by reservation acquisition `00727B80`. Consequently no fixed original numeric value exists to recover for those fresh stack bytes.
+
+The port records the host policy on each newly allocated actor. The original constructor and reset remain unchanged. Existing actors retain their written values across repeated lookup, reset and save/restore. Restoring an unpublished snapshot with explicit unknown curve/sample/inverse storage fails before City state is committed; it never fills those saved values with zeros. Older snapshots with known numeric storage can be restored unchanged without adding a policy tag.
+
+Native comparisons prove the constructor/reset and represented copy behavior against explicit allocation inputs. They do not establish that the original Windows process happened to have zero bytes in its stack buffer, or reproduce that process's stack reuse history.

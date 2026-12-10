@@ -827,10 +827,15 @@ export class City {
         throw Error("The save contains an unknown lot.");
     for(const lot of data.lots)if(lot.unitControls)validateUnitControls(this.unitControlRules,lot.asset,lot.unitControls);
     if(data.maintenancePolicy===1)for(const lot of data.lots)if(lot.grown&&!lot.abandoned&&this.unitControlRules?.assets[lot.asset])utilityMaintenanceTotal(this.unitControlRules,this.economyRules,lot.asset,lot.unitControls);
+    const initializeLegacyNative=this.nativeTrafficFactory?.initializeUnownedLegacyCity===true&&
+      ['nativeUnits','nativeGlobals','nativeHidden','nativeMaps','nativeTraffic'].every(key=>!Object.hasOwn(data,key))&&
+      this.nativeUnitDefinitions&&this.nativeGlobalDefinitions&&this.nativeRegionalDefinitions&&
+      nativeGlobalBootstrap&&this.nativeMapDefinitions&&nativeMapBootstrap;
     let nativeUnits=null;
     if(data.nativeUnits&&!this.nativeUnitDefinitions)throw Error('Original native unit definitions are required to preserve this city save');
     if(this.nativeUnitDefinitions){
       nativeUnits=new NativeCityUnits(this.nativeUnitDefinitions.secondary,this.nativeUnitDefinitions.resources);
+      if(initializeLegacyNative)nativeUnits.initializeFreshPool();
       if(data.nativeUnits)nativeUnits.restore(data.nativeUnits,data.lots);
       nativeUnits.reconcile(data.lots);
     }
@@ -838,7 +843,7 @@ export class City {
     if(data.nativeGlobals){
       if(!this.nativeGlobalDefinitions||!nativeGlobalBootstrap)throw Error('Original native global definitions and site are required to preserve this city save');
       nativeGlobals=new NativeCityGlobals(this.nativeGlobalDefinitions,nativeGlobalBootstrap).restore(data.nativeGlobals);
-    }
+    }else if(initializeLegacyNative)nativeGlobals=new NativeCityGlobals(this.nativeGlobalDefinitions,nativeGlobalBootstrap);
     let nativeHidden=null;
     if(data.nativeHidden){
       if(!this.nativeRegionalDefinitions||!nativeGlobalBootstrap||!nativeUnits?.pool)throw Error('Original regional definitions and shared Unit pool are required to preserve this city save');
@@ -847,12 +852,12 @@ export class City {
       for(const tree of nativeUnits.lots.values())for(const node of tree.nodes){
         if(node.runtime&&hiddenSlots.has(node.runtime.reference.slot))throw Error('A native Unit slot cannot belong to both a city lot and a regional Unit');
       }
-    }
+    }else if(initializeLegacyNative)nativeHidden=new NativeHiddenUnits(this.nativeRegionalDefinitions,nativeUnits.pool,nativeGlobalBootstrap.key,this.clock).initializeBootstrap();
     let nativeMaps=null;
     if(data.nativeMaps){
       if(!this.nativeMapDefinitions||!nativeMapBootstrap)throw Error('Original native map definitions and site are required to preserve this city save');
       nativeMaps=new NativeCityMaps(this.nativeMapDefinitions,nativeMapBootstrap.key,nativeMapBootstrap.fields).restore(data.nativeMaps);
-    }
+    }else if(initializeLegacyNative)nativeMaps=new NativeCityMaps(this.nativeMapDefinitions,nativeMapBootstrap.key,nativeMapBootstrap.fields);
     const nextState={
       developmentPolicy:data.developmentPolicy===1?1:0,
       varietyPolicy:data.varietyPolicy===1?1:0,

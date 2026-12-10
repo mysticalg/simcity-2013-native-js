@@ -1,0 +1,4875 @@
+{
+  "format": 1,
+  "routine": "0083d270",
+  "handlerVtable": "00d26db4",
+  "handlerSlot": "00000084",
+  "sourceExecutableSha256": "4e5f136a7bf58a52c4b97ed9c9a615a118d4a696e13aa8caa6a0a51fd4516d35",
+  "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+  "scope": "256 whole original walker agent tests. Registry/context lookup and actual89E100 source projection are explicit interfaces. Original point-endpoint cost indirection, min-inclusive/max-exclusive comparisons, negative-cost clamp and exactFLTMAX fast branch execute unhooked. No Vehicle cost vector substitutes for the walker point-cost table.",
+  "cases": [
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        -1,
+        -1
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        -1,
+        -1
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        -1,
+        -1
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        -1,
+        -1
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        -1,
+        -1
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        -1,
+        -1
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        -1,
+        -1
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        -1,
+        -1
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        0,
+        0
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        0,
+        0
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        0,
+        0
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        0,
+        0
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        0,
+        0
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        0,
+        0
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        0,
+        0
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        0,
+        0
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        399,
+        399
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        399,
+        399
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        399,
+        399
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        399,
+        399
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        399,
+        399
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        399,
+        399
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        399,
+        399
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        399,
+        399
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        400,
+        400
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        400,
+        400
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        400,
+        400
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        400,
+        400
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        400,
+        400
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        400,
+        400
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        400,
+        400
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        400,
+        400
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": true,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        401,
+        401
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        401,
+        401
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        401,
+        401
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        401,
+        401
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        401,
+        401
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        401,
+        401
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        401,
+        401
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        401,
+        401
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": true,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        100,
+        500
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        100,
+        500
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        100,
+        500
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        100,
+        500
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        100,
+        500
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        100,
+        500
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        100,
+        500
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        100,
+        500
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": true,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028232635611926e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028232635611926e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028232635611926e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028232635611926e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028232635611926e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028232635611926e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028232635611926e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028232635611926e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        400,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        -1,
+        -1
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        -1,
+        -1
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        -1,
+        -1
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        -1,
+        -1
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        -1,
+        -1
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        -1,
+        -1
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        -1,
+        -1
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": true,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        -1,
+        -1
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": true,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        0,
+        0
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        0,
+        0
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        0,
+        0
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        0,
+        0
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        0,
+        0
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        0,
+        0
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        0,
+        0
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": true,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        0,
+        0
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": true,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        399,
+        399
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        399,
+        399
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        399,
+        399
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        399,
+        399
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        399,
+        399
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        399,
+        399
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        399,
+        399
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": true,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        399,
+        399
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": true,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        400,
+        400
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        400,
+        400
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        400,
+        400
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        400,
+        400
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        400,
+        400
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        400,
+        400
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        400,
+        400
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": true,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        400,
+        400
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": true,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        401,
+        401
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        401,
+        401
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        401,
+        401
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        401,
+        401
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        401,
+        401
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        401,
+        401
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        401,
+        401
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": true,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        401,
+        401
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": true,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        100,
+        500
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        100,
+        500
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        100,
+        500
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        100,
+        500
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        100,
+        500
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        100,
+        500
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        100,
+        500
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": true,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        100,
+        500
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": true,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028232635611926e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028232635611926e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028232635611926e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028232635611926e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028232635611926e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028232635611926e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028232635611926e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": true,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028232635611926e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": true,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": true,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028234663852886e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": true,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        -1,
+        -1
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        -1,
+        -1
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        -1,
+        -1
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        -1,
+        -1
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        -1,
+        -1
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        -1,
+        -1
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        -1,
+        -1
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        -1,
+        -1
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": true,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        0,
+        0
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        0,
+        0
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        0,
+        0
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        0,
+        0
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        0,
+        0
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        0,
+        0
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        0,
+        0
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        0,
+        0
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": true,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        399,
+        399
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        399,
+        399
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        399,
+        399
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        399,
+        399
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        399,
+        399
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        399,
+        399
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        399,
+        399
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        399,
+        399
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": true,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        400,
+        400
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        400,
+        400
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        400,
+        400
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        400,
+        400
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        400,
+        400
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        400,
+        400
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        400,
+        400
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        400,
+        400
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": true,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        401,
+        401
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        401,
+        401
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        401,
+        401
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        401,
+        401
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        401,
+        401
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        401,
+        401
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        401,
+        401
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        401,
+        401
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": true,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        100,
+        500
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        100,
+        500
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        100,
+        500
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        100,
+        500
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        100,
+        500
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        100,
+        500
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        100,
+        500
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        100,
+        500
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": true,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028232635611926e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028232635611926e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028232635611926e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028232635611926e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028232635611926e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028232635611926e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028232635611926e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028232635611926e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        0,
+        3.4028232635611926e+38
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        -1,
+        -1
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        -1,
+        -1
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        -1,
+        -1
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        -1,
+        -1
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        -1,
+        -1
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        -1,
+        -1
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        -1,
+        -1
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        -1,
+        -1
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": true,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        0,
+        0
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        0,
+        0
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        0,
+        0
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        0,
+        0
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        0,
+        0
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        0,
+        0
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        0,
+        0
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        0,
+        0
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": true,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        399,
+        399
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        399,
+        399
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        399,
+        399
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        399,
+        399
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        399,
+        399
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        399,
+        399
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        399,
+        399
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        399,
+        399
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": true,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        400,
+        400
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        400,
+        400
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        400,
+        400
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        400,
+        400
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        400,
+        400
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        400,
+        400
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        400,
+        400
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        400,
+        400
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        401,
+        401
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        401,
+        401
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        401,
+        401
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        401,
+        401
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        401,
+        401
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        401,
+        401
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        401,
+        401
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        401,
+        401
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        100,
+        500
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        100,
+        500
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        100,
+        500
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        100,
+        500
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        100,
+        500
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        100,
+        500
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        100,
+        500
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        100,
+        500
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": true,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028232635611926e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028232635611926e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028232635611926e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028232635611926e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028232635611926e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028232635611926e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028232635611926e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028232635611926e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": false,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 0,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 0
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": false,
+      "allowed": false,
+      "attachmentQueries": 1
+    },
+    {
+      "range": [
+        0,
+        400
+      ],
+      "costs": [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38
+      ],
+      "endpoints": [
+        5,
+        2
+      ],
+      "contextExists": true,
+      "totalCount": 7,
+      "attached": true,
+      "allowed": false,
+      "attachmentQueries": 1
+    }
+  ]
+}

@@ -28,12 +28,12 @@ test('owned original global control words survive saves and legacy snapshots ret
 });
 
 test('selected global closure retains source hashes and actual bootstrap coverage for all ten original sites',()=>{
- assert.equal(selected.resources.length,157);assert.ok(!selected.resources.includes(0x37964372),'Native citizen ownership must not create a second browser budget balance');
+ assert.equal(selected.resources.length,200);assert.ok(!selected.resources.includes(0x37964372),'Native citizen ownership must not create a second browser budget balance');
  for(const [path,sha]of Object.entries(selected.sources))assert.equal(createHash('sha256').update(bytes('assets/'+path)).digest('hex'),sha,path);
  for(const site of selected.sites){
   assert.equal(createHash('sha256').update(bytes('assets/'+site.file)).digest('hex'),site.sha256);
   const store=new NativeCityGlobals(definitions,{key:site.key,snapshot:json('assets/'+site.file)}),saved=store.snapshot();
-  assert.equal(saved.bins.length,157);assert.deepEqual(new NativeCityGlobals(definitions,{key:site.key,snapshot:json('assets/'+site.file)}).restore(JSON.parse(JSON.stringify(saved))).snapshot(),saved);
+  assert.equal(saved.bins.length,200);assert.deepEqual(new NativeCityGlobals(definitions,{key:site.key,snapshot:json('assets/'+site.file)}).restore(JSON.parse(JSON.stringify(saved))).snapshot(),saved);
  }
 });
 
@@ -78,7 +78,7 @@ test('fresh server cities own their exact native globals and replay preserves ch
  try{
   const session=app.store.createSession(),base='http://127.0.0.1:'+app.server.address().port,url=base+'/api/regions/cape-trinity/cities/1027';
   const request=(path,body)=>fetch(url+path,{method:body?'POST':'GET',headers:{Origin:base,Cookie:'simcity_session='+session.secret,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined}).then(r=>r.json());
-  assert.equal((await request('/claim',{})).ok,true);const fresh=await request('');assert.equal(fresh.state.nativeGlobals.origin.site,bootstrap.key);assert.equal(fresh.state.nativeGlobals.bins.length,157);
+  assert.equal((await request('/claim',{})).ok,true);const fresh=await request('');assert.equal(fresh.state.nativeGlobals.origin.site,bootstrap.key);assert.equal(fresh.state.nativeGlobals.bins.length,200);
   const nativeRegionalDefinitions=json('assets/rules/regional-population.json'),sourceSite=nativeRegionalDefinitions.sites.find(row=>row.key===bootstrap.key);
   assert.deepEqual(fresh.state.nativeUnits.unitPool,sourceSite.unitPool);assert.equal(fresh.state.nativeHidden.records.length,sourceSite.markers.length);
   // Controlled changed inventory tests actual server reconstruction, rather

@@ -9,6 +9,9 @@ function constants(c){
 }
 export function nativeOrientedUnitAngle(a,b,orientation,{fullTurn}={}){
   if(![a,b,orientation].every(vec)||!finite(fullTurn)||f(fullTurn)<=0)throw Error('Invalid native oriented-angle inputs');
+  return orientedUnitAngle(a,b,orientation,fullTurn);
+}
+function orientedUnitAngle(a,b,orientation,fullTurn){
   a=a.map(f);b=b.map(f);orientation=orientation.map(f);
   if(a.every((n,i)=>n===b[i]))return 0;
   const cross=[f(f(b[2]*a[1])-f(b[1]*a[2])),f(f(b[0]*a[2])-f(b[2]*a[0])),f(f(b[1]*a[0])-f(b[0]*a[1]))];
@@ -18,6 +21,15 @@ export function nativeOrientedUnitAngle(a,b,orientation,{fullTurn}={}){
   // The source acos return/subtraction remains x87 until its caller's float
   // store. Host libm may differ at exceptional rounding boundaries.
   return f(sign>0?angle:f(fullTurn)-angle);
+}
+//Complete0051F0F0. Unlike tangent collection, this normalization has NO
+//epsilon. A finite zero derivative therefore produces transient NaN, which
+//the original caller consumes with unordered Float comparisons. Preserve it;
+//do not replace it with an invented direction or a numeric angle.
+export function nativeOrientedAngle(a,b,orientation,{fullTurn}={}){
+  if(![a,b,orientation].every(vec)||!finite(fullTurn)||f(fullTurn)<=0)throw Error('Invalid native normalizing-angle inputs');
+  const normalize=v=>{v=v.map(f);const square=f(f(f(v[0]*v[0])+f(v[1]*v[1]))+f(v[2]*v[2])),scale=f(1/f(Math.sqrt(square)));return v.map(value=>f(value*scale));};
+  return orientedUnitAngle(normalize(a),normalize(b),orientation,fullTurn);
 }
 export function collectNativeJunctionArms(s,connections,{referenceVector,orientationVector,angleConstants}={}){
   const c=constants(angleConstants);

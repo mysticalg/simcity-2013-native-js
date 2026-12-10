@@ -3,6 +3,7 @@ import {nativeCarShapeInputs,nativeInitializeCarShapeTable} from './car-shape-ta
 import {nativeCarAdmissionProperties} from './car-admission-properties.js';
 import {nativeUnitPathProperties} from './unit-path-loader.js';
 import {nativeBindCarActorViews} from './car-actor-views.js';
+import {nativeValidateSavedCarActorStorage} from './car-actor-allocation.js';
 import {nativeCarAgentTest} from './car-agent-tests.js';
 import {nativeQueueCoreTransactionCompletion} from './deferred-transaction-dispatch.js';
 import {NativeCarSinkRegistration} from './car-sink-registration.js';
@@ -240,7 +241,7 @@ export function createNativeWorkerWorld(context){
  if(snapshot!==null){
   if(!Array.isArray(snapshot.actors)||!Array.isArray(snapshot.common)||!snapshot.handler||!Array.isArray(snapshot.visualRows)||!Array.isArray(snapshot.visualEntries)||!Array.isArray(snapshot.sinkNotifications)||!Array.isArray(snapshot.targetPoints))
    throw Error('Canonical original worker runtime snapshot required');
-  for(const [id,actor]of snapshot.actors){if(!pool.transactions.has(id)||world.actors.has(id))throw Error('Saved worker actor has no current transaction');world.actors.set(id,nativeBindCarActorViews(clone(actor)));}
+  for(const [id,actor]of snapshot.actors){if(!pool.transactions.has(id)||world.actors.has(id))throw Error('Saved worker actor has no current transaction');world.actors.set(id,nativeBindCarActorViews(nativeValidateSavedCarActorStorage(clone(actor))));}
   world.handler.records=new Map(clone(snapshot.common));
   for(const key of ['initialized','active','entries'])world.handler[key]=clone(snapshot.handler[key]);
   roadRuntime.admissionState.entries=world.handler.entries;

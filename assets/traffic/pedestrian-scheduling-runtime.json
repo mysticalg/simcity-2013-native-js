@@ -1,0 +1,91 @@
+{
+  "format": 1,
+  "sourceExecutableSha256": "4e5f136a7bf58a52c4b97ed9c9a615a118d4a696e13aa8caa6a0a51fd4516d35",
+  "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+  "sourceReceiptSha256": "f581aa6b7d8d4b84e72f2c6f1492d546b7f91e36f859c34f3d40903c96efed62",
+  "capturedUTC": "2026-12-10T20:28:24.139519+00:00",
+  "fields": {
+    "pedestrianForceFullSchedule": {
+      "sourceAddress": "00e0126c",
+      "bytes": "02000000",
+      "dataType": "int32",
+      "purpose": "00736A90 force-full scheduling Int32",
+      "int32": [
+        2
+      ]
+    },
+    "pedestrianInitialSchedulingMode": {
+      "sourceAddress": "00e0128c",
+      "bytes": "01000000",
+      "dataType": "int32",
+      "purpose": "00736A90/00739C80 source scheduling mode Int32",
+      "int32": [
+        1
+      ]
+    },
+    "pedestrianWorkFractionThreshold": {
+      "sourceAddress": "00e01298",
+      "bytes": "cdcc4c3d",
+      "dataType": "float32",
+      "purpose": "0074EEA0 optional-work fraction threshold",
+      "floats": [
+        0.05000000074505806
+      ]
+    },
+    "pedestrianWorkSecondsThreshold": {
+      "sourceAddress": "00e0129c",
+      "bytes": "0000a040",
+      "dataType": "float32",
+      "purpose": "0074EEA0 optional-work seconds threshold",
+      "floats": [
+        5.0
+      ]
+    },
+    "pedestrianQueueMinimum": {
+      "sourceAddress": "00e012a4",
+      "bytes": "01000000",
+      "dataType": "int32",
+      "purpose": "00736A90/00739C80 minimum queue Int32",
+      "int32": [
+        1
+      ]
+    },
+    "pedestrianQueueMaximum": {
+      "sourceAddress": "00e012a8",
+      "bytes": "64000000",
+      "dataType": "int32",
+      "purpose": "00736A90/00739C80 maximum queue Int32",
+      "int32": [
+        100
+      ]
+    },
+    "pedestrianToleranceMinimum": {
+      "sourceAddress": "00e012ac",
+      "bytes": "cdcc4c3d",
+      "dataType": "float32",
+      "purpose": "00736A90/00739C80 minimum tolerance Float",
+      "floats": [
+        0.05000000074505806
+      ]
+    },
+    "pedestrianToleranceMaximum": {
+      "sourceAddress": "00e012b0",
+      "bytes": "3333733f",
+      "dataType": "float32",
+      "purpose": "00736A90/00739C80 maximum tolerance Float",
+      "floats": [
+        0.949999988079071
+      ]
+    }
+  },
+  "values": {
+    "pedestrianForceFullSchedule": 2,
+    "pedestrianInitialSchedulingMode": 1,
+    "pedestrianWorkFractionThreshold": 0.05000000074505806,
+    "pedestrianWorkSecondsThreshold": 5.0,
+    "pedestrianQueueMinimum": 1,
+    "pedestrianQueueMaximum": 100,
+    "pedestrianToleranceMinimum": 0.05000000074505806,
+    "pedestrianToleranceMaximum": 0.949999988079071
+  }
+}

@@ -26,7 +26,8 @@ export function nativeStepPrivatePedestrianMode3(common,actor,delta,providers){
   const encoded=actor.encodedPath88;
   if(!Number.isInteger(encoded)||encoded<0||encoded>0x7fffffff)
    throw Error('Original encoded pedestrian motion path required');
-  remaining=nativeIntegratePedestrianMode3(actor,record,encoded>>1,encoded&1,delta,
+  //74E060's immutable D26D38 threshold precedes all geometry/record work.
+  remaining=delta<2**-16?0:nativeIntegratePedestrianMode3(actor,record,encoded>>1,encoded&1,delta,
    providers.integrationOwners(actor,record));
   nativeStepPedestrianVelocity(actor,f(delta-remaining),mode);
  }

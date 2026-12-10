@@ -1,0 +1,12 @@
+import test from'node:test';import assert from'node:assert/strict';import{readFileSync}from'node:fs';import{NativeCoreTransportEntries}from'../src/core-transport-entries.js';import{nativePedestrianAppearanceFrame,NativePedestrianSceneRegistry}from'../src/native-pedestrian-scene-registry.js';import{nativeObserveTransactionSceneStart}from'../src/transaction-scene-start.js';
+const json=path=>JSON.parse(readFileSync(new URL('../'+path,import.meta.url)));
+test('48 original780E00 transform prefixes preserve typed scale, source matrices and revisions',()=>{const fixture=json('tests/fixtures/native-pedestrian-appearance-frame.json');assert.equal(fixture.cases.length,48);for(const row of fixture.cases)assert.deepEqual(nativePedestrianAppearanceFrame(row),row.expected);});
+test('actual three Sim appearances resolve through the same global entry and original transaction visual observer',()=>{
+ const shape=json('assets/rules/car-shape-properties.json'),vehicleKeys=Object.keys(shape.entries).filter(key=>shape.entries[key].handler?.value?.[0]===0x54abdf8c).sort((a,b)=>parseInt(a.split(':')[1],16)-parseInt(b.split(':')[1],16)),entries=new NativeCoreTransportEntries(json('assets/traffic/core-transport-entries.json'),vehicleKeys),catalog=json('assets/pedestrians/catalog.json'),properties=json('assets/pedestrians/scene-properties.json'),initial=entries.snapshot();
+ const first=entries.entryIndex(0x8e375d1c);assert.throws(()=>entries.appearanceForEntry(first),/appearance-key owner/);const registry=new NativePedestrianSceneRegistry({entries,catalog,properties}).bind();assert.equal(registry.appearances.size,3);assert.deepEqual(entries.snapshot(),initial);
+ const state={rows:new Map(),random:{word:123}},outputs=[];
+ for(const identity of[0x8e375d1c,0x8e375d1e,0x8e375d1f]){const entryIndex=entries.entryIndex(identity),appearance=registry.entries[entryIndex];assert.equal(appearance.frame.scale,Math.fround(1.05));assert.ok(appearance.options.numOptions>0);const id=outputs.length;
+  nativeObserveTransactionSceneStart(state,{entryIndex},id,{appearanceForEntry:index=>entries.appearanceForEntry(index),setAppearance:(id,index)=>outputs.push([id,index]),initializeVisualEvent(){},initializeSubobjects(){}});assert.equal(outputs[id][1],appearance.index);assert.ok(Number.isInteger(state.rows.get(id).field0));
+ }
+ assert.equal(state.rows.size,3);assert.deepEqual(vehicleKeys.map((key,index)=>entries.appearanceForEntry(index)),vehicleKeys.map((key,index)=>index));assert.equal(entries.appearanceForEntry(entries.entryIndex(0x2eda920c)),-1);
+});

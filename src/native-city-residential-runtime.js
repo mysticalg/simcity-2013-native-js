@@ -17,6 +17,7 @@ import {nativePreflightResidentialRetirement} from './native-residential-retirem
 import {NativeCoreTransportEntries} from './core-transport-entries.js';
 import {nativeRunResidentialWorkers} from './native-residential-workers.js';
 import {nativeRunResidentialIntake} from './native-residential-intake.js';
+import {NativeHiddenUnitDelivery} from './native-hidden-unit-delivery.js';
 const hex=n=>n.toString(16).padStart(8,'0'),word=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff;
 const clone=value=>JSON.parse(JSON.stringify(value));
 const constructionAction=rule=>[0x00800001,0x01000000,0x03000000].includes(rule.raw[1]);
@@ -24,7 +25,7 @@ const constructionAction=rule=>[0x00800001,0x01000000,0x03000000].includes(rule.
 // Concrete shared Unit/core/Signal adapter, without an invented destination,
 // local inventory or transport clock. All ordinals use the existing registry.
 export class NativeCityResidentialRuntime{
- constructor({city,creation,construction,soundAliases,transportDeliveryProperties,transportEntryAliases,coreTransportEntries=null,homeCompletion=null,retirement=null,workerPrograms=null,core,pool,registry,sharedSinks,lotSinks,transport,randomState,snapshot=null}){
+ constructor({city,creation,construction,soundAliases,transportDeliveryProperties,transportEntryAliases,coreTransportEntries=null,homeCompletion=null,retirement=null,workerPrograms=null,hiddenPhase=null,core,pool,registry,sharedSinks,lotSinks,transport,randomState,snapshot=null}){
   const source=transport?.sourceOwners;
   if(!source?.owners||!transport.carWorld||sharedSinks?.core!==core||lotSinks?.sharedSinks!==sharedSinks||!word(randomState?.word)||soundAliases?.format!==1||transportDeliveryProperties?.format!==1)throw Error('Actual registered residential transport, metadata and common core required');
   Object.assign(this,{city,creation,construction,soundAliases,transportDeliveryProperties,homeCompletion,retirement,workerPrograms,core,pool,registry,sharedSinks,lotSinks,transport,source});
@@ -44,17 +45,18 @@ export class NativeCityResidentialRuntime{
   for(const key of ['forwardObservers','deliveryObservers','ruleObservers'])if(core[key]===undefined)core[key]=[];
   if(core.allowUnknownHandlerByte===undefined)core.allowUnknownHandlerByte=0;
   const current=slot=>sharedSinks.current(slot),unitPosition=slot=>current(slot).unit.frame.position;
+  this.hiddenDelivery=hiddenPhase===null?null:new NativeHiddenUnitDelivery({city,core,pool,registry,sharedSinks,phase:hiddenPhase,transport});
   this.providers={...sharedSinks.providers,
    transportDefinition:entry=>{if(this.entries)return this.entries.definition(entry);const key=transport.carWorld.entryKeys[entry];if(!key)throw Error('Actual registered transport entry required');return{transferInventoryByte:nativeTransportInventoryDeliveryByte(nativeTransportDeliveryProperties(transportDeliveryProperties,key,'simulation'),()=>nativeTransportDeliveryProperties(transportDeliveryProperties,key,'visual'))};},
    createRuleInstance:(unit,ruleIndex)=>{const slot=core.units.indexOf(unit),view=current(slot);if(view.external){unit.ruleInstances.push(ruleIndex);return unit.ruleInstances.length-1;}return sharedSinks.hidden.appendRuleInstance(view.record.root.runtime.reference,hex(registry.mapping.rules[ruleIndex]));},
    ruleDefinition:this.ruleForIndex,
    ruleEligible:(unit,ruleIndex,rule)=>{
-    const slot=core.units.indexOf(unit),view=current(slot);if(!view.external)throw Error('Original hidden Unit delivery-rule execution is not covered');
+    const slot=core.units.indexOf(unit),view=current(slot);if(!view.external){if(!this.hiddenDelivery)throw Error('Original hidden Unit delivery phase is not bound');return this.hiddenDelivery.eligible(slot,rule);}
     const context=this.context(view.external.owner.lotId);if(!nativeUnitRuleControlEligible(rule,{localFlags:context.localFlags,globalFlags:city.nativeGlobals.controlWords}))return false;
     const result=constructionAction(rule)&&construction.rules[rule.id]?countResidentialConstructionRule(rule,context,this.world.services(view.external.owner.lotId)):countUnitRule(rule,context);return result.eligible??result.count>0;
    },
    executeUnitRule:(slot,instance)=>{
-    const view=current(slot);if(!view.external)throw Error('Original hidden Unit delivery execution is not covered');const index=view.unit.ruleInstances[instance],rule=this.ruleForIndex(index),lotId=view.external.owner.lotId;
+    const view=current(slot);if(!view.external){if(!this.hiddenDelivery)throw Error('Original hidden Unit delivery phase is not bound');return this.hiddenDelivery.execute(slot,instance);}const index=view.unit.ruleInstances[instance],rule=this.ruleForIndex(index),lotId=view.external.owner.lotId;
     if(construction.rules[rule.id])return this.world.runRule(lotId,rule.id);
     if(homeCompletion?.assets[view.record.asset]?.bindings.some(row=>row.rule===rule.id)){const result=nativeRunResidentialIntake(city,lotId,creation,construction,homeCompletion,rule.id,this.world.services(lotId));this.changed(lotId,result);return result;}
     const result=runUnitRuleChain(this.rules,rule.id,this.context(lotId));this.changed(lotId,result);return result;

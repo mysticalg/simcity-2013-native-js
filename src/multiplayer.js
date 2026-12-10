@@ -30,7 +30,10 @@ export class RegionClient extends EventTarget {
     const response = await fetch(new URL(`api/${path}`, this.base), {
       method: body === undefined ? "GET" : "POST",
       credentials: this.crossOrigin?"omit":"same-origin",
-      signal:AbortSignal.timeout(5000),
+      //Native checkpoints validate the full city and traffic owners. Large
+      //cities need more time on the economical shared backend; retain the
+      //short timeout for browsing/session requests. This adds no requests.
+      signal:AbortSignal.timeout(body?.state&&path.endsWith('/save')?30000:5000),
       headers: {
         "Content-Type": "application/json",
         ...(compressed?{'Content-Encoding':'gzip'}:{}),

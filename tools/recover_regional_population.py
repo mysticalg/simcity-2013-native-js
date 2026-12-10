@@ -25,21 +25,40 @@ def unit_records(raw):
  return dict(ticks=ticks,nextUid=next_uid,maxSlots=max_slots,units=rows)
 
 def recover(game,repository,output):
- latest=max((game/'SimCityUserData/EcoGame').glob('SimCity-Scripts_*.package'),key=lambda p:int(p.stem.rsplit('_',1)[1]));packages=[Package(latest),Package(game/'SimCityData/SimCity_Game.package'),Package(game/'SimCityData/SimCity_Graphics.package'),Package(game/'SimCityData/SimCityDataEP1.package')];cache={};sources={}
+ latest=max((game/'SimCityUserData/EcoGame').glob('SimCity-Scripts_*.package'),key=lambda p:int(p.stem.rsplit('_',1)[1]));packages=[Package(latest),Package(game/'SimCityData/SimCity_Game.package'),Package(game/'SimCityData/SimCity_Graphics.package'),Package(game/'SimCityData/SimCityDataEP1.package')];cache={};sources={};declared={};parents={}
  def typed(group,identity,seen=()):
   key=(0xb1b104,group,identity)
   if key in cache:return cache[key]
   if key in seen:raise ValueError('Cyclic regional population inheritance')
   package=next(p for p in packages if key in p.index);raw=package.get(key);value=props(raw,metadata=True);parent=value.get('00b2cccb',{}).get('value');base=typed(parent[2]or group,parent[0],seen+(key,))if parent else{}
+  declared[key]=value;parents[key]=(0xb1b104,parent[2]or group,parent[0])if parent else None
   sources[':'.join(f'{n:08x}'for n in key)]=dict(package=package.path.name,sha256=hashlib.sha256(raw).hexdigest());cache[key]={**base,**value};return cache[key]
  def flat(group,identity):return{k:r['value']for k,r in typed(group,identity).items()}
+ def delivery_bindings(group,identity):
+  #00620DF0/431FA0: the first found array binds the property owner;
+  #subsequent columns from a different ancestor are absent, not merged.
+  typed(group,identity);current=(0xb1b104,group,identity);columns=[];bound=False;count=None
+  for index,field in enumerate(['0a2725ce','0a2725cf','0af38802']):
+   owner=current
+   while owner is not None and field not in declared[owner]:owner=parents[owner]
+   if owner is None or bound and owner!=current:
+    if index==0:return[]
+    columns.append(None);continue
+   if not bound:current=owner;bound=True
+   row=declared[owner][field]
+   if row['type']!=32 or not row['flags']&0x10:return[]
+   values=row['value']
+   if count is not None and count!=len(values):return[]
+   if any(not isinstance(value,list)or len(value)!=3 or any(not isinstance(word,int)or not 0<=word<=0xffffffff for word in value)for value in values):raise ValueError('Invalid regional Unit delivery binding Key')
+   count=len(values);columns.append(values)
+  return[dict(sink=columns[0][index],rule=columns[1][index]if columns[1]is not None else None,resource=columns[2][index]if columns[2]is not None else None,owner=':'.join(f'{word:08x}'for word in current))for index in range(count or 0)]
  assets={};resources={};roots=set()
  for identity in[0xe5b99030,0xa9c0518d,0x0bae5713,0x22dd0345]:
   values=typed(0x40e0c000,identity);unit=flat(0x40e0c000,identity);excluded={r[0]for r in unit.get('0a0209b2',[])};enabled=[]
   for field in['0a0209a2','0a0209a3','0a0209a4','0a0209a5']:
    for ref in unit.get(field,[]):
     if ref[0]not in excluded and ref[0]not in enabled:enabled.append(ref[0])
-  layers=[];flags=0;periodic=[];events={str(slot):[]for slot in range(22)}
+  layers=[];flags=0;periodic=[];events={str(slot):[]for slot in range(22)};delivery=[]
   for bundle,value in[(None,unit)]+[(id,flat(0x40e0c700,id))for id in enabled]:
    name=f'{bundle:08x}'if bundle is not None else None;keys=value.get('07e0ad23',[]);caps=value.get('07e0ad24',[]);amounts=value.get('08635e12')
    if len(keys)!=len(caps)or amounts is not None and len(keys)!=len(amounts):raise ValueError('Unaligned regional Unit declarations')
@@ -54,6 +73,9 @@ def recover(game,repository,output):
      mappings[field].append(row)
    registrations={f'{field:08x}':value[f'{field:08x}']for field in[0x08080d58,*range(0x08327d48,0x08327d5e)]if f'{field:08x}'in value}
    layers.append(dict(bundle=name,core=bundle is None,declarations=[dict(resource=key[0],capacity=capacity,amount=amounts[i]if amounts is not None else None)for i,(key,capacity)in enumerate(zip(keys,caps))],propertyMappings=mappings,ruleRegistrations=registrations))
+   for binding in delivery_bindings(0x40e0c000 if bundle is None else 0x40e0c700,identity if bundle is None else bundle):
+    delivery.append(dict(bindingIndex=len(delivery),bundle=name,**binding))
+    if binding['rule']is not None:roots.add(binding['rule'][0])
    for bit in value.get('0a88d179',[]):flags|=1<<bit
    for ref in value.get('08080d58',[]):periodic.append(dict(rule=f'{ref[0]:08x}',bundle=name));roots.add(ref[0])
    for slot in range(22):
@@ -61,7 +83,7 @@ def recover(game,repository,output):
   name=f'unit-{identity:08x}';resources[name]=dict(unit=f'{identity:08x}',layers=layers,floatProperties={k:r['value']for k,r in values.items()if r['type']==13 and r['flags']&0x30==0})
   size=values.get('07e0ad20');size=size['value']if size and size['type']==13 and not size['flags']&0x30 else 5.
   active=values.get('0839470b');active=int(active['value'])if active and active['type']==1 and not active['flags']&0x30 else 1
-  assets[name]=dict(unit=f'{identity:08x}',floatProperties=resources[name]['floatProperties'],keyProperties={k:r['value']for k,r in values.items()if r['type']==32 and r['flags']&0x30==0},intProperties={k:r['value']for k,r in values.items()if r['type']==9 and r['flags']&0x30==0},alternativeCreationProperty=values.get('08635e16'),initialFlagsWords=[flags&0xffffffff,flags>>32],initialBytes={'64':active,'65':0,'66':0,'67':1},periodic=periodic,eventRegistrations=events,secondaryKeys=unit.get('07e0ad0a',[]),spawnSize=size)
+  assets[name]=dict(unit=f'{identity:08x}',floatProperties=resources[name]['floatProperties'],keyProperties={k:r['value']for k,r in values.items()if r['type']==32 and r['flags']&0x30==0},intProperties={k:r['value']for k,r in values.items()if r['type']==9 and r['flags']&0x30==0},alternativeCreationProperty=values.get('08635e16'),initialFlagsWords=[flags&0xffffffff,flags>>32],initialBytes={'64':active,'65':0,'66':0,'67':1},periodic=periodic,eventRegistrations=events,deliveryBindings=delivery,secondaryKeys=unit.get('07e0ad0a',[]),spawnSize=size)
  compiled=packages[0].get((0x08068aeb,0x40800200,0x622b9cd7));engine=Erz(compiled);rules={};pending=list(roots);transports={}
  while pending:
   identity=pending.pop()

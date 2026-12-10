@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "sourceExecutableSha256": "4e5f136a7bf58a52c4b97ed9c9a615a118d4a696e13aa8caa6a0a51fd4516d35",
+  "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+  "sourceReceiptSha256": "3d1e1eaf0e54e8d682c765aebcca47218df455d28024e6751b2ffea83755b4c3",
+  "capturedUTC": "2026-12-10T20:21:53.503133+00:00",
+  "pid": 23576,
+  "fields": {
+    "pedestrianRoadSideAxis": {
+      "sourceAddress": "00fe60e8",
+      "bytes": "00000000000000000000803f",
+      "dataType": "float32",
+      "purpose": "0073D400/0073D5F0 public walker side orientation"
+    }
+  },
+  "values": {
+    "pedestrianRoadSideAxis": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  }
+}
