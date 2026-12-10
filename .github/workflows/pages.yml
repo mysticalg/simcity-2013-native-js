@@ -51,12 +51,12 @@ jobs:
             let finished = false;
             try {
               for (let attempt = 0; attempt < 60; attempt++) {
+                await new Promise(resolve => setTimeout(resolve, 5000));
                 const {data} = await github.request('GET /repos/{owner}/{repo}/pages/deployments/{deploymentId}', {
                   ...context.repo, deploymentId
                 });
                 if (data.status === 'succeed') { finished = true; core.info('Pages deployment succeeded'); return; }
                 if (/failed|cancelled|lost/.test(data.status)) throw Error('Pages deployment: ' + data.status);
-                await new Promise(resolve => setTimeout(resolve, 5000));
               }
               throw Error('Pages deployment timed out');
             } finally {
