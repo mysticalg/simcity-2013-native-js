@@ -5,7 +5,8 @@ from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE
 from unicorn.x86_const import UC_X86_REG_EAX,UC_X86_REG_ECX,UC_X86_REG_EIP,UC_X86_REG_ESP
 p=argparse.ArgumentParser(description=__doc__);p.add_argument('--receipt',type=Path,required=True);p.add_argument('--rdata',type=Path,required=True);p.add_argument('--out',type=Path,default=Path(__file__).resolve().parents[1]/'tests/fixtures/native-car-destination-distance.json');a=p.parse_args()
 code=Path(json.loads(a.receipt.read_text())['dump']).read_bytes();data=a.rdata.read_bytes();code_sha='d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39';data_sha='b2fef977d2d5fdbefd0ec14fd43bef62d0546c409e148de6e63c97efbc495ceb'
-if hashlib.sha256(code).hexdigest()!=code_sha or hashlib.sha256(data).hexdigest()!=data_sha:raise ValueError('Unsupported original capture')
+if hashlib.sha256(code).hexdigest()!=code_sha or hashlib.sha256(data).hexdigest() not in {data_sha,'98f56a59e82927332f579b19d4aafb2eb2e63847112cb5faafe3bfed783e7868'}:raise ValueError('Unsupported original capture')
+data_sha=hashlib.sha256(data).hexdigest()
 u=Uc(UC_ARCH_X86,UC_MODE_32)
 for at,size in[(0x400000,0xd00000),(0x10000000,0x10000),(0x30000000,0x40000),(0x40000000,4096)]:u.mem_map(at,size)
 u.mem_write(0x401000,code);u.mem_write(0xcee000,data)
@@ -92,6 +93,10 @@ for i,base in enumerate(cases):
  source=copy.deepcopy(base['input']);actor=source['actor'];actor['flags']=(0x400 if i&2 else 0)|(i&1);actor['field178']=f(rng.choice([0,.1,.5,.9,1]));actor['laneBias']=f(rng.choice([.45,.5,.55]));source['previousLane']=f(rng.choice([.5,1.5,2.5]));actor['field164']=f(rng.choice([0,1,10,50,3000]));source['parameter']=f(.6 if source['direction']==0 else .4)
  source['curves']=[[[f(path*100+j*30),f((path%3)*8+j*3),f(j*.5)]for j in range(4)]for path in range(20)];source['styles']=[dict(laneCount=4,width=f(3.2),offset=f(1))for path in range(20)]
  for path in range(20):source['laneIntervals'][path]=dict(minimum=[f(.1)]*4,maximum=[f(.9)]*4,oppositeMinimum=[f(.1)]*4,oppositeMaximum=[f(.9)]*4)
+ if i<64:
+  for path in range(20):source['laneIntervals'][path]=dict(minimum=[f(0)]*4,maximum=[f(1)]*4,oppositeMinimum=[f(0)]*4,oppositeMaximum=[f(1)]*4)
+  for side in range(2):
+   for path in range(20):source['directional'][side][path]=dict(count=0,records=[])
  setup(source);w(VT+0x14c,0x7242d0);w(VT+0xa8,NOTIFY);w(H+0x110,PROFILES);w(H+0xa8,STYLES);fw(REC+8,source['previousLane']);fw(ACTOR+0x178,actor['field178']);fw(ACTOR+0x19c,actor['laneBias'])
  for path in range(20):
   w(PROFILES+path*56+20,path);w(STYLES+path*32+4,4);fw(STYLES+path*32+8,source['styles'][path]['width']);fw(STYLES+path*32+16,source['styles'][path]['offset']);bounds=source['laneIntervals'][path];u.mem_write(BOUNDS+path*76+32,struct.pack('<8f',*bounds['oppositeMinimum'],*bounds['oppositeMaximum']));u.mem_write(SCRATCH,struct.pack('<12f',*[source['curves'][path][j][axis]for axis in range(3)for j in range(4)]));native_call(0x6c68e0,[SCRATCH,SAMPLES+path*80],LIB);source['samples'][path]=[rf(SAMPLES+path*80+j*4)for j in range(10)]
@@ -100,5 +105,5 @@ for i,base in enumerate(cases):
  if actor['rows'][1][0]<0:actor['rows'][1][0]=2|source['direction'];u.mem_write(ACTOR+0xa0,struct.pack('<hBB',*actor['rows'][1]))
  encoded=actor['rows'][1][0];native_call(0x722cf0,[0,source['direction'],encoded>>1,encoded&1,REC,ACTOR,0]);native_call(0x6c68e0,[ACTOR+4,ACTOR+0x134],LIB);actor['curve']=controls(ACTOR+4);actor['curveSamples']=[rf(ACTOR+0x134+j*4)for j in range(10)];calls=[]
  expected=run();expected['flags']=rd(ACTOR+0x40);expected['curve']=controls(ACTOR+4);expected['curveSamples']=[rf(ACTOR+0x134+j*4)for j in range(10)];temporary.append(dict(input=source,expected=expected))
-result=dict(format=1,routines=['00727e50','007278d0','00726cc0','00724b30','0071e1e0','006c6810','006c6860','00609f10','00722cf0','00624b10','006c68e0','007242d0','00720a60'],sourceCodeSha256=code_sha,sourceReadOnlySha256=data_sha,scope='Whole original727E50 full public traversal, including active/temporary junction curves, unchanged722CF0/624B10/6C68E0 production, real cache reads, lane arithmetic, candidate scans, hash lookup, reservation writes/releases and curve restoration. Whole7278D0 composes native queries and tie RNG. Context/target access, graph-curve/property registries, actor lookup, route-change notification and beyond-cache route selection are source owner boundaries. Controlled topology/actors are not claimed as live city trips.',cases=cases,directionCases=direction_cases,temporaryCases=temporary)
+result=dict(format=1,routines=['00727e50','007278d0','00726cc0','00724b30','0071e1e0','006c6810','006c6860','00609f10','00722cf0','00624b10','006c68e0','007242d0','00720a60'],sourceCodeSha256=code_sha,sourceReadOnlySha256=data_sha,scope='Whole original727E50 full public traversal, including active/temporary junction curves and64 zero projected-span inputs, unchanged722CF0/624B10/6C68E0 production, real cache reads, lane arithmetic, candidate scans, hash lookup, reservation writes/releases and curve restoration. Whole7278D0 composes native queries and tie RNG. Context/target access, graph-curve/property registries, actor lookup, route-change notification and beyond-cache route selection are source owner boundaries. Controlled topology/actors are not claimed as live city trips.',cases=cases,directionCases=direction_cases,temporaryCases=temporary)
 a.out.write_text(json.dumps(result,separators=(',',':'))+'\n',encoding='utf-8',newline='\n');print('Captured',len(cases),'whole original destination traversals')

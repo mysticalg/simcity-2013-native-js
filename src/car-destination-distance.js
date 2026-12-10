@@ -63,7 +63,8 @@ export function nativeCarDestinationDistance(actor,traversal){
   const nextLane=futureLane(index-1);if(!Number.isInteger(nextLane)||nextLane<0||nextLane>3)throw Error('Original destination future lane required');
   const nextBound=state?.laneIntervals?.[next]?.[side===0?'oppositeMinimum':'oppositeMaximum']?.[nextLane];if(!finite(nextBound))throw Error('Original destination opposite lane boundary required');
   const nextStart=f(nextBound),head=f(nativeLaneDistanceAt(samples(next),nextStart,side)-nativeLaneDistanceAt(samples(next),side,side)),ratio=f(curveLength/f(head+tail));
-  if(!finite(ratio))throw Error('Original destination curve projection ratio is nonfinite');
+  //Source727E50 retains IEEE division here. A zero projected span can
+  //produce infinity even when no candidate ever consumes the ratio.
   const first=reserve(path,direction,bound,direction^1);let distance=null;
   if(first!==-1){
    const at=nativeLaneDistanceAt(samples(path),first,direction),before=nativeLaneDistanceAt(samples(path),bound,direction),retained=(at-before)*ratio;
