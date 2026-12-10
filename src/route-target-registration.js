@@ -41,3 +41,14 @@ export function nativeRegisterRouteTarget(context,path,direction,parameter,key,d
  }else nativeRouteCostRefreshPath(context,path,providers);
  return low;
 }
+
+//Whole0089F9B0. Source subtraction clamps its operand against NEGATIVE
+//current count; it still changes field34 and refreshes when key is absent.
+export function nativeRemoveRouteTarget(context,path,direction,key,delta,providers){
+ const row=context?.directional?.[direction]?.[path],counts=context?.continuationCounts?.[direction];
+ if(!signed(path)||path<0||![0,1].includes(direction)||!word(key)||!signed(delta)||!signed(row?.count)||!Array.isArray(row.records)||!Array.isArray(counts)||counts[path]!==row.count||!signed(context.totalCount)||!word(context.field34))throw Error('Original directional target removal storage required');
+ const applied=Math.max((-row.count)|0,delta);row.count=(row.count-applied)|0;context.totalCount=(context.totalCount-applied)|0;context.field34=(context.field34-1)>>>0;
+ const index=row.records.findIndex(record=>record.key===key);if(index>=0)row.records.splice(index,1);
+ if(providers?.refreshPath!==undefined){if(typeof providers.refreshPath!=='function')throw Error('Original target removal path refresh required');providers.refreshPath(path);}else nativeRouteCostRefreshPath(context,path,providers);
+ return index;
+}

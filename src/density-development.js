@@ -26,6 +26,7 @@ export function densityDevelopmentPlan(city,lot,near){
   // Consolidation may consume only fully contained lots of the same zone.
   if(!overlaps.includes(lot)||overlaps.some(other=>other.category!==lot.category||densityOf(city.asset(other))>density||!contained(other,city.asset(other).size,target,asset.size)))continue;
   if(city.canPlace(target,{clearedLots:overlaps}))continue;
+  const retirement=city.preflightLotRetirement?.(overlaps);if(retirement&&!retirement.ok)return blocked(retirement.message);
   return{ok:true,density,limit,target,consumed:overlaps.filter(other=>other!==lot)};
  }
  return blocked('Leave more clear land and frontage for a larger building');
@@ -42,6 +43,7 @@ export function advanceDensity(city,lot,near,good){
  const progress=Number.isFinite(lot.growthProgress)?lot.growthProgress:0;lot.growthProgress=Math.max(0,Math.min(wait,progress+(good&&lot.occupancy>=.9?1:-1)));
  if(lot.growthProgress<wait)return [];
  const plan=cachedDensityDevelopmentPlan(city,lot,near);if(!plan.ok)return [];
+ const retirement=city.preflightLotRetirement?.([lot,...plan.consumed]);if(retirement&&!retirement.ok)return [];
  const{target,consumed}=plan;Object.assign(lot,target,{age:0,occupancy:.34,grown:true,abandoned:false,growthProgress:0});
  const removed=new Set(consumed);if(removed.size)city.lots=city.lots.filter(other=>!removed.has(other));city.revision++;city.message(`${{r:'Residential',c:'Commercial',i:'Industrial'}[lot.category]} developed to ${density+1===2?'medium':'high'} density.`);return consumed;
 }

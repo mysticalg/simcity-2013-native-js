@@ -38,7 +38,7 @@ test('entry curves feed existing all-road movement/pose phases without a second 
 test('unsupported entry lifecycle/pose branches remain explicit instead of silently removing their flags',()=>{
  const {r,agent,frame}=setup(fixture.cases[1].input),base={...agent,acceleration:agent.acceleration,elapsed:r.elapsed,lifetime:r.lifetime,delta:r.delta};
  assert.throws(()=>nativeVehicleRoadEntryTravel({...base,flags:0}),/entry lifecycle/);
- assert.throws(()=>nativeVehicleRoadEntryTravel({...base,flags:0x20000|16|1}),/stopping\/arrival/);
+ assert.throws(()=>nativeVehicleRoadEntryTravel({...base,currentSpeed:0,targetSpeed:0,flags:0x20000|16|1}),/stopping\/arrival/);
  assert.throws(()=>nativeVehicleRoadEntryTravel({...base,flags:0x20000,elapsed:200000}),/expiry/);
  const pose={...frame.primary[0].pose,direction:0,records:[nativeCarQueueRecordView(r.record)],getAgent:()=>agent,getCommon:frame.getCommon};
  assert.throws(()=>nativeVehicleCommitRoadPoses({...pose,handlerIdentity:0xcad37bd0}),/non-drone/);

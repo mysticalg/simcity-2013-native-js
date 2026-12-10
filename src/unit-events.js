@@ -31,7 +31,7 @@ export function validateUnitEventTables(rule) {
 // parameter payloads still require their corresponding native consumers.
 // Omitting success retains strict validation of BOTH branches for callers
 // that need an entirely supported program (including worker creation).
-export function validateUnitEvents(rule,success,soundAliases,dispatchSoundEvent) {
+export function validateUnitEvents(rule,success,soundAliases,dispatchSoundEvent,dispatchAlertEvent,dispatchLifecycleEvent) {
   if(success!==undefined&&typeof success!=='boolean')throw Error('Native event branch must be explicit');
   validateUnitEventTables(rule);
   // 006b6440's failure audio callback guards on the FAILURE offset but reads
@@ -40,6 +40,13 @@ export function validateUnitEvents(rule,success,soundAliases,dispatchSoundEvent)
   const fields=success===true?['successEvents']:success===false&&(rule.raw[24]|0)<0?['failureEvents']:['successEvents','failureEvents'];
   for (const field of fields) {
     for (const event of rule[field]??[]) {
+      //An explicit alert-output owner can retain original show records.
+      //This does not synthesize an alert definition or claim UI playback.
+      if(event.type===2&&event.flags===2&&event.parameter===0xffffffff&&typeof dispatchAlertEvent==='function')continue;
+      //These original removal records belong to separate registered
+      //presentation observers. An explicit output owner may retain them;
+      //this does not synthesize their game/UI effects or interpret their IDs.
+      if((event.type===0x85&&event.flags===0||event.type===0x86&&event.flags===2)&&event.parameter===0xffffffff&&typeof dispatchLifecycleEvent==='function')continue;
       if(event.type===3&&event.flags===0&&event.parameter===0xffffffff&&soundAliases!==undefined){if(nativeUnitSoundEventIgnored(event,soundAliases)||typeof dispatchSoundEvent==='function')continue;}
       if (event.parameter !== 0xffffffff ||
           !((event.type === 2 && event.flags === 4) ||
@@ -50,7 +57,7 @@ export function validateUnitEvents(rule,success,soundAliases,dispatchSoundEvent)
 }
 
 export function prepareUnitEvents(rule, success, applied, context) {
-  validateUnitEvents(rule,success,context.unitSoundAliases,context.dispatchSoundEvent);
+  validateUnitEvents(rule,success,context.unitSoundAliases,context.dispatchSoundEvent,context.dispatchAlertEvent,context.dispatchLifecycleEvent);
   // Sound events have their own native observer. Only source-proven ignored
   // aliases pass validation here, so they do not reach the alert/UI receiver.
   const events = (rule[success ? "successEvents" : "failureEvents"] ?? []).filter(event=>event.type!==3);
@@ -58,7 +65,7 @@ export function prepareUnitEvents(rule, success, applied, context) {
   // observer gates on the failure offset but reads the SUCCESS sound table.
   // Retain actual nonignored records for an explicit sound-object consumer.
   const soundEvents=success||(rule.raw[24]|0)>=0?(rule.successEvents??[]).filter(event=>event.type===3&&!nativeUnitSoundEventIgnored(event,context.unitSoundAliases)):[];
-  if (events.length && typeof context.emitEvent !== "function")
+  if (events.some(event=>!(event.type===2&&event.flags===2)&&event.type!==0x85&&event.type!==0x86) && typeof context.emitEvent !== "function")
     throw Error("Missing native unit event receiver");
   // 0061ef90 invokes the success callback once after the full application
   // batch; 0076fe50 walks each UI-event record once. Other event consumers are
@@ -77,5 +84,7 @@ export function prepareUnitEvents(rule, success, applied, context) {
 export function emitUnitEvents(events, rule, success, applied, context) {
   for (const event of events)
     if(event.type===3)context.dispatchSoundEvent(event,{rule:rule.id,success,applied});
+    else if(event.type===2&&event.flags===2)context.dispatchAlertEvent(event,{rule:rule.id,success,applied});
+    else if(event.type===0x85||event.type===0x86)context.dispatchLifecycleEvent(event,{rule:rule.id,success,applied});
     else context.emitEvent(event, { rule: rule.id, success, applied });
 }

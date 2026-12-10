@@ -2,9 +2,11 @@ import {specializeUnitRule,countUnitRule,runUnitRule,AGENT_RESOURCE_FLAG} from '
 import {prepareUnitEvents,emitUnitEvents} from './unit-events.js';
 import {prepareUnitPropertyView,applyUnitPropertyView} from './unit-property-views.js';
 const index=n=>Number.isInteger(n)&&n>=-0x80000000&&n<=0x7fffffff,uint=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff;
-const starts=new Set(['427e0347','427e0344','427e0346']),forwards=new Set(['f1495c9b','f1495c98','f1495c9a']),finishes=new Set(['ba30f7ba','ba30f7b9','ba30f7bb','b1f50a4b','b2d5ad38','8cd053f2']);
+const intakeForwards=new Set(['20d78be6','4c5406bc','55e19e45','6415d96f','9be6f3d6','a4376674','a4376676','a4376677','b03bf664','b03bf665','b03bf666','b66be67f','bfce85b5','c239d424','c239d425','c239d427','cd01bc7c','d5f45505']);
+const starts=new Set(['427e0347','427e0344','427e0346','846eb953']),forwards=new Set(['f1495c9b','f1495c98','f1495c9a',...intakeForwards]),finishes=new Set(['ba30f7ba','ba30f7b9','ba30f7bb','b1f50a4b','b2d5ad38','8cd053f2']);
+export const nativeResidentialIntakeAction=rule=>intakeForwards.has(rule?.id);
 function validate(rule){
- const expected=starts.has(rule?.id)?0x00800001:forwards.has(rule?.id)?0x01000000:finishes.has(rule?.id)?0x03000000:null;
+ const expected=rule?.id==='846eb953'?0x00800000:starts.has(rule?.id)?0x00800001:forwards.has(rule?.id)?0x01000000:finishes.has(rule?.id)?0x03000000:null;
  if(expected===null||rule.raw?.length!==36||rule.raw[1]!==expected||rule.minApply!==1||rule.maxApply!==1||rule.agentTests?.length||rule.scopes?.map?.length||rule.scopes?.global?.length||rule.raw[17]||rule.raw.slice(26,30).some(Boolean)||rule.raw[33]!==rule.transports?.length||rule.raw[34]!==rule.transportId||rule.raw[35]!==rule.handlerId)throw Error('Unsupported original residential construction action');
  return expected;
 }
@@ -26,14 +28,15 @@ function prepared(source,context,services){
  // every scope remains unlimited,006201e0 returns true with application0,
  // before its configured minimum/maximum clamp. Constructor/flags/send still
  // run outside0061e6f0's positive-count resource loop.
- const unlimited=starts.has(rule.id)&&counted.count>0&&program.scopes.local.every(op=>op.output<0||op.input===0&&op.output===0);
+ const unlimited=(starts.has(rule.id)||intakeForwards.has(rule.id))&&counted.count>0&&program.scopes.local.every(op=>op.output<0||op.input===0&&op.output===0);
  return{rule,program,scope,bound,result:{...counted,count:unlimited?0:counted.count,eligible:counted.count>0},flags};
 }
 function interfaces(services){if(!services||typeof services.boundTransaction!=='function'||typeof services.setBoundTransaction!=='function')throw Error('Original construction transaction binding owner required');}
 export function countResidentialConstructionRule(source,context,services){interfaces(services);return prepared(source,context,services).result;}
 
 // Source 006201e0 ->0061e6f0 action branches for the twelve original
-// construction programs. Allocation, startup and forwarding are the actual
+// construction programs and the verified846EB953 removal Signal. Allocation,
+// startup and forwarding are the actual
 // registered owners. A forward is005db530 kind3, not005db460 startup.
 export function runResidentialConstructionRule(source,context,services){
  interfaces(services);const value=prepared(source,context,services),{rule,program,scope,result}=value;

@@ -9,6 +9,8 @@ const f=Math.fround,finite=n=>Number.isFinite(n)&&Number.isFinite(f(n)),word=n=>
 const vec=value=>Array.isArray(value)&&value.length===3&&value.every(finite);
 const cameraVector=value=>value?.isVector3?value.toArray():value;
 const immigrantEntries=new Set(['31ed442d','31ed442e','31ed442f','23f3e9e6','23f3e9e5','23f3e9e4','35f1c7a7','35f1c7a4','35f1c7a5']);
+const constructionEntries=new Set(['87aa975c','87aa975d','87aa975e']);
+const residentialReturnEntries=new Set(['3271b8c8','3271b8c9','3271b8ca']);
 // These aliases were checked against all nine original inherited model and
 // transform tables by recover_immigration_car_assets.py. The caller supplies
 // the real scene appearance identity; carried resources are never inferred.
@@ -19,6 +21,8 @@ export function nativeCarAppearanceAssetPaths(identity){
  const [group,key]=fields;
  if((group==='40e0c600'||group==='40e1c600')&&key==='66b91bdf'||group==='40e02d00'&&key==='dc01b946')return{assetBase:'./assets/traffic/',catalogFile:'catalog.json'};
  if((group==='40e0c600'||group==='40e1c600')&&immigrantEntries.has(key))return{assetBase:'./assets/traffic/immigration/',catalogFile:'transport-catalog.json'};
+ if((group==='40e0c600'||group==='40e1c600')&&constructionEntries.has(key))return{assetBase:`./assets/traffic/construction/${key}/`,catalogFile:'transport-catalog.json'};
+ if((group==='40e0c600'||group==='40e1c600')&&residentialReturnEntries.has(key))return{assetBase:'./assets/traffic/residential-return/',catalogFile:'transport-catalog.json'};
  if(group==='40e0c100'&&key==='a9ecede4')return{assetBase:'./assets/traffic/immigration/',catalogFile:'carried-resource-catalog.json'};
  throw Error('Original car appearance assets not admitted: '+identity);
 }

@@ -67,7 +67,7 @@ export class NativeHiddenSinks{
    set binChanges(value){if(!word(value))throw Error('Original Unit resource revision required');if(owner.resourceRevisions)owner.resourceRevisions.set(slot,value);else initialRevision=value;},
    get boundTransaction(){return record.boundTransaction;},set boundTransaction(value){record.boundTransaction=value;},
    get ruleInstances(){return(record.ruleInstances??record.clocks.map(row=>row.rule)).map(id=>registry.ruleIndex(parseInt(id,16)));},
-   frame:{get flags(){return frame.flags;},get scale(){return frame.scale;},get position(){return frame.position;},get axes(){return frame.basis;}},
+   frame:{get flags(){return frame.flags;},get revision(){return frame.revision;},get scale(){return frame.scale;},get position(){return frame.position;},get axes(){return frame.basis;}},
   };
   this.views.set(slot,{record,unit});this.core.units[slot]=unit;return unit;
  }

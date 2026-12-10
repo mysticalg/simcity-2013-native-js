@@ -1,0 +1,13 @@
+"""Execute original retirement departure eligibility with empty consuming sources."""
+from pathlib import Path
+source=Path(__file__).with_name('verify_native_residential_construction.py').read_text(encoding='utf-8').split('cases=[]')[0]
+exec(source)
+retirement=json.loads((repo/'assets/rules/residential-retirement.json').read_text());cases=[]
+for identity,rule in retirement['rules'].items():
+ if rule['raw'][1]not in[0x02810000,0x02800000,0x00800000]or rule['raw'][12]or rule['raw'][17]or rule['propertyOperations']or not any(op['input']>0 for op in rule['scopes']['local']):continue
+ for capacity in[0,1,5]:
+  cursor=STORAGE;u.mem_write(P,bytes(0x1000000));u.mem_write(POOL,engine.pool);w(0,-1);keys=sorted({op['resource']for rows in rule['scopes'].values()for op in rows});prototype=dict(bins=[dict(resource=op['resource'],amount=0,capacity=capacity)for op in rule['scopes']['nearby']]);state=dict(resources=keys,indices={key:i for i,key in enumerate(keys)},rule=rule,prototype=prototype,created=[],calls=[])
+  w(CORE,CVT);w(CORE+0x10,REG);w(REG,RVT);w(RVT+0x40,GETLIB);w(RVT+0x58,RESOURCE);w(RVT+0xcc,TINDEX);w(RVT+0xc8,TRANSPORT);w(LIB,POOL);w(CORE+0x166c,TXNS);w(CORE+0x165c,STAMPS);w(CORE+0x1660,STAMPS+4);w(CORE+0x1664,STAMPS+4096);w(CORE+0x164c,FREE);w(CORE+0x1650,FREE);w(CORE+0x1654,FREE+4096);w(STAMPS,2);w(CORE+0x584,UNITSTAMPS);w(UNITSTAMPS+7*4,26);w(CVT+0x1e8,0x5db4f0);w(CORE+0x187c,QUEUE);w(CORE+0x1880,QUEUE);w(CORE+0x1884,QUEUE+65536);w(CVT+0x34,GETREG);w(RVT+0x74,PROPERTYSET);bins(PROTO+0xc,prototype['bins']);w(PROTO+8,0);u.mem_write(RULE,struct.pack('<33I',*rule['raw'][:33]));w(RULE+0x94,rule['transportId']);w(RULE+0x98,rule['handlerId'])
+  rows=[dict(resource=key,amount=0,capacity=50)for key in keys if any(op['resource']==key for op in rule['scopes']['local'])];bins(UNIT+0x210,rows);w(UNIT+0x200,(1<<13)|(1<<30));w(UNIT+0x358,-1);w(UNIT+0x2ac,0);w(STATE+0x14,-1)
+  eligible=run(0x6201e0,[0,RULE,STATE,CORE]);cases.append(dict(rule=identity,local=rows,prototype=prototype,eligible=eligible,applied=rd(STATE),created=state['created'],calls=state['calls']))
+a.out.write_text(json.dumps(dict(format=1,routine='006201e0',sourceCodeSha256=sha,compiledLibrarySha256=hashlib.sha256(compiled).hexdigest(),scope='Whole original shipped retirement-departure eligibility with empty actual consuming local resource interfaces and varied explicit prototype capacity. No predicate/resource/count body hooks; creation/registry interfaces same validated constructor harness. No positive evacuation action is claimed.',cases=cases),indent=2)+'\n',encoding='utf-8',newline='\n');print('Captured',len(cases),'whole original empty-retirement departure checks; passing:',sum(row['eligible']for row in cases))

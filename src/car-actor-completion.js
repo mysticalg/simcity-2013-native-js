@@ -23,7 +23,7 @@ export function nativeReleaseCarExternalRoute(manager,identity,id,providers){
 // markers for the ordinary queue compactor and does not reorder survivors.
 export function nativeRemoveCarQueueRecord(records,id){
  if(!Array.isArray(records)||records.length>100000||!signed(id)||id<0)throw Error('Original owned car queue required');
- for(const row of records){if(!Array.isArray(row)||row.length!==5)throw Error('Original five-word car queue record required');if(row[4]===id){row[4]=-1;return true;}}
+ for(const row of records){if(!Array.isArray(row)||row.length!==5)throw Error('Original five-word car queue record required');if(row[4]===id){row[4]=0xffffffff;return true;}}
  return false;
 }
 
@@ -37,7 +37,7 @@ export function nativeRemovePrivateCarQueueRecord(records,id,providers){
   const actor=call(providers,'getActor',id),common=call(providers,'getCommon',id),reference=providers?.actorDefaults?.sourceReference;
   if(!Array.isArray(reference)||reference.length!==2||!reference.every(n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff))throw Error('Original source-reference reset globals required');
   nativeReleaseCarRouteReservations(actor,common,providers);
-  row[4]=-1;actor.sourceReference=[...reference];return true;
+  row[4]=0xffffffff;actor.sourceReference=[...reference];return true;
  }
  return false;
 }

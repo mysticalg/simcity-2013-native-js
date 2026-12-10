@@ -6,6 +6,13 @@ export const nativeCityRuntimeAssetPaths=Object.freeze({
  unitSinkBindings:'assets/rules/unit-sink-bindings.json',
  creation:'assets/rules/residential-create.json',
  construction:'assets/rules/residential-construction.json',
+ residentialRetirement:'assets/rules/residential-retirement.json',
+ workerPrograms:'assets/rules/residential-workers.json',
+ unitSoundAliases:'assets/rules/unit-sound-aliases.json',
+ transportDeliveryProperties:'assets/rules/transport-delivery-properties.json',
+ transportEntryAliases:'assets/traffic/transport-entry-aliases.json',
+ coreTransportEntries:'assets/traffic/core-transport-entries.json',
+ homeCompletion:'assets/rules/home-completion.json',
  roadDefinitionProperties:'assets/rules/road-definition-properties.json',
  workerRoadProperties:'assets/traffic/worker-road-properties.json',
  roadNodeProperties:'assets/traffic/road-node-properties.json',
@@ -19,5 +26,6 @@ export const nativeCityRuntimeAssetPaths=Object.freeze({
 
 export async function loadNativeCityRuntimeAssets(readJSON){
  if(typeof readJSON!=='function')throw Error('Original native runtime asset reader required');
- return Object.fromEntries(await Promise.all(Object.entries(nativeCityRuntimeAssetPaths).map(async([key,file])=>[key,await readJSON(file)])));
+ const assets=Object.fromEntries(await Promise.all(Object.entries(nativeCityRuntimeAssetPaths).map(async([key,file])=>[key,await readJSON(file)])));
+ return{...assets,residentialCreation:assets.creation,residentialConstruction:assets.construction};
 }

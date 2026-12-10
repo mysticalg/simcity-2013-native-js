@@ -1,0 +1,139 @@
+{
+  "format": 1,
+  "visual": "00b1b104:40e1c600:87aa975c",
+  "appearance": "00b1b104:40e1c600:87aa975c",
+  "appearanceProperty": "0d8c29c3",
+  "modelsProperty": "0d897169",
+  "models": [
+    {
+      "reference": [
+        "2f4e681b",
+        "00000000",
+        "3184045e"
+      ],
+      "file": "models/3184045e.json",
+      "sourceSha256": "461c26d53daa46a6f5a7716874d866efc4338e9aa292164bab4dc9259791b92e",
+      "convertedSha256": "333d0fd22000860829dcb144a403e8a0d1cbd66bca31ce1975e8971f7ee6065a",
+      "vertices": 1177
+    },
+    {
+      "reference": [
+        "2f4e681b",
+        "00000000",
+        "9fb48d53"
+      ],
+      "file": "models/9fb48d53.json",
+      "sourceSha256": "4564e1296ccf2a13a20aad0ba418a91204e0a7459c9fddc8b552a4726912dc6e",
+      "convertedSha256": "cc0ef17301599c112124a6f1b191b84cb05f67ddcab9de79a55ad4c39c5c32e1",
+      "vertices": 886
+    },
+    {
+      "reference": [
+        "2f4e681b",
+        "00000000",
+        "9fb48d50"
+      ],
+      "file": "models/9fb48d50.json",
+      "sourceSha256": "3ff108b3dfdc8e4362ebf83965f196548a84e158da9010193b9d88d1d823a233",
+      "convertedSha256": "100f13d5ffac2cd35fd300773e92abfdcbfcb5ed8447f929355fae7d34511f31",
+      "vertices": 616
+    },
+    {
+      "reference": [
+        "2f4e681b",
+        "00000000",
+        "9fb48d51"
+      ],
+      "file": "models/9fb48d51.json",
+      "sourceSha256": "cdff2f17f4a00ba4234d838e1ab7ba78c7d8b9f3b3b6e0e7d6688711bce942e8",
+      "convertedSha256": "d35605cee9306d0a4245251e5a7867020fd82464e1aa0e208eb9207df95545e3",
+      "vertices": 290
+    }
+  ],
+  "selection": {
+    "routine": "00c14d50",
+    "loader": "00780e00",
+    "thresholdsProperty": "02e33a81",
+    "thresholds": [
+      300.0,
+      600.0,
+      1000.0
+    ],
+    "maximumDistanceProperty": "0ee7248c",
+    "maximumDistanceOverride": null,
+    "maximumDistance": 4000.0,
+    "maximumDistanceDerivation": "last threshold times captured00cf8d58",
+    "boundsProperty": "00f9efba",
+    "bounds": [
+      [
+        -2.0949909687042236,
+        -5.669469833374023,
+        0.0,
+        2.0949909687042236,
+        5.673876762390137,
+        5.327206134796143
+      ]
+    ]
+  },
+  "transform": {
+    "loader": "00780e00",
+    "appearance": "00b1b104:40e1c600:87aa975c",
+    "properties": {
+      "00fba610": null,
+      "00fba611": {
+        "type": 13,
+        "flags": 32768,
+        "value": 1.2000000476837158
+      },
+      "00fba613": null
+    },
+    "heightScaleEnabled": true,
+    "heightScaleEnableProperty": "0f1cd1f5",
+    "heightScaleEnableDefaultOwner": "006807c0"
+  },
+  "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+  "sourceReadOnlySha256": "98f56a59e82927332f579b19d4aafb2eb2e63847112cb5faafe3bfed783e7868",
+  "limitations": [
+    "These are separate original appearance choices, not interchangeable fallback models. The source scene-resource selection owner must choose which one belongs to each genuine actor.",
+    "Absent LOD thresholds use the original no-threshold branch; no thresholds are invented.",
+    "No journeys, poses, actor inventory or paint draws are created by asset loading."
+  ],
+  "sources": {
+    "00b1b104:40e1c600:87aa975c": {
+      "package": "SimCity_Graphics.package",
+      "sha256": "c25733753fd9f095e4ae92a0465ad89f179a454ec2fe4bcc6a7db187c1eeab33"
+    },
+    "00b1b104:48e1c600:814f66dd": {
+      "package": "SimCity_Game.package",
+      "sha256": "52b7659b34f4ef5e3ac7b34bf14517a72046addaa1454e69810ea5ef2a41af12"
+    },
+    "00b1b104:48e1c600:305dc2ac": {
+      "package": "SimCity_Game.package",
+      "sha256": "c1725c9b8cd25487cc744134b5ae0eced372e3c99269d3ccb950d5db9ae7c6ce"
+    },
+    "2f4e681b:00000000:a5913c65": {
+      "package": "SimCity_Graphics.package",
+      "sha256": "82e8f1b4db2abbf1eb1dfd58e4d108afeef1b094c8c8e8a8ecbbac0dcf5cd243"
+    },
+    "2f4e681b:00000000:8b36739b": {
+      "package": "SimCity_Graphics.package",
+      "sha256": "1f0722d279fb1a60316738ae655b83f387ba2bad6c8365cf05d47e43625b4912"
+    },
+    "2f4e681b:00000000:bdef9622": {
+      "package": "SimCity_Graphics.package",
+      "sha256": "79b2d97b0cb649c7ca5414e89dab18966e178dc2684f4b22c1fba411e9761ee0"
+    },
+    "2f4e681b:00000000:d055b34a": {
+      "package": "SimCity_Graphics.package",
+      "sha256": "b3e97f657379eba64ba1f1574e45749d45f14e98ac4dc9417715e19b5867d697"
+    },
+    "2f4e681b:00000000:125f96c7": {
+      "package": "SimCity_Graphics.package",
+      "sha256": "89e4fa84f89ad7ff6e20f60912817af59d70a30b20802f6194d3ea46327da17c"
+    },
+    "2f4e681b:00000000:996119ab": {
+      "package": "SimCity_Graphics.package",
+      "sha256": "b7b3f803cbc11d5f288d6e25b1e9384f1717916761b64e893d42637605cdec49"
+    }
+  }
+}

@@ -55,7 +55,8 @@ export class NativeResidentialWorld{
    requestCompletion:id=>nativeQueueCoreTransactionCompletion(this.core,id),createTransaction:(resource,rule)=>{
     const reference=root.runtime.reference,entryIndex=this.owners.entryIndex(resource);if(!index(entryIndex)||this.city.nativeUnits.pool.resolve(reference)<0)throw Error('Original construction entry and source Unit required');
     const position=this.owners.unitPosition(reference.slot);if(!Array.isArray(position)||position.length!==3||!position.every(n=>Number.isFinite(n)&&Number.isFinite(Math.fround(n))))throw Error('Original construction source position required');
-    const inventory=createTransactionInventory(this.construction,resource),handle=this.pool.generations.allocate(),id=parseInt(handle.slice(8),16),stamp=parseInt(handle.slice(0,8),16),transaction=nativeInitializeTransactionReference({...inventory,id,stamp,entryIndex,sourceRuleIndex:-1,position:position.map(Math.fround),createdTick:this.core.word17a0,handlerIndex:-1},reference);
+    const definitions=this.owners.transactionDefinitions?this.owners.transactionDefinitions(resource):this.construction;
+    const inventory=createTransactionInventory(definitions,resource),handle=this.pool.generations.allocate(),id=parseInt(handle.slice(8),16),stamp=parseInt(handle.slice(0,8),16),transaction=nativeInitializeTransactionReference({...inventory,id,stamp,entryIndex,sourceRuleIndex:-1,position:position.map(Math.fround),createdTick:this.core.word17a0,handlerIndex:-1},reference);
     if(this.pool.transactions.has(id))throw Error('Construction transaction slot is already owned');this.pool.transactions.set(id,transaction);this.core.transactionGenerations[id]=stamp;return transaction;
    },
    sendTransaction:(id,rule)=>nativeSendRuleTransaction(this.core,id,this.owners.ruleIndex(rule.id),rule),forwardTransaction:(id,rule)=>nativeQueueBoundRuleTransaction(this.core,id,root.runtime.reference.slot,this.owners.ruleIndex(rule.id)),
@@ -64,7 +65,7 @@ export class NativeResidentialWorld{
  place(lotId,creationTick){return placeFreshNativeResidence(this.city,lotId,this.creation,this.construction,this.services(lotId,{fresh:true,creationTick}));}
  ruleContext(lotId){return nativeResidentialConstructionContext(this.city,lotId,this.creation,this.construction,this.services(lotId)).context;}
  runRule(lotId,root){const result=runNativeResidentialConstruction(this.city,lotId,this.creation,this.construction,root,this.services(lotId));this.owners.unitChanged(lotId,result);return result;}
- runPeriodicRoot(lotId,root){const asset=this.city.nativeUnits.lots.get(lotId)?.asset;if(!this.construction.assets[asset]?.periodic.some(row=>row.rule===root))throw Error('Original attached residential periodic root required');return this.runRule(lotId,root);}
+ runPeriodicRoot(lotId,root){const asset=this.city.nativeUnits.lots.get(lotId)?.asset;if(this.construction.assets[asset]?.periodic.some(row=>row.rule===root))return this.runRule(lotId,root);if(typeof this.owners.runPeriodicRoot==='function')return this.owners.runPeriodicRoot(lotId,root,this);throw Error('Original attached residential periodic root required');}
  dispatchDeferred(){return this.owners.dispatchDeferred(this);}
  dispatchUnitEvents(){return this.owners.dispatchUnitEvents(this);}
  stepSignals(delta){return nativeUpdateSignalTransport(this.signal,delta,this.signalProviders);}

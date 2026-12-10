@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "entries": [
+    "40e0c600:87aa975e"
+  ],
+  "catalogs": {
+    "transport": "transport-catalog.json"
+  },
+  "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+  "sourceReadOnlySha256": "98f56a59e82927332f579b19d4aafb2eb2e63847112cb5faafe3bfed783e7868",
+  "sources": {
+    "00b1b104:40e1c600:87aa975e": {
+      "package": "SimCity_Graphics.package",
+      "sha256": "762126dcb06c890a838b9c4f303643a480bfd57af0d109122f10cf4c37a6dce1"
+    },
+    "00b1b104:48e1c600:814f66dd": {
+      "package": "SimCity_Game.package",
+      "sha256": "52b7659b34f4ef5e3ac7b34bf14517a72046addaa1454e69810ea5ef2a41af12"
+    },
+    "00b1b104:48e1c600:305dc2ac": {
+      "package": "SimCity_Game.package",
+      "sha256": "c1725c9b8cd25487cc744134b5ae0eced372e3c99269d3ccb950d5db9ae7c6ce"
+    },
+    "2f4e681b:00000000:972c16ab": {
+      "package": "SimCity_Graphics.package",
+      "sha256": "f5328bade15820d3a870c94a7a8b2e50dab0e5fc0c8353b96b8087fb1870bffe"
+    },
+    "2f4e681b:00000000:874a6855": {
+      "package": "SimCity_Graphics.package",
+      "sha256": "61b5e0d3c685b024bf9e09f2b2d035a1c62f6e25dd71396bc0cf38521a026227"
+    },
+    "2f4e681b:00000000:a66aa4d4": {
+      "package": "SimCity_Graphics.package",
+      "sha256": "b1e2145084cdc6c975c132e6e88c3665fdb159d876f670e2991d9aad09a0da6a"
+    },
+    "2f4e681b:00000000:80fd4410": {
+      "package": "SimCity_Graphics.package",
+      "sha256": "59e28e0dad65a50efffc38c35036ecb60975dea4c9565839b72dc773ea58dcf0"
+    },
+    "2f4e681b:00000000:125f96c7": {
+      "package": "SimCity_Graphics.package",
+      "sha256": "89e4fa84f89ad7ff6e20f60912817af59d70a30b20802f6194d3ea46327da17c"
+    },
+    "2f4e681b:00000000:b52ba70a": {
+      "package": "SimCity_Graphics.package",
+      "sha256": "3f698c11205c4afeba91f8a6d5e491b61b5ff1301fe77e61f424a93dca7e2941"
+    }
+  },
+  "scope": "Selected original transport appearance chains with native loader culling defaults. Scene selection remains its owning operation."
+}

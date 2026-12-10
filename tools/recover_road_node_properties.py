@@ -6,7 +6,7 @@ from pathlib import Path
 from dbpf import Package
 from properties import props
 FIELDS=['0ea241ea','0ee6d463','0f9b2e0f','0bd81a2d','0bd81a2f','0bd81a31']
-CONFIGURATION_FIELDS=['0d96972a','0d969733','0e27baa6','0d48b8c3','0d48d2ea','0d48b8da']
+CONFIGURATION_FIELDS=['0d96972a','0d969733','0e27baa6','0d48b8c3','0d48d2ea','0d48b8da','0e27bd82','0e27bd86']
 
 
 def recover(game,catalog,output):

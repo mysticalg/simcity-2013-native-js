@@ -11,6 +11,16 @@ out.mkdir(parents=True)
 for folder in ['src','assets','vendor']:shutil.copytree(root/folder,out/folder)
 shutil.copy2(root/'style.css',out/'style.css')
 html=(root/'region.html').read_text(encoding='utf-8').replace('__SIMCITY_BUILD__',sha).replace('data-multiplayer="true"','data-multiplayer="true" data-independent="true"')
+#Pin every source module, including newly connected simulation owners, to
+#this release. GitHub Pages otherwise may cache an unversioned child module
+#while its parent has already updated.
+def pin_modules(match):
+    value=json.loads(match.group(2))
+    for source in sorted((root/'src').rglob('*.js')):
+        name='./'+source.relative_to(root).as_posix()
+        value['imports'][name]=name+'?v='+sha
+    return match.group(1)+json.dumps(value,indent=2)+match.group(3)
+html=re.sub(r'(<script type="importmap">)([\s\S]*?)(</script>)',pin_modules,html,count=1)
 version=json.loads((root/'package.json').read_text(encoding='utf-8'))['version']
 html=re.sub(r'(data-game-version[^>]*>)[^<]*',lambda match:match[1]+'Version '+version,html)
 for name in ['index.html','region.html']:(out/name).write_text(html,encoding='utf-8',newline='\n')

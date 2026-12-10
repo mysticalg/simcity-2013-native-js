@@ -1,5 +1,7 @@
 # SimCity (2013) â€” native browser reconstruction
 
+Current development connects genuine construction trucks and incoming residents' cars to the actual city runtime, road graph, junctions and bundled original artwork. Isolated normal-city checks now show moving vehicles and preserve their native state through shared saves, offline reload and reconnection. Complete journeys and walking Sims remain unfinished; these development changes are not yet a live release. [Integration evidence and current limits](docs/native-city-traffic-integration.md).
+
 Version 0.2.72 restores the original approach avenues missing between city entrances and regional highways, and the original city-side railway sections that were incorrectly clipped away. It uses the selected city's original curves and shared native road artwork while preserving saved streets, buildings and pending edits. [Connection geometry and remaining simulation gaps](docs/city-region-connections.md). This fixes rendering; moving traffic, walking Sims and native regional journeys remain unfinished.
 
 Version 0.2.71 restores a visible Info / Inspect button using the original info icon. It remains available for visiting cities and exits construction before selecting buildings or roads. Existing building details, density information and utility shutdown/reopen controls remain available. The inspector code had survived the toolbar migration, but its visible entry had been dropped.

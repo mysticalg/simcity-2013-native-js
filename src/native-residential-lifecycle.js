@@ -17,7 +17,7 @@ export function nativeResidentialRuleContext(city,lotId,definition,services={}){
  const owner={base,alternateGroup:0,lookup,current:resolveNativeUnitPropertyView(base,0,runtime.propertySelector,lookup)};
  Object.defineProperty(owner,'selector',{get:()=>runtime.propertySelector,set:value=>{if(!word(value))throw Error('Invalid native graphics-state selector');runtime.propertySelector=value;}});
  const stateRules=city.nativeUnits.resources.assets[record.asset].layers.flatMap(layer=>layer.ruleRegistrations['08327d52']??[]);
- const context={...profile,completeFloatProperties:true,completeKeyProperties:true,completeIntProperties:true,local:root.local,global:city.nativeGlobals.bins,boundTransaction:null,unitPropertyView:owner,unitMaps:{fields:city.nativeMaps.fields,regions:city.nativeMaps.regions(record.asset,[lot.x,lot.y])},unitSoundAliases:services.unitSoundAliases,dispatchSoundEvent:services.dispatchSoundEvent};
+ const context={...profile,completeFloatProperties:true,completeKeyProperties:true,completeIntProperties:true,local:root.local,global:city.nativeGlobals.bins,boundTransaction:null,unitPropertyView:owner,unitMaps:{fields:city.nativeMaps.fields,regions:city.nativeMaps.regions(record.asset,[lot.x,lot.y])},unitSoundAliases:services.unitSoundAliases,dispatchSoundEvent:services.dispatchSoundEvent,dispatchAlertEvent:services.dispatchAlertEvent,dispatchLifecycleEvent:services.dispatchLifecycleEvent};
  Object.defineProperty(context,'localFlags',{get:()=>root.localFlags,set:value=>{if(typeof value!=='bigint'||value<0n||value>0xffffffffffffffffn)throw Error('Invalid owned native unit flags');root.localFlags=value;}});
  context.emitEvent=(event,meta)=>{if(typeof services.emitEvent!=='function')throw Error('Original Unit event output receiver required');services.emitEvent(event,meta);};
  context.onMapChanged=(resource,region,field)=>{
@@ -107,7 +107,7 @@ export function createFreshNativeResidence(city,lotId,definition,services){
  const previewUnits=Object.assign(Object.create(Object.getPrototypeOf(city.nativeUnits)),city.nativeUnits,{lots:new Map(city.nativeUnits.lots),events:[],observerBusy:false});previewUnits.lots.set(lotId,previewRecord);
  const previewMaps={fields:new Map([...city.nativeMaps.fields].map(([id,field])=>[id,{...field,values:new Int32Array(field.values)}])),regions:city.nativeMaps.regions.bind(city.nativeMaps)};
  const previewCity={lots:city.lots,nativeUnits:previewUnits,nativeGlobals:{bins:cloneBins(city.nativeGlobals.bins)},nativeMaps:previewMaps};
- const previewServices={...services,emitEvent:()=>{},dispatchSoundEvent:services.dispatchSoundEvent===undefined?undefined:()=>{},mapObservers:[],beforeProperties:[],afterProperties:[],propertiesChanged:[]};
+ const previewServices={...services,emitEvent:()=>{},dispatchSoundEvent:services.dispatchSoundEvent===undefined?undefined:()=>{},dispatchAlertEvent:services.dispatchAlertEvent===undefined?undefined:()=>{},dispatchLifecycleEvent:services.dispatchLifecycleEvent===undefined?undefined:()=>{},mapObservers:[],beforeProperties:[],afterProperties:[],propertiesChanged:[]};
  const preview=dispatch(previewCity,lotId,definition,previewServices);if(!preview.ok)return preview;
  root.runtime=runtime;root.localFlags=flags(profile);
  if(services.beforeCreation)services.beforeCreation(root,runtime);

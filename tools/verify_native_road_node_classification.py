@@ -23,7 +23,9 @@ def run_classification(row):
  w(REGISTRY+64+0x28,GETCONFIG);w(REGISTRY+64+0x9c,FINDKIND);w(MANAGER+0x148,GRAPH)
  properties.clear();cursor=PROPERTYBASE
  for key,prop in configuration.items():
-  at=cursor;cursor+=0x2000;properties[int(key,16)]=at;w(at+0x10,prop['flags']|(prop['type']<<16));w(at,at+0x20);w(at+8,len(prop['value']))
+  at=cursor;cursor+=0x2000;properties[int(key,16)]=at;w(at+0x10,prop['flags']|(prop['type']<<16))
+  if not(prop['flags']&0x10):floats(at,[prop['value']]);continue
+  w(at,at+0x20);w(at+8,len(prop['value']))
   if prop['type']==32:
    for index,value in enumerate(prop['value']):u.mem_write(at+0x20+index*12,struct.pack('<3I',*value))
   else:floats(at+0x20,prop['value'])

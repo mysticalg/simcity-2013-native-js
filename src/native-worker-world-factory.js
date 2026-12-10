@@ -45,6 +45,7 @@ export class NativeWorkerSourceOwners{
   this.assets=assets;this.roadRuntime=roadRuntime;this.graphics=graphics;this.entryKeys=entryKeys;
   this.entryIndices=new Map(entryKeys.map((key,index)=>[parseInt(key.split(':')[1],16),index]));
   this.unitViews=new WeakMap();this.sinkViews=new Map();this.scenes=new WeakMap();this.propertyViews=new Map();
+  this.graphicsSets={...assets.creation?.graphicsPropertySets,...assets.construction?.graphicsPropertySets};
   this.handlerIndices=new Map();this.world=null;this.carSinks=null;
   this.owners={
    resolveHandler:identity=>this.handlerIndices.get(identity)??-1,
@@ -124,7 +125,7 @@ export class NativeWorkerSourceOwners{
   const selector=view.record.root.runtime.propertySelector,group=view.record.graphicsGroup??0;
   let resource=paths.visualResource.resource,scalarRecord=metadata.visualResource;
   if(selector!==0||group!==0){
-   const creation=this.assets.creation,sets={...creation?.graphicsPropertySets,...this.assets.construction?.graphicsPropertySets};
+   const creation=this.assets.creation,sets=this.graphicsSets;
    const base=sets[creation?.assets?.[view.record.asset]?.graphicsBase];
    if(!base)throw Error('Original selected worker Unit base property registry required');
    const selected=resolveNativeUnitPropertyView(base,group,selector,(instance,owner)=>sets[hex(owner)+':'+hex(instance)]??null);
@@ -180,9 +181,9 @@ export class NativeWorkerSourceOwners{
  }
  canReach(rule,context,record){
   if(rule?.handlerId!==CAR)throw Error('Original non-Vehicle agent-test handler is not bound');
-  const source=record??[...this.hiddenSinks.hidden.records.values()].find(value=>value.root.local===context?.local);
+  const source=record??[...this.hiddenSinks.views.values()].find(value=>value.record.root.local===context?.local)?.record;
   const reference=source?.root.runtime.reference;
-  if(!reference||this.hiddenSinks.hidden.get(reference)!==source)throw Error('Actual worker source Unit reference required');
+  if(!reference||this.hiddenSinks.hidden.pool.resolve(reference)!==reference.slot||this.hiddenSinks.current(reference.slot).record!==source)throw Error('Actual worker source Unit reference required');
   const unit=this.unitForIndex(reference.slot);
   if(!Array.isArray(rule.agentTests)||!Array.isArray(rule.raw)||rule.raw.length!==36||rule.raw[32]!==rule.agentTests.length)
    throw Error('Original Vehicle agent-test table required');
@@ -211,7 +212,7 @@ export class NativeWorkerSourceOwners{
 export function createNativeWorkerWorld(context){
  const {core,pool,registry,hiddenSinks,assets,randomStates,roadRuntime,snapshot=null}=context;
  const graphics=context.graphics??new NativeWorkerGraphics(core,randomStates.scene);
- required(roadRuntime,['advanceTick','snapshot','restore','bindWorld'],'worker road frame');
+ required(roadRuntime,['advanceTick','finishFrame','snapshot','restore','bindWorld'],'worker road frame');
  if(!roadRuntime.roadWorld||!roadRuntime.unitPathState||!roadRuntime.admissionState||!graphics?.sceneCore)
   throw Error('Actual worker road tables, admission state and graphics core required');
  const shapeCatalog=assets.carShapeProperties;
@@ -251,7 +252,7 @@ export function createNativeWorkerWorld(context){
   entryIndex:identity=>source.entryIndices.get(identity)??-1,
   canReach:(rule,unitContext,record)=>source.canReach(rule,unitContext,record),
   sinkHandlerIndices:sink=>source.sinkHandlerIndices(sink),
-  dispatch:()=>world.dispatch(),advanceTick:delta=>roadRuntime.advanceTick(world,delta),
+  dispatch:()=>world.dispatch(),advanceTick:delta=>roadRuntime.advanceTick(world,delta),finishFrame:delta=>roadRuntime.finishFrame(delta),
   completeTransaction:id=>nativeQueueCoreTransactionCompletion(core,id),
   snapshot:()=>({format:1,mapping,actors:clone([...world.actors]),common:clone([...world.handler.records]),
    handler:clone({initialized:world.handler.initialized,active:world.handler.active,entries:world.handler.entries}),

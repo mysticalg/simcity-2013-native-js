@@ -50,3 +50,30 @@ test('immigration keeps transport and carried-resource appearances separate, use
   assert.equal(transport.requested.some(path=>path==='./assets/traffic/catalog.json'),false);assert.equal(resource.requested.some(path=>path==='./assets/traffic/catalog.json'),false);
  }finally{transport.renderer.dispose();resource.renderer.dispose();}
 });
+
+test('all three original construction Vehicle entries load their recovered model and texture tables',async()=>{
+ for(const key of ['87aa975c','87aa975d','87aa975e']){
+  const appearance='40e0c600:'+key;
+  assert.deepEqual(nativeCarAppearanceAssetPaths(appearance),{assetBase:`./assets/traffic/construction/${key}/`,catalogFile:'transport-catalog.json'});
+  const {renderer,requested}=await load(appearance);
+  try{
+   assert.equal(renderer.catalog.visual,'00b1b104:40e1c600:'+key);
+   assert.equal(renderer.catalog.models.length,4);
+   assert.ok(requested.filter(path=>path.endsWith('.png')).length>0);
+   renderer.update(sourceScene(),[0,-30,20]);assert.equal(renderer.stats.rendered,1);
+   assert.ok(requested.filter(path=>path.includes('/models/')).every(path=>path.startsWith(`./assets/traffic/construction/${key}/`)));
+  }finally{renderer.dispose();}
+ }
+});
+
+test('home-intake return cars use their verified original appearance family and bundled textures',async()=>{
+ const index=JSON.parse(readFileSync(new URL('../assets/traffic/residential-return/catalog.json',import.meta.url)));
+ assert.deepEqual(index.entries,['40e0c600:3271b8c8','40e0c600:3271b8c9','40e0c600:3271b8ca']);
+ for(const identity of index.entries)assert.deepEqual(nativeCarAppearanceAssetPaths(identity),{assetBase:'./assets/traffic/residential-return/',catalogFile:'transport-catalog.json'});
+ const {renderer,requested}=await load(index.entries[0]);
+ try{
+  assert.equal(renderer.catalog.visual,'00b1b104:40e1c600:3271b8c8');assert.ok(requested.some(path=>path.endsWith('.png')));
+  renderer.update(sourceScene(),[0,-30,20]);assert.equal(renderer.stats.rendered,1);
+  assert.ok(requested.filter(path=>path.includes('/models/')).every(path=>path.startsWith('./assets/traffic/residential-return/')));
+ }finally{renderer.dispose();}
+});

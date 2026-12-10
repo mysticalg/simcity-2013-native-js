@@ -77,7 +77,7 @@ test('the actual node manager supplies no-node lane bounds and the original vehi
  const configuration={handlerIdentity:0x54abdf8c,leftHandTraffic:false,stoppedTimeLimit:10,orientationReference:[0,0,1],verticalFallback:[1,0,0],routeGeometry:{graph:world.graph,nodes:new Map()}};
  const movement=nativeWorkerRoadMovement(world,configuration);
  assert.equal(movement.distance2a4,3);
- assert.deepEqual(movement.laneIntervals,[{minimum:[0,0,0,0],maximum:[1,1,1,1]}]);
+ assert.deepEqual(movement.laneIntervals,[{minimum:[0,0,0,0],maximum:[1,1,1,1],oppositeMinimum:[0,0,0,0],oppositeMaximum:[1,1,1,1],crossingMasks:[[0,0,0,0],[0,0,0,0]]}]);
  const pose=world.primary[0].pose;
  configuration.routeGeometry.nodes.set(world.graph.paths[0].nodes[0],{});
  assert.throws(()=>nativeWorkerRoadMovement(world,configuration),/node-edge property container/);

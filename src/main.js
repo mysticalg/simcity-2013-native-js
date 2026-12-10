@@ -20,6 +20,8 @@ import { CityView } from "./renderer.js";
 import { PadInput } from "./input.js";
 import { replayCityCommand } from "./offline-city.js";
 import { RegionClient } from "./multiplayer.js";
+import {loadNativeCityRuntimeAssets} from './native-city-runtime-assets.js';
+import {createNativeCityRuntimeFactory} from './native-city-runtime.js';
 import { HeightField, bootstrapRoads,indexAuthoredRoadCurves } from "./terrain.js";
 import { terrainMaterial } from "./terrain-material.js";
 import { RegionView } from "./region-view.js";
@@ -1331,6 +1333,9 @@ function updateDensityInfo(){
   $('density-upgrade-road').hidden=(shared&&!mine)||status.limit>=3;
 }
 function updateHud() {
+  const trafficStatus=$('traffic-status'),pendingRoads=city.nativeTraffic?.carWorld?.roadChangesPending===true;
+  trafficStatus.hidden=!started||!pendingRoads;
+  if(pendingRoads)trafficStatus.textContent='Road changes are saved locally. Traffic will use the updated roads when current trips finish.';
   updateDensityInfo();
   publishNativeInspection();
   const utility=city?.lots.find(l=>l.id===inspectedLotId);
@@ -1565,21 +1570,25 @@ function frame(now) {
 }
 (async () => {
   try {
-    const [catalog, economyRules, definitions, clock, unitControls,menus,secondary,resources,globalDeclarations,globalSelection,nativeMapDefinitions,nativeRegionalDefinitions] = await Promise.all(
-      ["catalog.json", "rules/economy.json", "regions/catalog.json", "rules/clock.json", "rules/unit-controls.json","ui/native-menus/catalog.json","rules/secondary-units.json","rules/resource-init.json","rules/global-bins.json","rules/city-global-resources.json","rules/residential-maps.json","rules/regional-population.json"].map(
-        async (path) => {
-          const response = await fetch(assetUrl(`./assets/${path}`));
+    const resourceLoads=new Map(),readRuntimeJSON=path=>{
+      if(!resourceLoads.has(path))resourceLoads.set(path,(async()=>{
+          const response = await fetch(assetUrl(`./${path}`));
           if (!response.ok)
             throw Error(
               `A required game resource could not be loaded: ${path}`,
             );
           return response.json();
-        },
-      ),
-    );
+      })());
+      return resourceLoads.get(path);
+    };
+    const [coreAssets,nativeRuntimeAssets]=await Promise.all([
+      Promise.all(["catalog.json", "rules/economy.json", "regions/catalog.json", "rules/clock.json", "rules/unit-controls.json","ui/native-menus/catalog.json","rules/secondary-units.json","rules/resource-init.json","rules/global-bins.json","rules/city-global-resources.json","rules/residential-maps.json","rules/regional-population.json"].map(path=>readRuntimeJSON('assets/'+path))),
+      loadNativeCityRuntimeAssets(readRuntimeJSON),
+    ]);
+    const [catalog, economyRules, definitions, clock, unitControls,menus,secondary,resources,globalDeclarations,globalSelection,nativeMapDefinitions,nativeRegionalDefinitions]=coreAssets;
     nativeMenus=menus;
     regionDefinitions = definitions;
-    city = new City(catalog, economyRules, {clock,unitControls,nativeUnitDefinitions:{secondary,resources},nativeRegionalDefinitions,nativeGlobalDefinitions:{declarations:globalDeclarations,selected:globalSelection},nativeMapDefinitions});
+    city = new City(catalog, economyRules, {clock,unitControls,nativeUnitDefinitions:{secondary,resources},nativeRegionalDefinitions,nativeGlobalDefinitions:{declarations:globalDeclarations,selected:globalSelection},nativeMapDefinitions,nativeTrafficFactory:createNativeCityRuntimeFactory({assets:nativeRuntimeAssets})});
     city.developmentPolicy=1;city.maintenancePolicy=1;
     for(const category of civicCategoryChoices){const option=document.createElement('option');option.value=category;option.textContent=category;$('building-category').append(option);}
     populateCivicInventory();

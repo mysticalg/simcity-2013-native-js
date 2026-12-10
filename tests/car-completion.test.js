@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {nativeConstructCommonAgent} from '../src/car-common-initialization.js';
 import {nativeCompleteCarHandler} from '../src/transport-handler-completion.js';
-import {nativeRemovePrivateCarQueue,nativeRemovePublicCarQueue,nativeReleaseCarExternalRoute,nativeDestroyCarActor} from '../src/car-actor-completion.js';
-const fixture=JSON.parse(readFileSync(new URL('./fixtures/native-car-completion.json',import.meta.url))),queue=ids=>ids.map(id=>[0,0,0,0,id]),ids=records=>records.map(row=>row[4]);
+import {nativeRemoveCarQueueRecord,nativeRemovePrivateCarQueue,nativeRemovePrivateCarQueueRecord,nativeRemovePublicCarQueue,nativeReleaseCarExternalRoute,nativeDestroyCarActor} from '../src/car-actor-completion.js';
+import {nativeVehicleCompactQueue} from '../src/vehicle-queue-compaction.js';
+import {nativeCarQueueRecordView} from '../src/car-queue-record.js';
+const fixture=JSON.parse(readFileSync(new URL('./fixtures/native-car-completion.json',import.meta.url))),queue=ids=>ids.map(id=>[0,0,0,0,id>>>0]),ids=records=>records.map(row=>row[4]|0);
 
 test('Vehicle completion, native entry-list marking and common reset match 128 whole original executions',()=>{
  assert.equal(fixture.handlerCases.length,128);
@@ -30,4 +32,14 @@ test('external route ownership releases before actor storage and scene destructi
  const p={dispatchRouteRelease:(id,amount,kind,transaction)=>calls.push(['release',id,amount,kind,transaction]),releaseRouteOwner:(value,flag)=>{assert.equal(value,route);assert.equal(flag,1);calls.push(['owner']);value.words[0]=0xffffffff;},getCommon:()=>common,contextForSink:()=>({}),reservationCounter:()=>counter,notifyRouteChange:(_,path)=>calls.push(['path',path]),unregisterScene:id=>{assert.equal(actors.has(id),false);calls.push(['scene',id]);}};
  nativeReleaseCarExternalRoute(manager,0x54abdf8c,7,p);assert.deepEqual(manager.pendingIds,[13,17,7]);assert.equal(actors.has(7),true);assert.deepEqual(route.words,[0xffffffff,0,0,0,0,0xffffffff,0xffffffff,0xffffffff,0xffffffff,0,0,0x3f800000,0x40000000,0x40400000]);
  nativeDestroyCarActor({actors},7,p);assert.deepEqual(calls,[['release',18,8,1000,7],['owner'],['path',3],['scene',7]]);assert.equal(counter.amount,0);assert.equal(actor.resourceBudget,1);assert.deepEqual(actor.reservations,[]);assert.deepEqual([...actors],[[13,other]]);
+});
+
+test('completed public and private cars retain unsigned native marker bits for the next frame compactor',()=>{
+ for(const privateQueue of[false,true]){
+  const rows=queue([13,7,17]),actor={sourceReference:[11,2],reservations:[],resourceBudget:1};
+  const removed=privateQueue?nativeRemovePrivateCarQueueRecord(rows,7,{getActor:()=>actor,getCommon:()=>({sinkIndex:0}),actorDefaults:{sourceReference:[0xffffffff,0xffffffff]},contextForSink:()=>assert.fail('No reservations'),reservationCounter:()=>assert.fail('No reservations'),notifyRouteChange:()=>assert.fail('No reservations')}):nativeRemoveCarQueueRecord(rows,7);
+  assert.equal(removed,true);assert.equal(rows[1][4],0xffffffff);
+  assert.equal(nativeCarQueueRecordView(rows[1]).agentId,-1);
+  nativeVehicleCompactQueue(rows);assert.deepEqual(ids(rows),[13,17]);
+ }
 });

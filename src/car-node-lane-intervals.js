@@ -21,9 +21,9 @@ function sourceOneSided(geometry,graph,path){
 export function nativeCarNodeLaneIntervals(graph,path,geometry,{style,oneSided,previous}={}){
  if(!graph||geometry?.graph!==graph||!(geometry.nodes instanceof Map)||!Array.isArray(graph.paths)||!Array.isArray(graph.pathSlots)||!Number.isInteger(path)||path<0||path>=graph.paths.length)throw Error('Original path and actual node-manager owner required');
  if(geometry.graphChangeCount!==undefined&&geometry.graphChangeCount!==graph.changeCount)throw Error('Original node manager must refresh after graph edits');
- if(graph.pathSlots[path]&1)return nativeCarNoNodeLaneIntervals(graph,path,geometry,previous);
+ if(graph.pathSlots[path]&1)return nativeCarNoNodeLaneIntervals(graph,path,geometry,previous,true);
  const endpoints=graph.paths[path].nodes;
- if(!endpoints.some(node=>geometry.nodes.has(node)))return nativeCarNoNodeLaneIntervals(graph,path,geometry,previous);
+ if(!endpoints.some(node=>geometry.nodes.has(node)))return nativeCarNoNodeLaneIntervals(graph,path,geometry,previous,true);
  if(!Number.isInteger(style?.laneCount)||style.laneCount<0||style.laneCount>4||![style.width,style.offset].every(finite))throw Error('Original registered car lane declarations required');
  if(oneSided===undefined)oneSided=sourceOneSided(geometry,graph,path);if(typeof oneSided!=='boolean')throw Error('Original car node-edge flag required');
  const controls=nativeGraphPathCurve(graph,path),rows=Array.from({length:4},(_,i)=>Array(4).fill(i%2));

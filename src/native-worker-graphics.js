@@ -20,10 +20,12 @@ export class NativeWorkerGraphics{
   if(this.world||world?.core!==this.core||world.random!==this.random)throw Error('One actual worker graphics world required');
   this.world=world;
   this.core.observers.push((transaction,id)=>{
-   // Other native transport handlers need their own appearance registry.
-   if(transaction.handler!==0x54abdf8c)return;
+   //00689B00 observes every registered transaction before handler startup.
+   //Construction starts as Signal with a genuine Vehicle prototype, then
+   //forwards that SAME transaction to Vehicle. Filtering by its first
+   //handler would permanently omit the original visual row and its RNG draw.
    nativeObserveTransactionSceneStart({rows:world.visualRows,random:this.random},transaction,id,{
-    appearanceForEntry:entry=>{if(entry<0||entry>=world.entryKeys.length)throw Error('Actual registered Vehicle appearance entry required');return entry;},
+    appearanceForEntry:entry=>{if(world.coreEntries)return world.coreEntries.appearanceForEntry(entry);if(entry<0||entry>=world.entryKeys.length)throw Error('Actual registered Vehicle appearance entry required');return entry;},
     setAppearance:(id,appearance)=>this.appearances.set(id,appearance),
     initializeVisualEvent:(id,event)=>this.events.set(id,[event]),
     initializeSubobjects:(entry,id)=>this.subobjects.set(id,new Map()),

@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "entries": [
+    "40e0c600:3271b8c8",
+    "40e0c600:3271b8c9",
+    "40e0c600:3271b8ca"
+  ],
+  "catalogs": {
+    "transport": "transport-catalog.json"
+  },
+  "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+  "sourceReadOnlySha256": "98f56a59e82927332f579b19d4aafb2eb2e63847112cb5faafe3bfed783e7868",
+  "sources": {
+    "00b1b104:40e1c600:3271b8c8": {
+      "package": "SimCity_Graphics.package",
+      "sha256": "0bf544b32b36f15c1895aee28f296fa236df04cd4bbd3ef699e80a4d7d624712"
+    },
+    "00b1b104:48e1c600:814f66dd": {
+      "package": "SimCity_Game.package",
+      "sha256": "52b7659b34f4ef5e3ac7b34bf14517a72046addaa1454e69810ea5ef2a41af12"
+    },
+    "00b1b104:48e1c600:305dc2ac": {
+      "package": "SimCity_Game.package",
+      "sha256": "c1725c9b8cd25487cc744134b5ae0eced372e3c99269d3ccb950d5db9ae7c6ce"
+    },
+    "2f4e681b:00000000:bc7e3248": {
+      "package": "SimCity_Graphics.package",
+      "sha256": "de34a238f27bd70a1e959b99e2b85a8f3d8329cef60afba39966bb6b4d53766b"
+    },
+    "2f4e681b:00000000:81641e2a": {
+      "package": "SimCity_Graphics.package",
+      "sha256": "52a5977598895eb1facb3eb693bc77801153d2660302a8844da5441dddce70cf"
+    },
+    "2f4e681b:00000000:766b98c5": {
+      "package": "SimCity_Graphics.package",
+      "sha256": "15422676d9a6c226189ca8cf34029c3c8151bb14a84f71a5199c7eba180ce1cc"
+    },
+    "2f4e681b:00000000:9ad022c9": {
+      "package": "SimCity_Graphics.package",
+      "sha256": "6866d8a18b9e622f706b31da93b8f7a15e09cbfdcc0a3c01f0dec5cdf7f4fceb"
+    },
+    "2f4e681b:00000000:125f96c7": {
+      "package": "SimCity_Graphics.package",
+      "sha256": "89e4fa84f89ad7ff6e20f60912817af59d70a30b20802f6194d3ea46327da17c"
+    },
+    "2f4e681b:00000000:045fb1f8": {
+      "package": "SimCity_Graphics.package",
+      "sha256": "3c1d3847bacfcbf026711c4932d2e5664475817b1aaef91fdd7b27551fc25b63"
+    },
+    "00b1b104:40e1c600:3271b8c9": {
+      "package": "SimCity_Graphics.package",
+      "sha256": "0bf544b32b36f15c1895aee28f296fa236df04cd4bbd3ef699e80a4d7d624712"
+    },
+    "00b1b104:40e1c600:3271b8ca": {
+      "package": "SimCity_Graphics.package",
+      "sha256": "0bf544b32b36f15c1895aee28f296fa236df04cd4bbd3ef699e80a4d7d624712"
+    }
+  },
+  "scope": "Selected original transport appearance chains with native loader culling defaults. Scene selection remains its owning operation."
+}

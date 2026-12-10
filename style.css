@@ -834,3 +834,19 @@ body.native-interface,.native-interface button,.native-interface input,.native-i
 #native-construction-extras #placement-rotation{margin:0}#native-construction-extras #auto-demolish-options{margin:0}#native-construction-extras #auto-demolish-options p{display:none}
 #native-construction-extras button{padding:3px 7px;font-size:11px}
 #game>.native-service-toolbar button[data-inspection-tool] img{width:15px;height:15px}
+#traffic-status {
+  position: absolute;
+  top: 68px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  max-width: min(620px, 65vw);
+  margin: 0;
+  padding: 7px 11px;
+  border-radius: 6px;
+  background: #edf7f4;
+  color: #173d50;
+  font-size: 13px;
+  line-height: 1.35;
+  pointer-events: none;
+}

@@ -9,6 +9,8 @@ import { HeightField, bootstrapRoads,indexAuthoredRoadCurves } from "../src/terr
 import { encodeSnapshot } from "./snapshots.js";
 import {readCitySaveBody,validateCitySave} from './city-save-body.js';
 import {loadNativeCityMaps} from '../src/native-city-maps.js';
+import {loadNativeCityRuntimeAssets} from '../src/native-city-runtime-assets.js';
+import {createNativeCityRuntimeFactory} from '../src/native-city-runtime.js';
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const jsonFile = async (path) =>
@@ -53,7 +55,8 @@ export async function createRegionServer({
   const nativeRegionalDefinitions=await jsonFile('assets/rules/regional-population.json');
   const [globalDeclarations,globalSelection]=await Promise.all(['assets/rules/global-bins.json','assets/rules/city-global-resources.json'].map(jsonFile));
   const nativeGlobalDefinitions={declarations:globalDeclarations,selected:globalSelection};
-  const nativeMapDefinitions=await jsonFile('assets/rules/residential-maps.json');
+  const [nativeMapDefinitions,nativeTrafficAssets]=await Promise.all([jsonFile('assets/rules/residential-maps.json'),loadNativeCityRuntimeAssets(jsonFile)]);
+  const nativeTrafficFactory=createNativeCityRuntimeFactory({assets:nativeTrafficAssets});
   const store = new RegionStore(database),
     layouts = new Map(),
     regionTemplates = new Map();
@@ -100,6 +103,7 @@ export async function createRegionServer({
     }),
   );
   const makeCity = (state, uid, regionId) => {
+    const saved=typeof state==='string'?JSON.parse(state):state;
     const layout = layouts.get(`${regionTemplates.get(regionId)}:${uid}`);
     if (!layout) throw Error("Unknown original city layout");
     const city = new City(catalog, rules, {
@@ -114,8 +118,11 @@ export async function createRegionServer({
       nativeGlobalDefinitions,
       nativeMapDefinitions,
       nativeGlobalFresh:!state,
+      // Legacy command clients keep their prior replay. A native live-frame
+      // checkpoint requires the exact same factory used by the browser.
+      ...(saved?.nativeTraffic?{nativeTrafficFactory}:{}),
     });
-    if (state) city.restore(state);
+    if (saved) city.restore(saved);
     return city;
   };
   const send = (res, status, data) => {

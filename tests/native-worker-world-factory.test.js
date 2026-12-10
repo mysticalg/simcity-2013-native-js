@@ -46,6 +46,7 @@ function setup(){
    notifyRouteChange:()=>assert.fail('No actor reservations in empty road graph'),
    bindWorld(value,source){this.world=value;this.source=source;},
    advanceTick(value){assert.equal(value,this.world);routing.prepare();value.admitPending();assert.equal(value.actors.size,0);},
+   finishFrame(){assert.equal(world.graph.paths.length,0);},
    snapshot:()=>({contexts:[...contexts.keys()]}),restore:()=>assert.fail('Not a restore fixture'),
   };
   const graphics={sceneCore:{},unitForIndex:slot=>graphicsUnits.get(slot)??null,

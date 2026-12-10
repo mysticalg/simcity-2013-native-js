@@ -11,6 +11,9 @@ import {NativeCityTraffic} from './native-city-traffic.js';
 import {nativeRunRegionalMarkerBirth} from './native-citizen-runtime.js';
 import {specializeRuleSchedule} from './rule-schedule.js';
 import {nativeUnitRuleControlEligible} from './unit-rule-control-gate.js';
+import {NativeCityLotSinks} from './native-city-lot-sinks.js';
+import {nativeCityLotFrameProvider} from './native-city-lot-frame.js';
+import {NativeCityResidentialRuntime} from './native-city-residential-runtime.js';
 
 const word=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff;
 const signed=n=>Number.isInteger(n)&&n>=-0x80000000&&n<=0x7fffffff;
@@ -19,8 +22,10 @@ const ordered=values=>[...new Set(values)].sort((a,b)=>a-b);
 const hash=/^[0-9a-f]{64}$/;
 const supportedRoots=new Set(['2d34dc02','2d34dc01','2d34dc00','3b2ca349','3b2ca34a','3b2ca34b','612f1dd0','612f1dd3','612f1dd2','72508af3','72508af0','72508af1']);
 
-function identityMapping(bindings,definitions,globals,unitResources){
+function identityMapping(bindings,definitions,globals,unitResources,assets){
  const resources=[...bindings.referencedIds.resources,...globals.resources];
+ resources.push(...(assets.coreTransportEntries?.referencedIds?.resources??[]));
+ resources.push(...(assets.workerPrograms?.referencedIds?.resources??[]));
  const ruleIds=[...bindings.referencedIds.rules,...Object.keys(definitions.rules).map(id=>parseInt(id,16))];
  for(const asset of Object.values(definitions.resourceDefinitions.assets))for(const layer of asset.layers)for(const row of layer.declarations)resources.push(row.resource);
  for(const asset of Object.values(unitResources.assets))for(const layer of asset.layers){
@@ -28,6 +33,7 @@ function identityMapping(bindings,definitions,globals,unitResources){
   for(const registrations of Object.values(layer.ruleRegistrations))for(const key of registrations)ruleIds.push(key[0]);
  }
  for(const transport of Object.values(definitions.transports))for(const row of transport.bins)resources.push(row.resource);
+ for(const source of [assets.residentialCreation,assets.residentialConstruction,assets.homeCompletion,assets.residentialRetirement,assets.workerPrograms])for(const id of Object.keys(source?.rules??{}))ruleIds.push(parseInt(id,16));
  return{referenceIds:ordered(resources),ruleIds:ordered(ruleIds)};
 }
 function restorePool(saved){
@@ -65,8 +71,8 @@ export class NativeCitizenRuntime{
   this.randomStates.trigger=this.randomStates.road;
   this.origin=origin;this.city=city;this.state=state;this.assets=assets;this.unsupportedRules=new Set();
   this.pool=restorePool(snapshot?.pool??null);
-  const mapping=identityMapping(assets.unitSinkBindings,definitions,globals,units.resources);
-  this.registry=new NativeUnitSinkRegistry(assets.unitSinkBindings,{...mapping,saved:snapshot?.registry??null});
+  const mapping=identityMapping(assets.unitSinkBindings,definitions,globals,units.resources,assets);
+  this.registry=new NativeUnitSinkRegistry(assets.unitSinkBindings,{...mapping,saved:snapshot?.registry??null,preserveSavedOrdinals:true});
   this.journal=[];this.pendingCommands=[];
   //005E3BE0 constructor branches. Tick/UID bootstrap values are owned by
   //the original loaded site. NativeHiddenUnits owns the source UID counter.
@@ -100,7 +106,17 @@ export class NativeCitizenRuntime{
    if(typeof this.transport?.sinkHandlerIndices!=='function')throw Error('Actual shared sink-to-transport registration required');
    return this.transport.sinkHandlerIndices(index);
   }});
-  if(snapshot!==null)sinks.restore(snapshot.hiddenSinks);
+  const housing=assets.residentialCreation!==undefined||assets.residentialConstruction!==undefined;
+  if(snapshot?.residential&&!housing)throw Error('Saved original residential runtime requires its source owners');
+  if(housing){
+   if(assets.residentialCreation?.format!==1||assets.residentialConstruction?.format!==1||!state.nativeMaps||typeof state.terrain?.height!=='function')throw Error('Actual residential creation/construction, maps and terrain required');
+   //Atomic City restore prepares new owners before publishing nextState.
+   //After attachment, edits keep reading the SAME live City collections.
+   const owner=Object.create(city);for(const key of ['nativeUnits','nativeHidden','nativeGlobals','nativeMaps','lots','roads','terrain'])Object.defineProperty(owner,key,{enumerable:true,get:()=>state.nativeUnits===city.nativeUnits?city[key]:state[key]});
+   this.residentialCity=owner;
+   this.lotSinks=new NativeCityLotSinks({city:owner,creation:assets.residentialCreation,construction:assets.residentialConstruction,sharedSinks:sinks,frameForLot:nativeCityLotFrameProvider(city.catalog,(x,y)=>owner.terrain.height(x,y))});
+  }
+  if(snapshot!==null)sinks.restore(snapshot.hiddenSinks,{bindExternal:saved=>{if(!this.lotSinks)throw Error('Actual saved residential core owner required');return this.lotSinks.restoreBinding(saved);}});
   this.phase=new NativeHiddenUnitPhase({hidden,core,
    registerSinks:(record,slot)=>sinks.register(record,slot),refreshSinks:(record,slot,includeLimit)=>sinks.refresh(record,slot,includeLimit),
    resetUnit:slot=>sinks.resetRetired(slot),snapshot:snapshot?.phase??null,
@@ -109,10 +125,14 @@ export class NativeCitizenRuntime{
    get:slot=>this.phase.metadata.get(slot)?.resourceRevision,
    set:(slot,value)=>{const meta=this.phase.metadata.get(slot);if(!meta||!word(value))throw Error('Actual selected Unit resource revision required');meta.resourceRevision=value;},
   });
-  this.transport=createTransport({city,state,assets,core,pool:this.pool,registry:this.registry,hiddenSinks:sinks,phase:this.phase,randomStates:this.randomStates,snapshot:snapshot?.transport??null});
+  this.transport=createTransport({city,state,assets,core,pool:this.pool,registry:this.registry,hiddenSinks:sinks,lotSinks:this.lotSinks??null,phase:this.phase,randomStates:this.randomStates,snapshot:snapshot?.transport??null});
   if(!this.transport||['entryIndex','canReach','sinkHandlerIndices','dispatch','advanceTick','snapshot'].some(key=>typeof this.transport[key]!=='function'))throw Error('Actual shared native transport startup, route, movement and persistence owners required');
   for(const world of [this.transport.carWorld,this.transport.pedestrianWorld])if(world&&(world.core!==core||world.pool!==this.pool))throw Error('Native traffic transport ownership differs');
   if(snapshot===null)for(const[slot,record]of hidden.records)sinks.register(record,slot);
+  if(housing){
+   this.residential=new NativeCityResidentialRuntime({city:this.residentialCity,creation:assets.residentialCreation,construction:assets.residentialConstruction,soundAliases:assets.unitSoundAliases,transportDeliveryProperties:assets.transportDeliveryProperties,transportEntryAliases:assets.transportEntryAliases,coreTransportEntries:assets.coreTransportEntries,homeCompletion:assets.homeCompletion,retirement:assets.residentialRetirement,workerPrograms:assets.workerPrograms,core,pool:this.pool,registry:this.registry,sharedSinks:sinks,lotSinks:this.lotSinks,transport:this.transport,randomState:this.randomStates.scene,snapshot:snapshot?.residential??null});
+   this.residential.homes.reconcile();
+  }
   const ownedCity={nativeHidden:hidden,nativeUnits:units,nativeGlobals:globals};
   this.immigration=new NativeImmigrationWorld({city:ownedCity,hidden,definitions,core,pool:this.pool,owners:{
    ruleIndex:key=>this.registry.ruleIndex(parseInt(key,16)),entryIndex:key=>this.transport.entryIndex(key),
@@ -126,17 +146,18 @@ export class NativeCitizenRuntime{
   this.periodicState=snapshot===null?{queue:[],processed:0}:clone(snapshot.periodic);
   const creation=this.phase.creationOwners();
   this.periodic=new NativeUnitPeriodicWorld({core,state:this.periodicState,randomState:this.randomStates.trigger,owners:{
-   prepareUnits:()=>this.phase.prepareUnits(),
-   units:()=>[...hidden.records].sort(([a],[b])=>a-b).map(([unitIndex,record])=>{
+   prepareUnits:()=>{this.phase.prepareUnits();this.residential?.homes.prepareUnits();},
+   units:()=>[...[...hidden.records].sort(([a],[b])=>a-b).map(([unitIndex,record])=>{
     const profile=definitions.assets[record.definition];
     return{unitIndex,record,profile,rules:definitions.rules,scheduleFor:instance=>{
      const rule=definitions.rules[profile.periodic[instance].rule];
      return specializeRuleSchedule({...rule,propertyOperations:rule.propertyOperations.filter(op=>op.opId===0)},profile.floatProperties).schedule;
     }};
-   }),
+   }),...this.residential?.homes.periodicUnits()??[]].sort((a,b)=>a.unitIndex-b.unitIndex),
    unitStamp:slot=>units.pool.stamp574(slot),
-   cacheWord:(slot,instance)=>hidden.countCacheWord(hidden.records.get(slot).root.runtime.reference,instance),
+   cacheWord:(slot,instance)=>hidden.records.has(slot)?hidden.countCacheWord(hidden.records.get(slot).root.runtime.reference,instance):this.residential.homes.cacheWord(slot,instance),
    runRule:(slot,instance)=>{
+    if(!hidden.records.has(slot))return this.residential.homes.runRule(slot,instance);
     const record=hidden.records.get(slot);
     if(record.definition==='unit-e5b99030')return nativeRunRegionalMarkerBirth({city:ownedCity,core,unitIndex:slot,maps:assets.maps,owners:{
      beforeSuccessAction:(source,rule,count)=>this.phase.beforeSuccessAction(source,rule,count),
@@ -149,10 +170,10 @@ export class NativeCitizenRuntime{
     }
     return this.immigration.runRule(slot,root);
    },
-   boundTransaction:slot=>hidden.records.get(slot)?.boundTransaction??-1,
+   boundTransaction:slot=>core.units[slot]?.boundTransaction??-1,
    completeTransaction:id=>this.transport.completeTransaction(id),
    emitUnitEvent:(event,slot,arg)=>this.transport.emitUnitEvent(event,slot,arg),
-   setBoundTransaction:(slot,value)=>{const record=hidden.records.get(slot);if(!record)throw Error('Actual post-rule source Unit required');record.boundTransaction=value;},
+   setBoundTransaction:(slot,value)=>{const unit=core.units[slot];if(!unit)throw Error('Actual post-rule source Unit required');unit.boundTransaction=value;},
   }});
  }
 
@@ -167,7 +188,7 @@ export class NativeCitizenRuntime{
   //005E9B90/005E9C90 set+188C around all handler+20 calls. This is
   //different from+3F8's completion suppression and+406's observer guard.
   this.core.transportFrameActive=true;
-  try{this.transport.advanceTick(delta);}finally{this.core.transportFrameActive=false;}
+  try{this.transport.advanceTick(delta);this.residential?.world.stepSignals(delta);}finally{this.core.transportFrameActive=false;}
  }
 
  flushPendingCommands(){
@@ -189,6 +210,7 @@ export class NativeCitizenRuntime{
   result.processed+=drained;
   nativeAdvanceCorePeriods(this.core.periods,this.core.remainder);
   this.transport.dispatch();
+  this.transport.finishFrame?.(Math.fround(1/this.assets.clock.tickRate));
   this.journal.length=0;
   return{ticks:1,fraction:this.core.remainder,...result};
  }
@@ -225,6 +247,7 @@ export class NativeCitizenRuntime{
   this.transport.dispatch();
   //The command stream is an in-memory frame journal, separate from durable
   //City state. Retaining all historical command bytes would grow without bound.
+  this.transport.finishFrame?.(delta);
   this.journal.length=0;
   return{ticks,fraction:this.core.remainder,collected,processed};
  }
@@ -234,12 +257,13 @@ export class NativeCitizenRuntime{
    periodFractions:[...this.core.periods.fractions],periodCycles:[...this.core.periods.cycles]},
   randomStates:clone(this.randomStates),pool:poolSnapshot(this.pool),periodic:clone(this.periodicState),
   phase:this.phase.snapshot(),hiddenSinks:this.hiddenSinks.snapshot(),transport:this.transport.snapshot(),
+  ...(this.residential?{residential:this.residential.snapshot()}:{}),
  };}
 
  bridge(){const bridge=new NativeCityTraffic({city:this.city,ownerState:this.state,core:this.core,pool:this.pool,
   carWorld:this.transport.carWorld??null,pedestrianWorld:this.transport.pedestrianWorld??null,
   advanceTick:()=>this.advanceTick(),advanceFrame:delta=>this.advanceFrame(delta),snapshot:()=>this.snapshot(),
- });bridge.citizenRuntime=this;return bridge;}
+ });bridge.citizenRuntime=this;bridge.preflightLotRetirement=lotIds=>this.residential?.preflight(lotIds)??{ok:true};return bridge;}
 }
 
 //This is the exact callback consumed by City's fresh/atomic-restore hooks.

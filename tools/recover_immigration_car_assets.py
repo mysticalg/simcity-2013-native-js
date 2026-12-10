@@ -7,10 +7,14 @@ from rw4 import model
 import textures
 CODE='d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39'
 DATA='b2fef977d2d5fdbefd0ec14fd43bef62d0546c409e148de6e63c97efbc495ceb'
+PE_DATA='98f56a59e82927332f579b19d4aafb2eb2e63847112cb5faafe3bfed783e7868'
 ENTRIES=[0x31ed442d,0x31ed442e,0x31ed442f,0x23f3e9e6,0x23f3e9e5,0x23f3e9e4,0x35f1c7a7,0x35f1c7a4,0x35f1c7a5]
-def recover(root,out,rdata,receipt):
+def recover(root,out,rdata,receipt,entries=None,include_carried=True):
+ entries=ENTRIES if entries is None else entries
+ if not entries or len(set(entries))!=len(entries):raise ValueError('Explicit unique original transport identities required')
  code=Path(json.loads(receipt.read_text())['dump']).read_bytes();data=rdata.read_bytes()
- if hashlib.sha256(code).hexdigest()!=CODE or hashlib.sha256(data).hexdigest()!=DATA:raise ValueError('Unsupported original loader code/read-only constants')
+ data_sha=hashlib.sha256(data).hexdigest()
+ if hashlib.sha256(code).hexdigest()!=CODE or data_sha not in [DATA,PE_DATA]:raise ValueError('Unsupported original loader code/read-only constants')
  constant=lambda at:struct.unpack_from('<f',data,at-0xcee000)[0]
  f=lambda n:struct.unpack('<f',struct.pack('<f',n))[0]
  latest=max((root/'SimCityUserData/EcoGame').glob('SimCity-Scripts_*.package'),key=lambda path:int(path.stem.rsplit('_',1)[1]));packs=[Package(root/'SimCityData'/name)for name in['SimCity_App.package','SimCity_Graphics.package','SimCity_Game.package','SimCityDataEP1.package']]+[Package(latest)]
@@ -23,7 +27,8 @@ def recover(root,out,rdata,receipt):
   if owner is None:raise ValueError('Original immigrant appearance is not installed: '+name(key))
   raw=owner.get(key);values=props(raw,metadata=True);sources[name(key)]={'package':owner.path.name,'sha256':hashlib.sha256(raw).hexdigest()};parent=values.get('00b2cccb',{}).get('value');base=flat((parent[1]or key[0],parent[2]or key[1],parent[0]),seen+(key,))if parent else {};cache[key]={**base,**values};return cache[key]
  out.mkdir(parents=True,exist_ok=True);(out/'models').mkdir(exist_ok=True);(out/'textures').mkdir(exist_ok=True);textures.packs=packs;textures.OUT=out/'textures';converted={};model_rows={}
- catalogs={};contexts=[('transport',(0xb1b104,0x40e1c600,ENTRIES[0])),('carried-resource',(0xb1b104,0x40e0c100,0xa9ecede4))]
+ catalogs={};contexts=[('transport',(0xb1b104,0x40e1c600,entries[0]))]
+ if include_carried:contexts.append(('carried-resource',(0xb1b104,0x40e0c100,0xa9ecede4)))
  for label,key in contexts:
   values=flat(key);ref=values.get('0d8c29c3',{}).get('value');appearance_key=(ref[1]or 0xb1b104,ref[2],ref[0])if ref else key;appearance=flat(appearance_key);table=appearance.get('0d897169')
   if table is None or table['type']!=32 or not table['flags']&0x10 or not 1<=len(table['value'])<=4:raise ValueError('Original immigrant indexed model table required')
@@ -52,10 +57,10 @@ def recover(root,out,rdata,receipt):
  # All nine actual transport definitions must resolve to the SAME table and
  # transform before an entry alias can reuse these particular native assets.
  first=flat(contexts[0][1]);fields=['0d8c29c3','0d897169','00fba610','00fba611','00fba613','02e33a81','0ee7248c','0f1cd1f5']
- for entry in ENTRIES:
+ for entry in entries:
   current=flat((0xb1b104,0x40e1c600,entry))
   if any(current.get(field)!=first.get(field)for field in fields):raise ValueError('Immigrant visual family is not one genuine appearance')
- for label,catalog in catalogs.items():catalog['sources']=dict(sources);(out/(label+'-catalog.json')).write_text(json.dumps(catalog,indent=2)+'\n',encoding='utf8',newline='\n')
- index={'format':1,'entries':[f'40e0c600:{entry:08x}'for entry in ENTRIES],'resource':'40e0c100:a9ecede4','catalogs':{label:label+'-catalog.json'for label in catalogs},'sourceCodeSha256':CODE,'sourceReadOnlySha256':DATA,'sources':sources,'scope':'Nine source-backed immigration transport visuals and genuine A9ECEDE4 carried-resource appearance, with native loader culling defaults. Scene selection remains its owning operation.'};(out/'catalog.json').write_text(json.dumps(index,indent=2)+'\n',encoding='utf8',newline='\n');return index
+ for label,catalog in catalogs.items():catalog['sourceReadOnlySha256']=data_sha;catalog['sources']=dict(sources);(out/(label+'-catalog.json')).write_text(json.dumps(catalog,indent=2)+'\n',encoding='utf8',newline='\n')
+ index={'format':1,'entries':[f'40e0c600:{entry:08x}'for entry in entries],**({'resource':'40e0c100:a9ecede4'}if include_carried else{}),'catalogs':{label:label+'-catalog.json'for label in catalogs},'sourceCodeSha256':CODE,'sourceReadOnlySha256':data_sha,'sources':sources,'scope':'Selected original transport appearance chains with native loader culling defaults. Scene selection remains its owning operation.'};(out/'catalog.json').write_text(json.dumps(index,indent=2)+'\n',encoding='utf8',newline='\n');return index
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--game-root',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--rdata',type=Path,required=True);p.add_argument('--receipt',type=Path,required=True);a=p.parse_args();r=recover(a.game_root,a.output,a.rdata,a.receipt);print('Recovered',len(r['entries']),'immigrant transport aliases and both original appearance chains')

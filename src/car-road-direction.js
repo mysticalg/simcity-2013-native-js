@@ -19,14 +19,17 @@ function booleanProperty(properties){
 // precede the two directed-cost comparisons. The early spawn-side return
 // already applies handedness; it must not be inverted a second time.
 export function nativeCarOrdinaryRoadDirection(state,common,id,path,parameter,context,providers){
- if(typeof state?.leftHandTraffic!=='boolean'||!word(state.routeRandom?.word)||!Number.isInteger(id)||id<0||id>0x7fffffff||!Number.isInteger(path)||path<0||path>0x7fffffff||!finite(parameter)||!providers||['sourceProperties','pathProperties','curve','contextDirection','transactionKey','directedCost'].some(key=>typeof providers[key]!=='function'))throw Error('Original ordinary car direction state and consumers required');
+ if(typeof state?.leftHandTraffic!=='boolean'||!word(state.routeRandom?.word)||!Number.isInteger(id)||id<0||id>0x7fffffff||!Number.isInteger(path)||path<0||path>0x7fffffff||!finite(parameter)||!providers||['sourceProperties','pathProperties','curve','contextDirection'].some(key=>typeof providers[key]!=='function')||(typeof providers.directedCosts!=='function'&&['transactionKey','directedCost'].some(key=>typeof providers[key]!=='function')))throw Error('Original ordinary car direction state and consumers required');
  parameter=f(parameter);
  if(booleanProperty(providers.sourceProperties(id))!==true&&booleanProperty(providers.pathProperties(path))===false)return nativeCarSpawnDirection(providers.curve(path),parameter,common?.position,state.leftHandTraffic);
  let direction=providers.contextDirection(context,path,parameter,0);
  if(!word(direction))throw Error('Original context direction word required');
  if(direction===2){
-  const key=providers.transactionKey(id);if(!word(key))throw Error('Original car transaction key required');
-  const first=f(providers.directedCost(context,key,path,0,parameter,1,0)),second=f(providers.directedCost(context,key,path,1,parameter,0,0));
+  let costs;
+  if(typeof providers.directedCosts==='function')costs=providers.directedCosts(context,id,path,parameter);
+  else{const key=providers.transactionKey(id);if(!word(key))throw Error('Original car transaction key required');costs=[providers.directedCost(context,key,path,0,parameter,1,0),providers.directedCost(context,key,path,1,parameter,0,0)];}
+  if(!Array.isArray(costs)||costs.length!==2||!costs.every(finite))throw Error('Original directed destination query pair required');
+  const first=f(costs[0]),second=f(costs[1]);
   if(!Number.isFinite(first)||!Number.isFinite(second))throw Error('Original finite directional costs required');
   const firstDistance=Math.abs(f(first-parameter)),secondDistance=Math.abs(f(parameter-second));
   direction=(first===-1&&second===-1)||firstDistance===secondDistance?nativeVehicleRouteRandomInteger(state.routeRandom,1):secondDistance>firstDistance?0:1;

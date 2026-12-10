@@ -5,6 +5,8 @@ import {nativeRoadFamilyMask} from './road-connection-mask.js';
 import {nativeRoadNodeClassification} from './native-road-node-classification.js';
 import {roadNodeTurnAngle,roadDistanceHalfAngle} from './road-node-angle-runtime.js';
 import {roadNodeDefaultAngle,roadNodeHalfAngle,roadNodeAnglePeriod} from './city-transport-runtime.js';
+import {nativeInitializeTwoArmStopControls} from './road-node-stop-control.js';
+import {nativeInitializeRoadNodeSignals} from './road-node-signals.js';
 
 const word=value=>Number.isInteger(value)&&value>=0&&value<=0xffffffff;
 function graphPoint(graph,node){
@@ -109,7 +111,7 @@ export function nativeBuildRoadNodeManager(graph,providers,configuration){
   const rules=configuration.nodeClassificationConfiguration??providers.getNodeClassificationConfiguration?.();
   if(typeof rules?.get!=='function')throw Error('Original node routing classification owner required');
   const classification=nativeRoadNodeClassification(record,configuration.definitions,rules,{anglePi:roadDistanceHalfAngle});
-  Object.assign(record,classification);nodes.set(node,record);
+  Object.assign(record,classification);if(record.records.length===2)nativeInitializeTwoArmStopControls(record);nativeInitializeRoadNodeSignals(record,configuration.definitions,rules);nodes.set(node,record);
   nodeConnections.set(node,record.records.map((row,index)=>({encodedPath:row.encoded,kind:classification.connectionKinds[index]})));
  }
  if(configuration.leftHandTraffic!==undefined&&typeof configuration.leftHandTraffic!=='boolean')throw Error('Original traffic handedness byte required');

@@ -34,3 +34,18 @@ test('saved ordinal ownership is stable and missing original rule/resource cover
  assert.throws(()=>new NativeUnitSinkRegistry(catalogue,{...settings,referenceIds:[]}),/referenced sink resource is missing/);
  assert.throws(()=>new NativeUnitSinkRegistry(catalogue,{...settings,saved:{...registry.mapping,scheme:'different'}}),/identity mapping differs/);
 });
+
+test('new source programs append after saved ordinals and retain every original bound target meaning',()=>{
+ const original=new NativeUnitSinkRegistry(catalogue,settings),saved=structuredClone(original.mapping);
+ const additional=Object.keys(json('assets/rules/home-completion.json').rules).map(id=>parseInt(id,16)).filter(id=>!settings.ruleIds.includes(id));assert.ok(additional.length);
+ const next=new NativeUnitSinkRegistry(catalogue,{referenceIds:[...settings.referenceIds].reverse(),ruleIds:[...additional,...settings.ruleIds].reverse(),saved,preserveSavedOrdinals:true});
+ assert.deepEqual(next.mapping.resources,saved.resources);assert.deepEqual(next.mapping.rules.slice(0,saved.rules.length),saved.rules);
+ for(const id of additional)assert.ok(next.ruleIndex(id)>=saved.rules.length);
+ for(const[asset,declarations]of Object.entries(resources)){
+  const local=initializeResourceBins(declarations).bins,rows=registry=>[...local.bins].map(([id,bin])=>({resourceIndex:registry.resourceIndex(id),...bin}));
+  assert.deepEqual(next.bindingsFor(asset,rows(next)),original.bindingsFor(asset,rows(original)));
+ }
+ assert.deepEqual(original.mapping,saved,'Preparing an updated engine must not mutate the saved namespace');
+ assert.throws(()=>new NativeUnitSinkRegistry(catalogue,{...settings,ruleIds:settings.ruleIds.slice(1),saved,preserveSavedOrdinals:true}),/no longer available/);
+ assert.throws(()=>new NativeUnitSinkRegistry(catalogue,{...settings,saved:{...saved,resources:[saved.resources[0],saved.resources[0]]},preserveSavedOrdinals:true}),/Unique actual original/);
+});

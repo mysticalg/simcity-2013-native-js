@@ -1,0 +1,9486 @@
+{
+  "format": 1,
+  "routine": "0089f9b0",
+  "sourceExecutableSha256": "4e5f136a7bf58a52c4b97ed9c9a615a118d4a696e13aa8caa6a0a51fd4516d35",
+  "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+  "scope": "Whole signed decrement/clamp, first matching key erase, counter wrap and refresh order. The actual context refresh interface is supplied, no arithmetic/list hooks.",
+  "cases": [
+    {
+      "count": -2147483648,
+      "totalCount": 0,
+      "field34": 2432611294,
+      "records": [],
+      "key": 4,
+      "delta": 20,
+      "direction": 0,
+      "expected": {
+        "count": 2147483628,
+        "totalCount": -20,
+        "field34": 2432611293,
+        "records": [],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": 2147483647,
+      "field34": 3572015153,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        }
+      ],
+      "key": 0,
+      "delta": 20,
+      "direction": 1,
+      "expected": {
+        "count": 2147483627,
+        "totalCount": 2147483627,
+        "field34": 3572015152,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": -2147483648,
+      "field34": 3214353114,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        },
+        {
+          "parameter": 0.125,
+          "key": 3
+        }
+      ],
+      "key": 1,
+      "delta": 20,
+      "direction": 0,
+      "expected": {
+        "count": 2147483627,
+        "totalCount": 2147483628,
+        "field34": 3214353113,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 3
+          },
+          {
+            "parameter": 0.125,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": 0,
+      "field34": 1996695280,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 2
+        },
+        {
+          "parameter": 0.125,
+          "key": 2
+        },
+        {
+          "parameter": 0.25,
+          "key": 3
+        }
+      ],
+      "key": 5,
+      "delta": 0,
+      "direction": 1,
+      "expected": {
+        "count": 5,
+        "totalCount": 0,
+        "field34": 1996695279,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 2
+          },
+          {
+            "parameter": 0.125,
+            "key": 2
+          },
+          {
+            "parameter": 0.25,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 0,
+      "totalCount": 0,
+      "field34": 3497628216,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 1
+        },
+        {
+          "parameter": 0.125,
+          "key": 1
+        },
+        {
+          "parameter": 0.25,
+          "key": 1
+        },
+        {
+          "parameter": 0.375,
+          "key": 0
+        }
+      ],
+      "key": 3,
+      "delta": 20,
+      "direction": 0,
+      "expected": {
+        "count": -20,
+        "totalCount": -20,
+        "field34": 3497628215,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 1
+          },
+          {
+            "parameter": 0.125,
+            "key": 1
+          },
+          {
+            "parameter": 0.25,
+            "key": 1
+          },
+          {
+            "parameter": 0.375,
+            "key": 0
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "totalCount": 0,
+      "field34": 1389689783,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 1
+        },
+        {
+          "parameter": 0.125,
+          "key": 1
+        },
+        {
+          "parameter": 0.25,
+          "key": 1
+        },
+        {
+          "parameter": 0.375,
+          "key": 0
+        },
+        {
+          "parameter": 0.5,
+          "key": 1
+        }
+      ],
+      "key": 4,
+      "delta": 2147483647,
+      "direction": 1,
+      "expected": {
+        "count": -2147483646,
+        "totalCount": -2147483647,
+        "field34": 1389689782,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 1
+          },
+          {
+            "parameter": 0.125,
+            "key": 1
+          },
+          {
+            "parameter": 0.25,
+            "key": 1
+          },
+          {
+            "parameter": 0.375,
+            "key": 0
+          },
+          {
+            "parameter": 0.5,
+            "key": 1
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": 2147483647,
+      "field34": 2241122029,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        },
+        {
+          "parameter": 0.125,
+          "key": 4
+        },
+        {
+          "parameter": 0.25,
+          "key": 3
+        },
+        {
+          "parameter": 0.375,
+          "key": 1
+        },
+        {
+          "parameter": 0.5,
+          "key": 3
+        },
+        {
+          "parameter": 0.625,
+          "key": 0
+        }
+      ],
+      "key": 1,
+      "delta": 0,
+      "direction": 0,
+      "expected": {
+        "count": 2147483647,
+        "totalCount": 2147483647,
+        "field34": 2241122028,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 3
+          },
+          {
+            "parameter": 0.125,
+            "key": 4
+          },
+          {
+            "parameter": 0.25,
+            "key": 3
+          },
+          {
+            "parameter": 0.5,
+            "key": 3
+          },
+          {
+            "parameter": 0.625,
+            "key": 0
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 0,
+      "totalCount": -2147483648,
+      "field34": 1910981396,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 1
+        },
+        {
+          "parameter": 0.125,
+          "key": 1
+        },
+        {
+          "parameter": 0.25,
+          "key": 4
+        },
+        {
+          "parameter": 0.375,
+          "key": 3
+        },
+        {
+          "parameter": 0.5,
+          "key": 3
+        },
+        {
+          "parameter": 0.625,
+          "key": 0
+        },
+        {
+          "parameter": 0.75,
+          "key": 0
+        }
+      ],
+      "key": 0,
+      "delta": 0,
+      "direction": 1,
+      "expected": {
+        "count": 0,
+        "totalCount": -2147483648,
+        "field34": 1910981395,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 1
+          },
+          {
+            "parameter": 0.125,
+            "key": 1
+          },
+          {
+            "parameter": 0.25,
+            "key": 4
+          },
+          {
+            "parameter": 0.375,
+            "key": 3
+          },
+          {
+            "parameter": 0.5,
+            "key": 3
+          },
+          {
+            "parameter": 0.75,
+            "key": 0
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": 0,
+      "field34": 258391215,
+      "records": [],
+      "key": 3,
+      "delta": 0,
+      "direction": 0,
+      "expected": {
+        "count": 2147483647,
+        "totalCount": 0,
+        "field34": 258391214,
+        "records": [],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": 15,
+      "field34": 3219951505,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 2
+        }
+      ],
+      "key": 5,
+      "delta": -20,
+      "direction": 1,
+      "expected": {
+        "count": 10,
+        "totalCount": 20,
+        "field34": 3219951504,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 2
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 0,
+      "totalCount": 2147483647,
+      "field34": 2822650365,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        },
+        {
+          "parameter": 0.125,
+          "key": 3
+        }
+      ],
+      "key": 1,
+      "delta": 20,
+      "direction": 0,
+      "expected": {
+        "count": -20,
+        "totalCount": 2147483627,
+        "field34": 2822650364,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 4
+          },
+          {
+            "parameter": 0.125,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": 15,
+      "field34": 431030900,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 1
+        },
+        {
+          "parameter": 0.125,
+          "key": 3
+        },
+        {
+          "parameter": 0.25,
+          "key": 2
+        }
+      ],
+      "key": 4,
+      "delta": 5,
+      "direction": 1,
+      "expected": {
+        "count": 2147483643,
+        "totalCount": 10,
+        "field34": 431030899,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 1
+          },
+          {
+            "parameter": 0.125,
+            "key": 3
+          },
+          {
+            "parameter": 0.25,
+            "key": 2
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "totalCount": 2147483647,
+      "field34": 159729973,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 0
+        },
+        {
+          "parameter": 0.125,
+          "key": 2
+        },
+        {
+          "parameter": 0.25,
+          "key": 4
+        },
+        {
+          "parameter": 0.375,
+          "key": 2
+        }
+      ],
+      "key": 5,
+      "delta": 2147483647,
+      "direction": 0,
+      "expected": {
+        "count": -2147483646,
+        "totalCount": 0,
+        "field34": 159729972,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 0
+          },
+          {
+            "parameter": 0.125,
+            "key": 2
+          },
+          {
+            "parameter": 0.25,
+            "key": 4
+          },
+          {
+            "parameter": 0.375,
+            "key": 2
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": 0,
+      "field34": 4178688506,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        },
+        {
+          "parameter": 0.125,
+          "key": 3
+        },
+        {
+          "parameter": 0.25,
+          "key": 3
+        },
+        {
+          "parameter": 0.375,
+          "key": 1
+        },
+        {
+          "parameter": 0.5,
+          "key": 2
+        }
+      ],
+      "key": 4,
+      "delta": -2147483648,
+      "direction": 1,
+      "expected": {
+        "count": 10,
+        "totalCount": 5,
+        "field34": 4178688505,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 3
+          },
+          {
+            "parameter": 0.125,
+            "key": 3
+          },
+          {
+            "parameter": 0.25,
+            "key": 3
+          },
+          {
+            "parameter": 0.375,
+            "key": 1
+          },
+          {
+            "parameter": 0.5,
+            "key": 2
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 0,
+      "totalCount": 2147483647,
+      "field34": 500956498,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 2
+        },
+        {
+          "parameter": 0.125,
+          "key": 1
+        },
+        {
+          "parameter": 0.25,
+          "key": 3
+        },
+        {
+          "parameter": 0.375,
+          "key": 0
+        },
+        {
+          "parameter": 0.5,
+          "key": 1
+        },
+        {
+          "parameter": 0.625,
+          "key": 0
+        }
+      ],
+      "key": 2,
+      "delta": -20,
+      "direction": 0,
+      "expected": {
+        "count": 0,
+        "totalCount": 2147483647,
+        "field34": 500956497,
+        "records": [
+          {
+            "parameter": 0.125,
+            "key": 1
+          },
+          {
+            "parameter": 0.25,
+            "key": 3
+          },
+          {
+            "parameter": 0.375,
+            "key": 0
+          },
+          {
+            "parameter": 0.5,
+            "key": 1
+          },
+          {
+            "parameter": 0.625,
+            "key": 0
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": 0,
+      "field34": 4212360623,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        },
+        {
+          "parameter": 0.125,
+          "key": 3
+        },
+        {
+          "parameter": 0.25,
+          "key": 3
+        },
+        {
+          "parameter": 0.375,
+          "key": 3
+        },
+        {
+          "parameter": 0.5,
+          "key": 2
+        },
+        {
+          "parameter": 0.625,
+          "key": 0
+        },
+        {
+          "parameter": 0.75,
+          "key": 4
+        }
+      ],
+      "key": 5,
+      "delta": -20,
+      "direction": 1,
+      "expected": {
+        "count": 10,
+        "totalCount": 5,
+        "field34": 4212360622,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 4
+          },
+          {
+            "parameter": 0.125,
+            "key": 3
+          },
+          {
+            "parameter": 0.25,
+            "key": 3
+          },
+          {
+            "parameter": 0.375,
+            "key": 3
+          },
+          {
+            "parameter": 0.5,
+            "key": 2
+          },
+          {
+            "parameter": 0.625,
+            "key": 0
+          },
+          {
+            "parameter": 0.75,
+            "key": 4
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": 2147483647,
+      "field34": 1927282586,
+      "records": [],
+      "key": 4,
+      "delta": 20,
+      "direction": 0,
+      "expected": {
+        "count": 2147483627,
+        "totalCount": 2147483627,
+        "field34": 1927282585,
+        "records": [],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": 0,
+      "field34": 3781573815,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        }
+      ],
+      "key": 3,
+      "delta": -1,
+      "direction": 1,
+      "expected": {
+        "count": -2147483648,
+        "totalCount": 1,
+        "field34": 3781573814,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 4
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": 0,
+      "field34": 1599854426,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 0
+        },
+        {
+          "parameter": 0.125,
+          "key": 3
+        }
+      ],
+      "key": 2,
+      "delta": -20,
+      "direction": 0,
+      "expected": {
+        "count": -2147483629,
+        "totalCount": 20,
+        "field34": 1599854425,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 0
+          },
+          {
+            "parameter": 0.125,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": 2147483647,
+      "field34": 1185466624,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 0
+        },
+        {
+          "parameter": 0.125,
+          "key": 3
+        },
+        {
+          "parameter": 0.25,
+          "key": 0
+        }
+      ],
+      "key": 3,
+      "delta": -20,
+      "direction": 1,
+      "expected": {
+        "count": -2147483628,
+        "totalCount": -2147483629,
+        "field34": 1185466623,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 0
+          },
+          {
+            "parameter": 0.25,
+            "key": 0
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": 2147483647,
+      "field34": 1542175780,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 1
+        },
+        {
+          "parameter": 0.125,
+          "key": 1
+        },
+        {
+          "parameter": 0.25,
+          "key": 0
+        },
+        {
+          "parameter": 0.375,
+          "key": 0
+        }
+      ],
+      "key": 3,
+      "delta": 2147483647,
+      "direction": 0,
+      "expected": {
+        "count": -2147483642,
+        "totalCount": 0,
+        "field34": 1542175779,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 1
+          },
+          {
+            "parameter": 0.125,
+            "key": 1
+          },
+          {
+            "parameter": 0.25,
+            "key": 0
+          },
+          {
+            "parameter": 0.375,
+            "key": 0
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 0,
+      "totalCount": 0,
+      "field34": 1925883932,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        },
+        {
+          "parameter": 0.125,
+          "key": 4
+        },
+        {
+          "parameter": 0.25,
+          "key": 0
+        },
+        {
+          "parameter": 0.375,
+          "key": 0
+        },
+        {
+          "parameter": 0.5,
+          "key": 1
+        }
+      ],
+      "key": 0,
+      "delta": 2147483647,
+      "direction": 1,
+      "expected": {
+        "count": -2147483647,
+        "totalCount": -2147483647,
+        "field34": 1925883931,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 3
+          },
+          {
+            "parameter": 0.125,
+            "key": 4
+          },
+          {
+            "parameter": 0.375,
+            "key": 0
+          },
+          {
+            "parameter": 0.5,
+            "key": 1
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 0,
+      "totalCount": 2147483647,
+      "field34": 2036440736,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        },
+        {
+          "parameter": 0.125,
+          "key": 2
+        },
+        {
+          "parameter": 0.25,
+          "key": 1
+        },
+        {
+          "parameter": 0.375,
+          "key": 2
+        },
+        {
+          "parameter": 0.5,
+          "key": 4
+        },
+        {
+          "parameter": 0.625,
+          "key": 0
+        }
+      ],
+      "key": 1,
+      "delta": 20,
+      "direction": 0,
+      "expected": {
+        "count": -20,
+        "totalCount": 2147483627,
+        "field34": 2036440735,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 3
+          },
+          {
+            "parameter": 0.125,
+            "key": 2
+          },
+          {
+            "parameter": 0.375,
+            "key": 2
+          },
+          {
+            "parameter": 0.5,
+            "key": 4
+          },
+          {
+            "parameter": 0.625,
+            "key": 0
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": -2147483648,
+      "field34": 340834348,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        },
+        {
+          "parameter": 0.125,
+          "key": 1
+        },
+        {
+          "parameter": 0.25,
+          "key": 4
+        },
+        {
+          "parameter": 0.375,
+          "key": 2
+        },
+        {
+          "parameter": 0.5,
+          "key": 4
+        },
+        {
+          "parameter": 0.625,
+          "key": 3
+        },
+        {
+          "parameter": 0.75,
+          "key": 0
+        }
+      ],
+      "key": 0,
+      "delta": 5,
+      "direction": 1,
+      "expected": {
+        "count": 2147483643,
+        "totalCount": 2147483643,
+        "field34": 340834347,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 4
+          },
+          {
+            "parameter": 0.125,
+            "key": 1
+          },
+          {
+            "parameter": 0.25,
+            "key": 4
+          },
+          {
+            "parameter": 0.375,
+            "key": 2
+          },
+          {
+            "parameter": 0.5,
+            "key": 4
+          },
+          {
+            "parameter": 0.625,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 0,
+      "totalCount": 2147483647,
+      "field34": 1382500780,
+      "records": [],
+      "key": 2,
+      "delta": 20,
+      "direction": 0,
+      "expected": {
+        "count": -20,
+        "totalCount": 2147483627,
+        "field34": 1382500779,
+        "records": [],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": 0,
+      "field34": 3054027788,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 1
+        }
+      ],
+      "key": 3,
+      "delta": 20,
+      "direction": 1,
+      "expected": {
+        "count": -15,
+        "totalCount": -20,
+        "field34": 3054027787,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 1
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": 2147483647,
+      "field34": 620594537,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        },
+        {
+          "parameter": 0.125,
+          "key": 1
+        }
+      ],
+      "key": 4,
+      "delta": 1,
+      "direction": 0,
+      "expected": {
+        "count": 2147483646,
+        "totalCount": 2147483646,
+        "field34": 620594536,
+        "records": [
+          {
+            "parameter": 0.125,
+            "key": 1
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": 0,
+      "field34": 2416852665,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 0
+        },
+        {
+          "parameter": 0.125,
+          "key": 4
+        },
+        {
+          "parameter": 0.25,
+          "key": 0
+        }
+      ],
+      "key": 0,
+      "delta": 20,
+      "direction": 1,
+      "expected": {
+        "count": 2147483628,
+        "totalCount": -20,
+        "field34": 2416852664,
+        "records": [
+          {
+            "parameter": 0.125,
+            "key": 4
+          },
+          {
+            "parameter": 0.25,
+            "key": 0
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": 2147483647,
+      "field34": 3148334652,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 2
+        },
+        {
+          "parameter": 0.125,
+          "key": 2
+        },
+        {
+          "parameter": 0.25,
+          "key": 3
+        },
+        {
+          "parameter": 0.375,
+          "key": 2
+        }
+      ],
+      "key": 0,
+      "delta": 5,
+      "direction": 0,
+      "expected": {
+        "count": 2147483643,
+        "totalCount": 2147483642,
+        "field34": 3148334651,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 2
+          },
+          {
+            "parameter": 0.125,
+            "key": 2
+          },
+          {
+            "parameter": 0.25,
+            "key": 3
+          },
+          {
+            "parameter": 0.375,
+            "key": 2
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": 2147483647,
+      "field34": 1540698594,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        },
+        {
+          "parameter": 0.125,
+          "key": 2
+        },
+        {
+          "parameter": 0.25,
+          "key": 4
+        },
+        {
+          "parameter": 0.375,
+          "key": 4
+        },
+        {
+          "parameter": 0.5,
+          "key": 0
+        }
+      ],
+      "key": 1,
+      "delta": -2147483648,
+      "direction": 1,
+      "expected": {
+        "count": -2,
+        "totalCount": -2,
+        "field34": 1540698593,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 3
+          },
+          {
+            "parameter": 0.125,
+            "key": 2
+          },
+          {
+            "parameter": 0.25,
+            "key": 4
+          },
+          {
+            "parameter": 0.375,
+            "key": 4
+          },
+          {
+            "parameter": 0.5,
+            "key": 0
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": 2147483647,
+      "field34": 3284687814,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 0
+        },
+        {
+          "parameter": 0.125,
+          "key": 2
+        },
+        {
+          "parameter": 0.25,
+          "key": 0
+        },
+        {
+          "parameter": 0.375,
+          "key": 4
+        },
+        {
+          "parameter": 0.5,
+          "key": 1
+        },
+        {
+          "parameter": 0.625,
+          "key": 3
+        }
+      ],
+      "key": 1,
+      "delta": 5,
+      "direction": 0,
+      "expected": {
+        "count": 0,
+        "totalCount": 2147483642,
+        "field34": 3284687813,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 0
+          },
+          {
+            "parameter": 0.125,
+            "key": 2
+          },
+          {
+            "parameter": 0.25,
+            "key": 0
+          },
+          {
+            "parameter": 0.375,
+            "key": 4
+          },
+          {
+            "parameter": 0.625,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": 0,
+      "field34": 3622316178,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 2
+        },
+        {
+          "parameter": 0.125,
+          "key": 0
+        },
+        {
+          "parameter": 0.25,
+          "key": 0
+        },
+        {
+          "parameter": 0.375,
+          "key": 4
+        },
+        {
+          "parameter": 0.5,
+          "key": 2
+        },
+        {
+          "parameter": 0.625,
+          "key": 1
+        },
+        {
+          "parameter": 0.75,
+          "key": 2
+        }
+      ],
+      "key": 5,
+      "delta": 2147483647,
+      "direction": 1,
+      "expected": {
+        "count": 1,
+        "totalCount": -2147483647,
+        "field34": 3622316177,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 2
+          },
+          {
+            "parameter": 0.125,
+            "key": 0
+          },
+          {
+            "parameter": 0.25,
+            "key": 0
+          },
+          {
+            "parameter": 0.375,
+            "key": 4
+          },
+          {
+            "parameter": 0.5,
+            "key": 2
+          },
+          {
+            "parameter": 0.625,
+            "key": 1
+          },
+          {
+            "parameter": 0.75,
+            "key": 2
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": 15,
+      "field34": 3370523938,
+      "records": [],
+      "key": 5,
+      "delta": -2147483648,
+      "direction": 0,
+      "expected": {
+        "count": 0,
+        "totalCount": -2147483633,
+        "field34": 3370523937,
+        "records": [],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "totalCount": 15,
+      "field34": 2737980282,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 2
+        }
+      ],
+      "key": 4,
+      "delta": 0,
+      "direction": 1,
+      "expected": {
+        "count": 1,
+        "totalCount": 15,
+        "field34": 2737980281,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 2
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": -2147483648,
+      "field34": 62878886,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 1
+        },
+        {
+          "parameter": 0.125,
+          "key": 3
+        }
+      ],
+      "key": 3,
+      "delta": -20,
+      "direction": 0,
+      "expected": {
+        "count": -2147483629,
+        "totalCount": -2147483628,
+        "field34": 62878885,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 1
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "totalCount": 2147483647,
+      "field34": 1292647549,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        },
+        {
+          "parameter": 0.125,
+          "key": 3
+        },
+        {
+          "parameter": 0.25,
+          "key": 0
+        }
+      ],
+      "key": 3,
+      "delta": 1,
+      "direction": 1,
+      "expected": {
+        "count": 0,
+        "totalCount": 2147483646,
+        "field34": 1292647548,
+        "records": [
+          {
+            "parameter": 0.125,
+            "key": 3
+          },
+          {
+            "parameter": 0.25,
+            "key": 0
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": -2147483648,
+      "field34": 2868556543,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 2
+        },
+        {
+          "parameter": 0.125,
+          "key": 4
+        },
+        {
+          "parameter": 0.25,
+          "key": 0
+        },
+        {
+          "parameter": 0.375,
+          "key": 0
+        }
+      ],
+      "key": 2,
+      "delta": 1,
+      "direction": 0,
+      "expected": {
+        "count": 2147483647,
+        "totalCount": 2147483647,
+        "field34": 2868556542,
+        "records": [
+          {
+            "parameter": 0.125,
+            "key": 4
+          },
+          {
+            "parameter": 0.25,
+            "key": 0
+          },
+          {
+            "parameter": 0.375,
+            "key": 0
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": -2147483648,
+      "field34": 4111221083,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 2
+        },
+        {
+          "parameter": 0.125,
+          "key": 4
+        },
+        {
+          "parameter": 0.25,
+          "key": 0
+        },
+        {
+          "parameter": 0.375,
+          "key": 2
+        },
+        {
+          "parameter": 0.5,
+          "key": 3
+        }
+      ],
+      "key": 3,
+      "delta": -20,
+      "direction": 1,
+      "expected": {
+        "count": -2147483629,
+        "totalCount": -2147483628,
+        "field34": 4111221082,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 2
+          },
+          {
+            "parameter": 0.125,
+            "key": 4
+          },
+          {
+            "parameter": 0.25,
+            "key": 0
+          },
+          {
+            "parameter": 0.375,
+            "key": 2
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": 0,
+      "field34": 2210728381,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        },
+        {
+          "parameter": 0.125,
+          "key": 3
+        },
+        {
+          "parameter": 0.25,
+          "key": 0
+        },
+        {
+          "parameter": 0.375,
+          "key": 2
+        },
+        {
+          "parameter": 0.5,
+          "key": 0
+        },
+        {
+          "parameter": 0.625,
+          "key": 0
+        }
+      ],
+      "key": 2,
+      "delta": 20,
+      "direction": 0,
+      "expected": {
+        "count": -15,
+        "totalCount": -20,
+        "field34": 2210728380,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 3
+          },
+          {
+            "parameter": 0.125,
+            "key": 3
+          },
+          {
+            "parameter": 0.25,
+            "key": 0
+          },
+          {
+            "parameter": 0.5,
+            "key": 0
+          },
+          {
+            "parameter": 0.625,
+            "key": 0
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": 15,
+      "field34": 4200197896,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 2
+        },
+        {
+          "parameter": 0.125,
+          "key": 4
+        },
+        {
+          "parameter": 0.25,
+          "key": 2
+        },
+        {
+          "parameter": 0.375,
+          "key": 3
+        },
+        {
+          "parameter": 0.5,
+          "key": 4
+        },
+        {
+          "parameter": 0.625,
+          "key": 4
+        },
+        {
+          "parameter": 0.75,
+          "key": 3
+        }
+      ],
+      "key": 5,
+      "delta": 2147483647,
+      "direction": 1,
+      "expected": {
+        "count": 1,
+        "totalCount": -2147483632,
+        "field34": 4200197895,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 2
+          },
+          {
+            "parameter": 0.125,
+            "key": 4
+          },
+          {
+            "parameter": 0.25,
+            "key": 2
+          },
+          {
+            "parameter": 0.375,
+            "key": 3
+          },
+          {
+            "parameter": 0.5,
+            "key": 4
+          },
+          {
+            "parameter": 0.625,
+            "key": 4
+          },
+          {
+            "parameter": 0.75,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": 0,
+      "field34": 506048444,
+      "records": [],
+      "key": 2,
+      "delta": -1,
+      "direction": 0,
+      "expected": {
+        "count": -2147483647,
+        "totalCount": 1,
+        "field34": 506048443,
+        "records": [],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": 0,
+      "field34": 894472635,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        }
+      ],
+      "key": 3,
+      "delta": -2147483648,
+      "direction": 1,
+      "expected": {
+        "count": -2,
+        "totalCount": 2147483647,
+        "field34": 894472634,
+        "records": [],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "totalCount": 2147483647,
+      "field34": 1384043788,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        },
+        {
+          "parameter": 0.125,
+          "key": 2
+        }
+      ],
+      "key": 4,
+      "delta": 1,
+      "direction": 0,
+      "expected": {
+        "count": 0,
+        "totalCount": 2147483646,
+        "field34": 1384043787,
+        "records": [
+          {
+            "parameter": 0.125,
+            "key": 2
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": 2147483647,
+      "field34": 3002154105,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        },
+        {
+          "parameter": 0.125,
+          "key": 3
+        },
+        {
+          "parameter": 0.25,
+          "key": 1
+        }
+      ],
+      "key": 2,
+      "delta": 1,
+      "direction": 1,
+      "expected": {
+        "count": 4,
+        "totalCount": 2147483646,
+        "field34": 3002154104,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 3
+          },
+          {
+            "parameter": 0.125,
+            "key": 3
+          },
+          {
+            "parameter": 0.25,
+            "key": 1
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "totalCount": 0,
+      "field34": 3874546247,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        },
+        {
+          "parameter": 0.125,
+          "key": 4
+        },
+        {
+          "parameter": 0.25,
+          "key": 4
+        },
+        {
+          "parameter": 0.375,
+          "key": 2
+        }
+      ],
+      "key": 2,
+      "delta": 2147483647,
+      "direction": 0,
+      "expected": {
+        "count": -2147483646,
+        "totalCount": -2147483647,
+        "field34": 3874546246,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 4
+          },
+          {
+            "parameter": 0.125,
+            "key": 4
+          },
+          {
+            "parameter": 0.25,
+            "key": 4
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 0,
+      "totalCount": 2147483647,
+      "field34": 3075147574,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        },
+        {
+          "parameter": 0.125,
+          "key": 4
+        },
+        {
+          "parameter": 0.25,
+          "key": 4
+        },
+        {
+          "parameter": 0.375,
+          "key": 1
+        },
+        {
+          "parameter": 0.5,
+          "key": 3
+        }
+      ],
+      "key": 0,
+      "delta": 0,
+      "direction": 1,
+      "expected": {
+        "count": 0,
+        "totalCount": 2147483647,
+        "field34": 3075147573,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 4
+          },
+          {
+            "parameter": 0.125,
+            "key": 4
+          },
+          {
+            "parameter": 0.25,
+            "key": 4
+          },
+          {
+            "parameter": 0.375,
+            "key": 1
+          },
+          {
+            "parameter": 0.5,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "totalCount": 2147483647,
+      "field34": 3808953576,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        },
+        {
+          "parameter": 0.125,
+          "key": 3
+        },
+        {
+          "parameter": 0.25,
+          "key": 0
+        },
+        {
+          "parameter": 0.375,
+          "key": 2
+        },
+        {
+          "parameter": 0.5,
+          "key": 3
+        },
+        {
+          "parameter": 0.625,
+          "key": 0
+        }
+      ],
+      "key": 2,
+      "delta": 20,
+      "direction": 0,
+      "expected": {
+        "count": -19,
+        "totalCount": 2147483627,
+        "field34": 3808953575,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 3
+          },
+          {
+            "parameter": 0.125,
+            "key": 3
+          },
+          {
+            "parameter": 0.25,
+            "key": 0
+          },
+          {
+            "parameter": 0.5,
+            "key": 3
+          },
+          {
+            "parameter": 0.625,
+            "key": 0
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": 0,
+      "field34": 2152956844,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        },
+        {
+          "parameter": 0.125,
+          "key": 2
+        },
+        {
+          "parameter": 0.25,
+          "key": 0
+        },
+        {
+          "parameter": 0.375,
+          "key": 4
+        },
+        {
+          "parameter": 0.5,
+          "key": 1
+        },
+        {
+          "parameter": 0.625,
+          "key": 1
+        },
+        {
+          "parameter": 0.75,
+          "key": 3
+        }
+      ],
+      "key": 1,
+      "delta": -1,
+      "direction": 1,
+      "expected": {
+        "count": -2147483647,
+        "totalCount": 1,
+        "field34": 2152956843,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 4
+          },
+          {
+            "parameter": 0.125,
+            "key": 2
+          },
+          {
+            "parameter": 0.25,
+            "key": 0
+          },
+          {
+            "parameter": 0.375,
+            "key": 4
+          },
+          {
+            "parameter": 0.625,
+            "key": 1
+          },
+          {
+            "parameter": 0.75,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": 0,
+      "field34": 1162220272,
+      "records": [],
+      "key": 2,
+      "delta": 0,
+      "direction": 0,
+      "expected": {
+        "count": 5,
+        "totalCount": 0,
+        "field34": 1162220271,
+        "records": [],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": 15,
+      "field34": 361313058,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        }
+      ],
+      "key": 4,
+      "delta": 2147483647,
+      "direction": 1,
+      "expected": {
+        "count": -2147483642,
+        "totalCount": -2147483632,
+        "field34": 361313057,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "totalCount": 0,
+      "field34": 2228438559,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 1
+        },
+        {
+          "parameter": 0.125,
+          "key": 3
+        }
+      ],
+      "key": 2,
+      "delta": 0,
+      "direction": 0,
+      "expected": {
+        "count": 1,
+        "totalCount": 0,
+        "field34": 2228438558,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 1
+          },
+          {
+            "parameter": 0.125,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 0,
+      "totalCount": 15,
+      "field34": 3127366315,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 1
+        },
+        {
+          "parameter": 0.125,
+          "key": 1
+        },
+        {
+          "parameter": 0.25,
+          "key": 0
+        }
+      ],
+      "key": 4,
+      "delta": 20,
+      "direction": 1,
+      "expected": {
+        "count": -20,
+        "totalCount": -5,
+        "field34": 3127366314,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 1
+          },
+          {
+            "parameter": 0.125,
+            "key": 1
+          },
+          {
+            "parameter": 0.25,
+            "key": 0
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": 15,
+      "field34": 3204802476,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        },
+        {
+          "parameter": 0.125,
+          "key": 0
+        },
+        {
+          "parameter": 0.25,
+          "key": 0
+        },
+        {
+          "parameter": 0.375,
+          "key": 3
+        }
+      ],
+      "key": 4,
+      "delta": -2147483648,
+      "direction": 0,
+      "expected": {
+        "count": 10,
+        "totalCount": 20,
+        "field34": 3204802475,
+        "records": [
+          {
+            "parameter": 0.125,
+            "key": 0
+          },
+          {
+            "parameter": 0.25,
+            "key": 0
+          },
+          {
+            "parameter": 0.375,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "totalCount": 2147483647,
+      "field34": 3307050503,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 1
+        },
+        {
+          "parameter": 0.125,
+          "key": 3
+        },
+        {
+          "parameter": 0.25,
+          "key": 4
+        },
+        {
+          "parameter": 0.375,
+          "key": 3
+        },
+        {
+          "parameter": 0.5,
+          "key": 2
+        }
+      ],
+      "key": 4,
+      "delta": 0,
+      "direction": 1,
+      "expected": {
+        "count": 1,
+        "totalCount": 2147483647,
+        "field34": 3307050502,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 1
+          },
+          {
+            "parameter": 0.125,
+            "key": 3
+          },
+          {
+            "parameter": 0.375,
+            "key": 3
+          },
+          {
+            "parameter": 0.5,
+            "key": 2
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": 0,
+      "field34": 3243389256,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        },
+        {
+          "parameter": 0.125,
+          "key": 0
+        },
+        {
+          "parameter": 0.25,
+          "key": 3
+        },
+        {
+          "parameter": 0.375,
+          "key": 3
+        },
+        {
+          "parameter": 0.5,
+          "key": 4
+        },
+        {
+          "parameter": 0.625,
+          "key": 2
+        }
+      ],
+      "key": 4,
+      "delta": -1,
+      "direction": 0,
+      "expected": {
+        "count": 6,
+        "totalCount": 1,
+        "field34": 3243389255,
+        "records": [
+          {
+            "parameter": 0.125,
+            "key": 0
+          },
+          {
+            "parameter": 0.25,
+            "key": 3
+          },
+          {
+            "parameter": 0.375,
+            "key": 3
+          },
+          {
+            "parameter": 0.5,
+            "key": 4
+          },
+          {
+            "parameter": 0.625,
+            "key": 2
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": 0,
+      "field34": 385164567,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 2
+        },
+        {
+          "parameter": 0.125,
+          "key": 1
+        },
+        {
+          "parameter": 0.25,
+          "key": 0
+        },
+        {
+          "parameter": 0.375,
+          "key": 0
+        },
+        {
+          "parameter": 0.5,
+          "key": 4
+        },
+        {
+          "parameter": 0.625,
+          "key": 4
+        },
+        {
+          "parameter": 0.75,
+          "key": 2
+        }
+      ],
+      "key": 0,
+      "delta": -2147483648,
+      "direction": 1,
+      "expected": {
+        "count": -2,
+        "totalCount": 2147483647,
+        "field34": 385164566,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 2
+          },
+          {
+            "parameter": 0.125,
+            "key": 1
+          },
+          {
+            "parameter": 0.375,
+            "key": 0
+          },
+          {
+            "parameter": 0.5,
+            "key": 4
+          },
+          {
+            "parameter": 0.625,
+            "key": 4
+          },
+          {
+            "parameter": 0.75,
+            "key": 2
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": 2147483647,
+      "field34": 39514203,
+      "records": [],
+      "key": 2,
+      "delta": 1,
+      "direction": 0,
+      "expected": {
+        "count": 4,
+        "totalCount": 2147483646,
+        "field34": 39514202,
+        "records": [],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": 0,
+      "field34": 2352822666,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 1
+        }
+      ],
+      "key": 4,
+      "delta": -20,
+      "direction": 1,
+      "expected": {
+        "count": -2147483628,
+        "totalCount": 20,
+        "field34": 2352822665,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 1
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 0,
+      "totalCount": 0,
+      "field34": 1531193495,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 1
+        },
+        {
+          "parameter": 0.125,
+          "key": 1
+        }
+      ],
+      "key": 2,
+      "delta": 1,
+      "direction": 0,
+      "expected": {
+        "count": -1,
+        "totalCount": -1,
+        "field34": 1531193494,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 1
+          },
+          {
+            "parameter": 0.125,
+            "key": 1
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 0,
+      "totalCount": 2147483647,
+      "field34": 1600909383,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 2
+        },
+        {
+          "parameter": 0.125,
+          "key": 1
+        },
+        {
+          "parameter": 0.25,
+          "key": 4
+        }
+      ],
+      "key": 0,
+      "delta": 2147483647,
+      "direction": 1,
+      "expected": {
+        "count": -2147483647,
+        "totalCount": 0,
+        "field34": 1600909382,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 2
+          },
+          {
+            "parameter": 0.125,
+            "key": 1
+          },
+          {
+            "parameter": 0.25,
+            "key": 4
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": 2147483647,
+      "field34": 1842934504,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        },
+        {
+          "parameter": 0.125,
+          "key": 4
+        },
+        {
+          "parameter": 0.25,
+          "key": 2
+        },
+        {
+          "parameter": 0.375,
+          "key": 3
+        }
+      ],
+      "key": 4,
+      "delta": -1,
+      "direction": 0,
+      "expected": {
+        "count": -2147483648,
+        "totalCount": -2147483648,
+        "field34": 1842934503,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 3
+          },
+          {
+            "parameter": 0.25,
+            "key": 2
+          },
+          {
+            "parameter": 0.375,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": 15,
+      "field34": 2524621337,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        },
+        {
+          "parameter": 0.125,
+          "key": 4
+        },
+        {
+          "parameter": 0.25,
+          "key": 1
+        },
+        {
+          "parameter": 0.375,
+          "key": 3
+        },
+        {
+          "parameter": 0.5,
+          "key": 2
+        }
+      ],
+      "key": 2,
+      "delta": -2147483648,
+      "direction": 1,
+      "expected": {
+        "count": 0,
+        "totalCount": -2147483633,
+        "field34": 2524621336,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 3
+          },
+          {
+            "parameter": 0.125,
+            "key": 4
+          },
+          {
+            "parameter": 0.25,
+            "key": 1
+          },
+          {
+            "parameter": 0.375,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": 0,
+      "field34": 2295870044,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 2
+        },
+        {
+          "parameter": 0.125,
+          "key": 1
+        },
+        {
+          "parameter": 0.25,
+          "key": 2
+        },
+        {
+          "parameter": 0.375,
+          "key": 4
+        },
+        {
+          "parameter": 0.5,
+          "key": 2
+        },
+        {
+          "parameter": 0.625,
+          "key": 3
+        }
+      ],
+      "key": 0,
+      "delta": -2147483648,
+      "direction": 0,
+      "expected": {
+        "count": 10,
+        "totalCount": 5,
+        "field34": 2295870043,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 2
+          },
+          {
+            "parameter": 0.125,
+            "key": 1
+          },
+          {
+            "parameter": 0.25,
+            "key": 2
+          },
+          {
+            "parameter": 0.375,
+            "key": 4
+          },
+          {
+            "parameter": 0.5,
+            "key": 2
+          },
+          {
+            "parameter": 0.625,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "totalCount": -2147483648,
+      "field34": 3111584821,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 2
+        },
+        {
+          "parameter": 0.125,
+          "key": 2
+        },
+        {
+          "parameter": 0.25,
+          "key": 3
+        },
+        {
+          "parameter": 0.375,
+          "key": 2
+        },
+        {
+          "parameter": 0.5,
+          "key": 1
+        },
+        {
+          "parameter": 0.625,
+          "key": 0
+        },
+        {
+          "parameter": 0.75,
+          "key": 1
+        }
+      ],
+      "key": 2,
+      "delta": -1,
+      "direction": 1,
+      "expected": {
+        "count": 2,
+        "totalCount": -2147483647,
+        "field34": 3111584820,
+        "records": [
+          {
+            "parameter": 0.125,
+            "key": 2
+          },
+          {
+            "parameter": 0.25,
+            "key": 3
+          },
+          {
+            "parameter": 0.375,
+            "key": 2
+          },
+          {
+            "parameter": 0.5,
+            "key": 1
+          },
+          {
+            "parameter": 0.625,
+            "key": 0
+          },
+          {
+            "parameter": 0.75,
+            "key": 1
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "totalCount": -2147483648,
+      "field34": 50548357,
+      "records": [],
+      "key": 2,
+      "delta": 0,
+      "direction": 0,
+      "expected": {
+        "count": 1,
+        "totalCount": -2147483648,
+        "field34": 50548356,
+        "records": [],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 0,
+      "totalCount": 15,
+      "field34": 3751606342,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        }
+      ],
+      "key": 2,
+      "delta": -1,
+      "direction": 1,
+      "expected": {
+        "count": 0,
+        "totalCount": 15,
+        "field34": 3751606341,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 4
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": 2147483647,
+      "field34": 1555274151,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        },
+        {
+          "parameter": 0.125,
+          "key": 4
+        }
+      ],
+      "key": 0,
+      "delta": -2147483648,
+      "direction": 0,
+      "expected": {
+        "count": -2,
+        "totalCount": -2,
+        "field34": 1555274150,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 4
+          },
+          {
+            "parameter": 0.125,
+            "key": 4
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": 0,
+      "field34": 10715311,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        },
+        {
+          "parameter": 0.125,
+          "key": 3
+        },
+        {
+          "parameter": 0.25,
+          "key": 3
+        }
+      ],
+      "key": 5,
+      "delta": 1,
+      "direction": 1,
+      "expected": {
+        "count": 2147483647,
+        "totalCount": -1,
+        "field34": 10715310,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 3
+          },
+          {
+            "parameter": 0.125,
+            "key": 3
+          },
+          {
+            "parameter": 0.25,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": -2147483648,
+      "field34": 1479473166,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 0
+        },
+        {
+          "parameter": 0.125,
+          "key": 4
+        },
+        {
+          "parameter": 0.25,
+          "key": 0
+        },
+        {
+          "parameter": 0.375,
+          "key": 3
+        }
+      ],
+      "key": 5,
+      "delta": -1,
+      "direction": 0,
+      "expected": {
+        "count": -2147483647,
+        "totalCount": -2147483647,
+        "field34": 1479473165,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 0
+          },
+          {
+            "parameter": 0.125,
+            "key": 4
+          },
+          {
+            "parameter": 0.25,
+            "key": 0
+          },
+          {
+            "parameter": 0.375,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 0,
+      "totalCount": 15,
+      "field34": 210498536,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        },
+        {
+          "parameter": 0.125,
+          "key": 1
+        },
+        {
+          "parameter": 0.25,
+          "key": 4
+        },
+        {
+          "parameter": 0.375,
+          "key": 4
+        },
+        {
+          "parameter": 0.5,
+          "key": 3
+        }
+      ],
+      "key": 4,
+      "delta": 1,
+      "direction": 1,
+      "expected": {
+        "count": -1,
+        "totalCount": 14,
+        "field34": 210498535,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 3
+          },
+          {
+            "parameter": 0.125,
+            "key": 1
+          },
+          {
+            "parameter": 0.375,
+            "key": 4
+          },
+          {
+            "parameter": 0.5,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 0,
+      "totalCount": 2147483647,
+      "field34": 2328941899,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        },
+        {
+          "parameter": 0.125,
+          "key": 4
+        },
+        {
+          "parameter": 0.25,
+          "key": 1
+        },
+        {
+          "parameter": 0.375,
+          "key": 0
+        },
+        {
+          "parameter": 0.5,
+          "key": 3
+        },
+        {
+          "parameter": 0.625,
+          "key": 1
+        }
+      ],
+      "key": 2,
+      "delta": 1,
+      "direction": 0,
+      "expected": {
+        "count": -1,
+        "totalCount": 2147483646,
+        "field34": 2328941898,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 3
+          },
+          {
+            "parameter": 0.125,
+            "key": 4
+          },
+          {
+            "parameter": 0.25,
+            "key": 1
+          },
+          {
+            "parameter": 0.375,
+            "key": 0
+          },
+          {
+            "parameter": 0.5,
+            "key": 3
+          },
+          {
+            "parameter": 0.625,
+            "key": 1
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": -2147483648,
+      "field34": 2303107191,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 0
+        },
+        {
+          "parameter": 0.125,
+          "key": 1
+        },
+        {
+          "parameter": 0.25,
+          "key": 3
+        },
+        {
+          "parameter": 0.375,
+          "key": 0
+        },
+        {
+          "parameter": 0.5,
+          "key": 1
+        },
+        {
+          "parameter": 0.625,
+          "key": 4
+        },
+        {
+          "parameter": 0.75,
+          "key": 1
+        }
+      ],
+      "key": 5,
+      "delta": 2147483647,
+      "direction": 1,
+      "expected": {
+        "count": 1,
+        "totalCount": 1,
+        "field34": 2303107190,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 0
+          },
+          {
+            "parameter": 0.125,
+            "key": 1
+          },
+          {
+            "parameter": 0.25,
+            "key": 3
+          },
+          {
+            "parameter": 0.375,
+            "key": 0
+          },
+          {
+            "parameter": 0.5,
+            "key": 1
+          },
+          {
+            "parameter": 0.625,
+            "key": 4
+          },
+          {
+            "parameter": 0.75,
+            "key": 1
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 0,
+      "totalCount": 15,
+      "field34": 2955477630,
+      "records": [],
+      "key": 0,
+      "delta": 0,
+      "direction": 0,
+      "expected": {
+        "count": 0,
+        "totalCount": 15,
+        "field34": 2955477629,
+        "records": [],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": 15,
+      "field34": 4018128051,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 2
+        }
+      ],
+      "key": 4,
+      "delta": -1,
+      "direction": 1,
+      "expected": {
+        "count": 6,
+        "totalCount": 16,
+        "field34": 4018128050,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 2
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": -2147483648,
+      "field34": 3498979668,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 2
+        },
+        {
+          "parameter": 0.125,
+          "key": 4
+        }
+      ],
+      "key": 4,
+      "delta": -1,
+      "direction": 0,
+      "expected": {
+        "count": 6,
+        "totalCount": -2147483647,
+        "field34": 3498979667,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 2
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "totalCount": 15,
+      "field34": 1619828283,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        },
+        {
+          "parameter": 0.125,
+          "key": 3
+        },
+        {
+          "parameter": 0.25,
+          "key": 1
+        }
+      ],
+      "key": 0,
+      "delta": -1,
+      "direction": 1,
+      "expected": {
+        "count": 2,
+        "totalCount": 16,
+        "field34": 1619828282,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 3
+          },
+          {
+            "parameter": 0.125,
+            "key": 3
+          },
+          {
+            "parameter": 0.25,
+            "key": 1
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": -2147483648,
+      "field34": 1891605494,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 2
+        },
+        {
+          "parameter": 0.125,
+          "key": 1
+        },
+        {
+          "parameter": 0.25,
+          "key": 4
+        },
+        {
+          "parameter": 0.375,
+          "key": 0
+        }
+      ],
+      "key": 5,
+      "delta": -2147483648,
+      "direction": 0,
+      "expected": {
+        "count": 0,
+        "totalCount": 0,
+        "field34": 1891605493,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 2
+          },
+          {
+            "parameter": 0.125,
+            "key": 1
+          },
+          {
+            "parameter": 0.25,
+            "key": 4
+          },
+          {
+            "parameter": 0.375,
+            "key": 0
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": 0,
+      "field34": 1858784240,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        },
+        {
+          "parameter": 0.125,
+          "key": 1
+        },
+        {
+          "parameter": 0.25,
+          "key": 2
+        },
+        {
+          "parameter": 0.375,
+          "key": 4
+        },
+        {
+          "parameter": 0.5,
+          "key": 1
+        }
+      ],
+      "key": 2,
+      "delta": 20,
+      "direction": 1,
+      "expected": {
+        "count": -15,
+        "totalCount": -20,
+        "field34": 1858784239,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 3
+          },
+          {
+            "parameter": 0.125,
+            "key": 1
+          },
+          {
+            "parameter": 0.375,
+            "key": 4
+          },
+          {
+            "parameter": 0.5,
+            "key": 1
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "totalCount": 0,
+      "field34": 1639434983,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 2
+        },
+        {
+          "parameter": 0.125,
+          "key": 4
+        },
+        {
+          "parameter": 0.25,
+          "key": 1
+        },
+        {
+          "parameter": 0.375,
+          "key": 4
+        },
+        {
+          "parameter": 0.5,
+          "key": 3
+        },
+        {
+          "parameter": 0.625,
+          "key": 0
+        }
+      ],
+      "key": 1,
+      "delta": 1,
+      "direction": 0,
+      "expected": {
+        "count": 0,
+        "totalCount": -1,
+        "field34": 1639434982,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 2
+          },
+          {
+            "parameter": 0.125,
+            "key": 4
+          },
+          {
+            "parameter": 0.375,
+            "key": 4
+          },
+          {
+            "parameter": 0.5,
+            "key": 3
+          },
+          {
+            "parameter": 0.625,
+            "key": 0
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": 2147483647,
+      "field34": 2155667447,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 2
+        },
+        {
+          "parameter": 0.125,
+          "key": 2
+        },
+        {
+          "parameter": 0.25,
+          "key": 4
+        },
+        {
+          "parameter": 0.375,
+          "key": 4
+        },
+        {
+          "parameter": 0.5,
+          "key": 2
+        },
+        {
+          "parameter": 0.625,
+          "key": 0
+        },
+        {
+          "parameter": 0.75,
+          "key": 0
+        }
+      ],
+      "key": 1,
+      "delta": 5,
+      "direction": 1,
+      "expected": {
+        "count": 2147483642,
+        "totalCount": 2147483642,
+        "field34": 2155667446,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 2
+          },
+          {
+            "parameter": 0.125,
+            "key": 2
+          },
+          {
+            "parameter": 0.25,
+            "key": 4
+          },
+          {
+            "parameter": 0.375,
+            "key": 4
+          },
+          {
+            "parameter": 0.5,
+            "key": 2
+          },
+          {
+            "parameter": 0.625,
+            "key": 0
+          },
+          {
+            "parameter": 0.75,
+            "key": 0
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": 15,
+      "field34": 4057157451,
+      "records": [],
+      "key": 5,
+      "delta": -20,
+      "direction": 0,
+      "expected": {
+        "count": -2147483629,
+        "totalCount": 35,
+        "field34": 4057157450,
+        "records": [],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": 2147483647,
+      "field34": 1123376625,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 0
+        }
+      ],
+      "key": 1,
+      "delta": 5,
+      "direction": 1,
+      "expected": {
+        "count": 2147483643,
+        "totalCount": 2147483642,
+        "field34": 1123376624,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 0
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": 0,
+      "field34": 3880333837,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        },
+        {
+          "parameter": 0.125,
+          "key": 0
+        }
+      ],
+      "key": 1,
+      "delta": 20,
+      "direction": 0,
+      "expected": {
+        "count": 2147483628,
+        "totalCount": -20,
+        "field34": 3880333836,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 3
+          },
+          {
+            "parameter": 0.125,
+            "key": 0
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": 15,
+      "field34": 3914737628,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 1
+        },
+        {
+          "parameter": 0.125,
+          "key": 3
+        },
+        {
+          "parameter": 0.25,
+          "key": 2
+        }
+      ],
+      "key": 1,
+      "delta": -1,
+      "direction": 1,
+      "expected": {
+        "count": -2147483648,
+        "totalCount": 16,
+        "field34": 3914737627,
+        "records": [
+          {
+            "parameter": 0.125,
+            "key": 3
+          },
+          {
+            "parameter": 0.25,
+            "key": 2
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "totalCount": 2147483647,
+      "field34": 1391630844,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 0
+        },
+        {
+          "parameter": 0.125,
+          "key": 0
+        },
+        {
+          "parameter": 0.25,
+          "key": 1
+        },
+        {
+          "parameter": 0.375,
+          "key": 3
+        }
+      ],
+      "key": 5,
+      "delta": 0,
+      "direction": 0,
+      "expected": {
+        "count": 1,
+        "totalCount": 2147483647,
+        "field34": 1391630843,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 0
+          },
+          {
+            "parameter": 0.125,
+            "key": 0
+          },
+          {
+            "parameter": 0.25,
+            "key": 1
+          },
+          {
+            "parameter": 0.375,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": -2147483648,
+      "field34": 237479443,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 0
+        },
+        {
+          "parameter": 0.125,
+          "key": 4
+        },
+        {
+          "parameter": 0.25,
+          "key": 3
+        },
+        {
+          "parameter": 0.375,
+          "key": 0
+        },
+        {
+          "parameter": 0.5,
+          "key": 4
+        }
+      ],
+      "key": 5,
+      "delta": -1,
+      "direction": 1,
+      "expected": {
+        "count": 6,
+        "totalCount": -2147483647,
+        "field34": 237479442,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 0
+          },
+          {
+            "parameter": 0.125,
+            "key": 4
+          },
+          {
+            "parameter": 0.25,
+            "key": 3
+          },
+          {
+            "parameter": 0.375,
+            "key": 0
+          },
+          {
+            "parameter": 0.5,
+            "key": 4
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 0,
+      "totalCount": 15,
+      "field34": 3004237238,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        },
+        {
+          "parameter": 0.125,
+          "key": 3
+        },
+        {
+          "parameter": 0.25,
+          "key": 4
+        },
+        {
+          "parameter": 0.375,
+          "key": 3
+        },
+        {
+          "parameter": 0.5,
+          "key": 0
+        },
+        {
+          "parameter": 0.625,
+          "key": 1
+        }
+      ],
+      "key": 2,
+      "delta": 0,
+      "direction": 0,
+      "expected": {
+        "count": 0,
+        "totalCount": 15,
+        "field34": 3004237237,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 4
+          },
+          {
+            "parameter": 0.125,
+            "key": 3
+          },
+          {
+            "parameter": 0.25,
+            "key": 4
+          },
+          {
+            "parameter": 0.375,
+            "key": 3
+          },
+          {
+            "parameter": 0.5,
+            "key": 0
+          },
+          {
+            "parameter": 0.625,
+            "key": 1
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "totalCount": -2147483648,
+      "field34": 1331328887,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 0
+        },
+        {
+          "parameter": 0.125,
+          "key": 4
+        },
+        {
+          "parameter": 0.25,
+          "key": 1
+        },
+        {
+          "parameter": 0.375,
+          "key": 3
+        },
+        {
+          "parameter": 0.5,
+          "key": 3
+        },
+        {
+          "parameter": 0.625,
+          "key": 4
+        },
+        {
+          "parameter": 0.75,
+          "key": 4
+        }
+      ],
+      "key": 4,
+      "delta": 20,
+      "direction": 1,
+      "expected": {
+        "count": -19,
+        "totalCount": 2147483628,
+        "field34": 1331328886,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 0
+          },
+          {
+            "parameter": 0.25,
+            "key": 1
+          },
+          {
+            "parameter": 0.375,
+            "key": 3
+          },
+          {
+            "parameter": 0.5,
+            "key": 3
+          },
+          {
+            "parameter": 0.625,
+            "key": 4
+          },
+          {
+            "parameter": 0.75,
+            "key": 4
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": 2147483647,
+      "field34": 1620049103,
+      "records": [],
+      "key": 2,
+      "delta": 20,
+      "direction": 0,
+      "expected": {
+        "count": -15,
+        "totalCount": 2147483627,
+        "field34": 1620049102,
+        "records": [],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": 2147483647,
+      "field34": 1596863600,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        }
+      ],
+      "key": 0,
+      "delta": 1,
+      "direction": 1,
+      "expected": {
+        "count": 2147483646,
+        "totalCount": 2147483646,
+        "field34": 1596863599,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 4
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": -2147483648,
+      "field34": 343368756,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        },
+        {
+          "parameter": 0.125,
+          "key": 2
+        }
+      ],
+      "key": 2,
+      "delta": 2147483647,
+      "direction": 0,
+      "expected": {
+        "count": 1,
+        "totalCount": 1,
+        "field34": 343368755,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 4
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 0,
+      "totalCount": -2147483648,
+      "field34": 3543273842,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 0
+        },
+        {
+          "parameter": 0.125,
+          "key": 0
+        },
+        {
+          "parameter": 0.25,
+          "key": 3
+        }
+      ],
+      "key": 1,
+      "delta": -2147483648,
+      "direction": 1,
+      "expected": {
+        "count": 0,
+        "totalCount": -2147483648,
+        "field34": 3543273841,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 0
+          },
+          {
+            "parameter": 0.125,
+            "key": 0
+          },
+          {
+            "parameter": 0.25,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": 0,
+      "field34": 864157789,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 0
+        },
+        {
+          "parameter": 0.125,
+          "key": 2
+        },
+        {
+          "parameter": 0.25,
+          "key": 1
+        },
+        {
+          "parameter": 0.375,
+          "key": 4
+        }
+      ],
+      "key": 3,
+      "delta": -2147483648,
+      "direction": 0,
+      "expected": {
+        "count": 0,
+        "totalCount": -2147483648,
+        "field34": 864157788,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 0
+          },
+          {
+            "parameter": 0.125,
+            "key": 2
+          },
+          {
+            "parameter": 0.25,
+            "key": 1
+          },
+          {
+            "parameter": 0.375,
+            "key": 4
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": 2147483647,
+      "field34": 2268470921,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 1
+        },
+        {
+          "parameter": 0.125,
+          "key": 2
+        },
+        {
+          "parameter": 0.25,
+          "key": 1
+        },
+        {
+          "parameter": 0.375,
+          "key": 4
+        },
+        {
+          "parameter": 0.5,
+          "key": 4
+        }
+      ],
+      "key": 0,
+      "delta": -20,
+      "direction": 1,
+      "expected": {
+        "count": -2147483628,
+        "totalCount": -2147483629,
+        "field34": 2268470920,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 1
+          },
+          {
+            "parameter": 0.125,
+            "key": 2
+          },
+          {
+            "parameter": 0.25,
+            "key": 1
+          },
+          {
+            "parameter": 0.375,
+            "key": 4
+          },
+          {
+            "parameter": 0.5,
+            "key": 4
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": 15,
+      "field34": 2904454040,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        },
+        {
+          "parameter": 0.125,
+          "key": 2
+        },
+        {
+          "parameter": 0.25,
+          "key": 3
+        },
+        {
+          "parameter": 0.375,
+          "key": 4
+        },
+        {
+          "parameter": 0.5,
+          "key": 3
+        },
+        {
+          "parameter": 0.625,
+          "key": 2
+        }
+      ],
+      "key": 4,
+      "delta": 0,
+      "direction": 0,
+      "expected": {
+        "count": -2147483648,
+        "totalCount": 15,
+        "field34": 2904454039,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 3
+          },
+          {
+            "parameter": 0.125,
+            "key": 2
+          },
+          {
+            "parameter": 0.25,
+            "key": 3
+          },
+          {
+            "parameter": 0.5,
+            "key": 3
+          },
+          {
+            "parameter": 0.625,
+            "key": 2
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 0,
+      "totalCount": 15,
+      "field34": 303605590,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        },
+        {
+          "parameter": 0.125,
+          "key": 4
+        },
+        {
+          "parameter": 0.25,
+          "key": 3
+        },
+        {
+          "parameter": 0.375,
+          "key": 1
+        },
+        {
+          "parameter": 0.5,
+          "key": 2
+        },
+        {
+          "parameter": 0.625,
+          "key": 2
+        },
+        {
+          "parameter": 0.75,
+          "key": 1
+        }
+      ],
+      "key": 5,
+      "delta": -20,
+      "direction": 1,
+      "expected": {
+        "count": 0,
+        "totalCount": 15,
+        "field34": 303605589,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 4
+          },
+          {
+            "parameter": 0.125,
+            "key": 4
+          },
+          {
+            "parameter": 0.25,
+            "key": 3
+          },
+          {
+            "parameter": 0.375,
+            "key": 1
+          },
+          {
+            "parameter": 0.5,
+            "key": 2
+          },
+          {
+            "parameter": 0.625,
+            "key": 2
+          },
+          {
+            "parameter": 0.75,
+            "key": 1
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": 0,
+      "field34": 143324052,
+      "records": [],
+      "key": 5,
+      "delta": 1,
+      "direction": 0,
+      "expected": {
+        "count": 4,
+        "totalCount": -1,
+        "field34": 143324051,
+        "records": [],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": 0,
+      "field34": 1303259494,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 2
+        }
+      ],
+      "key": 1,
+      "delta": 2147483647,
+      "direction": 1,
+      "expected": {
+        "count": 1,
+        "totalCount": -2147483647,
+        "field34": 1303259493,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 2
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": -2147483648,
+      "field34": 858736202,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        },
+        {
+          "parameter": 0.125,
+          "key": 0
+        }
+      ],
+      "key": 2,
+      "delta": -1,
+      "direction": 0,
+      "expected": {
+        "count": -2147483647,
+        "totalCount": -2147483647,
+        "field34": 858736201,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 4
+          },
+          {
+            "parameter": 0.125,
+            "key": 0
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": -2147483648,
+      "field34": 2071307054,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        },
+        {
+          "parameter": 0.125,
+          "key": 1
+        },
+        {
+          "parameter": 0.25,
+          "key": 1
+        }
+      ],
+      "key": 0,
+      "delta": -1,
+      "direction": 1,
+      "expected": {
+        "count": 6,
+        "totalCount": -2147483647,
+        "field34": 2071307053,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 4
+          },
+          {
+            "parameter": 0.125,
+            "key": 1
+          },
+          {
+            "parameter": 0.25,
+            "key": 1
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": -2147483648,
+      "field34": 3846592637,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        },
+        {
+          "parameter": 0.125,
+          "key": 1
+        },
+        {
+          "parameter": 0.25,
+          "key": 2
+        },
+        {
+          "parameter": 0.375,
+          "key": 0
+        }
+      ],
+      "key": 1,
+      "delta": -20,
+      "direction": 0,
+      "expected": {
+        "count": 10,
+        "totalCount": -2147483643,
+        "field34": 3846592636,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 4
+          },
+          {
+            "parameter": 0.25,
+            "key": 2
+          },
+          {
+            "parameter": 0.375,
+            "key": 0
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": -2147483648,
+      "field34": 1086088165,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 1
+        },
+        {
+          "parameter": 0.125,
+          "key": 1
+        },
+        {
+          "parameter": 0.25,
+          "key": 4
+        },
+        {
+          "parameter": 0.375,
+          "key": 4
+        },
+        {
+          "parameter": 0.5,
+          "key": 2
+        }
+      ],
+      "key": 5,
+      "delta": 0,
+      "direction": 1,
+      "expected": {
+        "count": -2147483648,
+        "totalCount": -2147483648,
+        "field34": 1086088164,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 1
+          },
+          {
+            "parameter": 0.125,
+            "key": 1
+          },
+          {
+            "parameter": 0.25,
+            "key": 4
+          },
+          {
+            "parameter": 0.375,
+            "key": 4
+          },
+          {
+            "parameter": 0.5,
+            "key": 2
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": 15,
+      "field34": 1182919188,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 2
+        },
+        {
+          "parameter": 0.125,
+          "key": 4
+        },
+        {
+          "parameter": 0.25,
+          "key": 3
+        },
+        {
+          "parameter": 0.375,
+          "key": 1
+        },
+        {
+          "parameter": 0.5,
+          "key": 1
+        },
+        {
+          "parameter": 0.625,
+          "key": 0
+        }
+      ],
+      "key": 2,
+      "delta": -20,
+      "direction": 0,
+      "expected": {
+        "count": -2147483629,
+        "totalCount": 35,
+        "field34": 1182919187,
+        "records": [
+          {
+            "parameter": 0.125,
+            "key": 4
+          },
+          {
+            "parameter": 0.25,
+            "key": 3
+          },
+          {
+            "parameter": 0.375,
+            "key": 1
+          },
+          {
+            "parameter": 0.5,
+            "key": 1
+          },
+          {
+            "parameter": 0.625,
+            "key": 0
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "totalCount": 15,
+      "field34": 3284115533,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 0
+        },
+        {
+          "parameter": 0.125,
+          "key": 1
+        },
+        {
+          "parameter": 0.25,
+          "key": 4
+        },
+        {
+          "parameter": 0.375,
+          "key": 2
+        },
+        {
+          "parameter": 0.5,
+          "key": 4
+        },
+        {
+          "parameter": 0.625,
+          "key": 2
+        },
+        {
+          "parameter": 0.75,
+          "key": 2
+        }
+      ],
+      "key": 2,
+      "delta": -2147483648,
+      "direction": 1,
+      "expected": {
+        "count": 2,
+        "totalCount": 16,
+        "field34": 3284115532,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 0
+          },
+          {
+            "parameter": 0.125,
+            "key": 1
+          },
+          {
+            "parameter": 0.25,
+            "key": 4
+          },
+          {
+            "parameter": 0.5,
+            "key": 4
+          },
+          {
+            "parameter": 0.625,
+            "key": 2
+          },
+          {
+            "parameter": 0.75,
+            "key": 2
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "totalCount": 15,
+      "field34": 3588053702,
+      "records": [],
+      "key": 1,
+      "delta": -2147483648,
+      "direction": 0,
+      "expected": {
+        "count": 2,
+        "totalCount": 16,
+        "field34": 3588053701,
+        "records": [],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": -2147483648,
+      "field34": 3643048484,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 0
+        }
+      ],
+      "key": 0,
+      "delta": 5,
+      "direction": 1,
+      "expected": {
+        "count": 2147483642,
+        "totalCount": 2147483643,
+        "field34": 3643048483,
+        "records": [],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": 2147483647,
+      "field34": 1243800378,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 1
+        },
+        {
+          "parameter": 0.125,
+          "key": 3
+        }
+      ],
+      "key": 4,
+      "delta": -20,
+      "direction": 0,
+      "expected": {
+        "count": 10,
+        "totalCount": -2147483644,
+        "field34": 1243800377,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 1
+          },
+          {
+            "parameter": 0.125,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "totalCount": 0,
+      "field34": 123798070,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        },
+        {
+          "parameter": 0.125,
+          "key": 4
+        },
+        {
+          "parameter": 0.25,
+          "key": 1
+        }
+      ],
+      "key": 5,
+      "delta": 0,
+      "direction": 1,
+      "expected": {
+        "count": 1,
+        "totalCount": 0,
+        "field34": 123798069,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 3
+          },
+          {
+            "parameter": 0.125,
+            "key": 4
+          },
+          {
+            "parameter": 0.25,
+            "key": 1
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": 0,
+      "field34": 65581440,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 2
+        },
+        {
+          "parameter": 0.125,
+          "key": 2
+        },
+        {
+          "parameter": 0.25,
+          "key": 4
+        },
+        {
+          "parameter": 0.375,
+          "key": 3
+        }
+      ],
+      "key": 0,
+      "delta": 2147483647,
+      "direction": 0,
+      "expected": {
+        "count": 0,
+        "totalCount": -2147483647,
+        "field34": 65581439,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 2
+          },
+          {
+            "parameter": 0.125,
+            "key": 2
+          },
+          {
+            "parameter": 0.25,
+            "key": 4
+          },
+          {
+            "parameter": 0.375,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": 15,
+      "field34": 4125653961,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        },
+        {
+          "parameter": 0.125,
+          "key": 4
+        },
+        {
+          "parameter": 0.25,
+          "key": 0
+        },
+        {
+          "parameter": 0.375,
+          "key": 2
+        },
+        {
+          "parameter": 0.5,
+          "key": 4
+        }
+      ],
+      "key": 0,
+      "delta": -2147483648,
+      "direction": 1,
+      "expected": {
+        "count": 0,
+        "totalCount": -2147483633,
+        "field34": 4125653960,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 3
+          },
+          {
+            "parameter": 0.125,
+            "key": 4
+          },
+          {
+            "parameter": 0.375,
+            "key": 2
+          },
+          {
+            "parameter": 0.5,
+            "key": 4
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": 2147483647,
+      "field34": 1536959692,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        },
+        {
+          "parameter": 0.125,
+          "key": 3
+        },
+        {
+          "parameter": 0.25,
+          "key": 3
+        },
+        {
+          "parameter": 0.375,
+          "key": 0
+        },
+        {
+          "parameter": 0.5,
+          "key": 3
+        },
+        {
+          "parameter": 0.625,
+          "key": 0
+        }
+      ],
+      "key": 1,
+      "delta": 2147483647,
+      "direction": 0,
+      "expected": {
+        "count": -2147483642,
+        "totalCount": 0,
+        "field34": 1536959691,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 3
+          },
+          {
+            "parameter": 0.125,
+            "key": 3
+          },
+          {
+            "parameter": 0.25,
+            "key": 3
+          },
+          {
+            "parameter": 0.375,
+            "key": 0
+          },
+          {
+            "parameter": 0.5,
+            "key": 3
+          },
+          {
+            "parameter": 0.625,
+            "key": 0
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "totalCount": 0,
+      "field34": 3743434763,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 2
+        },
+        {
+          "parameter": 0.125,
+          "key": 2
+        },
+        {
+          "parameter": 0.25,
+          "key": 0
+        },
+        {
+          "parameter": 0.375,
+          "key": 2
+        },
+        {
+          "parameter": 0.5,
+          "key": 0
+        },
+        {
+          "parameter": 0.625,
+          "key": 0
+        },
+        {
+          "parameter": 0.75,
+          "key": 3
+        }
+      ],
+      "key": 3,
+      "delta": 20,
+      "direction": 1,
+      "expected": {
+        "count": -19,
+        "totalCount": -20,
+        "field34": 3743434762,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 2
+          },
+          {
+            "parameter": 0.125,
+            "key": 2
+          },
+          {
+            "parameter": 0.25,
+            "key": 0
+          },
+          {
+            "parameter": 0.375,
+            "key": 2
+          },
+          {
+            "parameter": 0.5,
+            "key": 0
+          },
+          {
+            "parameter": 0.625,
+            "key": 0
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": -2147483648,
+      "field34": 3884032423,
+      "records": [],
+      "key": 2,
+      "delta": 2147483647,
+      "direction": 0,
+      "expected": {
+        "count": -2147483642,
+        "totalCount": 1,
+        "field34": 3884032422,
+        "records": [],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "totalCount": -2147483648,
+      "field34": 2506500883,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 0
+        }
+      ],
+      "key": 3,
+      "delta": 0,
+      "direction": 1,
+      "expected": {
+        "count": 1,
+        "totalCount": -2147483648,
+        "field34": 2506500882,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 0
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "totalCount": 0,
+      "field34": 4095511561,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 0
+        },
+        {
+          "parameter": 0.125,
+          "key": 2
+        }
+      ],
+      "key": 5,
+      "delta": 20,
+      "direction": 0,
+      "expected": {
+        "count": -19,
+        "totalCount": -20,
+        "field34": 4095511560,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 0
+          },
+          {
+            "parameter": 0.125,
+            "key": 2
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "totalCount": 0,
+      "field34": 1275611754,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        },
+        {
+          "parameter": 0.125,
+          "key": 0
+        },
+        {
+          "parameter": 0.25,
+          "key": 1
+        }
+      ],
+      "key": 2,
+      "delta": 0,
+      "direction": 1,
+      "expected": {
+        "count": 1,
+        "totalCount": 0,
+        "field34": 1275611753,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 3
+          },
+          {
+            "parameter": 0.125,
+            "key": 0
+          },
+          {
+            "parameter": 0.25,
+            "key": 1
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 0,
+      "totalCount": 0,
+      "field34": 769772923,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        },
+        {
+          "parameter": 0.125,
+          "key": 3
+        },
+        {
+          "parameter": 0.25,
+          "key": 1
+        },
+        {
+          "parameter": 0.375,
+          "key": 2
+        }
+      ],
+      "key": 5,
+      "delta": 2147483647,
+      "direction": 0,
+      "expected": {
+        "count": -2147483647,
+        "totalCount": -2147483647,
+        "field34": 769772922,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 3
+          },
+          {
+            "parameter": 0.125,
+            "key": 3
+          },
+          {
+            "parameter": 0.25,
+            "key": 1
+          },
+          {
+            "parameter": 0.375,
+            "key": 2
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 0,
+      "totalCount": 2147483647,
+      "field34": 2855140522,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 0
+        },
+        {
+          "parameter": 0.125,
+          "key": 3
+        },
+        {
+          "parameter": 0.25,
+          "key": 0
+        },
+        {
+          "parameter": 0.375,
+          "key": 2
+        },
+        {
+          "parameter": 0.5,
+          "key": 4
+        }
+      ],
+      "key": 3,
+      "delta": 5,
+      "direction": 1,
+      "expected": {
+        "count": -5,
+        "totalCount": 2147483642,
+        "field34": 2855140521,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 0
+          },
+          {
+            "parameter": 0.25,
+            "key": 0
+          },
+          {
+            "parameter": 0.375,
+            "key": 2
+          },
+          {
+            "parameter": 0.5,
+            "key": 4
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": -2147483648,
+      "field34": 3738124637,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 2
+        },
+        {
+          "parameter": 0.125,
+          "key": 0
+        },
+        {
+          "parameter": 0.25,
+          "key": 2
+        },
+        {
+          "parameter": 0.375,
+          "key": 1
+        },
+        {
+          "parameter": 0.5,
+          "key": 2
+        },
+        {
+          "parameter": 0.625,
+          "key": 1
+        }
+      ],
+      "key": 1,
+      "delta": 5,
+      "direction": 0,
+      "expected": {
+        "count": 2147483643,
+        "totalCount": 2147483643,
+        "field34": 3738124636,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 2
+          },
+          {
+            "parameter": 0.125,
+            "key": 0
+          },
+          {
+            "parameter": 0.25,
+            "key": 2
+          },
+          {
+            "parameter": 0.5,
+            "key": 2
+          },
+          {
+            "parameter": 0.625,
+            "key": 1
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "totalCount": 15,
+      "field34": 619726155,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        },
+        {
+          "parameter": 0.125,
+          "key": 2
+        },
+        {
+          "parameter": 0.25,
+          "key": 1
+        },
+        {
+          "parameter": 0.375,
+          "key": 1
+        },
+        {
+          "parameter": 0.5,
+          "key": 0
+        },
+        {
+          "parameter": 0.625,
+          "key": 1
+        },
+        {
+          "parameter": 0.75,
+          "key": 0
+        }
+      ],
+      "key": 3,
+      "delta": 2147483647,
+      "direction": 1,
+      "expected": {
+        "count": -2147483646,
+        "totalCount": -2147483632,
+        "field34": 619726154,
+        "records": [
+          {
+            "parameter": 0.125,
+            "key": 2
+          },
+          {
+            "parameter": 0.25,
+            "key": 1
+          },
+          {
+            "parameter": 0.375,
+            "key": 1
+          },
+          {
+            "parameter": 0.5,
+            "key": 0
+          },
+          {
+            "parameter": 0.625,
+            "key": 1
+          },
+          {
+            "parameter": 0.75,
+            "key": 0
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": -2147483648,
+      "field34": 3921011012,
+      "records": [],
+      "key": 5,
+      "delta": 5,
+      "direction": 0,
+      "expected": {
+        "count": 2147483643,
+        "totalCount": 2147483643,
+        "field34": 3921011011,
+        "records": [],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": 15,
+      "field34": 2759992789,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 1
+        }
+      ],
+      "key": 5,
+      "delta": 20,
+      "direction": 1,
+      "expected": {
+        "count": -15,
+        "totalCount": -5,
+        "field34": 2759992788,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 1
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": 2147483647,
+      "field34": 3925367892,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        },
+        {
+          "parameter": 0.125,
+          "key": 3
+        }
+      ],
+      "key": 2,
+      "delta": -2147483648,
+      "direction": 0,
+      "expected": {
+        "count": 0,
+        "totalCount": -1,
+        "field34": 3925367891,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 3
+          },
+          {
+            "parameter": 0.125,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": 15,
+      "field34": 1612387497,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        },
+        {
+          "parameter": 0.125,
+          "key": 4
+        },
+        {
+          "parameter": 0.25,
+          "key": 1
+        }
+      ],
+      "key": 3,
+      "delta": 5,
+      "direction": 1,
+      "expected": {
+        "count": 2147483642,
+        "totalCount": 10,
+        "field34": 1612387496,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 4
+          },
+          {
+            "parameter": 0.125,
+            "key": 4
+          },
+          {
+            "parameter": 0.25,
+            "key": 1
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": -2147483648,
+      "field34": 3619554855,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 0
+        },
+        {
+          "parameter": 0.125,
+          "key": 3
+        },
+        {
+          "parameter": 0.25,
+          "key": 1
+        },
+        {
+          "parameter": 0.375,
+          "key": 2
+        }
+      ],
+      "key": 4,
+      "delta": 0,
+      "direction": 0,
+      "expected": {
+        "count": 2147483647,
+        "totalCount": -2147483648,
+        "field34": 3619554854,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 0
+          },
+          {
+            "parameter": 0.125,
+            "key": 3
+          },
+          {
+            "parameter": 0.25,
+            "key": 1
+          },
+          {
+            "parameter": 0.375,
+            "key": 2
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": 0,
+      "field34": 1277283947,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        },
+        {
+          "parameter": 0.125,
+          "key": 3
+        },
+        {
+          "parameter": 0.25,
+          "key": 4
+        },
+        {
+          "parameter": 0.375,
+          "key": 0
+        },
+        {
+          "parameter": 0.5,
+          "key": 4
+        }
+      ],
+      "key": 3,
+      "delta": 20,
+      "direction": 1,
+      "expected": {
+        "count": 2147483627,
+        "totalCount": -20,
+        "field34": 1277283946,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 4
+          },
+          {
+            "parameter": 0.25,
+            "key": 4
+          },
+          {
+            "parameter": 0.375,
+            "key": 0
+          },
+          {
+            "parameter": 0.5,
+            "key": 4
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": -2147483648,
+      "field34": 4180840160,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 1
+        },
+        {
+          "parameter": 0.125,
+          "key": 4
+        },
+        {
+          "parameter": 0.25,
+          "key": 2
+        },
+        {
+          "parameter": 0.375,
+          "key": 2
+        },
+        {
+          "parameter": 0.5,
+          "key": 2
+        },
+        {
+          "parameter": 0.625,
+          "key": 2
+        }
+      ],
+      "key": 1,
+      "delta": 1,
+      "direction": 0,
+      "expected": {
+        "count": 2147483646,
+        "totalCount": 2147483647,
+        "field34": 4180840159,
+        "records": [
+          {
+            "parameter": 0.125,
+            "key": 4
+          },
+          {
+            "parameter": 0.25,
+            "key": 2
+          },
+          {
+            "parameter": 0.375,
+            "key": 2
+          },
+          {
+            "parameter": 0.5,
+            "key": 2
+          },
+          {
+            "parameter": 0.625,
+            "key": 2
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 0,
+      "totalCount": 15,
+      "field34": 3074565744,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        },
+        {
+          "parameter": 0.125,
+          "key": 2
+        },
+        {
+          "parameter": 0.25,
+          "key": 2
+        },
+        {
+          "parameter": 0.375,
+          "key": 2
+        },
+        {
+          "parameter": 0.5,
+          "key": 2
+        },
+        {
+          "parameter": 0.625,
+          "key": 0
+        },
+        {
+          "parameter": 0.75,
+          "key": 2
+        }
+      ],
+      "key": 3,
+      "delta": 0,
+      "direction": 1,
+      "expected": {
+        "count": 0,
+        "totalCount": 15,
+        "field34": 3074565743,
+        "records": [
+          {
+            "parameter": 0.125,
+            "key": 2
+          },
+          {
+            "parameter": 0.25,
+            "key": 2
+          },
+          {
+            "parameter": 0.375,
+            "key": 2
+          },
+          {
+            "parameter": 0.5,
+            "key": 2
+          },
+          {
+            "parameter": 0.625,
+            "key": 0
+          },
+          {
+            "parameter": 0.75,
+            "key": 2
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": -2147483648,
+      "field34": 3963570030,
+      "records": [],
+      "key": 3,
+      "delta": -20,
+      "direction": 0,
+      "expected": {
+        "count": -2147483628,
+        "totalCount": -2147483628,
+        "field34": 3963570029,
+        "records": [],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 0,
+      "totalCount": 15,
+      "field34": 1787708125,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        }
+      ],
+      "key": 3,
+      "delta": 1,
+      "direction": 1,
+      "expected": {
+        "count": -1,
+        "totalCount": 14,
+        "field34": 1787708124,
+        "records": [],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "totalCount": 0,
+      "field34": 981816575,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        },
+        {
+          "parameter": 0.125,
+          "key": 2
+        }
+      ],
+      "key": 4,
+      "delta": 20,
+      "direction": 0,
+      "expected": {
+        "count": -19,
+        "totalCount": -20,
+        "field34": 981816574,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 3
+          },
+          {
+            "parameter": 0.125,
+            "key": 2
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": 0,
+      "field34": 2714832597,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        },
+        {
+          "parameter": 0.125,
+          "key": 1
+        },
+        {
+          "parameter": 0.25,
+          "key": 1
+        }
+      ],
+      "key": 3,
+      "delta": 1,
+      "direction": 1,
+      "expected": {
+        "count": 2147483646,
+        "totalCount": -1,
+        "field34": 2714832596,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 4
+          },
+          {
+            "parameter": 0.125,
+            "key": 1
+          },
+          {
+            "parameter": 0.25,
+            "key": 1
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "totalCount": 2147483647,
+      "field34": 1095568752,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 2
+        },
+        {
+          "parameter": 0.125,
+          "key": 2
+        },
+        {
+          "parameter": 0.25,
+          "key": 0
+        },
+        {
+          "parameter": 0.375,
+          "key": 1
+        }
+      ],
+      "key": 4,
+      "delta": 5,
+      "direction": 0,
+      "expected": {
+        "count": -4,
+        "totalCount": 2147483642,
+        "field34": 1095568751,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 2
+          },
+          {
+            "parameter": 0.125,
+            "key": 2
+          },
+          {
+            "parameter": 0.25,
+            "key": 0
+          },
+          {
+            "parameter": 0.375,
+            "key": 1
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 0,
+      "totalCount": 2147483647,
+      "field34": 2599440726,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        },
+        {
+          "parameter": 0.125,
+          "key": 0
+        },
+        {
+          "parameter": 0.25,
+          "key": 0
+        },
+        {
+          "parameter": 0.375,
+          "key": 4
+        },
+        {
+          "parameter": 0.5,
+          "key": 2
+        }
+      ],
+      "key": 0,
+      "delta": -20,
+      "direction": 1,
+      "expected": {
+        "count": 0,
+        "totalCount": 2147483647,
+        "field34": 2599440725,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 3
+          },
+          {
+            "parameter": 0.25,
+            "key": 0
+          },
+          {
+            "parameter": 0.375,
+            "key": 4
+          },
+          {
+            "parameter": 0.5,
+            "key": 2
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": -2147483648,
+      "field34": 3195014519,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 2
+        },
+        {
+          "parameter": 0.125,
+          "key": 4
+        },
+        {
+          "parameter": 0.25,
+          "key": 2
+        },
+        {
+          "parameter": 0.375,
+          "key": 1
+        },
+        {
+          "parameter": 0.5,
+          "key": 1
+        },
+        {
+          "parameter": 0.625,
+          "key": 3
+        }
+      ],
+      "key": 1,
+      "delta": 2147483647,
+      "direction": 0,
+      "expected": {
+        "count": 1,
+        "totalCount": 1,
+        "field34": 3195014518,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 2
+          },
+          {
+            "parameter": 0.125,
+            "key": 4
+          },
+          {
+            "parameter": 0.25,
+            "key": 2
+          },
+          {
+            "parameter": 0.5,
+            "key": 1
+          },
+          {
+            "parameter": 0.625,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": 0,
+      "field34": 658046450,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 2
+        },
+        {
+          "parameter": 0.125,
+          "key": 3
+        },
+        {
+          "parameter": 0.25,
+          "key": 3
+        },
+        {
+          "parameter": 0.375,
+          "key": 0
+        },
+        {
+          "parameter": 0.5,
+          "key": 2
+        },
+        {
+          "parameter": 0.625,
+          "key": 0
+        },
+        {
+          "parameter": 0.75,
+          "key": 3
+        }
+      ],
+      "key": 1,
+      "delta": 5,
+      "direction": 1,
+      "expected": {
+        "count": 0,
+        "totalCount": -5,
+        "field34": 658046449,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 2
+          },
+          {
+            "parameter": 0.125,
+            "key": 3
+          },
+          {
+            "parameter": 0.25,
+            "key": 3
+          },
+          {
+            "parameter": 0.375,
+            "key": 0
+          },
+          {
+            "parameter": 0.5,
+            "key": 2
+          },
+          {
+            "parameter": 0.625,
+            "key": 0
+          },
+          {
+            "parameter": 0.75,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "totalCount": 2147483647,
+      "field34": 2825783086,
+      "records": [],
+      "key": 0,
+      "delta": 2147483647,
+      "direction": 0,
+      "expected": {
+        "count": -2147483646,
+        "totalCount": 0,
+        "field34": 2825783085,
+        "records": [],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": -2147483648,
+      "field34": 4253676192,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        }
+      ],
+      "key": 5,
+      "delta": -2147483648,
+      "direction": 1,
+      "expected": {
+        "count": 0,
+        "totalCount": 0,
+        "field34": 4253676191,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 4
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "totalCount": -2147483648,
+      "field34": 1196083985,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 1
+        },
+        {
+          "parameter": 0.125,
+          "key": 4
+        }
+      ],
+      "key": 3,
+      "delta": -20,
+      "direction": 0,
+      "expected": {
+        "count": 2,
+        "totalCount": -2147483647,
+        "field34": 1196083984,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 1
+          },
+          {
+            "parameter": 0.125,
+            "key": 4
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": 0,
+      "field34": 2601052098,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 2
+        },
+        {
+          "parameter": 0.125,
+          "key": 0
+        },
+        {
+          "parameter": 0.25,
+          "key": 0
+        }
+      ],
+      "key": 5,
+      "delta": -20,
+      "direction": 1,
+      "expected": {
+        "count": -2147483628,
+        "totalCount": 20,
+        "field34": 2601052097,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 2
+          },
+          {
+            "parameter": 0.125,
+            "key": 0
+          },
+          {
+            "parameter": 0.25,
+            "key": 0
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "totalCount": 2147483647,
+      "field34": 2655397893,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        },
+        {
+          "parameter": 0.125,
+          "key": 2
+        },
+        {
+          "parameter": 0.25,
+          "key": 2
+        },
+        {
+          "parameter": 0.375,
+          "key": 4
+        }
+      ],
+      "key": 4,
+      "delta": 0,
+      "direction": 0,
+      "expected": {
+        "count": 1,
+        "totalCount": 2147483647,
+        "field34": 2655397892,
+        "records": [
+          {
+            "parameter": 0.125,
+            "key": 2
+          },
+          {
+            "parameter": 0.25,
+            "key": 2
+          },
+          {
+            "parameter": 0.375,
+            "key": 4
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": 0,
+      "field34": 283269317,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        },
+        {
+          "parameter": 0.125,
+          "key": 0
+        },
+        {
+          "parameter": 0.25,
+          "key": 3
+        },
+        {
+          "parameter": 0.375,
+          "key": 3
+        },
+        {
+          "parameter": 0.5,
+          "key": 3
+        }
+      ],
+      "key": 2,
+      "delta": -20,
+      "direction": 1,
+      "expected": {
+        "count": 10,
+        "totalCount": 5,
+        "field34": 283269316,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 4
+          },
+          {
+            "parameter": 0.125,
+            "key": 0
+          },
+          {
+            "parameter": 0.25,
+            "key": 3
+          },
+          {
+            "parameter": 0.375,
+            "key": 3
+          },
+          {
+            "parameter": 0.5,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 0,
+      "totalCount": -2147483648,
+      "field34": 1623695296,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 1
+        },
+        {
+          "parameter": 0.125,
+          "key": 4
+        },
+        {
+          "parameter": 0.25,
+          "key": 1
+        },
+        {
+          "parameter": 0.375,
+          "key": 3
+        },
+        {
+          "parameter": 0.5,
+          "key": 4
+        },
+        {
+          "parameter": 0.625,
+          "key": 4
+        }
+      ],
+      "key": 1,
+      "delta": 2147483647,
+      "direction": 0,
+      "expected": {
+        "count": -2147483647,
+        "totalCount": 1,
+        "field34": 1623695295,
+        "records": [
+          {
+            "parameter": 0.125,
+            "key": 4
+          },
+          {
+            "parameter": 0.25,
+            "key": 1
+          },
+          {
+            "parameter": 0.375,
+            "key": 3
+          },
+          {
+            "parameter": 0.5,
+            "key": 4
+          },
+          {
+            "parameter": 0.625,
+            "key": 4
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 0,
+      "totalCount": 2147483647,
+      "field34": 729675147,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        },
+        {
+          "parameter": 0.125,
+          "key": 1
+        },
+        {
+          "parameter": 0.25,
+          "key": 2
+        },
+        {
+          "parameter": 0.375,
+          "key": 0
+        },
+        {
+          "parameter": 0.5,
+          "key": 1
+        },
+        {
+          "parameter": 0.625,
+          "key": 0
+        },
+        {
+          "parameter": 0.75,
+          "key": 1
+        }
+      ],
+      "key": 5,
+      "delta": 5,
+      "direction": 1,
+      "expected": {
+        "count": -5,
+        "totalCount": 2147483642,
+        "field34": 729675146,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 3
+          },
+          {
+            "parameter": 0.125,
+            "key": 1
+          },
+          {
+            "parameter": 0.25,
+            "key": 2
+          },
+          {
+            "parameter": 0.375,
+            "key": 0
+          },
+          {
+            "parameter": 0.5,
+            "key": 1
+          },
+          {
+            "parameter": 0.625,
+            "key": 0
+          },
+          {
+            "parameter": 0.75,
+            "key": 1
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": 15,
+      "field34": 4009237778,
+      "records": [],
+      "key": 3,
+      "delta": 0,
+      "direction": 0,
+      "expected": {
+        "count": -2147483648,
+        "totalCount": 15,
+        "field34": 4009237777,
+        "records": [],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": -2147483648,
+      "field34": 3592160946,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 2
+        }
+      ],
+      "key": 4,
+      "delta": 20,
+      "direction": 1,
+      "expected": {
+        "count": 2147483628,
+        "totalCount": 2147483628,
+        "field34": 3592160945,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 2
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": 0,
+      "field34": 2469826268,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        },
+        {
+          "parameter": 0.125,
+          "key": 3
+        }
+      ],
+      "key": 0,
+      "delta": 2147483647,
+      "direction": 0,
+      "expected": {
+        "count": -2147483642,
+        "totalCount": -2147483647,
+        "field34": 2469826267,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 4
+          },
+          {
+            "parameter": 0.125,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "totalCount": 0,
+      "field34": 294203018,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        },
+        {
+          "parameter": 0.125,
+          "key": 2
+        },
+        {
+          "parameter": 0.25,
+          "key": 3
+        }
+      ],
+      "key": 5,
+      "delta": 1,
+      "direction": 1,
+      "expected": {
+        "count": 0,
+        "totalCount": -1,
+        "field34": 294203017,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 4
+          },
+          {
+            "parameter": 0.125,
+            "key": 2
+          },
+          {
+            "parameter": 0.25,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": 15,
+      "field34": 2885356240,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        },
+        {
+          "parameter": 0.125,
+          "key": 1
+        },
+        {
+          "parameter": 0.25,
+          "key": 1
+        },
+        {
+          "parameter": 0.375,
+          "key": 2
+        }
+      ],
+      "key": 0,
+      "delta": 20,
+      "direction": 0,
+      "expected": {
+        "count": 2147483627,
+        "totalCount": -5,
+        "field34": 2885356239,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 3
+          },
+          {
+            "parameter": 0.125,
+            "key": 1
+          },
+          {
+            "parameter": 0.25,
+            "key": 1
+          },
+          {
+            "parameter": 0.375,
+            "key": 2
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 0,
+      "totalCount": 2147483647,
+      "field34": 1099590835,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        },
+        {
+          "parameter": 0.125,
+          "key": 3
+        },
+        {
+          "parameter": 0.25,
+          "key": 0
+        },
+        {
+          "parameter": 0.375,
+          "key": 4
+        },
+        {
+          "parameter": 0.5,
+          "key": 4
+        }
+      ],
+      "key": 1,
+      "delta": -20,
+      "direction": 1,
+      "expected": {
+        "count": 0,
+        "totalCount": 2147483647,
+        "field34": 1099590834,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 4
+          },
+          {
+            "parameter": 0.125,
+            "key": 3
+          },
+          {
+            "parameter": 0.25,
+            "key": 0
+          },
+          {
+            "parameter": 0.375,
+            "key": 4
+          },
+          {
+            "parameter": 0.5,
+            "key": 4
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": -2147483648,
+      "field34": 840879184,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 1
+        },
+        {
+          "parameter": 0.125,
+          "key": 0
+        },
+        {
+          "parameter": 0.25,
+          "key": 2
+        },
+        {
+          "parameter": 0.375,
+          "key": 1
+        },
+        {
+          "parameter": 0.5,
+          "key": 1
+        },
+        {
+          "parameter": 0.625,
+          "key": 4
+        }
+      ],
+      "key": 0,
+      "delta": 1,
+      "direction": 0,
+      "expected": {
+        "count": 2147483646,
+        "totalCount": 2147483647,
+        "field34": 840879183,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 1
+          },
+          {
+            "parameter": 0.25,
+            "key": 2
+          },
+          {
+            "parameter": 0.375,
+            "key": 1
+          },
+          {
+            "parameter": 0.5,
+            "key": 1
+          },
+          {
+            "parameter": 0.625,
+            "key": 4
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 0,
+      "totalCount": -2147483648,
+      "field34": 3308732749,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 1
+        },
+        {
+          "parameter": 0.125,
+          "key": 1
+        },
+        {
+          "parameter": 0.25,
+          "key": 0
+        },
+        {
+          "parameter": 0.375,
+          "key": 1
+        },
+        {
+          "parameter": 0.5,
+          "key": 4
+        },
+        {
+          "parameter": 0.625,
+          "key": 1
+        },
+        {
+          "parameter": 0.75,
+          "key": 3
+        }
+      ],
+      "key": 1,
+      "delta": -20,
+      "direction": 1,
+      "expected": {
+        "count": 0,
+        "totalCount": -2147483648,
+        "field34": 3308732748,
+        "records": [
+          {
+            "parameter": 0.125,
+            "key": 1
+          },
+          {
+            "parameter": 0.25,
+            "key": 0
+          },
+          {
+            "parameter": 0.375,
+            "key": 1
+          },
+          {
+            "parameter": 0.5,
+            "key": 4
+          },
+          {
+            "parameter": 0.625,
+            "key": 1
+          },
+          {
+            "parameter": 0.75,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": -2147483648,
+      "field34": 1794854904,
+      "records": [],
+      "key": 3,
+      "delta": -1,
+      "direction": 0,
+      "expected": {
+        "count": -2147483647,
+        "totalCount": -2147483647,
+        "field34": 1794854903,
+        "records": [],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 0,
+      "totalCount": 2147483647,
+      "field34": 790463420,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        }
+      ],
+      "key": 2,
+      "delta": 2147483647,
+      "direction": 1,
+      "expected": {
+        "count": -2147483647,
+        "totalCount": 0,
+        "field34": 790463419,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": -2147483648,
+      "field34": 1098862489,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 2
+        },
+        {
+          "parameter": 0.125,
+          "key": 4
+        }
+      ],
+      "key": 0,
+      "delta": -20,
+      "direction": 0,
+      "expected": {
+        "count": 10,
+        "totalCount": -2147483643,
+        "field34": 1098862488,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 2
+          },
+          {
+            "parameter": 0.125,
+            "key": 4
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": 0,
+      "field34": 3882814567,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        },
+        {
+          "parameter": 0.125,
+          "key": 3
+        },
+        {
+          "parameter": 0.25,
+          "key": 3
+        }
+      ],
+      "key": 1,
+      "delta": -2147483648,
+      "direction": 1,
+      "expected": {
+        "count": 10,
+        "totalCount": 5,
+        "field34": 3882814566,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 4
+          },
+          {
+            "parameter": 0.125,
+            "key": 3
+          },
+          {
+            "parameter": 0.25,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": -2147483648,
+      "field34": 4047915642,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 0
+        },
+        {
+          "parameter": 0.125,
+          "key": 2
+        },
+        {
+          "parameter": 0.25,
+          "key": 0
+        },
+        {
+          "parameter": 0.375,
+          "key": 4
+        }
+      ],
+      "key": 3,
+      "delta": -20,
+      "direction": 0,
+      "expected": {
+        "count": -2147483629,
+        "totalCount": -2147483628,
+        "field34": 4047915641,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 0
+          },
+          {
+            "parameter": 0.125,
+            "key": 2
+          },
+          {
+            "parameter": 0.25,
+            "key": 0
+          },
+          {
+            "parameter": 0.375,
+            "key": 4
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 0,
+      "totalCount": 0,
+      "field34": 2932443035,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        },
+        {
+          "parameter": 0.125,
+          "key": 2
+        },
+        {
+          "parameter": 0.25,
+          "key": 3
+        },
+        {
+          "parameter": 0.375,
+          "key": 3
+        },
+        {
+          "parameter": 0.5,
+          "key": 2
+        }
+      ],
+      "key": 3,
+      "delta": 5,
+      "direction": 1,
+      "expected": {
+        "count": -5,
+        "totalCount": -5,
+        "field34": 2932443034,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 4
+          },
+          {
+            "parameter": 0.125,
+            "key": 2
+          },
+          {
+            "parameter": 0.375,
+            "key": 3
+          },
+          {
+            "parameter": 0.5,
+            "key": 2
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 0,
+      "totalCount": -2147483648,
+      "field34": 1471734382,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        },
+        {
+          "parameter": 0.125,
+          "key": 3
+        },
+        {
+          "parameter": 0.25,
+          "key": 2
+        },
+        {
+          "parameter": 0.375,
+          "key": 1
+        },
+        {
+          "parameter": 0.5,
+          "key": 0
+        },
+        {
+          "parameter": 0.625,
+          "key": 1
+        }
+      ],
+      "key": 0,
+      "delta": -1,
+      "direction": 0,
+      "expected": {
+        "count": 0,
+        "totalCount": -2147483648,
+        "field34": 1471734381,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 4
+          },
+          {
+            "parameter": 0.125,
+            "key": 3
+          },
+          {
+            "parameter": 0.25,
+            "key": 2
+          },
+          {
+            "parameter": 0.375,
+            "key": 1
+          },
+          {
+            "parameter": 0.625,
+            "key": 1
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 0,
+      "totalCount": 15,
+      "field34": 311481991,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        },
+        {
+          "parameter": 0.125,
+          "key": 0
+        },
+        {
+          "parameter": 0.25,
+          "key": 0
+        },
+        {
+          "parameter": 0.375,
+          "key": 1
+        },
+        {
+          "parameter": 0.5,
+          "key": 1
+        },
+        {
+          "parameter": 0.625,
+          "key": 3
+        },
+        {
+          "parameter": 0.75,
+          "key": 2
+        }
+      ],
+      "key": 5,
+      "delta": -2147483648,
+      "direction": 1,
+      "expected": {
+        "count": 0,
+        "totalCount": 15,
+        "field34": 311481990,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 3
+          },
+          {
+            "parameter": 0.125,
+            "key": 0
+          },
+          {
+            "parameter": 0.25,
+            "key": 0
+          },
+          {
+            "parameter": 0.375,
+            "key": 1
+          },
+          {
+            "parameter": 0.5,
+            "key": 1
+          },
+          {
+            "parameter": 0.625,
+            "key": 3
+          },
+          {
+            "parameter": 0.75,
+            "key": 2
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": -2147483648,
+      "field34": 4130226882,
+      "records": [],
+      "key": 2,
+      "delta": 0,
+      "direction": 0,
+      "expected": {
+        "count": 2147483647,
+        "totalCount": -2147483648,
+        "field34": 4130226881,
+        "records": [],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": 2147483647,
+      "field34": 536340602,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 2
+        }
+      ],
+      "key": 1,
+      "delta": 5,
+      "direction": 1,
+      "expected": {
+        "count": 2147483643,
+        "totalCount": 2147483642,
+        "field34": 536340601,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 2
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": 15,
+      "field34": 3138715033,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 2
+        },
+        {
+          "parameter": 0.125,
+          "key": 0
+        }
+      ],
+      "key": 3,
+      "delta": 5,
+      "direction": 0,
+      "expected": {
+        "count": 0,
+        "totalCount": 10,
+        "field34": 3138715032,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 2
+          },
+          {
+            "parameter": 0.125,
+            "key": 0
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "totalCount": -2147483648,
+      "field34": 2801652902,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 0
+        },
+        {
+          "parameter": 0.125,
+          "key": 0
+        },
+        {
+          "parameter": 0.25,
+          "key": 1
+        }
+      ],
+      "key": 4,
+      "delta": -1,
+      "direction": 1,
+      "expected": {
+        "count": 2,
+        "totalCount": -2147483647,
+        "field34": 2801652901,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 0
+          },
+          {
+            "parameter": 0.125,
+            "key": 0
+          },
+          {
+            "parameter": 0.25,
+            "key": 1
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": -2147483648,
+      "field34": 3192174924,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        },
+        {
+          "parameter": 0.125,
+          "key": 1
+        },
+        {
+          "parameter": 0.25,
+          "key": 1
+        },
+        {
+          "parameter": 0.375,
+          "key": 1
+        }
+      ],
+      "key": 3,
+      "delta": -20,
+      "direction": 0,
+      "expected": {
+        "count": -2147483629,
+        "totalCount": -2147483628,
+        "field34": 3192174923,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 4
+          },
+          {
+            "parameter": 0.125,
+            "key": 1
+          },
+          {
+            "parameter": 0.25,
+            "key": 1
+          },
+          {
+            "parameter": 0.375,
+            "key": 1
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": -2147483648,
+      "field34": 1050383805,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        },
+        {
+          "parameter": 0.125,
+          "key": 2
+        },
+        {
+          "parameter": 0.25,
+          "key": 4
+        },
+        {
+          "parameter": 0.375,
+          "key": 3
+        },
+        {
+          "parameter": 0.5,
+          "key": 3
+        }
+      ],
+      "key": 0,
+      "delta": 1,
+      "direction": 1,
+      "expected": {
+        "count": 4,
+        "totalCount": 2147483647,
+        "field34": 1050383804,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 4
+          },
+          {
+            "parameter": 0.125,
+            "key": 2
+          },
+          {
+            "parameter": 0.25,
+            "key": 4
+          },
+          {
+            "parameter": 0.375,
+            "key": 3
+          },
+          {
+            "parameter": 0.5,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": -2147483648,
+      "field34": 70934875,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 0
+        },
+        {
+          "parameter": 0.125,
+          "key": 3
+        },
+        {
+          "parameter": 0.25,
+          "key": 2
+        },
+        {
+          "parameter": 0.375,
+          "key": 0
+        },
+        {
+          "parameter": 0.5,
+          "key": 1
+        },
+        {
+          "parameter": 0.625,
+          "key": 3
+        }
+      ],
+      "key": 3,
+      "delta": 5,
+      "direction": 0,
+      "expected": {
+        "count": 2147483642,
+        "totalCount": 2147483643,
+        "field34": 70934874,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 0
+          },
+          {
+            "parameter": 0.25,
+            "key": 2
+          },
+          {
+            "parameter": 0.375,
+            "key": 0
+          },
+          {
+            "parameter": 0.5,
+            "key": 1
+          },
+          {
+            "parameter": 0.625,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "totalCount": 0,
+      "field34": 1948111278,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 1
+        },
+        {
+          "parameter": 0.125,
+          "key": 3
+        },
+        {
+          "parameter": 0.25,
+          "key": 4
+        },
+        {
+          "parameter": 0.375,
+          "key": 0
+        },
+        {
+          "parameter": 0.5,
+          "key": 2
+        },
+        {
+          "parameter": 0.625,
+          "key": 2
+        },
+        {
+          "parameter": 0.75,
+          "key": 1
+        }
+      ],
+      "key": 5,
+      "delta": -1,
+      "direction": 1,
+      "expected": {
+        "count": 2,
+        "totalCount": 1,
+        "field34": 1948111277,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 1
+          },
+          {
+            "parameter": 0.125,
+            "key": 3
+          },
+          {
+            "parameter": 0.25,
+            "key": 4
+          },
+          {
+            "parameter": 0.375,
+            "key": 0
+          },
+          {
+            "parameter": 0.5,
+            "key": 2
+          },
+          {
+            "parameter": 0.625,
+            "key": 2
+          },
+          {
+            "parameter": 0.75,
+            "key": 1
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "totalCount": -2147483648,
+      "field34": 2203516856,
+      "records": [],
+      "key": 2,
+      "delta": 1,
+      "direction": 0,
+      "expected": {
+        "count": 0,
+        "totalCount": 2147483647,
+        "field34": 2203516855,
+        "records": [],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": 2147483647,
+      "field34": 2709806487,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        }
+      ],
+      "key": 0,
+      "delta": -20,
+      "direction": 1,
+      "expected": {
+        "count": 10,
+        "totalCount": -2147483644,
+        "field34": 2709806486,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 0,
+      "totalCount": 0,
+      "field34": 4222538113,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        },
+        {
+          "parameter": 0.125,
+          "key": 3
+        }
+      ],
+      "key": 3,
+      "delta": 5,
+      "direction": 0,
+      "expected": {
+        "count": -5,
+        "totalCount": -5,
+        "field34": 4222538112,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 4
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": 0,
+      "field34": 2404777113,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        },
+        {
+          "parameter": 0.125,
+          "key": 2
+        },
+        {
+          "parameter": 0.25,
+          "key": 2
+        }
+      ],
+      "key": 2,
+      "delta": 5,
+      "direction": 1,
+      "expected": {
+        "count": 2147483642,
+        "totalCount": -5,
+        "field34": 2404777112,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 4
+          },
+          {
+            "parameter": 0.25,
+            "key": 2
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": 2147483647,
+      "field34": 3109786177,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 1
+        },
+        {
+          "parameter": 0.125,
+          "key": 2
+        },
+        {
+          "parameter": 0.25,
+          "key": 3
+        },
+        {
+          "parameter": 0.375,
+          "key": 3
+        }
+      ],
+      "key": 2,
+      "delta": -2147483648,
+      "direction": 0,
+      "expected": {
+        "count": 0,
+        "totalCount": -1,
+        "field34": 3109786176,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 1
+          },
+          {
+            "parameter": 0.25,
+            "key": 3
+          },
+          {
+            "parameter": 0.375,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": 2147483647,
+      "field34": 1502356249,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 0
+        },
+        {
+          "parameter": 0.125,
+          "key": 4
+        },
+        {
+          "parameter": 0.25,
+          "key": 3
+        },
+        {
+          "parameter": 0.375,
+          "key": 3
+        },
+        {
+          "parameter": 0.5,
+          "key": 4
+        }
+      ],
+      "key": 0,
+      "delta": -20,
+      "direction": 1,
+      "expected": {
+        "count": 10,
+        "totalCount": -2147483644,
+        "field34": 1502356248,
+        "records": [
+          {
+            "parameter": 0.125,
+            "key": 4
+          },
+          {
+            "parameter": 0.25,
+            "key": 3
+          },
+          {
+            "parameter": 0.375,
+            "key": 3
+          },
+          {
+            "parameter": 0.5,
+            "key": 4
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 0,
+      "totalCount": -2147483648,
+      "field34": 3968413861,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        },
+        {
+          "parameter": 0.125,
+          "key": 0
+        },
+        {
+          "parameter": 0.25,
+          "key": 3
+        },
+        {
+          "parameter": 0.375,
+          "key": 4
+        },
+        {
+          "parameter": 0.5,
+          "key": 1
+        },
+        {
+          "parameter": 0.625,
+          "key": 3
+        }
+      ],
+      "key": 0,
+      "delta": -1,
+      "direction": 0,
+      "expected": {
+        "count": 0,
+        "totalCount": -2147483648,
+        "field34": 3968413860,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 4
+          },
+          {
+            "parameter": 0.25,
+            "key": 3
+          },
+          {
+            "parameter": 0.375,
+            "key": 4
+          },
+          {
+            "parameter": 0.5,
+            "key": 1
+          },
+          {
+            "parameter": 0.625,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": 0,
+      "field34": 3396160864,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 1
+        },
+        {
+          "parameter": 0.125,
+          "key": 0
+        },
+        {
+          "parameter": 0.25,
+          "key": 1
+        },
+        {
+          "parameter": 0.375,
+          "key": 0
+        },
+        {
+          "parameter": 0.5,
+          "key": 3
+        },
+        {
+          "parameter": 0.625,
+          "key": 1
+        },
+        {
+          "parameter": 0.75,
+          "key": 4
+        }
+      ],
+      "key": 2,
+      "delta": -20,
+      "direction": 1,
+      "expected": {
+        "count": 10,
+        "totalCount": 5,
+        "field34": 3396160863,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 1
+          },
+          {
+            "parameter": 0.125,
+            "key": 0
+          },
+          {
+            "parameter": 0.25,
+            "key": 1
+          },
+          {
+            "parameter": 0.375,
+            "key": 0
+          },
+          {
+            "parameter": 0.5,
+            "key": 3
+          },
+          {
+            "parameter": 0.625,
+            "key": 1
+          },
+          {
+            "parameter": 0.75,
+            "key": 4
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": 15,
+      "field34": 747328788,
+      "records": [],
+      "key": 2,
+      "delta": 2147483647,
+      "direction": 0,
+      "expected": {
+        "count": 0,
+        "totalCount": -2147483632,
+        "field34": 747328787,
+        "records": [],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "totalCount": -2147483648,
+      "field34": 3018415476,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 0
+        }
+      ],
+      "key": 1,
+      "delta": -1,
+      "direction": 1,
+      "expected": {
+        "count": 2,
+        "totalCount": -2147483647,
+        "field34": 3018415475,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 0
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": 15,
+      "field34": 4093883282,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        },
+        {
+          "parameter": 0.125,
+          "key": 0
+        }
+      ],
+      "key": 1,
+      "delta": 20,
+      "direction": 0,
+      "expected": {
+        "count": -15,
+        "totalCount": -5,
+        "field34": 4093883281,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 3
+          },
+          {
+            "parameter": 0.125,
+            "key": 0
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "totalCount": 0,
+      "field34": 3349500148,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        },
+        {
+          "parameter": 0.125,
+          "key": 1
+        },
+        {
+          "parameter": 0.25,
+          "key": 2
+        }
+      ],
+      "key": 2,
+      "delta": 5,
+      "direction": 1,
+      "expected": {
+        "count": -4,
+        "totalCount": -5,
+        "field34": 3349500147,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 4
+          },
+          {
+            "parameter": 0.125,
+            "key": 1
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": -2147483648,
+      "totalCount": 2147483647,
+      "field34": 3980521034,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        },
+        {
+          "parameter": 0.125,
+          "key": 4
+        },
+        {
+          "parameter": 0.25,
+          "key": 3
+        },
+        {
+          "parameter": 0.375,
+          "key": 1
+        }
+      ],
+      "key": 4,
+      "delta": 5,
+      "direction": 0,
+      "expected": {
+        "count": 2147483643,
+        "totalCount": 2147483642,
+        "field34": 3980521033,
+        "records": [
+          {
+            "parameter": 0.125,
+            "key": 4
+          },
+          {
+            "parameter": 0.25,
+            "key": 3
+          },
+          {
+            "parameter": 0.375,
+            "key": 1
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": 2147483647,
+      "field34": 261301081,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 1
+        },
+        {
+          "parameter": 0.125,
+          "key": 0
+        },
+        {
+          "parameter": 0.25,
+          "key": 2
+        },
+        {
+          "parameter": 0.375,
+          "key": 2
+        },
+        {
+          "parameter": 0.5,
+          "key": 3
+        }
+      ],
+      "key": 0,
+      "delta": 1,
+      "direction": 1,
+      "expected": {
+        "count": 2147483646,
+        "totalCount": 2147483646,
+        "field34": 261301080,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 1
+          },
+          {
+            "parameter": 0.25,
+            "key": 2
+          },
+          {
+            "parameter": 0.375,
+            "key": 2
+          },
+          {
+            "parameter": 0.5,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": 2147483647,
+      "field34": 475283954,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 1
+        },
+        {
+          "parameter": 0.125,
+          "key": 2
+        },
+        {
+          "parameter": 0.25,
+          "key": 4
+        },
+        {
+          "parameter": 0.375,
+          "key": 1
+        },
+        {
+          "parameter": 0.5,
+          "key": 1
+        },
+        {
+          "parameter": 0.625,
+          "key": 4
+        }
+      ],
+      "key": 5,
+      "delta": 2147483647,
+      "direction": 0,
+      "expected": {
+        "count": -2147483642,
+        "totalCount": 0,
+        "field34": 475283953,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 1
+          },
+          {
+            "parameter": 0.125,
+            "key": 2
+          },
+          {
+            "parameter": 0.25,
+            "key": 4
+          },
+          {
+            "parameter": 0.375,
+            "key": 1
+          },
+          {
+            "parameter": 0.5,
+            "key": 1
+          },
+          {
+            "parameter": 0.625,
+            "key": 4
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 0,
+      "totalCount": -2147483648,
+      "field34": 663088326,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 0
+        },
+        {
+          "parameter": 0.125,
+          "key": 2
+        },
+        {
+          "parameter": 0.25,
+          "key": 0
+        },
+        {
+          "parameter": 0.375,
+          "key": 0
+        },
+        {
+          "parameter": 0.5,
+          "key": 1
+        },
+        {
+          "parameter": 0.625,
+          "key": 2
+        },
+        {
+          "parameter": 0.75,
+          "key": 2
+        }
+      ],
+      "key": 5,
+      "delta": 20,
+      "direction": 1,
+      "expected": {
+        "count": -20,
+        "totalCount": 2147483628,
+        "field34": 663088325,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 0
+          },
+          {
+            "parameter": 0.125,
+            "key": 2
+          },
+          {
+            "parameter": 0.25,
+            "key": 0
+          },
+          {
+            "parameter": 0.375,
+            "key": 0
+          },
+          {
+            "parameter": 0.5,
+            "key": 1
+          },
+          {
+            "parameter": 0.625,
+            "key": 2
+          },
+          {
+            "parameter": 0.75,
+            "key": 2
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": -2147483648,
+      "field34": 495773951,
+      "records": [],
+      "key": 1,
+      "delta": -20,
+      "direction": 0,
+      "expected": {
+        "count": 10,
+        "totalCount": -2147483643,
+        "field34": 495773950,
+        "records": [],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": 0,
+      "field34": 4139619829,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        }
+      ],
+      "key": 0,
+      "delta": 5,
+      "direction": 1,
+      "expected": {
+        "count": 2147483642,
+        "totalCount": -5,
+        "field34": 4139619828,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 4
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": 0,
+      "field34": 4006765674,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 1
+        },
+        {
+          "parameter": 0.125,
+          "key": 3
+        }
+      ],
+      "key": 5,
+      "delta": 1,
+      "direction": 0,
+      "expected": {
+        "count": 4,
+        "totalCount": -1,
+        "field34": 4006765673,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 1
+          },
+          {
+            "parameter": 0.125,
+            "key": 3
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": 2147483647,
+      "field34": 697581129,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 1
+        },
+        {
+          "parameter": 0.125,
+          "key": 3
+        },
+        {
+          "parameter": 0.25,
+          "key": 4
+        }
+      ],
+      "key": 2,
+      "delta": -2147483648,
+      "direction": 1,
+      "expected": {
+        "count": -2,
+        "totalCount": -2,
+        "field34": 697581128,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 1
+          },
+          {
+            "parameter": 0.125,
+            "key": 3
+          },
+          {
+            "parameter": 0.25,
+            "key": 4
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 2147483647,
+      "totalCount": 2147483647,
+      "field34": 1892515983,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        },
+        {
+          "parameter": 0.125,
+          "key": 4
+        },
+        {
+          "parameter": 0.25,
+          "key": 2
+        },
+        {
+          "parameter": 0.375,
+          "key": 0
+        }
+      ],
+      "key": 1,
+      "delta": -20,
+      "direction": 0,
+      "expected": {
+        "count": -2147483629,
+        "totalCount": -2147483629,
+        "field34": 1892515982,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 4
+          },
+          {
+            "parameter": 0.125,
+            "key": 4
+          },
+          {
+            "parameter": 0.25,
+            "key": 2
+          },
+          {
+            "parameter": 0.375,
+            "key": 0
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 0,
+      "totalCount": 0,
+      "field34": 3619610881,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 3
+        },
+        {
+          "parameter": 0.125,
+          "key": 4
+        },
+        {
+          "parameter": 0.25,
+          "key": 3
+        },
+        {
+          "parameter": 0.375,
+          "key": 4
+        },
+        {
+          "parameter": 0.5,
+          "key": 0
+        }
+      ],
+      "key": 5,
+      "delta": 5,
+      "direction": 1,
+      "expected": {
+        "count": -5,
+        "totalCount": -5,
+        "field34": 3619610880,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 3
+          },
+          {
+            "parameter": 0.125,
+            "key": 4
+          },
+          {
+            "parameter": 0.25,
+            "key": 3
+          },
+          {
+            "parameter": 0.375,
+            "key": 4
+          },
+          {
+            "parameter": 0.5,
+            "key": 0
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": -2147483648,
+      "field34": 382481506,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 2
+        },
+        {
+          "parameter": 0.125,
+          "key": 3
+        },
+        {
+          "parameter": 0.25,
+          "key": 4
+        },
+        {
+          "parameter": 0.375,
+          "key": 3
+        },
+        {
+          "parameter": 0.5,
+          "key": 4
+        },
+        {
+          "parameter": 0.625,
+          "key": 2
+        }
+      ],
+      "key": 5,
+      "delta": -1,
+      "direction": 0,
+      "expected": {
+        "count": 6,
+        "totalCount": -2147483647,
+        "field34": 382481505,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 2
+          },
+          {
+            "parameter": 0.125,
+            "key": 3
+          },
+          {
+            "parameter": 0.25,
+            "key": 4
+          },
+          {
+            "parameter": 0.375,
+            "key": 3
+          },
+          {
+            "parameter": 0.5,
+            "key": 4
+          },
+          {
+            "parameter": 0.625,
+            "key": 2
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "count": 5,
+      "totalCount": 0,
+      "field34": 2096796593,
+      "records": [
+        {
+          "parameter": 0.0,
+          "key": 4
+        },
+        {
+          "parameter": 0.125,
+          "key": 3
+        },
+        {
+          "parameter": 0.25,
+          "key": 1
+        },
+        {
+          "parameter": 0.375,
+          "key": 2
+        },
+        {
+          "parameter": 0.5,
+          "key": 4
+        },
+        {
+          "parameter": 0.625,
+          "key": 2
+        },
+        {
+          "parameter": 0.75,
+          "key": 0
+        }
+      ],
+      "key": 3,
+      "delta": -2147483648,
+      "direction": 1,
+      "expected": {
+        "count": 10,
+        "totalCount": 5,
+        "field34": 2096796592,
+        "records": [
+          {
+            "parameter": 0.0,
+            "key": 4
+          },
+          {
+            "parameter": 0.25,
+            "key": 1
+          },
+          {
+            "parameter": 0.375,
+            "key": 2
+          },
+          {
+            "parameter": 0.5,
+            "key": 4
+          },
+          {
+            "parameter": 0.625,
+            "key": 2
+          },
+          {
+            "parameter": 0.75,
+            "key": 0
+          }
+        ],
+        "calls": [
+          [
+            "refresh",
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}

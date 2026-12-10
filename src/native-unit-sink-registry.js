@@ -7,19 +7,29 @@ const identityMap=(ids,label)=>{
  if(!Array.isArray(ids)||ids.length>32768||ids.some(id=>!word(id))||new Set(ids).size!==ids.length)throw Error('Unique actual original '+label+' registration identities required');
  return new Map(ids.map((id,index)=>[id,index]));
 };
+function appendSavedIds(current,saved,label){
+ const known=identityMap(current,label),previous=identityMap(saved,'saved '+label);
+ for(const id of previous.keys())if(!known.has(id))throw Error('Saved original '+label+' identity is no longer available: '+hex(id));
+ return[...saved,...current.filter(id=>!previous.has(id))];
+}
 
 // Consistent browser-owned ordinal renaming, like the city road registry.
 // It retains original source IDs and never claims process-local index order.
 // The caller supplies the SAME reference/rule order used by core bins/rules.
 export class NativeUnitSinkRegistry{
- constructor(catalogue,{referenceIds,ruleIds,sinkIds=Object.keys(catalogue?.sinks??{}).map(id=>parseInt(id,16)),saved=null}){
+ constructor(catalogue,{referenceIds,ruleIds,sinkIds=Object.keys(catalogue?.sinks??{}).map(id=>parseInt(id,16)),saved=null,preserveSavedOrdinals=false}){
   if(catalogue?.format!==1||catalogue.role!=='original-unit-sink-bindings'||Object.keys(catalogue.unresolved??{}).length)
    throw Error('Complete original Unit/sink property catalogue required');
+  if(typeof preserveSavedOrdinals!=='boolean')throw Error('Explicit saved original ordinal migration policy required');
+  if(saved!==null&&preserveSavedOrdinals){
+   if(saved.format!==1||saved.scheme!=='provided-original-identity-order-v1'||Object.keys(saved).some(key=>!['format','scheme','resources','rules','sinks'].includes(key)))throw Error('Saved original sink registry identity mapping differs');
+   referenceIds=appendSavedIds(referenceIds,saved.resources,'resource');ruleIds=appendSavedIds(ruleIds,saved.rules,'rule');sinkIds=appendSavedIds(sinkIds,saved.sinks,'sink');
+  }
   this.references=identityMap(referenceIds,'resource');this.rules=identityMap(ruleIds,'rule');this.sinkIndices=identityMap(sinkIds,'sink');
   for(const id of catalogue.referencedIds.resources)if(!this.references.has(id))throw Error('Original referenced sink resource is missing from shared registry: '+hex(id));
   for(const id of catalogue.referencedIds.rules)if(!this.rules.has(id))throw Error('Original bound action rule is missing from shared registry: '+hex(id));
   this.mapping={format:1,scheme:'provided-original-identity-order-v1',resources:[...referenceIds],rules:[...ruleIds],sinks:[...sinkIds]};
-  if(saved!==null&&JSON.stringify(saved)!==JSON.stringify(this.mapping))throw Error('Saved original sink registry identity mapping differs');
+  if(saved!==null&&!preserveSavedOrdinals&&JSON.stringify(saved)!==JSON.stringify(this.mapping))throw Error('Saved original sink registry identity mapping differs');
   this.catalogue=catalogue;this.propertySets=new Map();
   const allowed=new Set([...catalogue.bindingFields,...catalogue.sinkFields]);
   for(const [key,value]of Object.entries(catalogue.propertySets))this.propertySets.set(key,{identity:value.identity});

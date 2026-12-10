@@ -88,6 +88,8 @@ export class City {
     this.beforeNativeUnitRetire=site.beforeNativeUnitRetire;
     this.nativeTrafficFactory=site.nativeTrafficFactory;
     this.nativeTraffic=null;
+    // Browser projection revision, distinct from the original graph clocks.
+    this.nativeRoadRevision=0;
     this.catalog = catalog;
     this.assetsById = new Map(catalog.map(asset=>[asset.id,asset]));
     this.maintenancePolicy=0;this.developmentPolicy=0;this.varietyPolicy=0;this.densityPlanCache=new WeakMap();this.roadAccessCache=new WeakMap();
@@ -234,9 +236,14 @@ export class City {
       return { ok: false, message: "Not enough simoleons." };
     const clearedLots=this.lots.filter(lot=>this.roadOverlapsLot({a,b,sourceEntry},lot));
     if(clearedLots.length&&!autoDemolish)return {ok:false,message:'Bulldoze the lot before laying a road here.'};
+    const retirement=this.preflightLotRetirement(clearedLots);if(!retirement.ok)return {ok:false,message:retirement.message};
     return {ok:true,a,b,sourceEntry,cost,clearedLots,clearedRoads:[],message:`Road · §${cost.toLocaleString()}${this.clearanceMessage(clearedLots,[])}`};
   }
   clearanceMessage(lots,roads){return lots.length||roads.length?` · Clears ${lots.length} lot${lots.length===1?'':'s'} and ${roads.length} road segment${roads.length===1?'':'s'} · no refund`:'';}
+  preflightLotRetirement(lots){
+    if(!lots.length||typeof this.nativeTraffic?.preflightLotRetirement!=='function')return{ok:true};
+    return this.nativeTraffic.preflightLotRetirement(lots.map(lot=>lot.id));
+  }
   roadOverlapsLot(road,lot){
     const length=Math.hypot(road.b.x-road.a.x,road.b.y-road.a.y);
     return !!length&&lotsOverlap(lot,this.asset(lot)?.size,{x:(road.a.x+road.b.x)/2,y:(road.a.y+road.b.y)/2,angle:Math.atan2(road.b.y-road.a.y,road.b.x-road.a.x)},[length,this.roadWidth(road)],-.5);
@@ -247,6 +254,7 @@ export class City {
     if(plan.clearedLots.length){const cleared=new Set(plan.clearedLots);this.lots=this.lots.filter(lot=>!cleared.has(lot));}
     this.cash -= cost;
     this.roads.push({ id: this.nextId++, a, b, sourceEntry });
+    this.nativeRoadRevision=(this.nativeRoadRevision+1)>>>0;
     this.revision++;
     this.recompute();
     return { ok: true, message: `Road built · §${cost.toLocaleString()}${this.clearanceMessage(plan.clearedLots,[])}` };
@@ -281,6 +289,7 @@ export class City {
     const plan=this.roadArcPlan(a,handle,b,sourceEntry,autoDemolish);if(!plan.ok)return {ok:false,message:plan.message};
     const cleared=new Set(plan.clearedLots);this.lots=this.lots.filter(lot=>!cleared.has(lot));this.cash-=plan.cost;
     for(let i=1;i<plan.points.length;i++)this.roads.push({id:this.nextId++,a:plan.points[i-1],b:plan.points[i],sourceEntry:plan.sourceEntry,curveSample:true});
+    this.nativeRoadRevision=(this.nativeRoadRevision+1)>>>0;
     this.revision++;this.recompute();return {ok:true,message:`Curved road built · §${plan.cost.toLocaleString()}${this.clearanceMessage(plan.clearedLots,[])}`};
   }
   roadFreeformPlan(anchors,sourceEntry,autoDemolish=false){
@@ -309,6 +318,7 @@ export class City {
     const plan=this.roadFreeformPlan(anchors,sourceEntry,autoDemolish);if(!plan.ok)return {ok:false,message:plan.message};
     const cleared=new Set(plan.clearedLots);this.lots=this.lots.filter(lot=>!cleared.has(lot));this.cash-=plan.cost;
     for(let i=1;i<plan.points.length;i++)this.roads.push({id:this.nextId++,a:plan.points[i-1],b:plan.points[i],sourceEntry:plan.sourceEntry,curveSample:true});
+    this.nativeRoadRevision=(this.nativeRoadRevision+1)>>>0;
     this.revision++;this.recompute();return {ok:true,message:`Winding road built · §${plan.cost.toLocaleString()}${this.clearanceMessage(plan.clearedLots,[])}`};
   }
   roadCirclePlan(a,b,sourceEntry,autoDemolish=false,constrain=true,drawingPolicy=0){
@@ -348,6 +358,7 @@ export class City {
     const plan=this.roadCirclePlan(a,b,sourceEntry,autoDemolish,constrain,drawingPolicy);if(!plan.ok)return {ok:false,message:plan.message};
     const cleared=new Set(plan.clearedLots);this.lots=this.lots.filter(lot=>!cleared.has(lot));this.cash-=plan.cost;
     for(let i=1;i<plan.points.length;i++)this.roads.push({id:this.nextId++,a:plan.points[i-1],b:plan.points[i],sourceEntry:plan.sourceEntry,curveSample:true});
+    this.nativeRoadRevision=(this.nativeRoadRevision+1)>>>0;
     this.revision++;this.recompute();return {ok:true,message:`${constrain?'Circle':'Ellipse'} road built · §${plan.cost.toLocaleString()}${this.clearanceMessage(plan.clearedLots,[])}`};
   }
   roadRectanglePlan(a,b,sourceEntry,autoDemolish=false,square=false){
@@ -374,6 +385,7 @@ export class City {
     const plan=this.roadRectanglePlan(a,b,sourceEntry,autoDemolish,square);if(!plan.ok)return {ok:false,message:plan.message};
     const cleared=new Set(plan.clearedLots);this.lots=this.lots.filter(lot=>!cleared.has(lot));this.cash-=plan.cost;
     for(const segment of plan.segments)this.roads.push({id:this.nextId++,...segment,sourceEntry:plan.sourceEntry});
+    this.nativeRoadRevision=(this.nativeRoadRevision+1)>>>0;
     this.revision++;this.recompute();return {ok:true,message:`${square?'Square':'Rectangle'} road built · §${plan.cost.toLocaleString()}${this.clearanceMessage(plan.clearedLots,[])}`};
   }
   roadChangePlan(id,direction='upgrade'){
@@ -400,7 +412,7 @@ export class City {
   }
   changeRoad(id,direction='upgrade'){
     const plan=this.roadChangePlan(id,direction);if(!plan.ok)return {ok:false,message:plan.message};
-    this.cash-=plan.cost;plan.road.sourceEntry=plan.target;this.revision++;this.recompute();
+    this.cash-=plan.cost;plan.road.sourceEntry=plan.target;this.nativeRoadRevision=(this.nativeRoadRevision+1)>>>0;this.revision++;this.recompute();
     return {ok:true,message:`Road ${direction==='upgrade'?'upgraded':'downgraded'} · ${plan.name} · §${plan.cost.toLocaleString()}`};
   }
   parcel(point, category, rotation = 0, assetId,alignRoad=false,varietyPolicy=this.varietyPolicy) {
@@ -512,6 +524,7 @@ export class City {
     const clearedLots=autoDemolish?this.lots.filter(old=>lotsOverlap(old,this.asset(old)?.size,lot,this.asset(lot)?.size)):[],
       clearedRoads=autoDemolish?this.roads.filter(road=>this.roadOverlapsLot(road,lot)):[];
     const blocked=message=>({ok:false,lot,message,clearedLots:[],clearedRoads:[]});
+    const retirement=this.preflightLotRetirement(clearedLots);if(!retirement.ok)return blocked(retirement.message);
     if(clearedRoads.some(road=>road.gateway))return blocked('The regional entrance cannot be demolished.');
     const reason=this.canPlace(lot,{clearedLots,clearedRoads});if(reason)return blocked(reason);
     if(this.lots.length-clearedLots.length>=5000)return blocked('This development city has reached its lot limit.');
@@ -527,7 +540,7 @@ export class City {
     const unitControls=this.unitControlRules?.assets[lot.asset]?initializeUnitControls(this.unitControlRules,lot.asset):undefined;
     if(this.maintenancePolicy===1&&unitControls)utilityMaintenanceTotal(this.unitControlRules,this.economyRules,lot.asset,unitControls);
     if(plan.clearedLots.length){const cleared=new Set(plan.clearedLots);this.lots=this.lots.filter(lot=>!cleared.has(lot));}
-    if(plan.clearedRoads.length){const cleared=new Set(plan.clearedRoads);this.roads=this.roads.filter(road=>!cleared.has(road));}
+    if(plan.clearedRoads.length){const cleared=new Set(plan.clearedRoads);this.roads=this.roads.filter(road=>!cleared.has(road));this.nativeRoadRevision=(this.nativeRoadRevision+1)>>>0;}
     this.cash=charge.cash;
     if(varietyPolicy===1)this.varietyPolicy=1;
     lot.id = this.nextId++;
@@ -561,6 +574,7 @@ export class City {
   bulldoze(point) {
     const selected=this.lotAt(point),idx=selected?this.lots.indexOf(selected):-1;
     if (idx >= 0) {
+      const retirement=this.preflightLotRetirement([selected]);if(!retirement.ok)return{ok:false,message:retirement.message};
       this.lots.splice(idx, 1);
       this.revision++;
       this.recompute();
@@ -569,6 +583,7 @@ export class City {
     const n = this.roadAt(point);
     if (n && !n.road.gateway) {
       this.roads = this.roads.filter((r) => r.id !== n.road.id);
+      this.nativeRoadRevision=(this.nativeRoadRevision+1)>>>0;
       this.revision++;
       this.recompute();
       return { ok: true, message: "Road removed." };
@@ -857,6 +872,7 @@ export class City {
       nativeMapBootstrap,
       terrain,
       authoredRoadCurves,
+      nativeRoadRevision:(this.nativeRoadRevision+1)>>>0,
     };
     const nextTraffic=prepareNativeCityTraffic(this,this.nativeTrafficFactory,nextState,data.nativeTraffic??null);
     this.nativeTraffic?.detach();

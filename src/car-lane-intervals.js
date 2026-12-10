@@ -16,13 +16,13 @@ export function nativeCarHandlerRoadDefaults(handlerIdentity){
 //The empty-node result comes from the actual manager, not graph degree.
 //When either endpoint has a record, its original boundary projection owner
 //must produce the trimmed table instead of accepting these full intervals.
-export function nativeCarNoNodeLaneIntervals(graph,path,geometry,previous){
+export function nativeCarNoNodeLaneIntervals(graph,path,geometry,previous,complete=false){
  if(!graph||!Array.isArray(graph.paths)||!Array.isArray(graph.pathSlots)||
     !Number.isInteger(path)||path<0||path>=graph.paths.length||!word(graph.pathSlots[path])||
     geometry?.graph!==graph||!(geometry.nodes instanceof Map))
   throw Error('Original public path and its actual node-manager owner required');
  if(graph.pathSlots[path]&1){
-  if(!previous||!['minimum','maximum'].every(key=>Array.isArray(previous[key])&&previous[key].length===4&&previous[key].every(finite)))
+  if(!previous||!(complete?['minimum','maximum','oppositeMinimum','oppositeMaximum']:['minimum','maximum']).every(key=>Array.isArray(previous[key])&&previous[key].length===4&&previous[key].every(finite)))
    throw Error('Retained inactive-path lane storage required');
   return previous;
  }
@@ -31,5 +31,5 @@ export function nativeCarNoNodeLaneIntervals(graph,path,geometry,previous){
   throw Error('Original public path endpoints required');
  if(nodes.some(node=>geometry.nodes.has(node)))
   throw Error('Original endpoint-record boundary projection required');
- return {minimum:[0,0,0,0],maximum:[1,1,1,1]};
+ return {minimum:[0,0,0,0],maximum:[1,1,1,1],...(complete?{oppositeMinimum:[0,0,0,0],oppositeMaximum:[1,1,1,1]}:{})};
 }

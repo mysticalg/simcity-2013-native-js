@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {ResourceBins} from '../src/bin-rules.js';
+import {nativeResidentialRetirementLocalFailure} from '../src/native-residential-retirement.js';
+import {prepareUnitEvents,emitUnitEvents} from '../src/unit-events.js';
+const read=file=>JSON.parse(readFileSync(new URL(file,import.meta.url))),fixture=read('./fixtures/native-retirement-empty-departures.json'),rules=read('../assets/rules/residential-retirement.json').rules;
+test('36 whole original removal-departure eligibility calls fail on their actual empty local source before unsupported creation',()=>{assert.equal(fixture.cases.length,36);for(const row of fixture.cases){const local=new ResourceBins(row.local.map(bin=>[bin.resource,bin.amount,bin.capacity]));assert.equal(row.eligible,false);assert.equal(nativeResidentialRetirementLocalFailure(rules[row.rule],{local}),true);assert.deepEqual(row.created,[]);}});
+test('positive source bins remain an explicit action boundary',()=>{const rule=rules['934732d0'],local=new ResourceBins([[rule.scopes.local[0].resource,1,50]]);assert.equal(nativeResidentialRetirementLocalFailure(rule,{local}),false);});
+test('original show-alert outputs require an explicit receiver and preserve their source record/metadata',()=>{const rule=rules['2d0c7513'],events=[];assert.throws(()=>prepareUnitEvents(rule,true,1,{}),/Unsupported native unit event/);const context={dispatchAlertEvent:(event,meta)=>events.push({event,meta})},prepared=prepareUnitEvents(rule,true,1,context);emitUnitEvents(prepared,rule,true,1,context);assert.equal(events.length,1);assert.equal(events[0].event.type,2);assert.equal(events[0].event.flags,2);assert.equal(events[0].event.value,rule.successEvents[0].value);assert.deepEqual(events[0].meta,{rule:rule.id,success:true,applied:1});});

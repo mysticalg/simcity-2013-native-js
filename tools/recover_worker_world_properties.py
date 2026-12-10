@@ -5,7 +5,7 @@ from dbpf import Package
 from properties import props
 
 SINK_FIELDS=['0f111376','0f8f42d1','0f8f86c5','0d96aec4','0e38c23f','0e576bb5','0f692473','10808687','0c907ce5','0d63733e','0c904c0b','0fb57fcb','0c7cb094','0d64c2a7','0a45647a']
-GLOBAL_FIELDS=['0a45647a','0a45647b','0a45647e','0a45647f','0a456480','0a456481','0f068668','0f068704','0f068708','0c621067','0f1009f1','0f10fcfc','0f10fd02','0f1102a6']
+GLOBAL_FIELDS=['0a45647a','0a45647b','0a45647e','0a45647f','0a456480','0a456481','0f068668','0f068704','0f068708','0c621067','0f1009f1','0f10fcfc','0f10fd02','0f1102a6','0e39e666','0e39e66c','0e39e671','0e3a0910']
 UNIT_FIELDS=['0c907ce5','0c91dba7','0d63733e','0c904c0b','0db74e1e','0ccb7fc8','0db7fb17','0fecf190','0afe2feb','00f9efba','0fb2db9a','00fba611']
 def recover(game,assets,out):
  latest=max((game/'SimCityUserData/EcoGame').glob('SimCity-Scripts_*.package'),key=lambda p:int(p.stem.rsplit('_',1)[1]))

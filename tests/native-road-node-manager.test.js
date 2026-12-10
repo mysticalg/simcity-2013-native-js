@@ -32,7 +32,7 @@ test('a genuine isolated city road proves node-record absence before binding ful
  const world=nativeWorkerRoadGraph([{id:1,sourceEntry:0x0984f4ed,a:{x:0,y:0},b:{x:500,y:0}}],registration,json('assets/roads/traffic-runtime.json'),()=>0);
  const geometry=nativeBuildSimpleRoadNodeManager(world.graph,{});
  const movement=nativeWorkerRoadMovement(world,{handlerIdentity:0x54abdf8c,leftHandTraffic:false,stoppedTimeLimit:10,orientationReference:[0,0,1],verticalFallback:[1,0,0],routeGeometry:geometry});
- assert.equal(geometry.graph,world.graph);assert.equal(geometry.nodes.size,0);assert.deepEqual(movement.laneIntervals,[{minimum:[0,0,0,0],maximum:[1,1,1,1]}]);
+ assert.equal(geometry.graph,world.graph);assert.equal(geometry.nodes.size,0);assert.deepEqual(movement.laneIntervals,[{minimum:[0,0,0,0],maximum:[1,1,1,1],oppositeMinimum:[0,0,0,0],oppositeMaximum:[1,1,1,1],crossingMasks:[[0,0,0,0],[0,0,0,0]]}]);
 });
 
 test('a crossing requires genuine node boundary construction before an empty manager can be returned',()=>{

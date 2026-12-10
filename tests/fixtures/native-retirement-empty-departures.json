@@ -1,0 +1,1077 @@
+{
+  "format": 1,
+  "routine": "006201e0",
+  "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+  "compiledLibrarySha256": "a388e3c15080a4721e7d0047da180f6ee9f38292060c67892fa34b952564c381",
+  "scope": "Whole original shipped retirement-departure eligibility with empty actual consuming local resource interfaces and varied explicit prototype capacity. No predicate/resource/count body hooks; creation/registry interfaces same validated constructor harness. No positive evacuation action is claimed.",
+  "cases": [
+    {
+      "rule": "16dc9618",
+      "local": [
+        {
+          "resource": 504673986,
+          "amount": 0,
+          "capacity": 50
+        },
+        {
+          "resource": 3793237216,
+          "amount": 0,
+          "capacity": 50
+        }
+      ],
+      "prototype": {
+        "bins": [
+          {
+            "resource": 3793237216,
+            "amount": 0,
+            "capacity": 0
+          },
+          {
+            "resource": 504673986,
+            "amount": 0,
+            "capacity": 0
+          }
+        ]
+      },
+      "eligible": false,
+      "applied": 0,
+      "created": [],
+      "calls": []
+    },
+    {
+      "rule": "16dc9618",
+      "local": [
+        {
+          "resource": 504673986,
+          "amount": 0,
+          "capacity": 50
+        },
+        {
+          "resource": 3793237216,
+          "amount": 0,
+          "capacity": 50
+        }
+      ],
+      "prototype": {
+        "bins": [
+          {
+            "resource": 3793237216,
+            "amount": 0,
+            "capacity": 1
+          },
+          {
+            "resource": 504673986,
+            "amount": 0,
+            "capacity": 1
+          }
+        ]
+      },
+      "eligible": false,
+      "applied": 0,
+      "created": [],
+      "calls": []
+    },
+    {
+      "rule": "16dc9618",
+      "local": [
+        {
+          "resource": 504673986,
+          "amount": 0,
+          "capacity": 50
+        },
+        {
+          "resource": 3793237216,
+          "amount": 0,
+          "capacity": 50
+        }
+      ],
+      "prototype": {
+        "bins": [
+          {
+            "resource": 3793237216,
+            "amount": 0,
+            "capacity": 5
+          },
+          {
+            "resource": 504673986,
+            "amount": 0,
+            "capacity": 5
+          }
+        ]
+      },
+      "eligible": false,
+      "applied": 0,
+      "created": [],
+      "calls": []
+    },
+    {
+      "rule": "2f165ecc",
+      "local": [
+        {
+          "resource": 2276104029,
+          "amount": 0,
+          "capacity": 50
+        }
+      ],
+      "prototype": {
+        "bins": [
+          {
+            "resource": 2276104029,
+            "amount": 0,
+            "capacity": 0
+          }
+        ]
+      },
+      "eligible": false,
+      "applied": 0,
+      "created": [],
+      "calls": []
+    },
+    {
+      "rule": "2f165ecc",
+      "local": [
+        {
+          "resource": 2276104029,
+          "amount": 0,
+          "capacity": 50
+        }
+      ],
+      "prototype": {
+        "bins": [
+          {
+            "resource": 2276104029,
+            "amount": 0,
+            "capacity": 1
+          }
+        ]
+      },
+      "eligible": false,
+      "applied": 0,
+      "created": [],
+      "calls": []
+    },
+    {
+      "rule": "2f165ecc",
+      "local": [
+        {
+          "resource": 2276104029,
+          "amount": 0,
+          "capacity": 50
+        }
+      ],
+      "prototype": {
+        "bins": [
+          {
+            "resource": 2276104029,
+            "amount": 0,
+            "capacity": 5
+          }
+        ]
+      },
+      "eligible": false,
+      "applied": 0,
+      "created": [],
+      "calls": []
+    },
+    {
+      "rule": "2f165ecd",
+      "local": [
+        {
+          "resource": 2276104028,
+          "amount": 0,
+          "capacity": 50
+        }
+      ],
+      "prototype": {
+        "bins": [
+          {
+            "resource": 2276104028,
+            "amount": 0,
+            "capacity": 0
+          }
+        ]
+      },
+      "eligible": false,
+      "applied": 0,
+      "created": [],
+      "calls": []
+    },
+    {
+      "rule": "2f165ecd",
+      "local": [
+        {
+          "resource": 2276104028,
+          "amount": 0,
+          "capacity": 50
+        }
+      ],
+      "prototype": {
+        "bins": [
+          {
+            "resource": 2276104028,
+            "amount": 0,
+            "capacity": 1
+          }
+        ]
+      },
+      "eligible": false,
+      "applied": 0,
+      "created": [],
+      "calls": []
+    },
+    {
+      "rule": "2f165ecd",
+      "local": [
+        {
+          "resource": 2276104028,
+          "amount": 0,
+          "capacity": 50
+        }
+      ],
+      "prototype": {
+        "bins": [
+          {
+            "resource": 2276104028,
+            "amount": 0,
+            "capacity": 5
+          }
+        ]
+      },
+      "eligible": false,
+      "applied": 0,
+      "created": [],
+      "calls": []
+    },
+    {
+      "rule": "2f165ecf",
+      "local": [
+        {
+          "resource": 2276104030,
+          "amount": 0,
+          "capacity": 50
+        }
+      ],
+      "prototype": {
+        "bins": [
+          {
+            "resource": 2276104030,
+            "amount": 0,
+            "capacity": 0
+          }
+        ]
+      },
+      "eligible": false,
+      "applied": 0,
+      "created": [],
+      "calls": []
+    },
+    {
+      "rule": "2f165ecf",
+      "local": [
+        {
+          "resource": 2276104030,
+          "amount": 0,
+          "capacity": 50
+        }
+      ],
+      "prototype": {
+        "bins": [
+          {
+            "resource": 2276104030,
+            "amount": 0,
+            "capacity": 1
+          }
+        ]
+      },
+      "eligible": false,
+      "applied": 0,
+      "created": [],
+      "calls": []
+    },
+    {
+      "rule": "2f165ecf",
+      "local": [
+        {
+          "resource": 2276104030,
+          "amount": 0,
+          "capacity": 50
+        }
+      ],
+      "prototype": {
+        "bins": [
+          {
+            "resource": 2276104030,
+            "amount": 0,
+            "capacity": 5
+          }
+        ]
+      },
+      "eligible": false,
+      "applied": 0,
+      "created": [],
+      "calls": []
+    },
+    {
+      "rule": "30091741",
+      "local": [
+        {
+          "resource": 504673986,
+          "amount": 0,
+          "capacity": 50
+        },
+        {
+          "resource": 578176265,
+          "amount": 0,
+          "capacity": 50
+        }
+      ],
+      "prototype": {
+        "bins": [
+          {
+            "resource": 578176265,
+            "amount": 0,
+            "capacity": 0
+          },
+          {
+            "resource": 504673986,
+            "amount": 0,
+            "capacity": 0
+          }
+        ]
+      },
+      "eligible": false,
+      "applied": 0,
+      "created": [],
+      "calls": []
+    },
+    {
+      "rule": "30091741",
+      "local": [
+        {
+          "resource": 504673986,
+          "amount": 0,
+          "capacity": 50
+        },
+        {
+          "resource": 578176265,
+          "amount": 0,
+          "capacity": 50
+        }
+      ],
+      "prototype": {
+        "bins": [
+          {
+            "resource": 578176265,
+            "amount": 0,
+            "capacity": 1
+          },
+          {
+            "resource": 504673986,
+            "amount": 0,
+            "capacity": 1
+          }
+        ]
+      },
+      "eligible": false,
+      "applied": 0,
+      "created": [],
+      "calls": []
+    },
+    {
+      "rule": "30091741",
+      "local": [
+        {
+          "resource": 504673986,
+          "amount": 0,
+          "capacity": 50
+        },
+        {
+          "resource": 578176265,
+          "amount": 0,
+          "capacity": 50
+        }
+      ],
+      "prototype": {
+        "bins": [
+          {
+            "resource": 578176265,
+            "amount": 0,
+            "capacity": 5
+          },
+          {
+            "resource": 504673986,
+            "amount": 0,
+            "capacity": 5
+          }
+        ]
+      },
+      "eligible": false,
+      "applied": 0,
+      "created": [],
+      "calls": []
+    },
+    {
+      "rule": "32336e2f",
+      "local": [
+        {
+          "resource": 504673986,
+          "amount": 0,
+          "capacity": 50
+        },
+        {
+          "resource": 831598359,
+          "amount": 0,
+          "capacity": 50
+        }
+      ],
+      "prototype": {
+        "bins": [
+          {
+            "resource": 831598359,
+            "amount": 0,
+            "capacity": 0
+          },
+          {
+            "resource": 504673986,
+            "amount": 0,
+            "capacity": 0
+          }
+        ]
+      },
+      "eligible": false,
+      "applied": 0,
+      "created": [],
+      "calls": []
+    },
+    {
+      "rule": "32336e2f",
+      "local": [
+        {
+          "resource": 504673986,
+          "amount": 0,
+          "capacity": 50
+        },
+        {
+          "resource": 831598359,
+          "amount": 0,
+          "capacity": 50
+        }
+      ],
+      "prototype": {
+        "bins": [
+          {
+            "resource": 831598359,
+            "amount": 0,
+            "capacity": 1
+          },
+          {
+            "resource": 504673986,
+            "amount": 0,
+            "capacity": 1
+          }
+        ]
+      },
+      "eligible": false,
+      "applied": 0,
+      "created": [],
+      "calls": []
+    },
+    {
+      "rule": "32336e2f",
+      "local": [
+        {
+          "resource": 504673986,
+          "amount": 0,
+          "capacity": 50
+        },
+        {
+          "resource": 831598359,
+          "amount": 0,
+          "capacity": 50
+        }
+      ],
+      "prototype": {
+        "bins": [
+          {
+            "resource": 831598359,
+            "amount": 0,
+            "capacity": 5
+          },
+          {
+            "resource": 504673986,
+            "amount": 0,
+            "capacity": 5
+          }
+        ]
+      },
+      "eligible": false,
+      "applied": 0,
+      "created": [],
+      "calls": []
+    },
+    {
+      "rule": "55a350ce",
+      "local": [
+        {
+          "resource": 504673986,
+          "amount": 0,
+          "capacity": 50
+        },
+        {
+          "resource": 3072965302,
+          "amount": 0,
+          "capacity": 50
+        }
+      ],
+      "prototype": {
+        "bins": [
+          {
+            "resource": 3072965302,
+            "amount": 0,
+            "capacity": 0
+          },
+          {
+            "resource": 504673986,
+            "amount": 0,
+            "capacity": 0
+          }
+        ]
+      },
+      "eligible": false,
+      "applied": 0,
+      "created": [],
+      "calls": []
+    },
+    {
+      "rule": "55a350ce",
+      "local": [
+        {
+          "resource": 504673986,
+          "amount": 0,
+          "capacity": 50
+        },
+        {
+          "resource": 3072965302,
+          "amount": 0,
+          "capacity": 50
+        }
+      ],
+      "prototype": {
+        "bins": [
+          {
+            "resource": 3072965302,
+            "amount": 0,
+            "capacity": 1
+          },
+          {
+            "resource": 504673986,
+            "amount": 0,
+            "capacity": 1
+          }
+        ]
+      },
+      "eligible": false,
+      "applied": 0,
+      "created": [],
+      "calls": []
+    },
+    {
+      "rule": "55a350ce",
+      "local": [
+        {
+          "resource": 504673986,
+          "amount": 0,
+          "capacity": 50
+        },
+        {
+          "resource": 3072965302,
+          "amount": 0,
+          "capacity": 50
+        }
+      ],
+      "prototype": {
+        "bins": [
+          {
+            "resource": 3072965302,
+            "amount": 0,
+            "capacity": 5
+          },
+          {
+            "resource": 504673986,
+            "amount": 0,
+            "capacity": 5
+          }
+        ]
+      },
+      "eligible": false,
+      "applied": 0,
+      "created": [],
+      "calls": []
+    },
+    {
+      "rule": "6488c393",
+      "local": [
+        {
+          "resource": 489608795,
+          "amount": 0,
+          "capacity": 50
+        },
+        {
+          "resource": 504673986,
+          "amount": 0,
+          "capacity": 50
+        }
+      ],
+      "prototype": {
+        "bins": [
+          {
+            "resource": 489608795,
+            "amount": 0,
+            "capacity": 0
+          },
+          {
+            "resource": 504673986,
+            "amount": 0,
+            "capacity": 0
+          }
+        ]
+      },
+      "eligible": false,
+      "applied": 0,
+      "created": [],
+      "calls": []
+    },
+    {
+      "rule": "6488c393",
+      "local": [
+        {
+          "resource": 489608795,
+          "amount": 0,
+          "capacity": 50
+        },
+        {
+          "resource": 504673986,
+          "amount": 0,
+          "capacity": 50
+        }
+      ],
+      "prototype": {
+        "bins": [
+          {
+            "resource": 489608795,
+            "amount": 0,
+            "capacity": 1
+          },
+          {
+            "resource": 504673986,
+            "amount": 0,
+            "capacity": 1
+          }
+        ]
+      },
+      "eligible": false,
+      "applied": 0,
+      "created": [],
+      "calls": []
+    },
+    {
+      "rule": "6488c393",
+      "local": [
+        {
+          "resource": 489608795,
+          "amount": 0,
+          "capacity": 50
+        },
+        {
+          "resource": 504673986,
+          "amount": 0,
+          "capacity": 50
+        }
+      ],
+      "prototype": {
+        "bins": [
+          {
+            "resource": 489608795,
+            "amount": 0,
+            "capacity": 5
+          },
+          {
+            "resource": 504673986,
+            "amount": 0,
+            "capacity": 5
+          }
+        ]
+      },
+      "eligible": false,
+      "applied": 0,
+      "created": [],
+      "calls": []
+    },
+    {
+      "rule": "7c72790a",
+      "local": [
+        {
+          "resource": 504673986,
+          "amount": 0,
+          "capacity": 50
+        },
+        {
+          "resource": 878884418,
+          "amount": 0,
+          "capacity": 50
+        }
+      ],
+      "prototype": {
+        "bins": [
+          {
+            "resource": 878884418,
+            "amount": 0,
+            "capacity": 0
+          },
+          {
+            "resource": 504673986,
+            "amount": 0,
+            "capacity": 0
+          }
+        ]
+      },
+      "eligible": false,
+      "applied": 0,
+      "created": [],
+      "calls": []
+    },
+    {
+      "rule": "7c72790a",
+      "local": [
+        {
+          "resource": 504673986,
+          "amount": 0,
+          "capacity": 50
+        },
+        {
+          "resource": 878884418,
+          "amount": 0,
+          "capacity": 50
+        }
+      ],
+      "prototype": {
+        "bins": [
+          {
+            "resource": 878884418,
+            "amount": 0,
+            "capacity": 1
+          },
+          {
+            "resource": 504673986,
+            "amount": 0,
+            "capacity": 1
+          }
+        ]
+      },
+      "eligible": false,
+      "applied": 0,
+      "created": [],
+      "calls": []
+    },
+    {
+      "rule": "7c72790a",
+      "local": [
+        {
+          "resource": 504673986,
+          "amount": 0,
+          "capacity": 50
+        },
+        {
+          "resource": 878884418,
+          "amount": 0,
+          "capacity": 50
+        }
+      ],
+      "prototype": {
+        "bins": [
+          {
+            "resource": 878884418,
+            "amount": 0,
+            "capacity": 5
+          },
+          {
+            "resource": 504673986,
+            "amount": 0,
+            "capacity": 5
+          }
+        ]
+      },
+      "eligible": false,
+      "applied": 0,
+      "created": [],
+      "calls": []
+    },
+    {
+      "rule": "934732d0",
+      "local": [
+        {
+          "resource": 1134006559,
+          "amount": 0,
+          "capacity": 50
+        }
+      ],
+      "prototype": {
+        "bins": [
+          {
+            "resource": 1134006559,
+            "amount": 0,
+            "capacity": 0
+          }
+        ]
+      },
+      "eligible": false,
+      "applied": 0,
+      "created": [],
+      "calls": []
+    },
+    {
+      "rule": "934732d0",
+      "local": [
+        {
+          "resource": 1134006559,
+          "amount": 0,
+          "capacity": 50
+        }
+      ],
+      "prototype": {
+        "bins": [
+          {
+            "resource": 1134006559,
+            "amount": 0,
+            "capacity": 1
+          }
+        ]
+      },
+      "eligible": false,
+      "applied": 0,
+      "created": [],
+      "calls": []
+    },
+    {
+      "rule": "934732d0",
+      "local": [
+        {
+          "resource": 1134006559,
+          "amount": 0,
+          "capacity": 50
+        }
+      ],
+      "prototype": {
+        "bins": [
+          {
+            "resource": 1134006559,
+            "amount": 0,
+            "capacity": 5
+          }
+        ]
+      },
+      "eligible": false,
+      "applied": 0,
+      "created": [],
+      "calls": []
+    },
+    {
+      "rule": "aa51bd82",
+      "local": [
+        {
+          "resource": 504673986,
+          "amount": 0,
+          "capacity": 50
+        },
+        {
+          "resource": 4039250154,
+          "amount": 0,
+          "capacity": 50
+        }
+      ],
+      "prototype": {
+        "bins": [
+          {
+            "resource": 4039250154,
+            "amount": 0,
+            "capacity": 0
+          },
+          {
+            "resource": 504673986,
+            "amount": 0,
+            "capacity": 0
+          }
+        ]
+      },
+      "eligible": false,
+      "applied": 0,
+      "created": [],
+      "calls": []
+    },
+    {
+      "rule": "aa51bd82",
+      "local": [
+        {
+          "resource": 504673986,
+          "amount": 0,
+          "capacity": 50
+        },
+        {
+          "resource": 4039250154,
+          "amount": 0,
+          "capacity": 50
+        }
+      ],
+      "prototype": {
+        "bins": [
+          {
+            "resource": 4039250154,
+            "amount": 0,
+            "capacity": 1
+          },
+          {
+            "resource": 504673986,
+            "amount": 0,
+            "capacity": 1
+          }
+        ]
+      },
+      "eligible": false,
+      "applied": 0,
+      "created": [],
+      "calls": []
+    },
+    {
+      "rule": "aa51bd82",
+      "local": [
+        {
+          "resource": 504673986,
+          "amount": 0,
+          "capacity": 50
+        },
+        {
+          "resource": 4039250154,
+          "amount": 0,
+          "capacity": 50
+        }
+      ],
+      "prototype": {
+        "bins": [
+          {
+            "resource": 4039250154,
+            "amount": 0,
+            "capacity": 5
+          },
+          {
+            "resource": 504673986,
+            "amount": 0,
+            "capacity": 5
+          }
+        ]
+      },
+      "eligible": false,
+      "applied": 0,
+      "created": [],
+      "calls": []
+    },
+    {
+      "rule": "e1967848",
+      "local": [
+        {
+          "resource": 210128832,
+          "amount": 0,
+          "capacity": 50
+        },
+        {
+          "resource": 504673986,
+          "amount": 0,
+          "capacity": 50
+        }
+      ],
+      "prototype": {
+        "bins": [
+          {
+            "resource": 210128832,
+            "amount": 0,
+            "capacity": 0
+          },
+          {
+            "resource": 504673986,
+            "amount": 0,
+            "capacity": 0
+          }
+        ]
+      },
+      "eligible": false,
+      "applied": 0,
+      "created": [],
+      "calls": []
+    },
+    {
+      "rule": "e1967848",
+      "local": [
+        {
+          "resource": 210128832,
+          "amount": 0,
+          "capacity": 50
+        },
+        {
+          "resource": 504673986,
+          "amount": 0,
+          "capacity": 50
+        }
+      ],
+      "prototype": {
+        "bins": [
+          {
+            "resource": 210128832,
+            "amount": 0,
+            "capacity": 1
+          },
+          {
+            "resource": 504673986,
+            "amount": 0,
+            "capacity": 1
+          }
+        ]
+      },
+      "eligible": false,
+      "applied": 0,
+      "created": [],
+      "calls": []
+    },
+    {
+      "rule": "e1967848",
+      "local": [
+        {
+          "resource": 210128832,
+          "amount": 0,
+          "capacity": 50
+        },
+        {
+          "resource": 504673986,
+          "amount": 0,
+          "capacity": 50
+        }
+      ],
+      "prototype": {
+        "bins": [
+          {
+            "resource": 210128832,
+            "amount": 0,
+            "capacity": 5
+          },
+          {
+            "resource": 504673986,
+            "amount": 0,
+            "capacity": 5
+          }
+        ]
+      },
+      "eligible": false,
+      "applied": 0,
+      "created": [],
+      "calls": []
+    }
+  ]
+}

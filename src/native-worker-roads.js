@@ -9,6 +9,7 @@ import {nativeGraphNearestCurve} from './graph-nearest-curve.js';
 import {nativeRoadDefinitionWidth} from './road-definition-record.js';
 import {nativeCarHandlerRoadDefaults} from './car-lane-intervals.js';
 import {nativeCarNodeLaneIntervals} from './car-node-lane-intervals.js';
+import {nativeCarJunctionCrossingMasks} from './car-junction-crossing-masks.js';
 const f=Math.fround,word=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff;
 const finite=n=>Number.isFinite(n)&&Number.isFinite(f(n));
 const hex=n=>n.toString(16).padStart(8,'0');
@@ -132,7 +133,7 @@ export function nativeWorkerRoadMovement(world,configuration){
   };
  });
  const laneIntervals=configuration.routeGeometry===undefined?null:
-  world.primary.map((road,path)=>nativeCarNodeLaneIntervals(world.graph,path,configuration.routeGeometry,{style:world.styles[world.profiles[path].styleIndex]}));
+  world.primary.map((road,path)=>({...nativeCarNodeLaneIntervals(world.graph,path,configuration.routeGeometry,{style:world.styles[world.profiles[path].styleIndex]}),crossingMasks:nativeCarJunctionCrossingMasks(world.graph,path,configuration.routeGeometry,configuration.leftHandTraffic)}));
  const defaults=nativeCarHandlerRoadDefaults(configuration.handlerIdentity);
  for(let path=0;path<poses.length;path++)world.primary[path].pose=poses[path];
  return {
