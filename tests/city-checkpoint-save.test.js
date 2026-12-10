@@ -5,6 +5,15 @@ import {gzipSync} from 'node:zlib';
 import {Readable} from 'node:stream';
 import {createRegionServer} from '../server/app.js';
 import {readCitySaveBody,validateCitySave,MAX_CITY_SAVE_BYTES} from '../server/city-save-body.js';
+
+test('a stale frontend cannot discard owned inactive traffic queue storage',()=>{
+ const previous={format:1,nativeTraffic:{transport:{road:{primaryBacking:[]}}}},next=structuredClone(previous);let constructed=false;
+ delete next.nativeTraffic.transport.road.primaryBacking;
+ assert.throws(()=>validateCitySave(previous,next,()=>{constructed=true;}),/invalid_command/);assert.equal(constructed,false);
+ const makeCity=state=>({serialize:()=>JSON.stringify(state)});
+ assert.equal(validateCitySave(previous,previous,makeCity),JSON.stringify(previous));
+ assert.equal(validateCitySave(next,next,makeCity),JSON.stringify(next),'legacy snapshots retain their existing schema');
+});
 import {City} from '../src/simulation.js';
 import {HeightField,bootstrapRoads} from '../src/terrain.js';
 

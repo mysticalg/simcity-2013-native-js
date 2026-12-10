@@ -27,6 +27,8 @@ export function validateCitySave(previous,next,makeCity){
  // source lifetimes or traffic when a stale/incompatible frontend saves.
  for(const key of ['nativeUnits','nativeHidden','nativeGlobals','nativeMaps','nativeTraffic'])
   if(before?.[key]&&!next[key])throw Error('invalid_command');
+ if(Object.hasOwn(before?.nativeTraffic?.transport?.road??{},'primaryBacking')&&
+    !Object.hasOwn(next.nativeTraffic?.transport?.road??{},'primaryBacking'))throw Error('invalid_command');
  if(before?.nativeGlobals){
   const old=before.nativeGlobals,now=next.nativeGlobals;
   if(!Array.isArray(now.resources)||old.resources.some(resource=>!now.resources.includes(resource))||
