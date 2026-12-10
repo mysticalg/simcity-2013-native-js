@@ -111,7 +111,7 @@ export class CityView {
     this.lotTrees = new LotTrees(this.scene,()=>{this.lastRevision=-1;this.dirty=true});
     this.windRotors=new WindRotors(this.scene,this.catalog,slots=>this.material(slots),()=>{this.lastRevision=-1;this.dirty=true;this.renderer.shadowMap.needsUpdate=true});
     this.cityActive = false;
-    this.currentCity=null;this.nativeTrafficOwner=null;this.nativeTrafficRenderer=null;this.nativeTrafficLoad=null;this.nativeTrafficError=null;
+    this.currentCity=null;this.nativeTrafficOwner=null;this.nativeTrafficRenderer=null;this.nativeTrafficLoad=null;this.nativeTrafficError=null;this.nativeTrafficRenderers=new Map();
     this.nativePedestrianRenderer=null;this.nativePedestrianLoad=null;this.nativePedestrianError=null;
     this.assetsReady = false;
     this.models = new Map();
@@ -144,7 +144,7 @@ export class CityView {
   }
   setActive(active) {
     this.cityActive=active;this.lastRevision=-1;
-    if (!active){this.showGhost(null);this.showConstructionGrid(null);this.nativeTrafficRenderer?.clear();if(this.nativeTrafficRenderer)this.nativeTrafficRenderer.group.visible=false;this.nativePedestrianRenderer?.clear();if(this.nativePedestrianRenderer)this.nativePedestrianRenderer.group.visible=false;}
+    if (!active){this.showGhost(null);this.showConstructionGrid(null);this.clearNativeCars();this.nativePedestrianRenderer?.clear();if(this.nativePedestrianRenderer)this.nativePedestrianRenderer.group.visible=false;}
   }
   async setOverlay(mode) {
     if (!Number.isInteger(mode) || mode < 0 || mode >= MAP_MODE_COUNT) throw Error("Unknown terrain overlay");
@@ -827,24 +827,43 @@ export class CityView {
   }
   updateNativeTraffic(){
     const source=this.cityActive?this.currentCity?.nativeTraffic:null;
-    if(source!==this.nativeTrafficOwner){this.nativeTrafficRenderer?.clear();this.nativePedestrianRenderer?.clear();this.nativeTrafficOwner=source;this.nativeTrafficError=null;this.nativePedestrianError=null;this.dirty=true;}
-    this.updateNativeCars(source?.carScene?.()??null);
+    if(source!==this.nativeTrafficOwner){this.clearNativeCars();for(const entry of this.nativeTrafficRenderers.values())entry.error=null;this.nativePedestrianRenderer?.clear();this.nativeTrafficOwner=source;this.nativeTrafficError=null;this.nativePedestrianError=null;this.dirty=true;}
+    if(typeof source?.carScenes==='function')this.updateNativeCarScenes(source.carScenes());
+    else this.updateNativeCars(source?.carScene?.()??null);
     this.updateNativePedestrians(source?.pedestrianScene?.()??null);
   }
   updateNativeCars(state){
-    if(state===null){if(this.nativeTrafficRenderer?.group.visible){this.nativeTrafficRenderer.clear();this.nativeTrafficRenderer.group.visible=false;this.dirty=true;}return;}
-    if(!Array.isArray(state.visibleIds))throw Error('Native traffic world must supply its owned car scene');
-    if(!this.nativeTrafficRenderer){
-      if(!state.visibleIds.length)return;
-      if(!this.nativeTrafficLoad&&!this.nativeTrafficError){
-        this.nativeTrafficLoad=import('./vehicle-renderer.js').then(({OriginalCarRenderer})=>OriginalCarRenderer.load({assetUrl,onChange:()=>{this.dirty=true;this.renderer.shadowMap.needsUpdate=true;}})).then(renderer=>{this.nativeTrafficRenderer=renderer;this.scene.add(renderer.group);renderer.group.visible=false;this.dirty=true;}).catch(error=>{this.nativeTrafficError=error;console.error('Original traffic renderer could not load',error);}).finally(()=>{this.nativeTrafficLoad=null;});
+    //The older single-scene API explicitly describes the ordinary worker car.
+    this.updateNativeCarScenes(state===null?[]:[{...state,appearanceKey:state.appearanceKey??'40e0c600:66b91bdf'}]);
+  }
+  clearNativeCars(){
+    for(const {renderer}of this.nativeTrafficRenderers.values())if(renderer){renderer.clear();renderer.group.visible=false;}
+  }
+  updateNativeCarScenes(states){
+    if(!Array.isArray(states)||states.length>32)throw Error('Native traffic world must supply its owned appearance scenes');
+    const active=new Set();
+    for(const state of states){
+      if(typeof state?.appearanceKey!=='string'||!Array.isArray(state.visibleIds)||!Number.isInteger(state.entryIndex)||state.entryIndex<0)throw Error('Exact native appearance identity and entry scene required');
+      const key=state.appearanceKey+'#'+state.entryIndex;if(active.has(key))throw Error('Duplicate native appearance/entry scene');active.add(key);
+      let entry=this.nativeTrafficRenderers.get(key);
+      if(!entry){entry={renderer:null,loading:null,error:null};this.nativeTrafficRenderers.set(key,entry);}
+      if(!state.visibleIds.length){if(entry.renderer?.group.visible){entry.renderer.clear();entry.renderer.group.visible=false;this.dirty=true;}continue;}
+      if(!entry.renderer){
+        if(!entry.loading&&!entry.error){
+          entry.loading=import('./vehicle-renderer.js').then(({OriginalCarRenderer})=>OriginalCarRenderer.load({appearanceKey:state.appearanceKey,assetUrl,onChange:()=>{this.dirty=true;this.renderer.shadowMap.needsUpdate=true;}})).then(renderer=>{
+            entry.renderer=renderer;this.scene.add(renderer.group);renderer.group.visible=false;
+            if(state.appearanceKey==='40e0c600:66b91bdf')this.nativeTrafficRenderer=renderer;
+            this.dirty=true;
+          }).catch(error=>{entry.error=error;this.nativeTrafficError=error;console.error('Original traffic appearance could not load',state.appearanceKey,error);}).finally(()=>{entry.loading=null;});
+        }
+        continue;
       }
-      return;
+      entry.renderer.group.visible=true;
+      //Only already-owned source records enter these original appearance
+      //consumers. No common entry is rewritten to stand in for another model.
+      if(entry.renderer.update(state,this.camera.position)){this.dirty=true;this.renderer.shadowMap.needsUpdate=true;}
     }
-    this.nativeTrafficRenderer.group.visible=true;
-    // Scene output comes from the simulation owner. Rendering never creates
-    // trips, seeds workers, advances a separate clock or fabricates vehicles.
-    this.nativeTrafficRenderer.update(state,this.camera.position);
+    for(const[key,entry]of this.nativeTrafficRenderers)if(!active.has(key)&&entry.renderer?.group.visible){entry.renderer.clear();entry.renderer.group.visible=false;this.dirty=true;}
   }
   updateNativePedestrians(state){
     if(state!==null&&!Array.isArray(state.outputs))throw Error('Owned native pedestrian scene outputs required');

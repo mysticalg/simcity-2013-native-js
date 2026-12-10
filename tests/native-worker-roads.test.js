@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {nativeWorkerRoadRegistry,nativeWorkerRoadGraph} from '../src/native-worker-roads.js';
+import {nativeWorkerRoadRegistry,nativeWorkerRoadGraph,nativeWorkerRoadMovement} from '../src/native-worker-roads.js';
+import {nativeCompactAndSortCarQueues,nativePrepareCarRoadPrefix} from '../src/car-world-prefix.js';
+import {nativeVehicleCommitRoadPoses} from '../src/vehicle-pose-commit.js';
+import {nativeGraphPathCurve} from '../src/graph-construction.js';
 import {nativeGraphConnectedPaths} from '../src/graph-path-ring.js';
 import {nativeRouteContextConstruct,nativeRouteContextConfigure} from '../src/route-context-setup.js';
 import {nativeRouteContextResizeTables} from '../src/route-context-tables.js';
@@ -36,4 +39,47 @@ test('unknown, overlapping and degenerate roads cannot quietly become default-ki
  assert.throws(()=>build([roads[0],{...roads[0],id:85}]),/merge ownership/);
  assert.throws(()=>build([{...roads[0],b:roads[0].a}]),/Degenerate/);
  assert.throws(()=>build([{...roads[0],id:71},roads[0]]),/unique/);
+});
+
+test('actual city path storage supplies parallel secondary rows and consumes explicit pose inputs through source queue preparation and pose commit',()=>{
+ const registration=nativeWorkerRoadRegistry(logical,pathProperties);
+ const world=nativeWorkerRoadGraph([roads[0]],registration,traffic,()=>7);
+ assert.equal(world.secondary.length,world.primary.length);
+ assert.deepEqual(world.secondary[0],{queues:[[],[]],pendingPaths:[[],[]]});
+ const configuration={handlerIdentity:0x54abdf8c,leftHandTraffic:false,stoppedTimeLimit:10,orientationReference:[0,0,1],verticalFallback:[1,0,0]};
+ const movement=nativeWorkerRoadMovement(world,configuration);
+ assert.equal(movement.roadGraph,world.graph);assert.equal(movement.primary,world.primary);assert.equal(movement.secondary,world.secondary);
+ assert.equal(movement.roadStyles,world.styles);assert.equal(movement.pathProfiles,world.profiles);
+ assert.deepEqual(world.primary[0].pose.controls,nativeGraphPathCurve(world.graph,0));
+ assert.equal(world.primary[0].pose.laneWidth,4.5);assert.equal(world.primary[0].pose.laneOffset,.5);
+ const privateState={sourceStates:new Map()};
+ nativeCompactAndSortCarQueues(movement,privateState);
+ nativePrepareCarRoadPrefix(movement,{});
+ const common={position:[0,0,0],direction:[0,0,0]},agent={flags:2,angle194:0,angle1a4:3,stoppedTime:0};
+ const record={previousParameter:0,nextParameter:.5,previousLane:0,nextLane:0,agentId:0};
+ assert.equal(nativeVehicleCommitRoadPoses({...world.primary[0].pose,direction:0,records:[record],getAgent:()=>agent,getCommon:()=>common}),true);
+ assert.deepEqual(common.position,[0,-.5,7]);assert.deepEqual(common.direction,[100,0,0]);assert.equal(record.previousParameter,.5);
+ assert.equal(Object.hasOwn(movement,'laneIntervals'),false);assert.equal(Object.hasOwn(movement,'pathWeights'),false);
+ configuration.orientationReference[0]=99;assert.deepEqual(world.primary[0].pose.orientationReference,[0,0,1]);
+});
+
+test('pose binding rejects absent protected inputs and mismatched registered handlers before altering any road',()=>{
+ const registration=nativeWorkerRoadRegistry(logical,pathProperties),world=nativeWorkerRoadGraph(roads,registration,traffic,()=>7);
+ const configuration={handlerIdentity:0x54abdf8c,leftHandTraffic:false,stoppedTimeLimit:10,orientationReference:[0,0,1],verticalFallback:[1,0,0]};
+ for(const change of [value=>delete value.orientationReference,value=>delete value.stoppedTimeLimit,value=>value.handlerIdentity=0xe7565405,value=>value.verticalFallback[1]=NaN]){
+  const value=structuredClone(configuration);change(value);assert.throws(()=>nativeWorkerRoadMovement(world,value),/explicit original pose/);
+  assert.ok(world.primary.every(road=>!Object.hasOwn(road,'pose')));
+ }
+});
+
+test('the actual node manager supplies no-node lane bounds and the original vehicle distance during movement binding',()=>{
+ const registration=nativeWorkerRoadRegistry(logical,pathProperties),world=nativeWorkerRoadGraph([roads[0]],registration,traffic,()=>7);
+ const configuration={handlerIdentity:0x54abdf8c,leftHandTraffic:false,stoppedTimeLimit:10,orientationReference:[0,0,1],verticalFallback:[1,0,0],routeGeometry:{graph:world.graph,nodes:new Map()}};
+ const movement=nativeWorkerRoadMovement(world,configuration);
+ assert.equal(movement.distance2a4,3);
+ assert.deepEqual(movement.laneIntervals,[{minimum:[0,0,0,0],maximum:[1,1,1,1]}]);
+ const pose=world.primary[0].pose;
+ configuration.routeGeometry.nodes.set(world.graph.paths[0].nodes[0],{});
+ assert.throws(()=>nativeWorkerRoadMovement(world,configuration),/boundary projection/);
+ assert.equal(world.primary[0].pose,pose);
 });

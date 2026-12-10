@@ -1,0 +1,103 @@
+{
+  "format": 1,
+  "sourceReceiptSha256": "8f98b13a14819f9108526c901e6bb2cac5864d6942b91ebad9b70213ba74333f",
+  "sourceExecutableSha256": "4e5f136a7bf58a52c4b97ed9c9a615a118d4a696e13aa8caa6a0a51fd4516d35",
+  "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+  "capturedUTC": "2026-12-07T18:15:07.271969+00:00",
+  "pid": 41784,
+  "fields": {
+    "pedestrianInitialMotionRanges": {
+      "sourceAddress": "00e01270",
+      "bytes": "cdcccc3dcdcc4c3e0000003f3333b33f",
+      "type": "Float32",
+      "purpose": "00736980/00736cd0/0073e380 ordinary timing and speed ranges"
+    },
+    "pedestrianMotionResponse": {
+      "sourceAddress": "00e01284",
+      "bytes": "0000a041",
+      "type": "Float32",
+      "purpose": "0073e380 ordinary motion response"
+    },
+    "pedestrianNeighborBoundaryFactors": {
+      "sourceAddress": "00e012b4",
+      "bytes": "0000803f0000c0400000f04100002042",
+      "type": "Float32",
+      "purpose": "00746e10/00741250/007416f0 neighbor and boundary force constants"
+    },
+    "pedestrianClearanceInterval": {
+      "sourceAddress": "00e013b8",
+      "bytes": "0000803ecdcccc3d",
+      "type": "Float32",
+      "purpose": "00741250/007416f0 ordinary clearance and minimum interval"
+    },
+    "pedestrianMaxNeighbors": {
+      "sourceAddress": "00e013c0",
+      "bytes": "08000000",
+      "type": "Int32",
+      "purpose": "00741250 Int32 maximum neighbor count"
+    },
+    "pedestrianSearchWindow": {
+      "sourceAddress": "00fe61b4",
+      "bytes": "04000000",
+      "type": "Int32",
+      "purpose": "007416f0 Int32 search window"
+    },
+    "pedestrianLaneAvoidanceScale": {
+      "sourceAddress": "00e01610",
+      "bytes": "cdcccc3d",
+      "type": "Float32",
+      "purpose": "00746e10 ordinary lane avoidance scale"
+    }
+  },
+  "values": {
+    "pedestrianInitialMotionRanges": [
+      0.10000000149011612,
+      0.20000000298023224,
+      0.5,
+      1.399999976158142
+    ],
+    "pedestrianMotionResponse": [
+      20.0
+    ],
+    "pedestrianNeighborBoundaryFactors": [
+      1.0,
+      6.0,
+      30.0,
+      40.0
+    ],
+    "pedestrianClearanceInterval": [
+      0.25,
+      0.10000000149011612
+    ],
+    "pedestrianMaxNeighbors": [
+      8
+    ],
+    "pedestrianSearchWindow": [
+      4
+    ],
+    "pedestrianLaneAvoidanceScale": [
+      0.10000000149011612
+    ]
+  },
+  "ordinaryTuning": {
+    "changeTimingRange": [
+      0.10000000149011612,
+      0.20000000298023224
+    ],
+    "speedRange": [
+      0.5,
+      1.399999976158142
+    ],
+    "responseTime": 20.0,
+    "neighborGain": 1.0,
+    "neighborRadius": 6.0,
+    "neighborInnerGain": 30.0,
+    "boundaryGain": 40.0,
+    "clearance": 0.25,
+    "minimumInterval": 0.10000000149011612,
+    "maxNeighbors": 8,
+    "searchWindow": 4,
+    "laneAvoidanceScale": 0.10000000149011612
+  },
+  "scope": "Seven exact ranges(56bytes) of ordinary walker default profile timing/speed and shared neighbor/boundary force tuning. Alternate subtype/mode tables are not claimed."
+}

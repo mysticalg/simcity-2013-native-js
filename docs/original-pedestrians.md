@@ -94,10 +94,52 @@ logical count. It does not invent a congestion formula, resize storage or fill
 absent paths. Sixty-four complete original executions cover empty, unrolled,
 remainder and untouched-tail behavior.
 
-The worker journey still requires the walker's real derived actor and motion
-owners. `0083ffd0/0089ec70` are genuinely shared common startup (both handlers use
+`0083ffd0/0089ec70` are genuinely shared common startup (both handlers use
 the same false age predicate), while pedestrian `+88` calls `00742ef0`, ensures
 its own actor-table record, then calls common actor-attribute initialization
 `0083c760`. Walker frame `0074eea0` dispatches separate private/public movement
 kernels. Neither a car motion adapter nor an authored test route is used as
 production pedestrian behavior.
+
+The derived actor payload/startup is now in `pedestrian-actor-state.js`:
+`737560` constructor, `73b4a0` reset and `742ef0` preparation. The shared
+`83c760` attribute initializer reaches the actual walker reset virtual. Its
+128 complete original constructor/reset comparisons preserve unwritten fields,
+including the indeterminate curve bytes in the native reset's stack temporary.
+Runtime inputs come from the exact 28-byte targeted actor receipt and 32-byte
+targeted width/pose receipt, admitted by `recover_pedestrian_runtime.py` into
+`assets/traffic/pedestrian-runtime.json` and `pedestrian-runtime.js`. Both
+receipt hashes, UTC times and PIDs are retained. No constructor constants are
+borrowed from a different handler because their captured values happen to match.
+
+`pedestrian-scene-frame.js` implements the actual walker `+124` owner `73da40`
+for an existing actor and non-null appearance frame, matching 320 complete
+original executions. It shares the original assignment/basis/rotation math
+with cars, then applies the walker's distinct actor `+64` scaling before world
+translation. The common `83c260` appearance-list traversal uses this walker
+frame callback. Missing actors, null appearance fallback and the special
+`40000000` notification path remain explicit unsupported boundaries.
+
+`pedestrian-velocity.js` and `pedestrian-steering.js` match 512 complete original
+executions each of `73d280` and `73a430`, including SSE stores, minimum delta,
+direction-dependent force caps and special flags. They consume the actual
+upstream steering forces; they do not manufacture a destination direction.
+`pedestrian-curve.js` matches 512 complete `737ef0` evaluations, preserving its
+own point/derivative accumulation order and endpoint extrapolation rather than
+substituting an existing road sampler with different Float rounding.
+
+`pedestrian-path-dimensions.js` translates `73f9e0`, `73ac30`, `73fb50` and
+`73fc40`: actual public/private style registration, the private canonical
+`ownerType` cache, authored offsets, finalized road-width fallbacks and the
+captured lateral span. Width/offset behavior matches 384 complete native cases.
+The style identity must share the city's persisted 154-kind road mapping.
+`pedestrian-queue-pose.js` matches 384 complete `741e40` executions, including
+the actual cubic, tangent fallback, stop-target heading, private unit frame and
+previous-cursor commit. Width/offset and unit resolution are explicit source
+interfaces in that comparison. It updates existing common/queue state only.
+
+These validated consumers do not yet establish a live-city walker journey.
+The remaining connection is the real waiting/admission, route-force and
+path-transition/arrival sequence, followed by a production `pedestrianScene()`
+producer over its genuinely registered appearance lists. No test actor,
+authored preview path or decorative crowd is admitted as a city worker.

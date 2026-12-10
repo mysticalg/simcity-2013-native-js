@@ -1,5 +1,5 @@
-import {ResourceBins} from './bin-rules.js';
-import {runUnitRuleChain,countUnitRule} from './unit-rules.js';
+import {ResourceBins,countBinRule} from './bin-rules.js';
+import {runUnitRuleChain,countUnitRule,specializeUnitRule} from './unit-rules.js';
 import {dispatchNativeCreationEvents} from './native-unit-event-dispatch.js';
 import {resolveNativeUnitPropertyView} from './unit-property-views.js';
 const word=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff;
@@ -64,6 +64,32 @@ export function nativeFreshResidenceEligibility(city,lotId,definition,services){
  return nativeResidentialPlacementEligibility({...city,nativeUnits:previewUnits},lotId,definition,services);
 }
 
+//005d4bd0 core+6c checks only the entry's slot0 GLOBAL operands before
+// allocating a Unit. Its requested count is max(1, original minApply).
+export function nativeResidentialDefinitionEligibility(city,lotId,definition){
+ const record=city.nativeUnits?.lots.get(lotId),profile=definition.assets?.[record?.asset];if(!profile||!city.nativeGlobals?.bins)throw Error('Original residential definition and owned globals required');
+ const context={...profile,completeFloatProperties:true,completeKeyProperties:true,completeIntProperties:true,local:record.root.local,global:city.nativeGlobals.bins,boundTransaction:null};
+ for(const row of profile.canCreateRegistrations){const source=definition.rules[row.rule];if(!source)throw Error('Missing original definition eligibility rule');const rule=specializeUnitRule(source,context);if(!rule.scopes.global.length)continue;const result=countBinRule({operations:rule.scopes.global,minApply:0,maxApply:0},context.global);if(result.count<Math.max(1,rule.minApply))return{ok:false,rule:rule.id,...result};}
+ return{ok:true};
+}
+
+//005ea910 ordinary setup: definition-global gate, fresh allocation/FillProps
+// stamps, then initialized slot0 eligibility. The alternate08635e16 branch
+// and actual rejected-Unit reset remain explicit original owners.
+export function placeFreshNativeResidence(city,lotId,definition,construction,services){
+ const owner=city.nativeUnits,record=owner?.lots.get(lotId),profile=construction?.assets?.[record?.asset],pool=owner?.pool;
+ if(services?.fresh!==true||!pool||record?.nodes.length!==1||record.root.runtime!==undefined||record.root.localFlags!==undefined||!profile||!Object.hasOwn(profile,'alternativeCreationProperty')||typeof services.resetRejectedUnit!=='function'||!word(services.creationTick))throw Error('Original ordinary residential setup/cleanup owners required');
+ if(owner.observerBusy)return{ok:false,result:-1};
+ const global=nativeResidentialDefinitionEligibility(city,lotId,definition);if(!global.ok)return{ok:false,result:-1,eligibility:global};
+ if(profile.alternativeCreationProperty!==null)throw Error('Original alternate residential creation branch is not bound');
+ const before=pool.snapshot(),slot=pool.allocate(),reference=pool.finishSetup(slot),supplied={...services,reference,currentStamp:slot=>pool.stamp574(slot)};
+ try{
+  const eligibility=nativeFreshResidenceEligibility(city,lotId,definition,supplied);
+  if(!eligibility.ok){pool.release(slot,()=>services.resetRejectedUnit(reference,record));return{ok:false,result:-3,eligibility};}
+  return createFreshNativeResidence(city,lotId,definition,supplied);
+ }catch(error){if(record.root.runtime===undefined){pool.stamps574=before.stamps574;pool.stamps584=before.stamps584;pool.free=before.free;}throw error;}
+}
+
 // Initialize exactly one actual freshly allocated browser Unit through the
 // original postallocation slot0/slot1 owner. A full dry run validates every
 // original rule/branch on copies before live bins/maps/flags are touched.
@@ -74,6 +100,7 @@ export function createFreshNativeResidence(city,lotId,definition,services){
  if(services?.fresh!==true||!profile||root.runtime!==undefined||root.localFlags!==undefined||!validRef(services.reference)||!word(services.creationTick)||typeof services.currentStamp!=='function'||services.currentStamp(services.reference.slot)!==services.reference.stamp)throw Error('Explicit fresh native residence, current reference and core creation tick required');
  if(city.nativeUnits.observerBusy)return{ok:false,result:-1,slots:[]};
  if(!city.nativeGlobals?.bins||!city.nativeMaps?.fields)throw Error('Owned current native global and map state required');
+ if(services.beforeCreation!==undefined&&typeof services.beforeCreation!=='function')throw Error('Original native creation observer required');
  for(const field of ['mapObservers','beforeProperties','afterProperties','propertiesChanged'])if(services[field]!==undefined&&(!Array.isArray(services[field])||services[field].some(fn=>typeof fn!=='function')))throw Error('Original native observer interface required');
  const runtime={format:1,reference:{...services.reference},creationTick:services.creationTick,phase:'creating',propertySelector:0};
  const previewRoot={...root,local:cloneBins(root.local),localFlags:flags(profile),runtime:structuredClone(runtime)},previewRecord={...record,root:previewRoot};
@@ -83,6 +110,7 @@ export function createFreshNativeResidence(city,lotId,definition,services){
  const previewServices={...services,emitEvent:()=>{},dispatchSoundEvent:services.dispatchSoundEvent===undefined?undefined:()=>{},mapObservers:[],beforeProperties:[],afterProperties:[],propertiesChanged:[]};
  const preview=dispatch(previewCity,lotId,definition,previewServices);if(!preview.ok)return preview;
  root.runtime=runtime;root.localFlags=flags(profile);
+ if(services.beforeCreation)services.beforeCreation(root,runtime);
  const result=dispatch(city,lotId,definition,services);if(result.ok)runtime.phase='created';return result;
 }
 

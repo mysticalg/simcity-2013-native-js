@@ -1,0 +1,10 @@
+import test from'node:test';import assert from'node:assert/strict';import{readFileSync}from'node:fs';
+import{nativeAdvanceOrdinaryPedestrianRecord,nativeIntegrateOrdinaryPedestrian}from'../src/pedestrian-route-integration.js';
+const fixture=JSON.parse(readFileSync('tests/fixtures/native-pedestrian-route-integration.json'));
+test('ordinary public/private cursor changes match512 whole73d130+73ad40 native executions',()=>{
+ assert.equal(fixture.cursorCases.length,512);for(const [index,row]of fixture.cursorCases.entries()){const record=structuredClone(row.record);nativeAdvanceOrdinaryPedestrianRecord(row.actor,record,0,row.direction,row.increments,row.profile);for(const key of Object.keys(row.expected))assert.equal(record[key],row.expected[key],`case${index}.${key}`);assert.equal(record.agentId,row.record.agentId);}
+});
+test('ordinary route integration matches512 whole74cc90 native executions including overrun, invalidation and cursor reconstruction',()=>{
+ assert.equal(fixture.integrationCases.length,512);for(const [index,row]of fixture.integrationCases.entries()){const actor=structuredClone(row.actor),record=structuredClone(row.record),calls=[],remaining=nativeIntegrateOrdinaryPedestrian(actor,record,0,row.direction,row.delta,{length:row.length,width:row.width,profile:row.profile,boundary:(current,path,direction)=>{assert.equal(current,record);assert.equal(path,0);assert.equal(direction,row.direction);calls.push(['boundary',['previousParameter','nextParameter','previousLane','nextLane'].map(key=>record[key])]);if(row.removed)record.agentId=-1;return row.handled;},publicOverrun:dt=>calls.push(['publicOverrun',dt]),commitPublicPose:dt=>calls.push(['commitPublicPose',dt])});
+ assert.equal(remaining,row.expected.remaining,`case${index}.remaining`);assert.equal(actor.field12c,row.expected.field12c,`case${index}.flag`);assert.equal(record.agentId,row.expected.agentId);for(const key of Object.keys(row.expected.record))assert.equal(record[key],row.expected.record[key],`case${index}.${key}`);assert.deepEqual(calls,row.calls,`case${index}.calls`);}
+});

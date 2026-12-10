@@ -2,7 +2,7 @@
 
 `City.nativeGlobals` now owns the original shared resource bins used by the
 recovered residential creation, move-in intake, worker registration, departure
-and arrival records. The dependency catalogue explicitly selects 123 resources
+and arrival records. The dependency catalogue explicitly selects 157 resources
 from those records and their actual property-key substitutions. Every resource
 has an unambiguous original declaration and a recorded initial amount at each
 of the ten bundled city sites. Browser terrain loading and server city creation
@@ -24,7 +24,7 @@ save. This does not reset, migrate or seed its residents or jobs.
 
 The actual browser/shared-server check in
 `work/native-city-globals-browser-verification.json` creates an isolated city
-using an in-memory server, checks its 123 owned bins, saves a tax command through
+using an in-memory server, checks its 157 owned bins, saves a tax command through
 the normal command endpoint and reloads the browser. The same native state
 survives both server replay and reload with no external requests or user-city
 changes. The focused tests additionally execute an actual original residential

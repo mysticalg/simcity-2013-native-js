@@ -29,7 +29,7 @@ def recover(game,repository,output):
   if active and active['type']==1:
    active_byte=active['value'][0]if active['flags']&0x30 else active['value']
    if not isinstance(active_byte,(int,bool))or not 0<=active_byte<=255:raise ValueError('Invalid native active byte')
-  assets[asset]=dict(bindings=rows,periodic=periodic,totalBindingCount=binding_offset,totalPeriodicCount=periodic_offset,initialActiveByte=int(active_byte),initialInactiveByte=0,activeProperty=active)
+  assets[asset]=dict(bindings=rows,periodic=periodic,totalBindingCount=binding_offset,totalPeriodicCount=periodic_offset,initialActiveByte=int(active_byte),initialInactiveByte=0,activeProperty=active,alternativeCreationProperty=typed_cache[(0xb1b104,0x40e0c000,int(profile['unit'],16))].get('08635e16'))
   ref=unit['08e17ed7'];base=flat(ref[2],ref[0]);graphics[f'{ref[2]:08x}:{ref[0]:08x}']=dict(instance=ref[0],group=ref[2],properties=base)
   for target in base.get('0ca5cf4a',[]):
    group=target[2]or ref[2];identity=target[0]

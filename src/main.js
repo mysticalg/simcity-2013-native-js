@@ -132,6 +132,7 @@ async function refreshCity() {
         drawingRules: view.drawingRules,
         unitControls: city.unitControlRules,
         nativeUnitDefinitions:city.nativeUnitDefinitions,
+        nativeRegionalDefinitions:city.nativeRegionalDefinitions,
         nativeGlobalDefinitions:city.nativeGlobalDefinitions,
         nativeGlobalBootstrap:layout.nativeGlobalBootstrap,
         nativeMapDefinitions:city.nativeMapDefinitions,
@@ -1540,8 +1541,8 @@ function frame(now) {
 }
 (async () => {
   try {
-    const [catalog, economyRules, definitions, clock, unitControls,menus,secondary,resources,globalDeclarations,globalSelection,nativeMapDefinitions] = await Promise.all(
-      ["catalog.json", "rules/economy.json", "regions/catalog.json", "rules/clock.json", "rules/unit-controls.json","ui/native-menus/catalog.json","rules/secondary-units.json","rules/resource-init.json","rules/global-bins.json","rules/city-global-resources.json","rules/residential-maps.json"].map(
+    const [catalog, economyRules, definitions, clock, unitControls,menus,secondary,resources,globalDeclarations,globalSelection,nativeMapDefinitions,nativeRegionalDefinitions] = await Promise.all(
+      ["catalog.json", "rules/economy.json", "regions/catalog.json", "rules/clock.json", "rules/unit-controls.json","ui/native-menus/catalog.json","rules/secondary-units.json","rules/resource-init.json","rules/global-bins.json","rules/city-global-resources.json","rules/residential-maps.json","rules/regional-population.json"].map(
         async (path) => {
           const response = await fetch(assetUrl(`./assets/${path}`));
           if (!response.ok)
@@ -1554,7 +1555,7 @@ function frame(now) {
     );
     nativeMenus=menus;
     regionDefinitions = definitions;
-    city = new City(catalog, economyRules, {clock,unitControls,nativeUnitDefinitions:{secondary,resources},nativeGlobalDefinitions:{declarations:globalDeclarations,selected:globalSelection},nativeMapDefinitions});
+    city = new City(catalog, economyRules, {clock,unitControls,nativeUnitDefinitions:{secondary,resources},nativeRegionalDefinitions,nativeGlobalDefinitions:{declarations:globalDeclarations,selected:globalSelection},nativeMapDefinitions});
     city.developmentPolicy=1;city.maintenancePolicy=1;
     for(const category of civicCategoryChoices){const option=document.createElement('option');option.value=category;option.textContent=category;$('building-category').append(option);}
     populateCivicInventory();

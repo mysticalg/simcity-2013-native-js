@@ -2,15 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import * as THREE from 'three';
-import {OriginalCarRenderer,nativeCarRenderPredicate} from '../src/vehicle-renderer.js';
+import {OriginalCarRenderer,nativeCarRenderPredicate,nativeCarAppearanceAssetPaths} from '../src/vehicle-renderer.js';
 import {nativeSceneVisualRandomWord} from '../src/scene-visual-random.js';
 function sourceScene(){
  const common={sinkIndex:2,entryIndex:3,position:[0,0,0],direction:[0,1,0]},actor={flags:1,controlByte:8},visual={field0:nativeSceneVisualRandomWord({word:12345})};
  return {owner:{},entryIndex:3,visibleIds:[7],commonCount:8,getCommon:id=>{assert.equal(id,7);return common;},getVisual:id=>{assert.equal(id,7);return visual;},getActor:id=>{assert.equal(id,7);return actor;},core:{isReady:()=>true,getValue:id=>{assert.equal(id,0xfee618);return 0;}},common,actor,visual};
 }
-async function load(){
+async function load(appearanceKey=null){
  const requested=[],textures=[],assets=[];
- const renderer=await OriginalCarRenderer.load({assetUrl:path=>{requested.push(path);return path;},fetchImpl:async path=>({ok:true,json:async()=>JSON.parse(readFileSync(new URL('../'+path.slice(2),import.meta.url))),text:async()=>readFileSync(new URL('../'+path.slice(2),import.meta.url),'utf8')}),textureLoader:{loadAsync:async path=>{const texture=new THREE.Texture();texture.userData.path=path;texture.addEventListener('dispose',()=>assets.push(path));textures.push(texture);return texture;}}});
+ const renderer=await OriginalCarRenderer.load({appearanceKey,assetUrl:path=>{requested.push(path);return path;},fetchImpl:async path=>({ok:true,json:async()=>JSON.parse(readFileSync(new URL('../'+path.slice(2),import.meta.url))),text:async()=>readFileSync(new URL('../'+path.slice(2),import.meta.url),'utf8')}),textureLoader:{loadAsync:async path=>{const texture=new THREE.Texture();texture.userData.path=path;texture.addEventListener('dispose',()=>assets.push(path));textures.push(texture);return texture;}}});
  return {renderer,requested,textures,assets};
 }
 test('production car loader loads all4 original models and6 textures through the supplied cache URL resolver',async()=>{
@@ -34,4 +34,19 @@ test('render latch survives frames but never mutates saved actor bytes, retires 
 test('native scene predicate matches1024 whole original7290a0 executions without changing motion flags',()=>{
  const fixture=JSON.parse(readFileSync(new URL('./fixtures/native-vehicle-scene-matrix.json',import.meta.url)));assert.equal(fixture.predicateCases.length,1024);
  for(const row of fixture.predicateCases){const actor={flags:row.flags,controlByte:row.controlByte};assert.equal(nativeCarRenderPredicate(actor),row.result);assert.equal(actor.controlByte,row.nextControlByte);assert.equal(actor.flags,row.flags);}
+});
+
+test('immigration keeps transport and carried-resource appearances separate, uses their own transforms and native LOD inputs',async()=>{
+ const index=JSON.parse(readFileSync(new URL('../assets/traffic/immigration/catalog.json',import.meta.url)));
+ assert.equal(index.entries.length,9);for(const key of index.entries)assert.deepEqual(nativeCarAppearanceAssetPaths(key),{assetBase:'./assets/traffic/immigration/',catalogFile:'transport-catalog.json'});
+ assert.throws(()=>nativeCarAppearanceAssetPaths('40e0c100:deadbeef'),/not admitted/);
+ const transport=await load('00b1b104:40e1c600:31ed442d'),resource=await load(index.resource);
+ try{
+  assert.equal(transport.renderer.baseAppearance.scale,Math.fround(1.2));assert.equal(resource.renderer.baseAppearance.scale,1);
+  assert.equal(transport.renderer.catalog.selection.thresholds.length,3);assert.deepEqual(resource.renderer.catalog.selection.thresholds,[]);assert.equal(resource.renderer.catalog.selection.maximumDistance,5117.626953125);
+  assert.notEqual(transport.renderer.catalog.models[0].sourceSha256,resource.renderer.catalog.models[0].sourceSha256);
+  const scene=sourceScene();transport.renderer.update(scene,[1200,0,20]);resource.renderer.update(scene,[1200,0,20]);assert.deepEqual(transport.renderer.stats.modelCounts,[0,0,0,1]);assert.deepEqual(resource.renderer.stats.modelCounts,[1,0,0,0],'no-threshold source branch actually retains native model0');
+  scene.common.position=[9,4,2];resource.renderer.update(scene,[0,0,20]);assert.deepEqual(resource.renderer.outputs[0].matrix.slice(12,15),[9,4,2]);assert.equal(resource.renderer.stats.rendered,1);
+  assert.equal(transport.requested.some(path=>path==='./assets/traffic/catalog.json'),false);assert.equal(resource.requested.some(path=>path==='./assets/traffic/catalog.json'),false);
+ }finally{transport.renderer.dispose();resource.renderer.dispose();}
 });

@@ -1,0 +1,6441 @@
+{
+  "routine": "0074eea0",
+  "sourceExecutableSha256": "4e5f136a7bf58a52c4b97ed9c9a615a118d4a696e13aa8caa6a0a51fd4516d35",
+  "sourceCodeSha256": "d187c19201972abebcaa2fa5d8e38263d7a0b0fc3b6803d646636afb14c49d39",
+  "providerBoundaries": [
+    "timer:008e7e20",
+    "OS:counter",
+    "revision:004165c0",
+    "walker-derived-phases",
+    "notify:virtual008c"
+  ],
+  "scope": "Whole original walker frame dispatch executes unchanged. Timer/revision/derived phase and notification services are recorded explicit boundaries. Protected optional phase thresholds are controlled input values, not asserted live defaults.",
+  "cases": [
+    {
+      "input": {
+        "delta": 0.0,
+        "frameSeconds": 0.0,
+        "previousWorkSeconds": 0.0,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": false,
+        "bindingA": null,
+        "bindingB": null,
+        "notificationIds": [],
+        "appendNotification": true,
+        "phaseMode228": 0
+      },
+      "expected": {
+        "events": [],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.0,
+        "mode228": 0
+      }
+    },
+    {
+      "input": {
+        "delta": 0.009999999776482582,
+        "frameSeconds": 9.999999974752427e-07,
+        "previousWorkSeconds": 0.0,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": null,
+        "bindingB": null,
+        "notificationIds": [
+          7
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            9.999999974752427e-07
+          ],
+          [
+            "00736a90",
+            0.0
+          ],
+          [
+            "00739c80",
+            0.0
+          ],
+          [
+            "00747820",
+            0.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.009999999776482582
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.009999999776482582
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.10000000149011612,
+        "frameSeconds": 0.009999999776482582,
+        "previousWorkSeconds": 0.0,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": null,
+        "bindingB": null,
+        "notificationIds": [
+          7,
+          -1
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.009999999776482582
+          ],
+          [
+            "00736a90",
+            0.0
+          ],
+          [
+            "00739c80",
+            0.0
+          ],
+          [
+            "00747820",
+            0.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.10000000149011612
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.10000000149011612
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 1.0,
+        "frameSeconds": 0.10000000149011612,
+        "previousWorkSeconds": 0.0,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": false,
+        "bindingA": null,
+        "bindingB": null,
+        "notificationIds": [
+          7,
+          -1,
+          3
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.10000000149011612
+          ],
+          [
+            "00736a90",
+            0.0
+          ],
+          [
+            "00739c80",
+            0.0
+          ],
+          [
+            "00747820",
+            0.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            1.0
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            1.0
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "notify",
+            3
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 0
+      }
+    },
+    {
+      "input": {
+        "delta": 0.0,
+        "frameSeconds": 0.0,
+        "previousWorkSeconds": 0.0010000000474974513,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": false,
+          "revision": 3,
+          "cached": 10
+        },
+        "bindingB": null,
+        "notificationIds": [],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.0010000000474974513,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.009999999776482582,
+        "frameSeconds": 9.999999974752427e-07,
+        "previousWorkSeconds": 0.0010000000474974513,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": false,
+          "revision": 3,
+          "cached": 13
+        },
+        "bindingB": null,
+        "notificationIds": [
+          7
+        ],
+        "appendNotification": true,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            9.999999974752427e-07
+          ],
+          [
+            "00739990"
+          ],
+          [
+            "00736a90",
+            0.0
+          ],
+          [
+            "00739c80",
+            0.0
+          ],
+          [
+            "00747820",
+            0.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.009999999776482582
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.009999999776482582
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.10000000149011612,
+        "frameSeconds": 0.009999999776482582,
+        "previousWorkSeconds": 0.0010000000474974513,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": false,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": false,
+          "revision": 3,
+          "cached": 0
+        },
+        "bindingB": null,
+        "notificationIds": [
+          7,
+          -1
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.009999999776482582
+          ],
+          [
+            "00739990"
+          ],
+          [
+            "00736a90",
+            0.10000000894069672
+          ],
+          [
+            "00739c80",
+            0.10000000894069672
+          ],
+          [
+            "00747820",
+            0.10000000894069672
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.10000000149011612
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.10000000149011612
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 0
+      }
+    },
+    {
+      "input": {
+        "delta": 1.0,
+        "frameSeconds": 0.10000000149011612,
+        "previousWorkSeconds": 0.0010000000474974513,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": false,
+          "revision": 3,
+          "cached": 10
+        },
+        "bindingB": null,
+        "notificationIds": [
+          7,
+          -1,
+          3
+        ],
+        "appendNotification": false,
+        "phaseMode228": 0
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.10000000149011612
+          ],
+          [
+            "00736a90",
+            0.010000000707805157
+          ],
+          [
+            "00739c80",
+            0.010000000707805157
+          ],
+          [
+            "00747820",
+            0.010000000707805157
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            1.0
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            1.0
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "notify",
+            3
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 0
+      }
+    },
+    {
+      "input": {
+        "delta": 0.0,
+        "frameSeconds": 0.0,
+        "previousWorkSeconds": 0.029999999329447746,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": null,
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": false,
+          "revision": 4,
+          "cached": 15
+        },
+        "notificationIds": [],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.029999999329447746,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.009999999776482582,
+        "frameSeconds": 9.999999974752427e-07,
+        "previousWorkSeconds": 0.029999999329447746,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": false,
+        "bindingA": null,
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": false,
+          "revision": 4,
+          "cached": 0
+        },
+        "notificationIds": [
+          7
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            9.999999974752427e-07
+          ],
+          [
+            "00739c10"
+          ],
+          [
+            "00736a90",
+            0.0
+          ],
+          [
+            "00739c80",
+            0.0
+          ],
+          [
+            "00747820",
+            0.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.009999999776482582
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.009999999776482582
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 0
+      }
+    },
+    {
+      "input": {
+        "delta": 0.10000000149011612,
+        "frameSeconds": 0.009999999776482582,
+        "previousWorkSeconds": 0.029999999329447746,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": null,
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": false,
+          "revision": 4,
+          "cached": 11
+        },
+        "notificationIds": [
+          7,
+          -1
+        ],
+        "appendNotification": true,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.009999999776482582
+          ],
+          [
+            "00736a90",
+            1.0
+          ],
+          [
+            "00739c80",
+            1.0
+          ],
+          [
+            "007444a0"
+          ],
+          [
+            "00747820",
+            1.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.10000000149011612
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.10000000149011612
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 1.0,
+        "frameSeconds": 0.10000000149011612,
+        "previousWorkSeconds": 0.029999999329447746,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": null,
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": false,
+          "revision": 4,
+          "cached": 15
+        },
+        "notificationIds": [
+          7,
+          -1,
+          3
+        ],
+        "appendNotification": false,
+        "phaseMode228": 3
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.10000000149011612
+          ],
+          [
+            "00739c10"
+          ],
+          [
+            "00736a90",
+            0.29999998211860657
+          ],
+          [
+            "00739c80",
+            0.29999998211860657
+          ],
+          [
+            "007444a0"
+          ],
+          [
+            "00747820",
+            0.29999998211860657
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            1.0
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            1.0
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "notify",
+            3
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 3
+      }
+    },
+    {
+      "input": {
+        "delta": 0.0,
+        "frameSeconds": 0.0,
+        "previousWorkSeconds": 0.5,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": false,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": false,
+          "revision": 3,
+          "cached": 0
+        },
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": false,
+          "revision": 4,
+          "cached": 0
+        },
+        "notificationIds": [],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.5,
+        "mode228": 0
+      }
+    },
+    {
+      "input": {
+        "delta": 0.009999999776482582,
+        "frameSeconds": 9.999999974752427e-07,
+        "previousWorkSeconds": 0.5,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": false,
+          "revision": 3,
+          "cached": 10
+        },
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": false,
+          "revision": 4,
+          "cached": 11
+        },
+        "notificationIds": [
+          7
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            9.999999974752427e-07
+          ],
+          [
+            "00736a90",
+            0.0
+          ],
+          [
+            "00739c80",
+            0.0
+          ],
+          [
+            "00747820",
+            0.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.009999999776482582
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.009999999776482582
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.10000000149011612,
+        "frameSeconds": 0.009999999776482582,
+        "previousWorkSeconds": 0.5,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": false,
+          "revision": 3,
+          "cached": 13
+        },
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": false,
+          "revision": 4,
+          "cached": 15
+        },
+        "notificationIds": [
+          7,
+          -1
+        ],
+        "appendNotification": false,
+        "phaseMode228": 0
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.009999999776482582
+          ],
+          [
+            "00739990"
+          ],
+          [
+            "00739c10"
+          ],
+          [
+            "00736a90",
+            1.0
+          ],
+          [
+            "00739c80",
+            1.0
+          ],
+          [
+            "00747820",
+            1.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.10000000149011612
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.10000000149011612
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 0
+      }
+    },
+    {
+      "input": {
+        "delta": 1.0,
+        "frameSeconds": 0.10000000149011612,
+        "previousWorkSeconds": 0.5,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": false,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": false,
+          "revision": 3,
+          "cached": 0
+        },
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": false,
+          "revision": 4,
+          "cached": 0
+        },
+        "notificationIds": [
+          7,
+          -1,
+          3
+        ],
+        "appendNotification": true,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.10000000149011612
+          ],
+          [
+            "00739990"
+          ],
+          [
+            "00739c10"
+          ],
+          [
+            "00736a90",
+            1.0
+          ],
+          [
+            "00739c80",
+            1.0
+          ],
+          [
+            "00747820",
+            1.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            1.0
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            1.0
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "notify",
+            3
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 0
+      }
+    },
+    {
+      "input": {
+        "delta": 0.0,
+        "frameSeconds": 0.0,
+        "previousWorkSeconds": 0.0,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": null,
+        "bindingB": null,
+        "notificationIds": [],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.0,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.009999999776482582,
+        "frameSeconds": 9.999999974752427e-07,
+        "previousWorkSeconds": 0.0,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": null,
+        "bindingB": null,
+        "notificationIds": [
+          7
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            9.999999974752427e-07
+          ],
+          [
+            "00736a90",
+            0.0
+          ],
+          [
+            "00739c80",
+            0.0
+          ],
+          [
+            "00747820",
+            0.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.009999999776482582
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.009999999776482582
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.10000000149011612,
+        "frameSeconds": 0.009999999776482582,
+        "previousWorkSeconds": 0.0,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": false,
+        "bindingA": null,
+        "bindingB": null,
+        "notificationIds": [
+          7,
+          -1
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.009999999776482582
+          ],
+          [
+            "00736a90",
+            0.0
+          ],
+          [
+            "00739c80",
+            0.0
+          ],
+          [
+            "00747820",
+            0.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.10000000149011612
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.10000000149011612
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 0
+      }
+    },
+    {
+      "input": {
+        "delta": 1.0,
+        "frameSeconds": 0.10000000149011612,
+        "previousWorkSeconds": 0.0,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": null,
+        "bindingB": null,
+        "notificationIds": [
+          7,
+          -1,
+          3
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.10000000149011612
+          ],
+          [
+            "00736a90",
+            0.0
+          ],
+          [
+            "00739c80",
+            0.0
+          ],
+          [
+            "00747820",
+            0.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            1.0
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            1.0
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "notify",
+            3
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.0,
+        "frameSeconds": 0.0,
+        "previousWorkSeconds": 0.0010000000474974513,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": true,
+          "revision": 3,
+          "cached": 13
+        },
+        "bindingB": null,
+        "notificationIds": [],
+        "appendNotification": true,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.0010000000474974513,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.009999999776482582,
+        "frameSeconds": 9.999999974752427e-07,
+        "previousWorkSeconds": 0.0010000000474974513,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": false,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": true,
+          "revision": 3,
+          "cached": 0
+        },
+        "bindingB": null,
+        "notificationIds": [
+          7
+        ],
+        "appendNotification": false,
+        "phaseMode228": 0
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            9.999999974752427e-07
+          ],
+          [
+            "revision",
+            0
+          ],
+          [
+            "00739990"
+          ],
+          [
+            "00736a90",
+            0.0
+          ],
+          [
+            "00739c80",
+            0.0
+          ],
+          [
+            "00747820",
+            0.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.009999999776482582
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.009999999776482582
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 0
+      }
+    },
+    {
+      "input": {
+        "delta": 0.10000000149011612,
+        "frameSeconds": 0.009999999776482582,
+        "previousWorkSeconds": 0.0010000000474974513,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": true,
+          "revision": 3,
+          "cached": 10
+        },
+        "bindingB": null,
+        "notificationIds": [
+          7,
+          -1
+        ],
+        "appendNotification": false,
+        "phaseMode228": 3
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.009999999776482582
+          ],
+          [
+            "revision",
+            0
+          ],
+          [
+            "00739990"
+          ],
+          [
+            "00736a90",
+            0.10000000894069672
+          ],
+          [
+            "00739c80",
+            0.10000000894069672
+          ],
+          [
+            "00747820",
+            0.10000000894069672
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.10000000149011612
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.10000000149011612
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 3
+      }
+    },
+    {
+      "input": {
+        "delta": 1.0,
+        "frameSeconds": 0.10000000149011612,
+        "previousWorkSeconds": 0.0010000000474974513,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": true,
+          "revision": 3,
+          "cached": 13
+        },
+        "bindingB": null,
+        "notificationIds": [
+          7,
+          -1,
+          3
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.10000000149011612
+          ],
+          [
+            "revision",
+            0
+          ],
+          [
+            "00736a90",
+            0.010000000707805157
+          ],
+          [
+            "00739c80",
+            0.010000000707805157
+          ],
+          [
+            "00747820",
+            0.010000000707805157
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            1.0
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            1.0
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "notify",
+            3
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.0,
+        "frameSeconds": 0.0,
+        "previousWorkSeconds": 0.029999999329447746,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": false,
+        "bindingA": null,
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": false,
+          "revision": 4,
+          "cached": 0
+        },
+        "notificationIds": [],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.029999999329447746,
+        "mode228": 0
+      }
+    },
+    {
+      "input": {
+        "delta": 0.009999999776482582,
+        "frameSeconds": 9.999999974752427e-07,
+        "previousWorkSeconds": 0.029999999329447746,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": null,
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": false,
+          "revision": 4,
+          "cached": 11
+        },
+        "notificationIds": [
+          7
+        ],
+        "appendNotification": true,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            9.999999974752427e-07
+          ],
+          [
+            "00736a90",
+            0.0
+          ],
+          [
+            "00739c80",
+            0.0
+          ],
+          [
+            "00747820",
+            0.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.009999999776482582
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.009999999776482582
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.10000000149011612,
+        "frameSeconds": 0.009999999776482582,
+        "previousWorkSeconds": 0.029999999329447746,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": null,
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": false,
+          "revision": 4,
+          "cached": 15
+        },
+        "notificationIds": [
+          7,
+          -1
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.009999999776482582
+          ],
+          [
+            "00739c10"
+          ],
+          [
+            "00736a90",
+            1.0
+          ],
+          [
+            "00739c80",
+            1.0
+          ],
+          [
+            "007444a0"
+          ],
+          [
+            "00747820",
+            1.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.10000000149011612
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.10000000149011612
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 1.0,
+        "frameSeconds": 0.10000000149011612,
+        "previousWorkSeconds": 0.029999999329447746,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": false,
+        "bindingA": null,
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": false,
+          "revision": 4,
+          "cached": 0
+        },
+        "notificationIds": [
+          7,
+          -1,
+          3
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.10000000149011612
+          ],
+          [
+            "00739c10"
+          ],
+          [
+            "00736a90",
+            0.29999998211860657
+          ],
+          [
+            "00739c80",
+            0.29999998211860657
+          ],
+          [
+            "00747820",
+            0.29999998211860657
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            1.0
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            1.0
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "notify",
+            3
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 0
+      }
+    },
+    {
+      "input": {
+        "delta": 0.0,
+        "frameSeconds": 0.0,
+        "previousWorkSeconds": 0.5,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": true,
+          "revision": 3,
+          "cached": 10
+        },
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": false,
+          "revision": 4,
+          "cached": 11
+        },
+        "notificationIds": [],
+        "appendNotification": false,
+        "phaseMode228": 0
+      },
+      "expected": {
+        "events": [],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.5,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.009999999776482582,
+        "frameSeconds": 9.999999974752427e-07,
+        "previousWorkSeconds": 0.5,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": true,
+          "revision": 3,
+          "cached": 13
+        },
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": false,
+          "revision": 4,
+          "cached": 15
+        },
+        "notificationIds": [
+          7
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            9.999999974752427e-07
+          ],
+          [
+            "revision",
+            0
+          ],
+          [
+            "00739c10"
+          ],
+          [
+            "00736a90",
+            0.0
+          ],
+          [
+            "00739c80",
+            0.0
+          ],
+          [
+            "00747820",
+            0.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.009999999776482582
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.009999999776482582
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.10000000149011612,
+        "frameSeconds": 0.009999999776482582,
+        "previousWorkSeconds": 0.5,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": false,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": true,
+          "revision": 3,
+          "cached": 0
+        },
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": false,
+          "revision": 4,
+          "cached": 0
+        },
+        "notificationIds": [
+          7,
+          -1
+        ],
+        "appendNotification": true,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.009999999776482582
+          ],
+          [
+            "revision",
+            0
+          ],
+          [
+            "00739990"
+          ],
+          [
+            "00739c10"
+          ],
+          [
+            "00736a90",
+            1.0
+          ],
+          [
+            "00739c80",
+            1.0
+          ],
+          [
+            "00747820",
+            1.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.10000000149011612
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.10000000149011612
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 0
+      }
+    },
+    {
+      "input": {
+        "delta": 1.0,
+        "frameSeconds": 0.10000000149011612,
+        "previousWorkSeconds": 0.5,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": true,
+          "revision": 3,
+          "cached": 10
+        },
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": false,
+          "revision": 4,
+          "cached": 11
+        },
+        "notificationIds": [
+          7,
+          -1,
+          3
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.10000000149011612
+          ],
+          [
+            "revision",
+            0
+          ],
+          [
+            "00739990"
+          ],
+          [
+            "00736a90",
+            1.0
+          ],
+          [
+            "00739c80",
+            1.0
+          ],
+          [
+            "007444a0"
+          ],
+          [
+            "00747820",
+            1.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            1.0
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            1.0
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "notify",
+            3
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.0,
+        "frameSeconds": 0.0,
+        "previousWorkSeconds": 0.0,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": null,
+        "bindingB": null,
+        "notificationIds": [],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.0,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.009999999776482582,
+        "frameSeconds": 9.999999974752427e-07,
+        "previousWorkSeconds": 0.0,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": false,
+        "bindingA": null,
+        "bindingB": null,
+        "notificationIds": [
+          7
+        ],
+        "appendNotification": false,
+        "phaseMode228": 3
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            9.999999974752427e-07
+          ],
+          [
+            "00736a90",
+            0.0
+          ],
+          [
+            "00739c80",
+            0.0
+          ],
+          [
+            "00747820",
+            0.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.009999999776482582
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.009999999776482582
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 3
+      }
+    },
+    {
+      "input": {
+        "delta": 0.10000000149011612,
+        "frameSeconds": 0.009999999776482582,
+        "previousWorkSeconds": 0.0,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": null,
+        "bindingB": null,
+        "notificationIds": [
+          7,
+          -1
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.009999999776482582
+          ],
+          [
+            "00736a90",
+            0.0
+          ],
+          [
+            "00739c80",
+            0.0
+          ],
+          [
+            "00747820",
+            0.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.10000000149011612
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.10000000149011612
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 1.0,
+        "frameSeconds": 0.10000000149011612,
+        "previousWorkSeconds": 0.0,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": null,
+        "bindingB": null,
+        "notificationIds": [
+          7,
+          -1,
+          3
+        ],
+        "appendNotification": true,
+        "phaseMode228": 0
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.10000000149011612
+          ],
+          [
+            "00736a90",
+            0.0
+          ],
+          [
+            "00739c80",
+            0.0
+          ],
+          [
+            "00747820",
+            0.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            1.0
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            1.0
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "notify",
+            3
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 0
+      }
+    },
+    {
+      "input": {
+        "delta": 0.0,
+        "frameSeconds": 0.0,
+        "previousWorkSeconds": 0.0010000000474974513,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": false,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": false,
+          "revision": 3,
+          "cached": 0
+        },
+        "bindingB": null,
+        "notificationIds": [],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.0010000000474974513,
+        "mode228": 0
+      }
+    },
+    {
+      "input": {
+        "delta": 0.009999999776482582,
+        "frameSeconds": 9.999999974752427e-07,
+        "previousWorkSeconds": 0.0010000000474974513,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": false,
+          "revision": 3,
+          "cached": 10
+        },
+        "bindingB": null,
+        "notificationIds": [
+          7
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            9.999999974752427e-07
+          ],
+          [
+            "00736a90",
+            0.0
+          ],
+          [
+            "00739c80",
+            0.0
+          ],
+          [
+            "00747820",
+            0.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.009999999776482582
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.009999999776482582
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.10000000149011612,
+        "frameSeconds": 0.009999999776482582,
+        "previousWorkSeconds": 0.0010000000474974513,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": false,
+          "revision": 3,
+          "cached": 13
+        },
+        "bindingB": null,
+        "notificationIds": [
+          7,
+          -1
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.009999999776482582
+          ],
+          [
+            "00739990"
+          ],
+          [
+            "00736a90",
+            0.10000000894069672
+          ],
+          [
+            "00739c80",
+            0.10000000894069672
+          ],
+          [
+            "00747820",
+            0.10000000894069672
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.10000000149011612
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.10000000149011612
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 1.0,
+        "frameSeconds": 0.10000000149011612,
+        "previousWorkSeconds": 0.0010000000474974513,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": false,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": false,
+          "revision": 3,
+          "cached": 0
+        },
+        "bindingB": null,
+        "notificationIds": [
+          7,
+          -1,
+          3
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.10000000149011612
+          ],
+          [
+            "00739990"
+          ],
+          [
+            "00736a90",
+            0.010000000707805157
+          ],
+          [
+            "00739c80",
+            0.010000000707805157
+          ],
+          [
+            "00747820",
+            0.010000000707805157
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            1.0
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            1.0
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "notify",
+            3
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 0
+      }
+    },
+    {
+      "input": {
+        "delta": 0.0,
+        "frameSeconds": 0.0,
+        "previousWorkSeconds": 0.029999999329447746,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": null,
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": true,
+          "revision": 4,
+          "cached": 11
+        },
+        "notificationIds": [],
+        "appendNotification": true,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.029999999329447746,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.009999999776482582,
+        "frameSeconds": 9.999999974752427e-07,
+        "previousWorkSeconds": 0.029999999329447746,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": null,
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": true,
+          "revision": 4,
+          "cached": 15
+        },
+        "notificationIds": [
+          7
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            9.999999974752427e-07
+          ],
+          [
+            "revision",
+            1
+          ],
+          [
+            "00736a90",
+            0.0
+          ],
+          [
+            "00739c80",
+            0.0
+          ],
+          [
+            "00747820",
+            0.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.009999999776482582
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.009999999776482582
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.10000000149011612,
+        "frameSeconds": 0.009999999776482582,
+        "previousWorkSeconds": 0.029999999329447746,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": false,
+        "bindingA": null,
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": true,
+          "revision": 4,
+          "cached": 0
+        },
+        "notificationIds": [
+          7,
+          -1
+        ],
+        "appendNotification": false,
+        "phaseMode228": 0
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.009999999776482582
+          ],
+          [
+            "revision",
+            1
+          ],
+          [
+            "00739c10"
+          ],
+          [
+            "00736a90",
+            1.0
+          ],
+          [
+            "00739c80",
+            1.0
+          ],
+          [
+            "00747820",
+            1.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.10000000149011612
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.10000000149011612
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 0
+      }
+    },
+    {
+      "input": {
+        "delta": 1.0,
+        "frameSeconds": 0.10000000149011612,
+        "previousWorkSeconds": 0.029999999329447746,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": null,
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": true,
+          "revision": 4,
+          "cached": 11
+        },
+        "notificationIds": [
+          7,
+          -1,
+          3
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.10000000149011612
+          ],
+          [
+            "revision",
+            1
+          ],
+          [
+            "00739c10"
+          ],
+          [
+            "00736a90",
+            0.29999998211860657
+          ],
+          [
+            "00739c80",
+            0.29999998211860657
+          ],
+          [
+            "007444a0"
+          ],
+          [
+            "00747820",
+            0.29999998211860657
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            1.0
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            1.0
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "notify",
+            3
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.0,
+        "frameSeconds": 0.0,
+        "previousWorkSeconds": 0.5,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": false,
+          "revision": 3,
+          "cached": 13
+        },
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": true,
+          "revision": 4,
+          "cached": 15
+        },
+        "notificationIds": [],
+        "appendNotification": false,
+        "phaseMode228": 3
+      },
+      "expected": {
+        "events": [],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.5,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.009999999776482582,
+        "frameSeconds": 9.999999974752427e-07,
+        "previousWorkSeconds": 0.5,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": false,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": false,
+          "revision": 3,
+          "cached": 0
+        },
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": true,
+          "revision": 4,
+          "cached": 0
+        },
+        "notificationIds": [
+          7
+        ],
+        "appendNotification": true,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            9.999999974752427e-07
+          ],
+          [
+            "00739990"
+          ],
+          [
+            "revision",
+            1
+          ],
+          [
+            "00739c10"
+          ],
+          [
+            "00736a90",
+            0.0
+          ],
+          [
+            "00739c80",
+            0.0
+          ],
+          [
+            "00747820",
+            0.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.009999999776482582
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.009999999776482582
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 0
+      }
+    },
+    {
+      "input": {
+        "delta": 0.10000000149011612,
+        "frameSeconds": 0.009999999776482582,
+        "previousWorkSeconds": 0.5,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": false,
+          "revision": 3,
+          "cached": 10
+        },
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": true,
+          "revision": 4,
+          "cached": 11
+        },
+        "notificationIds": [
+          7,
+          -1
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.009999999776482582
+          ],
+          [
+            "revision",
+            1
+          ],
+          [
+            "00739c10"
+          ],
+          [
+            "00736a90",
+            1.0
+          ],
+          [
+            "00739c80",
+            1.0
+          ],
+          [
+            "007444a0"
+          ],
+          [
+            "00747820",
+            1.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.10000000149011612
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.10000000149011612
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 1.0,
+        "frameSeconds": 0.10000000149011612,
+        "previousWorkSeconds": 0.5,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": false,
+          "revision": 3,
+          "cached": 13
+        },
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": true,
+          "revision": 4,
+          "cached": 15
+        },
+        "notificationIds": [
+          7,
+          -1,
+          3
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.10000000149011612
+          ],
+          [
+            "00739990"
+          ],
+          [
+            "revision",
+            1
+          ],
+          [
+            "00736a90",
+            1.0
+          ],
+          [
+            "00739c80",
+            1.0
+          ],
+          [
+            "007444a0"
+          ],
+          [
+            "00747820",
+            1.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            1.0
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            1.0
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "notify",
+            3
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.0,
+        "frameSeconds": 0.0,
+        "previousWorkSeconds": 0.0,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": false,
+        "bindingA": null,
+        "bindingB": null,
+        "notificationIds": [],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.0,
+        "mode228": 0
+      }
+    },
+    {
+      "input": {
+        "delta": 0.009999999776482582,
+        "frameSeconds": 9.999999974752427e-07,
+        "previousWorkSeconds": 0.0,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": null,
+        "bindingB": null,
+        "notificationIds": [
+          7
+        ],
+        "appendNotification": false,
+        "phaseMode228": 0
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            9.999999974752427e-07
+          ],
+          [
+            "00736a90",
+            0.0
+          ],
+          [
+            "00739c80",
+            0.0
+          ],
+          [
+            "00747820",
+            0.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.009999999776482582
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.009999999776482582
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 0
+      }
+    },
+    {
+      "input": {
+        "delta": 0.10000000149011612,
+        "frameSeconds": 0.009999999776482582,
+        "previousWorkSeconds": 0.0,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": null,
+        "bindingB": null,
+        "notificationIds": [
+          7,
+          -1
+        ],
+        "appendNotification": true,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.009999999776482582
+          ],
+          [
+            "00736a90",
+            0.0
+          ],
+          [
+            "00739c80",
+            0.0
+          ],
+          [
+            "00747820",
+            0.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.10000000149011612
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.10000000149011612
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 1.0,
+        "frameSeconds": 0.10000000149011612,
+        "previousWorkSeconds": 0.0,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": false,
+        "bindingA": null,
+        "bindingB": null,
+        "notificationIds": [
+          7,
+          -1,
+          3
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.10000000149011612
+          ],
+          [
+            "00736a90",
+            0.0
+          ],
+          [
+            "00739c80",
+            0.0
+          ],
+          [
+            "00747820",
+            0.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            1.0
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            1.0
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "notify",
+            3
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 0
+      }
+    },
+    {
+      "input": {
+        "delta": 0.0,
+        "frameSeconds": 0.0,
+        "previousWorkSeconds": 0.0010000000474974513,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": true,
+          "revision": 3,
+          "cached": 10
+        },
+        "bindingB": null,
+        "notificationIds": [],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.0010000000474974513,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.009999999776482582,
+        "frameSeconds": 9.999999974752427e-07,
+        "previousWorkSeconds": 0.0010000000474974513,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": true,
+          "revision": 3,
+          "cached": 13
+        },
+        "bindingB": null,
+        "notificationIds": [
+          7
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            9.999999974752427e-07
+          ],
+          [
+            "revision",
+            0
+          ],
+          [
+            "00736a90",
+            0.0
+          ],
+          [
+            "00739c80",
+            0.0
+          ],
+          [
+            "00747820",
+            0.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.009999999776482582
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.009999999776482582
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.10000000149011612,
+        "frameSeconds": 0.009999999776482582,
+        "previousWorkSeconds": 0.0010000000474974513,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": false,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": true,
+          "revision": 3,
+          "cached": 0
+        },
+        "bindingB": null,
+        "notificationIds": [
+          7,
+          -1
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.009999999776482582
+          ],
+          [
+            "revision",
+            0
+          ],
+          [
+            "00739990"
+          ],
+          [
+            "00736a90",
+            0.10000000894069672
+          ],
+          [
+            "00739c80",
+            0.10000000894069672
+          ],
+          [
+            "00747820",
+            0.10000000894069672
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.10000000149011612
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.10000000149011612
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 0
+      }
+    },
+    {
+      "input": {
+        "delta": 1.0,
+        "frameSeconds": 0.10000000149011612,
+        "previousWorkSeconds": 0.0010000000474974513,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": true,
+          "revision": 3,
+          "cached": 10
+        },
+        "bindingB": null,
+        "notificationIds": [
+          7,
+          -1,
+          3
+        ],
+        "appendNotification": true,
+        "phaseMode228": 3
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.10000000149011612
+          ],
+          [
+            "revision",
+            0
+          ],
+          [
+            "00739990"
+          ],
+          [
+            "00736a90",
+            0.010000000707805157
+          ],
+          [
+            "00739c80",
+            0.010000000707805157
+          ],
+          [
+            "00747820",
+            0.010000000707805157
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            1.0
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            1.0
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "notify",
+            3
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 3
+      }
+    },
+    {
+      "input": {
+        "delta": 0.0,
+        "frameSeconds": 0.0,
+        "previousWorkSeconds": 0.029999999329447746,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": null,
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": true,
+          "revision": 4,
+          "cached": 15
+        },
+        "notificationIds": [],
+        "appendNotification": false,
+        "phaseMode228": 0
+      },
+      "expected": {
+        "events": [],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.029999999329447746,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.009999999776482582,
+        "frameSeconds": 9.999999974752427e-07,
+        "previousWorkSeconds": 0.029999999329447746,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": false,
+        "bindingA": null,
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": true,
+          "revision": 4,
+          "cached": 0
+        },
+        "notificationIds": [
+          7
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            9.999999974752427e-07
+          ],
+          [
+            "revision",
+            1
+          ],
+          [
+            "00739c10"
+          ],
+          [
+            "00736a90",
+            0.0
+          ],
+          [
+            "00739c80",
+            0.0
+          ],
+          [
+            "00747820",
+            0.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.009999999776482582
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.009999999776482582
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 0
+      }
+    },
+    {
+      "input": {
+        "delta": 0.10000000149011612,
+        "frameSeconds": 0.009999999776482582,
+        "previousWorkSeconds": 0.029999999329447746,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": null,
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": true,
+          "revision": 4,
+          "cached": 11
+        },
+        "notificationIds": [
+          7,
+          -1
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.009999999776482582
+          ],
+          [
+            "revision",
+            1
+          ],
+          [
+            "00739c10"
+          ],
+          [
+            "00736a90",
+            1.0
+          ],
+          [
+            "00739c80",
+            1.0
+          ],
+          [
+            "007444a0"
+          ],
+          [
+            "00747820",
+            1.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.10000000149011612
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.10000000149011612
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 1.0,
+        "frameSeconds": 0.10000000149011612,
+        "previousWorkSeconds": 0.029999999329447746,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": null,
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": true,
+          "revision": 4,
+          "cached": 15
+        },
+        "notificationIds": [
+          7,
+          -1,
+          3
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.10000000149011612
+          ],
+          [
+            "revision",
+            1
+          ],
+          [
+            "00736a90",
+            0.29999998211860657
+          ],
+          [
+            "00739c80",
+            0.29999998211860657
+          ],
+          [
+            "007444a0"
+          ],
+          [
+            "00747820",
+            0.29999998211860657
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            1.0
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            1.0
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "notify",
+            3
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.0,
+        "frameSeconds": 0.0,
+        "previousWorkSeconds": 0.5,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": false,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": true,
+          "revision": 3,
+          "cached": 0
+        },
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": true,
+          "revision": 4,
+          "cached": 0
+        },
+        "notificationIds": [],
+        "appendNotification": true,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.5,
+        "mode228": 0
+      }
+    },
+    {
+      "input": {
+        "delta": 0.009999999776482582,
+        "frameSeconds": 9.999999974752427e-07,
+        "previousWorkSeconds": 0.5,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": true,
+          "revision": 3,
+          "cached": 10
+        },
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": true,
+          "revision": 4,
+          "cached": 11
+        },
+        "notificationIds": [
+          7
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            9.999999974752427e-07
+          ],
+          [
+            "revision",
+            0
+          ],
+          [
+            "00739990"
+          ],
+          [
+            "revision",
+            1
+          ],
+          [
+            "00739c10"
+          ],
+          [
+            "00736a90",
+            0.0
+          ],
+          [
+            "00739c80",
+            0.0
+          ],
+          [
+            "00747820",
+            0.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.009999999776482582
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.009999999776482582
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.10000000149011612,
+        "frameSeconds": 0.009999999776482582,
+        "previousWorkSeconds": 0.5,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": true,
+          "revision": 3,
+          "cached": 13
+        },
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": true,
+          "revision": 4,
+          "cached": 15
+        },
+        "notificationIds": [
+          7,
+          -1
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.009999999776482582
+          ],
+          [
+            "revision",
+            0
+          ],
+          [
+            "revision",
+            1
+          ],
+          [
+            "00736a90",
+            1.0
+          ],
+          [
+            "00739c80",
+            1.0
+          ],
+          [
+            "007444a0"
+          ],
+          [
+            "00747820",
+            1.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.10000000149011612
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.10000000149011612
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 1.0,
+        "frameSeconds": 0.10000000149011612,
+        "previousWorkSeconds": 0.5,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": false,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": true,
+          "revision": 3,
+          "cached": 0
+        },
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": true,
+          "revision": 4,
+          "cached": 0
+        },
+        "notificationIds": [
+          7,
+          -1,
+          3
+        ],
+        "appendNotification": false,
+        "phaseMode228": 0
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.10000000149011612
+          ],
+          [
+            "revision",
+            0
+          ],
+          [
+            "00739990"
+          ],
+          [
+            "revision",
+            1
+          ],
+          [
+            "00739c10"
+          ],
+          [
+            "00736a90",
+            1.0
+          ],
+          [
+            "00739c80",
+            1.0
+          ],
+          [
+            "00747820",
+            1.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            1.0
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            1.0
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "notify",
+            3
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 0
+      }
+    },
+    {
+      "input": {
+        "delta": 0.0,
+        "frameSeconds": 0.0,
+        "previousWorkSeconds": 0.0,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": null,
+        "bindingB": null,
+        "notificationIds": [],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.0,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.009999999776482582,
+        "frameSeconds": 9.999999974752427e-07,
+        "previousWorkSeconds": 0.0,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": null,
+        "bindingB": null,
+        "notificationIds": [
+          7
+        ],
+        "appendNotification": true,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            9.999999974752427e-07
+          ],
+          [
+            "00736a90",
+            0.0
+          ],
+          [
+            "00739c80",
+            0.0
+          ],
+          [
+            "00747820",
+            0.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.009999999776482582
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.009999999776482582
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.10000000149011612,
+        "frameSeconds": 0.009999999776482582,
+        "previousWorkSeconds": 0.0,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": false,
+        "bindingA": null,
+        "bindingB": null,
+        "notificationIds": [
+          7,
+          -1
+        ],
+        "appendNotification": false,
+        "phaseMode228": 3
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.009999999776482582
+          ],
+          [
+            "00736a90",
+            0.0
+          ],
+          [
+            "00739c80",
+            0.0
+          ],
+          [
+            "00747820",
+            0.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.10000000149011612
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.10000000149011612
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 3
+      }
+    },
+    {
+      "input": {
+        "delta": 1.0,
+        "frameSeconds": 0.10000000149011612,
+        "previousWorkSeconds": 0.0,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": null,
+        "bindingB": null,
+        "notificationIds": [
+          7,
+          -1,
+          3
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.10000000149011612
+          ],
+          [
+            "00736a90",
+            0.0
+          ],
+          [
+            "00739c80",
+            0.0
+          ],
+          [
+            "00747820",
+            0.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            1.0
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            1.0
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "notify",
+            3
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.0,
+        "frameSeconds": 0.0,
+        "previousWorkSeconds": 0.0010000000474974513,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": false,
+          "revision": 3,
+          "cached": 13
+        },
+        "bindingB": null,
+        "notificationIds": [],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.0010000000474974513,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.009999999776482582,
+        "frameSeconds": 9.999999974752427e-07,
+        "previousWorkSeconds": 0.0010000000474974513,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": false,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": false,
+          "revision": 3,
+          "cached": 0
+        },
+        "bindingB": null,
+        "notificationIds": [
+          7
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            9.999999974752427e-07
+          ],
+          [
+            "00739990"
+          ],
+          [
+            "00736a90",
+            0.0
+          ],
+          [
+            "00739c80",
+            0.0
+          ],
+          [
+            "00747820",
+            0.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.009999999776482582
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.009999999776482582
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 0
+      }
+    },
+    {
+      "input": {
+        "delta": 0.10000000149011612,
+        "frameSeconds": 0.009999999776482582,
+        "previousWorkSeconds": 0.0010000000474974513,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": false,
+          "revision": 3,
+          "cached": 10
+        },
+        "bindingB": null,
+        "notificationIds": [
+          7,
+          -1
+        ],
+        "appendNotification": true,
+        "phaseMode228": 0
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.009999999776482582
+          ],
+          [
+            "00736a90",
+            0.10000000894069672
+          ],
+          [
+            "00739c80",
+            0.10000000894069672
+          ],
+          [
+            "00747820",
+            0.10000000894069672
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.10000000149011612
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.10000000149011612
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 0
+      }
+    },
+    {
+      "input": {
+        "delta": 1.0,
+        "frameSeconds": 0.10000000149011612,
+        "previousWorkSeconds": 0.0010000000474974513,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": false,
+          "revision": 3,
+          "cached": 13
+        },
+        "bindingB": null,
+        "notificationIds": [
+          7,
+          -1,
+          3
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.10000000149011612
+          ],
+          [
+            "00739990"
+          ],
+          [
+            "00736a90",
+            0.010000000707805157
+          ],
+          [
+            "00739c80",
+            0.010000000707805157
+          ],
+          [
+            "00747820",
+            0.010000000707805157
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            1.0
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            1.0
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "notify",
+            3
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.0,
+        "frameSeconds": 0.0,
+        "previousWorkSeconds": 0.029999999329447746,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": false,
+        "bindingA": null,
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": false,
+          "revision": 4,
+          "cached": 0
+        },
+        "notificationIds": [],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.029999999329447746,
+        "mode228": 0
+      }
+    },
+    {
+      "input": {
+        "delta": 0.009999999776482582,
+        "frameSeconds": 9.999999974752427e-07,
+        "previousWorkSeconds": 0.029999999329447746,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": null,
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": false,
+          "revision": 4,
+          "cached": 11
+        },
+        "notificationIds": [
+          7
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            9.999999974752427e-07
+          ],
+          [
+            "00736a90",
+            0.0
+          ],
+          [
+            "00739c80",
+            0.0
+          ],
+          [
+            "00747820",
+            0.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.009999999776482582
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.009999999776482582
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.10000000149011612,
+        "frameSeconds": 0.009999999776482582,
+        "previousWorkSeconds": 0.029999999329447746,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": null,
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": false,
+          "revision": 4,
+          "cached": 15
+        },
+        "notificationIds": [
+          7,
+          -1
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.009999999776482582
+          ],
+          [
+            "00739c10"
+          ],
+          [
+            "00736a90",
+            1.0
+          ],
+          [
+            "00739c80",
+            1.0
+          ],
+          [
+            "007444a0"
+          ],
+          [
+            "00747820",
+            1.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.10000000149011612
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.10000000149011612
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 1.0,
+        "frameSeconds": 0.10000000149011612,
+        "previousWorkSeconds": 0.029999999329447746,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": false,
+        "bindingA": null,
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": false,
+          "revision": 4,
+          "cached": 0
+        },
+        "notificationIds": [
+          7,
+          -1,
+          3
+        ],
+        "appendNotification": true,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.10000000149011612
+          ],
+          [
+            "00739c10"
+          ],
+          [
+            "00736a90",
+            0.29999998211860657
+          ],
+          [
+            "00739c80",
+            0.29999998211860657
+          ],
+          [
+            "00747820",
+            0.29999998211860657
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            1.0
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            1.0
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "notify",
+            3
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 0
+      }
+    },
+    {
+      "input": {
+        "delta": 0.0,
+        "frameSeconds": 0.0,
+        "previousWorkSeconds": 0.5,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": false,
+          "revision": 3,
+          "cached": 10
+        },
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": false,
+          "revision": 4,
+          "cached": 11
+        },
+        "notificationIds": [],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.5,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.009999999776482582,
+        "frameSeconds": 9.999999974752427e-07,
+        "previousWorkSeconds": 0.5,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": false,
+          "revision": 3,
+          "cached": 13
+        },
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": false,
+          "revision": 4,
+          "cached": 15
+        },
+        "notificationIds": [
+          7
+        ],
+        "appendNotification": false,
+        "phaseMode228": 0
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            9.999999974752427e-07
+          ],
+          [
+            "00739990"
+          ],
+          [
+            "00739c10"
+          ],
+          [
+            "00736a90",
+            0.0
+          ],
+          [
+            "00739c80",
+            0.0
+          ],
+          [
+            "00747820",
+            0.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.009999999776482582
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.009999999776482582
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 0
+      }
+    },
+    {
+      "input": {
+        "delta": 0.10000000149011612,
+        "frameSeconds": 0.009999999776482582,
+        "previousWorkSeconds": 0.5,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": false,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": false,
+          "revision": 3,
+          "cached": 0
+        },
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": false,
+          "revision": 4,
+          "cached": 0
+        },
+        "notificationIds": [
+          7,
+          -1
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.009999999776482582
+          ],
+          [
+            "00739990"
+          ],
+          [
+            "00739c10"
+          ],
+          [
+            "00736a90",
+            1.0
+          ],
+          [
+            "00739c80",
+            1.0
+          ],
+          [
+            "00747820",
+            1.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.10000000149011612
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.10000000149011612
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 0
+      }
+    },
+    {
+      "input": {
+        "delta": 1.0,
+        "frameSeconds": 0.10000000149011612,
+        "previousWorkSeconds": 0.5,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": false,
+          "revision": 3,
+          "cached": 10
+        },
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": false,
+          "revision": 4,
+          "cached": 11
+        },
+        "notificationIds": [
+          7,
+          -1,
+          3
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.10000000149011612
+          ],
+          [
+            "00736a90",
+            1.0
+          ],
+          [
+            "00739c80",
+            1.0
+          ],
+          [
+            "007444a0"
+          ],
+          [
+            "00747820",
+            1.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            1.0
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            1.0
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "notify",
+            3
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.0,
+        "frameSeconds": 0.0,
+        "previousWorkSeconds": 0.0,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": null,
+        "bindingB": null,
+        "notificationIds": [],
+        "appendNotification": true,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.0,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.009999999776482582,
+        "frameSeconds": 9.999999974752427e-07,
+        "previousWorkSeconds": 0.0,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": false,
+        "bindingA": null,
+        "bindingB": null,
+        "notificationIds": [
+          7
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            9.999999974752427e-07
+          ],
+          [
+            "00736a90",
+            0.0
+          ],
+          [
+            "00739c80",
+            0.0
+          ],
+          [
+            "00747820",
+            0.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.009999999776482582
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.009999999776482582
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 0
+      }
+    },
+    {
+      "input": {
+        "delta": 0.10000000149011612,
+        "frameSeconds": 0.009999999776482582,
+        "previousWorkSeconds": 0.0,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": null,
+        "bindingB": null,
+        "notificationIds": [
+          7,
+          -1
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.009999999776482582
+          ],
+          [
+            "00736a90",
+            0.0
+          ],
+          [
+            "00739c80",
+            0.0
+          ],
+          [
+            "00747820",
+            0.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.10000000149011612
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.10000000149011612
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 1.0,
+        "frameSeconds": 0.10000000149011612,
+        "previousWorkSeconds": 0.0,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": null,
+        "bindingB": null,
+        "notificationIds": [
+          7,
+          -1,
+          3
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.10000000149011612
+          ],
+          [
+            "00736a90",
+            0.0
+          ],
+          [
+            "00739c80",
+            0.0
+          ],
+          [
+            "00747820",
+            0.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            1.0
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            1.0
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "notify",
+            3
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.0,
+        "frameSeconds": 0.0,
+        "previousWorkSeconds": 0.0010000000474974513,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": false,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": true,
+          "revision": 3,
+          "cached": 0
+        },
+        "bindingB": null,
+        "notificationIds": [],
+        "appendNotification": false,
+        "phaseMode228": 0
+      },
+      "expected": {
+        "events": [],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.0010000000474974513,
+        "mode228": 0
+      }
+    },
+    {
+      "input": {
+        "delta": 0.009999999776482582,
+        "frameSeconds": 9.999999974752427e-07,
+        "previousWorkSeconds": 0.0010000000474974513,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": true,
+          "revision": 3,
+          "cached": 10
+        },
+        "bindingB": null,
+        "notificationIds": [
+          7
+        ],
+        "appendNotification": true,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            9.999999974752427e-07
+          ],
+          [
+            "revision",
+            0
+          ],
+          [
+            "00739990"
+          ],
+          [
+            "00736a90",
+            0.0
+          ],
+          [
+            "00739c80",
+            0.0
+          ],
+          [
+            "00747820",
+            0.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.009999999776482582
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.009999999776482582
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.10000000149011612,
+        "frameSeconds": 0.009999999776482582,
+        "previousWorkSeconds": 0.0010000000474974513,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": true,
+          "revision": 3,
+          "cached": 13
+        },
+        "bindingB": null,
+        "notificationIds": [
+          7,
+          -1
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.009999999776482582
+          ],
+          [
+            "revision",
+            0
+          ],
+          [
+            "00736a90",
+            0.10000000894069672
+          ],
+          [
+            "00739c80",
+            0.10000000894069672
+          ],
+          [
+            "00747820",
+            0.10000000894069672
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.10000000149011612
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.10000000149011612
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 1.0,
+        "frameSeconds": 0.10000000149011612,
+        "previousWorkSeconds": 0.0010000000474974513,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": false,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": true,
+          "revision": 3,
+          "cached": 0
+        },
+        "bindingB": null,
+        "notificationIds": [
+          7,
+          -1,
+          3
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.10000000149011612
+          ],
+          [
+            "revision",
+            0
+          ],
+          [
+            "00739990"
+          ],
+          [
+            "00736a90",
+            0.010000000707805157
+          ],
+          [
+            "00739c80",
+            0.010000000707805157
+          ],
+          [
+            "00747820",
+            0.010000000707805157
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            1.0
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            1.0
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "notify",
+            3
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 0
+      }
+    },
+    {
+      "input": {
+        "delta": 0.0,
+        "frameSeconds": 0.0,
+        "previousWorkSeconds": 0.029999999329447746,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": null,
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": false,
+          "revision": 4,
+          "cached": 11
+        },
+        "notificationIds": [],
+        "appendNotification": false,
+        "phaseMode228": 3
+      },
+      "expected": {
+        "events": [],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.029999999329447746,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.009999999776482582,
+        "frameSeconds": 9.999999974752427e-07,
+        "previousWorkSeconds": 0.029999999329447746,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": null,
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": false,
+          "revision": 4,
+          "cached": 15
+        },
+        "notificationIds": [
+          7
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            9.999999974752427e-07
+          ],
+          [
+            "00739c10"
+          ],
+          [
+            "00736a90",
+            0.0
+          ],
+          [
+            "00739c80",
+            0.0
+          ],
+          [
+            "00747820",
+            0.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.009999999776482582
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.009999999776482582
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.10000000149011612,
+        "frameSeconds": 0.009999999776482582,
+        "previousWorkSeconds": 0.029999999329447746,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": false,
+        "bindingA": null,
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": false,
+          "revision": 4,
+          "cached": 0
+        },
+        "notificationIds": [
+          7,
+          -1
+        ],
+        "appendNotification": true,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.009999999776482582
+          ],
+          [
+            "00739c10"
+          ],
+          [
+            "00736a90",
+            1.0
+          ],
+          [
+            "00739c80",
+            1.0
+          ],
+          [
+            "00747820",
+            1.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.10000000149011612
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.10000000149011612
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 0
+      }
+    },
+    {
+      "input": {
+        "delta": 1.0,
+        "frameSeconds": 0.10000000149011612,
+        "previousWorkSeconds": 0.029999999329447746,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": null,
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": false,
+          "revision": 4,
+          "cached": 11
+        },
+        "notificationIds": [
+          7,
+          -1,
+          3
+        ],
+        "appendNotification": false,
+        "phaseMode228": 0
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.10000000149011612
+          ],
+          [
+            "00736a90",
+            0.29999998211860657
+          ],
+          [
+            "00739c80",
+            0.29999998211860657
+          ],
+          [
+            "00747820",
+            0.29999998211860657
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            1.0
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            1.0
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "notify",
+            3
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 0
+      }
+    },
+    {
+      "input": {
+        "delta": 0.0,
+        "frameSeconds": 0.0,
+        "previousWorkSeconds": 0.5,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": true,
+          "revision": 3,
+          "cached": 13
+        },
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": false,
+          "revision": 4,
+          "cached": 15
+        },
+        "notificationIds": [],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.5,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 0.009999999776482582,
+        "frameSeconds": 9.999999974752427e-07,
+        "previousWorkSeconds": 0.5,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": false,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": true,
+          "revision": 3,
+          "cached": 0
+        },
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": false,
+          "revision": 4,
+          "cached": 0
+        },
+        "notificationIds": [
+          7
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            9.999999974752427e-07
+          ],
+          [
+            "revision",
+            0
+          ],
+          [
+            "00739990"
+          ],
+          [
+            "00739c10"
+          ],
+          [
+            "00736a90",
+            0.0
+          ],
+          [
+            "00739c80",
+            0.0
+          ],
+          [
+            "00747820",
+            0.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.009999999776482582
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.009999999776482582
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 0
+      }
+    },
+    {
+      "input": {
+        "delta": 0.10000000149011612,
+        "frameSeconds": 0.009999999776482582,
+        "previousWorkSeconds": 0.5,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": true,
+          "revision": 3,
+          "cached": 10
+        },
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": false,
+          "revision": 4,
+          "cached": 11
+        },
+        "notificationIds": [
+          7,
+          -1
+        ],
+        "appendNotification": false,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.009999999776482582
+          ],
+          [
+            "revision",
+            0
+          ],
+          [
+            "00739990"
+          ],
+          [
+            "00736a90",
+            1.0
+          ],
+          [
+            "00739c80",
+            1.0
+          ],
+          [
+            "007444a0"
+          ],
+          [
+            "00747820",
+            1.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            0.10000000149011612
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            0.10000000149011612
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    },
+    {
+      "input": {
+        "delta": 1.0,
+        "frameSeconds": 0.10000000149011612,
+        "previousWorkSeconds": 0.5,
+        "workSeconds": 0.004000000189989805,
+        "thresholdSeconds": 0.019999999552965164,
+        "thresholdFraction": 0.25,
+        "optionalEnabled": true,
+        "bindingA": {
+          "base": 10,
+          "revisionOwner": true,
+          "revision": 3,
+          "cached": 13
+        },
+        "bindingB": {
+          "base": 11,
+          "revisionOwner": false,
+          "revision": 4,
+          "cached": 15
+        },
+        "notificationIds": [
+          7,
+          -1,
+          3
+        ],
+        "appendNotification": true,
+        "phaseMode228": null
+      },
+      "expected": {
+        "events": [
+          [
+            "measureFrame",
+            0.10000000149011612
+          ],
+          [
+            "revision",
+            0
+          ],
+          [
+            "00739c10"
+          ],
+          [
+            "00736a90",
+            1.0
+          ],
+          [
+            "00739c80",
+            1.0
+          ],
+          [
+            "007444a0"
+          ],
+          [
+            "00747820",
+            1.0
+          ],
+          [
+            "007478e0"
+          ],
+          [
+            "007490e0"
+          ],
+          [
+            "0074e690",
+            1.0
+          ],
+          [
+            "007430a0"
+          ],
+          [
+            "0074ee20",
+            1.0
+          ],
+          [
+            "notify",
+            7
+          ],
+          [
+            "notify",
+            -1
+          ],
+          [
+            "notify",
+            3
+          ],
+          [
+            "measureWork",
+            0.004000000189989805
+          ]
+        ],
+        "pendingCount": 0,
+        "previousWorkSeconds": 0.004000000189989805,
+        "mode228": 1
+      }
+    }
+  ]
+}

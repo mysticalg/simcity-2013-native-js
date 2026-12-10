@@ -6,6 +6,8 @@ import {nativeZoningSegmentIntersection} from './zoning-intersection.js';
 import {NativeRoadDefinitionRegistry,nativeRoadDefinitionPropertyContainer,nativeBuildRoadFamilyMembership} from './road-definition-registry.js';
 import {nativeRoutePathPropertyProviders} from './route-context-inputs.js';
 import {nativeGraphNearestCurve} from './graph-nearest-curve.js';
+import {nativeRoadDefinitionWidth} from './road-definition-record.js';
+import {nativeCarHandlerRoadDefaults,nativeCarNoNodeLaneIntervals} from './car-lane-intervals.js';
 const f=Math.fround,word=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff;
 const finite=n=>Number.isFinite(n)&&Number.isFinite(f(n));
 const hex=n=>n.toString(16).padStart(8,'0');
@@ -22,7 +24,7 @@ export function nativeWorkerRoadRegistry(source,pathProperties,saved=null){
  const mapping={format:1,scheme:'unsigned-resource-identity-v1',identities:keys.map(identity)};
  if(saved!==null&&(saved.format!==mapping.format||saved.scheme!==mapping.scheme||!Array.isArray(saved.identities)||saved.identities.length!==mapping.identities.length||saved.identities.some((n,i)=>n!==mapping.identities[i])))throw Error('Saved native road identity mapping differs');
  const byIdentity=new Map(mapping.identities.map((key,index)=>[key,index]));
- const registry=new NativeRoadDefinitionRegistry({definitions:keys.map(key=>({logicalProperties:nativeRoadDefinitionPropertyContainer(source,key)})),definitionIndex:mapping.identities.map((key,index)=>[key,index])});
+ const registry=new NativeRoadDefinitionRegistry({definitions:keys.map(key=>{const logicalProperties=nativeRoadDefinitionPropertyContainer(source,key);return {logicalProperties,width:nativeRoadDefinitionWidth(logicalProperties)};}),definitionIndex:mapping.identities.map((key,index)=>[key,index])});
  nativeBuildRoadFamilyMembership(registry,()=>null);
  const definitions=nativeRoutePathPropertyProviders(pathProperties,mapping.identities.map(hex));
  return {mapping,registry,byIdentity,definitions,kindFor(resource){if(!word(resource)||!byIdentity.has(resource))throw Error('Unregistered original road identity');return byIdentity.get(resource);}};
@@ -86,12 +88,61 @@ export function nativeWorkerRoadGraph(segments,registration,traffic,height,handl
    for(const path of created.paths){pathSources[path]={roadId:row.road.id,sourceEntry:row.road.sourceEntry,t0:cuts[index-1].t,t1:cuts[index].t};profiles[path]={styleIndex:style};primary[path]={samples:nativeLaneCurveSamples(nativeGraphPathCurve(graph,path)),queues:[[],[]]};}
   }
  }
- return {graph,pathSources,primary,secondary:[],styles,profiles,
+ //00736080 indexes the secondary64-byte row by the same public path
+ //ordinal, even when both secondary queues and pending vectors are empty.
+ const secondary=primary.map(()=>({queues:[[],[]],pendingPaths:[[],[]]}));
+ return {graph,pathSources,primary,secondary,styles,profiles,
   // Full-lane intervals are NOT asserted to be a recovered road-interval
   // owner. The actual owner must supply intervals before public motion.
   nearest(position,radius,mask){return nativeGraphNearestCurve(graph,position,radius,mask);},
   maskForTransport(transport){if(!transport?.pathFilterKnown)throw Error('Original transport filter coverage required');const mask=Array(8).fill(0);for(const[resource,kind]of registration.byIdentity){const source=traffic.paths?.[hex(resource)];if(source&&(transport.pathFilter===null||source.filters?.includes(transport.pathFilter))&&(source.rows?.find(row=>row.handler===transport.handler)?.lanesPerDirection??0)>0)mask[kind>>>5]=(mask[kind>>>5]|1<<(kind&31))>>>0;}return mask;},
   registration:registration.mapping,
   coverage:{handler,intersection:'nativeZoningSegmentIntersection',pointCreation:'006113f0',polylineCreation:'00613560 ->00612ac0',nativeProcessOrdinals:false,junctionRecords:false,laneIntervalOwner:false,pathWeightOwner:false}
+ };
+}
+
+// Bind the graph's actual curves and registered lane declarations to the
+// public frame view. Protected vectors and the raw handler threshold are
+// runtime inputs. An actual node-manager owner can supply the source's
+// no-record interval branch. Route weights retain their separate owner.
+export function nativeWorkerRoadMovement(world,configuration){
+ const vector=value=>Array.isArray(value)&&value.length===3&&value.every(finite);
+ if(!world?.graph||!Array.isArray(world.primary)||!Array.isArray(world.secondary)||
+    world.primary.length!==world.secondary.length||!Array.isArray(world.styles)||
+    !Array.isArray(world.profiles)||world.profiles.length!==world.primary.length||
+    !word(configuration?.handlerIdentity)||configuration.handlerIdentity!==world.coverage?.handler||
+    typeof configuration.leftHandTraffic!=='boolean'||!finite(configuration.stoppedTimeLimit)||
+    !vector(configuration.orientationReference)||!vector(configuration.verticalFallback))
+  throw Error('Actual worker road graph and explicit original pose configuration required');
+ const poses=world.primary.map((road,path)=>{
+  const style=world.styles[world.profiles[path]?.styleIndex];
+  if(!style||![style.width,style.offset].every(finite))throw Error('Registered original road lane geometry required');
+  const controls=nativeGraphPathCurve(world.graph,path);
+  if(!Array.isArray(controls)||controls.length!==4||!controls.every(vector))throw Error('Actual original public road cubic required');
+  return {
+   controls,
+   laneWidth:f(style.width),
+   laneOffset:f(style.offset),
+   handlerIdentity:configuration.handlerIdentity,
+   leftHandTraffic:configuration.leftHandTraffic,
+   stoppedTimeLimit:f(configuration.stoppedTimeLimit),
+   orientationReference:configuration.orientationReference.map(f),
+   verticalFallback:configuration.verticalFallback.map(f),
+  };
+ });
+ const laneIntervals=configuration.routeGeometry===undefined?null:
+  world.primary.map((road,path)=>nativeCarNoNodeLaneIntervals(world.graph,path,configuration.routeGeometry));
+ const defaults=nativeCarHandlerRoadDefaults(configuration.handlerIdentity);
+ for(let path=0;path<poses.length;path++)world.primary[path].pose=poses[path];
+ return {
+  roadGraph:world.graph,
+  primary:world.primary,
+  secondary:world.secondary,
+  roadStyles:world.styles,
+  pathProfiles:world.profiles,
+  identity30:configuration.handlerIdentity,
+  leftHandTraffic:configuration.leftHandTraffic,
+  distance2a4:defaults.distance2a4,
+  ...(laneIntervals===null?{}:{laneIntervals}),
  };
 }

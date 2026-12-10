@@ -24,6 +24,15 @@ function float(value) {
   return f(number);
 }
 
+// Width portion of00609be0, shared by bounded readers that do not claim the
+// separate cost-reference registry has been initialized.
+export function nativeRoadDefinitionWidth(logical) {
+  if (!word(logical?.identity) || typeof logical.get !== 'function')
+    throw Error('Original logical property container and identity required');
+  const value = property(logical, 0x09e6794c);
+  return value?.type === 13 ? float(value) : 1;
+}
+
 // Complete 00609be0, including 00432130/00428c20's consumed Key result.
 // The explicit registry argument supplies +58; the Key's other two words are
 // copied by the source getter but do not select the lookup or its receiver.
@@ -32,11 +41,10 @@ export function nativeFinalizeRoadDefinitionRecord(record, registry) {
   if (!word(logical?.identity) || typeof logical.get !== 'function')
     throw Error('Original logical property container and identity required');
   record.identity = logical.identity;
-  let value = property(logical, 0x09e6794c);
-  record.width = value?.type === 13 ? float(value) : 1; // d84cdc
+  record.width = nativeRoadDefinitionWidth(logical); // d84cdc
   record.raw10 = 0;
   record.raw14 = -1;
-  value = property(logical, 0x0e76a7e2);
+  let value = property(logical, 0x0e76a7e2);
   if (value?.type === 13) {
     record.raw10 = float(value);
     if (record.raw10 > 0) { // cf7eec, strict comparison

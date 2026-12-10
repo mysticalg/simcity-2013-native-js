@@ -1,4 +1,5 @@
 import {nativeFreeformFit} from './road-freeform-fit.js';
+import {NativeHiddenUnits} from './native-hidden-units.js';
 import {nativeCircleArcRequests} from './road-circle-requests.js';
 import {nativeQuarterEllipseSamples} from './road-quarter-ellipse.js';
 import {areaZonePlan} from './area-zoning.js';
@@ -73,6 +74,11 @@ export class City {
     this.nativeUnitDefinitions=site.nativeUnitDefinitions;
     this.nativeUnits=this.nativeUnitDefinitions?new NativeCityUnits(this.nativeUnitDefinitions.secondary,this.nativeUnitDefinitions.resources):null;
     if(this.nativeUnits&&site.nativeGlobalFresh!==false)this.nativeUnits.initializeFreshPool();
+    this.nativeRegionalDefinitions=site.nativeRegionalDefinitions;
+    this.nativeHidden=null;
+    if(this.nativeRegionalDefinitions&&this.nativeUnits?.pool&&site.nativeGlobalFresh!==false&&site.nativeGlobalBootstrap){
+      this.nativeHidden=new NativeHiddenUnits(this.nativeRegionalDefinitions,this.nativeUnits.pool,site.nativeGlobalBootstrap.key,site.clock).initializeBootstrap();
+    }
     this.nativeGlobalDefinitions=site.nativeGlobalDefinitions;
     this.nativeGlobalBootstrap=site.nativeGlobalBootstrap;
     this.nativeGlobals=site.nativeGlobalFresh!==false&&this.nativeGlobalDefinitions&&this.nativeGlobalBootstrap?new NativeCityGlobals(this.nativeGlobalDefinitions,this.nativeGlobalBootstrap):null;
@@ -745,6 +751,7 @@ export class City {
     return JSON.stringify({
       format: 1,
       ...(this.nativeUnits?{nativeUnits:this.nativeUnits.snapshot()}:{}),
+      ...(this.nativeHidden?{nativeHidden:this.nativeHidden.snapshot()}:{}),
       ...(this.nativeGlobals?{nativeGlobals:this.nativeGlobals.snapshot()}:{}),
       ...(this.nativeMaps?{nativeMaps:this.nativeMaps.snapshot()}:{}),
       developmentPolicy:this.developmentPolicy,
@@ -804,6 +811,15 @@ export class City {
       if(!this.nativeGlobalDefinitions||!nativeGlobalBootstrap)throw Error('Original native global definitions and site are required to preserve this city save');
       nativeGlobals=new NativeCityGlobals(this.nativeGlobalDefinitions,nativeGlobalBootstrap).restore(data.nativeGlobals);
     }
+    let nativeHidden=null;
+    if(data.nativeHidden){
+      if(!this.nativeRegionalDefinitions||!nativeGlobalBootstrap||!nativeUnits?.pool)throw Error('Original regional definitions and shared Unit pool are required to preserve this city save');
+      nativeHidden=new NativeHiddenUnits(this.nativeRegionalDefinitions,nativeUnits.pool,nativeGlobalBootstrap.key,this.clock).restore(data.nativeHidden);
+      const hiddenSlots=new Set(nativeHidden.records.keys());
+      for(const tree of nativeUnits.lots.values())for(const node of tree.nodes){
+        if(node.runtime&&hiddenSlots.has(node.runtime.reference.slot))throw Error('A native Unit slot cannot belong to both a city lot and a regional Unit');
+      }
+    }
     let nativeMaps=null;
     if(data.nativeMaps){
       if(!this.nativeMapDefinitions||!nativeMapBootstrap)throw Error('Original native map definitions and site are required to preserve this city save');
@@ -822,6 +838,7 @@ export class City {
       roads: data.roads,
       lots: data.lots,
       nativeUnits,
+      nativeHidden,
       nativeGlobals,
       nativeGlobalBootstrap,
       nativeMaps,

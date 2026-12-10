@@ -3,6 +3,7 @@ import{specializeUnitRule}from'./unit-rules.js';
 import{createTransactionInventory}from'./transactions.js';
 import{validateUnitEvents,prepareUnitEvents,emitUnitEvents}from'./unit-events.js';
 import{NativeGenerationPool}from'./zoning-pools.js';
+import{nativeInitializeTransactionReference}from'./transaction-source-reference.js';
 const uint=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff;
 const families={
  car:{ids:new Set(['751b1a2c','751b1a2d','751b1a2e']),transport:0x66b91bdf,handler:0x54abdf8c,failCount:0,failRule:0},
@@ -72,7 +73,7 @@ function runFamilyDeparture(family,source,context,{definitions,canReach,sourceUn
   const transaction=createTransactionInventory(definitions,rule.transportId);
   const loaded=runBinRule(binRule(rule,'nearby',1,1),transaction.bins);
   if(!loaded.ok)throw Error('Native worker prototype failed its preflight load');
-  pending.push({...transaction,id,stamp,sourceUnit,sourceStamp,sourceRuleIndex,rule:rule.id,...(creation?{entryIndex:creation.entryIndex,createdTick:creation.tick,position:creation.position.map(Math.fround)}:{})});
+  pending.push(nativeInitializeTransactionReference({...transaction,id,stamp,sourceRuleIndex,rule:rule.id,...(creation?{entryIndex:creation.entryIndex,createdTick:creation.tick,position:creation.position.map(Math.fround)}:{})},{slot:sourceUnit,stamp:sourceStamp}));
  }
  const changes=[];
  for(const scope of['local','global']){

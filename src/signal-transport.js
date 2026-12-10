@@ -33,8 +33,12 @@ export function nativeUpdateSignalTransport(state,delta,providers){
    if(common.sinkIndex>=0){
     const transaction=call(providers,'transaction',id),source=call(providers,'sourceUnit',transaction);
     if(source!==null){
-     if(!index(source?.definitionPointer)||!Number.isInteger(source.inactiveByte)||source.inactiveByte<0||source.inactiveByte>255)throw Error('Original Signal source Unit state required');
-     if(source.definitionPointer!==0&&source.inactiveByte===0){
+     //Unit+C is its entry RESOURCE identity:622960 reads the saved identity
+     //there before registry+78 resolution, and621de3 copies entry+8 into it.
+     //Retain the old fixture field name only as a compatibility adapter.
+     const entryIdentity=source?.entryIdentity??source?.definitionPointer;
+     if(!uint(entryIdentity)||!Number.isInteger(source.inactiveByte)||source.inactiveByte<0||source.inactiveByte>255)throw Error('Original Signal source Unit state required');
+     if(entryIdentity!==0&&source.inactiveByte===0){
       const rows=receivers(call(providers,'sourceReceivers',transaction));
       if(rows!==null){const size=rows.length;for(let i=0;i<size;i++){
        const sink=sinkFor(providers,rows[i]);if(sink.sinkIndex!==common.sinkIndex)continue;

@@ -8,6 +8,20 @@ import * as capture from './vehicle-render-runtime.js';
 const f=Math.fround,finite=n=>Number.isFinite(n)&&Number.isFinite(f(n)),word=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff;
 const vec=value=>Array.isArray(value)&&value.length===3&&value.every(finite);
 const cameraVector=value=>value?.isVector3?value.toArray():value;
+const immigrantEntries=new Set(['31ed442d','31ed442e','31ed442f','23f3e9e6','23f3e9e5','23f3e9e4','35f1c7a7','35f1c7a4','35f1c7a5']);
+// These aliases were checked against all nine original inherited model and
+// transform tables by recover_immigration_car_assets.py. The caller supplies
+// the real scene appearance identity; carried resources are never inferred.
+export function nativeCarAppearanceAssetPaths(identity){
+ const fields=typeof identity==='string'?identity.toLowerCase().split(':'):[];
+ if(fields.length===3){if(fields.shift()!=='00b1b104')throw Error('Unsupported original car appearance type');}
+ if(fields.length!==2)throw Error('Original car appearance identity required');
+ const [group,key]=fields;
+ if((group==='40e0c600'||group==='40e1c600')&&key==='66b91bdf'||group==='40e02d00'&&key==='dc01b946')return{assetBase:'./assets/traffic/',catalogFile:'catalog.json'};
+ if((group==='40e0c600'||group==='40e1c600')&&immigrantEntries.has(key))return{assetBase:'./assets/traffic/immigration/',catalogFile:'transport-catalog.json'};
+ if(group==='40e0c100'&&key==='a9ecede4')return{assetBase:'./assets/traffic/immigration/',catalogFile:'carried-resource-catalog.json'};
+ throw Error('Original car appearance assets not admitted: '+identity);
+}
 
 // Complete007290a0 over an existing canonical actor (flags+40,controlByte+1d4).
 // The source get-or-create interface is intentionally not invoked by rendering:
@@ -18,15 +32,15 @@ export function nativeCarRenderPredicate(actor){
  actor.controlByte=actor.flags&1?actor.controlByte|0x10:actor.controlByte&0xef;
  return false;
 }
-function initialAppearance(inputs){
- const definition=inputs.genericCarTransform,properties=definition?.properties;
- if(!properties||typeof definition.heightScaleEnabled!=='boolean')throw Error('Original generic-car transform properties required');
+function initialAppearance(definition){
+ const properties=definition?.properties;
+ if(!properties||typeof definition.heightScaleEnabled!=='boolean')throw Error('Original car transform properties required');
  const frame={flags:0,revision:0,position:[...capture.appearanceInitialPosition],rotation:[...capture.appearanceInitialRotation],scale:1},scale=properties['00fba611'],position=properties['00fba610'];
  if(scale!==null){if(scale?.type!==13||!finite(scale.value))throw Error('Original appearance Float scale required');frame.scale=f(scale.value);frame.revision++;}
  if(position!==null){if(!vec(position?.value))throw Error('Original appearance Vector3 position required');frame.position=position.value.map(n=>f(f(n)*frame.scale));frame.flags|=4;frame.revision++;}
  // This real generic-car appearance has no Euler override. Do not fabricate
  // the separate4295f0 Euler branch for an unrelated replacement definition.
- if(properties['00fba613']!==null)throw Error('Unsupported original generic-car Euler override');
+ if(properties['00fba613']!==null)throw Error('Unsupported original car Euler override');
  return frame;
 }
 
@@ -35,8 +49,9 @@ function initialAppearance(inputs){
 // draws. The caller supplies the actual per-entry visible list and scene rows.
 export class OriginalCarRenderer{
  constructor(catalog,inputs,models,materials,{capacity=512,onChange=()=>{},ownedTextures=[],ownedMaterials=[]}={}){
-  if(inputs?.runtime?.sourceReceiptSha256!==capture.nativeVehicleRuntimeSource.sourceReceiptSha256||catalog?.appearance!==inputs?.genericCarTransform?.appearance||!finite(inputs?.lod?.default?.lodBase)||!finite(inputs?.lod?.default?.visibilityScale)||!finite(inputs?.lod?.viewInitialFactor))throw Error('Matching original car assets, configuration and captured runtime required');
-  this.catalog=catalog;this.inputs=inputs;this.baseAppearance=initialAppearance(inputs);this.resetHeight();this.batches=new OriginalVehicleAppearanceBatches(catalog,models,materials,capacity,onChange);this.group=this.batches.group;this.group.name='Original live ordinary cars';this.capacity=capacity;this.owner=null;this.disposed=false;this.ownedTextures=new Set(ownedTextures);this.ownedMaterials=new Set(ownedMaterials);this.outputs=[];this.visualLatches=new Map();
+  const transform=catalog?.transform??inputs?.genericCarTransform;
+  if(inputs?.runtime?.sourceReceiptSha256!==capture.nativeVehicleRuntimeSource.sourceReceiptSha256||catalog?.appearance!==transform?.appearance||(catalog?.transform&&catalog.sourceCodeSha256!==inputs.sourceCodeSha256)||!finite(inputs?.lod?.default?.lodBase)||!finite(inputs?.lod?.default?.visibilityScale)||!finite(inputs?.lod?.viewInitialFactor))throw Error('Matching original car assets, configuration and captured runtime required');
+  this.catalog=catalog;this.inputs=inputs;this.transform=transform;this.baseAppearance=initialAppearance(transform);this.resetHeight();this.batches=new OriginalVehicleAppearanceBatches(catalog,models,materials,capacity,onChange);this.group=this.batches.group;this.group.name='Original live ordinary cars';this.capacity=capacity;this.owner=null;this.disposed=false;this.ownedTextures=new Set(ownedTextures);this.ownedMaterials=new Set(ownedMaterials);this.outputs=[];this.visualLatches=new Map();
   this.runtime={zeroDirectionReference:capture.vehicleSceneZeroReference,defaultRotation:capture.vehicleSceneNullRotation,sceneInitialPosition:capture.vehicleSceneInitialPosition,sceneInitialRotation:capture.vehicleSceneInitialRotation};
   this.stats={submitted:0,rendered:0,modelCounts:models.map(()=>0),heightScale:1};
  }
@@ -45,11 +60,13 @@ export class OriginalCarRenderer{
   if(!properties)throw Error('Original camera-height scale properties required');
   nativeVehicleLoadHeightScale(this.height,id=>properties[id.toString(16).padStart(8,'0')]??null);
  }
- static async load({assetUrl=path=>new URL(path,new URL('../',import.meta.url)).href,capacity=512,onChange=()=>{},fetchImpl=globalThis.fetch,textureLoader=new THREE.TextureLoader()}={}){
+ static async load({assetUrl=path=>new URL(path,new URL('../',import.meta.url)).href,appearanceKey=null,assetBase='./assets/traffic/',catalogFile='catalog.json',capacity=512,onChange=()=>{},fetchImpl=globalThis.fetch,textureLoader=new THREE.TextureLoader()}={}){
   if(typeof assetUrl!=='function'||typeof fetchImpl!=='function'||typeof textureLoader?.loadAsync!=='function')throw Error('Original car asset URL/fetch/texture providers required');
-  const url=file=>assetUrl('./assets/traffic/'+file),read=async(file,kind='json')=>{const response=await fetchImpl(url(file));if(!response.ok)throw Error('Original car asset failed '+file+' ('+response.status+')');return response[kind]();};
-  const [catalog,inputs,helpers]=await Promise.all([read('catalog.json'),read('render-inputs.json'),read('vehicle-material.glsl','text')]);
-  if(!Array.isArray(catalog.models)||catalog.models.length!==4)throw Error('Four original generic-car model entries required');
+  if(appearanceKey!==null)({assetBase,catalogFile}=nativeCarAppearanceAssetPaths(appearanceKey));
+  if(typeof assetBase!=='string'||!assetBase.endsWith('/')||typeof catalogFile!=='string')throw Error('Explicit original car appearance asset paths required');
+  const url=file=>assetUrl(assetBase+file),read=async(file,kind='json',shared=false)=>{const response=await fetchImpl(shared?assetUrl('./assets/traffic/'+file):url(file));if(!response.ok)throw Error('Original car asset failed '+file+' ('+response.status+')');return response[kind]();};
+  const [catalog,inputs,helpers]=await Promise.all([read(catalogFile),read('render-inputs.json','json',true),read('vehicle-material.glsl','text',true)]);
+  if(!Array.isArray(catalog.models)||catalog.models.length<1||catalog.models.length>4)throw Error('Original indexed car model entries required');
   const models=await Promise.all(catalog.models.map(row=>read(row.file))),textures=new Map(),descriptions=new Map(),materials=[];
   for(const model of models)for(const part of model)for(const description of Object.values(part.textures??{})){if(typeof description?.file!=='string')throw Error('Original car texture description required');descriptions.set(description.file,description);}
   try{
@@ -68,7 +85,7 @@ export class OriginalCarRenderer{
   nativeVehicleLatchHeightScaleBase(this.height,state.core);
   const heightScale=nativeVehicleUpdateHeightScale(this.height,camera[2],capture.vehicleHeightScaleMultiplier)[2],appearance={...this.baseAppearance,position:this.baseAppearance.position.slice(),rotation:this.baseAppearance.rotation.slice()};
   //0068ae40 scales both model-origin offset and size from the true mesh curve.
-  if(this.inputs.genericCarTransform.heightScaleEnabled){appearance.position=appearance.position.map(n=>f(n*heightScale));appearance.scale=f(appearance.scale*heightScale);appearance.flags|=1;appearance.revision=(appearance.revision+1)&0xffff;}
+  if(this.transform.heightScaleEnabled){appearance.position=appearance.position.map(n=>f(n*heightScale));appearance.scale=f(appearance.scale*heightScale);appearance.flags|=1;appearance.revision=(appearance.revision+1)&0xffff;}
   const records=[];
   nativeVehicleVisitSceneFrames({handlerIdentity:0x54abdf8c,appearanceIndex:state.entryIndex,visibleIds:state.visibleIds,commonCount:state.commonCount,runtime:this.runtime,appearanceFrame:appearance,
    getCommon:id=>{const common=state.getCommon(id);return common&&{activeIndex:common.sinkIndex,appearanceIndex:common.entryIndex,position:common.position,direction:common.direction};},

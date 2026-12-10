@@ -19,12 +19,12 @@ const nativeMapBootstrap={key:bootstrap.key,fields:nativeMapOwner.site.fields.ma
 const make=(extra={})=>new City(json('assets/catalog.json'),json('assets/rules/economy.json'),{nativeUnitDefinitions,nativeGlobalDefinitions:definitions,nativeGlobalBootstrap:bootstrap,nativeMapDefinitions,nativeMapBootstrap,roadTypes:json('assets/roads/catalog.json'),trafficRules:json('assets/roads/traffic-runtime.json'),...extra});
 
 test('selected global closure retains source hashes and actual bootstrap coverage for all ten original sites',()=>{
- assert.equal(selected.resources.length,123);assert.ok(!selected.resources.includes(0x37964372),'Native citizen ownership must not create a second browser budget balance');
+ assert.equal(selected.resources.length,157);assert.ok(!selected.resources.includes(0x37964372),'Native citizen ownership must not create a second browser budget balance');
  for(const [path,sha]of Object.entries(selected.sources))assert.equal(createHash('sha256').update(bytes('assets/'+path)).digest('hex'),sha,path);
  for(const site of selected.sites){
   assert.equal(createHash('sha256').update(bytes('assets/'+site.file)).digest('hex'),site.sha256);
   const store=new NativeCityGlobals(definitions,{key:site.key,snapshot:json('assets/'+site.file)}),saved=store.snapshot();
-  assert.equal(saved.bins.length,123);assert.deepEqual(new NativeCityGlobals(definitions,{key:site.key,snapshot:json('assets/'+site.file)}).restore(JSON.parse(JSON.stringify(saved))).snapshot(),saved);
+  assert.equal(saved.bins.length,157);assert.deepEqual(new NativeCityGlobals(definitions,{key:site.key,snapshot:json('assets/'+site.file)}).restore(JSON.parse(JSON.stringify(saved))).snapshot(),saved);
  }
 });
 
@@ -69,10 +69,12 @@ test('fresh server cities own their exact native globals and replay preserves ch
  try{
   const session=app.store.createSession(),base='http://127.0.0.1:'+app.server.address().port,url=base+'/api/regions/cape-trinity/cities/1027';
   const request=(path,body)=>fetch(url+path,{method:body?'POST':'GET',headers:{Origin:base,Cookie:'simcity_session='+session.secret,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined}).then(r=>r.json());
-  assert.equal((await request('/claim',{})).ok,true);const fresh=await request('');assert.equal(fresh.state.nativeGlobals.origin.site,bootstrap.key);assert.equal(fresh.state.nativeGlobals.bins.length,123);assert.deepEqual(fresh.state.nativeUnits.unitPool,{format:1,stamps574:[],stamps584:[],free:[]});
+  assert.equal((await request('/claim',{})).ok,true);const fresh=await request('');assert.equal(fresh.state.nativeGlobals.origin.site,bootstrap.key);assert.equal(fresh.state.nativeGlobals.bins.length,157);
+  const nativeRegionalDefinitions=json('assets/rules/regional-population.json'),sourceSite=nativeRegionalDefinitions.sites.find(row=>row.key===bootstrap.key);
+  assert.deepEqual(fresh.state.nativeUnits.unitPool,sourceSite.unitPool);assert.equal(fresh.state.nativeHidden.records.length,sourceSite.markers.length);
   // Controlled changed inventory tests actual server reconstruction, rather
   // than asking the public command endpoint to accept arbitrary bin writes.
-  const counter=0xb1731656;app.store.edit('cape-trinity',1027,session.guest,fresh.revision,'native_global_fixture',state=>{const city=make();city.restore(state);city.nativeGlobals.bins.get(counter).amount=7;return {state:city.serialize(),result:{ok:true}};});
+  const counter=0xb1731656;app.store.edit('cape-trinity',1027,session.guest,fresh.revision,'native_global_fixture',state=>{const city=make({nativeRegionalDefinitions,clock:json('assets/rules/clock.json')});city.restore(state);city.nativeGlobals.bins.get(counter).amount=7;return {state:city.serialize(),result:{ok:true}};});
   const body={id:'native_global_replay',revision:fresh.revision+1,type:'batch',actions:[{type:'tax',value:10},{type:'ticks',value:2}]},first=await request('/commands',body);assert.equal(first.ok,true);
   const retry=await request('/commands',body);assert.equal(retry.revision,first.revision);const saved=await request('');assert.equal(saved.state.nativeGlobals.bins.find(row=>row[0]===counter)[1],7);
  }finally{await app.close();}

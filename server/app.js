@@ -49,6 +49,7 @@ export async function createRegionServer({
   const drawingRules = await jsonFile("assets/roads/drawing-runtime.json");
   const [secondary,resources]=await Promise.all(['assets/rules/secondary-units.json','assets/rules/resource-init.json'].map(jsonFile));
   const nativeUnitDefinitions={secondary,resources};
+  const nativeRegionalDefinitions=await jsonFile('assets/rules/regional-population.json');
   const [globalDeclarations,globalSelection]=await Promise.all(['assets/rules/global-bins.json','assets/rules/city-global-resources.json'].map(jsonFile));
   const nativeGlobalDefinitions={declarations:globalDeclarations,selected:globalSelection};
   const nativeMapDefinitions=await jsonFile('assets/rules/residential-maps.json');
@@ -108,6 +109,7 @@ export async function createRegionServer({
       drawingRules,
       unitControls,
       nativeUnitDefinitions,
+      nativeRegionalDefinitions,
       nativeGlobalDefinitions,
       nativeMapDefinitions,
       nativeGlobalFresh:!state,
